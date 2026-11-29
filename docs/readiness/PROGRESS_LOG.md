@@ -747,3 +747,21 @@ Pause Until / Skip Next / Run Scan Now. It is deliberately preview-only; registe
 **v7 §16.2 acceptance:** onboarding covers theme, coexistence, toolbar opt-in, scan-only schedule
 choice, privacy and skip, and applies only real existing settings. Live first-run visual/keyboard
 acceptance remains open. Focus mode and Undo Center remain separate §16 items.
+
+## 2026-11-29 — v7 §14 Storage Map
+
+| Step | Evidence | Result |
+|---|---|---|
+| Surface | `StorageMapViewModel` + `StorageMapView` card on Storage, directly below the system-drive card | real folder sizes only; no placeholder rows |
+| Measurement | `IStorageIntelligenceService.AnalyzeStorageMapAsync(CurrentPath, 12)` through the existing read-only service | top 12 folders, largest first; nothing is deleted, moved or opened |
+| Navigation | `DrillDownCommand` / `GoUpCommand` built on `Directory.GetParent` with a drive-root guard | Up is disabled at `C:\`; each level re-measures only that folder |
+| Search | case-insensitive name filter over the measured rows; an empty query restores all | never a recursive file search |
+| States | `EmptyText`, `SummaryText` and `StatusMessage` cover not-measured, no folders, no match and failure | a failure is logged and shown; the view model never throws at the UI |
+| Explorer | `OpenInExplorerCommand` calls the existing `IToolLauncher.OpenFolder` | no shell execution of user-supplied paths |
+| Tests | `StorageMapTests`: ordering, drill-down, drive root, filter, no match, empty, failure, Explorer | **8 focused cases; 393 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, lint, contrast, IconGen | 0/0; lint 360 (the new view adds 0 literals); contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live 360/560/1280 Light/Dark capture and a real full-drive measurement | not claimed; the user-owned FPM process was not closed |
+
+**v7 §14 Storage Map acceptance:** the map exists with top-N, drill-down, search, Open in Explorer and
+honest empty/error states. Growth watch, low-space forecast, drive-health polish and DISM analyse
+remain separate §14 items.

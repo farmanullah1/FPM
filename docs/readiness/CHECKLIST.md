@@ -59,6 +59,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 | 2.27 | Cleanup schedule preview (v7 §16.15 / §9 item 8) | 3–5 h | Persisted cadence/time/pause/skip state, next-run calculation, scan-only scope, categories and run-now wiring; no Windows task created | ☑ 2026-11-29 — 13 focused tests, 381 total, build 0/0, lint 360, contrast OK, IconGen 113; scheduler `\FPM\` registration and live card capture remain open |
 | 2.28 | First-run onboarding (v7 §16.2 / §9 item 7) | 2–3 h | One-page theme, coexistence, toolbar opt-in, scan-only schedule, privacy and skip; Finish applies draft choices and persists completion | ☑ 2026-11-29 — 4 focused tests, 385 total, build 0/0, lint 360, contrast OK, IconGen 113; live first-run/Dark/360/560/1280 capture not run |
 
+| 2.29 | Storage Map card (v7 §14 / §9 item 6) | 3–5 h | Top-N folder sizes for the current root, drill-down, drive-root Up guard, case-insensitive name filter, Explorer hand-off, honest empty/error states, focused tests | ☑ 2026-11-29 — 8 focused tests, 393 total, build 0/0, lint 360, contrast OK, IconGen 113; live 360/560/1280 Light/Dark capture and a real full-drive measurement not run |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

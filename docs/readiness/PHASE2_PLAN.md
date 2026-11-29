@@ -112,7 +112,7 @@ deprioritises them in writing:
 3. Health check page, boot time, health score (§9).
 4. Protection additions: real Defender scan, default-browser guard, popup/hosts, network test (§9).
 5. Restore/drift, AI Tools/OCR, Agents sandbox, Feedback (§9).
-6. Storage Map, growth watch, drive health, DISM analyse (§14).
+6. Storage Map (**done 2026-11-29**), growth watch, drive health, DISM analyse (§14).
 7. Command palette completion (**done 2026-11-29**), first-run onboarding (**done 2026-11-29**),
    focus mode, Undo Center and maintenance readiness (§16).
 8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;

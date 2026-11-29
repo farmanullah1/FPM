@@ -102,6 +102,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         IAppLogger logger,
         IQuarantineService quarantine,
         IUserConfirmationService confirmation,
+        StorageMapViewModel storageMap,
         IStorageIntelligenceService? storageIntelligence = null)
     {
         _storage = storage;
@@ -119,6 +120,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         _logger = logger;
         _quarantine = quarantine;
         _confirmation = confirmation;
+        StorageMap = storageMap;
         _storageIntelligence = storageIntelligence;
 
         ScanCleanupCommand = new AsyncRelayCommand(ScanCleanupAsync, () => !IsBusy);
@@ -154,6 +156,9 @@ public sealed partial class StorageViewModel : ViewModelBase
     public ObservableCollection<QuarantineEntry> QuarantineEntries { get; } = new();
     public ObservableCollection<DriveHealthInfo> PhysicalDrives { get; } = new();
     public ObservableCollection<StorageFolderItem> DownloadItems { get; } = new();
+
+    /// <summary>v7 §14 Storage map card; a separate view model so the map measures on demand.</summary>
+    public StorageMapViewModel StorageMap { get; }
 
     public AsyncRelayCommand ScanCleanupCommand { get; }
     public AsyncRelayCommand ReviewSelectedCommand { get; }

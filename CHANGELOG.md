@@ -6,6 +6,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Storage Map (v7 §14)**: Storage now shows the largest folders under one path with their real
+  measured sizes, category and share of the drive. Drill into a folder, go back up (blocked at the
+  drive root), filter by name, or open a folder in Explorer. The map is read-only, measures on
+  demand, and reports an honest empty or failure state instead of a placeholder size. Eight focused
+  tests cover ordering, drill-down, the drive-root guard, filtering, no-match, empty, failure and the
+  Explorer hand-off.
 - **First-run onboarding (v7 §16.2)**: a one-page, skippable welcome flow covers theme, coexistence
   with Microsoft PC Manager, floating-toolbar opt-in, scan-only cleanup schedule choice and a
   privacy summary. Finish applies the draft settings, toolbar visibility and theme; Skip or closing
