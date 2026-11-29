@@ -765,3 +765,22 @@ acceptance remains open. Focus mode and Undo Center remain separate §16 items.
 **v7 §14 Storage Map acceptance:** the map exists with top-N, drill-down, search, Open in Explorer and
 honest empty/error states. Growth watch, low-space forecast, drive-health polish and DISM analyse
 remain separate §14 items.
+
+## 2026-11-29 — v7 §16.3 Quiet/Focus mode
+
+| Step | Evidence | Result |
+|---|---|---|
+| Settings | `AppSettings.QuietMode` (`QuietModeSettings`): enabled, start/end HH:mm, full-screen preference | persisted in `settings.json`; no registry or task write |
+| Window logic | `QuietModeCalculator.IsWithinQuietHours` uses half-open edges and wraps midnight (22:00–07:00) | equal start/end and out-of-range hours are invalid, so quiet mode is inactive instead of guessing |
+| Detection | `WindowsUserNotificationStateProbe` calls `SHQueryUserNotificationState`; states 2/3/4 are busy, D3D full-screen and presentation mode | read-only; a failed query reports 0 and never throws |
+| Service | `QuietModeService.Evaluate` / `ShouldSuppressNotification` combine settings, quiet hours and the shell state | evaluated on demand; no background timer or polling |
+| Suppression | `App.TrayBoostAsync` asks the service before `ShowBalloonTip` and logs the held notification | this is the only tray notification FPM raises today |
+| UI | Settings → Quiet mode card: enable, From/To with Apply, full-screen toggle, live status and Refresh | validation errors say what to type; the status line names the trigger |
+| Tests | `QuietModeTests`: disabled, same-day edges, midnight wrap, states 2/3/4/6/0, preference off, zero-length, invalid hour, suppression, JSON round-trip | **13 focused cases; 406 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | a real full-screen app/presentation run, live tray-balloon suppression, Light/Dark and 360/560/1280 capture | not claimed; the user-owned FPM process was not closed |
+
+**v7 §16.3 acceptance:** quiet hours, full-screen/presentation quiet and notification suppression are
+implemented and tested. The separate low-disk, scan-complete, memory and cleanup-result alert
+categories do not exist yet, and there is no background scan to pause: FPM creates no Windows task
+(the cleanup schedule card is a preview).

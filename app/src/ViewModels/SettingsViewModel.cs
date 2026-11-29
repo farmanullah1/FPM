@@ -26,6 +26,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly IAppLogger _logger;
     private readonly IMaintenanceReadinessService? _readinessService;
     private readonly ISettingsTransferService _transfer;
+    private readonly IQuietModeService _quietMode;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -37,6 +38,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
         ISettingsTransferService transfer,
+        IQuietModeService quietMode,
         IMaintenanceReadinessService? readinessService = null)
     {
         _appStartup = appStartup;
@@ -46,6 +48,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _whitelist = whitelist;
         _logger = logger;
         _transfer = transfer;
+        _quietMode = quietMode;
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
@@ -61,6 +64,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         SetQuarantineMaxSizeCommand = new RelayCommand<string>(SetQuarantineMaxSize);
         RunReadinessCheckCommand = new AsyncRelayCommand(RunReadinessCheckAsync, () => !IsBusy && !IsRunningReadinessCheck);
         InitializeSettingsTransfer();
+        InitializeQuietMode();
 
         RefreshWhitelist();
     }
@@ -129,6 +133,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     public override Task LoadAsync()
     {
         RefreshWhitelist();
+        RefreshQuietModeStatus();
         return Task.CompletedTask;
     }
 

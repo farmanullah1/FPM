@@ -10,7 +10,7 @@ The plan copies in `docs/freebuff/`, `AGENT_STATE.md`, the root plan/prompt/hand
 read-only reference tree are intentionally local-only and git-ignored (D-066). This folder stays
 tracked; no status, decision, risk or evidence file depends on an ignored path.
 
-Status date: **2026-11-29**. Baseline commit: **`e33b5cb62a1aab340087261df0a4d24e2129dd3c`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding and the Storage Map (2026-11-29).
+Status date: **2026-11-29**. Baseline commit: **`e33b5cb62a1aab340087261df0a4d24e2129dd3c`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding, the Storage Map and quiet/focus mode (2026-11-29).
 
 ## 1. Documents in this folder
 

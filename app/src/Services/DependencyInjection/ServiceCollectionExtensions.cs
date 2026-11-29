@@ -125,6 +125,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IHostsBlockService, PCManager.Services.Protection.HostsBlockService>();
         services.AddSingleton<IMaintenanceReadinessService, PCManager.Services.Infrastructure.MaintenanceReadinessService>();
 
+        // v7 §16.3: quiet hours plus the shell's full-screen state, read on demand.
+        services.AddSingleton<IUserNotificationStateProbe,
+            PCManager.Services.Notifications.WindowsUserNotificationStateProbe>();
+        services.AddSingleton<IQuietModeService, PCManager.Services.Notifications.QuietModeService>();
+
         // --- Page facades -------------------------------------------------
         services.AddSingleton<IPcBoostService, PcBoostService>();
         services.AddSingleton<IProcessService, ProcessService>();

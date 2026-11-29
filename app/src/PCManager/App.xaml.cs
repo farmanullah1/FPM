@@ -477,6 +477,15 @@ public partial class App : Application
         try
         {
             var trim = await boost.OptimizeAsync();
+
+            if (_services?.GetService<IQuietModeService>() is { } quiet &&
+                quiet.ShouldSuppressNotification(DateTime.Now))
+            {
+                _services?.GetService<IAppLogger>()?.Info(
+                    "Tray boost notification held by quiet mode.");
+                return;
+            }
+
             _tray?.ShowBalloonTip(3000, AppInfo.ProductName,
                 $"{trim.WorkingSetsTrimmed} working sets trimmed. Available memory {trim.AvailableDeltaText}.",
                 System.Windows.Forms.ToolTipIcon.Info);

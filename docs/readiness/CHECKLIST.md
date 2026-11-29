@@ -61,6 +61,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | 2.29 | Storage Map card (v7 §14 / §9 item 6) | 3–5 h | Top-N folder sizes for the current root, drill-down, drive-root Up guard, case-insensitive name filter, Explorer hand-off, honest empty/error states, focused tests | ☑ 2026-11-29 — 8 focused tests, 393 total, build 0/0, lint 360, contrast OK, IconGen 113; live 360/560/1280 Light/Dark capture and a real full-drive measurement not run |
 
+| 2.30 | Quiet/Focus mode (v7 §16.3 / §9 item 7) | 2–3 h | Persisted quiet hours with wrap-around, full-screen/presentation detection through the documented shell query, notification suppression at the tray path, Settings card with validation and a live status line; focused tests | ☑ 2026-11-29 — 13 focused tests, 406 total, build 0/0, lint 360, contrast OK, IconGen 113; live full-screen run, Dark/360/560/1280 capture and the separate low-disk/scan/memory/cleanup alert categories remain open |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

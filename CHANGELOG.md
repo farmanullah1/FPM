@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Quiet/Focus mode (v7 §16.3)**: Settings gains a persisted quiet-hours window (wrap-around
+  midnight supported, HH:mm validated before it is applied) and a full-screen/presentation toggle
+  that reads the documented `SHQueryUserNotificationState` shell state on demand — no polling timer.
+  While quiet, FPM holds its tray notification instead of showing it; the card states plainly which
+  signal made it quiet, and in-app status messages still update. Thirteen focused tests cover the
+  window edges, midnight wrap, the three full-screen states, invalid and zero-length windows,
+  suppression and settings round-trip.
 - **Storage Map (v7 §14)**: Storage now shows the largest folders under one path with their real
   measured sizes, category and share of the drive. Drill into a folder, go back up (blocked at the
   drive root), filter by name, or open a folder in Explorer. The map is read-only, measures on
