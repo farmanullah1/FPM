@@ -116,7 +116,8 @@ deprioritises them in writing:
 7. Command palette completion (**done 2026-11-29**), first-run onboarding (**done 2026-11-29**),
    quiet/focus mode (**done 2026-11-29**; the separate low-disk, scan-complete, memory and
    cleanup-result alert categories remain), boot-time tracking (**done 2026-11-29**, §16.4),
-   Undo Center and maintenance readiness (§16).
+   Undo Center (**done 2026-11-29**; consolidation reuses the Storage quarantine path) and
+   maintenance readiness (§16, already implemented).
 8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;
    portable mode and scheduler `\FPM\` registration remain, §19).
 9. Performance pass with measured p50/p95 and soak test (§17).

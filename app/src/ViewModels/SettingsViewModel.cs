@@ -39,6 +39,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         TemperatureStatusViewModel temperature,
         ISettingsTransferService transfer,
         IQuietModeService quietMode,
+        UndoCenterViewModel undoCenter,
         IMaintenanceReadinessService? readinessService = null)
     {
         _appStartup = appStartup;
@@ -49,6 +50,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _logger = logger;
         _transfer = transfer;
         _quietMode = quietMode;
+        UndoCenter = undoCenter;
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
@@ -79,6 +81,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
     public RelayCommand<string> SetQuarantineRetentionCommand { get; }
     public RelayCommand<string> SetQuarantineMaxSizeCommand { get; }
     public AsyncRelayCommand RunReadinessCheckCommand { get; }
+
+    /// <summary>v7 §16.5 consolidated undo surface; the card binds to its own view model.</summary>
+    public UndoCenterViewModel UndoCenter { get; }
 
     /// <summary>T1: the same shared battery reading, including its honest unavailable state.</summary>
     public BatteryStatusViewModel Battery { get; }
@@ -130,11 +135,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
     partial void OnSelectedWhitelistEntryChanged(string? value)
         => RemoveWhitelistCommand.NotifyCanExecuteChanged();
 
-    public override Task LoadAsync()
+    public override async Task LoadAsync()
     {
         RefreshWhitelist();
         RefreshQuietModeStatus();
-        return Task.CompletedTask;
+        await UndoCenter.LoadAsync();
     }
 
     public string ProductName => AppInfo.ProductName;

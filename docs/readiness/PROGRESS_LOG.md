@@ -802,3 +802,23 @@ categories do not exist yet, and there is no background scan to pause: FPM creat
 **v7 §16.4 acceptance:** real boot durations come from Windows diagnostics, with history, last,
 average and trend labelled measured. Per-app startup impact stays unshown because Windows does not
 measure it; a live log read and the visual matrix remain open.
+
+## 2026-11-29 — v7 §16.5 Undo Center consolidation
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reuse | `UndoCenterViewModel` calls `IQuarantineService.Restore`, `IWhitelistService.GetEntries`, `ICleanupHistoryService.GetRecent`, `IRecycleBinService.GetSize` and `ICleanupReportExporter.ReportsFolder` | no cleanup, restore or whitelist logic is reimplemented; Storage keeps its working cards |
+| Quarantine | Read-only list, newest first, with each entry's name, original path, size, date and the existing Restore action | a successful restore reloads the list; a refusal keeps the file and shows the service's own message |
+| Instructions | The card states that restore refuses to overwrite and that nothing here deletes; retention stays in the Quarantine card above | undo semantics stay explicit instead of implied |
+| Protected paths | Whitelist entries listed read-only with a count and a pointer to the editing card | one place to see exclusions without a second editing surface |
+| Recycle Bin | Current size plus **Open Recycle Bin** (`explorer.exe shell:RecycleBinFolder`); the card says Windows owns the item list | no fabricated item list, no empty action |
+| Recent runs | Newest five `CleanupHistoryEntry` rows with **Open reports folder** | full history remains the append-only file |
+| UI | Settings → **Undo Center** card, placed after the Quarantine card, bound to `SettingsViewModel.UndoCenter` | refreshed on page load and by its own Refresh button |
+| Tests | `UndoCenterTests`: ordering/summaries, empty states, restore success/refusal/missing id/throw, unreadable Recycle Bin, five-run depth, both shell hand-offs, failed refresh | **10 focused cases; 426 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | a live restore of a real quarantined file, a real Recycle Bin read/Open and the Light/Dark 360/560/1280 capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §16.5 acceptance:** quarantine contents and restore, restore instructions, protected paths, the
+Recycle Bin size/open path and recent cleanup runs now sit on one card that reuses the existing
+services. Individual Recycle Bin items are not journaled by FPM (Windows owns them), and the live
+restore/visual checks remain open.

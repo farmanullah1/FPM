@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Undo Center (v7 §16.5)**: Settings now has one card that gathers what FPM can give back — the
+  quarantined files with their existing per-file Restore, the protected paths scans skip, the real
+  Recycle Bin size with an Open action, and the recent cleanup runs with the reports folder. It calls
+  the same quarantine, whitelist, history and recycle-bin services the Storage page already uses, so
+  nothing is reimplemented, and it explicitly says Windows owns the Recycle Bin item list. Ten focused
+  tests cover refresh, empty states, restore success/refusal/missing id/throwing service, unreadable
+  Recycle Bin, history depth and both shell hand-offs.
 - **Boot-time tracking (v7 §16.4)**: the Apps page now shows the real boot durations Windows
   records in its diagnostics log (event ID 100), newest first, with the last boot, the average over
   the recent samples and a slower/faster comparison against earlier boots. The read is read-only;

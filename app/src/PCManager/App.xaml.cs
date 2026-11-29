@@ -102,6 +102,7 @@ public partial class App : Application
         collection.AddSingleton<AppsViewModel>();
         collection.AddSingleton<ToolboxViewModel>();
         collection.AddSingleton<MemoryViewModel>();
+        collection.AddSingleton<UndoCenterViewModel>();
         collection.AddSingleton<SettingsViewModel>();
 
         collection.AddSingleton<MainViewModel>();
