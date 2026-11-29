@@ -41,6 +41,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         ISettingsTransferService transfer,
         IQuietModeService quietMode,
         IPortableModeService portable,
+        IAppDiagnosticsService diagnostics,
         UndoCenterViewModel undoCenter,
         IMaintenanceReadinessService? readinessService = null)
     {
@@ -53,6 +54,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _transfer = transfer;
         _quietMode = quietMode;
         _portable = portable;
+        _diagnostics = diagnostics;
         UndoCenter = undoCenter;
         Battery = battery;
         Temperature = temperature;
@@ -142,6 +144,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     {
         RefreshWhitelist();
         RefreshQuietModeStatus();
+        SampleDiagnostics();
         await UndoCenter.LoadAsync();
     }
 

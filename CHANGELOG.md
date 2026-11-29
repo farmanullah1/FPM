@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **FPM diagnostics (v7 §17)**: Settings now shows FPM's own process counters — CPU (reported only
+  from a second sample so the first reading is not a guess), working set, private bytes, threads,
+  handles, managed heap, GC collection counts and uptime — refreshed on demand. A failing counter
+  read becomes an **Unavailable** state with the reason rather than zeros. Scan-worker queues and
+  timers are not instrumented yet and the card says so. 12 focused tests cover the CPU delta on one
+  and two cores, the too-short window, clamping, uptime scales, unavailable fields and the throwing
+  reader.
 - **Growth Watch (v7 §14)**: Storage now keeps optional local free-space snapshots (7/30/90 days or
   unlimited; pause, clear and export to a JSON file inside the data folder) and turns them into a
   low-space forecast with an explicit confidence level, plus text-only unusual-growth and used-space

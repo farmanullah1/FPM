@@ -303,6 +303,40 @@
                 </StackPanel>
             </Border>
 
+            <!-- Diagnostics (v7 §17): FPM's own process only. -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <controls:Icon3D Key="Memory" Size="24" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="FPM diagnostics" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Only this app's process is measured. Scan-worker queues and timers are not instrumented yet, so they are not shown." />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}">
+                        <Run Text="CPU: " /><Run Text="{Binding DiagnosticsCpuText}" />
+                        <Run Text=" · Working set: " /><Run Text="{Binding DiagnosticsWorkingSetText}" />
+                        <Run Text=" · Private: " /><Run Text="{Binding DiagnosticsPrivateText}" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                        <Run Text="Threads: " /><Run Text="{Binding DiagnosticsThreadsText}" />
+                        <Run Text=" · Handles: " /><Run Text="{Binding DiagnosticsHandlesText}" />
+                        <Run Text=" · Managed heap: " /><Run Text="{Binding DiagnosticsHeapText}" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                        <Run Text="Uptime: " /><Run Text="{Binding DiagnosticsUptimeText}" />
+                        <Run Text=" · Collections: " /><Run Text="{Binding DiagnosticsCollectionsText}" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding DiagnosticsSampledText}" Style="{StaticResource CaptionText}"
+                               Margin="{StaticResource Thickness.1}" />
+                    <Button Content="Refresh diagnostics" Style="{StaticResource PillButton}"
+                            HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
+                            Command="{Binding RefreshDiagnosticsCommand}"
+                            AutomationProperties.Name="Refresh FPM diagnostics" />
+                    <TextBlock Text="{Binding DiagnosticsStatusText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
             <!-- About -->
             <Border Style="{StaticResource Card}" Padding="20">
                                     <StackPanel>

@@ -123,7 +123,9 @@ deprioritises them in writing:
 8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;
    scheduler `\FPM\` registration remains), portable mode (**done 2026-11-29**, §19; the packaged
    portable zip is release-packaging work, not runtime code).
-9. Performance pass with measured p50/p95 and soak test (§17).
+9. Performance pass with measured p50/p95 and soak test (§17) — **owner-runtime**: the FPM
+   diagnostics card (own CPU/RAM/threads/handles/heap/uptime) is **done 2026-11-29**; the budgets
+   and soak need the running app on the owner's laptop.
 10. Accessibility pass (screen reader, high contrast, focus ≥ 3:1) (§18).
 
 ## 10. Working mechanics

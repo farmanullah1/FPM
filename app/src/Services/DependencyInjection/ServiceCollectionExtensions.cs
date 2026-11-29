@@ -35,6 +35,11 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IGrowthWatchService>(provider => new PCManager.Services.Storage.GrowthWatchService(
             provider.GetRequiredService<IStorageService>(),
             provider.GetRequiredService<IAppLogger>()));
+        services.AddSingleton<IProcessMetricsReader>(
+            new PCManager.Services.Diagnostics.WindowsProcessMetricsReader());
+        services.AddSingleton<IAppDiagnosticsService>(provider => new PCManager.Services.Diagnostics.AppDiagnosticsService(
+            provider.GetRequiredService<IProcessMetricsReader>(),
+            provider.GetRequiredService<IAppLogger>()));
         services.AddSingleton<ITempFileCleaner, TempFileCleaner>();
         services.AddSingleton<IBrowserCacheCleaner, BrowserCacheCleaner>();
         services.AddSingleton<IRecycleBinService, RecycleBinService>();

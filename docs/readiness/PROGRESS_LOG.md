@@ -881,3 +881,20 @@ shows no score. Live values and visual capture remain open.
 retention/pause/clear/export, text-only unusual-growth alerts, a confidence-labelled low-space forecast
 only with enough data, and per-volume thresholds/budgets. No Growth Watch sub-item is deferred; only
 the runtime evidence above is open.
+
+## 2026-11-29 — v7 §17 FPM diagnostics card
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reader | `WindowsProcessMetricsReader` uses `Process.GetCurrentProcess()` + `GC` counters — no WMI, no elevation | one cheap read on demand; nothing at launch beyond the page load sample |
+| CPU | `DiagnosticsCalculator` needs two samples ≥ 20 ms apart and divides the CPU-time delta by wall time × processor count | first sample says "Waiting for a second sample"; a short window says "Waiting for a longer window"; clamped 0–100 |
+| Metrics | working set, private bytes, threads, handles, managed heap, Gen0/1/2 collections, uptime, sample time | formatted with the shared `ByteFormatter`; uptime by scale |
+| Failure | reader throws → `DiagnosticsReport.Unavailable(reason)`, every field reads "Unavailable", error logged | no zeroed or invented counters |
+| UI | Settings → **FPM diagnostics** card: counters, sampled line, Refresh, status | states that scan-worker queues/timers are not instrumented yet |
+| Scope | v7 §17 also budgets p50/p95 startup, idle tray RAM, 60 fps during scans and a 1-hour soak | **deferred**: those need the owner's laptop and a running build; not claimed |
+| Tests | `DiagnosticsTests`: first sample, 1-core 50%, 2-core 25%, short window, clamp at 100, uptime scales, future start time, unavailable factory, service first/second sample, throwing reader | **12 focused cases; 500 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live sample on this PC (real CPU/RAM numbers), p50/p95 budgets, the 1-hour soak, and the Light/Dark 360/560/1280 capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §17 acceptance:** the diagnostics surface required by §17 exists and reports only what it can
+measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded as such.
