@@ -306,6 +306,13 @@
                             </ListBox.ItemContainerStyle>
                         </ListBox>
 
+                        <TextBlock Text="No command matches this search."
+                                   Style="{StaticResource CaptionText}"
+                                   TextAlignment="Center"
+                                   Margin="{StaticResource Thickness.2}"
+                                   Visibility="{Binding HasCommandPaletteResults, Converter={StaticResource InverseBoolToVisibility}}"
+                                   AutomationProperties.Name="No command matches this search" />
+
                         <TextBlock Text="&#x2191; &#x2193; to move  ·  Enter to run  ·  Esc to close"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
                                    Margin="2,8,0,0" />

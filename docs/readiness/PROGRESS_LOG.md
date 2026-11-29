@@ -701,3 +701,18 @@ state; the remaining U11 table and live visual verification stay open.
 **v7 §19 settings export/import acceptance:** complete for the non-secret, headless-testable
 preference set and its Settings wiring. Runtime dialog/visual capture remains open. Portable mode and
 the cleanup scheduler are still separate v7 §19 items.
+
+## 2026-11-29 — v7 §16 command palette completion
+
+| Step | Evidence | Result |
+|---|---|---|
+| Missing destinations | Palette now exposes Android packages, whitelist folder, export/import settings, quarantine/reports/log folders, protection refresh, speed test and memory relief | actions call the same page commands as their visible controls |
+| Search | `MainViewModel.FilterPalette` is case-insensitive and ranks title-prefix → title-substring → category-prefix → category-substring | empty/unknown queries return no fabricated entries |
+| Empty state | Palette shows an automation-named “No command matches” message when `HasCommandPaletteResults` is false | keyboard hint remains visible |
+| Tests | `CommandPaletteTests`: empty query, title/category matching, ranking and no-match | **4 focused cases; 368 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live Ctrl+K keyboard focus/selection and visual capture at 360/560/1280 | not claimed; user-owned `FPM.exe --toolbar-only` was not closed |
+
+**v7 §16 command palette acceptance:** complete for the implemented page/action destinations,
+ranked search and empty state. Live keyboard/visual acceptance remains open. Onboarding, focus mode,
+Undo Center and maintenance readiness are separate §16 items.

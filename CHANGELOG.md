@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Command palette completion (v7 §16)**: Ctrl+K now reaches Android packages, whitelist,
+  quarantine/reports/log folders, settings export/import, protection refresh, the speed test and
+  memory relief. Search is case-insensitive and ranks title matches ahead of category matches; an
+  empty state replaces a blank list. Four focused tests cover filtering, ranking and no-match.
 - **Settings export/import (v7 §19)**: a versioned, allow-listed JSON file moves non-secret
   preferences between copies of FPM. Invalid or future-version files are rejected before any
   setting changes; startup registration, protected paths, window geometry, adb paths and Android

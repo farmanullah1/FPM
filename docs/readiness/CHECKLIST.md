@@ -55,6 +55,7 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 | 2.23 | T3 toolbox layout | 3–5 h | Layout editor/persistence, toolbar and optional Home wiring, reset/export/import | ☐ PARTIAL 2026-11-28 — typed 9-entry layout, editor, enablement, move/reset/export/import, 354 tests; live reorder/toolbar-only/Home not verified |
 | 2.24 | T4 Memory icon/polish | 2–3 h | Icon surfaces plus gauge count/progress and process stagger, no RAM-rule change | ☐ PARTIAL 2026-11-28 — real progress/row stagger wired; live gauge/process/icon matrix not captured |
 | 2.25 | Settings export/import (v7 §9) | 2–3 h | Versioned allow-listed JSON, validate-before-apply, Settings UI and focused tests; no secrets or machine-specific paths | ☑ 2026-11-29 — 8 focused tests, 364 total, build 0/0, lint 360, contrast OK, IconGen 113; live dialogs/visual review not captured |
+| 2.26 | Command palette completion (v7 §9) | 2–3 h | Missing Android/whitelist/quarantine/reports/settings-transfer/action destinations, ranked search and empty state; focused tests | ☑ 2026-11-29 — 4 focused tests, 368 total, build 0/0, lint 360, contrast OK, IconGen 113; live Ctrl+K keyboard/visual capture not run |
 
 ## Waves (details in `PHASE2_PLAN.md`)
 

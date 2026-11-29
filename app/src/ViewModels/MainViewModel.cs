@@ -123,19 +123,60 @@ public sealed partial class MainViewModel : ObservableObject
         entry.Action.Invoke();
     }
 
+    public bool HasCommandPaletteResults => FilteredCommands.Count > 0;
+
     private void FilterCommands()
     {
         FilteredCommands.Clear();
-        string q = CommandPaletteQuery.Trim();
-        var matches = string.IsNullOrWhiteSpace(q)
-            ? _allCommands
-            : _allCommands.Where(c => c.Title.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                                      c.Category.Contains(q, StringComparison.OrdinalIgnoreCase));
-
-        foreach (CommandPaletteEntry item in matches)
+        foreach (CommandPaletteEntry item in FilterPalette(_allCommands, CommandPaletteQuery))
         {
             FilteredCommands.Add(item);
         }
+
+        OnPropertyChanged(nameof(HasCommandPaletteResults));
+    }
+
+    /// <summary>
+    /// Search is case-insensitive and stable. A title prefix wins over a title substring, which
+    /// wins over a category match, so "mem" finds Memory before a category-only result.
+    /// </summary>
+    public static IReadOnlyList<CommandPaletteEntry> FilterPalette(
+        IEnumerable<CommandPaletteEntry> entries,
+        string? query)
+    {
+        string text = query?.Trim() ?? string.Empty;
+        if (text.Length == 0)
+        {
+            return entries.ToArray();
+        }
+
+        return entries
+            .Select(entry => (Entry: entry, Rank: Rank(entry, text)))
+            .Where(match => match.Rank >= 0)
+            .OrderBy(match => match.Rank)
+            .Select(match => match.Entry)
+            .ToArray();
+    }
+
+    private static int Rank(CommandPaletteEntry entry, string query)
+    {
+        if (entry.Title.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return 0;
+        }
+        if (entry.Title.Contains(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return 1;
+        }
+        if (entry.Category.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return 2;
+        }
+        if (entry.Category.Contains(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return 3;
+        }
+        return -1;
     }
 
     private void BuildCommandPalette()
@@ -170,6 +211,16 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Refresh memory diagnostics", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Run readiness check", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.RunReadinessCheckCommand)));
         _allCommands.Add(new CommandPaletteEntry("Review selected Windows debloat tweaks", "Action", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ReviewCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Open Android package manager", "Navigation", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ShowAndroidCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Open whitelist folder", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.OpenWhitelistFolderCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Export settings", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.ExportSettingsCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Import settings", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.ImportSettingsCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Open quarantine folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.OpenQuarantineFolderCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Open cleanup reports folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.OpenReportsCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Open cleanup log folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.OpenCleanupLogCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Refresh protection status", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RefreshCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Run download speed test", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RunSpeedTestCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Relieve selected memory apps", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RelieveSelectedCommand)));
 
         FilterCommands();
     }
