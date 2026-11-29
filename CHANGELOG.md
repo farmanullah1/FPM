@@ -25,6 +25,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   validation, round-trip and file path.
 
 ### Changed
+- **CI actions bump (Dependabot #2)**: `actions/checkout` is pinned at v7 in every job. The merged
+  Dependabot PR lost the bump during the line-ending normalization merge and carried a stale-base
+  downgrade of `actions/setup-dotnet` from v6 back to v4, so only the checkout bump is applied and
+  setup-dotnet stays on v6.
 - **Existing-feature sweep U11 (partial)**: startup entries now have an All/Enabled/Disabled filter
   backed by the real startup state, with two focused tests. Build/tests/lint/contrast/IconGen are
   green; live visual verification remains open.
