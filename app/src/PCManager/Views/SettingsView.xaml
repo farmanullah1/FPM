@@ -223,6 +223,27 @@
                 </StackPanel>
             </Border>
 
+            <!-- Portable settings -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <controls:Icon3D Key="Settings" Size="24" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="Settings file" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Move non-secret preferences between copies of FPM. Startup registration, protected paths, window positions, adb paths and Android safety acknowledgement are not included." />
+                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
+                        <Button Content="Export settings" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ExportSettingsCommand}"
+                                AutomationProperties.Name="Export settings file" />
+                        <Button Content="Import settings" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.2}"
+                                Command="{Binding ImportSettingsCommand}"
+                                AutomationProperties.Name="Import settings file" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
             <!-- About -->
             <Border Style="{StaticResource Card}" Padding="20">
                                     <StackPanel>

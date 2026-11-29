@@ -5,6 +5,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Settings export/import (v7 §19)**: a versioned, allow-listed JSON file moves non-secret
+  preferences between copies of FPM. Invalid or future-version files are rejected before any
+  setting changes; startup registration, protected paths, window geometry, adb paths and Android
+  safety acknowledgement are intentionally excluded. Eight focused tests cover the format,
+  validation, round-trip and file path.
+
 ### Changed
 - **Existing-feature sweep U11 (partial)**: startup entries now have an All/Enabled/Disabled filter
   backed by the real startup state, with two focused tests. Build/tests/lint/contrast/IconGen are

@@ -28,6 +28,7 @@ public static class ServiceCollectionExtensions
         // --- Isolated single-purpose services -----------------------------
         services.AddSingleton<IAppLogger, AppLogger>();
         services.AddSingleton<ISettingsService, SettingsService>();
+        services.AddSingleton<ISettingsTransferService, SettingsTransferService>();
         services.AddSingleton<IAppStartupService, AppStartupService>();
         services.AddSingleton<ITempFileCleaner, TempFileCleaner>();
         services.AddSingleton<IBrowserCacheCleaner, BrowserCacheCleaner>();

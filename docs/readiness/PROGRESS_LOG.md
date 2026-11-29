@@ -684,3 +684,20 @@ Next card: **W1** (FpmWindow base chrome) after the approved wave order resumes.
 
 **U11 acceptance status:** partial. Startup filtering is implemented and unit-tested against real
 state; the remaining U11 table and live visual verification stay open.
+
+## 2026-11-29 — v7 §19 settings export/import
+
+| Step | Evidence | Result |
+|---|---|---|
+| Format | `SettingsExportDocument` version 1 JSON with a fixed allow-list | theme, Smart Boost, splash/tray/motion, desktop-follow, quarantine, temperature unit, usage tracking and Android uninstall mode |
+| Exclusions | The DTO has no fields for startup registration, whitelist paths, window/toolbar geometry, adb path, speed-test URL or Android safety acknowledgement | no machine-specific or safety state is portable |
+| Validation | `TryParse` rejects malformed JSON, unknown future versions, invalid enums and out-of-range threshold/quarantine values before mutating settings | failed imports leave `AppSettings` and `SaveCount` unchanged |
+| Service | `SettingsTransferService.Export/Import/ExportToFile/ImportFromFile` owns serialization, file IO and the single save | save occurs only after a successful validation/apply |
+| UI | Settings → **Settings file** card with automation-named Export/Import commands and a file picker | import re-applies theme and temperature units, then refreshes bound settings |
+| Tests | `SettingsTransferTests`: allow-list/exclusion, round-trip, invalid version/range, malformed JSON and file round-trip | **8 focused cases; 364 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, XAML lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live Save/Open dialog interaction and visual review of the new card at 360/560/1280 / Light+Dark | not claimed; the user-owned `FPM.exe --toolbar-only` process was not closed |
+
+**v7 §19 settings export/import acceptance:** complete for the non-secret, headless-testable
+preference set and its Settings wiring. Runtime dialog/visual capture remains open. Portable mode and
+the cleanup scheduler are still separate v7 §19 items.

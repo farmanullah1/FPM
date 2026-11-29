@@ -6,6 +6,7 @@ using PCManager.Core;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Settings;
 
 namespace PCManager.ViewModels;
 
@@ -24,6 +25,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly IWhitelistService _whitelist;
     private readonly IAppLogger _logger;
     private readonly IMaintenanceReadinessService? _readinessService;
+    private readonly ISettingsTransferService _transfer;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -34,6 +36,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         IAppLogger logger,
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
+        ISettingsTransferService transfer,
         IMaintenanceReadinessService? readinessService = null)
     {
         _appStartup = appStartup;
@@ -42,6 +45,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _launcher = launcher;
         _whitelist = whitelist;
         _logger = logger;
+        _transfer = transfer;
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
@@ -56,6 +60,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         SetQuarantineRetentionCommand = new RelayCommand<string>(SetQuarantineRetention);
         SetQuarantineMaxSizeCommand = new RelayCommand<string>(SetQuarantineMaxSize);
         RunReadinessCheckCommand = new AsyncRelayCommand(RunReadinessCheckAsync, () => !IsBusy && !IsRunningReadinessCheck);
+        InitializeSettingsTransfer();
 
         RefreshWhitelist();
     }
