@@ -14,8 +14,21 @@ namespace PCManager.Services.Startup;
 /// </summary>
 public sealed class AppStartupService : IAppStartupService
 {
+    private readonly IPortableModeService _portable;
+
+    public AppStartupService(IPortableModeService portable)
+    {
+        _portable = portable;
+    }
+
     public bool IsEnabled()
     {
+        // v7 §19: portable mode must not own a Run value, so it never reads one as its own state.
+        if (!_portable.AllowsStartupRegistration)
+        {
+            return false;
+        }
+
         try
         {
             using RegistryKey? key = Registry.CurrentUser.OpenSubKey(AppInfo.RunKeyPath, writable: false);
@@ -31,6 +44,11 @@ public sealed class AppStartupService : IAppStartupService
 
     public OperationResult SetEnabled(bool enabled, bool toolbarOnly)
     {
+        if (!_portable.AllowsStartupRegistration)
+        {
+            return OperationResult.Fail(_portable.StartupBlockedReason);
+        }
+
         try
         {
             using RegistryKey key = Registry.CurrentUser.CreateSubKey(AppInfo.RunKeyPath, writable: true);

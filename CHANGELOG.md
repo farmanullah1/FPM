@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Portable mode (v7 §19)**: a `portable.flag` next to `FPM.exe` or a `--portable` switch makes
+  the run keep its settings, logs, quarantine and caches under `.\Data` beside the executable, and
+  the Start-with-Windows toggle is disabled with a tooltip because portable mode leaves the
+  registry alone (the service refuses a Run value even if asked directly). An unwritable `.\Data`
+  falls back to the per-user folder and says so in Settings; existing data is never moved or
+  deleted. Ten focused tests cover the flag, the argument (case-insensitive), the fallback, invalid
+  paths, the write probe, the service contract and the startup refusal.
 - **Undo Center (v7 §16.5)**: Settings now has one card that gathers what FPM can give back — the
   quarantined files with their existing per-file Restore, the protected paths scans skip, the real
   Recycle Bin size with an Open action, and the recent cleanup runs with the reports folder. It calls

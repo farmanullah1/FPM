@@ -119,7 +119,8 @@ deprioritises them in writing:
    Undo Center (**done 2026-11-29**; consolidation reuses the Storage quarantine path) and
    maintenance readiness (§16, already implemented).
 8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;
-   portable mode and scheduler `\FPM\` registration remain, §19).
+   scheduler `\FPM\` registration remains), portable mode (**done 2026-11-29**, §19; the packaged
+   portable zip is release-packaging work, not runtime code).
 9. Performance pass with measured p50/p95 and soak test (§17).
 10. Accessibility pass (screen reader, high contrast, focus ≥ 3:1) (§18).
 

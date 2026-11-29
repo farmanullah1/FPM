@@ -66,6 +66,7 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 | 2.31 | Boot-time tracking (v7 §16.4 / §9 item 7) | 2–3 h | Read Windows diagnostics event 100 read-only, newest-first history, last/average/trend labelled measured, honest none/unavailable states, Apps card with refresh; focused tests | ☑ 2026-11-29 — 10 focused tests, 416 total, build 0/0, lint 360, contrast OK, IconGen 113; a live event-log read on this PC and the Dark/360/560/1280 capture remain unverified |
 
 | 2.32 | Undo Center consolidation (v7 §16.5) | 3–4 h | One surface for quarantine contents with restore, restore instructions, protected paths, Recycle Bin size with open action and recent cleanup runs; reuses existing services, honest empty/error states; focused tests | ☑ 2026-11-29 — 10 focused tests, 426 total, build 0/0, lint 360, contrast OK, IconGen 113; live restore of a real quarantined file, a real Recycle Bin read and the Dark/360/560/1280 capture remain unverified |
+| 2.33 | Portable mode (v7 §19) | 4–6 h | `portable.flag` or `--portable` selects `.\Data` as the data root before DI, an unwritable folder falls back with the reason stated, the startup Run-value toggle is disabled with a tooltip and refused in the service, Settings shows the mode and root; nothing is moved or deleted; focused tests | ☑ 2026-11-29 — 10 focused tests, 436 total, build 0/0, lint 360, contrast OK, IconGen 113; a real portable-flag run and the packaged portable zip (R3/R4 release packaging) remain unverified |
 
 ## Waves (details in `PHASE2_PLAN.md`)
 

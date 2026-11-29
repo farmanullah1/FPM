@@ -40,10 +40,22 @@ public static class AppInfo
     /// <summary>Build number mirrored in the UI.</summary>
     public const string Version = "3.23.3";
 
-    /// <summary>%LOCALAPPDATA%\FPM — settings, logs and caches.</summary>
-    public static string DataFolder => Path.Combine(
+    /// <summary>%LOCALAPPDATA%\FPM — settings, logs and caches unless portable mode chose another root.</summary>
+    public static string DataFolder => _dataFolderOverride ?? DefaultDataFolder;
+
+    /// <summary>The installed per-user data folder; portable mode never rewrites this value.</summary>
+    public static string DefaultDataFolder => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         DataFolderName);
+
+    /// <summary>
+    /// Applied once at startup (v7 §19) so services built afterwards resolve their files under the
+    /// chosen root. Passing null restores the installed path, which tests and tooling rely on.
+    /// </summary>
+    public static void UseDataFolder(string? root)
+        => _dataFolderOverride = string.IsNullOrWhiteSpace(root) ? null : root;
+
+    private static string? _dataFolderOverride;
 
     /// <summary>%LOCALAPPDATA%\FPM\settings.json</summary>
     public static string SettingsFile => Path.Combine(DataFolder, "settings.json");

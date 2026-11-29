@@ -27,6 +27,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly IMaintenanceReadinessService? _readinessService;
     private readonly ISettingsTransferService _transfer;
     private readonly IQuietModeService _quietMode;
+    private readonly IPortableModeService _portable;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -39,6 +40,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         TemperatureStatusViewModel temperature,
         ISettingsTransferService transfer,
         IQuietModeService quietMode,
+        IPortableModeService portable,
         UndoCenterViewModel undoCenter,
         IMaintenanceReadinessService? readinessService = null)
     {
@@ -50,6 +52,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _logger = logger;
         _transfer = transfer;
         _quietMode = quietMode;
+        _portable = portable;
         UndoCenter = undoCenter;
         Battery = battery;
         Temperature = temperature;
@@ -145,6 +148,16 @@ public sealed partial class SettingsViewModel : ViewModelBase
     public string ProductName => AppInfo.ProductName;
     public string VersionText => $"Version {AppInfo.Version}";
     public string DataFolderPath => AppInfo.DataFolder;
+
+    /// <summary>v7 §19: which root this run writes to, and why it is the portable one or not.</summary>
+    public string PortableModeText => _portable.Status.ModeText;
+
+    public string PortableModeDetail => _portable.Status.Reason;
+
+    /// <summary>Portable mode leaves the registry alone, so the Run-value toggle is unavailable.</summary>
+    public bool IsStartupEditable => _portable.AllowsStartupRegistration;
+
+    public string StartupBlockedNote => _portable.StartupBlockedReason;
     public string LogFilePath => Path.Combine(AppInfo.LogFolder, $"app-{DateTime.Now:yyyyMMdd}.log");
     public string RunValueText => $@"HKCU\{AppInfo.RunKeyPath} → {AppInfo.RunValueName}";
 

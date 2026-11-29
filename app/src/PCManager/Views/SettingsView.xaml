@@ -38,6 +38,8 @@
                     </StackPanel>
                     <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="Start with Windows"
                               VerticalAlignment="Center"
+                              IsEnabled="{Binding IsStartupEditable}"
+                              ToolTip="{Binding StartupBlockedNote}"
                               IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
                 </Grid>
             </Border>
@@ -285,6 +287,10 @@
                     </StackPanel>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="Move non-secret preferences between copies of FPM. Startup registration, protected paths, window positions, adb paths and Android safety acknowledgement are not included." />
+                    <TextBlock Text="{Binding PortableModeText}" FontWeight="SemiBold"
+                               Margin="{StaticResource Thickness.2}" />
+                    <TextBlock Text="{Binding PortableModeDetail}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
                         <Button Content="Export settings" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ExportSettingsCommand}"

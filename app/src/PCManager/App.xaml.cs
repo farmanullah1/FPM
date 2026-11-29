@@ -54,6 +54,14 @@ public partial class App : Application
         // Own taskbar group / notification identity.
         AppIdentity.ApplyAppUserModelId(AppInfo.AppUserModelId);
 
+        // v7 §19: portable.flag or --portable puts every write under .\Data; nothing is moved or deleted.
+        PortableModeStatus portableMode = PortableModeResolver.Resolve(
+            AppContext.BaseDirectory,
+            AppInfo.DefaultDataFolder,
+            e.Args,
+            PortableModeResolver.ProbeWritable);
+        AppInfo.UseDataFolder(portableMode.DataRoot);
+
         if (!TryAcquireSingleInstance())
         {
             // Another FPM owns the mutex (full UI or toolbar-only). Ask it to show itself, then leave;
@@ -71,6 +79,9 @@ public partial class App : Application
         var collection = new ServiceCollection();
 
         collection.AddPCManagerServices();
+
+        // The data root was already applied above; services read the decision from here.
+        collection.AddSingleton(portableMode);
 
         // WPF-only services.
         collection.AddSingleton<IThemeService, ThemeService>();

@@ -822,3 +822,22 @@ measure it; a live log read and the visual matrix remain open.
 Recycle Bin size/open path and recent cleanup runs now sit on one card that reuses the existing
 services. Individual Recycle Bin items are not journaled by FPM (Windows owns them), and the live
 restore/visual checks remain open.
+
+## 2026-11-29 — v7 §19 portable mode
+
+| Step | Evidence | Result |
+|---|---|---|
+| Flag | `PortableModeResolver.Resolve(AppContext.BaseDirectory, AppInfo.DefaultDataFolder, e.Args, ProbeWritable)` runs in `App.OnStartup` before the container is built | `portable.flag` next to the exe or `--portable` (case-insensitive) selects `<exe>\Data`; the decision is recorded with its source |
+| Data root | `AppInfo.UseDataFolder(decision.DataRoot)` then every service resolves through `AppInfo.DataFolder` | settings, logs, whitelist, quarantine, history and reports all follow the portable root; nothing is moved, copied or deleted |
+| Fallback | `.\Data` probed by creating and deleting a temporary file | an unwritable folder keeps the per-user root and states the reason in Settings instead of half-working |
+| Registry | `AppStartupService` refuses `IsEnabled()`/`SetEnabled` when `IPortableModeService.AllowsStartupRegistration` is false; Settings disables the toggle with that reason as its tooltip | portable runs write no Run value; no scheduled task exists to disable (scheduler registration is still unimplemented) |
+| Invalid input | null/blank application folder, invalid path, missing probe write permission | each returns the installed root with an explicit reason, never an exception |
+| Visibility | Settings → **Settings file** card shows `PortableModeText`/`PortableModeDetail` (mode, root, reason) | the user can see which root this run uses rather than inferring it |
+| Tests | `PortableModeTests`: no flag, flag file, both argument spellings, unwritable fallback, missing/invalid app folder, probe true/false, service contract, startup refusal | **10 focused cases; 436 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | a real `portable.flag` run with settings written under `.\Data`, the packaged `FPM-portable` zip (release packaging, R3/R4), and the Light/Dark 360/560/1280 capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §19 acceptance:** runtime portable mode is complete for the flag, data root, fallback and
+registry prohibition, with nothing moved or deleted. The portable zip itself (packaging
+`portable.flag` into a release artifact) and the scheduler `\FPM\` registration remain release/scheduler
+work outside this card.
