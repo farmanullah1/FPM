@@ -716,3 +716,18 @@ the cleanup scheduler are still separate v7 §19 items.
 **v7 §16 command palette acceptance:** complete for the implemented page/action destinations,
 ranked search and empty state. Live keyboard/visual acceptance remains open. Onboarding, focus mode,
 Undo Center and maintenance readiness are separate §16 items.
+
+## 2026-11-29 — v7 §16.15 cleanup schedule preview
+
+| Step | Evidence | Result |
+|---|---|---|
+| Schedule model | `CleanupScheduleSettings` persists cadence, local time, weekly/monthly day, scan-only, skip-next, pause and last-run | Stored inside existing `settings.json`; no new file or service |
+| Next-run logic | `CleanupScheduleCalculator` handles off/invalid, daily roll-over, weekly roll-over, short-month clamping, pause and skip-next | pure local-time calculation; no Windows API or task write |
+| UI wiring | Storage card binds cadence/time/day controls, scan-only, pause 1 hour/day, resume, skip next, run scan now, next/last-run text | **Run scan now** calls the existing read-only Cleanup Center scan; it never approves cleanup |
+| Tests | `CleanupScheduleTests`: off, invalid time, daily/weekly/monthly, short month, pause, skip-next, JSON round-trip, HH:mm parsing | **13 focused cases; 381 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live Storage card at 360/560/1280 and task-scheduler registration | live capture not claimed; **scheduler `\FPM\` remains open** and no Windows task was created |
+
+**v7 §16.15 acceptance:** the preview is complete for next run, categories, scan-only scope and
+Pause Until / Skip Next / Run Scan Now. It is deliberately preview-only; registering the actual
+`\FPM\` scheduled task remains separate work.

@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Cleanup schedule preview (v7 §16.15)**: Storage now persists a local cleanup cadence, time,
+  weekly/monthly day, scan-only scope, pause and skip-next state, and calculates the next preview
+  run. Pause/Resume, Skip next and Run scan now are wired; Run scan now uses the existing read-only
+  Cleanup Center scan. No Windows task is created and scheduler registration remains open.
 - **Command palette completion (v7 §16)**: Ctrl+K now reaches Android packages, whitelist,
   quarantine/reports/log folders, settings export/import, protection refresh, the speed test and
   memory relief. Search is case-insensitive and ranks title matches ahead of category matches; an

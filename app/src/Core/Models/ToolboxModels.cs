@@ -150,6 +150,9 @@ public sealed class AppSettings
 
     /// <summary>A4: Android debloat safety warning was acknowledged.</summary>
     public bool AndroidSafetyAcknowledged { get; set; }
+
+    /// <summary>v7 §16.15: local cleanup schedule preview; never creates a Windows task.</summary>
+    public CleanupScheduleSettings CleanupSchedule { get; set; } = new();
 }
 
 public enum ThemeOption

@@ -285,6 +285,89 @@
                 </StackPanel>
             </Border>
 
+            <!-- Cleanup schedule preview (v7 §16.15): local calculation only; no Windows task is created. -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <controls:Icon3D Key="Schedule" Size="22" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="Cleanup schedule preview" FontSize="14" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CleanupScheduleSummary}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding CleanupScheduleNextRunText}" FontWeight="SemiBold"
+                               Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="{Binding CleanupSchedulePausedText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding CleanupScheduleLastRunText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding CleanupScheduleCategoriesText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Preview only. FPM does not create or edit a Windows task from this card; a scheduled run is always scan-only and never approves cleanup." />
+
+                    <Grid Margin="{StaticResource Thickness.3}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Cadence" Style="{StaticResource SectionTitle}" />
+                            <ComboBox ItemsSource="{Binding CleanupScheduleCadences}"
+                                      SelectedItem="{Binding CleanupScheduleCadence, Mode=TwoWay}"
+                                      MinWidth="120" AutomationProperties.Name="Cleanup schedule cadence" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
+                            <TextBlock Text="Time (HH:mm)" Style="{StaticResource SectionTitle}" />
+                            <TextBox Text="{Binding CleanupScheduleTimeText, UpdateSourceTrigger=PropertyChanged}"
+                                     MinWidth="80" AutomationProperties.Name="Cleanup schedule time" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="Apply time" Style="{StaticResource PillButton}"
+                                VerticalAlignment="Bottom" Command="{Binding ApplyCleanupScheduleTimeCommand}" />
+                    </Grid>
+
+                    <StackPanel Margin="{StaticResource Thickness.2}"
+                                Visibility="{Binding IsCleanupScheduleWeekly, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Day of week" Style="{StaticResource SectionTitle}" />
+                        <ComboBox ItemsSource="{Binding CleanupScheduleWeekDays}"
+                                  SelectedItem="{Binding CleanupScheduleWeeklyDay, Mode=TwoWay}"
+                                  MinWidth="140" AutomationProperties.Name="Cleanup schedule weekday" />
+                    </StackPanel>
+
+                    <StackPanel Margin="{StaticResource Thickness.2}"
+                                Visibility="{Binding IsCleanupScheduleMonthly, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="Day of month" Style="{StaticResource SectionTitle}" />
+                        <ComboBox ItemsSource="{Binding CleanupScheduleMonthDays}"
+                                  SelectedItem="{Binding CleanupScheduleMonthlyDay, Mode=TwoWay}"
+                                  MinWidth="80" AutomationProperties.Name="Cleanup schedule month day" />
+                    </StackPanel>
+
+                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Scan only (never clean automatically)"
+                              Margin="{StaticResource Thickness.2}"
+                              IsChecked="{Binding CleanupScheduleScanOnly, Mode=TwoWay}"
+                              AutomationProperties.Name="Cleanup schedule scan only" />
+
+                    <WrapPanel Margin="{StaticResource Thickness.2}">
+                        <Button Content="Pause 1 hour" Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
+                                CommandParameter="1" />
+                        <Button Content="Pause 1 day" Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
+                                CommandParameter="24" />
+                        <Button Content="Resume" Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding ResumeCleanupScheduleCommand}" />
+                        <Button Content="Skip next run" Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding SkipNextCleanupRunCommand}" />
+                        <Button Content="Run scan now" Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding RunScheduledScanNowCommand}" />
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding CleanupScheduleStatusText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                </StackPanel>
+            </Border>
+
             <!-- Quarantine -->
             <Border Style="{StaticResource Card}" Padding="12" Margin="0,10,0,0">
                 <StackPanel>

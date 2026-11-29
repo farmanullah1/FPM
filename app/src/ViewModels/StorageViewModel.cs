@@ -142,6 +142,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         OpenQuarantineFolderCommand = new RelayCommand(OpenQuarantineFolder);
         AnalyzeDismCommand = new AsyncRelayCommand(AnalyzeDismAsync, () => !IsBusy && !IsAnalyzingDism);
         ScanDownloadsCommand = new AsyncRelayCommand(ScanDownloadsAsync, () => !IsBusy);
+        InitializeCleanupSchedule();
 
         _scanPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         _largeFileThresholdBytes = Math.Max(10L * 1024 * 1024, settings.Current.LargeFileThresholdBytes);
@@ -306,6 +307,7 @@ public sealed partial class StorageViewModel : ViewModelBase
     {
         RefreshHistory();
         RefreshQuarantine();
+        RefreshCleanupSchedule();
         await RefreshDriveAsync();
         await ScanCleanupCoreAsync();
 
@@ -327,6 +329,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         RecycleDuplicateExtrasCommand.NotifyCanExecuteChanged();
         AnalyzeDismCommand.NotifyCanExecuteChanged();
         ScanDownloadsCommand.NotifyCanExecuteChanged();
+        RunScheduledScanNowCommand.NotifyCanExecuteChanged();
     }
 
     private async Task RefreshDriveAsync()

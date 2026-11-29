@@ -13,8 +13,9 @@ Remaining acceptance is runtime evidence: U7–U11/T3–T4 live captures, the R3
 and the R5 screenshot matrix. A user-owned
 `FPM.exe --toolbar-only` process was running during the 2026-11-29 check, so those live gates were
 not forced. The unblocked code work continues in the U11 sweep (startup filter added 2026-11-29).
-The v7-only backlog in §9 is partially started: settings export/import and command palette completion
-shipped 2026-11-29; the remaining items are still unscheduled. Owner-gated: D-043 (LHM), Q-05 (push/signing).
+The v7-only backlog in §9 is partially started: settings export/import, command palette completion and
+the cleanup schedule preview shipped 2026-11-29; the remaining items are still unscheduled. The
+Windows Task Scheduler registration (`\FPM\`) is still open. Owner-gated: D-043 (LHM), Q-05 (push/signing).
 
 ## 2. Wave 0 — release foundations (est. 8–12 h)
 
@@ -113,7 +114,8 @@ deprioritises them in writing:
 6. Storage Map, growth watch, drive health, DISM analyse (§14).
 7. Command palette completion (**done 2026-11-29**), onboarding, focus mode, Undo Center and
    maintenance readiness (§16).
-8. Settings export/import (**done 2026-11-29**; portable mode and scheduler `\FPM\` remain, §19).
+8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;
+   portable mode and scheduler `\FPM\` registration remain, §19).
 9. Performance pass with measured p50/p95 and soak test (§17).
 10. Accessibility pass (screen reader, high contrast, focus ≥ 3:1) (§18).
 
