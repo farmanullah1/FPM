@@ -136,11 +136,14 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
     public ObservableCollection<RunningAppViewModel> RunningApps { get; } = new();
     public ObservableCollection<RunningAppViewModel> VisibleRunningApps { get; } = new();
     public ObservableCollection<StartupAppViewModel> StartupApps { get; } = new();
+    public ObservableCollection<StartupAppViewModel> VisibleStartupApps { get; } = new();
     public ObservableCollection<InstalledAppViewModel> InstalledApps { get; } = new();
     public ObservableCollection<StoreAppViewModel> StoreApps { get; } = new();
     public ObservableCollection<AppLeftoverItem> LeftoverItems { get; } = new();
     public ObservableCollection<string> ProcessSortOptions { get; } =
         new(new[] { "Memory", "CPU", "Name" });
+    public IReadOnlyList<string> StartupFilters { get; } =
+        new[] { "All", "Enabled", "Disabled" };
 
     public AsyncRelayCommand RefreshCommand { get; }
     public AsyncRelayCommand RefreshStartupCommand { get; }
@@ -156,6 +159,9 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
 
     [ObservableProperty]
     private string _processSort = "Memory";
+
+    [ObservableProperty]
+    private string _startupFilter = "All";
 
     [ObservableProperty]
     private string _installedSummary = "Reading installed applications...";
@@ -186,6 +192,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
 
     partial void OnProcessSearchChanged(string value) => ApplyProcessFilter();
     partial void OnProcessSortChanged(string value) => ApplyProcessFilter();
+    partial void OnStartupFilterChanged(string value) => ApplyStartupFilter();
 
     public override async Task LoadAsync()
     {
@@ -203,6 +210,16 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         CleanLeftoversCommand.NotifyCanExecuteChanged();
         ExportRegBackupCommand.NotifyCanExecuteChanged();
     }
+
+    public static IReadOnlyList<StartupAppViewModel> FilterStartupApps(
+        IEnumerable<StartupAppViewModel> apps,
+        string? filter) =>
+        filter switch
+        {
+            "Enabled" => apps.Where(app => app.IsEnabled).ToArray(),
+            "Disabled" => apps.Where(app => !app.IsEnabled).ToArray(),
+            _ => apps.ToArray(),
+        };
 
     public static IReadOnlyList<RunningAppViewModel> FilterAndSortProcesses(
         IEnumerable<RunningAppViewModel> apps,
@@ -308,11 +325,21 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
             {
                 StartupApps.Add(new StartupAppViewModel(app, _processes, message => StatusMessage = message));
             }
+            ApplyStartupFilter();
         }
         catch (Exception ex)
         {
             StatusMessage = $"Could not read startup programs: {ex.Message}";
             _logger.Error("Startup refresh failed.", ex);
+        }
+    }
+
+    private void ApplyStartupFilter()
+    {
+        VisibleStartupApps.Clear();
+        foreach (StartupAppViewModel app in FilterStartupApps(StartupApps, StartupFilter))
+        {
+            VisibleStartupApps.Add(app);
         }
     }
 

@@ -102,13 +102,20 @@
                             <controls:Icon3D Key="Startup" Size="24" Margin="{StaticResource Thickness.1}" />
                             <TextBlock Text="Startup apps" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
-                        <Button Content="Reload" Style="{StaticResource PillButton}"
-                                HorizontalAlignment="Right" Command="{Binding RefreshStartupCommand}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <ComboBox ItemsSource="{Binding StartupFilters}"
+                                      SelectedItem="{Binding StartupFilter, Mode=TwoWay}"
+                                      MinWidth="108" VerticalAlignment="Center"
+                                      AutomationProperties.Name="Filter startup apps" />
+                            <Button Content="Reload" Style="{StaticResource PillButton}"
+                                    Margin="{StaticResource Thickness.2}"
+                                    Command="{Binding RefreshStartupCommand}" />
+                        </StackPanel>
                     </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
                                Text="Read from HKCU/HKLM Run, the Startup folders and Task Scheduler." />
 
-                    <ItemsControl ItemsSource="{Binding StartupApps}" Margin="0,12,0,0"
+                    <ItemsControl ItemsSource="{Binding VisibleStartupApps}" Margin="0,12,0,0"
                                   Style="{StaticResource CardList}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>

@@ -51,6 +51,45 @@ public sealed class AppsViewModelTests
             AppsViewModel.FilterAndSortProcesses(apps, "missing", "Memory"));
     }
 
+    [Fact]
+    public void Startup_filter_uses_real_enabled_state()
+    {
+        StartupAppViewModel[] apps =
+        {
+            Startup("Enabled app", true),
+            Startup("Disabled app", false),
+        };
+
+        Assert.Equal(2, AppsViewModel.FilterStartupApps(apps, "All").Count);
+        Assert.Equal("Enabled app",
+            Assert.Single(AppsViewModel.FilterStartupApps(apps, "Enabled")).Name);
+        Assert.Equal("Disabled app",
+            Assert.Single(AppsViewModel.FilterStartupApps(apps, "Disabled")).Name);
+    }
+
+    [Fact]
+    public void Startup_filter_unknown_value_returns_all_rows()
+    {
+        StartupAppViewModel[] apps =
+        {
+            Startup("Enabled app", true),
+            Startup("Disabled app", false),
+        };
+
+        Assert.Equal(2, AppsViewModel.FilterStartupApps(apps, "missing").Count);
+    }
+
+    private static StartupAppViewModel Startup(string name, bool enabled) =>
+        new(
+            new StartupApp
+            {
+                Id = name,
+                Name = name,
+                IsEnabled = enabled,
+            },
+            null!,
+            _ => { });
+
     private static RunningAppViewModel App(string name, long memory, double cpu) =>
         new(
             new ProcessInfo

@@ -6,6 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Changed
+- **Existing-feature sweep U11 (partial)**: startup entries now have an All/Enabled/Disabled filter
+  backed by the real startup state, with two focused tests. Build/tests/lint/contrast/IconGen are
+  green; live visual verification remains open.
+
+### Changed
 - **Memory polish T4 (partial)**: the Memory page now eases the real load progress and staggers
   the first 12 measured process rows. Existing `Icon3D.Memory` surfaces in the header, Home,
   tray and toolbar remain unchanged. No memory-cleaner or relief behavior changed.

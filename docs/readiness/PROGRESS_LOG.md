@@ -670,3 +670,17 @@ Next card: **T4** (Memory icon and polish).
 live visual and icon-matrix verification remains open.
 
 Next card: **W1** (FpmWindow base chrome) after the approved wave order resumes.
+
+## 2026-11-29 — U11 startup filter (real data)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Filter model | `AppsViewModel.StartupFilters` and `FilterStartupApps` select real `StartupAppViewModel.IsEnabled` rows | `All`, `Enabled` and `Disabled`; unknown values fall back to all rows |
+| UI | `AppsView` startup card has an automation-named filter combo bound to `VisibleStartupApps` | no fabricated startup entries |
+| Feedback | reload still reports the real Windows result through `StatusMessage` | no new registry write path |
+| Tests | two focused `AppsViewModelTests` cases | **356 passed**, 0 failed |
+| Build/gates | solution build, lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live filter/toggle interaction, 360/560/1280 and Light/Dark captures | not claimed; broader U11 sweep remains partial |
+
+**U11 acceptance status:** partial. Startup filtering is implemented and unit-tested against real
+state; the remaining U11 table and live visual verification stay open.
