@@ -22,6 +22,12 @@ public sealed class SettingsService : ISettingsService
         _path = AppInfo.SettingsFile;
         IsFirstRun = !File.Exists(_path);
         Current = Load();
+
+        // Existing profiles are not interrupted by a newly introduced onboarding screen.
+        if (IsFirstRun)
+        {
+            Current.OnboardingCompleted = false;
+        }
     }
 
     public AppSettings Current { get; private set; }

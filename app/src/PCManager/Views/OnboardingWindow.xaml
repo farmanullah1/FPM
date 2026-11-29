@@ -1,0 +1,93 @@
+<Window x:Class="PCManager.Views.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PCManager.Controls"
+        Title="Welcome to FPM"
+        Width="600" Height="720"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource App.Background}"
+        Foreground="{DynamicResource App.Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        AutomationProperties.Name="First-run onboarding"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.6}">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="{StaticResource Section.HeaderMargin}">
+                <controls:Icon3D Key="Logo" Size="44" Margin="{StaticResource Thickness.3}" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Welcome to FPM" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource CaptionText}"
+                               Text="A few choices before you start. You can change them later in Settings." />
+                </StackPanel>
+            </StackPanel>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Appearance" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource CaptionText}"
+                               Text="Pick the theme you want FPM to use." />
+                    <ComboBox ItemsSource="{Binding ThemeOptions}"
+                              SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                              MinWidth="180" Margin="{StaticResource Thickness.2}"
+                              AutomationProperties.Name="Onboarding theme" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Works alongside Microsoft PC Manager" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding CoexistenceText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Floating toolbar" Style="{StaticResource SectionTitle}" />
+                    <CheckBox Style="{StaticResource ToggleSwitch}"
+                              Content="Show the toolbar on the desktop"
+                              IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}"
+                              Margin="{StaticResource Thickness.2}"
+                              AutomationProperties.Name="Show floating toolbar" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="The toolbar is always-on-top and can be hidden again from Toolbox or Settings." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Cleanup schedule preview" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding ScheduleText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <ComboBox ItemsSource="{Binding ScheduleCadences}"
+                              SelectedItem="{Binding ScheduleCadence, Mode=TwoWay}"
+                              MinWidth="180" Margin="{StaticResource Thickness.2}"
+                              AutomationProperties.Name="Onboarding cleanup schedule" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="A scheduled run is scan-only: it measures candidates and never approves or deletes files." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Privacy" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{Binding PrivacyText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        Margin="{StaticResource Thickness.3}">
+                <Button Content="Skip for now" Style="{StaticResource SecondaryButton}"
+                        Margin="{StaticResource Thickness.2}" Click="Skip_Click"
+                        AutomationProperties.Name="Skip onboarding" />
+                <Button Content="Finish setup" Style="{StaticResource PrimaryButton}"
+                        Click="Finish_Click" AutomationProperties.Name="Finish onboarding" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

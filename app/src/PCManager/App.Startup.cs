@@ -91,6 +91,22 @@ public partial class App
             // Build the remaining page visuals at idle so later transitions are warm.
             window.PrewarmPages();
 
+            // v7 §16.2: first-run choices are applied only when the user finishes. Existing
+            // profiles default to completed, so an upgrade never interrupts them.
+            if (!settings.Current.OnboardingCompleted)
+            {
+                try
+                {
+                    var onboarding = services.GetRequiredService<OnboardingWindow>();
+                    onboarding.Owner = window;
+                    onboarding.ShowDialog();
+                }
+                catch (Exception ex)
+                {
+                    logger.Error("First-run onboarding failed.", ex);
+                }
+            }
+
             if (_splash is { } splash)
             {
                 _splash = null; // stage updates are done; the watchdog must not close it now

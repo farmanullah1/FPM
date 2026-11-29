@@ -104,6 +104,8 @@ public partial class App : Application
 
         collection.AddSingleton<MainViewModel>();
         collection.AddSingleton<MainWindow>();
+        collection.AddTransient<OnboardingViewModel>();
+        collection.AddTransient<OnboardingWindow>();
 
         // Floating toolbar window + its view model.
         collection.AddSingleton<FloatingToolbarViewModel>();

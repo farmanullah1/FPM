@@ -731,3 +731,19 @@ Undo Center and maintenance readiness are separate §16 items.
 **v7 §16.15 acceptance:** the preview is complete for next run, categories, scan-only scope and
 Pause Until / Skip Next / Run Scan Now. It is deliberately preview-only; registering the actual
 `\FPM\` scheduled task remains separate work.
+
+## 2026-11-29 — v7 §16.2 first-run onboarding
+
+| Step | Evidence | Result |
+|---|---|---|
+| First-run state | `AppSettings.OnboardingCompleted` defaults true for existing profiles; `SettingsService` sets it false only when the settings file is new | upgrades do not interrupt existing users |
+| Draft choices | Theme, toolbar opt-in and scan-only schedule are held in `OnboardingViewModel` until Finish | Skip and window close apply no draft changes |
+| Apply path | Finish saves theme/toolbar/schedule, applies the theme, shows/hides the real floating toolbar and marks completion | completion persists in `settings.json`; no registry or task write |
+| Window | One-page `OnboardingWindow` with coexistence note, privacy summary, theme and schedule pickers, skip/finish controls | shown modally after the first shell; standard window closes mark it skipped |
+| Tests | `OnboardingTests`: Finish apply, Skip no-op, idempotence, default first-run state | **4 focused cases; 385 total passed**, 0 failed |
+| Build/gates | repository build under `app/artifacts/backlog`, lint, contrast, IconGen | 0/0; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live first-run flow, Light/Dark and 360/560/1280 window capture | not claimed; user-owned FPM process was not closed |
+
+**v7 §16.2 acceptance:** onboarding covers theme, coexistence, toolbar opt-in, scan-only schedule
+choice, privacy and skip, and applies only real existing settings. Live first-run visual/keyboard
+acceptance remains open. Focus mode and Undo Center remain separate §16 items.

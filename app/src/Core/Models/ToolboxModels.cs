@@ -153,6 +153,9 @@ public sealed class AppSettings
 
     /// <summary>v7 §16.15: local cleanup schedule preview; never creates a Windows task.</summary>
     public CleanupScheduleSettings CleanupSchedule { get; set; } = new();
+
+    /// <summary>v7 §16.2: first-run onboarding was completed or deliberately skipped.</summary>
+    public bool OnboardingCompleted { get; set; } = true;
 }
 
 public enum ThemeOption

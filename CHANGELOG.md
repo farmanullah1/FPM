@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **First-run onboarding (v7 §16.2)**: a one-page, skippable welcome flow covers theme, coexistence
+  with Microsoft PC Manager, floating-toolbar opt-in, scan-only cleanup schedule choice and a
+  privacy summary. Finish applies the draft settings, toolbar visibility and theme; Skip or closing
+  the window only records completion, so no draft choice is applied accidentally.
 - **Cleanup schedule preview (v7 §16.15)**: Storage now persists a local cleanup cadence, time,
   weekly/monthly day, scan-only scope, pause and skip-next state, and calculates the next preview
   run. Pause/Resume, Skip next and Run scan now are wired; Run scan now uses the existing read-only

@@ -57,6 +57,7 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 | 2.25 | Settings export/import (v7 §9) | 2–3 h | Versioned allow-listed JSON, validate-before-apply, Settings UI and focused tests; no secrets or machine-specific paths | ☑ 2026-11-29 — 8 focused tests, 364 total, build 0/0, lint 360, contrast OK, IconGen 113; live dialogs/visual review not captured |
 | 2.26 | Command palette completion (v7 §9) | 2–3 h | Missing Android/whitelist/quarantine/reports/settings-transfer/action destinations, ranked search and empty state; focused tests | ☑ 2026-11-29 — 4 focused tests, 368 total, build 0/0, lint 360, contrast OK, IconGen 113; live Ctrl+K keyboard/visual capture not run |
 | 2.27 | Cleanup schedule preview (v7 §16.15 / §9 item 8) | 3–5 h | Persisted cadence/time/pause/skip state, next-run calculation, scan-only scope, categories and run-now wiring; no Windows task created | ☑ 2026-11-29 — 13 focused tests, 381 total, build 0/0, lint 360, contrast OK, IconGen 113; scheduler `\FPM\` registration and live card capture remain open |
+| 2.28 | First-run onboarding (v7 §16.2 / §9 item 7) | 2–3 h | One-page theme, coexistence, toolbar opt-in, scan-only schedule, privacy and skip; Finish applies draft choices and persists completion | ☑ 2026-11-29 — 4 focused tests, 385 total, build 0/0, lint 360, contrast OK, IconGen 113; live first-run/Dark/360/560/1280 capture not run |
 
 ## Waves (details in `PHASE2_PLAN.md`)
 
