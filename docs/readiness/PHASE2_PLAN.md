@@ -6,10 +6,11 @@ everything they do not cover. No card is started before its dependencies and ent
 
 ## 1. Current position
 
-Done and committed: **G0, R1, R2, R4, U1–U12, W1–W5, T1, D1–D5, A1–A7** plus the typed
-T3–T4 layout/memory polish and R3/R5/R6 release work. T2 is partial: the unprivileged path ships;
-LHM/helper awaits D-043. Remaining acceptance is runtime evidence rather than missing card code:
-U7–U11/T3–T4 live captures, the R3 installer matrix and the R5 screenshot matrix. A user-owned
+Committed: **G0, R1, R2, R4, U1–U12, W1–W5, T1, D1–D5, A1–A7** plus the typed T3–T4
+layout/memory polish and R3/R5/R6 release work. Several UI cards remain **partial** on runtime
+evidence, not missing code. T2 is partial: the unprivileged path ships; LHM/helper awaits D-043.
+Remaining acceptance is runtime evidence: U7–U11/T3–T4 live captures, the R3 installer matrix
+and the R5 screenshot matrix. A user-owned
 `FPM.exe --toolbar-only` process was running during the 2026-11-29 check, so those live gates were
 not forced. The unblocked code work continues in the U11 sweep (startup filter added 2026-11-29).
 The v7-only backlog in §9 is still unscheduled. Owner-gated: D-043 (LHM), Q-05 (push/signing).
