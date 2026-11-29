@@ -110,6 +110,7 @@ public partial class App : Application
         collection.AddSingleton<HomeViewModel>();
         collection.AddSingleton<ProtectionViewModel>();
         collection.AddSingleton<StorageMapViewModel>();
+        collection.AddSingleton<GrowthWatchViewModel>();
         collection.AddSingleton<StorageViewModel>();
         collection.AddSingleton<AppsViewModel>();
         collection.AddSingleton<ToolboxViewModel>();

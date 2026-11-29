@@ -104,6 +104,9 @@
             <!-- Storage map (v7 §14) -->
             <views:StorageMapView DataContext="{Binding StorageMap}" />
 
+            <!-- Growth watch (v7 §14): snapshots, forecasts and text-only alerts. -->
+            <views:GrowthWatchView DataContext="{Binding GrowthWatch}" />
+
             <!-- Cleanup Center: phase 1 scan, phase 2 approval -->
             <Border Style="{StaticResource Card}" Padding="12">
                 <StackPanel>

@@ -103,6 +103,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         IQuarantineService quarantine,
         IUserConfirmationService confirmation,
         StorageMapViewModel storageMap,
+        GrowthWatchViewModel growthWatch,
         IStorageIntelligenceService? storageIntelligence = null)
     {
         _storage = storage;
@@ -121,6 +122,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         _quarantine = quarantine;
         _confirmation = confirmation;
         StorageMap = storageMap;
+        GrowthWatch = growthWatch;
         _storageIntelligence = storageIntelligence;
 
         ScanCleanupCommand = new AsyncRelayCommand(ScanCleanupAsync, () => !IsBusy);
@@ -159,6 +161,9 @@ public sealed partial class StorageViewModel : ViewModelBase
 
     /// <summary>v7 §14 Storage map card; a separate view model so the map measures on demand.</summary>
     public StorageMapViewModel StorageMap { get; }
+
+    /// <summary>v7 §14 Growth Watch card, with its own snapshot controls.</summary>
+    public GrowthWatchViewModel GrowthWatch { get; }
 
     public AsyncRelayCommand ScanCleanupCommand { get; }
     public AsyncRelayCommand ReviewSelectedCommand { get; }
@@ -315,6 +320,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         RefreshCleanupSchedule();
         await RefreshDriveAsync();
         await ScanCleanupCoreAsync();
+        await GrowthWatch.LoadAsync();
 
         _initialisingSense = true;
         StorageSenseEnabled = _storage.GetStorageSenseEnabled();

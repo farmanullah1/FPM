@@ -859,3 +859,25 @@ work outside this card.
 **v7 §9 acceptance:** the Home card shows a 0–100 score with each deduction explained, computed only
 from readings this PC exposes. Unavailable checks say so and cost nothing; an entirely unreadable PC
 shows no score. Live values and visual capture remain open.
+
+## 2026-11-29 — v7 §14 Growth Watch & forecast
+
+| Step | Evidence | Result |
+|---|---|---|
+| Snapshots | `GrowthWatchService` stores `{dataFolder}\storage\growth.json` with the free-space reading per fixed volume, at most once every six hours | optional and local; recording can be paused; nothing is written outside the resolved data root |
+| Retention | 7 / 30 / 90 days or unlimited, pruned on write and on change | default 30 days; persisted with the file |
+| Clear / export | Clear removes only FPM's snapshots; Export writes `storage\exports\growth-export-*.json` and reports the path | user files are never touched; the card says so |
+| Forecast | Least-squares slope over stored points; requires 3 samples spanning ≥ 1 day | a low-space date appears only then, with the configured minimum; otherwise the card says what it is waiting for |
+| Confidence | High: ≥7 samples, ≥3 days, R² ≥ 0.8; Medium: ≥4 samples, ≥2 days, R² ≥ 0.5; else Low | displayed next to each volume; no forecast is claimed without enough data |
+| Alerts | text-only: free space already below the minimum, a day's fall ≥ 512 MB and ≥ 2× the median daily drop, and used space above the per-volume budget | no automatic cleanup, no toast promises beyond what exists; each alert names the volume |
+| Limits | per-volume minimum free GB (default 10) and used-space budget GB (default off), stored beside the snapshots | settings survive a restart; the ComboBox picks the volume to edit |
+| Failure paths | drive read failure and a corrupt history return an unavailable report with the reason | the old file is never silently reset |
+| UI | Storage → **Growth watch** card after the Storage Map: snapshot summary, alerts, pause, retention buttons, per-volume rows, limits editor, clear/export/open exports, Refresh | tokens only |
+| Tests | `GrowthWatchTests`: no-snapshot, not-enough-data (count and span), stable, forecast + date, below minimum, confidence bands, budget, unusual-growth on/off, snapshot record + throttle, pause, retention prune, clear, limits persistence across instances, export path, drive failure, corrupt history | **23 focused cases; 488 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | real multi-day snapshot accrual on this PC (the forecast needs days of running data), the live export/clear dialogs, and the Light/Dark 360/560/1280 capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §14 Growth Watch acceptance:** all four bullets are implemented — optional local snapshots with
+retention/pause/clear/export, text-only unusual-growth alerts, a confidence-labelled low-space forecast
+only with enough data, and per-volume thresholds/budgets. No Growth Watch sub-item is deferred; only
+the runtime evidence above is open.

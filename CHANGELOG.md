@@ -6,6 +6,14 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Growth Watch (v7 §14)**: Storage now keeps optional local free-space snapshots (7/30/90 days or
+  unlimited; pause, clear and export to a JSON file inside the data folder) and turns them into a
+  low-space forecast with an explicit confidence level, plus text-only unusual-growth and used-space
+  budget alerts. Per-volume minimum-free and budget values are stored with the snapshots. A forecast
+  appears only after three snapshots spanning at least a day; otherwise the card says what it is still
+  waiting for. Nothing in this card deletes files — clearing removes only FPM's own measurements.
+  23 focused tests cover every threshold, confidence band, alert, persistence round-trip and the
+  failing/corrupt-history paths.
 - **Health Score (v7 §9)**: Home now carries a deterministic 0–100 score with every deduction
   explained — drive headroom below 15% free, RAM above 70%, a quarantine backlog, 30+ days since
   the last cleanup, a boot above 60 s and a thermal zone at/above 80 °C. Each check names its own
