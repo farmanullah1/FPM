@@ -64,6 +64,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         IToolLauncher launcher,
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
+        HealthScoreViewModel healthScore,
         IAppLogger logger)
     {
         _boost = boost;
@@ -77,6 +78,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         _launcher = launcher;
         Battery = battery;
         Temperature = temperature;
+        HealthScore = healthScore;
         _logger = logger;
 
         BoostCommand = new AsyncRelayCommand(BoostAsync, () => !IsBusy);
@@ -118,6 +120,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     /// <summary>Shared temperature reading (T2), rendered next to the battery tile.</summary>
     public TemperatureStatusViewModel Temperature { get; }
+
+    /// <summary>v7 §9 Health Score card, calculated from the readings this PC exposes.</summary>
+    public HealthScoreViewModel HealthScore { get; }
 
     public AsyncRelayCommand BoostCommand { get; }
     public RelayCommand CancelBoostCommand { get; }
@@ -211,6 +216,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         RefreshMemory();
         await RefreshTempAsync();
         await RefreshOverviewAsync();
+        await HealthScore.LoadAsync();
     }
 
     protected override void OnBusyChanged()

@@ -841,3 +841,21 @@ restore/visual checks remain open.
 registry prohibition, with nothing moved or deleted. The portable zip itself (packaging
 `portable.flag` into a release artifact) and the scheduler `\FPM\` registration remain release/scheduler
 work outside this card.
+
+## 2026-11-29 — v7 §9 Health Score
+
+| Step | Evidence | Result |
+|---|---|---|
+| Score | `HealthScoreCalculator.Calculate` sums capped deductions from six checks: disk 25, memory 20, quarantine 10, cleanup 10, boot 10, thermal 5 | pure, deterministic, unit-tested; 100 minus deductions, clamped |
+| Thresholds | 15% free disk, 70% RAM, 1 GB quarantine, 30 days since cleanup, 60 s boot, 80 °C thermal | any shortfall rounds up to at least one point, so a real problem never costs zero |
+| Inputs | `HealthScoreService` reads `IStorageService` (tightest fixed drive), `IMemoryDiagnosticsService`, `IQuarantineService`, `ICleanupHistoryService`, `IBootTimeReader`, `ISensorService` | read-only; no scans, no cleanup, no writes |
+| Honest gaps | each source guarded separately; failure becomes an unavailable factor with the exception message and the rest of the score still stands | no invented readings; a report where nothing answered is unscored (`--`, "Not enough readings to score") rather than 100 |
+| Empty history | zero cleanup runs is unavailable with "No cleanup run recorded yet, so there is nothing to judge." | a fresh install is never praised or punished for a run that never happened |
+| UI | Home → **Health score** card (row 5, full width): score, band word, message, per-factor explanation and deduction, Refresh | band words from §9/D12: Good ≥85, Fair ≥70, Needs attention ≥50, Poor below |
+| Tests | `HealthScoreTests`: healthy, disk/memory/quarantine/cleanup/boot/thermal thresholds and caps, missing reading, all-unavailable, band edges, full service read, six failing sources, empty machine | **29 focused cases; 465 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360 after replacing one literal margin with a token; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | live readings on this PC (real drive/RAM/thermal values), and the Light/Dark 360/560/1280 capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §9 acceptance:** the Home card shows a 0–100 score with each deduction explained, computed only
+from readings this PC exposes. Unavailable checks say so and cost nothing; an entirely unreadable PC
+shows no score. Live values and visual capture remain open.

@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="clr-namespace:PCManager.Controls"
+             xmlns:views="clr-namespace:PCManager.Views"
              mc:Ignorable="d">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -415,6 +416,10 @@
                     </StackPanel>
                 </StackPanel>
             </Border>
+
+            <!-- ==================== E: health score (v7 §9) ==================== -->
+            <views:HealthScoreView Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
+                                   DataContext="{Binding HealthScore}" Margin="{StaticResource Thickness.2}" />
 
             <!-- ============================ D: compact capture strip ============================ -->
             <Border x:Name="CaptureCard" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"

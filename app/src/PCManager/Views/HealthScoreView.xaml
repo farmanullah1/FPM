@@ -1,0 +1,61 @@
+<UserControl x:Class="PCManager.Views.HealthScoreView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls">
+
+    <!-- v7 §9: Health Score 0–100 with each deduction explained; reads only. -->
+    <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="HealthCheck" Size="24" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Health score" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Refresh" Style="{StaticResource PillButton}"
+                        Command="{Binding RefreshCommand}"
+                        AutomationProperties.Name="Refresh health score" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                <TextBlock Text="{Binding ScoreText}" FontSize="34" FontWeight="Bold"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="/100" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"
+                           Margin="{StaticResource Thickness.1}" />
+                <TextBlock Text="{Binding BandWord}" FontSize="15" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" />
+
+            <ItemsControl ItemsSource="{Binding Factors}" Margin="{StaticResource Thickness.2}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource RowCard}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding DeductionText}"
+                                               Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock Text="{Binding Explanation}" Style="{StaticResource CaptionText}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+        </StackPanel>
+    </Border>
+</UserControl>

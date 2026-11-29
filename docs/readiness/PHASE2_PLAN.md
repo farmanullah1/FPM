@@ -117,7 +117,8 @@ deprioritises them in writing:
    quiet/focus mode (**done 2026-11-29**; the separate low-disk, scan-complete, memory and
    cleanup-result alert categories remain), boot-time tracking (**done 2026-11-29**, §16.4),
    Undo Center (**done 2026-11-29**; consolidation reuses the Storage quarantine path) and
-   maintenance readiness (§16, already implemented).
+   maintenance readiness (§16, already implemented); the **Health Score card** (§9) is
+   **done 2026-11-29** on Home.
 8. Settings export/import (**done 2026-11-29**), cleanup schedule preview (**done 2026-11-29**;
    scheduler `\FPM\` registration remains), portable mode (**done 2026-11-29**, §19; the packaged
    portable zip is release-packaging work, not runtime code).

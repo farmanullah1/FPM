@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Health Score (v7 §9)**: Home now carries a deterministic 0–100 score with every deduction
+  explained — drive headroom below 15% free, RAM above 70%, a quarantine backlog, 30+ days since
+  the last cleanup, a boot above 60 s and a thermal zone at/above 80 °C. Each check names its own
+  reading; a source that cannot answer is listed as **Unavailable** with its reason and costs
+  nothing, and when no check answers at all the card shows no number instead of a perfect 100.
+  It only reads: no scan, clean or change runs from this card. 29 focused tests cover every band,
+  threshold edge, partial input set and the all-failing path.
 - **Portable mode (v7 §19)**: a `portable.flag` next to `FPM.exe` or a `--portable` switch makes
   the run keep its settings, logs, quarantine and caches under `.\Data` beside the executable, and
   the Start-with-Windows toggle is disabled with a tooltip because portable mode leaves the
