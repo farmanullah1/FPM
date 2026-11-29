@@ -65,6 +65,7 @@ Resolved by `dotnet list package` on 2026-11-27:
 | `CommunityToolkit.Mvvm` | 8.3.2 | MIT |
 | `Microsoft.Extensions.DependencyInjection` | 8.0.1 | MIT |
 | `Microsoft.Extensions.DependencyInjection.Abstractions` | 8.0.2 | MIT |
+| `System.Diagnostics.EventLog` | 8.0.0 | MIT |
 | `System.Drawing.Common` | 8.0.7 | MIT |
 | `System.Management` | 8.0.0 | MIT |
 | `System.ServiceProcess.ServiceController` | 8.0.0 | MIT |

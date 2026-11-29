@@ -6,6 +6,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Boot-time tracking (v7 §16.4)**: the Apps page now shows the real boot durations Windows
+  records in its diagnostics log (event ID 100), newest first, with the last boot, the average over
+  the recent samples and a slower/faster comparison against earlier boots. The read is read-only;
+  a missing or restricted log reports why instead of inventing a duration, and per-app startup
+  impact is explicitly not shown because Windows does not measure it. Ten focused tests cover
+  ordering, history depth, invalid samples, empty/unavailable states, trend text and load/refresh.
 - **Quiet/Focus mode (v7 §16.3)**: Settings gains a persisted quiet-hours window (wrap-around
   midnight supported, HH:mm validated before it is applied) and a full-screen/presentation toggle
   that reads the documented `SHQueryUserNotificationState` shell state on demand — no polling timer.

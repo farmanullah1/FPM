@@ -63,6 +63,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | 2.30 | Quiet/Focus mode (v7 §16.3 / §9 item 7) | 2–3 h | Persisted quiet hours with wrap-around, full-screen/presentation detection through the documented shell query, notification suppression at the tray path, Settings card with validation and a live status line; focused tests | ☑ 2026-11-29 — 13 focused tests, 406 total, build 0/0, lint 360, contrast OK, IconGen 113; live full-screen run, Dark/360/560/1280 capture and the separate low-disk/scan/memory/cleanup alert categories remain open |
 
+| 2.31 | Boot-time tracking (v7 §16.4 / §9 item 7) | 2–3 h | Read Windows diagnostics event 100 read-only, newest-first history, last/average/trend labelled measured, honest none/unavailable states, Apps card with refresh; focused tests | ☑ 2026-11-29 — 10 focused tests, 416 total, build 0/0, lint 360, contrast OK, IconGen 113; a live event-log read on this PC and the Dark/360/560/1280 capture remain unverified |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

@@ -94,6 +94,7 @@ public partial class App : Application
         collection.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
 
         // Page view models.
+        collection.AddSingleton<BootTimeViewModel>();
         collection.AddSingleton<HomeViewModel>();
         collection.AddSingleton<ProtectionViewModel>();
         collection.AddSingleton<StorageMapViewModel>();

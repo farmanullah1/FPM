@@ -106,6 +106,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         IUserConfirmationService confirmation,
         ISettingsService settings,
         IAppLogger logger,
+        BootTimeViewModel bootTime,
         IAppLeftoverScanner? leftoverScanner = null)
     {
         _processes = processes;
@@ -114,6 +115,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         _confirmation = confirmation;
         _settings = settings;
         _logger = logger;
+        BootTime = bootTime;
         _leftoverScanner = leftoverScanner;
 
         RefreshCommand = new AsyncRelayCommand(LoadAsync, () => !IsBusy);
@@ -132,6 +134,9 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         };
         _timer.Start();
     }
+
+    /// <summary>v7 §16.4 boot-time card; reads Windows diagnostics once per session on request.</summary>
+    public BootTimeViewModel BootTime { get; }
 
     public ObservableCollection<RunningAppViewModel> RunningApps { get; } = new();
     public ObservableCollection<RunningAppViewModel> VisibleRunningApps { get; } = new();
@@ -200,6 +205,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         await LoadStartupAsync();
         await LoadInstalledAsync();
         await LoadStoreAppsAsync();
+        await BootTime.EnsureLoadedAsync();
     }
 
     protected override void OnBusyChanged()

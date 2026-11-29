@@ -125,6 +125,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IHostsBlockService, PCManager.Services.Protection.HostsBlockService>();
         services.AddSingleton<IMaintenanceReadinessService, PCManager.Services.Infrastructure.MaintenanceReadinessService>();
 
+        // v7 §16.4: Windows diagnostics boot durations, read-only.
+        services.AddSingleton<IBootTimeReader, PCManager.Services.Diagnostics.WindowsBootTimeReader>();
+
         // v7 §16.3: quiet hours plus the shell's full-screen state, read on demand.
         services.AddSingleton<IUserNotificationStateProbe,
             PCManager.Services.Notifications.WindowsUserNotificationStateProbe>();

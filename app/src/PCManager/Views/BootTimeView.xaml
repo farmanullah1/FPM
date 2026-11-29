@@ -1,0 +1,65 @@
+<UserControl x:Class="PCManager.Views.BootTimeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls">
+
+    <!-- v7 §16.4 boot time: Windows diagnostics events, measured values only. -->
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="Startup" Size="22" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Boot time" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Refresh" Style="{StaticResource PillButton}"
+                        Command="{Binding RefreshCommand}"
+                        AutomationProperties.Name="Refresh boot time" />
+            </Grid>
+
+            <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+
+            <Grid Margin="{StaticResource Thickness.1}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding LastBootText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Grid.Column="1" Text="{Binding AvailabilityText}"
+                           Style="{StaticResource CaptionText}" VerticalAlignment="Center"
+                           Margin="{StaticResource Thickness.1}" />
+            </Grid>
+
+            <TextBlock Text="{Binding AverageText}" Style="{StaticResource CaptionText}"
+                       Margin="{StaticResource Thickness.1}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding TrendText}" Style="{StaticResource CaptionText}"
+                       Margin="{StaticResource Thickness.1}" TextWrapping="Wrap" />
+
+            <ItemsControl ItemsSource="{Binding Samples}" Style="{StaticResource CardList}"
+                          Margin="{StaticResource Thickness.1}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource RowCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TimestampText}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding SecondsText}" FontWeight="SemiBold"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="{Binding SourceText}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+        </StackPanel>
+    </Border>
+</UserControl>

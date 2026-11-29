@@ -784,3 +784,21 @@ remain separate §14 items.
 implemented and tested. The separate low-disk, scan-complete, memory and cleanup-result alert
 categories do not exist yet, and there is no background scan to pause: FPM creates no Windows task
 (the cleanup schedule card is a preview).
+
+## 2026-11-29 — v7 §16.4 boot-time tracking
+
+| Step | Evidence | Result |
+|---|---|---|
+| Source | `WindowsBootTimeReader` queries `Microsoft-Windows-Diagnostics-Performance/Operational` for event ID 100 and reads the `BootTime` value from the event XML | Windows' own measured duration; nothing is estimated and no event is written |
+| History | `BootTimeAnalyzer` keeps the newest `N` (5) positive samples, newest first, and drops zero or malformed values | unsorted or duplicated input cannot reorder the card |
+| Honest states | `BootTimeReport` carries `Measured` / `NoEvents` / `Unavailable` plus an explanation | a missing log or access denial shows the reason instead of a number |
+| Labelling | Card text states that per-app startup impact is not measured, so none is shown | no estimated impact is presented as measured |
+| UI | Apps → **Boot time** card with last boot, average, trend, recent sample rows and Refresh | reads once per session on page load, re-reads on Refresh |
+| Dependency | `System.Diagnostics.EventLog` 8.0.0 added to `PCManager.Services` and recorded in `THIRD_PARTY_NOTICES.md` | docs call for Windows diagnostics events; MIT, same family as the existing platform packages |
+| Tests | `BootTimeTests`: empty, ordering/cap/invalid samples, unavailable reason, slower/faster/match trend, measured state, none-recorded state, throwing reader, single load + refresh, sample replacement | **10 focused cases; 416 total passed**, 0 failed |
+| Build/gates | full solution build, lint, contrast, IconGen | 0 warnings / 0 errors; lint 360; contrast OK both themes; 113 icons / 213 geometries |
+| Not checked | a live read of this PC's diagnostics log and the Light/Dark 360/560/1280 card capture | not claimed; no app run and the user-owned FPM process was not touched |
+
+**v7 §16.4 acceptance:** real boot durations come from Windows diagnostics, with history, last,
+average and trend labelled measured. Per-app startup impact stays unshown because Windows does not
+measure it; a live log read and the visual matrix remain open.
