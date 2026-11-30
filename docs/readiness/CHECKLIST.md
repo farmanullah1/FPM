@@ -88,6 +88,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-03b | System theme live follow, DWM, tray, surface, gold map | 6–10 h | Toggle Windows mode, check every surface and the frame | ☑ 2026-11-30 — measured **760 ms** from the OS broadcast to the dark UI (brightness 247.7 → 35.1) and back; DWM attribute 0 → 1 → 0; tray icon re-rendered per theme (log); one tinted content panel + `App.Link` (5.02/11.10:1); 548 tests, lint 360, contrast OK. **Not verified:** taskbar tray pixels not captured, custom chrome has no visible native frame (attribute only), explicit Light pick ignoring system change covered by unit test only |
 
+| V8-03c | Title-bar arrow, search icon, window titles, remember page | 4–6 h | Navigate, relaunch, check the arrow and titles | ☑ 2026-11-30 — arrow left of the emblem only off Home, search icon opens the palette, windows read "FPM - {Feature}", remember-last-page restores Memory across a relaunch and the arrow returns Home. UIA-driven run + 5 tests (553 total). **Extra fix:** seven read-only `Run.Text` bindings in four views (Settings crashed on `SizeText`) now bind OneWay |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

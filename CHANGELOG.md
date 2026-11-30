@@ -5,6 +5,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Title-bar search icon and a remembered page (V8-03c)**: the palette opens from a search icon in the
+  title bar, the back arrow sits left of the emblem and only appears away from Home, feature windows are
+  titled "FPM - {Feature}", and Settings gained "Remember last page" (on by default) so FPM reopens the
+  page it closed on.
+
+### Fixed
+- Pages no longer crash on load from read-only `Run.Text` bindings: the seven affected bindings in
+  Settings, Growth watch, Storage map and Storage now bind `Mode=OneWay`.
+
 ### Changed
 - **System theme follows Windows live (V8-03b)**: a System choice now reacts to the OS app-mode
   change in under a second (measured 760 ms), updating every surface, the DWM dark frame and the

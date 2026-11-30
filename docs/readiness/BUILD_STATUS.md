@@ -74,3 +74,15 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Blue→gold | `App.Link` token added (light 5.02:1, dark 11.10:1 on `Surface.1`) and used for the Home tip link |
 | Gates | clean rebuild 0/0 · **548 tests** · lint 360 · contrast OK · IconGen 113/213 |
 | Not checked | tray pixels in the real taskbar, native frame visuals (custom chrome), macOS/Windows 10 follow |
+
+## Shell follow-up (V8-03c, measured 2026-11-30)
+
+| Fact | Verified value |
+|---|---|
+| Title bar | back arrow **left of the emblem**, hidden on Home, shown on every other page (Settings included); `Ctrl+K` text chip replaced by a search icon that opens the same palette command |
+| Titles | feature windows read `FPM - Toolbar`, `FPM - Welcome`, `FPM - Exit`, `FPM - Icons`; the main window stays `FPM` (`FPM DEV` for the dev instance) |
+| Remember last page | setting on by default; clicking Memory wrote `LastPageKey=memory`, a relaunch opened Memory with the arrow present, and the arrow returned Home (key back to `home`, arrow hidden) |
+| Setting off | with `RememberLastPage=false` and `LastPageKey=memory` the app opened Home |
+| Automation | `Search`, `Back to Home`, `Remember last page` are the UIA names used by the run above |
+| Gates | clean rebuild 0/0 · **553 tests** · lint **359** (baseline lowered) · contrast OK · IconGen 113/213 · 8 matrix captures + Settings/Memory 460 |
+| Not checked | 640/1280 title-bar look (captures exist but were not inspected), the arrow's hover/focus ring, the Settings toggle clicked by hand (driven through settings JSON only) |

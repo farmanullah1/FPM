@@ -77,7 +77,7 @@
                                                TextTrimming="CharacterEllipsis"
                                                ToolTip="{Binding FullPath}" />
                                     <TextBlock Style="{StaticResource CaptionText}">
-                                        <Run Text="{Binding Category}" />
+                                        <Run Text="{Binding Category, Mode=OneWay}" />
                                         <Run Text="·" />
                                         <Run Text="{Binding PercentOfDrive, Mode=OneWay}" />
                                         <Run Text="% of drive" />

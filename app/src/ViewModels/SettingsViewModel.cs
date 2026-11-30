@@ -189,6 +189,23 @@ public sealed partial class SettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>SH-07: reopen the last page on launch.</summary>
+    public bool RememberLastPage
+    {
+        get => _settings.Current.RememberLastPage;
+        set
+        {
+            if (_settings.Current.RememberLastPage == value)
+            {
+                return;
+            }
+
+            _settings.Current.RememberLastPage = value;
+            _settings.Save();
+            OnPropertyChanged();
+        }
+    }
+
     public bool SmartBoostEnabled
     {
         get => _settings.Current.SmartBoostEnabled;

@@ -79,6 +79,12 @@ public sealed class AppSettings
     /// <summary>Whether the main window was maximized when last closed.</summary>
     public bool MainWindowMaximized { get; set; }
 
+    /// <summary>SH-07: reopen the page that was open when the app last closed.</summary>
+    public bool RememberLastPage { get; set; } = true;
+
+    /// <summary>SH-07: navigation key of the last open page.</summary>
+    public string LastPageKey { get; set; } = Navigation.LastPage.Home;
+
     /// <summary>
     /// W1: placement per monitor device and DPI, keyed by <see cref="WindowBoundsTable.Key"/>.
     /// The legacy MainWindow* fields above remain for files written by earlier builds.

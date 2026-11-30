@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using PCManager.Core;
 using PCManager.Core.Layout;
 using PCManager.Core.Models;
+using PCManager.Core.Navigation;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.ViewModels;
@@ -23,6 +24,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly MemoryViewModel _memory;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
+    private readonly ISettingsService _settings;
 
     public MainViewModel(
         HomeViewModel home,
@@ -45,6 +47,7 @@ public sealed partial class MainViewModel : ObservableObject
         _memory = memory;
         _debloat = debloat;
         _settingsPage = settingsPage;
+        _settings = settings;
 
         Pages = new ObservableCollection<NavigationItem>
         {
@@ -75,8 +78,17 @@ public sealed partial class MainViewModel : ObservableObject
         navigation.Handler = SelectPage;
         _themeService.Apply(settings.Current.Theme);
 
-        _currentPage = Pages[0].Page;
-        _selectedPage = Pages[0];
+        // SH-07: reopen the remembered page, but only while the key still exists.
+        string? lastKey = LastPage.Resolve(
+            settings.Current.RememberLastPage,
+            settings.Current.LastPageKey,
+            Pages.Concat(SettingsItems).Select(p => p.Key));
+        NavigationItem start = lastKey is null
+            ? Pages[0]
+            : Pages.Concat(SettingsItems).First(p => p.Key == lastKey);
+
+        _currentPage = start.Page;
+        _selectedPage = start;
 
         ToggleCommandPaletteCommand = new RelayCommand(ToggleCommandPalette);
         NavigateToPageCommand = new RelayCommand<NavigationItem>(item =>
@@ -89,6 +101,7 @@ public sealed partial class MainViewModel : ObservableObject
         CloseCommandPaletteCommand = new RelayCommand(() => IsCommandPaletteOpen = false);
         ExecutePaletteCommand = new RelayCommand<CommandPaletteEntry>(ExecuteCommand);
         GoBackCommand = new RelayCommand(GoBack, () => _navigationHistory.CanGoBack);
+        BackToHomeCommand = new RelayCommand(BackToHome);
         GoForwardCommand = new RelayCommand(GoForward, () => _navigationHistory.CanGoForward);
         RefreshCurrentCommand = new AsyncRelayCommand(RefreshCurrentAsync);
 
@@ -106,6 +119,9 @@ public sealed partial class MainViewModel : ObservableObject
     public IRelayCommand CloseCommandPaletteCommand { get; }
     public IRelayCommand<CommandPaletteEntry> ExecutePaletteCommand { get; }
     public IRelayCommand GoBackCommand { get; }
+
+    /// <summary>O10: the title-bar arrow returns to Home when there is no history to pop.</summary>
+    public IRelayCommand BackToHomeCommand { get; }
     public IRelayCommand GoForwardCommand { get; }
     public IRelayCommand RefreshCurrentCommand { get; }
 
@@ -312,6 +328,9 @@ public sealed partial class MainViewModel : ObservableObject
         private set => SetProperty(ref _currentPage, value);
     }
 
+    /// <summary>O10: the back arrow only shows away from Home.</summary>
+    public bool IsSubPage => SelectedPage is not null && !string.Equals(SelectedPage.Key, PageKeys.Home, StringComparison.Ordinal);
+
     private NavigationItem _selectedPage;
     public NavigationItem SelectedPage
     {
@@ -331,7 +350,14 @@ public sealed partial class MainViewModel : ObservableObject
             }
 
             SetProperty(ref _selectedPage, value);
+            OnPropertyChanged(nameof(IsSubPage));
             CurrentPage = value.Page;
+
+            if (_settings.Current.RememberLastPage)
+            {
+                _settings.Current.LastPageKey = value.Key;
+                _settings.Save();
+            }
 
             // First visit loads immediately; revisits refresh after the 260 ms transition so
             // data work never lands inside the incoming animation (U6).
@@ -360,6 +386,17 @@ public sealed partial class MainViewModel : ObservableObject
 
         GoBackCommand.NotifyCanExecuteChanged();
         GoForwardCommand.NotifyCanExecuteChanged();
+    }
+
+    private void BackToHome()
+    {
+        if (_navigationHistory.CanGoBack)
+        {
+            GoBack();
+            return;
+        }
+
+        SelectPage(PageKeys.Home);
     }
 
     public void GoForward()

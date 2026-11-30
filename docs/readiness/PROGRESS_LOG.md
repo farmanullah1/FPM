@@ -1034,3 +1034,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Incidental repair | `SettingsView.xaml` two read-only `Run.Text` bindings (`Privacy.ModeText`, `Privacy.ModeReason`) were TwoWay by default | the Settings page threw an unhandled `InvalidOperationException` at startup; both now `Mode=OneWay`. Found while launching the dev instance for this card, fixed here and recorded |
 | Gates | clean rebuild, tests, lint, contrast, IconGen, capture matrix | build **0/0**; **548 passed**; lint **360**; contrast OK both themes; **113 icons / 213 geometries**; 8 captures 360/460/640/1280 × Light/Dark regenerated |
 | Not checked | tray pixels in the actual taskbar, native frame visuals (custom chrome draws none), Windows 10 follow, explicit Light pick under a real OS flip | left open rather than guessed |
+
+## 2026-11-30 — V8-03c Title-bar arrow, search icon, titles, remember last page (SH-05…07)
+
+| Step | Evidence | Result |
+|---|---|---|
+| SH-05 back arrow | `MainWindow.xaml`: arrow moved before the emblem, bound to `BackToHomeCommand`, `Visibility` on the new `IsSubPage` | hidden on Home, shown on every other page; with no history it selects Home instead of doing nothing |
+| SH-06 search | the `Ctrl+K` text chip became an icon button (`Search`) that invokes the same `ToggleCommandPaletteCommand` | present on Home and sub-pages, tooltip still names the shortcut |
+| Window titles | `FloatingToolbarWindow`, `OnboardingWindow`, `ExitDialog`, `IconGalleryWindow` retitled `FPM - {Feature}` | main window unchanged (`FPM` / `FPM DEV`) |
+| SH-07 remember page | `AppSettings.RememberLastPage` (default on) + `LastPageKey`; `Core/Navigation/LastPage.Resolve` decides; Settings card added | selection persists, unknown or disabled keys fall back to Home |
+| UIA proof | dev instance driven with UIAutomation: Home → `backPresent=False, searchPresent=True`; select Memory → `LastPageKey=memory`; relaunch → `backPresent=True, memorySelected=True`; invoke arrow → `homeSelected=True, LastPageKey=home, backPresent=False`; then `RememberLastPage=false` + key `memory` → Home selected | 5 runs, settings restored to on/home afterwards |
+| Tests | `LastPageTests` — key/resolve rules, disabled setting, unknown or blank key, JSON round-trip, defaults | **553 passed** |
+| Incidental repair | seven read-only `Run.Text` bindings in `SettingsView`, `GrowthWatchView`, `StorageMapView`, `StorageView` defaulted to TwoWay | opening Settings threw `XamlParseException: … 'SizeText' … read-only`; all now `Mode=OneWay`, Settings renders in both themes (captures) |
+| Title bar capture | 460 Settings/Memory/Home, both themes | arrow, emblem, product name, DEV badge, forward, search and caption buttons read in that order; Settings' new card wraps its title at 460 |
+| Gates | clean rebuild, tests, lint (baseline lowered to 359), contrast, IconGen, capture matrix | build **0/0**; **553 passed**; lint **359**; contrast OK; **113 icons / 213 geometries**; 8 captures plus Settings and Memory at 460 |
+| Not checked | 640/1280 title-bar inspection, hover/focus ring on the arrow, the Settings toggle clicked by hand (driven through settings JSON), palette opened from the new icon | open rather than assumed |

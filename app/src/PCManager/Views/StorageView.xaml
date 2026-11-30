@@ -71,7 +71,7 @@
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
-                                                <Run Text="Health: " /><Run Text="{Binding HealthStatus}" FontWeight="SemiBold" /><Run Text=" · Status: " /><Run Text="{Binding OperationalStatus}" />
+                                                <Run Text="Health: " /><Run Text="{Binding HealthStatus, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" · Status: " /><Run Text="{Binding OperationalStatus, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">

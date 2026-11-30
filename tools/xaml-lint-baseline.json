@@ -5,8 +5,8 @@
     "Views/HomeView.xaml":  55,
     "Views/AppsView.xaml":  39,
     "Views/MemoryView.xaml":  25,
-    "Views/MainWindow.xaml":  23,
-    "Views/SettingsView.xaml": 24,
+    "Views/MainWindow.xaml":  22,
+    "Views/SettingsView.xaml":  24,
     "Views/FloatingToolbarWindow.xaml":  10,
     "Views/ProtectionView.xaml":  52
 }

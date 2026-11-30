@@ -66,9 +66,9 @@
                                                Style="{StaticResource CaptionText}" />
                                 </Grid>
                                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                                    <Run Text="{Binding FreeText}" /> free ·
-                                    <Run Text="{Binding UsedText}" /> used ·
-                                    <Run Text="{Binding ChangeText}" />
+                                    <Run Text="{Binding FreeText, Mode=OneWay}" /> free ·
+                                    <Run Text="{Binding UsedText, Mode=OneWay}" /> used ·
+                                    <Run Text="{Binding ChangeText, Mode=OneWay}" />
                                 </TextBlock>
                                 <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}"
                                            TextWrapping="Wrap" />

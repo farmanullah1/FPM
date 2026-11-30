@@ -121,6 +121,13 @@
             <!-- ======================= Custom Chrome Titlebar ======================= -->
             <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <Button Style="{StaticResource CaptionButton}"
+                            Content="&#x2190;" ToolTip="Back to Home (Alt+Left)"
+                            Command="{Binding BackToHomeCommand}"
+                            AutomationProperties.Name="Back to Home"
+                            Visibility="{Binding IsSubPage, Converter={StaticResource BoolToVisibility}}"
+                            Margin="{StaticResource Thickness.1}" VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Image Source="{StaticResource Brand.Emblem}"
                            Width="17" Height="17" Stretch="Uniform"
                            VerticalAlignment="Center"
@@ -134,22 +141,23 @@
                                Visibility="{Binding IsDevInstance, Converter={StaticResource BoolToVisibility}}"
                                AutomationProperties.Name="Development instance" />
                     <Button Style="{StaticResource CaptionButton}"
-                            Content="&#x2190;" ToolTip="Back (Alt+Left)"
-                            Command="{Binding GoBackCommand}"
-                            AutomationProperties.Name="Navigate back"
-                            Margin="{StaticResource Thickness.2}" VerticalAlignment="Center"
-                            WindowChrome.IsHitTestVisibleInChrome="True" />
-                    <Button Style="{StaticResource CaptionButton}"
                             Content="&#x2192;" ToolTip="Forward (Alt+Right)"
                             Command="{Binding GoForwardCommand}"
                             AutomationProperties.Name="Navigate forward"
                             Margin="{StaticResource Thickness.1}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
-                    <Button Content="Ctrl+K" Style="{StaticResource PillButton}" Padding="6,1" FontSize="9.5"
-                            ToolTip="Open Command Palette (Ctrl+K)"
+                    <Button x:Name="SearchButton" Style="{StaticResource CaptionButton}"
+                            ToolTip="Search (Ctrl+K)"
                             Command="{Binding ToggleCommandPaletteCommand}"
+                            AutomationProperties.Name="Search"
                             Margin="10,0,0,0" VerticalAlignment="Center"
-                            WindowChrome.IsHitTestVisibleInChrome="True" />
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid Width="13" Height="13">
+                            <Ellipse Width="9" Height="9" Stroke="{DynamicResource App.Subtle}" StrokeThickness="1.2"
+                                     HorizontalAlignment="Left" VerticalAlignment="Top" />
+                            <Line X1="8" Y1="8" X2="12.5" Y2="12.5" Stroke="{DynamicResource App.Subtle}" StrokeThickness="1.2" />
+                        </Grid>
+                    </Button>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
