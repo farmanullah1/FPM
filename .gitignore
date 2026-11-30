@@ -3,8 +3,12 @@
 [Oo]bj/
 app/out/
 publish/
+artifacts/
+installer-output/
 *.binlog
+*.trx
 TestResults/
+coverage/
 
 # IDE
 .vs/
@@ -34,20 +38,28 @@ installer/Output/
 *.pem
 secrets.json
 
-# Runtime data
+# Runtime data (FPM writes these under %LOCALAPPDATA%\FPM; never commit a copy)
 *.log
 *.tmp
 *.pid
+/Data/
+cleanup_log.txt
+debloat_log.txt
+android_actions.log
+/journal/
+/backups/
+/quarantine/
 
 # Read-only references
 reference/
 platform-tools/
 
-# Agent and planning files
-AGENT_STATE.md
-BUILD_STATUS.md
-PROJECT_SPEC.md
-REA_REFERENCE_AUDIT.md
+# Agent and planning files (root-only, so tracked docs with the same name stay visible)
+/AGENT_STATE.md
+/BUILD_STATUS.md
+/PROJECT_SPEC.md
+/REA_REFERENCE_AUDIT.md
+/rea/
 FPM_Master_*.md
 FPM_Master_Prompt*.md
 FPM_FreeBuff_*.md
@@ -59,6 +71,9 @@ docs/freebuff/
 .windsurf/
 .antigravity/
 .freebuff/
+.gemini/
+.omnirush/
+.codebuff/
 investigation.cany/
 capture/
 inbox/

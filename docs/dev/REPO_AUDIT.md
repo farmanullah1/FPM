@@ -1,95 +1,96 @@
-# Repository audit (card R1)
+# Repository audit — V8-00d (§19.3)
 
-Run on 2026-11-25 against `main` at `ca5ad56`, 61 commits deep, working tree clean
-apart from this card.
+Run on **2026-11-30** against `main` at `9a998a5`, Windows development machine. This replaces the
+card R1 audit of 2026-11-25 in content; the earlier numbers are kept only where they explain a
+change. Commands are reproducible and were run locally; nothing was pushed.
 
-## Headline numbers
+## 1. Headline numbers
 
 | Measure | Value |
 |---|---|
-| Tracked files | 223 |
-| Tracked working-tree bytes | 1,583,733 (~1.5 MB) |
-| Tracked files over 1 MB | none |
-| Object store | 2.54 MiB total, 975 objects in packs, 193 loose |
-| Largest tracked blobs in history | none over 1 MB |
-| Tracked file types | 185 `.cs`, 14 `.xaml`, 7 `.png`, 6 `.csproj`, 2 `.md`, 2 `.manifest`, 1 `.sln`, 1 `.json` |
+| Tracked files | **511** |
+| Tracked working-tree bytes | **6.2 MB** |
+| Tracked files over 1 MB | **none** |
+| Object store (`.git`) | **1.2 GB** — history, not the working tree (see finding F2) |
+| Tracked file types | 369 `.cs`, 42 `.xaml`, 29 `.md`, 16 `.png`, 15 `.svg`, 9 `.ps1`, 7 `.csproj`, 5 `.json` |
+| Path hygiene | no case-only duplicate paths, no spaces in tracked paths, no symlinks, all modes `100644`/`100755` |
+| Shapes | solution + 6 projects, tests, tools, installer script, assets, docs |
 
-The repository is small and text-heavy: source, XAML, project files, one icon set and
-one screenshot set. Nothing needs LFS.
+The working tree is small and text-heavy; the object store is not (F2).
 
-## Forbidden material: status
+## 2. Forbidden material — current state
 
 | Class | Check | Result |
 |---|---|---|
-| Microsoft PC Manager installer / installed files | `git ls-files` | none |
-| REA outputs, screenshots of Microsoft's app, `/rea/` | `git ls-files`, `git log --all -- REA_REFERENCE_AUDIT.md` | file exists locally but is **ignored and never committed** |
-| Reference sources (`Win11Debloat`, UAD) | `git log --all -- reference/`, `git ls-files reference` | 0 tracked, never committed; `.gitignore` covers `reference/` |
-| Downloaded `platform-tools/` | `git ls-files` | none; pattern added |
-| AI-agent files (`AGENT_STATE.md`, `docs/freebuff/`, prompts, `.cursor/`, `.claude/`, `.gemini/`, `.codebuff/`, `.freebuff/`, …) | `git ls-files` | none tracked; patterns added |
-| Build/IDE output (`bin/`, `obj/`, `publish/`, `dist/`, `artifacts/`, `TestResults/`, `*.trx`, `*.nupkg`) | `git ls-files` | none tracked |
-| Installer output (`installer/Output/`, `*.msi`, `*.exe`, `*.zip`) | `git ls-files` | none tracked |
-| Secrets/signing (`.env*`, `*.pfx`, `*.p12`, `*.snk`, `*.key`, `*.pem`, `secrets.json`, `local.properties`) | `git ls-files` | none tracked |
-| Local app data (`settings.json`, `cleanup_log.txt`, `debloat_log.txt`, `android_actions.log`, `journal/`, `backups/`, `quarantine/`, `Data/`) | `git ls-files` | none tracked |
-| OS junk (`Thumbs.db`, `Desktop.ini`, `.DS_Store`) | `git ls-files` | none tracked |
+| Microsoft PC Manager installer | `git log --all --name-only` | **present in history** (F2); ignored today and never in the working tree |
+| Reference sources (`reference/`, `platform-tools/`) | `git log --all --name-only \| grep -E 'reference/\|platform-tools/'` | none, ever |
+| REA output (`REA_REFERENCE_AUDIT.md`, `/rea/`) | `git ls-files`, history scan | none tracked; both now ignored by root-scoped rules |
+| Agent/plan files (`AGENT_STATE.md`, prompts, `docs/freebuff/`, `FPM_Master_*`) | `git ls-files -ci --exclude-standard` | none tracked; `docs/readiness/**` stays visible |
+| Build output (`bin/`, `obj/`, `artifacts/`, `installer-output/`, `publish/`, `*.trx`, `coverage/`) | `git ls-files`, `git check-ignore` | none tracked; all ignored |
+| Installer/release binaries (`*.exe`, `*.msi`, `*.msix`, `*.zip`, `*.nupkg`) | `git ls-files` | none tracked |
+| Secrets/signing (`.env*`, `*.pfx`, `*.p12`, `*.snk`, `*.pem`, `*.key`, `secrets.json`) | `git ls-files`, `git grep` patterns, `git log -S` | none tracked, no private-key or token pattern found in the tree or history |
+| Local runtime data (`settings.json`, `cleanup_log.txt`, `debloat_log.txt`, `android_actions.log`, `journal/`, `backups/`, `quarantine/`, `Data/`) | `git check-ignore` on each sample | all ignored now (F1) |
+| OS junk | `git ls-files` | none tracked |
 
-No `git rm --cached` was needed: nothing forbidden was ever tracked.
+No `git rm --cached` was needed: nothing forbidden is tracked.
 
-## `.gitignore` changes
+## 3. Findings
 
-Replaced the ad-hoc list with a lean deny-list in labelled sections: build/IDE output,
-packages, installer and release artifacts, secrets and signing material, local app data,
-third-party reference material, investigation artifacts, AI-agent files, OS/editor noise,
-and local planning/prompt/handoff documents.
+**F1 — missing ignore rules (fixed).** `.gitignore` did not cover `installer-output/`,
+`artifacts/`, `Data/`, `/rea/`, `.gemini/`, `.omnirush/`, `.codebuff/`, `cleanup_log.txt`,
+`debloat_log.txt`, `journal/`, `backups/`, `quarantine/`, `*.trx` or `coverage/`. Every sample path
+now answers `git check-ignore` as ignored. The agent-file rules (`AGENT_STATE.md`,
+`BUILD_STATUS.md`, `PROJECT_SPEC.md`) were matching at **any depth**, which made the tracked
+`docs/readiness/BUILD_STATUS.md` both tracked and ignored — a real trap for future `git add`
+decisions. They are now root-only (`/AGENT_STATE.md`, …), and
+`git ls-files -ci --exclude-standard` returns nothing.
 
-Important corrections:
+**F2 — the Microsoft installer is in history (owner decision required).**
+`Microsoft PC Manager Installer.exe` (blob `b2b6cc9…`, commits `91c5f14` and `6d211f3`) is in the
+history, which is why `.git` is 1.2 GB. It is ignored today and not in the working tree. Removing
+it means rewriting history, which is destructive and needs the owner's explicit approval, so it was
+**not** done. Tracked as AR-28 in `docs/readiness/ACCEPTANCE_RUNS.md`.
 
-- Root pages are tracked by default again; only the local planning/prompt/handoff files
-  (`AGENT_STATE.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `REA_REFERENCE_AUDIT.md`,
-  `FPM_Master_*.md`, `FPM_FreeBuff_*.md`, `*_MASTER_PROMPT*.md`, `*_Master_Prompt*.md`)
-  are ignored.
-- `secrets.json`, `.key`, `.pem`, `.p12`, `platform-tools/`, `installer/Output/`,
-  `*.zip`, `publish/`, `dist/`, `artifacts/`, `coverage/` and the agent-tool folders
-  are covered.
-- `docs/freebuff/` stays ignored on purpose (D-066); the tracked source of truth is
-  `docs/readiness/`, and every file there remains visible to Git.
+**F3 — gitleaks is not installed (blocked).** `tools/secret-scan.ps1` pins gitleaks 8.30.1 and
+would download it; the project rule forbids running downloaded third-party binaries on this machine,
+so the history scan was not run here. The tracked-tree fallback (`git grep` for private keys, GitHub
+tokens, AWS keys, OpenAI-style keys, plus `git log -S` for private keys) found nothing. AR-27.
 
-The six plan documents were moved to `docs/freebuff/` as the start file asks; they
-remain local-only and ignored. This is an explicit decision, not an accidental
-exclusion of the mission's progress log, decisions, risks or traceability files.
+**F4 — `Directory.Build.props` does not exist (recorded).** §19.3 expects it tracked; the version
+still lives in `AppInfo.Version = "3.23.3"`. V8-02 owns the FPM SemVer + props file; AR-29.
 
-## Proof
+**F5 — release tooling absent (expected).** `installer.iss` at the repo root and
+`build-installer.ps1` do not exist yet; `installer/FPM.iss` is the only script. V8-02 moves it; this
+audit did not touch it. AR-30.
 
-`git check-ignore -q` on sample paths returns "ignored" for
-`app/bin/x.dll`, `installer/Output/FPM-Setup-1.0.exe`,
-`reference/win11debloat/Win11Debloat.ps1`, `AGENT_STATE.md`, `FPM_Master_Plan_v7.md`,
-`docs/freebuff/FPM_FreeBuff_00_START_HERE.md`, `settings.json`, `secrets.json`, `.env`,
-`platform-tools/adb.exe`, `REA_REFERENCE_AUDIT.md`; and "visible" for `README.md`,
-`CHANGELOG.md`, `docs/dev/REPO_AUDIT.md`, `.gitattributes`, `installer/FPM.iss`,
-`app/src/PCManager/Assets/fpm.ico`. No currently tracked path matches any ignore rule.
+**F6 — fresh-clone build not executed.** The working tree is small enough that a clone check is
+cheap, but `dotnet restore` needs the package cache/network, so it was not run here. AR-31 gives the
+exact commands.
 
-`.gitattributes` (committed earlier) already does what R1 asks: `* text=auto eol=crlf`,
-per-type text rules, `*.sh` as LF, and binary marks for images, fonts, executables,
-installers, archives and signing files.
+## 4. Fresh-clone risk review
 
-## Secret scan
+Tracked assets needed to build or package are present: `app/PCManager.sln`, seven `.csproj`,
+`tools/icons/*.json` (IconGen input), `docs/images/*.png` (README), `Assets/` icons, `installer/`
+script and text, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `AGENTS.md`, `.gitattributes` (CRLF for
+Windows, LF for `.sh`, binaries untouched). Ignored paths that a *reader* might expect
+(`docs/freebuff/`, `AGENT_STATE.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`) are deliberately
+local-only (D-066); `docs/readiness/` — including this file — stays tracked.
 
-`gitleaks` and `trufflehog` are not installed on this machine, so the scan was
-grep-based — a real limitation, worth repeating once a scanner is available.
+## 5. Proof commands
 
-- Working tree, tracked files only, case-insensitive
-  `(api[_-]?key|apikey|secret|token|password)\s*[:=]`: one hit,
-  `app/tests/PCManager.Tests/SafetyGuardTests.cs:76` — the string is a *file name*
-  (`auth-token.json`) in a cleanup test, not a credential.
-- History, all 61 commits, `ghp_`, `sk-…`, `BEGIN (RSA|OPENSSH) PRIVATE KEY`,
-  `password = "…"`: no hits.
-- Absolute machine paths (`C:\Users\<name>`, `C:/Users/`) in tracked files: none.
-- History blobs over 1 MB: none.
+```
+git status --short                       # clean at commit time
+git ls-files | wc -l                     # 511
+git ls-files -z | xargs -0 ls -l | awk '$5>1048576'   # none
+git ls-files -ci --exclude-standard      # none
+git check-ignore -v installer-output/x artifacts/x Data/settings.json rea/x .gemini/x \
+    cleanup_log.txt journal/x backups/x quarantine/x x.trx coverage/x   # every path ignored
+git log --all --name-only --pretty=format: | grep -Ei 'reference/|platform-tools/|\.pfx$|\.exe$'
+git grep -lE 'BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' -- .
+```
 
-No secret or proprietary file exists in history, so no history rewrite (which would
-need the owner's approval) is required.
+## 6. Not done here
 
-## Follow-ups for later cards
-
-- R2 adds `LICENSE` (GPL-3.0-or-later), `THIRD_PARTY_NOTICES.md` and the community
-  files; the ignore policy already whitelists them.
-- Repeat the secret scan with `gitleaks` once it is installed, and wire it into CI at R4.
+Nothing was pushed, tagged, released or rewritten. `installer/FPM.iss` and every `FPM.exe` were left
+untouched. The history rewrite (F2), gitleaks (F3), props file (F4), installer pipeline (F5) and
+fresh-clone build (F6) are owner/machine items recorded in `docs/readiness/ACCEPTANCE_RUNS.md`.

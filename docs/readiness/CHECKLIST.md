@@ -78,6 +78,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-00c | Docs refresh for the real build | 3–5 h | `PROJECT_SPEC.md`, `BUILD_STATUS.md` snapshot + archive, consolidated `CHANGELOG.md`, `docs/readiness/ACCEPTANCE_RUNS.md` ledger | ☑ 2026-11-30 — spec rewritten; status re-snapshotted at `e307b89` with gates; 26 runtime rows, 3 PASS (dev coexistence, capture matrix, UIA probe), rest OPEN/BLOCKED. **Not verified:** every OPEN/BLOCKED row stays open |
 
+| V8-00d | `.gitignore` + repo hygiene audit | 1–2 h | §19.3 checklist: tracked/ignored state, large files, secrets, history, fresh-clone risks; fixes in the tree; audit written | ☑ 2026-11-30 — 14 ignore rules added, agent files root-scoped, `git ls-files -ci` empty, `docs/dev/REPO_AUDIT.md` written. **Not verified:** gitleaks history scan (tool absent) and the history rewrite for the installer blob — AR-27/AR-28 |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

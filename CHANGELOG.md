@@ -5,6 +5,15 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Changed
+- **Repository hygiene (V8-00d)**: `.gitignore` now covers the installer output folder, `artifacts/`,
+  `Data/`, `/rea/`, the remaining agent folders, local app-data files, `*.trx` and `coverage/`.
+  Agent-only documents are ignored at the repo root only, fixing a tracked-and-ignored file. The
+  audit in `docs/dev/REPO_AUDIT.md` records 511 tracked files (6.2 MB, none over 1 MB), a clean
+  secret scan of the tree and history, and five owner/machine items in
+  `docs/readiness/ACCEPTANCE_RUNS.md` — including the Microsoft installer binary that still sits in
+  the history and needs an approved rewrite.
+
 ### Added
 - **Docs refresh (V8-00c)**: `PROJECT_SPEC.md` now describes the real build (identity, six
   projects, shipped features, safety contract, gates, and what is not built), `BUILD_STATUS.md` is

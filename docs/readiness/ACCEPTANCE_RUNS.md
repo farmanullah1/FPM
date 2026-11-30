@@ -36,6 +36,12 @@ quoted), **FAIL** (with the defect that must be fixed).
 | AR-25 | GitHub Release download and install | Publish v1.0.0 after owner confirmation, then install from the Release page | **BLOCKED** — owner confirmation |
 | AR-26 | Taskbar pin flow | Tour/Settings button plus finish-page how-to | **OPEN** — surface is V8-19 |
 
+| AR-27 | gitleaks history scan | `powershell -File tools/secret-scan.ps1` on a machine allowed to fetch the pinned gitleaks 8.30.1 binary, or run the CI secret-scan job | **BLOCKED** — tool absent here and the project forbids running downloaded third-party binaries; the tracked-tree `git grep`/`git log -S` fallback found no key or token pattern |
+| AR-28 | Microsoft PC Manager installer blob in history | Owner decision needed before any rewrite: `git filter-repo --path "Microsoft PC Manager Installer.exe" --invert-paths` (destructive; changes every hash) | **BLOCKED** — blob `b2b6cc9…` in commits `91c5f14`, `6d211f3`; not in the working tree; history rewrite needs explicit owner approval and was not attempted |
+| AR-29 | FPM `Directory.Build.props` with FPM SemVer | Add the props file and set `1.0.0`; verify `FPM.exe` file version and About page | **OPEN** — file does not exist; version still `3.23.3` in `AppInfo` (V8-02) |
+| AR-30 | Installer pipeline files | `installer.iss` at the repo root and `build-installer.ps1`; `git grep -n "FPM.iss"` must return nothing | **OPEN** — only `installer/FPM.iss` exists; V8-02 owns the move and was not touched |
+| AR-31 | Fresh-clone build | `git clone . <tmp>`, `dotnet restore app/PCManager.sln`, build, test on the clone | **OPEN** — needs the NuGet cache/network; the tracked asset list was verified instead (see `docs/dev/REPO_AUDIT.md` §4) |
+
 ## Rules
 
 1. Never mark a row PASS from a unit test, a build or an assumption.

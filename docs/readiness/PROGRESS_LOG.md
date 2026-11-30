@@ -956,3 +956,19 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | no source change in this card | not re-run for this card; last full run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
 | Not verified | every OPEN/BLOCKED ledger row | remains open; nothing in this card claims runtime behaviour |
 | Ignore policy | `git check-ignore -v PROJECT_SPEC.md BUILD_STATUS.md` | both are deliberately local-only (`.gitignore` 48–49, D-066), so the public evidence for this card is `ACCEPTANCE_RUNS.md` plus the plan/checklist rows; the spec and snapshot are kept on disk for agents |
+
+## 2026-11-30 — V8-00d repo hygiene audit (v8.2 §19.3)
+
+| Check | Evidence | Result |
+|---|---|---|
+| Tracked state | `git ls-files \| wc -l`; `git status --short` | 511 files, clean tree at start |
+| Size | `git ls-files -z \| xargs -0 ls -l`; `du -sh .git` | 6.2 MB working tree, **0 files > 1 MB**, object store **1.2 GB** |
+| Missing rules | `git check-ignore` on each §19.3 sample | fixed: `installer-output/`, `artifacts/`, `Data/`, `/rea/`, `.gemini/`, `.omnirush/`, `.codebuff/`, `cleanup_log.txt`, `debloat_log.txt`, `journal/`, `backups/`, `quarantine/`, `*.trx`, `coverage/` |
+| Root-scoping | `git ls-files -ci --exclude-standard` | before: `docs/readiness/BUILD_STATUS.md` was tracked **and** ignored; agent-file rules are now root-only, output empty |
+| History | `git log --all --name-only` | **`Microsoft PC Manager Installer.exe`** (blob `b2b6cc9…`, commits `91c5f14`, `6d211f3`) is in history — recorded AR-28; not rewritten (destructive, owner decision) |
+| Secrets | `git grep -lE 'BEGIN (RSA\|OPENSSH\|EC\|PGP) PRIVATE KEY\|ghp_…\|AKIA…\|sk-…'`; `git log -S "BEGIN RSA PRIVATE KEY"` | no finding in tree or history. gitleaks itself is absent here and the pinned download was not executed (project rule) — AR-27 |
+| Path hygiene | case-duplicate scan, spaces, `git ls-files -s` modes | none: no case collisions, no spaces, no symlinks, only 100644/100755 |
+| Fresh clone | tracked asset list (`Assets/`, `docs/images/`, `tools/icons/`, `installer/`, `.gitattributes`) | all present; an actual clone+restore was not run (AR-31) |
+| Other findings | `find`/`git ls-files` | no `Directory.Build.props` (AR-29); no root `installer.iss` or `build-installer.ps1` (AR-30, V8-02, untouched) |
+| Audit file | `docs/dev/REPO_AUDIT.md` | rewritten for 2026-11-30 with findings F1–F6 and the proof commands |
+| Gates | no source file changed (docs + `.gitignore` only) | not re-run by design; the last real run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
