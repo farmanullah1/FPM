@@ -928,3 +928,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Clears | confirmed dialogs, then `ClearLogs` / `ClearGrowthSnapshots` / `ClearCleanupHistory` | logs delete only `*.log` (locked files counted and reported), growth and history go through their services; user files untouched |
 | Tests | `PrivacyTests` (9) over temporary folders and hand-written fakes | 509 total passed, 0 failed |
 | Not verified | the live Settings render, real locked-log behaviour, and Light/Dark 360/460/640/1280 captures | recorded open; no app was run |
+
+## 2026-11-30 — V8-00b dev instance + capture tooling (v8.2 §19)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Switch | `Core/DevInstance.cs` parses `--dev` and `--theme light|dark`; `AppInfo.UseDevIdentity` switches name/AUMID/mutex; `SingleInstanceChannel.BuildPipeName(".Dev")` | without `--dev` every value is the production one (tested); `--theme` is ignored unless `--dev` is present |
+| Data root | `%LOCALAPPDATA%\FPM-dev` chosen before DI, so settings, logs and history are separate | observed: dev root created with its own `settings.json` and `logs\app-20261130.log` |
+| Identity | window title `FPM DEV`, title-bar `DEV` pill bound to `MainViewModel.IsDevInstance`, AUMID `FPM.Dev.Desktop.8A4F2C1E`, mutex `FPM_SingleInstance_DEV_8A4F2C1E` | capture `home-light-460.png` shows `FPM DEV` + `DEV` badge |
+| Concurrency proof | normal instance pid 29288 (`FPM`) and dev instance pid 61292 (`FPM DEV`) ran together | `Production still running: True; pid unchanged: True; handle unchanged: True; title 'FPM'`; settings SHA-256 `619C0E9E…295D8F` identical before/after; dev `--exit` left production alive; the production instance this run started was closed and its settings restored from a temp backup |
+| Capture matrix | `powershell -File tools/capture-matrix.ps1 -SkipBuild` | 8 files, 75–156 KB each: `home-{light,dark}-{360,460,640,1280}.png`; a parse bug in the failure path (`"$theme:"`) was found and fixed before the run |
+| UIA probe | `powershell -File tools/uia-probe.ps1 -View Home` | `Probe wrote 180 element rows (154 named) to artifacts\uia\probe-home.txt`; window name `FPM DEV`, pid matches the launched dev instance |
+| Isolation guards in the tools | both find the window by the `FPM DEV` title plus the tracked process id, and only resize/capture/close that process | a production window cannot be selected by name; the probe never enumerates other FPM processes for clicks |
+| Tests | `DevInstanceTests` | **523 passed** (509 + 14 cases), 0 failed |
+| Gates | build, lint, contrast, IconGen | 0 warnings / 0 errors; 360 literals / 10 files; OK both themes; 113 icons / 213 geometries |
+| Not verified | screenshots of the owner's installed production build; tools at other DPI scales; the `DEV` badge on a real taskbar | recorded open, not claimed |

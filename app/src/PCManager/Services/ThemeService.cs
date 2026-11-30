@@ -19,10 +19,17 @@ public sealed class ThemeService : IThemeService
     private static readonly Uri LightTheme = new("Styles/Themes/Light.xaml", UriKind.Relative);
     private static readonly Uri DarkTheme = new("Styles/Themes/Dark.xaml", UriKind.Relative);
 
+    /// <summary>
+    /// v8.2 V8-00b: a dev capture can force a theme without writing settings. Null in every normal
+    /// run, so this never changes the owner's theme choice.
+    /// </summary>
+    public static ThemeOption? Override { get; set; }
+
     public ThemeOption Current { get; private set; } = ThemeOption.System;
 
     public void Apply(ThemeOption option)
     {
+        option = Override ?? option;
         Current = option;
 
         bool dark = option switch

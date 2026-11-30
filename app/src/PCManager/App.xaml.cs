@@ -41,11 +41,18 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // v8.2 V8-00b: --dev gets its own data root, mutex, pipe, AUMID and label. Without the
+        // switch every value below is the production one, so nothing changes for the owner.
+        DevInstanceOptions devInstance = DevInstanceOptions.Parse(
+            e.Args, AppInfo.DefaultDataFolder);
+        AppInfo.UseDevIdentity(devInstance.IsDev);
+        ThemeService.Override = devInstance.ThemeOverride;
+
         if (e.Args.Any(argument =>
                 string.Equals(argument, "--exit", StringComparison.OrdinalIgnoreCase)))
         {
             SingleInstanceChannel.TrySendExit(
-                SingleInstanceChannel.BuildPipeName(),
+                SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix),
                 TimeSpan.FromSeconds(3));
             Shutdown(0);
             return;
@@ -55,11 +62,18 @@ public partial class App : Application
         AppIdentity.ApplyAppUserModelId(AppInfo.AppUserModelId);
 
         // v7 §19: portable.flag or --portable puts every write under .\Data; nothing is moved or deleted.
-        PortableModeStatus portableMode = PortableModeResolver.Resolve(
-            AppContext.BaseDirectory,
-            AppInfo.DefaultDataFolder,
-            e.Args,
-            PortableModeResolver.ProbeWritable);
+        // A dev instance always uses its own root and never reads the owner's settings.
+        PortableModeStatus portableMode = devInstance.IsDev
+            ? new PortableModeStatus(
+                false,
+                devInstance.DataRoot,
+                $"Dev instance: every write goes to {devInstance.DataRoot}.",
+                "dev")
+            : PortableModeResolver.Resolve(
+                AppContext.BaseDirectory,
+                AppInfo.DefaultDataFolder,
+                e.Args,
+                PortableModeResolver.ProbeWritable);
         AppInfo.UseDataFolder(portableMode.DataRoot);
 
         if (!TryAcquireSingleInstance())
@@ -67,7 +81,7 @@ public partial class App : Application
             // Another FPM owns the mutex (full UI or toolbar-only). Ask it to show itself, then leave;
             // never start a competing shell or a second toolbar.
             bool forwarded = SingleInstanceChannel.TrySendShow(
-                SingleInstanceChannel.BuildPipeName(), TimeSpan.FromSeconds(3));
+                SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix), TimeSpan.FromSeconds(3));
             Shutdown(forwarded ? 0 : 1);
             return;
         }
@@ -131,7 +145,8 @@ public partial class App : Application
         _services = collection.BuildServiceProvider();
 
         // Hand-off channel: a second launch asks this process to show its window.
-        _channel = new SingleInstanceChannel();
+        _channel = new SingleInstanceChannel(
+            SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix));
         _channel.ShowRequested += OnShowRequested;
         _channel.ExitRequested += OnExitRequested;
         _channel.Start();

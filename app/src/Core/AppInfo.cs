@@ -10,20 +10,30 @@ namespace PCManager.Core;
 /// </summary>
 public static class AppInfo
 {
+    private static bool _isDev;
+
+    /// <summary>True only for <c>FPM.exe --dev</c>; everything below follows it.</summary>
+    public static bool IsDevInstance => _isDev;
+
+    /// <summary>Applies the dev identity. Called once at startup from the parsed command line.</summary>
+    public static void UseDevIdentity(bool isDev) => _isDev = isDev;
+
     /// <summary>Name shown in the window title, tray tooltip and About card.</summary>
-    public const string ProductName = "FPM";
+    public static string ProductName => _isDev ? "FPM DEV" : "FPM";
 
     /// <summary>Product subtitle / short description.</summary>
     public const string ProductSubtitle = "Windows PC Manager";
 
     /// <summary>Per-user AppUserModelID used for taskbar grouping and notifications.</summary>
-    public const string AppUserModelId = "FPM.Desktop.8A4F2C1E";
+    public static string AppUserModelId =>
+        _isDev ? "FPM.Dev.Desktop.8A4F2C1E" : "FPM.Desktop.8A4F2C1E";
 
     /// <summary>
     /// Global\... mutex: "Global\" makes it machine-wide so a second launch in another
     /// session cannot start a duplicate copy either.
     /// </summary>
-    public const string SingleInstanceMutexName = @"Global\FPM_SingleInstance_8A4F2C1E";
+    public static string SingleInstanceMutexName =>
+        _isDev ? "FPM_SingleInstance_DEV_8A4F2C1E" : @"Global\FPM_SingleInstance_8A4F2C1E";
 
     /// <summary>Folder name under %LOCALAPPDATA%.</summary>
     public const string DataFolderName = "FPM";

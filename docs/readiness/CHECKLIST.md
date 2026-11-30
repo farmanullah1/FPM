@@ -74,6 +74,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-00 | Re-baseline for v8.2 | 2–3 h | Fresh gates; §2 snapshot verified against the code; §19.1 path map confirmed; V8 wave added to `PHASE2_PLAN.md`; AGENTS.md points at v8.2 | ☑ 2026-11-29 — build 0/0, 509 tests, lint 360, contrast OK, IconGen 113. Corrections: theme default is already System, suite is 509 (not ≈500), history/reports now resolve under `%LOCALAPPDATA%\FPM`, `installer.iss`/`build-installer.ps1` still absent, version still `3.23.3`. **Not verified:** CI status of `origin/main` from this machine, and every capture/REA row |
 
+| V8-00b | Dev instance + capture tools | 4–6 h | `FPM.exe --dev` with its own data root, mutex, pipe, AUMID, title and DEV badge; `tools/capture-matrix.ps1` (360/460/640/1280 × Light/Dark) and `tools/uia-probe.ps1` | ☑ 2026-11-30 — dev root `%LOCALAPPDATA%\FPM-dev`; normal instance (pid 29288) stayed alive with the same window handle and identical settings SHA-256 while dev ran, and survived dev's exit; 8 real PNGs and 182 UIA rows produced; 523 tests; build 0/0; lint 360; contrast OK; IconGen 113. **Not verified:** production-instance captures on the owner's installed exe, and the tools at 125 %/200 % DPI scaling |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

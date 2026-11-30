@@ -146,7 +146,7 @@ Owner-runtime checks are recorded open, never as passed.
 | ID | Card | Status |
 |---|---|---|
 | V8-00 | Re-baseline: gates, §2 vs code, §19.1 path map, AGENTS.md → v8.2, V8 wave here | **DONE 2026-11-29** — build 0/0, 509 tests, lint 360, contrast OK, IconGen 113; corrections recorded in AGENT_STATE |
-| V8-00b | Dev instance (`--dev`) + capture harness | open |
+| V8-00b | Dev instance (`--dev`) + capture harness | **DONE 2026-11-30** — `--dev` gets `%LOCALAPPDATA%\FPM-dev`, its own mutex/pipe/AUMID and an `FPM DEV` title + badge; verified beside a live normal instance (pid 29288 alive, same handle, settings SHA-256 unchanged). `tools/capture-matrix.ps1` wrote 8 PNGs (360/460/640/1280 × Light/Dark); `tools/uia-probe.ps1` wrote 182 element rows (154 named) for Home. 523 tests, 0/0 build, gates at baseline |
 | V8-00c | Docs refresh (PROJECT_SPEC, BUILD_STATUS, ACCEPTANCE_RUNS) | open |
 | V8-00d | `.gitignore` + repo hygiene audit (§19.3) | open |
 | V8-01 | REA v2 pass + POPUP_SPECS + screenshot compare | open — needs the owner's screenshots and a VM |
@@ -173,4 +173,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-00b (dev instance + capture harness).
+**Next card:** V8-00c (docs refresh: PROJECT_SPEC, BUILD_STATUS, ACCEPTANCE_RUNS).

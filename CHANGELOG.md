@@ -6,6 +6,15 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Dev instance (`FPM.exe --dev`)**: a second FPM that keeps its own data root
+  (`%LOCALAPPDATA%\FPM-dev`), single-instance mutex, hand-off pipe and AppUserModelID, and shows an
+  `FPM DEV` title plus a `DEV` badge. `--theme light|dark` is honoured only with `--dev`, so a capture
+  can force a theme without writing the owner's settings. Launching it leaves a running normal
+  instance and its settings untouched, verified with both processes open at once.
+- **`tools/capture-matrix.ps1`** captures the dev window at 360/460/640/1280 in Light and Dark, and
+  **`tools/uia-probe.ps1`** dumps the dev window's automation tree for a named view. Both find the
+  window by its `FPM DEV` title and the process they started, never by process name alone.
+
 - **Privacy & data card (v8.2 M8 / v7 §18)**: Settings lists every path FPM writes — data root,
   settings, logs, cleanup history, reports, quarantine, protected paths, growth snapshots, debloat
   journal and backups, Android backups/lists/action log, platform-tools and toolbox layout — with

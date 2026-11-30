@@ -259,6 +259,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public string ProductName => AppInfo.ProductName;
 
+    /// <summary>v8.2 V8-00b: shows the DEV badge only in a <c>--dev</c> instance.</summary>
+    public bool IsDevInstance => AppInfo.IsDevInstance;
+
     public string VersionText => $"Version {AppInfo.Version}";
 
     [ObservableProperty]

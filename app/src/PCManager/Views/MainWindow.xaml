@@ -123,9 +123,14 @@
                            Width="17" Height="17" Stretch="Uniform"
                            VerticalAlignment="Center"
                            AutomationProperties.Name="FPM emblem" />
-                    <TextBlock Text="FPM"
+                    <TextBlock Text="{Binding ProductName}"
                                FontSize="11.5" FontWeight="SemiBold"
                                Margin="8,0,0,0" VerticalAlignment="Center" />
+                    <TextBlock Text="DEV" FontSize="9" FontWeight="Bold"
+                               Margin="{StaticResource Thickness.2}" VerticalAlignment="Center"
+                               Foreground="{DynamicResource App.AccentLabel}"
+                               Visibility="{Binding IsDevInstance, Converter={StaticResource BoolToVisibility}}"
+                               AutomationProperties.Name="Development instance" />
                     <Button Style="{StaticResource CaptionButton}"
                             Content="&#x2190;" ToolTip="Back (Alt+Left)"
                             Command="{Binding GoBackCommand}"

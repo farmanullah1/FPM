@@ -96,7 +96,9 @@ public sealed class PrivacyDataService : IPrivacyDataService
 
         return new PrivacyReport(
             DataRoot: root,
-            ModeText: _portable?.Status.ModeText ?? "Installed mode",
+            ModeText: AppInfo.IsDevInstance
+                ? "Dev instance"
+                : _portable?.Status.ModeText ?? "Installed mode",
             ModeReason: _portable?.Status.Reason
                 ?? "No portable.flag or --portable was found, so FPM keeps its per-user data folder.",
             Locations: locations.Select(Inspect).ToArray(),

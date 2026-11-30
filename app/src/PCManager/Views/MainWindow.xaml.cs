@@ -58,6 +58,10 @@ public partial class MainWindow : FpmWindow
         _logger = logger;
         DataContext = viewModel;
 
+        // v8.2 V8-00b: a stable, distinct window title so capture tools can find the dev shell
+        // without guessing and never mistake the owner's window for it.
+        Title = AppInfo.ProductName;
+
         _smoothScrollTimer.Tick += OnSmoothScrollTick;
 
         RestoreWindowBounds();

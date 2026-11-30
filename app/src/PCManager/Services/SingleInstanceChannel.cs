@@ -32,7 +32,8 @@ public sealed class SingleInstanceChannel : IDisposable
 
     public string PipeName => _pipeName;
 
-    public static string BuildPipeName()
+    /// <summary><paramref name="suffix"/> keeps a dev instance on its own pipe (v8.2 V8-00b).</summary>
+    public static string BuildPipeName(string suffix = "")
     {
         string sid;
 
@@ -46,7 +47,7 @@ public sealed class SingleInstanceChannel : IDisposable
             sid = Environment.UserName;
         }
 
-        return $"FPM.Instance.{sid}";
+        return $"FPM.Instance.{sid}{suffix}";
     }
 
     public void Start()
