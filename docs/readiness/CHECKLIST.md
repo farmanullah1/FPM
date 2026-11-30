@@ -84,6 +84,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-02 | Installer pipeline | 8–12 h | Root `installer.iss`, `build-installer.ps1`, one SemVer, real install/upgrade | ☑ 2026-11-30 — v1.0.0 setup **51,897,841 B** (payload 174.2 MB, portable 72,387,529 B), per-user silent install exit 0 into `%LOCALAPPDATA%\Programs\FPM`, launch + `--exit` clean, 1.0.0→1.0.1 upgrade kept a changed setting with one ARP entry, silent uninstall removed the folder and key while keeping user data; 527 tests, lint 360, contrast OK, IconGen 113/213. **Not verified:** Authenticode signing (AR-35, no certificate), all-users install (AR-36), upgrade from the old 3.23.3.0 build (AR-37) |
 
+| V8-03a | Window 460×680, breakpoints, 64 DIP rail | 6–10 h | Resize handling and labels at 360/460/640/1280 | ☑ 2026-11-30 — `ResponsiveLayout` tested at every boundary (439/440/640/641/959/960), 460×680 default in XAML + `AppSettings`, 64 DIP rail with 11 px two-line labels (tooltip kept), compact bottom bar, 220 DIP expanded sidebar; captures 360/460/640/1280 both themes. **Not verified:** keyboard focus order of the bottom bar, content cards still clip below 440 (HM-03/04) |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

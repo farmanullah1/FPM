@@ -64,11 +64,11 @@ public sealed class AppSettings
     /// <summary>Persisted Y coordinate of the floating toolbar (null for default placement).</summary>
     public double? FloatingToolbarTop { get; set; }
 
-    /// <summary>Persisted width of the main window (defaults to 560 standard panel).</summary>
-    public double MainWindowWidth { get; set; } = 560;
+    /// <summary>Persisted width of the main window (v8.2 §4: 460 DIP default).</summary>
+    public double MainWindowWidth { get; set; } = Layout.ResponsiveLayout.DefaultWidth;
 
-    /// <summary>Persisted height of the main window (defaults to 780 standard panel).</summary>
-    public double MainWindowHeight { get; set; } = 780;
+    /// <summary>Persisted height of the main window (v8.2 §4: 680 DIP default).</summary>
+    public double MainWindowHeight { get; set; } = Layout.ResponsiveLayout.DefaultHeight;
 
     /// <summary>Persisted X coordinate of the main window.</summary>
     public double? MainWindowLeft { get; set; }

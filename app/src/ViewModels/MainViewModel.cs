@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core;
+using PCManager.Core.Layout;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 
@@ -62,6 +63,15 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Settings, "Settings", "Preferences and about", "Settings", settingsPage)
         };
 
+        // Compact bottom bar order (v8.2 §4): Home · Protection · Storage · Apps · More.
+        CompactPages = new[]
+        {
+            Pages.First(p => p.Key == PageKeys.Home),
+            Pages.First(p => p.Key == PageKeys.Protection),
+            Pages.First(p => p.Key == PageKeys.Storage),
+            Pages.First(p => p.Key == PageKeys.Apps)
+        };
+
         navigation.Handler = SelectPage;
         _themeService.Apply(settings.Current.Theme);
 
@@ -69,6 +79,13 @@ public sealed partial class MainViewModel : ObservableObject
         _selectedPage = Pages[0];
 
         ToggleCommandPaletteCommand = new RelayCommand(ToggleCommandPalette);
+        NavigateToPageCommand = new RelayCommand<NavigationItem>(item =>
+        {
+            if (item is not null)
+            {
+                SelectedPage = item;
+            }
+        });
         CloseCommandPaletteCommand = new RelayCommand(() => IsCommandPaletteOpen = false);
         ExecutePaletteCommand = new RelayCommand<CommandPaletteEntry>(ExecuteCommand);
         GoBackCommand = new RelayCommand(GoBack, () => _navigationHistory.CanGoBack);
@@ -268,12 +285,24 @@ public sealed partial class MainViewModel : ObservableObject
     private bool _isExpandedSidebar;
 
     [ObservableProperty]
-    private double _currentWindowWidth = 560;
+    private bool _isCompact;
+
+    [ObservableProperty]
+    private double _currentWindowWidth = ResponsiveLayout.DefaultWidth;
+
+    public LayoutMode LayoutMode { get; private set; } = LayoutMode.Standard;
+
+    /// <summary>The four items that fit the compact bottom bar; everything else is under More.</summary>
+    public IReadOnlyList<NavigationItem> CompactPages { get; }
+
+    public IRelayCommand<NavigationItem> NavigateToPageCommand { get; }
 
     public void UpdateResponsiveLayout(double width)
     {
         CurrentWindowWidth = width;
-        IsExpandedSidebar = width >= 960;
+        LayoutMode = ResponsiveLayout.ModeFor(width);
+        IsExpandedSidebar = LayoutMode == LayoutMode.Expanded;
+        IsCompact = ResponsiveLayout.UsesBottomBar(LayoutMode);
     }
 
     private ViewModelBase _currentPage;

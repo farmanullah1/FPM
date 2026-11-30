@@ -6,6 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Changed
+- **Shell size and navigation (V8-03a)**: the window opens at 460×680 DIP with min 360×520, and the
+  rail is 64 DIP with 11 px labels that wrap to two lines instead of clipping. Breakpoints are
+  Compact < 440 · Standard 440–640 · Mid 641–959 · Expanded ≥ 960; compact shows a bottom bar
+  (Home · Protection · Storage · Apps · More) and expanded shows the 220 DIP sidebar.
+
 - **Repository hygiene (V8-00d)**: `.gitignore` now covers the installer output folder, `artifacts/`,
   `Data/`, `/rea/`, the remaining agent folders, local app-data files, `*.trx` and `coverage/`.
   Agent-only documents are ignored at the repo root only, fixing a tracked-and-ignored file. The

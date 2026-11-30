@@ -50,3 +50,14 @@ accepted gate are in `PROGRESS_LOG.md` and `DECISIONS.md` (D-027, D-028).
 The first uninstall run exposed a real defect: a silent uninstall auto-answered the data prompt with
 YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not UninstallSilent`, and
 `[UninstallDelete]` removes `install-choices.json`/`.applied` so no empty folder is left behind.
+
+## Shell layout (V8-03a, measured 2026-11-30)
+
+| Fact | Verified value |
+|---|---|
+| Default window | 460×680 DIP in `MainWindow.xaml` and `AppSettings` (test asserts both); min 360×520 kept |
+| Breakpoints | `ResponsiveLayout`: Compact <440 · Standard 440–640 · Mid 641–959 · Expanded ≥960; boundary tests 439/440/640/641/959/960 |
+| Rail | 64 DIP, 11 px labels, two-line wrap with the existing tooltip; compact replaces it with the bottom bar (Home · Protection · Storage · Apps · More); expanded is a 220 DIP sidebar |
+| Captures | 8 PNGs at 360/460/640/1280 × Light/Dark (61–162 KB); “Protection” fits on one line at 460 after the rail padding was tightened to 1 DIP |
+| Gates | build 0/0 (clean rebuild) · **543 tests** · lint 360 · contrast OK · IconGen 113/213 |
+| Not fixed here | Home cards still clip horizontally in compact (<440) until HM-03/04 restructure them |

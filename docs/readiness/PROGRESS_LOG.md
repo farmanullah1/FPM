@@ -1006,3 +1006,16 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | build 0/0; `dotnet test -c Release`; `tools/lint-xaml.ps1`; `tools/contrast-check.ps1`; `dotnet run --project tools/IconGen -- --check` | **527 passed**; lint **360**/10 files; contrast **OK both themes**; **113 icons / 213 geometries** |
 | Signing | `-Sign` path implemented and documented in the script header | **BLOCKED** — no certificate on this machine (AR-35); unsigned builds rely on SmartScreen "More info → Run anyway" |
 | Recorded | `BUILD_STATUS.md`, `ACCEPTANCE_RUNS.md` AR-29/AR-30 PASS, AR-35…AR-38 added | all-users install, old-3.23.3.0 upgrade and coexistence remain owner-run |
+
+## 2026-11-30 — V8-03a window size, breakpoints and rail (SH-01, SH-02)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Breakpoints | new `Core/Layout/ResponsiveLayout` + 16 tests | Compact <440 · Standard 440–640 · Mid 641–959 · Expanded ≥960; every boundary lands in exactly one mode |
+| Default size | `MainWindow.xaml` 460×680; `AppSettings` defaults; window-bounds fallbacks and initial position (476/696 from the work-area edge) | new settings start at 460×680 (tested); persisted sizes are still honoured |
+| Rail | `RailColumn` 64 DIP, label 11 px with `TextWrapping` and the existing tooltip; item padding 1 DIP and no rail margin so "Protection" fits on one line at 460 | no clipped labels at 360/460/640 |
+| Compact | rail collapses, `RailColumn` 0; bottom bar Home · Protection · Storage · Apps · More (More = command palette); `NavigateToPageCommand` + `CompactPages` in the view model | bottom bar present in the 360 captures, both themes |
+| Expanded | 220 DIP sidebar with icon + title + subtitle | 1280 captures show the sidebar at 220 |
+| Captures | `tools/capture-matrix.ps1` | 8 PNGs 360/460/640/1280 × Light/Dark; 61,497 / 86,837 / 107,616–108,790 / 159,330–161,755 B |
+| Gates | clean rebuild, `dotnet test -c Release`, lint, contrast, IconGen | build **0/0**; **543 passed**; lint **360**/10 files; contrast OK both themes; **113 icons / 213 geometries** |
+| Not fixed in this card | Home content still clips horizontally below 440 (Process card cut in the 360 capture) | recorded for HM-03/04; no layout hack added |

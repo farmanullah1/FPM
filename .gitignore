@@ -92,3 +92,6 @@ Thumbs.db
 
 # Owner-supplied reference images: never commit
 /Screenshots/
+
+# WPF generates these beside the project during XAML compilation
+*_wpftmp.csproj

@@ -7,6 +7,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media;
 using System.Windows.Threading;
 using PCManager.Core;
+using PCManager.Core.Layout;
 using PCManager.Core.Models;
 using PCManager.Motion;
 using PCManager.Services;
@@ -692,10 +693,10 @@ public partial class MainWindow : FpmWindow
 
         WindowBounds desired = saved ?? new WindowBounds
         {
-            Width = cfg.MainWindowWidth > 0 ? cfg.MainWindowWidth : 560,
-            Height = cfg.MainWindowHeight > 0 ? cfg.MainWindowHeight : 780,
-            Left = cfg.MainWindowLeft ?? Math.Max(work.Left, work.Right - 576),
-            Top = cfg.MainWindowTop ?? Math.Max(work.Top, work.Bottom - 796),
+            Width = cfg.MainWindowWidth > 0 ? cfg.MainWindowWidth : ResponsiveLayout.DefaultWidth,
+            Height = cfg.MainWindowHeight > 0 ? cfg.MainWindowHeight : ResponsiveLayout.DefaultHeight,
+            Left = cfg.MainWindowLeft ?? Math.Max(work.Left, work.Right - 476),
+            Top = cfg.MainWindowTop ?? Math.Max(work.Top, work.Bottom - 696),
             Maximized = saved is null && cfg.MainWindowMaximized,
         };
 
@@ -743,19 +744,13 @@ public partial class MainWindow : FpmWindow
 
     private void UpdateLayoutForWidth(double width)
     {
-        if (width < 480)
-        {
-            RailColumn.Width = new GridLength(52);
-        }
-        else if (width < 960)
-        {
-            RailColumn.Width = new GridLength(68);
-        }
-        else
-        {
-            RailColumn.Width = new GridLength(210);
-        }
-
+        // v8.2 §4: one breakpoint table for the rail and the layout; compact swaps the rail for
+        // the bottom bar, every other mode keeps the 64 DIP rail (220 when expanded).
+        LayoutMode mode = ResponsiveLayout.ModeFor(width);
+        RailColumn.Width = new GridLength(ResponsiveLayout.RailWidthFor(mode));
+        RailBorder.Visibility = ResponsiveLayout.UsesBottomBar(mode)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         _viewModel.UpdateResponsiveLayout(width);
     }
 
