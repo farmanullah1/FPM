@@ -89,3 +89,6 @@ installer_types.txt
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Owner-supplied reference images: never commit
+/Screenshots/
