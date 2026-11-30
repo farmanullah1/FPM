@@ -337,6 +337,67 @@
                 </StackPanel>
             </Border>
 
+            <!-- Privacy & data (v8.2 M8, v7 §18): real paths, retention, confirmed clears. -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                <StackPanel>
+                    <TextBlock Text="Privacy &amp; data" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Every path below is read from the running build. Nothing is stored outside these places." />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Margin="{StaticResource Thickness.1}">
+                        <Run Text="{Binding Privacy.ModeText}" FontWeight="SemiBold" />
+                        <Run Text=" — " /><Run Text="{Binding Privacy.ModeReason}" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding Privacy.DataRootText}" Style="{StaticResource CaptionText}"
+                               FontFamily="Consolas" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding Privacy.Locations}" Margin="{StaticResource Thickness.1}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource App.Border}"
+                                        Padding="{StaticResource Thickness.2}">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                                            <Run Text="{Binding Location.Label}" />
+                                            <Run Text="  " />
+                                            <Run Text="{Binding SizeText}" Foreground="{DynamicResource App.Subtle}" />
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Location.Path}" Style="{StaticResource CaptionText}"
+                                                   FontFamily="Consolas" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Location.Retention}" Style="{StaticResource CaptionText}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Location.Detail}" Style="{StaticResource CaptionText}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Privacy.NetworkText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="{Binding Privacy.NotStoredText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                    <WrapPanel Margin="{StaticResource Thickness.2}">
+                        <Button Content="Refresh" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.RefreshCommand}"
+                                AutomationProperties.Name="Refresh privacy and data" />
+                        <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.OpenDataFolderCommand}"
+                                AutomationProperties.Name="Open FPM data folder" />
+                        <Button Content="Clear logs" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearLogsCommand}"
+                                AutomationProperties.Name="Clear FPM logs" />
+                        <Button Content="Clear growth snapshots" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearGrowthCommand}"
+                                AutomationProperties.Name="Clear growth snapshots" />
+                        <Button Content="Clear cleanup history" Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearHistoryCommand}"
+                                AutomationProperties.Name="Clear cleanup history" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Privacy.StatusMessage}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
             <!-- About -->
             <Border Style="{StaticResource Card}" Padding="20">
                                     <StackPanel>

@@ -6,6 +6,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Privacy & data card (v8.2 M8 / v7 §18)**: Settings lists every path FPM writes — data root,
+  settings, logs, cleanup history, reports, quarantine, protected paths, growth snapshots, debloat
+  journal and backups, Android backups/lists/action log, platform-tools and toolbox layout — with
+  the real size on disk and the retention rule the owning code applies. Clear logs, growth snapshots
+  and cleanup history each ask for confirmation first and never touch user documents. The card also
+  states that network calls only happen when the user starts one, and that no telemetry, file
+  contents, clipboard or account data is stored.
+- **Cleanup history and reports** now default to FPM's own data folder instead of the legacy
+  `FarmanullahPCManager` folder, matching every other store; existing files are still migrated.
+
 - **FPM diagnostics (v7 §17)**: Settings now shows FPM's own process counters — CPU (reported only
   from a second sample so the first reading is not a guess), working set, private bytes, threads,
   handles, managed heap, GC collection counts and uptime — refreshed on demand. A failing counter

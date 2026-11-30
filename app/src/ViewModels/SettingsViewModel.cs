@@ -42,6 +42,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         IQuietModeService quietMode,
         IPortableModeService portable,
         IAppDiagnosticsService diagnostics,
+        PrivacyViewModel privacy,
         UndoCenterViewModel undoCenter,
         IMaintenanceReadinessService? readinessService = null)
     {
@@ -55,6 +56,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _quietMode = quietMode;
         _portable = portable;
         _diagnostics = diagnostics;
+        Privacy = privacy;
         UndoCenter = undoCenter;
         Battery = battery;
         Temperature = temperature;
@@ -89,6 +91,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     /// <summary>v7 §16.5 consolidated undo surface; the card binds to its own view model.</summary>
     public UndoCenterViewModel UndoCenter { get; }
+
+    public PrivacyViewModel Privacy { get; }
 
     /// <summary>T1: the same shared battery reading, including its honest unavailable state.</summary>
     public BatteryStatusViewModel Battery { get; }
@@ -145,6 +149,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         RefreshWhitelist();
         RefreshQuietModeStatus();
         SampleDiagnostics();
+        Privacy.Refresh();
         await UndoCenter.LoadAsync();
     }
 

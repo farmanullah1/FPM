@@ -898,3 +898,33 @@ the runtime evidence above is open.
 
 **v7 §17 acceptance:** the diagnostics surface required by §17 exists and reports only what it can
 measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded as such.
+
+## 2026-11-29 — V8-00 re-baseline (v8.2 §19)
+
+| Check | Evidence | Result |
+|---|---|---|
+| Tree | `git status` before the card showed a committed half-wired privacy service (`d94f0c5`) from the previous session | repaired first: the privacy service now compiles, is wired and tested; see the Privacy & data section below |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| Tests | `dotnet test …PCManager.Tests.csproj --no-build` | **509 passed**, 0 failed (500 before + 9 privacy) |
+| Gates | lint-xaml, contrast-check, IconGen `--check` | 360 literals / 10 files; OK both themes; 113 icons, 213 geometries |
+| §2 stack | `dotnet sln list`; `AssemblyName`; `AppInfo` | Core, Services, ViewModels, PCManager, Helper, Tests; `FPM` assembly; data `%LOCALAPPDATA%\FPM` — matches |
+| §2 window/rail | `Views/MainWindow.xaml` | **560×780**, min 360×520, rail **68 DIP** — SH-01/SH-02 "Before" lines true |
+| §2 theme | `AppSettings.Theme = ThemeOption.System`; `ThemeService` reads `AppsUseLightTheme` | default and live follow already exist — §2's "Sunlit Light default" is stale |
+| §2 installer | `installer/FPM.iss` with AppId; no root `installer.iss`; no `build-installer.ps1` | V8-02 "Before" lines true |
+| §2 version | `AppInfo.Version = "3.23.3"` | true; FPM SemVer is V8-02 work |
+| §19.1 path map | project folders listed above | confirmed: existing folders are used, the new ones in §19.1 are created by their cards |
+| V8 wave | `PHASE2_PLAN.md` §10 | 28 rows added; V8-00 marked DONE, next V8-00b |
+| §8 already DONE | SH-03 default/live follow only | no other §8 "Now" exists yet; SH-01/SH-02/SH-05 before-lines confirmed |
+| Not checked | CI status of `origin/main`, every capture, REA rows, and the runtime matrix | recorded as open, not claimed |
+
+## 2026-11-29 — Privacy & data card (v8.2 M8, v7 §18)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Paths | `PrivacyDataService` reads the running build's own services | data root, settings, logs, cleanup history, reports, quarantine, protected paths, growth snapshots, debloat journal/backups, Android backups/lists/log, platform-tools, toolbox layout |
+| Retention | from the code that owns each file | logs: one 2 MB-capped file per day, no auto-prune; history: newest 50 runs; reports/growth/quarantine: documented rules; "kept until you delete it" where nothing prunes |
+| Consistency fix | `CleanupHistoryService` and `CleanupReportExporter` still defaulted to `%LOCALAPPDATA%\FarmanullahPCManager` | moved to `AppInfo.DataFolder`; the existing migration already copies `cleanup_history.json`, and explicit test paths were unaffected |
+| Network | only user-started: speed test, Android package-list update, optional ADB download | stated in the card; no launch or background request exists in the code |
+| Clears | confirmed dialogs, then `ClearLogs` / `ClearGrowthSnapshots` / `ClearCleanupHistory` | logs delete only `*.log` (locked files counted and reported), growth and history go through their services; user files untouched |
+| Tests | `PrivacyTests` (9) over temporary folders and hand-written fakes | 509 total passed, 0 failed |
+| Not verified | the live Settings render, real locked-log behaviour, and Light/Dark 360/460/640/1280 captures | recorded open; no app was run |

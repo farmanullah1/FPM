@@ -1,4 +1,5 @@
 using System.Text;
+using PCManager.Core;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -16,10 +17,7 @@ public sealed class CleanupReportExporter : ICleanupReportExporter
     public CleanupReportExporter(IAppLogger logger, string? reportsFolder = null)
     {
         _logger = logger;
-        ReportsFolder = reportsFolder ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "FarmanullahPCManager",
-            "reports");
+        ReportsFolder = reportsFolder ?? Path.Combine(AppInfo.DataFolder, "reports");
     }
 
     public string ReportsFolder { get; }

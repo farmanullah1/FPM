@@ -137,3 +137,40 @@ deprioritises them in writing:
 - If context reaches ~70 %, write a handoff in `AGENT_STATE.md` (done / half-done / exact next
   command) and stop.
 - Ask the owner only for irreversible/destructive decisions; everything else is decided here.
+
+## 10. V8 wave (FPM_Master_Plan_v8.2.md §19) — current position
+
+One card per session, in order. Definition of Done = FreeBuff 00 §4 gates **plus** the card's ✔ lines.
+Owner-runtime checks are recorded open, never as passed.
+
+| ID | Card | Status |
+|---|---|---|
+| V8-00 | Re-baseline: gates, §2 vs code, §19.1 path map, AGENTS.md → v8.2, V8 wave here | **DONE 2026-11-29** — build 0/0, 509 tests, lint 360, contrast OK, IconGen 113; corrections recorded in AGENT_STATE |
+| V8-00b | Dev instance (`--dev`) + capture harness | open |
+| V8-00c | Docs refresh (PROJECT_SPEC, BUILD_STATUS, ACCEPTANCE_RUNS) | open |
+| V8-00d | `.gitignore` + repo hygiene audit (§19.3) | open |
+| V8-01 | REA v2 pass + POPUP_SPECS + screenshot compare | open — needs the owner's screenshots and a VM |
+| V8-02 | Installer pipeline (`installer.iss`, `build-installer.ps1`, version, size) | open — before-lines true: `installer/FPM.iss` only, no root script, `3.23.3` |
+| V8-03a–c | Window 460×680, 64 DIP rail, System theme, title bar/back arrow | open — 560×780 and 68 DIP rail verified in code |
+| V8-04 | `FeatureWindow` + `SubPage` framework | open |
+| V8-05 | Rocket-in-button Boost + temp consent | open |
+| V8-06a–d | Health check runner, window, result, optional illustration | open |
+| V8-07 | Process page + Memory tab | open |
+| V8-08a–c | Deep cleanup window, review, report | open |
+| V8-09 | Startup page | open |
+| V8-10a–c | Storage rows, Disk analysis window, Files page | open |
+| V8-11 | Apps v2 (hub, deep uninstall, updates) | open |
+| V8-12 | AI Tools v2 | open |
+| V8-13a–d | Toolbar pill, vertical dock, editor, virtual-desktop test | open |
+| V8-14a–c | Protection rows, helper commands, Troubleshoot page | open |
+| V8-15 | Restore v2 | open |
+| V8-16 | Agents v2 | open |
+| V8-17 | Debloat gate | open |
+| V8-18 | Settings v2 + About | open |
+| V8-19 | Guided tour + help | open |
+| V8-20 | Tray/notifications/palette | open |
+| V8-21, 21a–d | QA matrix, performance, accessibility/localization, carried sweep, security | open — runtime-heavy; 21a needs the owner's laptop |
+| V8-22 | README v2 + screenshots + About text | open |
+| V8-23 | Release v1.0.0 | open — owner confirmation required |
+
+**Next card:** V8-00b (dev instance + capture harness).

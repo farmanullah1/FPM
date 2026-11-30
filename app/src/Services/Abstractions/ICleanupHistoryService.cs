@@ -10,6 +10,9 @@ public interface ICleanupHistoryService
     IReadOnlyList<CleanupHistoryEntry> GetRecent(int maximum = 20);
 
     void Add(CleanupReport report);
+
+    /// <summary>Removes FPM's own history file; user files and reports are untouched.</summary>
+    void Clear();
 }
 
 /// <summary>Writes a completed report as Markdown or CSV to the app's reports folder.</summary>

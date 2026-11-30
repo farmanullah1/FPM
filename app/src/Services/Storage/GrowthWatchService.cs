@@ -41,6 +41,15 @@ public sealed class GrowthWatchService : IGrowthWatchService
 
     public string HistoryFilePath => _filePath;
 
+    public SnapshotRetention Retention
+    {
+        get
+        {
+            EnsureLoaded();
+            return _state?.Settings.Retention ?? SnapshotRetention.Days30;
+        }
+    }
+
     public bool IsPaused
     {
         get

@@ -5,31 +5,46 @@ coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
 
-1. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
+1. `FPM_Master_Plan_v8.2.md` (repo root, git-ignored) §0–§5 — the current plan and prompt pack. Pick the first V8 card in §19
+   that `AGENT_STATE.md` does not mark DONE and read only that card plus the sections it links.
+   Precedence: **v8.2** → `FPM_Master_Plan_v8.1.md` (superseded, history only) → `docs/freebuff/FPM_FreeBuff_v8_0*.md` (only where v8.2 §3.2 says *still valid*) → `docs/freebuff/FPM_FreeBuff_0*.md` →
+   `FPM_Master_Plan_v7.md` → v6.
+2. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
    session; never invent paths/APIs/versions; 0 warnings/0 errors; commit after each green card).
-2. `docs/readiness/README.md` — scope, success criteria, phase gates, definition of done.
-3. `docs/readiness/PHASE2_PLAN.md` — the ordered wave/card plan and current position.
-4. `docs/readiness/PROGRESS_LOG.md` — the only place progress is evidenced.
-5. The current card's section in `docs/freebuff/FPM_FreeBuff_0*.md`.
+3. `docs/readiness/README.md` — scope, success criteria, phase gates, definition of done.
+4. `docs/readiness/PHASE2_PLAN.md` — the ordered wave/card plan and current position (V8 wave added by card V8-00).
+5. `docs/readiness/PROGRESS_LOG.md` — the only place progress is evidenced.
 
 `docs/readiness/skills/` contains two project skills that must be applied on every card:
 `fpm-wpf-verification.md` (build/test/lint/contrast/runtime evidence) and
 `fpm-safety-contract.md` (any cleanup, debloat, ADB or helper change). They are repo files because
 the account skill library is full; read them directly.
 
+Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `FPM_Master_Plan_v8.2.md` §0.2.
+Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_*.md`); they are git-ignored.
+
 ## Non-negotiables
 
+- Installer: `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 [-Portable]` → `installer-output\`.
+  The Inno script is **`installer.iss` at the repo root** (not `installer/FPM.iss`); its AppId never changes.
 - Build: `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 warnings, 0 errors**.
 - Tests: `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false`.
 - Gates: `tools/lint-xaml.ps1` (ratchet, never raised), `tools/contrast-check.ps1`, `IconGen --check`.
 - Stop `FPM.exe` before building (DLL locks); never kill the IDE BuildHost.
 - No stubs, `TODO`, fake/sample data; unavailable data says “Unavailable” and why.
-- Files under 400 lines; tokens only; Light **and** Dark; 360/560/1280; reduced motion; keyboard and
+- Files under 400 lines; tokens only; Light **and** Dark; 360/460/640/1280; reduced motion; keyboard and
   automation names.
-- Never store/print/commit tokens, keys or personal data. Never push without the owner's explicit
-  confirmation. Never run downloaded or third-party scripts.
+- Never store/print/commit tokens, keys or personal data. Never push, tag, rename the repo or change signing without the
+  owner's explicit confirmation. Never run downloaded or third-party scripts.
 - Safety: scan → review → explicit approval → typed actions → verify → log → undo. Never touch
   Microsoft PC Manager, Windows critical processes, or protected Android packages.
+- Never remove an FPM-original feature; moving it into a merged section must keep a palette route (v8 L11).
+- Look like Microsoft PC Manager, never copy it: no Microsoft code, art, icons, marketing sentences or trademarks
+  (v8 L12; label policy in v8.2 §6.5).
+- Surfaces follow the presentation matrix in v8.2 §6.3 (Health check and Deep cleanup are windows; Process, Startup and
+  similar are in-app pages with a back arrow and a Pop-out).
+- Windows and Android debloat stay off by default and hidden until enabled in Settings → Features (v8 L13).
+- Never close an owner-started `FPM.exe --toolbar-only` to force a capture; record the capture as open.
 
 ## State and reporting
 
@@ -44,3 +59,8 @@ the account skill library is full; read them directly.
 - `reference/win11debloat` — Win11Debloat source (MIT); port data to typed C# tweaks.
 - `reference/universal-android-debloater` — UAD source/lists (GPL-3.0); port to C# package logic.
 - Never execute their scripts; never bundle Google platform-tools; never copy Microsoft assets.
+- `reference/rea-rea-agents-6.10.1` — REA tooling; use only as its own README documents, in a disposable VM (this PC is
+  Windows Home: no Windows Sandbox), for observing the reference app. Its output (`REA_REFERENCE_AUDIT.md`, `/rea/`) is
+  never committed.
+- `reference/screenshots/` — the owner's screenshots of the reference app, for side-by-side comparison only. Git-ignored;
+  never committed, embedded in the README, or copied into FPM.

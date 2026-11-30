@@ -10,6 +10,10 @@ public interface IGrowthWatchService
 {
     bool IsPaused { get; }
 
+    string HistoryFilePath { get; }
+
+    SnapshotRetention Retention { get; }
+
     Task<StorageGrowthReport> GetReportAsync(bool recordSnapshot, CancellationToken cancellationToken = default);
 
     void SetPaused(bool paused);

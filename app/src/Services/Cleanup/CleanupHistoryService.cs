@@ -1,4 +1,5 @@
 using System.Text.Json;
+using PCManager.Core;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 
@@ -23,10 +24,7 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
     public CleanupHistoryService(IAppLogger logger, string? historyFilePath = null)
     {
         _logger = logger;
-        HistoryFilePath = historyFilePath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "FarmanullahPCManager",
-            "cleanup_history.json");
+        HistoryFilePath = historyFilePath ?? Path.Combine(AppInfo.DataFolder, "cleanup_history.json");
     }
 
     public string HistoryFilePath { get; }
@@ -36,6 +34,25 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
         lock (_gate)
         {
             return Read().Take(Math.Max(0, maximum)).ToList();
+        }
+    }
+
+    public void Clear()
+    {
+        lock (_gate)
+        {
+            try
+            {
+                if (File.Exists(HistoryFilePath))
+                {
+                    File.Delete(HistoryFilePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Error("Cleanup history could not be cleared.", ex);
+                throw;
+            }
         }
     }
 

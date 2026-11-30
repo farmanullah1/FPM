@@ -40,6 +40,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAppDiagnosticsService>(provider => new PCManager.Services.Diagnostics.AppDiagnosticsService(
             provider.GetRequiredService<IProcessMetricsReader>(),
             provider.GetRequiredService<IAppLogger>()));
+        services.AddSingleton<IPrivacyDataService, PCManager.Services.Infrastructure.PrivacyDataService>();
         services.AddSingleton<ITempFileCleaner, TempFileCleaner>();
         services.AddSingleton<IBrowserCacheCleaner, BrowserCacheCleaner>();
         services.AddSingleton<IRecycleBinService, RecycleBinService>();

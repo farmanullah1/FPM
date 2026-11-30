@@ -343,6 +343,8 @@ public sealed class HealthScoreTests
         public void Add(CleanupReport report)
         {
         }
+
+        public void Clear() => Entries.Clear();
     }
 
     private sealed class FakeBoot : IBootTimeReader

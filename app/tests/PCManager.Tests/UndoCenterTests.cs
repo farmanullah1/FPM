@@ -297,6 +297,8 @@ public sealed class UndoCenterTests
         public void Add(CleanupReport report)
         {
         }
+
+        public void Clear() => Entries.Clear();
     }
 
     private sealed class FakeExporter : ICleanupReportExporter

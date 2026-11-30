@@ -71,6 +71,9 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 | 2.35 | Growth Watch & forecast (v7 §14) | 5–7 h | Optional local free-space snapshots with 7/30/90/unlimited retention, pause, clear and export; text-only unusual-growth and budget alerts; low-space forecast with confidence only when the samples support it; per-volume minimum-free and used-budget settings | ☑ 2026-11-29 — 23 focused tests, 488 total, build 0/0, lint 360, contrast OK, IconGen 113; real multi-day snapshot accrual and the Dark/360/560/1280 capture remain unverified |
 | 2.36 | FPM diagnostics card (v7 §17) | 2–4 h | Settings → FPM diagnostics: this app's own CPU (second sample only), working set, private bytes, threads, handles, managed heap, GC counts and uptime; every counter guarded with an honest unavailable state; refresh on demand | ☑ 2026-11-29 — 12 focused tests, 500 total, build 0/0, lint 360, contrast OK, IconGen 113. **Deferred (owner runtime):** the p50/p95 startup, idle-RAM and 60 fps budgets and the 1-hour soak; scan-worker queue/timer instrumentation is not present and the card says so |
 
+
+| V8-00 | Re-baseline for v8.2 | 2–3 h | Fresh gates; §2 snapshot verified against the code; §19.1 path map confirmed; V8 wave added to `PHASE2_PLAN.md`; AGENTS.md points at v8.2 | ☑ 2026-11-29 — build 0/0, 509 tests, lint 360, contrast OK, IconGen 113. Corrections: theme default is already System, suite is 509 (not ≈500), history/reports now resolve under `%LOCALAPPDATA%\FPM`, `installer.iss`/`build-installer.ps1` still absent, version still `3.23.3`. **Not verified:** CI status of `origin/main` from this machine, and every capture/REA row |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |
