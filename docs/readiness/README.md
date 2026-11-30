@@ -10,7 +10,7 @@ The plan copies in `docs/freebuff/`, `AGENT_STATE.md`, the root plan/prompt/hand
 read-only reference tree are intentionally local-only and git-ignored (D-066). This folder stays
 tracked; no status, decision, risk or evidence file depends on an ignored path.
 
-Status date: **2026-11-29**. Baseline commit: **`e33b5cb62a1aab340087261df0a4d24e2129dd3c`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding, the Storage Map, quiet/focus mode, boot-time tracking, the Undo Center, portable mode, the Home Health Score, Storage Growth Watch, the FPM diagnostics card, the Settings Privacy & data card (2026-11-29), and the `--dev` instance with its capture tools (2026-11-30).
+Status date: **2026-11-30**. Baseline commit: **`e307b89`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding, the Storage Map, quiet/focus mode, boot-time tracking, the Undo Center, portable mode, the Home Health Score, Storage Growth Watch, the FPM diagnostics card, the Settings Privacy & data card (2026-11-29), and the `--dev` instance with its capture tools (2026-11-30).
 
 ## 1. Documents in this folder
 
@@ -26,6 +26,7 @@ Status date: **2026-11-29**. Baseline commit: **`e33b5cb62a1aab340087261df0a4d24
 | `TRACEABILITY.md` | Requirement → card → file → acceptance-criteria matrix. |
 | `PROGRESS_LOG.md` | Dated log of verified steps; the only place progress is claimed. |
 | `PHASE2_PLAN.md` | The approved-order execution plan for the plan documents. |
+| `ACCEPTANCE_RUNS.md` | Runtime ledger: every item needing a machine, owner action or approval. |
 
 ## 2. Scope
 

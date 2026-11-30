@@ -76,6 +76,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-00b | Dev instance + capture tools | 4–6 h | `FPM.exe --dev` with its own data root, mutex, pipe, AUMID, title and DEV badge; `tools/capture-matrix.ps1` (360/460/640/1280 × Light/Dark) and `tools/uia-probe.ps1` | ☑ 2026-11-30 — dev root `%LOCALAPPDATA%\FPM-dev`; normal instance (pid 29288) stayed alive with the same window handle and identical settings SHA-256 while dev ran, and survived dev's exit; 8 real PNGs and 182 UIA rows produced; 523 tests; build 0/0; lint 360; contrast OK; IconGen 113. **Not verified:** production-instance captures on the owner's installed exe, and the tools at 125 %/200 % DPI scaling |
 
+| V8-00c | Docs refresh for the real build | 3–5 h | `PROJECT_SPEC.md`, `BUILD_STATUS.md` snapshot + archive, consolidated `CHANGELOG.md`, `docs/readiness/ACCEPTANCE_RUNS.md` ledger | ☑ 2026-11-30 — spec rewritten; status re-snapshotted at `e307b89` with gates; 26 runtime rows, 3 PASS (dev coexistence, capture matrix, UIA probe), rest OPEN/BLOCKED. **Not verified:** every OPEN/BLOCKED row stays open |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

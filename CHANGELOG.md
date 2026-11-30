@@ -6,6 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Docs refresh (V8-00c)**: `PROJECT_SPEC.md` now describes the real build (identity, six
+  projects, shipped features, safety contract, gates, and what is not built), `BUILD_STATUS.md` is
+  a fresh 2026-11-30 snapshot at `e307b89` with the 2026-11-23 file archived under `docs/archive/`,
+  and `docs/readiness/ACCEPTANCE_RUNS.md` is the single ledger for runtime items that need a
+  machine, owner action or approval — 26 rows, 3 already proven, the rest open or blocked.
 - **Dev instance (`FPM.exe --dev`)**: a second FPM that keeps its own data root
   (`%LOCALAPPDATA%\FPM-dev`), single-instance mutex, hand-off pipe and AppUserModelID, and shows an
   `FPM DEV` title plus a `DEV` badge. `--theme light|dark` is honoured only with `--dev`, so a capture
@@ -14,7 +19,6 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 - **`tools/capture-matrix.ps1`** captures the dev window at 360/460/640/1280 in Light and Dark, and
   **`tools/uia-probe.ps1`** dumps the dev window's automation tree for a named view. Both find the
   window by its `FPM DEV` title and the process they started, never by process name alone.
-
 - **Privacy & data card (v8.2 M8 / v7 §18)**: Settings lists every path FPM writes — data root,
   settings, logs, cleanup history, reports, quarantine, protected paths, growth snapshots, debloat
   journal and backups, Android backups/lists/action log, platform-tools and toolbox layout — with
@@ -573,7 +577,7 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 - Home and the floating toolbar share one `ApplySnapshot` helper, so the memory text cannot drift
   between the two surfaces.
 
-### Known gaps carried forward
+### Known gaps carried forward (0.1.0 audit; current state tracked in `docs/readiness/ACCEPTANCE_RUNS.md`)
 - **[PARTIAL]** Duplicate recycling is implemented and unit-tested; the shell move to the
   Recycle Bin was verified on one temporary file, but no real duplicate group was recycled from
   the UI and the card was not visually inspected.

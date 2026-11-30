@@ -943,3 +943,16 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Tests | `DevInstanceTests` | **523 passed** (509 + 14 cases), 0 failed |
 | Gates | build, lint, contrast, IconGen | 0 warnings / 0 errors; 360 literals / 10 files; OK both themes; 113 icons / 213 geometries |
 | Not verified | screenshots of the owner's installed production build; tools at other DPI scales; the `DEV` badge on a real taskbar | recorded open, not claimed |
+
+## 2026-11-30 — V8-00c docs refresh (v8.2 §19)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Project spec | `PROJECT_SPEC.md` did not exist at the repo root (only references to it) | written from the code: identity table, six projects, shipped features, surfaces **as they are now**, safety contract, gates, and a "not built yet" section |
+| Build status | old snapshot dated 2026-11-23, still describing `installer/FPM.iss` and the 2026-11-28 attempt | archived byte-for-byte to `docs/archive/BUILD_STATUS_2026-11-23.md`; root file re-snapshotted at `e307b89` with 523 tests, 0/0 build, lint 360, contrast OK, IconGen 113 and the real dev-coexistence result |
+| Acceptance ledger | runtime claims were scattered across `AGENT_STATE.md`, `PROGRESS_LOG.md` and the checklist | `docs/readiness/ACCEPTANCE_RUNS.md`: 26 rows with state; AR-06/07/08 PASS with quoted evidence from V8-00b, AR-10/12/13/14/23/24/25 BLOCKED on the owner, the rest OPEN |
+| CHANGELOG | `[Unreleased]` mixed the new entries with the 0.1.0 audit gaps | V8-00c entry added, stray blank line removed, the historical gap list now points at the ledger |
+| README index | 11 files listed, `ACCEPTANCE_RUNS.md` missing | added, and the status date/commit updated to `2026-11-30` / `e307b89` |
+| Gates | no source change in this card | not re-run for this card; last full run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
+| Not verified | every OPEN/BLOCKED ledger row | remains open; nothing in this card claims runtime behaviour |
+| Ignore policy | `git check-ignore -v PROJECT_SPEC.md BUILD_STATUS.md` | both are deliberately local-only (`.gitignore` 48–49, D-066), so the public evidence for this card is `ACCEPTANCE_RUNS.md` plus the plan/checklist rows; the spec and snapshot are kept on disk for agents |
