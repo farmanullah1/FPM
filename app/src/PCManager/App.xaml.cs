@@ -8,8 +8,10 @@ using PCManager.Cli;
 using PCManager.Core;
 using PCManager.Core.Debloat;
 using PCManager.Core.Models;
+using PCManager.Core.Windows;
 using PCManager.Motion;
 using PCManager.Services;
+using PCManager.Services.Windows;
 using MotionKit = PCManager.Motion.Motion;
 using PCManager.Services.Abstractions;
 using PCManager.Services.DependencyInjection;
@@ -35,6 +37,8 @@ public partial class App : Application
     private Mutex? _singleInstance;
     private SingleInstanceChannel? _channel;
     private System.Windows.Forms.NotifyIcon? _tray;
+    private System.Windows.Forms.ContextMenuStrip? _trayMenu;
+    private bool _traySmoke;
     private bool _toolbarOnly;
     private bool _isExiting;
 
@@ -48,6 +52,10 @@ public partial class App : Application
             e.Args, AppInfo.DefaultDataFolder);
         AppInfo.UseDevIdentity(devInstance.IsDev);
         ThemeService.Override = devInstance.ThemeOverride;
+
+        // Dev diagnostic: prove the tray menu routes without driving the user's mouse.
+        _traySmoke = devInstance.IsDev && e.Args.Any(argument =>
+            string.Equals(argument, "--tray-smoke", StringComparison.OrdinalIgnoreCase));
 
         if (e.Args.Any(argument =>
                 string.Equals(argument, "--exit", StringComparison.OrdinalIgnoreCase)))
@@ -104,6 +112,13 @@ public partial class App : Application
         collection.AddSingleton<IFloatingToolbarHost, FloatingToolbarHost>();
         collection.AddSingleton<IUserConfirmationService, MessageBoxConfirmationService>();
 
+        // §7.6: one feature window per key, opened from the palette, the tray or a page's Pop-out.
+        collection.AddSingleton<IFeatureWindowService>(sp => new FeatureWindowService(
+            sp.GetRequiredService<ISettingsService>(),
+            sp.GetRequiredService<IAppLogger>(),
+            () => sp.GetRequiredService<HomeViewModel>(),
+            () => sp.GetRequiredService<StorageViewModel>()));
+
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
 
@@ -144,6 +159,7 @@ public partial class App : Application
         collection.AddSingleton<FloatingToolbarWindow>();
 
         _services = collection.BuildServiceProvider();
+        FeatureWindows.Current = _services.GetRequiredService<IFeatureWindowService>();
 
         // v8.2 §17.4: the setup only records the Start-menu choices; the first launch applies them
         // for the signed-in user, once, through the same services Settings uses.
@@ -280,6 +296,12 @@ public partial class App : Application
             var menu = new System.Windows.Forms.ContextMenuStrip();
             menu.Items.Add("Open FPM", IconRasterizer.ToBitmap("Logo", 16), (_, _) => RequestShow());
 
+            // §7.6: the tray opens the feature windows whether or not the main window is showing.
+            menu.Items.Add("Health score", IconRasterizer.ToBitmap("HealthCheck", 16),
+                (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthScore));
+            menu.Items.Add("Growth watch", IconRasterizer.ToBitmap("Storage", 16),
+                (_, _) => FeatureWindows.Show(FeatureSurfaces.GrowthWatch));
+
             if (toolbarOnly)
             {
                 menu.Items.Add("Hide toolbar", IconRasterizer.ToBitmap("Toolbox", 16), (_, _) => HideToolbarFromTray());
@@ -291,6 +313,7 @@ public partial class App : Application
 
             menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
             menu.Items.Add("Exit", null, (_, _) => RequestExit());
+            _trayMenu = menu;
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (_, _) => RequestShow();
             ThemeService.ThemeApplied += UpdateTrayIcon;
@@ -298,6 +321,32 @@ public partial class App : Application
         catch (Exception ex)
         {
             _services?.GetService<IAppLogger>()?.Error("Tray icon creation failed.", ex);
+        }
+    }
+
+    /// <summary>
+    /// Dev-only smoke check for the tray routes: hides the main window and performs the tray menu
+    /// items for the feature windows, so the run proves the tray path while the shell is hidden.
+    /// </summary>
+    private void RunTraySmoke()
+    {
+        if (!_traySmoke || _trayMenu is null || MainWindow is null)
+        {
+            return;
+        }
+
+        IAppLogger? logger = _services?.GetService<IAppLogger>();
+        MainWindow.Hide();
+        logger?.Info("Tray smoke: main window hidden.");
+
+        foreach (string label in new[] { "Health score", "Growth watch" })
+        {
+            System.Windows.Forms.ToolStripItem? item = _trayMenu.Items
+                .OfType<System.Windows.Forms.ToolStripItem>()
+                .FirstOrDefault(candidate => candidate.Text == label);
+
+            item?.PerformClick();
+            logger?.Info($"Tray smoke: tray item '{label}' clicked ({(item is null ? "missing" : "found")}).");
         }
     }
 

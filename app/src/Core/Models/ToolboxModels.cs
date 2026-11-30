@@ -85,6 +85,10 @@ public sealed class AppSettings
     /// <summary>SH-07: navigation key of the last open page.</summary>
     public string LastPageKey { get; set; } = Navigation.LastPage.Home;
 
+    /// <summary>§7.6: saved placement per feature surface, then per monitor and DPI.</summary>
+    public Dictionary<string, Dictionary<string, WindowBounds>> FeatureWindowBounds { get; set; } =
+        new(StringComparer.Ordinal);
+
     /// <summary>
     /// W1: placement per monitor device and DPI, keyed by <see cref="WindowBoundsTable.Key"/>.
     /// The legacy MainWindow* fields above remain for files written by earlier builds.

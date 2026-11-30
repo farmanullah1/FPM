@@ -6,19 +6,12 @@
     <!-- v7 §9: Health Score 0–100 with each deduction explained; reads only. -->
     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
         <StackPanel>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
-                    <controls:Icon3D Key="HealthCheck" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Health score" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                </StackPanel>
-                <Button Grid.Column="1" Content="Refresh" Style="{StaticResource PillButton}"
-                        Command="{Binding RefreshCommand}"
-                        AutomationProperties.Name="Refresh health score" />
-            </Grid>
+            <controls:SubPageHeader x:Name="Header" Breadcrumb="Home › Health score"
+                                    IconKey="HealthCheck" Title="Health score"
+                                    Subtitle="Every deduction, and what fixes it"
+                                    PrimaryText="Refresh" PrimaryCommand="{Binding RefreshCommand}"
+                                    PrimaryAutomationName="Refresh health score"
+                                    PopOutKey="health-score" />
 
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                 <TextBlock Text="{Binding ScoreText}" FontSize="34" FontWeight="Bold"

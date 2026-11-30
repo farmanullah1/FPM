@@ -1,0 +1,162 @@
+using System.Windows;
+using PCManager.Core.Models;
+using PCManager.Core.Windows;
+using PCManager.Services.Abstractions;
+using PCManager.ViewModels;
+using PCManager.Views;
+
+namespace PCManager.Services.Windows;
+
+/// <summary>
+/// Opens feature windows from anywhere (palette, tray, a page's Pop-out). The registry guarantees one
+/// window per key, placement is remembered per surface in settings, and a window is not owned by the
+/// main window so hiding the main window to the tray never hides it.
+/// </summary>
+public sealed class FeatureWindowService : IFeatureWindowService
+{
+    private readonly FeatureWindowRegistry<FeatureWindow> _registry = new();
+    private readonly ISettingsService _settings;
+    private readonly IAppLogger _logger;
+    private readonly Func<HomeViewModel> _home;
+    private readonly Func<StorageViewModel> _storage;
+
+    public FeatureWindowService(
+        ISettingsService settings,
+        IAppLogger logger,
+        Func<HomeViewModel> home,
+        Func<StorageViewModel> storage)
+    {
+        _settings = settings;
+        _logger = logger;
+        _home = home;
+        _storage = storage;
+    }
+
+    public int OpenCount => _registry.Count;
+
+    public bool IsOpen(string key) => _registry.IsOpen(key);
+
+    public void Show(string key)
+    {
+        FeatureSurface? surface = FeatureSurfaces.Find(key);
+
+        if (surface is null)
+        {
+            _logger.Info($"Feature window '{key}' is not registered.");
+            return;
+        }
+
+        if (_registry.TryGet(key, out FeatureWindow? open) && open is not null)
+        {
+            Focus(open);
+            _logger.Info($"Feature window '{key}' is already open; focused instead of a duplicate.");
+            return;
+        }
+
+        FrameworkElement body = CreateBody(key);
+        var window = new FeatureWindow(surface, body, _settings.Current.ReduceMotion);
+        ApplyPlacement(window, surface);
+
+        window.Closed += (_, _) =>
+        {
+            SavePlacement(window, surface);
+            _registry.Forget(key);
+            _logger.Info($"Feature window '{key}' closed.");
+        };
+
+        _registry.Open(key, () => window);
+        window.Show();
+        window.Activate();
+        _logger.Info($"Feature window '{key}' opened.");
+    }
+
+    public void CloseAll()
+    {
+        foreach (string key in _registry.OpenKeys.ToArray())
+        {
+            if (_registry.TryGet(key, out FeatureWindow? window) && window is not null)
+            {
+                window.Close();
+            }
+        }
+    }
+
+    private FrameworkElement CreateBody(string key)
+    {
+        // The window hosts the same view and view-model instance the page shows (§7.6).
+        if (string.Equals(key, FeatureSurfaces.HealthScore, StringComparison.Ordinal))
+        {
+            return new HealthScoreView { DataContext = _home().HealthScore };
+        }
+
+        return new GrowthWatchView { DataContext = _storage().GrowthWatch };
+    }
+
+    private void ApplyPlacement(FeatureWindow window, FeatureSurface surface)
+    {
+        (string device, uint dpi) = MonitorIdentity.Primary();
+        Rect work = SystemParameters.WorkArea;
+        _settings.Current.FeatureWindowBounds.TryGetValue(surface.Key, out Dictionary<string, WindowBounds>? saved);
+
+        WindowBounds bounds = FeatureWindowPlacement.Resolve(
+            saved, surface, device, dpi, work.Left, work.Top, work.Width, work.Height);
+
+        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        window.Left = bounds.Left;
+        window.Top = bounds.Top;
+        window.Width = bounds.Width;
+        window.Height = bounds.Height;
+
+        if (bounds.Maximized)
+        {
+            window.WindowState = WindowState.Maximized;
+        }
+    }
+
+    private void SavePlacement(FeatureWindow window, FeatureSurface surface)
+    {
+        Rect placement = window.WindowState == WindowState.Normal
+            ? new Rect(window.Left, window.Top, window.Width, window.Height)
+            : window.RestoreBounds;
+
+        if (placement.Width <= 0 || placement.Height <= 0)
+        {
+            return;
+        }
+
+        var handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+        (string device, uint dpi) = handle == IntPtr.Zero
+            ? MonitorIdentity.Primary()
+            : MonitorIdentity.ForWindow(handle);
+
+        if (!_settings.Current.FeatureWindowBounds.TryGetValue(surface.Key, out Dictionary<string, WindowBounds>? table))
+        {
+            table = new Dictionary<string, WindowBounds>(StringComparer.OrdinalIgnoreCase);
+            _settings.Current.FeatureWindowBounds[surface.Key] = table;
+        }
+
+        table[WindowBoundsTable.Key(device, dpi)] = new WindowBounds
+        {
+            Left = placement.Left,
+            Top = placement.Top,
+            Width = placement.Width,
+            Height = placement.Height,
+            Maximized = window.WindowState == WindowState.Maximized,
+        };
+        _settings.Save();
+    }
+
+    private static void Focus(Window window)
+    {
+        if (window.WindowState == WindowState.Minimized)
+        {
+            window.WindowState = WindowState.Normal;
+        }
+
+        window.Show();
+        window.Activate();
+        window.Topmost = true;
+        window.Topmost = false;
+        window.Focus();
+    }
+}

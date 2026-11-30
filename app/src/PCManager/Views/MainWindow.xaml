@@ -396,6 +396,7 @@
                                 <Style TargetType="ListBoxItem">
                                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                                     <Setter Property="Padding" Value="0" />
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
                                 </Style>
                             </ListBox.ItemContainerStyle>
                         </ListBox>

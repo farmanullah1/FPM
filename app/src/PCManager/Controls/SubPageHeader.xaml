@@ -1,0 +1,42 @@
+<UserControl x:Class="PCManager.Controls.SubPageHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls">
+
+    <!-- §7.6 SubPage header grammar: breadcrumb, icon · title · subtitle, secondary · primary · Pop-out. -->
+    <StackPanel>
+        <TextBlock x:Name="BreadcrumbText" Style="{StaticResource CaptionText}"
+                   TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <controls:Icon3D x:Name="HeaderIcon" Size="24" VerticalAlignment="Top"
+                             Margin="{StaticResource Thickness.1}" />
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Margin="{StaticResource Thickness.1}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="SecondaryButton" Style="{StaticResource PillButton}"
+                        Content="{Binding SecondaryText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Command="{Binding SecondaryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Visibility="Collapsed" Margin="{StaticResource Thickness.1}" />
+                <Button x:Name="PrimaryButton" Style="{StaticResource PillButton}"
+                        Content="{Binding PrimaryText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Command="{Binding PrimaryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Visibility="Collapsed" Margin="{StaticResource Thickness.1}" />
+                <Button x:Name="PopOutButton" Content="Pop out" Style="{StaticResource PillButton}"
+                        AutomationProperties.Name="Open in its own window"
+                        Click="PopOut_Click" Margin="{StaticResource Thickness.1}" />
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,113 @@
+using PCManager.Core.Models;
+
+namespace PCManager.Core.Windows;
+
+/// <summary>Shape preset for a feature window (§7.6).</summary>
+public enum FeaturePreset
+{
+    Portrait,
+    Landscape
+}
+
+/// <summary>
+/// One feature surface that can live in a <c>FeatureWindow</c>: a stable key, its header copy and
+/// the preset that decides its first size. Kept in Core so the rules can be tested without a desktop.
+/// </summary>
+public sealed record FeatureSurface(
+    string Key,
+    string Title,
+    string Subtitle,
+    string IconKey,
+    FeaturePreset Preset)
+{
+    public double Width => Preset == FeaturePreset.Portrait ? 560 : 940;
+
+    public double Height => Preset == FeaturePreset.Portrait ? 760 : 560;
+
+    public double MinWidth => 420;
+
+    public double MinHeight => 400;
+
+    /// <summary>SH-05: feature windows read "FPM - {Feature}".</summary>
+    public string WindowTitle => $"FPM - {Title}";
+}
+
+/// <summary>The feature windows FPM ships today. Adding one here is the only registration needed.</summary>
+public static class FeatureSurfaces
+{
+    public const string HealthScore = "health-score";
+
+    public const string GrowthWatch = "growth-watch";
+
+    public static IReadOnlyList<FeatureSurface> All { get; } = new[]
+    {
+        new FeatureSurface(
+            HealthScore,
+            "Health score",
+            "Every deduction, and what fixes it",
+            "HealthCheck",
+            FeaturePreset.Portrait),
+        new FeatureSurface(
+            GrowthWatch,
+            "Growth watch",
+            "Free-space snapshots and forecasts",
+            "Storage",
+            FeaturePreset.Landscape),
+    };
+
+    public static FeatureSurface? Find(string key) =>
+        All.FirstOrDefault(surface => string.Equals(surface.Key, key, StringComparison.Ordinal));
+}
+
+/// <summary>
+/// Where a feature window opens. Saved placement is per monitor and DPI like the main window, but
+/// keyed per surface so each window remembers its own size; the first open is centred on the owner.
+/// </summary>
+public static class FeatureWindowPlacement
+{
+    public static WindowBounds Default(
+        FeatureSurface surface,
+        double workLeft,
+        double workTop,
+        double workWidth,
+        double workHeight)
+    {
+        double width = Math.Min(surface.Width, Math.Max(surface.MinWidth, workWidth));
+        double height = Math.Min(surface.Height, Math.Max(surface.MinHeight, workHeight));
+
+        return new WindowBounds
+        {
+            Left = workLeft + ((workWidth - width) / 2),
+            Top = workTop + ((workHeight - height) / 2),
+            Width = width,
+            Height = height,
+        };
+    }
+
+    /// <summary>
+    /// Saved placement for this surface on this monitor, clamped into the work area; the centred
+    /// default when nothing has been saved yet.
+    /// </summary>
+    public static WindowBounds Resolve(
+        IReadOnlyDictionary<string, WindowBounds>? saved,
+        FeatureSurface surface,
+        string monitorDevice,
+        uint dpi,
+        double workLeft,
+        double workTop,
+        double workWidth,
+        double workHeight)
+    {
+        WindowBounds desired = (saved is null ? null : WindowBoundsTable.Resolve(saved, monitorDevice, dpi))
+            ?? Default(surface, workLeft, workTop, workWidth, workHeight);
+
+        return WindowBoundsTable.Clamp(
+            desired,
+            workLeft,
+            workTop,
+            workWidth,
+            workHeight,
+            surface.MinWidth,
+            surface.MinHeight);
+    }
+}

@@ -6,19 +6,12 @@
     <!-- v7 §14 Growth Watch: local snapshots, unusual-growth alerts, low-space forecast. -->
     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
         <StackPanel>
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
-                    <controls:Icon3D Key="Storage" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Growth watch" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                </StackPanel>
-                <Button Grid.Column="1" Content="Refresh" Style="{StaticResource PillButton}"
-                        Command="{Binding RefreshCommand}"
-                        AutomationProperties.Name="Refresh growth watch" />
-            </Grid>
+            <controls:SubPageHeader x:Name="Header" Breadcrumb="Storage › Growth watch"
+                                    IconKey="Storage" Title="Growth watch"
+                                    Subtitle="Free-space snapshots and forecasts"
+                                    PrimaryText="Refresh" PrimaryCommand="{Binding RefreshCommand}"
+                                    PrimaryAutomationName="Refresh growth watch"
+                                    PopOutKey="growth-watch" />
 
             <TextBlock Text="{Binding SnapshotText}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />

@@ -6,6 +6,7 @@ using PCManager.Core.Layout;
 using PCManager.Core.Models;
 using PCManager.Core.Navigation;
 using PCManager.Services.Abstractions;
+using PCManager.Core.Windows;
 
 namespace PCManager.ViewModels;
 
@@ -224,6 +225,10 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
+
+        // §7.6: the same surface, in its own window.
+        _allCommands.Add(new CommandPaletteEntry("Open Health score window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthScore)));
+        _allCommands.Add(new CommandPaletteEntry("Open Growth watch window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.GrowthWatch)));
 
         // Actions execute the same command the page's button runs; page-bound commands also
         // navigate first so their progress and result are visible.
