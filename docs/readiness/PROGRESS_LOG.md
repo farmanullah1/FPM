@@ -972,3 +972,17 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Other findings | `find`/`git ls-files` | no `Directory.Build.props` (AR-29); no root `installer.iss` or `build-installer.ps1` (AR-30, V8-02, untouched) |
 | Audit file | `docs/dev/REPO_AUDIT.md` | rewritten for 2026-11-30 with findings F1–F6 and the proof commands |
 | Gates | no source file changed (docs + `.gitignore` only) | not re-run by design; the last real run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
+
+## 2026-11-30 — V8-01 REA v2 attempt (blocked, partial deliverable)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Inputs | `ls reference/screenshots` | **empty** — the 14 named images from §6.1 were never placed, so prompt D has no input |
+| Tool facts | `reference/rea-rea-agents-6.10.1/package.json`, `mcp.json`, `LICENSE` | `rea-agents` **6.10.1**, MIT; MCP entry `npx -y rea-agents@6.10.1 mcp`, CLI bin `rea` → `scripts/rea.mjs`; recorded, CLI not guessed or executed |
+| VM | this machine is Windows 11 Home (no Sandbox/Hyper-V) | the reference installer was **not** run on the daily session; observation is not possible here (AR-33) |
+| Deliverable written | `docs/dev/POPUP_SPECS.md` | FPM's own spec for 14 surfaces: matrix, main window, Home, Health check, toolbar, Protection, Storage, Apps, Process, AI Tools, Settings, Restore/Agents/Feedback, cross-surface states, and the 18 REA-target rows marked "REA to confirm" |
+| Audit rows | `REA_REFERENCE_AUDIT.md` (git-ignored) | appended "v2 (2026-11-30)": tool identification, environment, and `[OBSERVED]`/`[NOT TESTABLE]` per §6.4 surface; §6.2 O1–O15 is the only observed basis |
+| Matrix | §6.3 reviewed | the four "REA to confirm" rows (Deep cleanup, Disk analysis, Files, Deep uninstall/App updates) stay unchanged; no code was built against a guess |
+| Recorded | `ACCEPTANCE_RUNS.md` AR-32, AR-33, AR-34 | screenshots, VM observation, and matrix confirmation are BLOCKED on the owner |
+| Gates | no source or XAML change | not re-run; the last real run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
+| Card state | plan row | **BLOCKED**, not DONE: the card's acceptance requires observation, which this environment cannot provide |
