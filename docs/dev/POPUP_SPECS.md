@@ -140,7 +140,34 @@ Every surface has empty, loading, error and partial states: an `Icon3D`, one sen
 Long tasks show progress (indeterminate unless the denominator is real), elapsed time and Cancel.
 Destructive dialogs name the operation, count and size. Undo toasts last 6 s.
 
-## 14. Not observed yet (REA targets, §6.4)
+## 14. Comparison against the reference set (2026-11-30)
+
+Source: 17 PNG files supplied by the owner, sitting in `Screenshots/` (git-ignored; not the
+`reference/screenshots/` folder §6.1 names). 12 distinct screens; five are exact duplicates.
+FPM side: real dev-instance captures at 460 DIP, Light, from `tools/capture-matrix.ps1`
+(`artifacts/captures`, not committed). Colour differences are out of scope by design — FPM is gold.
+
+| Reference screen | FPM today (observed) | Difference that matters | Fed to |
+|---|---|---|---|
+| Main window + Home | Same rail order concept, but 68 DIP rail with Memory/Toolbox/Debloat instead of AI Tools/Restore/Agents; big Icon3D header + stacked cards; labels clip ("rotectic", "ettings") at 460 | Rail width/labels, surface rhythm, Home anatomy (tips ×12, boost metrics, 2×2 grid, Circle to Act) | SH-01/02/04, HM-01…07 |
+| Home, in context on the desktop | FPM window same shell concept | Frameless portrait look is close; window proportions and panel tint differ | SH-01/04 |
+| Toolbar strip (97×260) | FPM toolbar is a horizontal pill; vertical strip not implemented | Vertical dock, grip side, ring/metrics order | V8-13b |
+| Protection | FPM shows a banner + two-column detail tiles + "Check for updates"; reference is one flat list with trailing Scan/status/chevron | Row anatomy, inline scan progress, no tile grid | PR-01…03 |
+| Storage | FPM drive card has a single progress bar and no legend; Storage map/Growth watch cards follow | Segmented bar + legend, drive dropdown, reference row order | ST-01…03 |
+| Health check — running (landscape) | Not built; Home has a Health Score card only | Whole window: own rail, stage chips, checklist, Cancel → Incomplete | V8-06b |
+| Apps hub | FPM shows an embedded process table with End buttons; no hub rows, no Store/Startup/updates rows | Hub rows with counts and chevrons; Process moves to its own page | AP-01, V8-07 |
+| Process page | In-app page with back arrow does not exist; process list lives in Apps | Back arrow + Pop-out, "End these apps" card, sorted-by-memory rows | V8-07 |
+| AI Toolbox | FPM "Toolbox" is a launcher grid with settings card; no AI tiles, no shortcut box | Tool settings expander and tool tile set | V8-12 |
+| Settings | FPM uses separate cards (Start with Windows, Smart Boost, Protected paths…); reference uses three collapsible groups | Grouped rows, search, reset per section | V8-18 |
+| Restore | Not built as a page; Undo Center lives in Settings | "Default settings were changed" + manual reset rows | V8-15 |
+| Agents | Not built | Agent management page with Preview pill + sandbox card | V8-16 |
+| Health result (O4) | Home Health Score card shows score + deductions; no result window | Result cards with checkboxes, Optimize now, report block | V8-06c |
+
+Layout defects found while comparing FPM's own captures (not reference issues): at 460 DIP the
+Protection status pill overlaps the "Protection tools" heading, and the Apps header overlaps its
+subtitle; rail labels clip. Recorded for SH-02/PR-01/AP-01; not fixed in this docs card.
+
+## 15. Not observed yet (REA targets, §6.4)
 
 Deep cleanup scan/result/empty · Disk analysis · Downloaded/Large/Duplicate files · Deep uninstall ·
 Boost progress/result · toolbar flyout and settings · tray menu · Circle to Act overlay and OCR

@@ -42,9 +42,9 @@ quoted), **FAIL** (with the defect that must be fixed).
 | AR-30 | Installer pipeline files | `installer.iss` at the repo root and `build-installer.ps1`; `git grep -n "FPM.iss"` must return nothing | **OPEN** — only `installer/FPM.iss` exists; V8-02 owns the move and was not touched |
 | AR-31 | Fresh-clone build | `git clone . <tmp>`, `dotnet restore app/PCManager.sln`, build, test on the clone | **OPEN** — needs the NuGet cache/network; the tracked asset list was verified instead (see `docs/dev/REPO_AUDIT.md` §4) |
 
-| AR-32 | Reference screenshots for the REA comparison | Owner drops the 14 named images into `reference/screenshots/` (§6.1) | **BLOCKED** — folder is empty on 2026-11-30; no screenshot comparison was attempted |
+| AR-32 | Reference screenshots for the REA comparison | Images in `reference/screenshots/` (§6.1) or the owner's `Screenshots/` folder | **PASS 2026-11-30** — 17 PNGs (12 distinct, 5 duplicates) found in `Screenshots/`, ignored by Git, compared against six FPM captures; results in `docs/dev/POPUP_SPECS.md` §14 |
 | AR-33 | REA observation of the reference app in a disposable VM | Install the reference app only in a VM, run `rea-agents` per its README, record rows in `REA_REFERENCE_AUDIT.md` | **BLOCKED** — this PC is Windows Home with no Sandbox/Hyper-V, and the installer must never run on the daily session |
-| AR-34 | Confirm the §6.3 "REA to confirm" rows | Deep cleanup, Disk analysis, Files, Deep uninstall/App updates surfaces | **BLOCKED** — depends on AR-33; rows unchanged, no code built against a guess |
+| AR-34 | Confirm the §6.3 "REA to confirm" rows | Deep cleanup, Disk analysis, Files, Deep uninstall/App updates surfaces | **BLOCKED** — depends on AR-33; rows unchanged, no code built against a guess (screenshots do not show these surfaces) |
 
 ## Rules
 

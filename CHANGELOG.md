@@ -15,11 +15,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   the history and needs an approved rewrite.
 
 ### Added
-- **Reference surface specification (V8-01, partial)**: `docs/dev/POPUP_SPECS.md` states FPM's own
-  target for 14 surfaces — sizes, anatomy, states and the presentation matrix — in FPM's words, with
-  the 18 screens that were never observed marked "REA to confirm" instead of guessed. The REA v2
-  record identifies `rea-agents` 6.10.1 (MIT) and why observation is blocked here: no reference
-  screenshots and no disposable VM.
+- **Reference surface specification and comparison (V8-01)**: `docs/dev/POPUP_SPECS.md` states FPM's
+  own target for 14 surfaces — sizes, anatomy, states and the presentation matrix — and §14 compares
+  the owner's 12 distinct reference screens with real FPM 460 DIP Light captures, naming each
+  difference and the card that fixes it. The 18 screens the screenshots do not cover stay marked
+  "REA to confirm" instead of guessed. The REA v2 record identifies `rea-agents` 6.10.1 (MIT); running
+  it against the reference app still needs a disposable VM.
 
 - **Docs refresh (V8-00c)**: `PROJECT_SPEC.md` now describes the real build (identity, six
   projects, shipped features, safety contract, gates, and what is not built), `BUILD_STATUS.md` is

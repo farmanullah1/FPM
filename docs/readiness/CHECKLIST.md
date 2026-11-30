@@ -80,7 +80,7 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-00d | `.gitignore` + repo hygiene audit | 1–2 h | §19.3 checklist: tracked/ignored state, large files, secrets, history, fresh-clone risks; fixes in the tree; audit written | ☑ 2026-11-30 — 14 ignore rules added, agent files root-scoped, `git ls-files -ci` empty, `docs/dev/REPO_AUDIT.md` written. **Not verified:** gitleaks history scan (tool absent) and the history rewrite for the installer blob — AR-27/AR-28 |
 
-| V8-01 | REA v2 + POPUP_SPECS + compare | 6–10 h | Observe the §6.4 screens, write FPM's own specs, compare screenshots | ☐ BLOCKED 2026-11-30 — `docs/dev/POPUP_SPECS.md` seeded from O1–O15 in FPM's own words; REA v2 rows written (tool 6.10.1, MIT) as `[NOT TESTABLE]`; screenshots folder empty, no VM → AR-32/AR-33/AR-34. **Not verified:** every §6.4 screen and the §6.3 “REA to confirm” rows |
+| V8-01 | REA v2 + POPUP_SPECS + compare | 6–10 h | Observe the §6.4 screens, write FPM's own specs, compare screenshots | ☑ 2026-11-30 — 17 owner screenshots (12 distinct) found in `Screenshots/` and compared with 460 DIP Light dev captures for Home, Protection, Storage, Apps, Settings, Toolbox; `docs/dev/POPUP_SPECS.md` §14 records each difference and the card it feeds (including the 460 DIP rail-label clipping and two overlap defects); 18 unobserved screens stay unguessed. **Not verified:** the reference application in a VM (AR-33) and the §6.3 REA-to-confirm rows (AR-34) |
 
 ## Waves (details in `PHASE2_PLAN.md`)
 

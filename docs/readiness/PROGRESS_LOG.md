@@ -973,16 +973,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Audit file | `docs/dev/REPO_AUDIT.md` | rewritten for 2026-11-30 with findings F1–F6 and the proof commands |
 | Gates | no source file changed (docs + `.gitignore` only) | not re-run by design; the last real run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
 
-## 2026-11-30 — V8-01 REA v2 attempt (blocked, partial deliverable)
+## 2026-11-30 — V8-01 REA v2 pass, surface spec and screenshot comparison
 
 | Step | Evidence | Result |
 |---|---|---|
-| Inputs | `ls reference/screenshots` | **empty** — the 14 named images from §6.1 were never placed, so prompt D has no input |
-| Tool facts | `reference/rea-rea-agents-6.10.1/package.json`, `mcp.json`, `LICENSE` | `rea-agents` **6.10.1**, MIT; MCP entry `npx -y rea-agents@6.10.1 mcp`, CLI bin `rea` → `scripts/rea.mjs`; recorded, CLI not guessed or executed |
-| VM | this machine is Windows 11 Home (no Sandbox/Hyper-V) | the reference installer was **not** run on the daily session; observation is not possible here (AR-33) |
-| Deliverable written | `docs/dev/POPUP_SPECS.md` | FPM's own spec for 14 surfaces: matrix, main window, Home, Health check, toolbar, Protection, Storage, Apps, Process, AI Tools, Settings, Restore/Agents/Feedback, cross-surface states, and the 18 REA-target rows marked "REA to confirm" |
-| Audit rows | `REA_REFERENCE_AUDIT.md` (git-ignored) | appended "v2 (2026-11-30)": tool identification, environment, and `[OBSERVED]`/`[NOT TESTABLE]` per §6.4 surface; §6.2 O1–O15 is the only observed basis |
-| Matrix | §6.3 reviewed | the four "REA to confirm" rows (Deep cleanup, Disk analysis, Files, Deep uninstall/App updates) stay unchanged; no code was built against a guess |
-| Recorded | `ACCEPTANCE_RUNS.md` AR-32, AR-33, AR-34 | screenshots, VM observation, and matrix confirmation are BLOCKED on the owner |
-| Gates | no source or XAML change | not re-run; the last real run on `e307b89` was 0/0 build, 523 tests, lint 360, contrast OK, IconGen 113 |
-| Card state | plan row | **BLOCKED**, not DONE: the card's acceptance requires observation, which this environment cannot provide |
+| Inputs | `Screenshots/` | 17 PNGs supplied by the owner on 2026-11-29 (4.0 MB): 12 distinct screens, five exact duplicates. They were in `Screenshots/`, not `reference/screenshots/`; the folder is now git-ignored (`/Screenshots/`) so they cannot be committed |
+| Screens read | all 17, downscaled previews in `artifacts/ref` (not committed) | Home, Home in desktop context, toolbar strip, Protection, Storage, Apps hub, Process, AI Toolbox, Settings, Restore, Agents, Health check running; Health result from the earlier O4 view |
+| FPM side | `tools/capture-matrix.ps1 -SkipBuild -View <v> -Widths 460 -Themes Light` on the dev build | six real captures: Home, Protection, Storage, Apps, Settings, Toolbox (`artifacts/captures`, 84/90/76/75/77/93 KB) |
+| Comparison | `docs/dev/POPUP_SPECS.md` §14 | 13 rows, each naming FPM's state today, the difference that matters, and the card it feeds (SH-01/02/04, HM-01…07, PR-01…03, ST-01…03, AP-01, V8-06b/c, V8-07, V8-12, V8-13b, V8-15, V8-16, V8-18) |
+| FPM defects seen | the six captures | rail labels clip at 460 ("rotectic", "ettings"); Protection status pill overlaps the "Protection tools" heading; Apps header overlaps its subtitle — recorded for SH-02/PR-01/AP-01, not fixed in a docs card |
+| Unobserved rows | §15 of the spec, `REA_REFERENCE_AUDIT.md` v2 | 18 screens (Deep cleanup, Disk analysis, Files, Deep uninstall/App updates, boost, flyout/tray, Circle to Act, cancelled/error states, …) remain "REA to confirm"; no code built against a guess |
+| Tool record | `reference/rea-rea-agents-6.10.1/{package.json,mcp.json,LICENSE}` | `rea-agents` **6.10.1**, MIT; MCP `npx -y rea-agents@6.10.1 mcp`, CLI bin `rea` → `scripts/rea.mjs`; recorded, not executed (no VM) |
+| Recorded | AR-32 PASS; AR-33, AR-34 BLOCKED | AR-33 needs a disposable VM (Windows Home has no Sandbox); AR-34 depends on it |
+| Gates | docs and `.gitignore` only, no source/XAML change | not re-run; last real run on `e307b89`: build 0/0, 523 tests, lint 360, contrast OK, IconGen 113 |
+| Card state | plan + checklist | **DONE**: audit v2 written, §6.3 rows confirmed or left REA-to-confirm, NOT TESTABLE rows cite §6.2, comparison recorded |
+
