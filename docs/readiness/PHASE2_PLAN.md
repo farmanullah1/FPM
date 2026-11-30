@@ -150,7 +150,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-00c | Docs refresh (PROJECT_SPEC, BUILD_STATUS, ACCEPTANCE_RUNS) | **DONE 2026-11-30** — `PROJECT_SPEC.md` rewritten for the real build; `BUILD_STATUS.md` re-snapshotted at `e307b89` with the 2026-11-23 file archived; `docs/readiness/ACCEPTANCE_RUNS.md` holds 26 runtime rows with quoted PASS evidence for AR-06–AR-08 |
 | V8-00d | `.gitignore` + repo hygiene audit (§19.3) | **DONE 2026-11-30** (`e773337`) — `docs/dev/REPO_AUDIT.md` rewritten: 511 tracked files, 6.2 MB tree, none >1 MB, no secrets in the tree, no case/space/symlink issues. Fixed: 14 missing ignore rules plus root-scoped agent files (the tracked `docs/readiness/BUILD_STATUS.md` was tracked-and-ignored). Recorded as AR-27…AR-31: installer blob `b2b6cc9…` in history (owner rewrite decision), gitleaks absent, no `Directory.Build.props`, no installer pipeline, fresh-clone build not run |
 | V8-01 | REA v2 pass + POPUP_SPECS + screenshot compare | **DONE 2026-11-30** — 17 owner screenshots found in `Screenshots/` (12 distinct, 5 duplicates; now ignored) and compared against real 460 DIP Light dev captures for six built surfaces; `docs/dev/POPUP_SPECS.md` §14 lists the differences and which card each feeds, §15 keeps the unobserved screens unguessed; `REA_REFERENCE_AUDIT.md` v2 written. The reference *application* observation still needs a VM (AR-33) and the §6.3 REA-to-confirm rows stay (AR-34) |
-| V8-02 | Installer pipeline (`installer.iss`, `build-installer.ps1`, version, size) | open — before-lines true: `installer/FPM.iss` only, no root script, `3.23.3` |
+| V8-02 | Installer pipeline (`installer.iss`, `build-installer.ps1`, version, size) | **DONE 2026-11-30** — root `installer.iss` (AppId preserved) + `build-installer.ps1`; SemVer `1.0.0` in `app/Directory.Build.props`; setup 51,897,841 B / payload 174,235,307 B (old setup 379,895,612 B); per-user silent install, launch, 1.0.0→1.0.1 upgrade with settings kept and silent uninstall all exit 0; signing BLOCKED (AR-35) |
 | V8-03a–c | Window 460×680, 64 DIP rail, System theme, title bar/back arrow | open — 560×780 and 68 DIP rail verified in code |
 | V8-04 | `FeatureWindow` + `SubPage` framework | open |
 | V8-05 | Rocket-in-button Boost + temp consent | open |
@@ -173,4 +173,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-02 (installer pipeline: `installer.iss`, `build-installer.ps1`, FPM SemVer, size, per-user silent/upgrade verify). The VM-only observation stays recorded as AR-33 and does not block V8-02.
+**Next card:** V8-03a (window 460×680 default, breakpoints 440/641/960, 64 DIP rail with label wrap + tooltip).

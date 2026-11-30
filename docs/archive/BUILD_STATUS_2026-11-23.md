@@ -2,7 +2,7 @@
 
 Snapshot date: **2026-11-23**. Code state: FPM Master Prompt v4, v5, and v6 progress:
 FPM canonical rebrand, transactional legacy migration service, memory diagnostics and safe relief,
-unified Clean Everything coordinator and entry points, Inno Setup installer script (`installer/FPM.iss`),
+unified Clean Everything coordinator and entry points, Inno Setup installer script (now at the repo root as `installer.iss`; V8-02 moved it),
 floating toolbar position persistence, and canonical Obsidian & Gold Dark Mode tokens. Everything
 below was verified on the machine with unit tests and live CLI execution.
 

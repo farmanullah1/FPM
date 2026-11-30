@@ -32,19 +32,23 @@ quoted), **FAIL** (with the defect that must be fixed).
 | AR-21 | Accessibility: Narrator smoke test, high contrast, keyboard-only cleanup | Run on Home, Deep cleanup and Settings once the V8 surfaces exist | **OPEN** |
 | AR-22 | Urdu RTL review per page | Switch language, review every page for mirroring and clipping | **OPEN** — localization is V8-21b |
 | AR-23 | CI status of the pushed commit | `gh run list` after a push | **BLOCKED** — nothing is pushed; the 2026-11-29 CI line is historical |
-| AR-24 | REA v2 audit and screenshot comparison | Owner provides `reference/screenshots/`; run in a VM | **BLOCKED** — inputs and VM required |
+| AR-24 | REA v2 audit and screenshot comparison | Owner's screenshots plus (for the app itself) a VM | **PASS (screenshots) / BLOCKED (VM)** — the 17 owner images were compared on 2026-11-30 (`docs/dev/POPUP_SPECS.md` §14); observing the reference app is AR-33 |
 | AR-25 | GitHub Release download and install | Publish v1.0.0 after owner confirmation, then install from the Release page | **BLOCKED** — owner confirmation |
 | AR-26 | Taskbar pin flow | Tour/Settings button plus finish-page how-to | **OPEN** — surface is V8-19 |
 
 | AR-27 | gitleaks history scan | `powershell -File tools/secret-scan.ps1` on a machine allowed to fetch the pinned gitleaks 8.30.1 binary, or run the CI secret-scan job | **BLOCKED** — tool absent here and the project forbids running downloaded third-party binaries; the tracked-tree `git grep`/`git log -S` fallback found no key or token pattern |
 | AR-28 | Microsoft PC Manager installer blob in history | Owner decision needed before any rewrite: `git filter-repo --path "Microsoft PC Manager Installer.exe" --invert-paths` (destructive; changes every hash) | **BLOCKED** — blob `b2b6cc9…` in commits `91c5f14`, `6d211f3`; not in the working tree; history rewrite needs explicit owner approval and was not attempted |
-| AR-29 | FPM `Directory.Build.props` with FPM SemVer | Add the props file and set `1.0.0`; verify `FPM.exe` file version and About page | **OPEN** — file does not exist; version still `3.23.3` in `AppInfo` (V8-02) |
-| AR-30 | Installer pipeline files | `installer.iss` at the repo root and `build-installer.ps1`; `git grep -n "FPM.iss"` must return nothing | **OPEN** — only `installer/FPM.iss` exists; V8-02 owns the move and was not touched |
+| AR-29 | FPM `Directory.Build.props` with FPM SemVer | `app/Directory.Build.props` sets `1.0.0`; the app reads it from its assembly | **PASS 2026-11-30** — installed `FPM.exe` FileVersion `1.0.0.0`, ProductVersion `1.0.0+<commit>`, About text `Version 1.0.0`; no `3.23.3` remains in source |
+| AR-30 | Installer pipeline files and real runs | `installer.iss` at the root, `build-installer.ps1`, no tracked reference to the old per-folder script name | **PASS 2026-11-30** — root script and pipeline committed; per-user silent install, launch, upgrade 1.0.0→1.0.1 and silent uninstall all ran with exit 0; sizes recorded in `PROGRESS_LOG.md` |
 | AR-31 | Fresh-clone build | `git clone . <tmp>`, `dotnet restore app/PCManager.sln`, build, test on the clone | **OPEN** — needs the NuGet cache/network; the tracked asset list was verified instead (see `docs/dev/REPO_AUDIT.md` §4) |
 
 | AR-32 | Reference screenshots for the REA comparison | Images in `reference/screenshots/` (§6.1) or the owner's `Screenshots/` folder | **PASS 2026-11-30** — 17 PNGs (12 distinct, 5 duplicates) found in `Screenshots/`, ignored by Git, compared against six FPM captures; results in `docs/dev/POPUP_SPECS.md` §14 |
 | AR-33 | REA observation of the reference app in a disposable VM | Install the reference app only in a VM, run `rea-agents` per its README, record rows in `REA_REFERENCE_AUDIT.md` | **BLOCKED** — this PC is Windows Home with no Sandbox/Hyper-V, and the installer must never run on the daily session |
 | AR-34 | Confirm the §6.3 "REA to confirm" rows | Deep cleanup, Disk analysis, Files, Deep uninstall/App updates surfaces | **BLOCKED** — depends on AR-33; rows unchanged, no code built against a guess (screenshots do not show these surfaces) |
+| AR-35 | Authenticode signing of `FPM.exe` and the setup | A code-signing certificate (EV/OV) and `signtool`; then `build-installer.ps1 -Sign -CertificateThumbprint <thumb>` | **BLOCKED** — no certificate on this machine and none ships with the repo; the pipeline supports signing as an optional documented step and otherwise builds unsigned (SmartScreen "More info → Run anyway") |
+| AR-36 | All-users install and shortcuts | Owner runs `FPM-Setup-<v>.exe /ALLUSERS` from an elevated terminal; check `C:\Program Files\FPM`, HKLM key, Start-menu/desktop shortcuts with the AUMID | **OPEN** — needs an elevated terminal (UAC), which the agent cannot drive |
+| AR-37 | Upgrade from the old `3.23.3.0` build | Install the old setup per-user, change a setting, install 1.0.0 the same way | **OPEN** — the old 380 MB setup is not on this machine; the 1.0.0→1.0.1 upgrade was verified instead |
+| AR-38 | Coexistence with Microsoft PC Manager, Windows 10/11 | Owner runs both apps side by side after an install | **OPEN** — owner-run |
 
 ## Rules
 

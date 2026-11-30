@@ -15,6 +15,23 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   the history and needs an approved rewrite.
 
 ### Added
+- **Installer pipeline (V8-02)**: root `installer.iss` (AppId preserved, per-user or all-users,
+  Start-menu shortcuts with the FPM AUMID, `install-choices.json` applied by the first launch,
+  silent-safe uninstall) and `build-installer.ps1` (clean → version → tests → self-contained
+  publish → ISCC → optional portable zip → SHA256SUMS, optional Authenticode signing). A real run
+  produced `FPM-Setup-1.0.0.exe` at 51,897,841 bytes from a 174,235,307-byte payload; the old setup
+  was 379,895,612 bytes.
+
+### Changed
+- **FPM's own version** is `1.0.0`, set once in `app/Directory.Build.props`; the app reads it from
+  its assembly, so the binary, the setup and the docs cannot disagree. It no longer carries
+  Microsoft PC Manager's `3.23.3`.
+
+### Fixed
+- A silent uninstall no longer deletes `%LOCALAPPDATA%\FPM`: the data prompt is only answered by a
+  person now, and the setup files written after install (`install-choices.json`/`.applied`) are
+  removed with the folder.
+
 - **Reference surface specification and comparison (V8-01)**: `docs/dev/POPUP_SPECS.md` states FPM's
   own target for 14 surfaces — sizes, anatomy, states and the presentation matrix — and §14 compares
   the owner's 12 distinct reference screens with real FPM 460 DIP Light captures, naming each

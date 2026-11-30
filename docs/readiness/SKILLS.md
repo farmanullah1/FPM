@@ -90,7 +90,7 @@ Results:
 
 - Files copied: 2; sandbox removed afterwards: yes.
 - All referenced paths exist: `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `tools/IconGen`,
-  `app/PCManager.sln`, the test project, `installer/FPM.iss`, both reference folders.
+  `app/PCManager.sln`, the test project, `installer.iss`, both reference folders.
 - Commands resolve: `dotnet`, `powershell`, `git`.
 - Destructive-verb scan: none of `rm -rf`, `Remove-Item -Recurse`, `git push`, shutdown, format.
   The only process action is `Stop-Process` scoped to **FPM** (required before builds); the only

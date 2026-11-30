@@ -60,7 +60,7 @@ tokens, AWS keys, OpenAI-style keys, plus `git log -S` for private keys) found n
 still lives in `AppInfo.Version = "3.23.3"`. V8-02 owns the FPM SemVer + props file; AR-29.
 
 **F5 — release tooling absent (expected).** `installer.iss` at the repo root and
-`build-installer.ps1` do not exist yet; `installer/FPM.iss` is the only script. V8-02 moves it; this
+`build-installer.ps1` do not exist yet; the old per-folder installer script was the only one. V8-02 moved it; this
 audit did not touch it. AR-30.
 
 **F6 — fresh-clone build not executed.** The working tree is small enough that a clone check is
@@ -91,6 +91,6 @@ git grep -lE 'BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|AKIA[0
 
 ## 6. Not done here
 
-Nothing was pushed, tagged, released or rewritten. `installer/FPM.iss` and every `FPM.exe` were left
+Nothing was pushed, tagged, released or rewritten. The installer script and every `FPM.exe` were left
 untouched. The history rewrite (F2), gitleaks (F3), props file (F4), installer pipeline (F5) and
 fresh-clone build (F6) are owner/machine items recorded in `docs/readiness/ACCEPTANCE_RUNS.md`.

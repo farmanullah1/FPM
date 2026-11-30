@@ -26,7 +26,7 @@ Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `F
 ## Non-negotiables
 
 - Installer: `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 [-Portable]` → `installer-output\`.
-  The Inno script is **`installer.iss` at the repo root** (not `installer/FPM.iss`); its AppId never changes.
+  The Inno script is **`installer.iss` at the repo root** (V8-02 moved it out of `installer/`); its AppId never changes.
 - Build: `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 warnings, 0 errors**.
 - Tests: `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false`.
 - Gates: `tools/lint-xaml.ps1` (ratchet, never raised), `tools/contrast-check.ps1`, `IconGen --check`.

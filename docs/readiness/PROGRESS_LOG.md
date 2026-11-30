@@ -11,7 +11,7 @@ Only verified work is recorded here. Each entry: date, item, command/evidence, r
 | Recorded toolchain | `dotnet --list-sdks` → 8.0.428, 10.0.404; PowerShell 5.1.26100.10068; Git 2.56.0; Node 22.23.5; Bun 1.4.2 | Documented in `BASELINE.md`; `pwsh` absent, gitleaks absent, Inno not verified |
 | Reproduced baseline gates | `dotnet build app/PCManager.sln … --no-restore` → 0 warnings/0 errors; `dotnet test` → 166 passed; `lint-xaml.ps1` → 380/10 files; `contrast-check.ps1` → OK | Baseline is green; recorded in `BASELINE.md` §3 |
 | Checked required release artefacts | `ls` probes for LICENSE, THIRD_PARTY_NOTICES, CI workflows | Missing: license, notices, CI, community files (R2/R4 scope) |
-| Located reference material | `reference/win11debloat`, `reference/universal-android-debloater` | Present and read-only; installer script `installer/FPM.iss` present |
+| Located reference material | `reference/win11debloat`, `reference/universal-android-debloater` | Present and read-only; installer script present in `installer/` |
 | Skill inventory | account library list (50 enabled) | No WPF/.NET desktop skill exists; web/cloud skills dominate |
 | Skill discovery | `npx skills find wpf`, `dotnet`, `windows desktop` | Only vendor/low-install skills; none suitable (details in `SKILLS.md` §4) |
 | Authored two project skills | `docs/readiness/skills/fpm-wpf-verification.md`, `fpm-safety-contract.md` | Written |
@@ -910,7 +910,7 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | §2 stack | `dotnet sln list`; `AssemblyName`; `AppInfo` | Core, Services, ViewModels, PCManager, Helper, Tests; `FPM` assembly; data `%LOCALAPPDATA%\FPM` — matches |
 | §2 window/rail | `Views/MainWindow.xaml` | **560×780**, min 360×520, rail **68 DIP** — SH-01/SH-02 "Before" lines true |
 | §2 theme | `AppSettings.Theme = ThemeOption.System`; `ThemeService` reads `AppsUseLightTheme` | default and live follow already exist — §2's "Sunlit Light default" is stale |
-| §2 installer | `installer/FPM.iss` with AppId; no root `installer.iss`; no `build-installer.ps1` | V8-02 "Before" lines true |
+| §2 installer | old per-folder script with AppId; no root `installer.iss`; no `build-installer.ps1` | V8-02 "Before" lines true |
 | §2 version | `AppInfo.Version = "3.23.3"` | true; FPM SemVer is V8-02 work |
 | §19.1 path map | project folders listed above | confirmed: existing folders are used, the new ones in §19.1 are created by their cards |
 | V8 wave | `PHASE2_PLAN.md` §10 | 28 rows added; V8-00 marked DONE, next V8-00b |
@@ -949,7 +949,7 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Step | Evidence | Result |
 |---|---|---|
 | Project spec | `PROJECT_SPEC.md` did not exist at the repo root (only references to it) | written from the code: identity table, six projects, shipped features, surfaces **as they are now**, safety contract, gates, and a "not built yet" section |
-| Build status | old snapshot dated 2026-11-23, still describing `installer/FPM.iss` and the 2026-11-28 attempt | archived byte-for-byte to `docs/archive/BUILD_STATUS_2026-11-23.md`; root file re-snapshotted at `e307b89` with 523 tests, 0/0 build, lint 360, contrast OK, IconGen 113 and the real dev-coexistence result |
+| Build status | old snapshot dated 2026-11-23, still describing the old per-folder script and the 2026-11-28 attempt | archived byte-for-byte to `docs/archive/BUILD_STATUS_2026-11-23.md`; root file re-snapshotted at `e307b89` with 523 tests, 0/0 build, lint 360, contrast OK, IconGen 113 and the real dev-coexistence result |
 | Acceptance ledger | runtime claims were scattered across `AGENT_STATE.md`, `PROGRESS_LOG.md` and the checklist | `docs/readiness/ACCEPTANCE_RUNS.md`: 26 rows with state; AR-06/07/08 PASS with quoted evidence from V8-00b, AR-10/12/13/14/23/24/25 BLOCKED on the owner, the rest OPEN |
 | CHANGELOG | `[Unreleased]` mixed the new entries with the 0.1.0 audit gaps | V8-00c entry added, stray blank line removed, the historical gap list now points at the ledger |
 | README index | 11 files listed, `ACCEPTANCE_RUNS.md` missing | added, and the status date/commit updated to `2026-11-30` / `e307b89` |
@@ -988,3 +988,21 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | docs and `.gitignore` only, no source/XAML change | not re-run; last real run on `e307b89`: build 0/0, 523 tests, lint 360, contrast OK, IconGen 113 |
 | Card state | plan + checklist | **DONE**: audit v2 written, §6.3 rows confirmed or left REA-to-confirm, NOT TESTABLE rows cite §6.2, comparison recorded |
 
+
+## 2026-11-30 — V8-02 installer pipeline (real build, install, upgrade, uninstall)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Version source | `app/Directory.Build.props` created with `<Version>1.0.0</Version>`; version properties removed from both project files; `AppInfo.Version` now reads the assembly informational version | installed `FPM.exe` FileVersion **1.0.0.0**, ProductVersion `1.0.0+d719d26`; no `3.23.3` left in source or the manifest |
+| Script move | `git mv`-equivalent: old per-folder script removed, root `installer.iss` added; `tools/build-release.ps1` and every tracked doc reference updated | `git grep "FPM\.iss"` → **0 matches** (AR-30) |
+| Installer script | root `installer.iss`: AppId `{8A4F2C1E-…}` verbatim, `VersionInfoVersion`, `PrivilegesRequiredOverridesAllowed=commandline`, AUMID shortcuts, `[UninstallDelete]`, graceful `--exit`, silent-safe uninstall | ISCC compiled with **"Successful compile (65.578 sec)"** |
+| Pipeline | `build-installer.ps1`: clean → version → tests → self-contained publish of app+helper → drop `.pdb` → ISCC → optional portable zip → SHA256SUMS; optional `-Sign -CertificateThumbprint` | exit **0**; payload **174,235,307 B (166.2 MB)**; installer **51,897,841 B (49.5 MB)** (old setup 379,895,612 B); portable **72,387,529 B (69.0 MB)** |
+| Installer tasks | `{app}\install-choices.json` written by setup; new `Services/Install/InstallChoices` applies once at first launch (4 tests) | with both ticked: HKCU Run `"…\FPM.exe" --toolbar-only`, `StartWithWindows=true`, `ShowFloatingToolbar=true`, marker written |
+| Per-user silent install | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER` | exit **0**; `%LOCALAPPDATA%\Programs\FPM\FPM.exe`, 170.4 MB tree, **0 `.pdb`**; one HKCU ARP entry `FPM (Current user)` 1.0.0 |
+| Launch | installed exe, then `--exit` | window title **FPM**; after `--exit` **0** FPM processes |
+| Upgrade | temporary 1.0.1 build installed over the 1.0.0 install | exit **0**; version **1.0.0.0 → 1.0.1.0**; ARP 1.0.1 with exactly **one** entry; `SmartBoostThresholdPercent=66` survived; launch/exit clean. Source reverted to 1.0.0 afterwards; final setup rebuilt and reinstalled |
+| Uninstall | `unins000.exe /VERYSILENT` | exit **0**; install folder and ARP key gone; user data kept. **Defect found and fixed:** the first run auto-answered the data prompt YES and deleted `%LOCALAPPDATA%\FPM`; `[Code]` now refuses to delete on `UninstallSilent`, and `[UninstallDelete]` removes the leftover choices files |
+| No reference/test payload | `find publish/app -iname '*screenshot*' -o -iname '*reference*' -o -iname '*.pdb'` | empty; `publish/` and `installer-output/` are git-ignored (`git check-ignore` confirms) |
+| Gates | build 0/0; `dotnet test -c Release`; `tools/lint-xaml.ps1`; `tools/contrast-check.ps1`; `dotnet run --project tools/IconGen -- --check` | **527 passed**; lint **360**/10 files; contrast **OK both themes**; **113 icons / 213 geometries** |
+| Signing | `-Sign` path implemented and documented in the script header | **BLOCKED** — no certificate on this machine (AR-35); unsigned builds rely on SmartScreen "More info → Run anyway" |
+| Recorded | `BUILD_STATUS.md`, `ACCEPTANCE_RUNS.md` AR-29/AR-30 PASS, AR-35…AR-38 added | all-users install, old-3.23.3.0 upgrade and coexistence remain owner-run |

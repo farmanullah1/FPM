@@ -59,7 +59,7 @@ Runtime evidence from the last cards:
 ## 4. Existing documentation assets
 
 Present: `README.md`, `PROJECT_SPEC.md`, `BUILD_STATUS.md`, `CHANGELOG.md`,
-`REA_REFERENCE_AUDIT.md`, `docs/dev/REPO_AUDIT.md`, `installer/FPM.iss`, `.editorconfig`,
+`REA_REFERENCE_AUDIT.md`, `docs/dev/REPO_AUDIT.md`, the installer script (moved to the root by V8-02), `.editorconfig`,
 `.gitattributes`, `tools/` (IconGen, lint, contrast), `app/screenshots/*.png` (older set).
 
 Added by R2: `LICENSE` (GPL-3.0), `THIRD_PARTY_NOTICES.md`, `CONTRIBUTING.md`, `SECURITY.md`,

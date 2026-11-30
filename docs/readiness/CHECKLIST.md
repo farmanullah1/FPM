@@ -82,6 +82,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-01 | REA v2 + POPUP_SPECS + compare | 6–10 h | Observe the §6.4 screens, write FPM's own specs, compare screenshots | ☑ 2026-11-30 — 17 owner screenshots (12 distinct) found in `Screenshots/` and compared with 460 DIP Light dev captures for Home, Protection, Storage, Apps, Settings, Toolbox; `docs/dev/POPUP_SPECS.md` §14 records each difference and the card it feeds (including the 460 DIP rail-label clipping and two overlap defects); 18 unobserved screens stay unguessed. **Not verified:** the reference application in a VM (AR-33) and the §6.3 REA-to-confirm rows (AR-34) |
 
+| V8-02 | Installer pipeline | 8–12 h | Root `installer.iss`, `build-installer.ps1`, one SemVer, real install/upgrade | ☑ 2026-11-30 — v1.0.0 setup **51,897,841 B** (payload 174.2 MB, portable 72,387,529 B), per-user silent install exit 0 into `%LOCALAPPDATA%\Programs\FPM`, launch + `--exit` clean, 1.0.0→1.0.1 upgrade kept a changed setting with one ARP entry, silent uninstall removed the folder and key while keeping user data; 527 tests, lint 360, contrast OK, IconGen 113/213. **Not verified:** Authenticode signing (AR-35, no certificate), all-users install (AR-36), upgrade from the old 3.23.3.0 build (AR-37) |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

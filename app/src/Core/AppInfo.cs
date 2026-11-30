@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace PCManager.Core;
 
 /// <summary>
@@ -47,8 +49,28 @@ public static class AppInfo
     /// <summary>Registry root path for FPM in HKCU.</summary>
     public const string RegistryRootKey = @"Software\FPM";
 
-    /// <summary>Build number mirrored in the UI.</summary>
-    public const string Version = "3.23.3";
+    /// <summary>
+    /// FPM's own version, read from the assembly (single source: <c>app/Directory.Build.props</c>
+    /// sets <c>&lt;Version&gt;</c>). The installer reads the same property, so the binary, the
+    /// setup and the docs can never disagree.
+    /// </summary>
+    public static string Version { get; } = ReadVersion();
+
+    private static string ReadVersion()
+    {
+        System.Reflection.Assembly assembly = typeof(AppInfo).Assembly;
+        string? informational = assembly
+            .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion;
+
+        string value = informational
+            ?? assembly.GetName().Version?.ToString(3)
+            ?? "0.0.0";
+
+        // "1.0.0+<commit>" is a build-metadata suffix, not part of the product version.
+        int metadata = value.IndexOf('+', StringComparison.Ordinal);
+        return metadata >= 0 ? value[..metadata] : value;
+    }
 
     /// <summary>%LOCALAPPDATA%\FPM — settings, logs and caches unless portable mode chose another root.</summary>
     public static string DataFolder => _dataFolderOverride ?? DefaultDataFolder;

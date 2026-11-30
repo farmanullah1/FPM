@@ -32,7 +32,7 @@ that closes it. Card details live in the plan documents; this table is the index
 | TR-25 | Android UI + multi-device/wireless (A4, A6) | A4, A6 | Debloat → Android tab | warning flow; typed confirmation |
 | TR-26 | Android tests (A7) | A7 | tests | command-builder rejection tests |
 | TR-27 | License, notices, community files (R2) | R2 | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `.github/` | files present; GPL text; notices match packages |
-| TR-28 | Installer, upgrade, uninstall (R3) | R3 | `installer/FPM.iss` | test matrix in `BUILD_STATUS.md` |
+| TR-28 | Installer, upgrade, uninstall (R3) | R3 | `installer.iss` | test matrix in `BUILD_STATUS.md` |
 | TR-29 | CI + release (R4) | R4 | `.github/workflows/*` | green CI run; checksums |
 | TR-30 | README, logo, real screenshots (R5) | R5 | `README.md`, `docs/images/` | screenshots of the running app |
 | TR-31 | Repo description/topics (R6) | R6 | GitHub settings | description/topics applied or commands printed |

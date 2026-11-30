@@ -1,4 +1,4 @@
-# Farmanullah PC Manager 3.23.3.0 — C# / WPF
+# FPM 1.0.0 — C# / WPF
 
 A working reimplementation of the Microsoft PC Manager 3.23 feature set in .NET 8 + WPF (MVVM),
 shipped under its own identity so it can never collide with Microsoft PC Manager:

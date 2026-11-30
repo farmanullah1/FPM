@@ -12,14 +12,13 @@
     <AssemblyName>FPM</AssemblyName>
     <Product>FPM</Product>
     <AssemblyTitle>FPM</AssemblyTitle>
-    <Version>3.23.3.0</Version>
-    <AssemblyVersion>3.23.3.0</AssemblyVersion>
-    <FileVersion>3.23.3.0</FileVersion>
     <Company>PCManager</Company>
     <Description>FPM - Windows PC Manager utility.</Description>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>AnyCPU;x64</Platforms>
+    <!-- The installer publishes self-contained for this RID (v8.2 §17.3). -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <!-- The WPF shell must stay crisp at 125% display scaling; the WinForms tray needs the
          same mode. This property emits the awareness into the generated manifest. -->
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>

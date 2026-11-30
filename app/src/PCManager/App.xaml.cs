@@ -13,6 +13,7 @@ using PCManager.Services;
 using MotionKit = PCManager.Motion.Motion;
 using PCManager.Services.Abstractions;
 using PCManager.Services.DependencyInjection;
+using PCManager.Services.Install;
 using PCManager.ViewModels;
 using PCManager.Views;
 
@@ -143,6 +144,13 @@ public partial class App : Application
         collection.AddSingleton<FloatingToolbarWindow>();
 
         _services = collection.BuildServiceProvider();
+
+        // v8.2 §17.4: the setup only records the Start-menu choices; the first launch applies them
+        // for the signed-in user, once, through the same services Settings uses.
+        _ = InstallChoices.ApplyOnce(
+            AppContext.BaseDirectory,
+            _services.GetRequiredService<ISettingsService>(),
+            _services.GetRequiredService<IAppStartupService>());
 
         // Hand-off channel: a second launch asks this process to show its window.
         _channel = new SingleInstanceChannel(
