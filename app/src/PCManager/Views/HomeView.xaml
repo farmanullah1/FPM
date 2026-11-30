@@ -60,7 +60,7 @@
                                     ToolTip="Open the page this tip describes">
                                 <TextBlock Text="{Binding TipLinkText}"
                                            FontSize="10.5" FontWeight="SemiBold"
-                                           Foreground="{DynamicResource App.AccentLabel}" />
+                                           Foreground="{DynamicResource App.Link}" />
                             </Button>
 
                             <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">

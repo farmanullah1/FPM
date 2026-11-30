@@ -152,6 +152,19 @@ public partial class App : Application
             _services.GetRequiredService<ISettingsService>(),
             _services.GetRequiredService<IAppStartupService>());
 
+        // SH-03: follow the Windows app mode live. The watcher is process-wide; the service
+        // decides whether the current choice is System before swapping anything.
+        if (_services.GetService<IThemeService>() is ThemeService themeService)
+        {
+            IAppLogger? themeLog = _services.GetService<IAppLogger>();
+            ThemeService.StartWatchingSystemPreference();
+            ThemeService.SystemThemeChanged += () =>
+            {
+                themeLog?.Info("Windows app-mode change received; re-resolving the System theme.");
+                themeService.RefreshFromSystem();
+            };
+        }
+
         // Hand-off channel: a second launch asks this process to show its window.
         _channel = new SingleInstanceChannel(
             SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix));
@@ -280,6 +293,7 @@ public partial class App : Application
             menu.Items.Add("Exit", null, (_, _) => RequestExit());
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (_, _) => RequestShow();
+            ThemeService.ThemeApplied += UpdateTrayIcon;
         }
         catch (Exception ex)
         {
@@ -474,10 +488,20 @@ public partial class App : Application
         _isExiting = true;
     }
 
-    private static System.Drawing.Icon? LoadTrayIcon()
+    /// <summary>
+    /// SH-03: the tray icon follows the palette. Icon3D renders the same logo with the current
+    /// light/dark palette, so the taskbar gets a legible icon in both modes.
+    /// </summary>
+    private System.Drawing.Icon? LoadTrayIcon()
     {
         try
         {
+            System.Drawing.Bitmap? bitmap = IconRasterizer.ToBitmap("Logo", 16);
+            if (bitmap is not null)
+            {
+                return System.Drawing.Icon.FromHandle(bitmap.GetHicon());
+            }
+
             string? executable = Environment.ProcessPath;
             return executable is null
                 ? null
@@ -486,6 +510,26 @@ public partial class App : Application
         catch
         {
             return null;
+        }
+    }
+
+    /// <summary>Re-renders the tray icon after a theme swap (SH-03).</summary>
+    private void UpdateTrayIcon(bool dark)
+    {
+        if (_tray is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _tray.Icon = LoadTrayIcon() ?? System.Drawing.SystemIcons.Shield;
+            _services?.GetService<IAppLogger>()?.Info(
+                $"Tray icon refreshed for the {(dark ? "dark" : "light")} theme.");
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Tray icon refresh failed.", ex);
         }
     }
 

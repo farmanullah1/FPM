@@ -345,8 +345,8 @@
                                Text="Every path below is read from the running build. Nothing is stored outside these places." />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Margin="{StaticResource Thickness.1}">
-                        <Run Text="{Binding Privacy.ModeText}" FontWeight="SemiBold" />
-                        <Run Text=" — " /><Run Text="{Binding Privacy.ModeReason}" />
+                        <Run Text="{Binding Privacy.ModeText, Mode=OneWay}" FontWeight="SemiBold" />
+                        <Run Text=" — " /><Run Text="{Binding Privacy.ModeReason, Mode=OneWay}" />
                     </TextBlock>
                     <TextBlock Text="{Binding Privacy.DataRootText}" Style="{StaticResource CaptionText}"
                                FontFamily="Consolas" TextWrapping="Wrap" />

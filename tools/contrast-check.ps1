@@ -63,6 +63,7 @@ $pairs = @(
     @('App.Subtle',       'Surface.1',        4.5, 'secondary text on a card'),
     @('App.Subtle',       'App.Rail',         4.5, 'secondary text on the rail'),
     @('App.AccentLabel',  'Surface.1',        4.5, 'link/metric label'),
+    @('App.Link',         'Surface.1',        4.5, 'links and coloured values'),
     @('App.AccentLabel',  'App.AccentSoft',   4.5, 'label on the accent-soft pill'),
     @('App.AccentText',   'App.Accent',       4.5, 'primary button text'),
     @('App.AccentText',   'App.AccentHover',  4.5, 'primary button hover text'),

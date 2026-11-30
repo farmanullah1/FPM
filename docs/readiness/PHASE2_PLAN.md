@@ -152,7 +152,8 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-01 | REA v2 pass + POPUP_SPECS + screenshot compare | **DONE 2026-11-30** — 17 owner screenshots found in `Screenshots/` (12 distinct, 5 duplicates; now ignored) and compared against real 460 DIP Light dev captures for six built surfaces; `docs/dev/POPUP_SPECS.md` §14 lists the differences and which card each feeds, §15 keeps the unobserved screens unguessed; `REA_REFERENCE_AUDIT.md` v2 written. The reference *application* observation still needs a VM (AR-33) and the §6.3 REA-to-confirm rows stay (AR-34) |
 | V8-02 | Installer pipeline (`installer.iss`, `build-installer.ps1`, version, size) | **DONE 2026-11-30** — root `installer.iss` (AppId preserved) + `build-installer.ps1`; SemVer `1.0.0` in `app/Directory.Build.props`; setup 51,897,841 B / payload 174,235,307 B (old setup 379,895,612 B); per-user silent install, launch, 1.0.0→1.0.1 upgrade with settings kept and silent uninstall all exit 0; signing BLOCKED (AR-35) |
 | V8-03a | Window 460×680, breakpoints 440/641/960, 64 DIP rail, label wrap + tooltip | **DONE 2026-11-30** — `ResponsiveLayout` (Compact <440 · Standard 440–640 · Mid 641–959 · Expanded ≥960), 460×680 default, 64 DIP rail with 11 px wrapping labels, compact bottom bar, 220 DIP expanded sidebar; 8 captures 360/460/640/1280 × Light/Dark with no clipped labels; 543 tests |
-| V8-03b–c | System theme, surface rhythm, title bar/back arrow, remember last page | open — theme default is already System in code; live follow and title bar are V8-03b/c |
+| V8-03b | Theme = System (live follow, DWM title bar, tray icon swap); surface rhythm; blue→gold mapping | **DONE 2026-11-30** — `ThemeResolution` (System follows, explicit choice wins), live OS follow measured at **760 ms** (window brightness 247.7 → 35.1 and back), DWM attribute 0 → 1 → 0, tray icon re-rendered per palette, one tinted content panel (`Radius.Panel`), `App.Link` 5.02:1 / 11.10:1; 548 tests, lint 360, contrast OK |
+| V8-03c | Title-bar back arrow + search icon → palette; window titles; remember last page | open — needs SH-05/06/07 |
 | V8-04 | `FeatureWindow` + `SubPage` framework | open |
 | V8-05 | Rocket-in-button Boost + temp consent | open |
 | V8-06a–d | Health check runner, window, result, optional illustration | open |
@@ -174,4 +175,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-03b (theme = System with live follow, DWM title bar and tray icon swap; surface rhythm; blue→gold mapping).
+**Next card:** V8-03c (title-bar back arrow + search icon → palette, window titles, remember last page).

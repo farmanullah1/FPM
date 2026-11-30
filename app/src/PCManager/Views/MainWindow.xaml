@@ -234,7 +234,16 @@
 
                 <!-- Hosted pages are cached here: one visual per page keeps its scroll position
                      and re-binding cost is paid once, so transitions stay smooth. -->
-                <Grid x:Name="PageHost" Grid.Column="1" ClipToBounds="True" />
+                <!-- SH-04: one tinted content panel with a rounded top-left corner; the rail sits
+                     on the window backdrop and cards keep the 8 DIP radius, 8 DIP gaps, 16 DIP padding. -->
+                <Border x:Name="ContentPanel" Grid.Column="1"
+                        Background="{DynamicResource Surface.2}"
+                        BorderBrush="{DynamicResource App.Border}"
+                        BorderThickness="1,1,0,0"
+                        CornerRadius="{StaticResource Radius.Panel}"
+                        ClipToBounds="True">
+                    <Grid x:Name="PageHost" ClipToBounds="True" />
+                </Border>
 
                 <!-- Compact bottom bar (v8.2 §4): Home · Protection · Storage · Apps · More.
                      The rail is collapsed in this mode; More opens the command palette. -->

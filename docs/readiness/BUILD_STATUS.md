@@ -61,3 +61,16 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Captures | 8 PNGs at 360/460/640/1280 × Light/Dark (61–162 KB); “Protection” fits on one line at 460 after the rail padding was tightened to 1 DIP |
 | Gates | build 0/0 (clean rebuild) · **543 tests** · lint 360 · contrast OK · IconGen 113/213 |
 | Not fixed here | Home cards still clip horizontally in compact (<440) until HM-03/04 restructure them |
+
+## Theme follow (V8-03b, measured 2026-11-30)
+
+| Fact | Verified value |
+|---|---|
+| Rule | `ThemeResolution`: System/Default follow Windows, an explicit Light/Dark choice wins, `--dev --theme` override wins and blocks follow (4 tests) |
+| Live follow | dev instance + Windows app-mode flip + WM_SETTINGCHANGE: window brightness **247.7 → 35.1 in 760 ms**, restored to 247.7 after the setting was put back |
+| DWM frame | `DWMWA_USE_IMMERSIVE_DARK_MODE` read back **0 → 1 → 0** across the same flip |
+| Tray | `Icon3D`-rendered tray icon re-created on every swap; log: “Tray icon refreshed for the dark theme.” / “… light theme.” |
+| Surface | one content panel (`Surface.2`, `Radius.Panel` 10,0,0,0, 1 px `App.Border`); cards keep 8 DIP radius / 8 gaps / 16 padding |
+| Blue→gold | `App.Link` token added (light 5.02:1, dark 11.10:1 on `Surface.1`) and used for the Home tip link |
+| Gates | clean rebuild 0/0 · **548 tests** · lint 360 · contrast OK · IconGen 113/213 |
+| Not checked | tray pixels in the real taskbar, native frame visuals (custom chrome), macOS/Windows 10 follow |

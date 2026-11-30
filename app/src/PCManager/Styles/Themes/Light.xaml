@@ -15,6 +15,7 @@
     <SolidColorBrush x:Key="App.AccentSoft" Color="#FEF3C7" />
     <SolidColorBrush x:Key="App.AccentText" Color="#18181B" />
     <SolidColorBrush x:Key="App.AccentLabel" Color="#B45309" />
+    <SolidColorBrush x:Key="App.Link" Color="#B45309" />
     <SolidColorBrush x:Key="App.Success" Color="#15803D" />
     <SolidColorBrush x:Key="App.Warning" Color="#B45309" />
     <SolidColorBrush x:Key="App.Critical" Color="#B91C1C" />

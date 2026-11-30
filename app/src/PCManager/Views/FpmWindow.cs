@@ -20,6 +20,7 @@ namespace PCManager.Views;
 /// </summary>
 public class FpmWindow : Window
 {
+    private const int WmSettingChange = 0x001A;
     private const int WmNcHitTest = 0x0084;
     private const int HtMaxButton = 9;
     private const int DwmwaUseImmersiveDarkMode = 20;
@@ -119,6 +120,13 @@ public class FpmWindow : Window
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        // SH-03: Windows broadcasts the app-mode change; the theme service re-resolves System.
+        if (msg == WmSettingChange)
+        {
+            ThemeService.NotifySystemThemeChanged();
+            return IntPtr.Zero;
+        }
+
         if (msg != WmNcHitTest || !CanMaximize || MaximizeHitTarget is not { IsVisible: true } target)
         {
             return IntPtr.Zero;

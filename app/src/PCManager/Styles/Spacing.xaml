@@ -71,6 +71,7 @@
     <!-- Radii: 6 small / 8 action card / 10 button / 12 utility card / pill -->
     <CornerRadius x:Key="Radius.Small">6</CornerRadius>
     <CornerRadius x:Key="Radius.Card">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Panel">10,0,0,0</CornerRadius>
     <CornerRadius x:Key="Radius.Button">10</CornerRadius>
     <CornerRadius x:Key="Radius.Hero">12</CornerRadius>
     <CornerRadius x:Key="Radius.Pill">999</CornerRadius>

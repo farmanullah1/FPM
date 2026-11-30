@@ -1019,3 +1019,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Captures | `tools/capture-matrix.ps1` | 8 PNGs 360/460/640/1280 × Light/Dark; 61,497 / 86,837 / 107,616–108,790 / 159,330–161,755 B |
 | Gates | clean rebuild, `dotnet test -c Release`, lint, contrast, IconGen | build **0/0**; **543 passed**; lint **360**/10 files; contrast OK both themes; **113 icons / 213 geometries** |
 | Not fixed in this card | Home content still clips horizontally below 440 (Process card cut in the 360 capture) | recorded for HM-03/04; no layout hack added |
+
+## 2026-11-30 — V8-03b System live follow, DWM, tray swap, surface rhythm (SH-03, SH-04, §8.13)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Rule | new `Core/Theme/ThemeResolution` + 4 tests | System/Default follow Windows; explicit Light/Dark wins; `--dev` override wins and blocks follow |
+| Live follow | `ThemeService.RefreshFromSystem` from `SystemEvents.UserPreferenceChanged` and from `WM_SETTINGCHANGE` forwarded by `FpmWindow` | a System choice re-applies only when the OS changes; explicit choices are untouched |
+| Runtime proof | dev instance, registry `AppsUseLightTheme` flipped, `WM_SETTINGCHANGE("ImmersiveColorSet")` broadcast | window brightness **247.7 → 35.1 in 760 ms** (< 1 s), restored to **247.7** when the setting was put back; system value left at its original `1` |
+| DWM title bar | `DwmGetWindowAttribute(…, 20)` before/after/after-restore | **0 → 1 → 0**; `FpmWindow` already applies the attribute and now receives the live event |
+| Tray icon | `IconRasterizer` re-renders the logo with the active palette on `ThemeApplied` | log shows “Tray icon refreshed for the **dark** theme.” then “… **light** theme.” for the same flip |
+| Surface rhythm | `ContentPanel` around `PageHost`: `Surface.2`, `Radius.Panel` (10,0,0,0), 1 px `App.Border`; cards keep `Radius.Card` 8 / `Card.Margin` 8 / `Card.Padding` 16 | light and dark 460 captures show the panel behind the cards; rail sits on the backdrop |
+| Blue→gold | added `App.Link` to both themes and used it for the Home tip link; added the contrast pair | **5.02:1** light, **11.10:1** dark on `Surface.1` |
+| Incidental repair | `SettingsView.xaml` two read-only `Run.Text` bindings (`Privacy.ModeText`, `Privacy.ModeReason`) were TwoWay by default | the Settings page threw an unhandled `InvalidOperationException` at startup; both now `Mode=OneWay`. Found while launching the dev instance for this card, fixed here and recorded |
+| Gates | clean rebuild, tests, lint, contrast, IconGen, capture matrix | build **0/0**; **548 passed**; lint **360**; contrast OK both themes; **113 icons / 213 geometries**; 8 captures 360/460/640/1280 × Light/Dark regenerated |
+| Not checked | tray pixels in the actual taskbar, native frame visuals (custom chrome draws none), Windows 10 follow, explicit Light pick under a real OS flip | left open rather than guessed |

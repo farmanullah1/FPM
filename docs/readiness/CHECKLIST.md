@@ -86,6 +86,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-03a | Window 460×680, breakpoints, 64 DIP rail | 6–10 h | Resize handling and labels at 360/460/640/1280 | ☑ 2026-11-30 — `ResponsiveLayout` tested at every boundary (439/440/640/641/959/960), 460×680 default in XAML + `AppSettings`, 64 DIP rail with 11 px two-line labels (tooltip kept), compact bottom bar, 220 DIP expanded sidebar; captures 360/460/640/1280 both themes. **Not verified:** keyboard focus order of the bottom bar, content cards still clip below 440 (HM-03/04) |
 
+| V8-03b | System theme live follow, DWM, tray, surface, gold map | 6–10 h | Toggle Windows mode, check every surface and the frame | ☑ 2026-11-30 — measured **760 ms** from the OS broadcast to the dark UI (brightness 247.7 → 35.1) and back; DWM attribute 0 → 1 → 0; tray icon re-rendered per theme (log); one tinted content panel + `App.Link` (5.02/11.10:1); 548 tests, lint 360, contrast OK. **Not verified:** taskbar tray pixels not captured, custom chrome has no visible native frame (attribute only), explicit Light pick ignoring system change covered by unit test only |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

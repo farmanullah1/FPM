@@ -6,6 +6,15 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Changed
+- **System theme follows Windows live (V8-03b)**: a System choice now reacts to the OS app-mode
+  change in under a second (measured 760 ms), updating every surface, the DWM dark frame and the
+  tray icon, while an explicit Light/Dark pick is left alone. Added the `App.Link` gold token and
+  one tinted content panel behind the cards (`Radius.Panel`).
+
+### Fixed
+- The Settings page no longer throws at startup: its two read-only `Run.Text` bindings defaulted to
+  TwoWay and now bind `Mode=OneWay`.
+
 - **Shell size and navigation (V8-03a)**: the window opens at 460×680 DIP with min 360×520, and the
   rail is 64 DIP with 11 px labels that wrap to two lines instead of clipping. Breakpoints are
   Compact < 440 · Standard 440–640 · Mid 641–959 · Expanded ≥ 960; compact shows a bottom bar

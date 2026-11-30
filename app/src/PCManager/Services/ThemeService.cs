@@ -2,6 +2,7 @@ using System.Windows;
 using Microsoft.Win32;
 using PCManager.Controls;
 using PCManager.Core.Models;
+using PCManager.Core.Theme;
 using PCManager.ViewModels;
 
 namespace PCManager.Services;
@@ -16,8 +17,13 @@ public sealed class ThemeService : IThemeService
     /// <summary>Raised after a theme swap; true when the dark dictionary is active.</summary>
     public static event Action<bool>? ThemeApplied;
 
+    /// <summary>Raised on a Windows app-mode change; the composition root forwards it to the service.</summary>
+    public static event Action? SystemThemeChanged;
+
     private static readonly Uri LightTheme = new("Styles/Themes/Light.xaml", UriKind.Relative);
     private static readonly Uri DarkTheme = new("Styles/Themes/Dark.xaml", UriKind.Relative);
+
+    private static bool _watchingSystem;
 
     /// <summary>
     /// v8.2 V8-00b: a dev capture can force a theme without writing settings. Null in every normal
@@ -32,12 +38,7 @@ public sealed class ThemeService : IThemeService
         option = Override ?? option;
         Current = option;
 
-        bool dark = option switch
-        {
-            ThemeOption.Dark => true,
-            ThemeOption.Light => false,
-            _ => IsSystemDark()
-        };
+        bool dark = ThemeResolution.IsDark(option, IsSystemDark());
 
         var dictionary = new ResourceDictionary { Source = dark ? DarkTheme : LightTheme };
         var merged = Application.Current.Resources.MergedDictionaries;
@@ -58,8 +59,44 @@ public sealed class ThemeService : IThemeService
         ThemeApplied?.Invoke(dark);
     }
 
+    /// <summary>
+    /// SH-03 live follow: a system app-mode change re-resolves only when the choice is System, so an
+    /// explicit Light/Dark pick is never overridden. Re-applying re-raises <see cref="ThemeApplied"/>,
+    /// which updates every DWM frame and the tray icon.
+    /// </summary>
+    public void RefreshFromSystem()
+    {
+        if (!ThemeResolution.FollowsSystem(Current, Override))
+        {
+            return;
+        }
+
+        Apply(Current);
+    }
+
+    /// <summary>
+    /// Windows raises a user-preference change for the app mode. Subscribed once, lazily, so a
+    /// toolbar-only instance follows too.
+    /// </summary>
+    public static void StartWatchingSystemPreference()
+    {
+        if (_watchingSystem)
+        {
+            return;
+        }
+
+        _watchingSystem = true;
+        SystemEvents.UserPreferenceChanged += (_, _) => SystemThemeChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// A window received WM_SETTINGCHANGE; raise the same follow path the SystemEvents hook uses.
+    /// Public because the window base class lives outside this assembly's DI graph.
+    /// </summary>
+    public static void NotifySystemThemeChanged() => SystemThemeChanged?.Invoke();
+
     /// <summary>Windows stores the app theme under Personalize\AppsUseLightTheme (0 = dark).</summary>
-    private static bool IsSystemDark()
+    internal static bool IsSystemDark()
     {
         try
         {
