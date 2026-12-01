@@ -90,6 +90,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-03c | Title-bar arrow, search icon, window titles, remember page | 4–6 h | Navigate, relaunch, check the arrow and titles | ☑ 2026-11-30 — arrow left of the emblem only off Home, search icon opens the palette, windows read "FPM - {Feature}", remember-last-page restores Memory across a relaunch and the arrow returns Home. UIA-driven run + 5 tests (553 total). **Extra fix:** seven read-only `Run.Text` bindings in four views (Settings crashed on `SizeText`) now bind OneWay |
 
+| V8-04 | FeatureWindow, SubPage, registry, palette/tray routes | 10–14 h | Open from palette and tray, reopen, hide the shell | ☑ 2026-12-01 — one window per key (second open focuses), geometry survives close/reopen and sessions, tray opens both windows with the main window hidden; 559 tests including registry/placement; 460 captures of each window in both themes inspected. **Not verified:** Esc-to-close and taskbar progress by hand |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

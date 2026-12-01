@@ -6,6 +6,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Feature windows (V8-04)**: one window per surface, opened from the command palette, the tray, or a
+  page's new **Pop out** button, with its own remembered size and position, a 140 ms entrance, Esc to
+  close and taskbar progress. Health score and Growth watch are the first two surfaces; the page and
+  its window share one view model.
+
+### Fixed
+- Command-palette rows now expose their title to UI Automation instead of the record's type name.
+- Dark mode: section titles had no foreground and ComboBoxes kept the system light template.
+- A feature window no longer repeats the page header it frames.
+
 - **Title-bar search icon and a remembered page (V8-03c)**: the palette opens from a search icon in the
   title bar, the back arrow sits left of the emblem and only appears away from Home, feature windows are
   titled "FPM - {Feature}", and Settings gained "Remember last page" (on by default) so FPM reopens the

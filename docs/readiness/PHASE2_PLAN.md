@@ -154,7 +154,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-03a | Window 460×680, breakpoints 440/641/960, 64 DIP rail, label wrap + tooltip | **DONE 2026-11-30** — `ResponsiveLayout` (Compact <440 · Standard 440–640 · Mid 641–959 · Expanded ≥960), 460×680 default, 64 DIP rail with 11 px wrapping labels, compact bottom bar, 220 DIP expanded sidebar; 8 captures 360/460/640/1280 × Light/Dark with no clipped labels; 543 tests |
 | V8-03b | Theme = System (live follow, DWM title bar, tray icon swap); surface rhythm; blue→gold mapping | **DONE 2026-11-30** — `ThemeResolution` (System follows, explicit choice wins), live OS follow measured at **760 ms** (window brightness 247.7 → 35.1 and back), DWM attribute 0 → 1 → 0, tray icon re-rendered per palette, one tinted content panel (`Radius.Panel`), `App.Link` 5.02:1 / 11.10:1; 548 tests, lint 360, contrast OK |
 | V8-03c | Title-bar back arrow + search icon → palette; window titles; remember last page | **DONE 2026-11-30** — back arrow moved left of the emblem and shown only away from Home, Ctrl+K chip replaced by a search icon (same command), feature windows titled "FPM - {Feature}", `RememberLastPage` setting (default on) restores the last page. UIA proof: Memory → relaunch opens Memory with the arrow → arrow returns Home with history empty. 553 tests, lint 359 |
-| V8-04 | `FeatureWindow` + `SubPage` framework | open |
+| V8-04 | `FeatureWindow` + `SubPage` framework | **DONE 2026-12-01** — registry (one window per key), per-surface remembered geometry, palette and tray routes, shared page↔window view models; 559 tests |
 | V8-05 | Rocket-in-button Boost + temp consent | open |
 | V8-06a–d | Health check runner, window, result, optional illustration | open |
 | V8-07 | Process page + Memory tab | open |
@@ -175,4 +175,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-04 (`FeatureWindow` + `SubPage`, window registry, palette and tray routes).
+**Next card:** V8-05 (rocket-in-button Boost + temp-file consent change).

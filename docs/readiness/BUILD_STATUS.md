@@ -86,3 +86,15 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Automation | `Search`, `Back to Home`, `Remember last page` are the UIA names used by the run above |
 | Gates | clean rebuild 0/0 · **553 tests** · lint **359** (baseline lowered) · contrast OK · IconGen 113/213 · 8 matrix captures + Settings/Memory 460 |
 | Not checked | 640/1280 title-bar look (captures exist but were not inspected), the arrow's hover/focus ring, the Settings toggle clicked by hand (driven through settings JSON only) |
+
+## Feature windows (V8-04, measured 2026-12-01)
+
+| Fact | Verified value |
+|---|---|
+| Single instance | second open from the palette: `windows=1`, focus moved to `FPM - Health score` |
+| Geometry | moved to `320,180 620x700`, closed, reopened: `320,180 620x700`; a later launch reused `80,60 575x850` saved by the capture run |
+| Tray | `--dev --tray-smoke` (dev-only diagnostic that hides the shell and performs the menu items): `main-visible: 0`, `health-windows: 1`, `growth-windows: 1`, `alive: True` |
+| Page ↔ window | Growth watch opened from Storage's Pop out; the main back arrow returned Home (`homeSelected=True arrowPresent=False`) while the window stayed open |
+| Tests | 6 registry/placement tests (`FeatureWindowTests`), 559 total |
+| Gates | clean rebuild 0/0 · 559 tests · lint 359 · contrast OK · IconGen 113/213 |
+| Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance, live DPI change |
