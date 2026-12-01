@@ -15,16 +15,18 @@ public sealed class TempFileCleaner : ITempFileCleaner
 {
     internal static readonly TimeSpan MinimumAge = TimeSpan.FromHours(48);
 
-    public long GetReclaimableBytes() => Collect(delete: false);
+    public long GetReclaimableBytes() => Collect(delete: false, userTempOnly: false);
 
-    public long Clean() => Collect(delete: true);
+    public long Clean() => Collect(delete: true, userTempOnly: false);
 
-    private static long Collect(bool delete)
+    public long CleanSafeUserTemp() => Collect(delete: true, userTempOnly: true);
+
+    private static long Collect(bool delete, bool userTempOnly)
     {
         long total = 0;
         DateTime cutoff = DateTime.Now - MinimumAge;
 
-        foreach (string root in Roots())
+        foreach (string root in Roots(userTempOnly))
         {
             foreach (FileInfo file in SafeFileSystem.EnumerateFiles(root, recurse: true))
             {
@@ -64,17 +66,22 @@ public sealed class TempFileCleaner : ITempFileCleaner
         return total;
     }
 
-    private static IEnumerable<string> Roots()
+    private static IEnumerable<string> Roots(bool userTempOnly)
     {
-        // Per-user temp (%LOCALAPPDATA%\Temp, what Path.GetTempPath returns).
+        // Safe tier (§4): this user's own temp folder, what Path.GetTempPath returns.
         yield return Path.GetTempPath();
-
-        // Machine-wide temp (%SystemRoot%\Temp). Deletion usually needs elevation;
-        // the enumerator silently skips what it cannot open.
-        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp");
 
         // Legacy per-user temp location used by some installers.
         string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         yield return Path.Combine(localAppData, "Temp");
+
+        if (userTempOnly)
+        {
+            yield break;
+        }
+
+        // Machine-wide temp (%SystemRoot%\Temp) is the full-cleanup tier only. Deletion usually
+        // needs elevation; the enumerator silently skips what it cannot open.
+        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp");
     }
 }

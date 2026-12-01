@@ -3,6 +3,7 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core;
+using PCManager.Core.Boost;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -186,6 +187,40 @@ public sealed partial class SettingsViewModel : ViewModelBase
             OnPropertyChanged();
             StatusMessage = result.Message;
             _logger.Info($"Start with Windows set to {value}: {result.Message}");
+        }
+    }
+
+    /// <summary>§4: the reversible Boost temp-file behaviour, shown as plain-language options.</summary>
+    public IReadOnlyList<string> TempConsentOptions { get; } = new[]
+    {
+        TempConsentPolicy.Label(TempConsentChoice.Ask),
+        TempConsentPolicy.Label(TempConsentChoice.SafeOnly),
+        TempConsentPolicy.Label(TempConsentChoice.Never),
+    };
+
+    public string SelectedTempConsent
+    {
+        get => TempConsentPolicy.Label(_settings.Current.BoostTempConsent);
+        set
+        {
+            int index = TempConsentOptions.ToList().IndexOf(value);
+
+            if (index < 0)
+            {
+                return;
+            }
+
+            var choice = (TempConsentChoice)index;
+
+            if (_settings.Current.BoostTempConsent == choice)
+            {
+                return;
+            }
+
+            _settings.Current.BoostTempConsent = choice;
+            _settings.Save();
+            OnPropertyChanged();
+            _logger.Info($"Boost temp-file behaviour set to: {TempConsentPolicy.Label(choice)}.");
         }
     }
 

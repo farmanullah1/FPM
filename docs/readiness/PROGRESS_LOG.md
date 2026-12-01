@@ -1067,3 +1067,21 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Captures | `artifacts/captures/feature-health-{light,dark}-460.png`, `feature-growth-{light,dark}-460.png` (575×850 px = 460×680 DIP at 125 %), plus `home-light-460` and `storage-{light,dark}-460` | inspected: single header, readable section title, themed combo, Pop-out button present on the Storage page |
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
+
+## 2026-12-01 — V8-05 Rocket-in-button Boost + temp-file consent (§7.2, §4)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Boost control | `Controls/BoostButton` replaces `BoostAnimationHost` + the separate button on Home and in the floating toolbar; `Core/Boost/BoostVisualPolicy` maps phase/progress/motion/cancel to fill mode, rocket, tick, shake and label | the whole animation lives inside the button, so nothing morphs the layout |
+| States | idle `Boost`; working `Optimizing…` (shimmer without a denominator, real fraction when one exists) + `Cancel`; completed `✓ Boosted` while the rocket leaves; failure `Couldn't boost — see details` + shake | reduced motion keeps fill/fade and drops rocket/shake; `None` reduces it to the label |
+| Consent rule | `Core/Boost/TempConsentPolicy`: `Ask` (default) → `SafeOnly` when allowed and remembered, `Never` when declined and remembered; unremembered answers keep asking; reversible in Settings | nothing is deleted before an answer, and only Safe-tier files from the user's own temp folder ever are |
+| Consent UI | inline panel on the PC boost card (“Release temp files”, “Skip this time”, “Not now”, “Don't ask again …”), Settings card “Boost temporary files” with the three plain-language choices | asked at the moment of the first Boost, not at startup |
+| Coordinator | `RunAsync(trigger, allowTempCleanup)`, injectable settle delay, `WasCancelled`, Safe-tier cleaner only, §7.2 result wording | manual Boost without consent trims memory and releases nothing |
+| UIA proof (ask/allow/persist) | `consent-asked: True`; `Optimizing.|disabledDuringBusy=True`; `after-allow: probeDeleted=True persisted=1`; `status-line: 2 KB of temporary files were released · memory 27% → 25%` | consent asked, honoured and saved |
+| UIA proof (skip/decline) | `second-asked: False`; `decline-asked: True`; `decline-done: declinedFileStillThere=True persisted=0`; `decline-healthy: home=True` | declining deletes nothing and leaves the app correct |
+| UIA proof (cancel/error) | `--dev --boost-slow` + `Cancel Boost` → `cancel-text: Boost cancelled.`; `--dev --boost-fail` → `error-shown: True`, log `[ERROR] Boost failed.` | both non-happy paths observed in the running app |
+| Repairs | result window looked disabled (command CanExecute included `IsBusy`) → phase-based gating + `AllowConcurrentExecutions` with a re-entry guard; Cancel pill outlived the run → bound to the working phase; the tick was painted under the label → carried in the label text; cancelled run still said “Boost complete.” → explicit cancelled status | all visible in the captures |
+| Captures | `home-{light,dark}-460`, `boost-consent-{460,dark}`, `boost-toolbar{,-dark}`, `boost-complete-reduced-light`, `boost-cancel-light`, `boost-error-light` | tick, gold result state, consent panel, toolbar scale and error/cancel text inspected |
+| Tests | `BoostVisualPolicyTests` (9), `TempConsentTests` (5), coordinator consent/settle/cancel/result cases + updated fakes | **575 passed** |
+| Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **575 passed**; lint **357**; contrast OK; **113 icons / 213 geometries** |
+| Not checked | the animation as motion (stills cannot show it), the Settings combo driven by hand, 360/640/1280 boost captures, toolbar Boost clicked by hand (same command, UIA only on Home) | open rather than assumed |

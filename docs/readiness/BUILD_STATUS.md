@@ -98,3 +98,17 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | 6 registry/placement tests (`FeatureWindowTests`), 559 total |
 | Gates | clean rebuild 0/0 · 559 tests · lint 359 · contrast OK · IconGen 113/213 |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance, live DPI change |
+
+## Boost (V8-05, measured 2026-12-01)
+
+| Fact | Verified value |
+|---|---|
+| In-button control | one `BoostButton` on Home and the docked toolbar; fill, flying rocket, `✓ Boosted`, shake and label all inside the button's bounds |
+| Consent | first Boost with reclaimable safe temp asks inline; allowing with “Don't ask again” persisted `BoostTempConsent=1` (SafeOnly) and removed the seeded 3-day-old file; the next Boost did not ask; declining kept the file and left Home responsive |
+| Busy | UIA sampled `Optimizing…` with the button disabled during the run |
+| Cancel | `--dev --boost-slow` run + `Cancel Boost` → `Boost cancelled.` on the card and in the footer, button back to `Boost` |
+| Error | `--dev --boost-fail` run → `Couldn't boost — see details`, card line `Boost failed — nothing was trimmed.`, log `[ERROR] Boost failed.` |
+| Result wording | `2 KB of temporary files were released · memory 25% → 23%` (or `No temporary files were released …`) |
+| Tests | `BoostVisualPolicyTests` (9) + `TempConsentTests` (5) + coordinator/consent additions, **575 total** |
+| Gates | clean rebuild 0/0 · 575 tests · lint 357 · contrast OK · IconGen 113/213 |
+| Not checked | animation motion as motion (captures are stills), Settings combo interaction, 360/640/1280 boost captures |

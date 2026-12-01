@@ -45,7 +45,7 @@ public sealed class BoostCoordinatorTests
             return new MemoryTrimResult { Before = before, After = after, WorkingSetsTrimmed = 12 };
         }
 
-        public Task<long> CleanTempFilesAsync(CancellationToken cancellationToken = default)
+        public Task<long> CleanSafeTempFilesAsync(CancellationToken cancellationToken = default)
         {
             TempCalls++;
             return Task.FromResult(3L * 1024 * 1024);
@@ -58,13 +58,13 @@ public sealed class BoostCoordinatorTests
         var boost = new FakeBoost();
         var coordinator = new BoostCoordinator(boost, new TestLogger());
 
-        await coordinator.RunAsync(BoostTrigger.Manual);
+        await coordinator.RunAsync(BoostTrigger.Manual, allowTempCleanup: true);
 
         Assert.Equal(BoostPhase.Completed, coordinator.Phase);
         Assert.Equal(1, boost.TrimCalls);
         Assert.Equal(1, boost.TempCalls);
         Assert.Equal(3L * 1024 * 1024, coordinator.TempFreedBytes);
-        Assert.Contains("12 working sets", coordinator.ResultText);
+        Assert.Contains("memory 60% → 40%", coordinator.ResultText);
     }
 
     [Fact]
@@ -84,8 +84,9 @@ public sealed class BoostCoordinatorTests
     [Fact]
     public void OnlyManualBoostAllowsTempCleanup()
     {
-        Assert.True(BoostPolicy.AllowsTempCleanup(BoostTrigger.Manual));
-        Assert.False(BoostPolicy.AllowsTempCleanup(BoostTrigger.Automatic));
+        Assert.True(BoostPolicy.AllowsTempCleanup(BoostTrigger.Manual, allowTempCleanup: true));
+        Assert.False(BoostPolicy.AllowsTempCleanup(BoostTrigger.Manual, allowTempCleanup: false));
+        Assert.False(BoostPolicy.AllowsTempCleanup(BoostTrigger.Automatic, allowTempCleanup: true));
     }
 
     [Fact]
@@ -115,6 +116,33 @@ public sealed class BoostCoordinatorTests
     }
 
     [Fact]
+    public async Task ManualPressWithoutConsentTrimsButDeletesNothing()
+    {
+        var boost = new FakeBoost();
+        var coordinator = new BoostCoordinator(boost, new TestLogger());
+
+        await coordinator.RunAsync(BoostTrigger.Manual, allowTempCleanup: false);
+
+        Assert.Equal(BoostPhase.Completed, coordinator.Phase);
+        Assert.Equal(1, boost.TrimCalls);
+        Assert.Equal(0, boost.TempCalls);
+        Assert.Equal(0, coordinator.TempFreedBytes);
+        Assert.Contains("No temporary files were released", coordinator.Headline);
+    }
+
+    [Fact]
+    public async Task ResultHeadlineNamesTheRealValues()
+    {
+        var coordinator = new BoostCoordinator(new FakeBoost(), new TestLogger());
+
+        await coordinator.RunAsync(BoostTrigger.Manual, allowTempCleanup: true);
+
+        Assert.Contains("3 MB of temporary files were released", coordinator.Headline);
+        Assert.Contains("memory 60% → 40%", coordinator.Headline);
+        Assert.Contains("3 MB of temporary files were released", coordinator.ResultText);
+    }
+
+    [Fact]
     public async Task ChangedIsRaisedForEveryPhase()
     {
         var coordinator = new BoostCoordinator(new FakeBoost(), new TestLogger());
@@ -134,23 +162,25 @@ public sealed class BoostCoordinatorTests
         var boost = new FakeBoost();
         var coordinator = new BoostCoordinator(boost, new TestLogger());
 
-        Task run = coordinator.RunAsync(BoostTrigger.Manual);
+        Task run = coordinator.RunAsync(BoostTrigger.Manual, allowTempCleanup: true);
         coordinator.Cancel();
         await run;
 
         Assert.Equal(BoostPhase.Idle, coordinator.Phase);
         Assert.Equal("Boost cancelled.", coordinator.Headline);
+        Assert.True(coordinator.WasCancelled);
     }
 
     [Fact]
     public async Task CompletedResultReturnsToIdleAfterSettlement()
     {
-        var coordinator = new BoostCoordinator(new FakeBoost(), new TestLogger());
+        var coordinator = new BoostCoordinator(
+            new FakeBoost(), new TestLogger(), TimeSpan.FromMilliseconds(120));
 
         await coordinator.RunAsync(BoostTrigger.Automatic);
         Assert.Equal(BoostPhase.Completed, coordinator.Phase);
 
-        await Task.Delay(TimeSpan.FromMilliseconds(2100));
+        await Task.Delay(TimeSpan.FromMilliseconds(400));
         Assert.Equal(BoostPhase.Idle, coordinator.Phase);
     }
 }

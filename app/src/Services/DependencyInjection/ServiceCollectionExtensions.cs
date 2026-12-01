@@ -23,7 +23,13 @@ namespace PCManager.Services.DependencyInjection;
 /// </summary>
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddPCManagerServices(this IServiceCollection services)
+    /// <param name="failBoostForDiagnostics">
+    /// Dev diagnostic only: wraps Boost so a run fails, which is how the error state is observed.
+    /// </param>
+    public static IServiceCollection AddPCManagerServices(
+        this IServiceCollection services,
+        bool failBoostForDiagnostics = false,
+        bool slowBoostForDiagnostics = false)
     {
         // --- Isolated single-purpose services -----------------------------
         services.AddSingleton<IAppLogger, AppLogger>();
@@ -145,7 +151,18 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IQuietModeService, PCManager.Services.Notifications.QuietModeService>();
 
         // --- Page facades -------------------------------------------------
-        services.AddSingleton<IPcBoostService, PcBoostService>();
+        services.AddSingleton<PcBoostService>();
+        services.AddSingleton<IPcBoostService>(sp =>
+        {
+            IPcBoostService boost = sp.GetRequiredService<PcBoostService>();
+
+            if (failBoostForDiagnostics)
+            {
+                return new FailingBoostService(boost);
+            }
+
+            return slowBoostForDiagnostics ? new SlowBoostService(boost) : boost;
+        });
         services.AddSingleton<IProcessService, ProcessService>();
         services.AddSingleton<IStorageService, StorageService>();
         services.AddSingleton<IToolboxService, ToolboxService>();

@@ -52,6 +52,9 @@ public sealed class AppSettings
     /// <summary>"Smart Boost" trims memory automatically when load passes the threshold.</summary>
     public bool SmartBoostEnabled { get; set; } = true;
 
+    /// <summary>§4: how Boost treats temporary files after the first inline answer.</summary>
+    public Boost.TempConsentChoice BoostTempConsent { get; set; } = Boost.TempConsentChoice.Ask;
+
     /// <summary>Memory load percentage that triggers a Smart Boost.</summary>
     public int SmartBoostThresholdPercent { get; set; } = 75;
 

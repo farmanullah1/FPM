@@ -92,6 +92,8 @@ working time for one agent session, not calendar time. `☑` = verified, `☐` =
 
 | V8-04 | FeatureWindow, SubPage, registry, palette/tray routes | 10–14 h | Open from palette and tray, reopen, hide the shell | ☑ 2026-12-01 — one window per key (second open focuses), geometry survives close/reopen and sessions, tray opens both windows with the main window hidden; 559 tests including registry/placement; 460 captures of each window in both themes inspected. **Not verified:** Esc-to-close and taskbar progress by hand |
 
+| V8-05 | Rocket-in-button Boost + temp-file consent | 8–12 h | Boost and consent work in the running app | ☑ 2026-12-01 — `BoostButton` replaces the host plus button on Home and the toolbar; UIA run: first Boost asks, allow+remember deletes the seeded old temp file and persists `SafeOnly`, the next Boost runs without asking, decline keeps files and leaves the app healthy; busy (`Optimizing…`, disabled), cancel (`Boost cancelled.`) and error (`Couldn't boost — see details`) proven with `--boost-slow`/`--boost-fail`; 575 tests. **Not verified:** the animation *motion* itself (stills only), the Settings combo clicked by hand, 360/640/1280 captures re-inspected |
+
 ## Waves (details in `PHASE2_PLAN.md`)
 
 | Wave | Cards | Estimate | Gate |

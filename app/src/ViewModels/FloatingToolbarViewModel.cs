@@ -3,7 +3,9 @@ using System.Windows.Threading;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PCManager.Core;
 using PCManager.Core.Formatting;
+using PCManager.Core.Boost;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Boost;
@@ -21,6 +23,7 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private readonly IToolboxService _toolbox;
     private readonly INetworkThroughputService _network;
     private readonly IToolboxLayoutService _layout;
+    private readonly ISettingsService _settings;
     private readonly DispatcherTimer _timer;
 
     public FloatingToolbarViewModel(
@@ -30,17 +33,23 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         INetworkThroughputService network,
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
-        IToolboxLayoutService layout)
+        IToolboxLayoutService layout,
+        ISettingsService settings)
     {
         _boost = boost;
         _boostCoordinator = boostCoordinator;
         _toolbox = toolbox;
         _network = network;
         _layout = layout;
+        _settings = settings;
         Battery = battery;
         Temperature = temperature;
 
-        BoostCommand = new AsyncRelayCommand(() => _boostCoordinator.RunAsync(BoostTrigger.Manual));
+        // §4: the toolbar honours a standing consent; it never asks, because it has no room
+        // for the inline question, and it never deletes files the user has not approved.
+        BoostCommand = new AsyncRelayCommand(() => _boostCoordinator.RunAsync(
+            BoostTrigger.Manual,
+            TempConsentPolicy.AllowsTemp(_settings.Current.BoostTempConsent)));
         CancelBoostCommand = new RelayCommand(
             () => _boostCoordinator.Cancel(),
             () => _boostCoordinator.IsBusy);
@@ -156,6 +165,13 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
 
     // Shared Boost state, rendered by BoostAnimationHost at compact scale (W5).
     public BoostPhase BoostPhase => _boostCoordinator.Phase;
+
+    public MotionLevel BoostMotionLevel =>
+        _settings.Current.ReduceMotion ? MotionLevel.Reduced : MotionLevel.Full;
+
+    public bool BoostWasCancelled => _boostCoordinator.WasCancelled;
+
+    public double BoostProgress => double.NaN;
 
     public string BoostHeadline => _boostCoordinator.Headline;
 

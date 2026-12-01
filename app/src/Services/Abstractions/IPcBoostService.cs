@@ -17,5 +17,6 @@ public interface IPcBoostService
     Task<MemoryTrimResult> OptimizeAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Deletes temporary files older than 48 hours and returns the bytes actually removed.</summary>
-    Task<long> CleanTempFilesAsync(CancellationToken cancellationToken = default);
+    /// <summary>§4: releases Safe-tier user temp files only; never machine-wide temp.</summary>
+    Task<long> CleanSafeTempFilesAsync(CancellationToken cancellationToken = default);
 }

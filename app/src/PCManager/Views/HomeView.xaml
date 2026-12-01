@@ -141,13 +141,38 @@
                                FontSize="10.5" Foreground="{DynamicResource App.Subtle}"
                                Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
 
-                    <controls:BoostAnimationHost Margin="{StaticResource Thickness.2}"
-                                                 Phase="{Binding BoostPhase}"
-                                                 Headline="{Binding BoostHeadline}"
-                                                 ResultText="{Binding BoostResultText}"
-                                                 FreedBytes="{Binding BoostFreedBytes}"
-                                                 CancelCommand="{Binding CancelBoostCommand}"
-                                                 AutomationProperties.Name="Boost progress" />
+                    <!-- §4: inline consent on the first Boost that could release temp files. -->
+                    <Border Visibility="{Binding IsTempConsentOpen, Converter={StaticResource BoolToVisibility}}"
+                            Background="{DynamicResource Surface.2}" BorderBrush="{DynamicResource App.Border}"
+                            BorderThickness="1" CornerRadius="{StaticResource Radius.Card}"
+                            Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}"
+                            AutomationProperties.Name="Temporary-file consent">
+                        <StackPanel>
+                            <TextBlock Text="{Binding TempConsentText}" FontSize="11" TextWrapping="Wrap" />
+                            <CheckBox Content="Don't ask again for Safe temp files"
+                                      Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
+                                      IsChecked="{Binding RememberTempChoice, Mode=TwoWay}"
+                                      AutomationProperties.Name="Don't ask again for safe temp files" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Release temp files" Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding AllowTempBoostCommand}"
+                                        AutomationProperties.Name="Release safe temp files" />
+                                <Button Content="Skip this time" Style="{StaticResource PillButton}"
+                                        Command="{Binding SkipTempBoostCommand}"
+                                        Margin="{StaticResource Thickness.1}"
+                                        AutomationProperties.Name="Skip temp files this time" />
+                                <Button Content="Not now" Style="{StaticResource PillButton}"
+                                        Command="{Binding CancelTempConsentCommand}"
+                                        AutomationProperties.Name="Cancel Boost consent" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Content="Cancel" Style="{StaticResource PillButton}" HorizontalAlignment="Left"
+                            Command="{Binding CancelBoostCommand}"
+                            Visibility="{Binding BoostInFlight, Converter={StaticResource BoolToVisibility}}"
+                            Margin="{StaticResource Thickness.2}"
+                            AutomationProperties.Name="Cancel Boost" />
 
                     <!-- T1: the same shared battery reading as the toolbar and Settings. -->
                     <controls:BatteryTile DataContext="{Binding Battery}"
@@ -206,17 +231,13 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Column="0" Style="{StaticResource PrimaryButton}" Height="30"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding BoostCommand}"
-                                AutomationProperties.Name="Boost"
-                                ToolTip="Trim process working sets and delete temporary files">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <controls:Icon3D Key="Boost" Size="14" Tint="Neutral" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding BoostButtonText}" FontSize="12" FontWeight="Bold"
-                                           Margin="5,0,0,0" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
+                        <controls:BoostButton Grid.Column="0" Height="30" VerticalAlignment="Center"
+                                              IsEnabled="{Binding CanPressBoost}"
+                                              Phase="{Binding BoostPhase}"
+                                              Progress="{Binding BoostProgress}"
+                                              MotionLevel="{Binding BoostMotionLevel}"
+                                              WasCancelled="{Binding BoostWasCancelled}"
+                                              Command="{Binding BoostCommand}" />
 
                         <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="30"
                                 HorizontalAlignment="Stretch"

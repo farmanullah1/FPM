@@ -11,4 +11,10 @@ public interface ITempFileCleaner
 
     /// <summary>Deletes the files and returns the bytes actually freed.</summary>
     long Clean();
+
+    /// <summary>
+    /// Deletes only the Safe tier (§4): this user's own temp folder, never the machine-wide temp.
+    /// Used by Boost, which must not touch files that need elevation or belong to other accounts.
+    /// </summary>
+    long CleanSafeUserTemp();
 }

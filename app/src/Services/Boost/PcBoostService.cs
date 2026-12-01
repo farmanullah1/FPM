@@ -20,6 +20,6 @@ public sealed class PcBoostService : IPcBoostService
     public Task<MemoryTrimResult> OptimizeAsync(CancellationToken cancellationToken = default)
         => Task.Run(_optimizer.Optimize, cancellationToken);
 
-    public Task<long> CleanTempFilesAsync(CancellationToken cancellationToken = default)
-        => Task.Run(_tempCleaner.Clean, cancellationToken);
+    public Task<long> CleanSafeTempFilesAsync(CancellationToken cancellationToken = default)
+        => Task.Run(_tempCleaner.CleanSafeUserTemp, cancellationToken);
 }

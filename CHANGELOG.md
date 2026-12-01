@@ -6,12 +6,14 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Rocket-in-button Boost and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
 - **Feature windows (V8-04)**: one window per surface, opened from the command palette, the tray, or a
   page's new **Pop out** button, with its own remembered size and position, a 140 ms entrance, Esc to
   close and taskbar progress. Health score and Growth watch are the first two surfaces; the page and
   its window share one view model.
 
 ### Fixed
+- Boost no longer says “Boost complete.” after a cancelled run, its result state no longer looks disabled, and the Cancel pill disappears when the run ends instead of lingering through the result.
 - Command-palette rows now expose their title to UI Automation instead of the record's type name.
 - Dark mode: section titles had no foreground and ComboBoxes kept the system light template.
 - A feature window no longer repeats the page header it frames.

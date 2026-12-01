@@ -101,7 +101,12 @@ public partial class App : Application
 
         var collection = new ServiceCollection();
 
-        collection.AddPCManagerServices();
+        bool devFlag(string name) => AppInfo.IsDevInstance && e.Args.Any(argument =>
+            string.Equals(argument, name, StringComparison.OrdinalIgnoreCase));
+
+        collection.AddPCManagerServices(
+            failBoostForDiagnostics: devFlag("--boost-fail"),
+            slowBoostForDiagnostics: devFlag("--boost-slow"));
 
         // The data root was already applied above; services read the decision from here.
         collection.AddSingleton(portableMode);

@@ -4,6 +4,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core;
+using PCManager.Core.Boost;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -38,6 +39,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     };
 
     private readonly IPcBoostService _boost;
+    private bool _boostRunning;
     private readonly BoostCoordinator _boostCoordinator;
     private readonly ITempFileCleaner _tempCleaner;
     private readonly ISettingsService _settings;
@@ -81,10 +83,17 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         HealthScore = healthScore;
         _logger = logger;
 
-        BoostCommand = new AsyncRelayCommand(BoostAsync, () => !IsBusy);
+        // The command itself must not disable the button during the 2 s result window; the
+        // in-flight phase and the guard below own re-entry instead.
+        BoostCommand = new AsyncRelayCommand(
+            BoostAsync,
+            AsyncRelayCommandOptions.AllowConcurrentExecutions);
         CancelBoostCommand = new RelayCommand(
             () => _boostCoordinator.Cancel(),
             () => _boostCoordinator.IsBusy);
+        AllowTempBoostCommand = new AsyncRelayCommand(() => DecideTempAsync(allow: true));
+        SkipTempBoostCommand = new AsyncRelayCommand(() => DecideTempAsync(allow: false));
+        CancelTempConsentCommand = new RelayCommand(() => IsTempConsentOpen = false);
         CaptureCommand = new AsyncRelayCommand(CaptureAsync, () => !IsBusy);
         CleanEverythingCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
         OpenProtectionCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Protection));
@@ -126,6 +135,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     public AsyncRelayCommand BoostCommand { get; }
     public RelayCommand CancelBoostCommand { get; }
+    public AsyncRelayCommand AllowTempBoostCommand { get; }
+    public AsyncRelayCommand SkipTempBoostCommand { get; }
+    public RelayCommand CancelTempConsentCommand { get; }
     public AsyncRelayCommand CaptureCommand { get; }
     public RelayCommand CleanEverythingCommand { get; }
     public RelayCommand OpenProtectionCommand { get; }
@@ -225,6 +237,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         CancelBoostCommand.NotifyCanExecuteChanged();
         CaptureCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(BoostButtonText));
+        OnPropertyChanged(nameof(BoostMotionLevel));
     }
 
     private void OnTick()
@@ -249,7 +262,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
         _lastSmartBoost = DateTime.UtcNow;
         _logger.Info($"Smart Boost triggered at {LoadPercent:0}% load.");
-        _ = BoostAsync(smart: true);
+        _ = RunBoostAsync(BoostTrigger.Automatic, allowTemp: false);
     }
 
     private void RefreshMemory()
@@ -380,8 +393,31 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         }
     }
 
-    /// <summary>Shared state for the Boost animation host (U7/W5).</summary>
+    /// <summary>§7.2: the in-button visual follows the shared phase and the motion level.</summary>
     public BoostPhase BoostPhase => _boostCoordinator.Phase;
+
+    public MotionLevel BoostMotionLevel =>
+        _settings.Current.ReduceMotion ? MotionLevel.Reduced : MotionLevel.Full;
+
+    public bool BoostWasCancelled => _boostCoordinator.WasCancelled;
+
+    /// <summary>No stage reports a denominator yet, so the fill shimmers instead of inventing one.</summary>
+    public double BoostProgress => double.NaN;
+
+    /// <summary>§7.2: the button is inert only while the run is actually working, not during the result.</summary>
+    public bool CanPressBoost => !BoostInFlight;
+
+    public bool BoostInFlight => BoostPhase is BoostPhase.Measuring or BoostPhase.Working;
+
+    /// <summary>True while the inline §4 consent panel is open on the PC boost card.</summary>
+    [ObservableProperty]
+    private bool _isTempConsentOpen;
+
+    [ObservableProperty]
+    private bool _rememberTempChoice;
+
+    [ObservableProperty]
+    private string _tempConsentText = string.Empty;
 
     public string BoostHeadline => _boostCoordinator.Headline;
 
@@ -389,18 +425,86 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     public long BoostFreedBytes => _boostCoordinator.TempFreedBytes;
 
-    private Task BoostAsync() => BoostAsync(smart: false);
-
-    private async Task BoostAsync(bool smart)
+    /// <summary>
+    /// §4: the first Boost asks inline before releasing temp files. A remembered answer, or an
+    /// explicit setting, runs straight away; declining still trims memory.
+    /// </summary>
+    private async Task BoostAsync()
     {
+        if (_boostRunning)
+        {
+            return;
+        }
+
+        TempConsentChoice consent = _settings.Current.BoostTempConsent;
+
+        if (TempConsentPolicy.ShouldAsk(consent))
+        {
+            long reclaimable = GetReclaimableTempBytes();
+
+            if (reclaimable > 0)
+            {
+                TempConsentText = $"Release {ByteFormatter.Format(reclaimable)} of safe temporary files from your own temp folder?";
+                IsTempConsentOpen = true;
+                return;
+            }
+        }
+
+        await RunBoostAsync(BoostTrigger.Manual, TempConsentPolicy.AllowsTemp(consent));
+    }
+
+    private async Task DecideTempAsync(bool allow)
+    {
+        if (_boostRunning)
+        {
+            return;
+        }
+
+        TempConsentChoice current = _settings.Current.BoostTempConsent;
+        _settings.Current.BoostTempConsent = TempConsentPolicy.Remember(current, allow, RememberTempChoice);
+        _settings.Save();
+        IsTempConsentOpen = false;
+
+        if (RememberTempChoice)
+        {
+            _logger.Info($"Boost temp-file consent remembered: {TempConsentPolicy.Label(_settings.Current.BoostTempConsent)}.");
+        }
+
+        await RunBoostAsync(BoostTrigger.Manual, allow);
+    }
+
+    private long GetReclaimableTempBytes()
+    {
+        try
+        {
+            return _tempCleaner.GetReclaimableBytes();
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("Temp size scan failed.", ex);
+            return 0;
+        }
+    }
+
+    private async Task RunBoostAsync(BoostTrigger trigger, bool allowTemp)
+    {
+        _boostRunning = true;
         IsBusy = true;
 
         try
         {
-            await _boostCoordinator.RunAsync(smart ? BoostTrigger.Automatic : BoostTrigger.Manual);
+            await _boostCoordinator.RunAsync(trigger, allowTemp);
             RefreshMemory();
             await RefreshTempAsync();
-            StatusMessage = smart ? "Smart Boost finished." : "Boost complete.";
+
+            if (_boostCoordinator.WasCancelled)
+            {
+                BoostStatusText = "Boost cancelled.";
+                StatusMessage = "Boost cancelled.";
+                return;
+            }
+
+            StatusMessage = trigger == BoostTrigger.Automatic ? "Smart Boost finished." : "Boost complete.";
         }
         catch (Exception ex)
         {
@@ -425,7 +529,11 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
             if (_boostCoordinator.Phase == BoostPhase.Completed)
             {
-                BoostStatusText = $"{ByteFormatter.Format(_boostCoordinator.TempFreedBytes)} of temporary files released.";
+                BoostStatusText = _boostCoordinator.Headline;
+            }
+            else if (_boostCoordinator.Phase == BoostPhase.Failed)
+            {
+                BoostStatusText = "Boost failed — nothing was trimmed.";
             }
 
             if (BoostPhase is BoostPhase.Measuring or BoostPhase.Working)
@@ -437,6 +545,10 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
             OnPropertyChanged(nameof(BoostHeadline));
             OnPropertyChanged(nameof(BoostResultText));
             OnPropertyChanged(nameof(BoostFreedBytes));
+            OnPropertyChanged(nameof(BoostWasCancelled));
+            OnPropertyChanged(nameof(BoostButtonText));
+            OnPropertyChanged(nameof(BoostInFlight));
+            OnPropertyChanged(nameof(CanPressBoost));
             CancelBoostCommand.NotifyCanExecuteChanged();
         }
 

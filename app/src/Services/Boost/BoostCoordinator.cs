@@ -1,3 +1,4 @@
+using PCManager.Core.Boost;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -13,13 +14,15 @@ public sealed class BoostCoordinator
 {
     private readonly IPcBoostService _boost;
     private readonly IAppLogger _logger;
+    private readonly TimeSpan _settleDelay;
     private readonly object _gate = new();
     private CancellationTokenSource? _runCancellation;
 
-    public BoostCoordinator(IPcBoostService boost, IAppLogger logger)
+    public BoostCoordinator(IPcBoostService boost, IAppLogger logger, TimeSpan? settleDelay = null)
     {
         _boost = boost;
         _logger = logger;
+        _settleDelay = settleDelay ?? BoostVisualPolicy.SettleDelay;
     }
 
     public event EventHandler? Changed;
@@ -36,6 +39,9 @@ public sealed class BoostCoordinator
 
     public bool IsBusy => BoostPolicy.IsBusy(Phase);
 
+    /// <summary>True when the last run stopped on request, so the button lands instead of flying out.</summary>
+    public bool WasCancelled { get; private set; }
+
     public void Cancel()
     {
         lock (_gate)
@@ -49,8 +55,14 @@ public sealed class BoostCoordinator
         }
     }
 
-    /// <summary>Runs one Boost. A second press while busy is ignored rather than queued.</summary>
-    public async Task RunAsync(BoostTrigger trigger, CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Runs one Boost. A second press while busy is ignored rather than queued, and temporary files
+    /// are only released when the trigger is manual and the §4 consent decision allows it.
+    /// </summary>
+    public async Task RunAsync(
+        BoostTrigger trigger,
+        bool allowTempCleanup = false,
+        CancellationToken cancellationToken = default)
     {
         lock (_gate)
         {
@@ -59,6 +71,7 @@ public sealed class BoostCoordinator
                 return;
             }
 
+            WasCancelled = false;
             _runCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             SetPhase(BoostPhase.Measuring, "Measuring memory…");
         }
@@ -72,17 +85,19 @@ public sealed class BoostCoordinator
             MemoryTrimResult trim = await _boost.OptimizeAsync(runToken).ConfigureAwait(false);
             long freed = 0;
 
-            // The shared rule: only an explicit Boost press may delete temporary files.
-            if (BoostPolicy.AllowsTempCleanup(trigger))
+            // The shared rule: only an explicit press with consent may delete temporary files,
+            // and only the Safe-tier user temp folder.
+            if (BoostPolicy.AllowsTempCleanup(trigger, allowTempCleanup))
             {
                 SetPhase(BoostPhase.Working, "Releasing temporary files…");
-                freed = await _boost.CleanTempFilesAsync(runToken).ConfigureAwait(false);
+                freed = await _boost.CleanSafeTempFilesAsync(runToken).ConfigureAwait(false);
             }
 
             LastResult = trim;
             TempFreedBytes = freed;
             ResultText =
-                $"{trim.WorkingSetsTrimmed} working sets · {ByteFormatter.Format(freed)} temp removed";
+                $"{ByteFormatter.Format(freed)} of temporary files were released · memory " +
+                $"{trim.Before.LoadPercent:0}% → {trim.After.LoadPercent:0}%";
             SetPhase(BoostPhase.Completed, Describe(trim, freed));
             _ = ReturnToIdleAfterResultAsync();
 
@@ -92,6 +107,7 @@ public sealed class BoostCoordinator
         }
         catch (OperationCanceledException)
         {
+            WasCancelled = true;
             SetPhase(BoostPhase.Idle, "Boost cancelled.");
         }
         catch (Exception ex)
@@ -111,7 +127,7 @@ public sealed class BoostCoordinator
 
     private async Task ReturnToIdleAfterResultAsync()
     {
-        await Task.Delay(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+        await Task.Delay(_settleDelay).ConfigureAwait(false);
 
         lock (_gate)
         {
@@ -124,10 +140,12 @@ public sealed class BoostCoordinator
 
     private static string Describe(MemoryTrimResult trim, long freed)
     {
-        string memory =
-            $"{ByteFormatter.Format((long)trim.Before.AvailableBytes)} → " +
-            $"{ByteFormatter.Format((long)trim.After.AvailableBytes)} available";
-        return $"{trim.WorkingSetsTrimmed} working sets trimmed · {ByteFormatter.Format(freed)} temp removed · {memory}";
+        // §7.2.4: the status line counts real values — temp released and the memory move.
+        string files = freed > 0
+            ? $"{ByteFormatter.Format(freed)} of temporary files were released"
+            : "No temporary files were released";
+        string memory = $"memory {trim.Before.LoadPercent:0}% → {trim.After.LoadPercent:0}%";
+        return $"{files} · {memory}";
     }
 
     private void SetPhase(BoostPhase phase, string headline)

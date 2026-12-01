@@ -78,27 +78,14 @@
                                               IsCompact="True" DataContext="{Binding Temperature}"
                                               Margin="{StaticResource Thickness.2}" />
 
-                    <Button Visibility="{Binding BoostEnabled, Converter={StaticResource BoolToVisibility}}"
-                            Style="{StaticResource PillButton}" Margin="8,0,0,0" Height="24"
-                            FontSize="11"
-                            Command="{Binding BoostCommand}" ToolTip="Release temporary files"
-                            AutomationProperties.Name="Boost">
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Boost" Size="12" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Boost" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-
-                    <Border Width="1" Height="22" Background="{DynamicResource App.Border}" Margin="10,0" />
-
-                    <!-- W5: the same Boost host at compact scale, driven by the shared coordinator. -->
-                    <controls:BoostAnimationHost IsCompact="True" Margin="{StaticResource Thickness.1}"
-                                                 Phase="{Binding BoostPhase}"
-                                                 Headline="{Binding BoostHeadline}"
-                                                 ResultText="{Binding BoostResultText}"
-                                                 FreedBytes="{Binding BoostFreedBytes}"
-                                                 CancelCommand="{Binding CancelBoostCommand}"
-                                                 AutomationProperties.Name="Toolbar boost progress" />
+                    <!-- W5/§7.2: the same in-button Boost as Home, at toolbar scale. -->
+                    <controls:BoostButton Height="24" Margin="8,0,0,0"
+                                          Visibility="{Binding BoostEnabled, Converter={StaticResource BoolToVisibility}}"
+                                          Phase="{Binding BoostPhase}"
+                                          Progress="{Binding BoostProgress}"
+                                          MotionLevel="{Binding BoostMotionLevel}"
+                                          WasCancelled="{Binding BoostWasCancelled}"
+                                          Command="{Binding BoostCommand}" />
 
                     <Border Width="1" Height="22" Background="{DynamicResource App.Border}" Margin="10,0" />
 
