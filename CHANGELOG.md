@@ -6,7 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
-- **Rocket-in-button Boost and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
+- **Health check runner (V8-06a)**: FPM can now run the seven read-only health stages — PC information,
+  network, space, apps, usage traces, default settings and startup — in order, reporting each result
+  with its evidence; cancelling yields an explicitly incomplete report and a stage that cannot read its
+  source says Unavailable with the reason. The window that shows it arrives with V8-06b.
+ and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
 - **Feature windows (V8-04)**: one window per surface, opened from the command palette, the tray, or a
   page's new **Pop out** button, with its own remembered size and position, a 140 ms entrance, Esc to
   close and taskbar progress. Health score and Growth watch are the first two surfaces; the page and

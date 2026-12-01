@@ -156,7 +156,8 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-03c | Title-bar back arrow + search icon → palette; window titles; remember last page | **DONE 2026-11-30** — back arrow moved left of the emblem and shown only away from Home, Ctrl+K chip replaced by a search icon (same command), feature windows titled "FPM - {Feature}", `RememberLastPage` setting (default on) restores the last page. UIA proof: Memory → relaunch opens Memory with the arrow → arrow returns Home with history empty. 553 tests, lint 359 |
 | V8-04 | `FeatureWindow` + `SubPage` framework | **DONE 2026-12-01** — registry (one window per key), per-surface remembered geometry, palette and tray routes, shared page↔window view models; 559 tests |
 | V8-05 | Rocket-in-button Boost + temp consent | **DONE 2026-12-01** — `BoostButton` owns fill, rocket, tick, shake and in-button cancel inside its bounds (motion policy in Core, 10 tests); §4 consent asks once inline, remembers SafeOnly/Never, reversible in Settings, Safe-tier user temp only (8 tests); **579 tests**; UIA/dev proof at 360/460/640/1280 in both themes for idle/consent/busy/complete/cancel/error, floating-toolbar consent hand-off, mid-run slow samples and the Settings round-trip |
-| V8-06a–d | Health check runner, window, result, optional illustration | open |
+| V8-06a | `HealthCheckRunner`: 7 stages, cancel → Incomplete, result model | **DONE 2026-12-01** — canonical-order runner with per-stage isolation (throw → Unavailable + reason), cancel → partial report labelled Incomplete, progress per stage; seven read-only probes wired (PC info, network, space, apps, usage traces, defaults, startup); defaults stage honest Unavailable until V8-15; 6 tests (585 total), Core has no Services reference |
+| V8-06b–d | Health check window, result cards, optional illustration | open |
 | V8-07 | Process page + Memory tab | open |
 | V8-08a–c | Deep cleanup window, review, report | open |
 | V8-09 | Startup page | open |

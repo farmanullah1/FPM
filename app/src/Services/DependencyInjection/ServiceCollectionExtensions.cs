@@ -38,6 +38,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAppStartupService, AppStartupService>();
         services.AddSingleton<IPortableModeService, PCManager.Services.Infrastructure.PortableModeService>();
         services.AddSingleton<IHealthScoreService, PCManager.Services.Diagnostics.HealthScoreService>();
+        services.AddSingleton<IHealthCheckService, PCManager.Services.Health.HealthCheckService>();
         services.AddSingleton<IGrowthWatchService>(provider => new PCManager.Services.Storage.GrowthWatchService(
             provider.GetRequiredService<IStorageService>(),
             provider.GetRequiredService<IAppLogger>()));

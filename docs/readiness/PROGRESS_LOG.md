@@ -1068,6 +1068,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-01 — V8-06a Health check runner (§7.1)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Model | `Core/Health/HealthCheckModels`: `HealthStage` (7), `HealthCheckOutcome` (Pending/Running/Done/Unavailable/Cancelled/NotRun), `HealthCheckStageResult` with its outcome word, `HealthCheckReport` with `IsIncomplete` and a summary that says “incomplete” after a cancel | a cancelled check cannot be mistaken for a finished one |
+| Runner | `HealthCheckRunner` sorts probes into canonical order, rejects duplicates, reports each stage before running it, wraps a throwing probe as `Unavailable` with the exception text, and on cancellation marks the running stage `Cancelled` and the rest `NotRun` | completed flag only when every stage answered; no deletion API in Core |
+| Stages | `Services/Health/HealthCheckService`: PC information (drive free %, RAM, last boot, highest thermal reading), network diagnostics summary, unified read-only scan totals (safe/caution), installed apps count + largest, measured shell history (Recent items, jump lists, Run MRU), startup entries enabled/total; **default settings says Unavailable** because the drift check ships with Restore (V8-15) | every stage reads; the one missing source says why instead of inventing a result |
+| Boundary | test `The_runner_lives_in_core_and_cannot_reach_a_cleanup_service` asserts the runner's assembly is `PCManager.Core`, has no `PCManager.Services` reference and no `Delete*` method | the runner can only report |
+| Tests | order, Unavailable stage, cancellation partial, progress announcements, duplicate rejection, dependency boundary | **585 passed** (6 new) |
+| Gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| Not checked | this card ships no UI; cold-cache stage timings are unmeasured |
+
 ## 2026-12-01 — V8-05 Rocket-in-button Boost + temp-file consent (§7.2, §4)
 
 | Step | Evidence | Result |

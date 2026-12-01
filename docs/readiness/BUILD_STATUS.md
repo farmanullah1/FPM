@@ -99,6 +99,17 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Gates | clean rebuild 0/0 · 559 tests · lint 359 · contrast OK · IconGen 113/213 |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance, live DPI change |
 
+## Health check runner (V8-06a, measured 2026-12-01)
+
+| Fact | Verified value |
+|---|---|
+| Runner | `Core/Health/HealthCheckRunner`: canonical stage order, duplicate rejection, per-stage isolation, cancellation → partial report labelled Incomplete |
+| Stages wired | PC information · network diagnostics · unified scan totals · installed apps · measured shell history · startup entries; default settings Unavailable until the V8-15 drift check |
+| Boundary | Core-only runner (test asserts no `PCManager.Services` reference, no `Delete*` method) |
+| Tests | 6 new (`HealthCheckRunnerTests`), **585 total** |
+| Gates | build 0/0 · 585 tests · lint 357 · contrast OK · IconGen 113/213 |
+| Not checked | no UI in this card; cold-cache timings unmeasured |
+
 ## Boost (V8-05, measured 2026-12-01)
 
 | Fact | Verified value |
