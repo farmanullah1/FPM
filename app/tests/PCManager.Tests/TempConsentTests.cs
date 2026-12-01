@@ -43,6 +43,36 @@ public sealed class TempConsentTests
     }
 
     [Fact]
+    public void An_undecided_choice_with_files_to_release_asks()
+    {
+        TempConsentDecision plan = TempConsentPolicy.Plan(TempConsentChoice.Ask, reclaimableBytes: 4096);
+
+        Assert.True(plan.Ask);
+        Assert.False(plan.AllowTemp);
+    }
+
+    [Fact]
+    public void An_undecided_choice_with_nothing_to_release_runs_without_asking()
+    {
+        TempConsentDecision plan = TempConsentPolicy.Plan(TempConsentChoice.Ask, reclaimableBytes: 0);
+
+        Assert.False(plan.Ask);
+        Assert.False(plan.AllowTemp);
+    }
+
+    [Fact]
+    public void A_standing_answer_never_asks()
+    {
+        TempConsentDecision allow = TempConsentPolicy.Plan(TempConsentChoice.SafeOnly, reclaimableBytes: 4096);
+        TempConsentDecision never = TempConsentPolicy.Plan(TempConsentChoice.Never, reclaimableBytes: 4096);
+
+        Assert.False(allow.Ask);
+        Assert.True(allow.AllowTemp);
+        Assert.False(never.Ask);
+        Assert.False(never.AllowTemp);
+    }
+
+    [Fact]
     public void The_choice_survives_a_settings_round_trip()
     {
         var settings = new AppSettings { BoostTempConsent = TempConsentChoice.Never };

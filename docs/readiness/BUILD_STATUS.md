@@ -109,6 +109,10 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Cancel | `--dev --boost-slow` run + `Cancel Boost` → `Boost cancelled.` on the card and in the footer, button back to `Boost` |
 | Error | `--dev --boost-fail` run → `Couldn't boost — see details`, card line `Boost failed — nothing was trimmed.`, log `[ERROR] Boost failed.` |
 | Result wording | `2 KB of temporary files were released · memory 25% → 23%` (or `No temporary files were released …`) |
-| Tests | `BoostVisualPolicyTests` (9) + `TempConsentTests` (5) + coordinator/consent additions, **575 total** |
-| Gates | clean rebuild 0/0 · 575 tests · lint 357 · contrast OK · IconGen 113/213 |
-| Not checked | animation motion as motion (captures are stills), Settings combo interaction, 360/640/1280 boost captures |
+| Width/theme matrix | 48 state captures inspected via six contact sheets: 360/460/640/1280 × light/dark for idle, consent, busy, complete, cancel and error; no clipping, tick, fill or contrast defects |
+| Toolbar UIA | undecided consent → `panel=True files-before-answer=24`, decline → `files-kept=24` + “No temporary files were released”; allow → `408 B … released`, labels `Optimizing…`; remembered answer → `asked=False files 24->0` in light and dark; press again → `Optimizing… → Boost`, `completedSeen=False` |
+| Mid-run | `--boost-slow` samples at 380–3420 ms: `label='Optimizing…'` throughout working, then `Boosted`; three mid-run stills show the tide and label inside the button |
+| Settings UIA | combo opened and changed by automation: Never → `stored=2`, next Boost `asked=False files-kept=24`; Ask → `stored=0`, next Boost `asked=True` |
+| Tests | `BoostVisualPolicyTests` (10) + `TempConsentTests` (8) + coordinator/consent additions, **579 total** |
+| Gates | clean rebuild 0/0 · 579 tests · lint 357 · contrast OK · IconGen 113/213 |
+| Not checked | animation smoothness between samples (stills), non-125 % DPI |

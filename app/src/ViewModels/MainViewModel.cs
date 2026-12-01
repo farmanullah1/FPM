@@ -439,6 +439,9 @@ public sealed partial class MainViewModel : ObservableObject
         await page.LoadAsync();
     }
 
+    /// <summary>W5/§4: show Home so the toolbar's Boost consent question can be answered.</summary>
+    public void ShowHomeForBoostConsent() => SelectPage(PageKeys.Home);
+
     private void SelectPage(string pageKey)
     {
         NavigationItem? target = Pages.Concat(SettingsItems).FirstOrDefault(i => i.Key == pageKey);

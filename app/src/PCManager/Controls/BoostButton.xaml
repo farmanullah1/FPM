@@ -25,13 +25,13 @@
             <StackPanel x:Name="LabelRow" Orientation="Horizontal" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                 <controls:Icon3D x:Name="RocketIcon" Key="Boost" Size="14" Tint="Neutral" VerticalAlignment="Center" />
-                <TextBlock x:Name="LabelText" FontSize="12" FontWeight="Bold"
+                <TextBlock x:Name="LabelText" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"
                            Margin="{StaticResource Thickness.1}" VerticalAlignment="Center" />
             </StackPanel>
 
             <!-- The flying rocket is a second copy so the label can move independently. -->
-            <StackPanel x:Name="FlightGroup" Orientation="Vertical" HorizontalAlignment="Center"
-                        VerticalAlignment="Center" Opacity="0">
+            <StackPanel x:Name="FlightGroup" Orientation="Vertical" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Opacity="0" Margin="{StaticResource Thickness.1}">
                 <controls:Icon3D x:Name="FlyingRocket" Key="Boost" Size="16" Tint="Neutral" />
                 <Path x:Name="Flame" Data="M3,0 L6,7 L9,0 Z"
                       Fill="{DynamicResource App.AccentBar}" Opacity="0.6"

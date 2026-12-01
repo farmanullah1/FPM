@@ -16,6 +16,8 @@ namespace PCManager.Controls;
 /// </summary>
 public partial class BoostButton : UserControl
 {
+    private const double CompactWidth = 240;
+
     private readonly TranslateTransform _labelShift = new();
     private readonly TranslateTransform _flightShift = new();
 
@@ -27,6 +29,7 @@ public partial class BoostButton : UserControl
         FlightGroup.RenderTransform = _flightShift;
 
         Loaded += (_, _) => Apply();
+        SizeChanged += (_, _) => Apply();
     }
 
     public static readonly DependencyProperty PhaseProperty = DependencyProperty.Register(
@@ -103,8 +106,14 @@ public partial class BoostButton : UserControl
         bool full = MotionLevel == MotionLevel.Full;
 
         // The tick rides in the label so the completed state can never hide it behind the text.
-        LabelText.Text = visual.ShowCheck ? "✓  " + visual.Label : visual.Label;
+        bool compact = ActualWidth > 0 && ActualWidth < CompactWidth;
+        string label = compact ? visual.CompactLabel : visual.Label;
+        LabelText.FontSize = compact ? 10.5 : 12;
+        LabelText.Text = visual.ShowCheck ? "✓  " + label : label;
         AutomationName = visual.Label;
+        HostButton.ToolTip = visual.ShowCancel
+            ? "Press again to cancel this boost"
+            : "Trim process working sets and release safe temporary files when allowed";
 
         StopFill();
         switch (visual.Fill)
@@ -123,9 +132,10 @@ public partial class BoostButton : UserControl
                 break;
         }
 
-        // The label row hands over to the flying rocket while the run is in flight.
-        bool showFlight = visual.ShowRocket || visual.IsBusy;
-        RocketIcon.Visibility = showFlight ? Visibility.Collapsed : Visibility.Visible;
+        // The label row hands over to the flying rocket while the run is in flight; at 360 px the
+        // rocket would sit on the label, so the compact layout drops it and keeps the tide only.
+        bool showFlight = (visual.ShowRocket || visual.IsBusy) && !compact;
+        RocketIcon.Visibility = showFlight || visual.IsBusy ? Visibility.Collapsed : Visibility.Visible;
         FlightGroup.Opacity = showFlight ? 1 : 0;
         ApplyFlight(visual, full);
         ApplyShake(visual, full);

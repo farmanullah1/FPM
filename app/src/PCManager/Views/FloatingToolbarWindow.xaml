@@ -85,7 +85,7 @@
                                           Progress="{Binding BoostProgress}"
                                           MotionLevel="{Binding BoostMotionLevel}"
                                           WasCancelled="{Binding BoostWasCancelled}"
-                                          Command="{Binding BoostCommand}" />
+                                          Command="{Binding PrimaryBoostCommand}" />
 
                     <Border Width="1" Height="22" Background="{DynamicResource App.Border}" Margin="10,0" />
 

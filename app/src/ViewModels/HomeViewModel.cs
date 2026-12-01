@@ -94,6 +94,19 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         AllowTempBoostCommand = new AsyncRelayCommand(() => DecideTempAsync(allow: true));
         SkipTempBoostCommand = new AsyncRelayCommand(() => DecideTempAsync(allow: false));
         CancelTempConsentCommand = new RelayCommand(() => IsTempConsentOpen = false);
+        PrimaryBoostCommand = new RelayCommand(() =>
+        {
+            if (BoostInFlight)
+            {
+                CancelBoostCommand.Execute(null);
+                return;
+            }
+
+            if (BoostCommand.CanExecute(null))
+            {
+                BoostCommand.Execute(null);
+            }
+        });
         CaptureCommand = new AsyncRelayCommand(CaptureAsync, () => !IsBusy);
         CleanEverythingCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
         OpenProtectionCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Protection));
@@ -135,6 +148,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     public AsyncRelayCommand BoostCommand { get; }
     public RelayCommand CancelBoostCommand { get; }
+
+    /// <summary>§7.2: the in-button Boost press also cancels an in-flight run (press again).</summary>
+    public RelayCommand PrimaryBoostCommand { get; }
     public AsyncRelayCommand AllowTempBoostCommand { get; }
     public AsyncRelayCommand SkipTempBoostCommand { get; }
     public RelayCommand CancelTempConsentCommand { get; }
@@ -437,21 +453,21 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         }
 
         TempConsentChoice consent = _settings.Current.BoostTempConsent;
+        long reclaimable = consent == TempConsentChoice.Ask ? GetReclaimableTempBytes() : 0;
+        TempConsentDecision plan = TempConsentPolicy.Plan(consent, reclaimable);
 
-        if (TempConsentPolicy.ShouldAsk(consent))
+        if (plan.Ask)
         {
-            long reclaimable = GetReclaimableTempBytes();
-
-            if (reclaimable > 0)
-            {
-                TempConsentText = $"Release {ByteFormatter.Format(reclaimable)} of safe temporary files from your own temp folder?";
-                IsTempConsentOpen = true;
-                return;
-            }
+            TempConsentText = $"Release {ByteFormatter.Format(reclaimable)} of safe temporary files from your own temp folder?";
+            IsTempConsentOpen = true;
+            return;
         }
 
-        await RunBoostAsync(BoostTrigger.Manual, TempConsentPolicy.AllowsTemp(consent));
+        await RunBoostAsync(BoostTrigger.Manual, plan.AllowTemp);
     }
+
+    /// <summary>W5: a toolbar Boost with an undecided consent hands the question to this panel.</summary>
+    public Task RequestBoostAsync() => BoostAsync();
 
     private async Task DecideTempAsync(bool allow)
     {
@@ -494,6 +510,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         try
         {
             await _boostCoordinator.RunAsync(trigger, allowTemp);
+            _boostRunning = false; // the run is over; the refresh below must not swallow the next press
             RefreshMemory();
             await RefreshTempAsync();
 
@@ -501,6 +518,13 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
             {
                 BoostStatusText = "Boost cancelled.";
                 StatusMessage = "Boost cancelled.";
+                return;
+            }
+
+            if (_boostCoordinator.Phase == BoostPhase.Failed)
+            {
+                BoostStatusText = "Boost failed — nothing was trimmed.";
+                StatusMessage = "Boost failed — nothing was trimmed.";
                 return;
             }
 

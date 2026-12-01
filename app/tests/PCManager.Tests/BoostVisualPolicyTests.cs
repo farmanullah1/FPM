@@ -101,6 +101,17 @@ public sealed class BoostVisualPolicyTests
     }
 
     [Fact]
+    public void Compact_labels_fit_a_360_button()
+    {
+        Assert.Equal("Boost failed",
+            BoostVisualPolicy.For(BoostPhase.Failed, double.NaN, MotionLevel.Full).CompactLabel);
+        Assert.Equal("Optimizing…",
+            BoostVisualPolicy.For(BoostPhase.Working, double.NaN, MotionLevel.Full).CompactLabel);
+        Assert.Equal("Boost",
+            BoostVisualPolicy.For(BoostPhase.Idle, double.NaN, MotionLevel.Full).CompactLabel);
+    }
+
+    [Fact]
     public void Settlement_window_is_two_seconds()
     {
         Assert.Equal(TimeSpan.FromSeconds(2), BoostVisualPolicy.SettleDelay);

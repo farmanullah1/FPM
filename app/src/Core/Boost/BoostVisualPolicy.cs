@@ -30,6 +30,7 @@ public sealed record BoostVisual(
     bool Shake,
     bool ShowCancel,
     string Label,
+    string CompactLabel,
     double Progress)
 {
     public bool IsBusy => Fill is BoostFillMode.Determinate or BoostFillMode.Indeterminate;
@@ -42,6 +43,9 @@ public static class BoostVisualPolicy
     public const string ResultLabel = "Boosted";
     public const string ErrorLabel = "Couldn't boost — see details";
     public const string CancelledLabel = "Boost";
+
+    /// <summary>The 360 px button cannot hold the full error sentence; the tooltip still carries it.</summary>
+    public const string ErrorCompactLabel = "Boost failed";
 
     /// <summary>Result and check stay on screen for 2 s before the button settles (§7.2.5).</summary>
     public static TimeSpan SettleDelay { get; } = TimeSpan.FromSeconds(2);
@@ -71,6 +75,7 @@ public static class BoostVisualPolicy
                     Shake: false,
                     ShowCancel: true,
                     Label: motion == MotionLevel.None ? IdleLabel : BusyLabel,
+                    CompactLabel: motion == MotionLevel.None ? IdleLabel : BusyLabel,
                     Progress: hasProgress ? Math.Clamp(progress, 0, 1) : 0);
 
             case BoostPhase.Completed:
@@ -81,7 +86,8 @@ public static class BoostVisualPolicy
                     ShowCheck: motion != MotionLevel.None,
                     Shake: false,
                     ShowCancel: false,
-                    Label: motion == MotionLevel.None ? ResultLabel : ResultLabel,
+                    Label: ResultLabel,
+                    CompactLabel: ResultLabel,
                     Progress: 1);
 
             case BoostPhase.Failed:
@@ -93,6 +99,7 @@ public static class BoostVisualPolicy
                     Shake: full,
                     ShowCancel: false,
                     Label: ErrorLabel,
+                    CompactLabel: ErrorCompactLabel,
                     Progress: 0);
 
             default:
@@ -104,6 +111,7 @@ public static class BoostVisualPolicy
                     Shake: false,
                     ShowCancel: false,
                     Label: cancelled ? CancelledLabel : IdleLabel,
+                    CompactLabel: cancelled ? CancelledLabel : IdleLabel,
                     Progress: 0);
         }
     }

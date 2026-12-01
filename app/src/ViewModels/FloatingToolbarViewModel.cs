@@ -24,6 +24,7 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private readonly INetworkThroughputService _network;
     private readonly IToolboxLayoutService _layout;
     private readonly ISettingsService _settings;
+    private readonly ITempFileCleaner _tempCleaner;
     private readonly DispatcherTimer _timer;
 
     public FloatingToolbarViewModel(
@@ -34,7 +35,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
         IToolboxLayoutService layout,
-        ISettingsService settings)
+        ISettingsService settings,
+        ITempFileCleaner tempCleaner)
     {
         _boost = boost;
         _boostCoordinator = boostCoordinator;
@@ -42,14 +44,23 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         _network = network;
         _layout = layout;
         _settings = settings;
+        _tempCleaner = tempCleaner;
         Battery = battery;
         Temperature = temperature;
 
-        // §4: the toolbar honours a standing consent; it never asks, because it has no room
-        // for the inline question, and it never deletes files the user has not approved.
-        BoostCommand = new AsyncRelayCommand(() => _boostCoordinator.RunAsync(
-            BoostTrigger.Manual,
-            TempConsentPolicy.AllowsTemp(_settings.Current.BoostTempConsent)));
+        // §4: the toolbar has no room for the inline question, so an undecided consent hands the
+        // request to the Home card instead of deleting anything unseen.
+        BoostCommand = new AsyncRelayCommand(BoostAsync);
+        PrimaryBoostCommand = new RelayCommand(() =>
+        {
+            if (_boostCoordinator.IsBusy)
+            {
+                _boostCoordinator.Cancel();
+                return;
+            }
+
+            BoostCommand.Execute(null);
+        });
         CancelBoostCommand = new RelayCommand(
             () => _boostCoordinator.Cancel(),
             () => _boostCoordinator.IsBusy);
@@ -91,6 +102,9 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     public TemperatureStatusViewModel Temperature { get; }
 
     public AsyncRelayCommand BoostCommand { get; }
+
+    /// <summary>§7.2: pressing the toolbar Boost again cancels the run.</summary>
+    public RelayCommand PrimaryBoostCommand { get; }
     public RelayCommand CancelBoostCommand { get; }
     public AsyncRelayCommand ScreenshotCommand { get; }
     public AsyncRelayCommand NotepadCommand { get; }
@@ -228,6 +242,36 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         }
 
         Apply();
+    }
+
+    /// <summary>Raised when a Boost needs the inline consent question on Home.</summary>
+    public event EventHandler? TempConsentRequired;
+
+    private async Task BoostAsync()
+    {
+        TempConsentChoice consent = _settings.Current.BoostTempConsent;
+        long reclaimable = consent == TempConsentChoice.Ask ? SafeReclaimableBytes() : 0;
+        TempConsentDecision plan = TempConsentPolicy.Plan(consent, reclaimable);
+
+        if (plan.Ask)
+        {
+            TempConsentRequired?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+
+        await _boostCoordinator.RunAsync(BoostTrigger.Manual, plan.AllowTemp);
+    }
+
+    private long SafeReclaimableBytes()
+    {
+        try
+        {
+            return _tempCleaner.GetReclaimableBytes();
+        }
+        catch
+        {
+            return 0;
+        }
     }
 
     private Task RunToolAsync(string toolId) => _toolbox.LaunchAsync(toolId);

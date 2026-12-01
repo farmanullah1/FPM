@@ -168,12 +168,6 @@
                         </StackPanel>
                     </Border>
 
-                    <Button Content="Cancel" Style="{StaticResource PillButton}" HorizontalAlignment="Left"
-                            Command="{Binding CancelBoostCommand}"
-                            Visibility="{Binding BoostInFlight, Converter={StaticResource BoolToVisibility}}"
-                            Margin="{StaticResource Thickness.2}"
-                            AutomationProperties.Name="Cancel Boost" />
-
                     <!-- T1: the same shared battery reading as the toolbar and Settings. -->
                     <controls:BatteryTile DataContext="{Binding Battery}"
                                           Margin="{StaticResource Thickness.2}" />
@@ -232,12 +226,11 @@
                         </Grid.ColumnDefinitions>
 
                         <controls:BoostButton Grid.Column="0" Height="30" VerticalAlignment="Center"
-                                              IsEnabled="{Binding CanPressBoost}"
                                               Phase="{Binding BoostPhase}"
                                               Progress="{Binding BoostProgress}"
                                               MotionLevel="{Binding BoostMotionLevel}"
                                               WasCancelled="{Binding BoostWasCancelled}"
-                                              Command="{Binding BoostCommand}" />
+                                              Command="{Binding PrimaryBoostCommand}" />
 
                         <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="30"
                                 HorizontalAlignment="Stretch"

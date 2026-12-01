@@ -13,7 +13,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   its window share one view model.
 
 ### Fixed
-- Boost no longer says “Boost complete.” after a cancelled run, its result state no longer looks disabled, and the Cancel pill disappears when the run ends instead of lingering through the result.
+- Boost no longer says “Boost complete.” after a cancelled or failed run, its result state no longer looks disabled, and an in-flight run is cancelled by pressing the button again rather than a separate pill.
+- The Boost label stays readable at 360 px and in the floating toolbar (compact labels and scaled text instead of clipping), and the busy rocket no longer covers the label.
 - Command-palette rows now expose their title to UI Automation instead of the record's type name.
 - Dark mode: section titles had no foreground and ComboBoxes kept the system light template.
 - A feature window no longer repeats the page header it frames.

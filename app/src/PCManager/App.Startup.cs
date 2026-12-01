@@ -80,6 +80,33 @@ public partial class App
             _shellShown = true;
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 
+            // W5/§4: a toolbar Boost whose temp-file consent is undecided brings the shell to Home and
+            // asks there, so nothing is deleted without an answer and no second consent panel exists.
+            if (!_toolbarOnly)
+            {
+                FloatingToolbarViewModel toolbarViewModel =
+                    services.GetRequiredService<FloatingToolbarViewModel>();
+                toolbarViewModel.TempConsentRequired += async (_, _) =>
+                {
+                    try
+                    {
+                        window.Show();
+                        if (window.WindowState == WindowState.Minimized)
+                        {
+                            window.WindowState = WindowState.Normal;
+                        }
+
+                        window.Activate();
+                        services.GetRequiredService<MainViewModel>().ShowHomeForBoostConsent();
+                        await services.GetRequiredService<HomeViewModel>().RequestBoostAsync();
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.Error("Toolbar Boost consent hand-off failed.", ex);
+                    }
+                };
+            }
+
             // W3: the toolbar is part of the running app, not a page extra; restore it before the
             // main window can be closed to the tray.
             if (settings.Current.ShowFloatingToolbar)
