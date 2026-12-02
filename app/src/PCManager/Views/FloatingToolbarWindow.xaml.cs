@@ -372,6 +372,10 @@ public partial class FloatingToolbarWindow : Window
 
     private void DockBottom_Click(object sender, RoutedEventArgs e) => DockTo(DockEdge.Bottom);
 
+    /// <summary>M1: the toolbar opens the same Deep cleanup window as every other entry point.</summary>
+    private void DeepCleanup_Click(object sender, RoutedEventArgs e) =>
+        Core.Windows.FeatureWindows.Show(Core.Windows.FeatureSurfaces.DeepCleanup);
+
     private void Undock_Click(object sender, RoutedEventArgs e) => Undock();
 
     private void Opacity100_Click(object sender, RoutedEventArgs e) => SetOpacity(1.0);

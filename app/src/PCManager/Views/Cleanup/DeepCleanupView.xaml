@@ -226,7 +226,7 @@
         </Grid>
 
         <!-- Mode chooser and the five-step header. -->
-        <StackPanel Grid.Row="1" Margin="{StaticResource Thickness.3},0,12,8">
+        <StackPanel Grid.Row="1" Margin="{StaticResource Thickness.3}">
             <ItemsControl ItemsSource="{Binding Modes}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -277,10 +277,10 @@
         <!-- Results: one scroll region for every category. -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3},16,12,16">
+                      Padding="{StaticResource Thickness.3}">
             <StackPanel>
                 <TextBlock Text="{Binding ScanStateText}" Style="{StaticResource CaptionText}"
-                           Margin="{StaticResource Thickness.1},4,4,8" />
+                           Margin="{StaticResource Thickness.2}" />
                 <ItemsControl ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource CleanupGroupTemplate}" />
                 <Border Style="{StaticResource RowCard}"
                         Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
@@ -327,7 +327,7 @@
                 </Grid>
 
                 <TextBlock Text="{Binding AdvancedHint}" Style="{StaticResource CaptionText}"
-                           Margin="{StaticResource Thickness.1},4,4,0" />
+                           Margin="{StaticResource Thickness.1}" />
             </StackPanel>
         </Border>
 

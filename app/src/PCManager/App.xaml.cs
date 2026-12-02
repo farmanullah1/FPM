@@ -144,7 +144,8 @@ public partial class App : Application
             sp.GetRequiredService<IAppLogger>(),
             () => sp.GetRequiredService<HomeViewModel>(),
             () => sp.GetRequiredService<StorageViewModel>(),
-            () => sp.GetRequiredService<HealthCheckViewModel>()));
+            () => sp.GetRequiredService<HealthCheckViewModel>(),
+            () => sp.GetRequiredService<DeepCleanupViewModel>()));
 
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
@@ -163,6 +164,9 @@ public partial class App : Application
 
         // §7.1: transient, because a new window runs its own check from the start.
         collection.AddTransient<HealthCheckViewModel>();
+
+        // §7.3: transient too, so every Deep cleanup window owns its scan and selection.
+        collection.AddTransient<DeepCleanupViewModel>();
 
         // Page view models.
         collection.AddSingleton<HealthScoreViewModel>();
@@ -329,6 +333,8 @@ public partial class App : Application
             // §7.6: the tray opens the feature windows whether or not the main window is showing.
             menu.Items.Add("Health check", IconRasterizer.ToBitmap("HealthCheck", 16),
                 (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthCheck));
+            menu.Items.Add("Deep cleanup", IconRasterizer.ToBitmap("DeepCleanup", 16),
+                (_, _) => FeatureWindows.Show(FeatureSurfaces.DeepCleanup));
             menu.Items.Add("Health score", IconRasterizer.ToBitmap("HealthCheck", 16),
                 (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthScore));
             menu.Items.Add("Growth watch", IconRasterizer.ToBitmap("Storage", 16),

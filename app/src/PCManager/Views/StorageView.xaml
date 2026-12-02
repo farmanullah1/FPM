@@ -120,11 +120,11 @@
                         <WrapPanel Margin="0,6,0,0">
                             <Button Style="{StaticResource PrimaryButton}"
                                     Margin="0,0,8,0"
-                                    Command="{Binding ScanCleanupCommand}"
-                                    ToolTip="Full consolidated scan across all supported categories">
+                                    Command="{Binding OpenDeepCleanupCommand}"
+                                    ToolTip="Open the Deep cleanup window: scan, review, one confirm">
                                 <StackPanel Orientation="Horizontal">
-                                    <controls:Icon3D Key="Scan" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                                    <TextBlock Text="Clean Everything" VerticalAlignment="Center" />
+                                    <controls:Icon3D Key="DeepCleanup" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
+                                    <TextBlock Text="Deep cleanup" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource SecondaryButton}"

@@ -228,6 +228,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         // §7.6: the same surface, in its own window.
         _allCommands.Add(new CommandPaletteEntry("Open health check window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthCheck)));
+        _allCommands.Add(new CommandPaletteEntry("Open Deep cleanup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepCleanup)));
         _allCommands.Add(new CommandPaletteEntry("Open Health score window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthScore)));
         _allCommands.Add(new CommandPaletteEntry("Open Growth watch window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.GrowthWatch)));
 

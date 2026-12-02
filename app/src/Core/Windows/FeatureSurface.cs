@@ -36,6 +36,8 @@ public static class FeatureSurfaces
 {
     public const string HealthCheck = "health-check";
 
+    public const string DeepCleanup = "deep-cleanup";
+
     public const string HealthScore = "health-score";
 
     public const string GrowthWatch = "growth-watch";
@@ -52,6 +54,16 @@ public static class FeatureSurfaces
             OwnChrome: true,
             MinWidth: 640,
             MinHeight: 480),
+        // §7.3: portrait, its own header with the drive chip and the mode chooser.
+        new FeatureSurface(
+            DeepCleanup,
+            "Deep cleanup",
+            "Scan, review, then one confirm",
+            "DeepCleanup",
+            FeaturePreset.Portrait,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 640),
         new FeatureSurface(
             HealthScore,
             "Health score",

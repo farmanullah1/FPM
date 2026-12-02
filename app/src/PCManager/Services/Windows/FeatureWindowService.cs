@@ -20,19 +20,22 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<HomeViewModel> _home;
     private readonly Func<StorageViewModel> _storage;
     private readonly Func<HealthCheckViewModel> _healthCheck;
+    private readonly Func<DeepCleanupViewModel> _deepCleanup;
 
     public FeatureWindowService(
         ISettingsService settings,
         IAppLogger logger,
         Func<HomeViewModel> home,
         Func<StorageViewModel> storage,
-        Func<HealthCheckViewModel> healthCheck)
+        Func<HealthCheckViewModel> healthCheck,
+        Func<DeepCleanupViewModel> deepCleanup)
     {
         _settings = settings;
         _logger = logger;
         _home = home;
         _storage = storage;
         _healthCheck = healthCheck;
+        _deepCleanup = deepCleanup;
     }
 
     public int OpenCount => _registry.Count;
@@ -90,6 +93,12 @@ public sealed class FeatureWindowService : IFeatureWindowService
         if (string.Equals(key, FeatureSurfaces.HealthCheck, StringComparison.Ordinal))
         {
             return new HealthCheckView { DataContext = _healthCheck() };
+        }
+
+        // §7.3: a fresh window scans its own roots; the view starts the scan in Loaded.
+        if (string.Equals(key, FeatureSurfaces.DeepCleanup, StringComparison.Ordinal))
+        {
+            return new Views.Cleanup.DeepCleanupView { DataContext = _deepCleanup() };
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

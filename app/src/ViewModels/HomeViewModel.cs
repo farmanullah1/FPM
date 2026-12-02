@@ -108,12 +108,15 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
             }
         });
         CaptureCommand = new AsyncRelayCommand(CaptureAsync, () => !IsBusy);
-        CleanEverythingCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
+        // M1: every cleanup entry opens the one Deep cleanup window, not a page section.
+        CleanEverythingCommand = new RelayCommand(
+            () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         OpenProtectionCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Protection));
         OpenProcessesCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
         OpenHealthCheckCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.HealthCheck));
-        OpenCleanupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
+        OpenCleanupCommand = new RelayCommand(
+            () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         OpenStartupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
         OpenTipLinkCommand = new RelayCommand(OpenTipLink);
         PreviousTipCommand = new RelayCommand(() => MoveTip(-1));
@@ -346,7 +349,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         if (_tipIndex == 1)
         {
             CleanEverythingCommand.Execute(null);
-            StatusMessage = "Opened the Cleanup Center.";
+            StatusMessage = "Opened Deep cleanup.";
             return;
         }
 

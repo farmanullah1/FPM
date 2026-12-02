@@ -23,6 +23,7 @@
                 <MenuItem Header="Dock right" Click="DockRight_Click" />
                 <MenuItem Header="Dock bottom" Click="DockBottom_Click" />
                 <MenuItem Header="Undock" Click="Undock_Click" />
+                <MenuItem Header="Deep cleanup" Click="DeepCleanup_Click" />
                 <Separator />
                 <MenuItem Header="Opacity" StaysOpenOnClick="True">
                     <Slider x:Name="OpacitySlider" Minimum="0.6" Maximum="1" SmallChange="0.05"

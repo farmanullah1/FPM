@@ -132,6 +132,8 @@ public sealed partial class StorageViewModel : ViewModelBase
         ExecutePlanCommand = new AsyncRelayCommand(ExecutePlanAsync, () => !IsBusy && HasPendingPlan);
         CancelPlanCommand = new RelayCommand(CancelPlan, () => HasPendingPlan);
         OpenCleanupLogCommand = new RelayCommand(OpenCleanupLogFolder);
+        OpenDeepCleanupCommand = new RelayCommand(
+            () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         ExportMarkdownCommand = new RelayCommand(ExportMarkdown, () => HasCleanupReport);
         ExportCsvCommand = new RelayCommand(ExportCsv, () => HasCleanupReport);
         OpenReportsCommand = new RelayCommand(OpenReportsFolder);
@@ -176,6 +178,7 @@ public sealed partial class StorageViewModel : ViewModelBase
     public IReadOnlyList<CleanupProfile> CleanupProfiles => CleanupProfileCatalog.All;
     public RelayCommand CancelPlanCommand { get; }
     public RelayCommand OpenCleanupLogCommand { get; }
+    public RelayCommand OpenDeepCleanupCommand { get; }
     public RelayCommand ExportMarkdownCommand { get; }
     public RelayCommand ExportCsvCommand { get; }
     public RelayCommand OpenReportsCommand { get; }
