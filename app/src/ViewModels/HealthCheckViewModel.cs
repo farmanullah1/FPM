@@ -80,6 +80,7 @@ public sealed partial class HealthCheckViewModel : ObservableObject
         ShowReportCommand = new RelayCommand(ShowReport);
         ShowSummaryCommand = new RelayCommand(ShowSummary);
         ExportMarkdownCommand = new RelayCommand(ExportMarkdown, () => HasFinished);
+        OptimizeCommand = new RelayCommand(Optimize, () => CanOptimize);
     }
 
     public ObservableCollection<HealthCheckStageItem> Stages { get; }

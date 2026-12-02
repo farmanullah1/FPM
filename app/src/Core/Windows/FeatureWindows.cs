@@ -5,6 +5,12 @@ public interface IFeatureWindowService
 {
     void Show(string key);
 
+    /// <summary>
+    /// Opens a window with a request its body understands (V8-06c2 hands the health check's ticked
+    /// cards to the Deep cleanup window). An already-open window applies it instead of opening twice.
+    /// </summary>
+    void Show(string key, object? argument);
+
     bool IsOpen(string key);
 
     int OpenCount { get; }
@@ -25,6 +31,14 @@ public static class FeatureWindows
         if (!string.IsNullOrWhiteSpace(key))
         {
             Current?.Show(key);
+        }
+    }
+
+    public static void Show(string key, object? argument)
+    {
+        if (!string.IsNullOrWhiteSpace(key))
+        {
+            Current?.Show(key, argument);
         }
     }
 }

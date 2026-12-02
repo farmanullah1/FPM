@@ -116,6 +116,16 @@
 
         <!-- Mode chooser and the five-step header. -->
         <StackPanel Grid.Row="1" Margin="{StaticResource Thickness.3}">
+            <!-- V8-06c2: says where the ticked rows came from when the health check handed them over. -->
+            <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="{StaticResource Radius.Small}"
+                    Padding="{StaticResource Thickness.2}" HorizontalAlignment="Left"
+                    Margin="{StaticResource Thickness.1}"
+                    Visibility="{Binding IsFromHealthCheck, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.Name="{Binding FromHealthCheckText}">
+                <TextBlock Text="{Binding FromHealthCheckText}" FontSize="10.5"
+                           Foreground="{DynamicResource App.AccentLabel}" />
+            </Border>
+
             <ItemsControl ItemsSource="{Binding Modes}">
                 <ItemsControl.ItemContainerStyle>
                     <Style TargetType="ContentPresenter">

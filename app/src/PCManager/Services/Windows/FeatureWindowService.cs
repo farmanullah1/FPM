@@ -1,4 +1,5 @@
 using System.Windows;
+using PCManager.Core.Cleanup;
 using PCManager.Core.Models;
 using PCManager.Core.Windows;
 using PCManager.Services.Abstractions;
@@ -42,7 +43,9 @@ public sealed class FeatureWindowService : IFeatureWindowService
 
     public bool IsOpen(string key) => _registry.IsOpen(key);
 
-    public void Show(string key)
+    public void Show(string key) => Show(key, null);
+
+    public void Show(string key, object? argument)
     {
         FeatureSurface? surface = FeatureSurfaces.Find(key);
 
@@ -54,12 +57,20 @@ public sealed class FeatureWindowService : IFeatureWindowService
 
         if (_registry.TryGet(key, out FeatureWindow? open) && open is not null)
         {
+            // V8-06c2: a second handoff reticks the live window instead of being dropped.
+            if (argument is HealthCleanupRequest request
+                && open.Content is FrameworkElement openBody
+                && openBody.DataContext is DeepCleanupViewModel openCleanup)
+            {
+                openCleanup.OpenFromHealthCheck(request);
+            }
+
             Focus(open);
             _logger.Info($"Feature window '{key}' is already open; focused instead of a duplicate.");
             return;
         }
 
-        FrameworkElement body = CreateBody(key);
+        FrameworkElement body = CreateBody(key, argument);
         var window = new FeatureWindow(surface, body, _settings.Current.ReduceMotion);
         ApplyPlacement(window, surface);
 
@@ -87,7 +98,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         }
     }
 
-    private FrameworkElement CreateBody(string key)
+    private FrameworkElement CreateBody(string key, object? argument)
     {
         // §7.1: a fresh run per window; closing and reopening starts over.
         if (string.Equals(key, FeatureSurfaces.HealthCheck, StringComparison.Ordinal))
@@ -98,7 +109,14 @@ public sealed class FeatureWindowService : IFeatureWindowService
         // §7.3: a fresh window scans its own roots; the view starts the scan in Loaded.
         if (string.Equals(key, FeatureSurfaces.DeepCleanup, StringComparison.Ordinal))
         {
-            return new Views.Cleanup.DeepCleanupView { DataContext = _deepCleanup() };
+            DeepCleanupViewModel cleanup = _deepCleanup();
+
+            if (argument is HealthCleanupRequest request)
+            {
+                cleanup.OpenFromHealthCheck(request);
+            }
+
+            return new Views.Cleanup.DeepCleanupView { DataContext = cleanup };
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

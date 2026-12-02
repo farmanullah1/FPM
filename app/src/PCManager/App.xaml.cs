@@ -466,6 +466,40 @@ public partial class App : Application
 
                 await Task.Delay(800);
                 SaveVisual(view, Path.Combine(directory, $"v806c-{_healthShotTheme}-result.png"));
+                SaveVisual(view, Path.Combine(directory, $"v806c2-{_healthShotTheme}-result.png"));
+
+                // V8-06c2: the ticked cards open the Deep cleanup window in From Health check mode.
+                resultViewModel.OptimizeCommand.Execute(null);
+                await Task.Delay(900);
+
+                FeatureWindow? cleanupWindow = null;
+                Views.Cleanup.DeepCleanupView? cleanupView = null;
+
+                for (int wait = 0; wait < 40; wait++)
+                {
+                    cleanupWindow = Windows.OfType<FeatureWindow>()
+                        .FirstOrDefault(candidate => candidate.Surface.Key == FeatureSurfaces.DeepCleanup);
+                    cleanupView = cleanupWindow is null
+                        ? null
+                        : FindChild<Views.Cleanup.DeepCleanupView>(cleanupWindow);
+
+                    if (cleanupView?.DataContext is DeepCleanupViewModel { HasGroups: true })
+                    {
+                        break;
+                    }
+
+                    await Task.Delay(150);
+                }
+
+                if (cleanupWindow is not null && cleanupView is not null)
+                {
+                    cleanupWindow.Width = 560;
+                    cleanupWindow.Height = 760;
+                    await Task.Delay(450);
+                    SaveVisual(cleanupView, Path.Combine(directory, $"v806c2-{_healthShotTheme}-handoff.png"));
+                    cleanupWindow.Close();
+                    await Task.Delay(300);
+                }
 
                 resultViewModel.ShowReportCommand.Execute(null);
                 await Task.Delay(450);

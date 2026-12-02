@@ -304,6 +304,13 @@
                             Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                             AutomationProperties.Name="Cancel health check"
                             MinWidth="76" />
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="{Binding OptimizeText}"
+                            Command="{Binding OptimizeCommand}"
+                            Visibility="{Binding IsResultVisible, Converter={StaticResource BoolToVisibility}}"
+                            AutomationProperties.Name="{Binding OptimizeText}"
+                            Margin="{StaticResource Thickness.1}"
+                            MinWidth="132" />
                     <Button Style="{StaticResource OutlineGoldButton}"
                             Content="Check again"
                             Command="{Binding CheckAgainCommand}"

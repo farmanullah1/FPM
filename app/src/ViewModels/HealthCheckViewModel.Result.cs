@@ -9,9 +9,9 @@ using PCManager.Core.Models;
 namespace PCManager.ViewModels;
 
 /// <summary>
-/// §7.1 result state (V8-06c1): the verdict above seven measured cards, the report tab with the
-/// score and its deductions, and the last-check record the Home card reads. The checkbox selection
-/// and the Optimize handoff to the consolidated review arrive with V8-06c2.
+/// §7.1 result state: the verdict above seven measured cards, the report tab with the score and its
+/// deductions, and the last-check record the Home card reads. The ticked cards and the Optimize
+/// handoff to the consolidated review live in <c>HealthCheckViewModel.Optimize.cs</c> (V8-06c2).
 /// </summary>
 public sealed partial class HealthCheckViewModel
 {
@@ -31,7 +31,7 @@ public sealed partial class HealthCheckViewModel
     private string _previousCheckText = string.Empty;
     private string _exportText = string.Empty;
 
-    public ObservableCollection<HealthResultCard> Cards { get; } = new();
+    public ObservableCollection<HealthResultCardViewModel> Cards { get; } = new();
 
     public ObservableCollection<HealthFactor> Factors { get; } = new();
 
@@ -132,10 +132,11 @@ public sealed partial class HealthCheckViewModel
         Cards.Clear();
         foreach (HealthResultCard card in HealthResultCard.Build(_report))
         {
-            Cards.Add(card);
+            Cards.Add(new HealthResultCardViewModel(card, OnCardSelectionChanged));
         }
 
         OnPropertyChanged(nameof(HasCards));
+        RaiseOptimizeProperties();
 
         // The previous check is described before this one overwrites the record.
         PreviousCheckText = DescribePreviousCheck();

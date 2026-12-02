@@ -2,12 +2,12 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             xmlns:health="clr-namespace:PCManager.Core.Health;assembly=PCManager.Core"
+             xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:models="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
              AutomationProperties.Name="Health check result">
 
-    <!-- §7.1 result state (V8-06c1): verdict, seven measured cards, and the report tab with the
-         score and its deductions. Selection and the Optimize handoff arrive with V8-06c2. -->
+    <!-- §7.1 result state: verdict, seven measured cards, and the report tab with the score and its
+         deductions. V8-06c2 adds the checkbox on action cards and the Optimize now handoff. -->
     <UserControl.Resources>
 
         <Style x:Key="PanelVisibleWhen" TargetType="Grid">
@@ -21,22 +21,30 @@
             <Setter Property="BorderThickness" Value="1" />
         </Style>
 
-        <DataTemplate x:Key="ResultCardTemplate" DataType="{x:Type health:HealthResultCard}">
+        <DataTemplate x:Key="ResultCardTemplate" DataType="{x:Type vm:HealthResultCardViewModel}">
             <Border x:Name="CardBorder" Style="{StaticResource ResultCard}"
                     AutomationProperties.Name="{Binding Title}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Width="40" Height="40" CornerRadius="{StaticResource Radius.Pill}"
+                    <!-- Only an actionable card gets a checkbox; a healthy or unavailable card never does. -->
+                    <CheckBox x:Name="CardCheck" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                              VerticalAlignment="Center" Margin="{StaticResource Thickness.1}"
+                              Visibility="{Binding IsActionable, Converter={StaticResource BoolToVisibility}}"
+                              AutomationProperties.Name="{Binding Title}"
+                              ToolTip="{Binding SelectionWord}" />
+
+                    <Border Grid.Column="1" Width="40" Height="40" CornerRadius="{StaticResource Radius.Pill}"
                             Background="{DynamicResource App.AccentSoft}" VerticalAlignment="Top">
                         <controls:Icon3D Key="{Binding IconKey}" Size="28"
                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
 
-                    <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"
+                    <StackPanel Grid.Column="2" Margin="{StaticResource Thickness.2}"
                                 VerticalAlignment="Center">
                         <TextBlock x:Name="CardTitle" Text="{Binding Title}" FontSize="13"
                                    FontWeight="Bold" TextWrapping="Wrap" />

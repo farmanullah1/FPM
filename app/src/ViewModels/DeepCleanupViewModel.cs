@@ -199,6 +199,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
 
         int ticked = CleanupModes.Apply(mode, Groups.SelectMany(group => group.Rows).Select(row => row.Candidate));
         SetActiveMode(mode);
+        IsFromHealthCheck = false;
 
         foreach (CleanupGroupViewModel group in Groups)
         {

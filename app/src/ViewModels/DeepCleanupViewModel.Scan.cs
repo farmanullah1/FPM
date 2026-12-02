@@ -7,7 +7,47 @@ namespace PCManager.ViewModels;
 
 /// <summary>Scan wiring: the drive chip, one read-only scan, and the categories it produces.</summary>
 public sealed partial class DeepCleanupViewModel
-{    public override Task LoadAsync() => StartAsync();
+{
+    private HealthCleanupRequest? _healthRequest;
+    private bool _isFromHealthCheck;
+    private int _healthCards;
+
+    public override Task LoadAsync() => StartAsync();
+
+    /// <summary>
+    /// V8-06c2: the health check handed over its ticked cards instead of a profile preset. The next
+    /// scan ticks exactly the rows those cards measured; an already-scanned window reticks at once.
+    /// </summary>
+    public void OpenFromHealthCheck(HealthCleanupRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        _healthRequest = request;
+        _healthCards = request.Cards;
+        IsFromHealthCheck = true;
+
+        if (HasGroups)
+        {
+            ApplyHealthTicks(request);
+        }
+    }
+
+    /// <summary>True while the ticked rows came from the health check, not from a preset.</summary>
+    public bool IsFromHealthCheck
+    {
+        get => _isFromHealthCheck;
+        private set
+        {
+            if (SetProperty(ref _isFromHealthCheck, value))
+            {
+                OnPropertyChanged(nameof(FromHealthCheckText));
+            }
+        }
+    }
+
+    public string FromHealthCheckText => _healthCards == 1
+        ? "From Health check · 1 card ticked"
+        : $"From Health check · {_healthCards} cards ticked";
 
     /// <summary>A fresh window scans once; the drive chip is read at the same time.</summary>
     public async Task StartAsync()
@@ -63,21 +103,31 @@ public sealed partial class DeepCleanupViewModel
             _scan = result;
             BuildGroups(result);
 
-            // One-Click describes the Safe set exactly, so the window's ticks never depend on what
-            // an individual scanner implementation happened to pre-tick.
-            CleanupModes.Apply(CleanupModes.One, result.Items);
-            SetActiveMode(CleanupModes.One);
-
-            foreach (CleanupGroupViewModel group in Groups)
+            if (_healthRequest is { } request)
             {
-                group.Refresh();
+                // The handoff is a one-scan selection; a later Scan button uses the presets again.
+                _healthRequest = null;
+                ApplyHealthTicks(request);
             }
+            else
+            {
+                // One-Click describes the Safe set exactly, so the window's ticks never depend on what
+                // an individual scanner implementation happened to pre-tick.
+                CleanupModes.Apply(CleanupModes.One, result.Items);
+                SetActiveMode(CleanupModes.One);
+                IsFromHealthCheck = false;
 
-            EvaluateSelection();
+                foreach (CleanupGroupViewModel group in Groups)
+                {
+                    group.Refresh();
+                }
 
-            ScanStateText = result.Items.Count == 0
-                ? "Nothing measurable was found in the supported roots."
-                : $"{result.Items.Count} row(s) measured at {result.ScannedUtc.ToLocalTime():HH:mm}. Ticked rows move to review, never straight to deletion.";
+                EvaluateSelection();
+
+                ScanStateText = result.Items.Count == 0
+                    ? "Nothing measurable was found in the supported roots."
+                    : $"{result.Items.Count} row(s) measured at {result.ScannedUtc.ToLocalTime():HH:mm}. Ticked rows move to review, never straight to deletion.";
+            }
             // After a verified run the refreshed numbers keep the Report step lit, so the summary
             // above the bar and the step header still agree.
             SetStep(HasResult ? 4 : 1);
@@ -101,6 +151,38 @@ public sealed partial class DeepCleanupViewModel
             OnPropertyChanged(nameof(CanReview));
             ReviewCommand.NotifyCanExecuteChanged();
             RunAdvancedCommand.NotifyCanExecuteChanged();
+        }
+    }
+
+    /// <summary>Ticks the rows the health check's cards measured and says so above the list.</summary>
+    private void ApplyHealthTicks(HealthCleanupRequest request)
+    {
+        int ticked = HealthCleanupSelection.Apply(
+            request,
+            Groups.SelectMany(group => group.Rows).Select(row => row.Candidate));
+
+        ClearActiveMode();
+        IsFromHealthCheck = true;
+
+        foreach (CleanupGroupViewModel group in Groups)
+        {
+            group.Refresh();
+        }
+
+        EvaluateSelection();
+
+        ScanStateText = ticked == 0
+            ? $"From the health check: {request.Cards} card(s) were ticked, but no measured row matches them. Nothing is ticked."
+            : $"From the health check: {request.Cards} card(s) ticked {ticked} row(s), {ByteFormatter.Format(_selectedBytes)}. Review them; nothing is deleted until you confirm.";
+        AdvancedHint = "Opened from the health check. Only the rows its ticked cards measured are selected.";
+        SetStep(1);
+    }
+
+    private void ClearActiveMode()
+    {
+        foreach (DeepCleanupModeViewModel item in Modes)
+        {
+            item.IsActive = false;
         }
     }
 

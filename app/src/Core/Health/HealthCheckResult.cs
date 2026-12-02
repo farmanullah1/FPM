@@ -90,6 +90,9 @@ public sealed record HealthResultCard(
     bool IsUnavailable,
     bool IsHealthy)
 {
+    /// <summary>Measured bytes behind the card, when the stage reports them (the Space card does).</summary>
+    public long Bytes { get; init; }
+
     public static IReadOnlyList<HealthResultCard> Build(HealthCheckReport report) =>
         report.Stages
             .OrderBy(stage => HealthCheckStages.OrderOf(stage.Stage))
@@ -123,7 +126,10 @@ public sealed record HealthResultCard(
                 "DeepCleanup",
                 IsProblem: (result.Bytes ?? 0) > 0,
                 IsUnavailable: false,
-                IsHealthy: false),
+                IsHealthy: false)
+            {
+                Bytes = result.Bytes ?? 0,
+            },
 
             HealthStage.UsageTraces => new HealthResultCard(
                 result.Stage,
