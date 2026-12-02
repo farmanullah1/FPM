@@ -1,0 +1,164 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:PCManager.Controls"
+                    xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels">
+        <!-- Inline text action: CaptionButton is a fixed 32x24 icon button, so words clip there. -->
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource App.Link}" />
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource GoldFocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource Radius.Small}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource App.CardHover}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- One compact two-line row: number · title · size, path and detail, open/copy, why safe. -->
+        <DataTemplate x:Key="CleanupRowTemplate" DataType="{x:Type vm:CleanupRowViewModel}">
+            <Border BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0"
+                    Padding="{StaticResource Thickness.3}"
+                    AutomationProperties.Name="{Binding AutomationName}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox Margin="{StaticResource Thickness.2}" VerticalAlignment="Top"
+                                  IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                  AutomationProperties.Name="{Binding AutomationName}"
+                                  ToolTip="{Binding SafetyText}" />
+
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding NumberText}" FontSize="10" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource App.Subtle}"
+                                           Margin="{StaticResource Thickness.1}" />
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <Border x:Name="TierChip" Background="{DynamicResource App.Track}"
+                                        CornerRadius="{StaticResource Radius.Pill}"
+                                        Padding="{StaticResource Thickness.1}"
+                                        Margin="{StaticResource Thickness.1}" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TierWord" Text="{Binding TierText}" FontSize="9"
+                                               Foreground="{DynamicResource App.Subtle}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding PathSummary}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding PathText}" Margin="{StaticResource Thickness.1}" />
+                            <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding DetailText}" Margin="{StaticResource Thickness.1}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" FontSize="12"
+                                       HorizontalAlignment="Right" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                        Margin="{StaticResource Thickness.1}">
+                                <Button Content="Open" Style="{StaticResource LinkButton}"
+                                        IsEnabled="{Binding CanOpenFolder}"
+                                        Command="{Binding DataContext.OpenFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding OpenTarget}"
+                                        AutomationProperties.Name="Open folder" />
+                                <Button Content="Copy path" Style="{StaticResource LinkButton}"
+                                        Command="{Binding DataContext.CopyPathCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding OpenTarget}"
+                                        Margin="{StaticResource Thickness.1}"
+                                        AutomationProperties.Name="Copy path" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="{Binding WhyText}" Command="{Binding ToggleWhyCommand}"
+                            Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                            Margin="{StaticResource Thickness.1}"
+                            AutomationProperties.Name="{Binding WhyText}" />
+                    <Border Visibility="{Binding IsWhyVisible, Converter={StaticResource BoolToVisibility}}"
+                            Margin="{StaticResource Thickness.1}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding SafetyText}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding RebuildText}" Style="{StaticResource CaptionText}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCaution}" Value="True">
+                    <Setter TargetName="TierChip" Property="Background" Value="{DynamicResource App.AccentSoft}" />
+                    <Setter TargetName="TierWord" Property="Foreground" Value="{DynamicResource App.Warning.Text}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsOptIn}" Value="True">
+                    <Setter TargetName="TierChip" Property="Background" Value="{DynamicResource App.AccentSoft}" />
+                    <Setter TargetName="TierWord" Property="Foreground" Value="{DynamicResource App.Critical.Text}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- One collapsible category: tri-state group tick, title, count and size, then its rows. -->
+        <DataTemplate x:Key="CleanupGroupTemplate" DataType="{x:Type vm:CleanupGroupViewModel}">
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
+                                  AutomationProperties.Name="{Binding SelectAllName}"
+                                  ToolTip="{Binding SelectedText}" />
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <controls:Icon3D Key="{Binding IconKey}" Size="18" Tint="Neutral"
+                                             VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5"
+                                       VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
+                            <TextBlock Text="{Binding CountText}" Style="{StaticResource CaptionText}"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding SelectedText}" Style="{StaticResource CaptionText}"
+                                       VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+
+                        <Button Grid.Column="3" Content="{Binding ExpandText}" Style="{StaticResource LinkButton}"
+                                Command="{Binding ToggleExpandedCommand}"
+                                AutomationProperties.Name="{Binding ExpandText}" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource CleanupRowTemplate}"
+                                  Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}"
+                                  Margin="{StaticResource Thickness.1}">
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+</ResourceDictionary>

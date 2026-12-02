@@ -1068,6 +1068,23 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-02 — V8-08a Deep cleanup window shell (§7.3, M1)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Surface | `FeatureSurfaces.DeepCleanup` = portrait `FeatureWindow` 560×760, min 460×640, own chrome, title `FPM - Deep cleanup`; the window hosts `Views/Cleanup/DeepCleanupView` directly and starts its scan in `Loaded`, cancels it in `Unloaded` | the window remembers its own size like every other surface |
+| Header | live drive chip (`Local Disk (C:) · 180.8 GB used of 197.86 GB`), five mode buttons mapped to the existing `CleanupProfileKind` presets, Scan/Cancel, and the Scan→Review→Confirm→Clean→Report step header with the current step in the accent colour | captures at 560×760 and 460×640, light and dark |
+| Scan and groups | one read-only `ICleanupScanner` pass; `Core/Cleanup/CleanupGroups` groups it into AI & IDE · Developer · Browser & apps · Windows · Logs & crash in the §7.3 order, each with its size, row count and worst tier; 13 rows became 5 groups on the dev machine | the scan also applies One-Click explicitly, so the ticks never depend on what a scanner pre-ticked |
+| Rows | stable `#`, title + tier badge + size, the first measured path plus `+n more`, one-line detail, Open / Copy path, and “Why is it safe?” expanding the safety note and rebuild impact | long paths no longer turn a row into a block; text actions use a new auto-sized `LinkButton` instead of the fixed 32 px `CaptionButton` |
+| Selection | group checkbox ticks/clears its rows and `{n} of {m} ticked` reads the partial state; the bar shows `{n} selected · {size} potential recovery` and the primary label `Delete selected ({n} · {size})`, disabled at zero | 11 of 13 ticked after One-Click (both Opt-in rows stayed clear) |
+| Approval | the primary and the `proceed` / `only 1, 3` / `keep 2` box both go through `ICleanupCommandParser`, so they produce the identical `CleanupPlan`; the review lists each item with its size and tier, and only Confirm calls `ICleanupExecutor` (then history, a fresh scan and the Report step) | test `The_command_path_and_the_button_path_produce_the_same_plan`; `Review_builds_the_plan_and_nothing_is_executed_before_confirm` |
+| Entry points | Home Deep-cleanup tile, One-Click/clean-all and the tip link; the Storage Cleanup Center primary; tray `Deep cleanup`; the toolbar context menu; palette `Open Deep cleanup window` — all call `FeatureWindows.Show(FeatureSurfaces.DeepCleanup)`. The health-check Optimize handoff is V8-06c2 | `_cleanupSmoke` opened the window and UIA found it by title |
+| UIA | `v808a-uia.txt`: modes, steps, group titles, `Select every row in AI & IDE`, each row's `#n Title`, Open folder, Copy path, Why-is-it-safe and the primary button all carry names | container items previously announced `PCManager.ViewModels.…` → `ItemContainerStyle` names |
+| Captures | `artifacts/captures/v808a-{light,dark}-{results,review,min}.png` (560×760 and 460×640) and `v808a-uia.txt`; all inspected | light and dark reviewed side by side |
+| Tests | grouping order/worst tier, mode→tick mapping, chooser contents, window scan and ticks, group and row selection, review plan, command/button plan identity, Back discards, unreadable command | **616 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **616** · **357** · OK · **113/213** |
+| Not checked | a live Confirm run in the window (the destructive path is unit-tested only), 360 px (window minimum 460), non-125 % DPI, keyboard-only traversal | recorded in `BUILD_STATUS.md` |
+
 ## 2026-12-02 — V8-06c1 Health check result, cards, report tab, Home card (§7.1)
 
 | Step | Evidence | Result |

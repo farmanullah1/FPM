@@ -6,6 +6,14 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Deep cleanup window (V8-08a)**: cleanup now has one portrait window (560×760, minimum 460×640) with the
+  live drive chip, a mode chooser (One-Click, AI & Developer, Browser & Apps, Windows, Custom) and one
+  read-only scan grouped into collapsible categories, each with its own tick-all checkbox, size and tier.
+  Rows keep a stable `#`, the first measured path plus how many others they cover, open-folder and copy-path
+  actions, and a “Why is it safe?” note. The sticky bar reports `{n} selected · {size} potential recovery`,
+  accepts `proceed` / `only 1, 3` / `keep 2`, and its primary button opens an in-window review; **nothing is
+  removed before the single Confirm**. Home, the Storage page, the tray, the toolbar and the command palette
+  all open this one window; the health check's Optimize handoff follows with V8-06c2.
 - **Health check runner (V8-06a)**: FPM can now run the seven read-only health stages — PC information,
   network, space, apps, usage traces, default settings and startup — in order, reporting each result
   with its evidence; cancelling yields an explicitly incomplete report and a stage that cannot read its

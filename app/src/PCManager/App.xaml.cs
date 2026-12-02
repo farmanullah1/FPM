@@ -43,6 +43,8 @@ public partial class App : Application
     private bool _traySmoke;
     private bool _healthSmoke;
     private string? _healthShotDirectory;
+    private string? _cleanupShotDirectory;
+    private bool _cleanupSmoke;
     private string _healthShotTheme = "light";
     private bool _toolbarOnly;
     private bool _isExiting;
@@ -67,6 +69,10 @@ public partial class App : Application
         _healthSmoke = devInstance.IsDev && e.Args.Any(argument =>
             string.Equals(argument, "--health-smoke", StringComparison.OrdinalIgnoreCase));
 
+        // Dev diagnostic: open the Deep cleanup window and leave it up, so its UIA tree can be read.
+        _cleanupSmoke = devInstance.IsDev && e.Args.Any(argument =>
+            string.Equals(argument, "--cleanup-smoke", StringComparison.OrdinalIgnoreCase));
+
         // Dev diagnostic: render the live window to PNG offscreen, which also works while the
         // desktop is locked and hardware screen capture cannot read the display.
         _healthShotTheme = devInstance.ThemeOverride?.ToString().ToLowerInvariant() ?? "light";
@@ -75,6 +81,11 @@ public partial class App : Application
             if (devInstance.IsDev && string.Equals(e.Args[index], "--health-shot", StringComparison.OrdinalIgnoreCase))
             {
                 _healthShotDirectory = e.Args[index + 1];
+            }
+
+            if (devInstance.IsDev && string.Equals(e.Args[index], "--cleanup-shots", StringComparison.OrdinalIgnoreCase))
+            {
+                _cleanupShotDirectory = e.Args[index + 1];
             }
         }
 
@@ -510,6 +521,81 @@ public partial class App : Application
 
         using FileStream stream = File.Create(path);
         encoder.Save(stream);
+    }
+
+    /// <summary>Dev-only §7.3 evidence: opens the Deep cleanup window without driving the owner's mouse.</summary>
+    private void RunCleanupShots()
+    {
+        try
+        {
+            MainWindow?.Hide();
+            FeatureWindows.Show(FeatureSurfaces.DeepCleanup);
+
+            if (_cleanupShotDirectory is not null)
+            {
+                _ = CaptureCleanupStatesAsync(_cleanupShotDirectory);
+            }
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Deep cleanup shot failed to open.", ex);
+        }
+    }
+
+    /// <summary>
+    /// Renders the measured results, the review sheet and the minimum size from the arranged visual
+    /// tree, so the evidence does not depend on desktop composition.
+    /// </summary>
+    private async Task CaptureCleanupStatesAsync(string directory)
+    {
+        try
+        {
+            Directory.CreateDirectory(directory);
+            await Task.Delay(600);
+
+            FeatureWindow? window = Windows.OfType<FeatureWindow>()
+                .FirstOrDefault(candidate => candidate.Surface.Key == FeatureSurfaces.DeepCleanup);
+            Views.Cleanup.DeepCleanupView? view = window is null
+                ? null
+                : FindChild<Views.Cleanup.DeepCleanupView>(window);
+
+            if (window is null || view is null || view.DataContext is not DeepCleanupViewModel viewModel)
+            {
+                _services?.GetService<IAppLogger>()?.Info("Deep cleanup shot: window or view not found.");
+                return;
+            }
+
+            window.Width = 560;
+            window.Height = 760;
+
+            for (int wait = 0; wait < 200 && viewModel.IsScanning; wait++)
+            {
+                await Task.Delay(150);
+            }
+
+            await Task.Delay(500);
+            SaveVisual(view, Path.Combine(directory, $"v808a-{_healthShotTheme}-results.png"));
+
+            viewModel.ReviewCommand.Execute(null);
+            await Task.Delay(400);
+            SaveVisual(view, Path.Combine(directory, $"v808a-{_healthShotTheme}-review.png"));
+            viewModel.BackCommand.Execute(null);
+
+            window.Width = 460;
+            window.Height = 640;
+            await Task.Delay(600);
+            SaveVisual(view, Path.Combine(directory, $"v808a-{_healthShotTheme}-min.png"));
+
+            string groups = string.Join(" | ", viewModel.Groups.Select(group => $"{group.Title} {group.SizeText}"));
+            _services?.GetService<IAppLogger>()?.Info(
+                $"Deep cleanup shot: {viewModel.SelectedCount} selected, {viewModel.Groups.Count} group(s): {groups}.");
+
+            window.Close();
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Deep cleanup shot failed.", ex);
+        }
     }
 
     private static T? FindChild<T>(DependencyObject parent)

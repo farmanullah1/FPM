@@ -128,6 +128,11 @@ public partial class App
                 _ = Dispatcher.BeginInvoke(new Action(RunHealthSmoke), DispatcherPriority.ApplicationIdle);
             }
 
+            if (_cleanupShotDirectory is not null || _cleanupSmoke)
+            {
+                _ = Dispatcher.BeginInvoke(new Action(RunCleanupShots), DispatcherPriority.ApplicationIdle);
+            }
+
             // v7 §16.2: first-run choices are applied only when the user finishes. Existing
             // profiles default to completed, so an upgrade never interrupts them.
             if (!settings.Current.OnboardingCompleted)

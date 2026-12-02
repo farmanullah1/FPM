@@ -1,13 +1,13 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-06c1); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-08a); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
 | Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **606 passed**, 0 failed (2026-12-02) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **616 passed**, 0 failed (2026-12-02) |
 | XAML lint | `tools/lint-xaml.ps1` | 357 literals / 10 files, within baseline (2026-12-02) |
 | Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-02) |
 | Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-02) |
@@ -159,3 +159,21 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | `HealthCheckResultTests` (verdict bands, incomplete, cards, Markdown, finished and cancelled view-model) and the updated `HealthCheckViewModelTests` | **606 passed** |
 | Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **606** · **357** · OK · **113/213** |
 | Not checked | card selection and Optimize → review (V8-06c2, blocked on V8-08a); card detail tabs; OS edition/activation (no licensing read, omitted per spec); non-125 % DPI; the Home tile with the shell visible during a run |
+
+## Deep cleanup window (V8-08a, measured 2026-12-02)
+
+| Fact | Verified value |
+|---|---|
+| Window | portrait `FeatureWindow` with `OwnChrome`, 560×760, minimum 460×640, title `FPM - Deep cleanup`; one instance per key with remembered geometry, a 140 ms entrance and Esc-to-close (§7.6) |
+| Header | live drive chip `Local Disk (C:) · 180.8 GB used of 197.86 GB`; five modes mapped to `CleanupProfileCatalog` — One-Click (Safe), AI & Developer, Browser & Apps, Windows, Custom (Safe + Caution); Scan/Cancel; Scan→Review→Confirm→Clean→Report with the current step in the accent colour |
+| Scan | one read-only `ICleanupScanner` pass on open (also the Scan button); the dev machine measured 13 rows in 5 groups — AI & IDE 68.73 MB (4 rows), Developer, Browser & apps, Windows, Logs & crash |
+| Groups and rows | collapsible category cards with a tri-state tick, size, row count, worst-tier badge and `{n} of {m} ticked`; rows show stable `#n`, title, tier, size, first path + `+n more`, one-line detail, Open / Copy path and an expanding why-safe note |
+| Selection and approval | `11 selected · 2 GB potential recovery` after One-Click (13 rows, both Opt-in rows clear); the primary reads `Delete selected (11 · 2 GB)`; the primary and the `proceed`/`only`/`keep` box share `ICleanupCommandParser`, and only the review's single Confirm calls the executor |
+| Review | `You are about to delete 11 items, 2 GB` with every item's size and tier, a caution/opt-in count, Back, and `Confirm · delete 11 item(s), 2 GB`; after a run the executor summary stays above the bar and the Report step lights |
+| Routes | Home Deep-cleanup tile, One-Click card and tip link · Storage Cleanup Center primary · tray `Deep cleanup` · toolbar context menu · palette `Open Deep cleanup window` — all `FeatureWindows.Show(FeatureSurfaces.DeepCleanup)`. The health-check Optimize handoff is V8-06c2 |
+| UIA | `v808a-uia.txt`: window title, modes, steps, group titles, `Select every row in …`, every row's `#n Title`, Open folder, Copy path, why-safe and the primary button are named |
+| Captures | `artifacts/captures/v808a-{light,dark}-{results,review,min}.png` at 560×760 and 460×640; all inspected |
+| Repairs | (1) the caption and drive chip collided and the caption clipped → header split into two rows; (2) multi-root rows printed every path and grew to five lines → first path + `+n more`, single line with a tooltip; (3) “Open / Copy path / Why is it safe?” clipped inside the fixed 32 px `CaptionButton` → new auto-sized `LinkButton`; (4) the bar's summary and controls fought for one line → summary wraps above a control row; (5) item containers announced `ToString()` → `ItemContainerStyle` automation names; (6) ticks depended on the scanner's pre-ticked rows → the scan applies One-Click deterministically |
+| Tests | `DeepCleanupTests`: group order and worst tier, mode ticks, chooser contents, scan/ticks, group and row selection, review plan, command/button plan identity, Back, unreadable command | **616 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **616** · **357** · OK · **113/213** |
+| Not checked | a live Confirm run in the window (the destructive path is unit-tested only); 360 px (window minimum 460); non-125 % DPI; keyboard-only traversal; the Advanced tab and the polished confirm sheet, which are V8-08b |
