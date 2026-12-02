@@ -199,6 +199,10 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private string _resultText = "Nothing has been optimised yet.";
 
+    /// <summary>§7.1: the Home tile shows the last check's verdict and when it ran.</summary>
+    [ObservableProperty]
+    private string _lastCheckText = "Check now";
+
     public string LoadText => $"{LoadPercent:0}%";
 
     public string MemoryChipText => $"Memory {LoadText}";
@@ -250,6 +254,32 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         await RefreshTempAsync();
         await RefreshOverviewAsync();
         await HealthScore.LoadAsync();
+        RefreshLastCheck();
+    }
+
+    private void RefreshLastCheck()
+    {
+        DateTime? last = _settings.Current.LastHealthCheckUtc;
+
+        if (last is null)
+        {
+            LastCheckText = "Check now";
+            return;
+        }
+
+        DateTime local = last.Value.ToLocalTime();
+        int days = (DateTime.Today - local.Date).Days;
+        string when = days switch
+        {
+            <= 0 => $"today at {local:HH:mm}",
+            1 => "yesterday",
+            _ => $"{days} days ago",
+        };
+
+        string status = _settings.Current.LastHealthCheckStatus;
+        LastCheckText = string.IsNullOrWhiteSpace(status)
+            ? $"Checked {when}"
+            : $"Checked {when} · {status}";
     }
 
     protected override void OnBusyChanged()

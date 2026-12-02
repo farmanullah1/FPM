@@ -146,6 +146,15 @@ public sealed class AppSettings
     /// <summary>App-level reduce motion: keep fades, drop slides, scales, springs and pulses.</summary>
     public bool ReduceMotion { get; set; }
 
+    /// <summary>§7.1 result state: when the last finished or cancelled check ended, for the Home card.</summary>
+    public DateTime? LastHealthCheckUtc { get; set; }
+
+    /// <summary>The FPM-worded verdict of that check, e.g. "Your PC is in good shape".</summary>
+    public string LastHealthCheckTitle { get; set; } = string.Empty;
+
+    /// <summary>The short status word, e.g. "Good shape" or "Incomplete".</summary>
+    public string LastHealthCheckStatus { get; set; } = string.Empty;
+
     /// <summary>T2: temperature display unit; the stored value is always Celsius.</summary>
     public TemperatureUnit TemperatureUnit { get; set; }
 

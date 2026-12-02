@@ -1,13 +1,13 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-06b); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-06c1); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
 | Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **595 passed**, 0 failed (2026-12-02) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **606 passed**, 0 failed (2026-12-02) |
 | XAML lint | `tools/lint-xaml.ps1` | 357 literals / 10 files, within baseline (2026-12-02) |
 | Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-02) |
 | Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-02) |
@@ -144,3 +144,18 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | `HealthCheckViewModelTests` (7) and the runner progress rewrite, **595 total** |
 | Gates | clean rebuild 0/0 · 595 tests · lint 357 · contrast OK · IconGen 113/213 |
 | Not checked | pulse smoothness (stills cannot record motion), global hotkey, non-125 % DPI, the Home tile clicked with the shell visible |
+
+## Health check result (V8-06c1, measured 2026-12-02)
+
+| Fact | Verified value |
+|---|---|
+| Split | **Optimize now** opens the consolidated review in the Deep cleanup window, which §19 schedules as V8-08a *after* this card. The result state ships now (`c1`); card selection, the plan and the review handoff are `c2` after V8-08a. No inert button is shipped |
+| Verdict | `HealthVerdict`: score bands ≥85 / ≥70 / ≥50 / below, with an incomplete report always winning; the header reads the FPM title (`Your PC is in good shape`) instead of `Check complete`; UIA at 92: `Your PC is in good shape | The score found no major issue; the cards show what can be tidied.` |
+| Cards | seven, from the measured stages: `PC information read` (2 drives · 10 % free on C:\ · 31.33 GB RAM, 46 % in use), `Network is healthy`, `2.64 GB can be freed` (12 candidates), `75 app(s) installed`, `72 usage trace(s) found`, `Default settings` (Unavailable with its reason) and `170 startup entr(ies) enabled` (170 of 215). Healthy cards use the success border; problem numbers use the warning colour; no checkbox yet |
+| Report tab | score `92 Good`, `-8 point(s)` drive space, three `No deduction` rows, `Unavailable` boot and thermal, check date, previous check (`Incomplete` from the cancelled shot), “How FPM checks your PC”, and a redacted Markdown export (installed app names are never written; unit-tested) |
+| Home card | the run writes `LastHealthCheckUtc/Title/Status`; the Home tile reads `Checked today at 14:25 · Good shape` in both themes (captures) |
+| Captures | `artifacts/captures/v806c-{light,dark}-{result,result-min,report,home}.png` (940×560, 640×480, and the saved shell size) and `v806c-uia.txt`; all inspected |
+| Fixes | (1) `HasFinished` did not raise `IsResultVisible`/`IsRunningVisible`, so the result and report panels never appeared and the ring never hid → it raises both; (2) the network card required the detail to start with `Normal`, painting a healthy `Internet connection is active` red → only an explicit `no internet` is a problem; (3) result-card containers announced their record's `ToString()` → their automation name is the title; (4) a run with no answered stage no longer overwrites the last-check record |
+| Tests | `HealthCheckResultTests` (verdict bands, incomplete, cards, Markdown, finished and cancelled view-model) and the updated `HealthCheckViewModelTests` | **606 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **606** · **357** · OK · **113/213** |
+| Not checked | card selection and Optimize → review (V8-06c2, blocked on V8-08a); card detail tabs; OS edition/activation (no licensing read, omitted per spec); non-125 % DPI; the Home tile with the shell visible during a run |

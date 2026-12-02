@@ -430,7 +430,48 @@ public partial class App : Application
             await Task.Delay(450);
             SaveVisual(view, Path.Combine(directory, $"v806b-{_healthShotTheme}-min.png"));
 
-            _services?.GetService<IAppLogger>()?.Info("Health shot: three states rendered.");
+            // V8-06c: re-run to completion, then capture the result cards and the Report tab.
+            window.Width = 940;
+            window.Height = 560;
+
+            if (view.DataContext is HealthCheckViewModel resultViewModel)
+            {
+                resultViewModel.CheckAgainCommand.Execute(null);
+
+                for (int wait = 0; wait < 260; wait++)
+                {
+                    await Task.Delay(150);
+                    if (resultViewModel.HasFinished)
+                    {
+                        break;
+                    }
+                }
+
+                await Task.Delay(800);
+                SaveVisual(view, Path.Combine(directory, $"v806c-{_healthShotTheme}-result.png"));
+
+                resultViewModel.ShowReportCommand.Execute(null);
+                await Task.Delay(450);
+                SaveVisual(view, Path.Combine(directory, $"v806c-{_healthShotTheme}-report.png"));
+
+                resultViewModel.ShowSummaryCommand.Execute(null);
+                window.Width = 640;
+                window.Height = 480;
+                await Task.Delay(450);
+                SaveVisual(view, Path.Combine(directory, $"v806c-{_healthShotTheme}-result-min.png"));
+            }
+
+            // The Home tile reads the last-check record the run just saved.
+            window.Close();
+            if (MainWindow is { } shell)
+            {
+                shell.Show();
+                await Task.Delay(900);
+                SaveVisual(shell, Path.Combine(directory, $"v806c-{_healthShotTheme}-home.png"));
+            }
+
+            _services?.GetService<IAppLogger>()?.Info(
+                "Health shot: running, cancelled, min, result, report and Home rendered.");
         }
         catch (Exception ex)
         {

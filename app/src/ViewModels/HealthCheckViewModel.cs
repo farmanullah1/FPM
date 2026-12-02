@@ -11,9 +11,10 @@ namespace PCManager.ViewModels;
 /// fills the seven checklist rows as answers arrive. Cancel leaves a partial report labelled
 /// Incomplete; nothing in this view model changes the PC.
 /// </summary>
-public sealed class HealthCheckViewModel : ObservableObject
+public sealed partial class HealthCheckViewModel : ObservableObject
 {
     private readonly IHealthCheckService _service;
+    private readonly IHealthScoreService _scores;
     private readonly ISettingsService _settings;
     private readonly IAppLogger _logger;
 
@@ -30,10 +31,12 @@ public sealed class HealthCheckViewModel : ObservableObject
 
     public HealthCheckViewModel(
         IHealthCheckService service,
+        IHealthScoreService scores,
         ISettingsService settings,
         IAppLogger logger)
     {
         _service = service;
+        _scores = scores;
         _settings = settings;
         _logger = logger;
 
@@ -67,13 +70,16 @@ public sealed class HealthCheckViewModel : ObservableObject
                 new HealthRailItem("Apps", "ProcessList", HealthStage.Apps),
                 new HealthRailItem("Usage traces", "History", HealthStage.UsageTraces),
                 new HealthRailItem("Default settings", "Settings", HealthStage.Defaults),
-                new HealthRailItem("Report", "Report", null),
+                new HealthRailItem("Report", "Report", null, isReport: true),
             });
 
         CancelCommand = new RelayCommand(Cancel, () => IsRunning);
         CheckAgainCommand = new AsyncRelayCommand(StartAsync, () => !IsRunning);
         ToggleRailCommand = new RelayCommand(() => IsRailExpanded = !IsRailExpanded);
         SelectRailCommand = new RelayCommand<HealthRailItem>(SelectRail);
+        ShowReportCommand = new RelayCommand(ShowReport);
+        ShowSummaryCommand = new RelayCommand(ShowSummary);
+        ExportMarkdownCommand = new RelayCommand(ExportMarkdown, () => HasFinished);
     }
 
     public ObservableCollection<HealthCheckStageItem> Stages { get; }
@@ -107,7 +113,15 @@ public sealed class HealthCheckViewModel : ObservableObject
     public bool HasFinished
     {
         get => _hasFinished;
-        private set => SetProperty(ref _hasFinished, value);
+        private set
+        {
+            if (SetProperty(ref _hasFinished, value))
+            {
+                // The running and result panels are chosen by this flag; both bindings must hear it.
+                OnPropertyChanged(nameof(IsResultVisible));
+                OnPropertyChanged(nameof(IsRunningVisible));
+            }
+        }
     }
 
     /// <summary>Cancel, a failed stage loop or an early stop: never shown as a clean result.</summary>
@@ -176,15 +190,18 @@ public sealed class HealthCheckViewModel : ObservableObject
         {
             HealthCheckReport report = await _service.RunAsync(progress, _cancellation.Token);
             ApplyReport(report);
+            await ApplyResultAsync(report);
         }
         catch (OperationCanceledException)
         {
             MarkStopped("Check incomplete", "The check was cancelled before every stage answered.");
+            await ApplyResultAsync(null);
         }
         catch (Exception ex)
         {
             _logger.Error("The health check could not finish.", ex);
             MarkStopped("Check stopped", "The check could not finish: " + ex.Message);
+            await ApplyResultAsync(null);
         }
         finally
         {
@@ -310,6 +327,18 @@ public sealed class HealthCheckViewModel : ObservableObject
             railItem.IsSelected = ReferenceEquals(railItem, item);
         }
 
+        IsReportSelected = item.IsReport;
+
+        if (item.IsReport)
+        {
+            foreach (HealthCheckStageItem stage in Stages)
+            {
+                stage.IsSelected = false;
+            }
+
+            return;
+        }
+
         foreach (HealthCheckStageItem stage in Stages)
         {
             stage.IsSelected = item.Stage == stage.Stage;
@@ -328,11 +357,17 @@ public sealed class HealthRailItem : ObservableObject
 {
     private bool _isSelected;
 
-    public HealthRailItem(string label, string iconKey, HealthStage? stage, bool isSelected = false)
+    public HealthRailItem(
+        string label,
+        string iconKey,
+        HealthStage? stage,
+        bool isSelected = false,
+        bool isReport = false)
     {
         Label = label;
         IconKey = iconKey;
         Stage = stage;
+        IsReport = isReport;
         _isSelected = isSelected;
     }
 
@@ -341,6 +376,9 @@ public sealed class HealthRailItem : ObservableObject
     public string IconKey { get; }
 
     public HealthStage? Stage { get; }
+
+    /// <summary>The Report tab is a panel, not a stage: it never highlights a checklist row.</summary>
+    public bool IsReport { get; }
 
     public bool IsSelected
     {

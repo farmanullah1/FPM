@@ -27,7 +27,7 @@ public sealed class HealthCheckViewModelTests
         await viewModel.StartAsync();
 
         Assert.All(viewModel.Stages, stage => Assert.Equal(HealthCheckOutcome.Done, stage.Outcome));
-        Assert.Equal("Check complete", viewModel.TitleText);
+        Assert.Equal("Your PC is in good shape", viewModel.TitleText);
         Assert.False(viewModel.IsIncomplete);
         Assert.True(viewModel.HasFinished);
         Assert.False(viewModel.IsRunning);
@@ -113,7 +113,7 @@ public sealed class HealthCheckViewModelTests
 
         await viewModel.StartAsync();
 
-        Assert.Equal("Check complete", viewModel.TitleText);
+        Assert.Equal("Your PC is in good shape", viewModel.TitleText);
         Assert.All(viewModel.Stages, stage => Assert.Equal(HealthCheckOutcome.Done, stage.Outcome));
     }
 
@@ -139,7 +139,8 @@ public sealed class HealthCheckViewModelTests
         var settings = new FakeSettings();
         settings.Current.ReduceMotion = true;
 
-        var viewModel = new HealthCheckViewModel(CompletedReportService(), settings, new TestLogger());
+        var viewModel = new HealthCheckViewModel(
+            CompletedReportService(), new FakeHealthScoreService(), settings, new TestLogger());
 
         Assert.True(viewModel.ReduceMotion);
         Assert.All(viewModel.Stages, stage => Assert.False(stage.PulseEnabled));
@@ -161,7 +162,7 @@ public sealed class HealthCheckViewModelTests
         CreateViewModel(new FakeHealthCheckService((_, _) => Task.FromResult(report)));
 
     private static HealthCheckViewModel CreateViewModel(IHealthCheckService service) =>
-        new(service, new FakeSettings(), new TestLogger());
+        new(service, new FakeHealthScoreService(), new FakeSettings(), new TestLogger());
 
     private static IHealthCheckService CompletedReportService() =>
         new FakeHealthCheckService((_, _) => Task.FromResult(CompletedReport()));
@@ -219,6 +220,17 @@ public sealed class HealthCheckViewModelTests
             _run(progress, cancellationToken);
     }
 
+    private sealed class FakeHealthScoreService : IHealthScoreService
+    {
+        public Task<HealthScoreReport> EvaluateAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new HealthScoreReport(
+                IsScored: true,
+                Score: 90,
+                BandWord: "Good",
+                Factors: Array.Empty<HealthFactor>(),
+                Message: "1 of 1 checks answered; no deductions."));
+    }
+
     private sealed class FakeSettings : ISettingsService
     {
         public AppSettings Current { get; } = new();
@@ -227,6 +239,9 @@ public sealed class HealthCheckViewModelTests
 
         public void Save()
         {
+            Saves++;
         }
+
+        public int Saves { get; private set; }
     }
 }

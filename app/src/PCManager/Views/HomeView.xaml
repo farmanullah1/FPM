@@ -284,8 +284,10 @@
                             <TextBlock Text="OS, network, space and apps" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}"
                                        TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="Check now" FontSize="10" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0" />
+                            <TextBlock Text="{Binding LastCheckText}" FontSize="10" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0"
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding LastCheckText}" />
                         </StackPanel>
                     </Grid>
                 </Button>

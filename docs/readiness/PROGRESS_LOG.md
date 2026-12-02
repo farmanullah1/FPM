@@ -1068,6 +1068,21 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-02 — V8-06c1 Health check result, cards, report tab, Home card (§7.1)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Split ruling | §7.1's **Optimize now** opens the *one consolidated review* in the Deep cleanup window, but §19 orders that window (V8-08a) **after** this card. The card table and the session-sizing rule allow a split: c1 ships the result state now; c2 ships selection + Optimize → review after V8-08a | recorded in the checklist and plan; no inert button is shipped |
+| Verdict | `HealthVerdict` follows the score bands (≥85 good shape, ≥70 a few things, ≥50 needs attention), and an incomplete report always wins; header now reads the FPM verdict instead of “Check complete” | UIA: `Your PC is in good shape | The score found no major issue…` with the score 92 |
+| Result cards | seven cards from the measured stages: PC information (`2 drive(s) · 10% free on C:\ · 31.33 GB RAM, 46% in use`), Network (`Network is healthy`), Space (`2.64 GB can be freed`, 12 candidates), Apps (`75 app(s) installed`), Usage traces (`72 usage trace(s) found`), Defaults (Unavailable with its reason), Startup (`170 startup entr(ies) enabled`, 170 of 215) | UIA names every card by title; healthy cards carry the success border, problem numbers the warning colour; no checkbox yet |
+| Report tab | score 92 `Good`, every deduction (`-8 point(s)` drive space, `No deduction` ×3, `Unavailable` boot/thermal), check date, previous check (`Incomplete` from the cancelled shot), “How FPM checks your PC”, redacted Markdown export (built in Core and tested; installed app names never exported) | light and dark captures; the report replaces the cards and the rail moves to Report |
+| Home card | settings record `LastHealthCheckUtc/Title/Status` is written after a run; the Home tile now says `Checked today at 14:25 · Good shape` instead of `Check now` | light and dark Home captures after the same run |
+| Captures | `artifacts/captures/v806c-{light,dark}-{result,result-min,report,home}.png` (940×560, 640×480, Home at the saved shell size) plus `v806c-uia.txt` | eight captures and the UIA dump inspected |
+| Fixes | (1) `HasFinished` only raised itself, so the ring/checklist never collapsed and the result never appeared → it now raises `IsResultVisible`/`IsRunningVisible`; (2) the network card tested `Detail.StartsWith("Normal")` and painted a healthy connection red → it now looks for an explicit `no internet`; (3) card containers announced `HealthResultCard { … }` → `AutomationProperties.Name` is the card title; (4) a failed/limited run wrote nothing to the Home record | all four visible in the captures/UIA |
+| Tests | `HealthCheckResultTests` (verdict bands ×6, incomplete, cards, Markdown, finished VM, cancelled VM) + `HealthCheckViewModelTests` updated for the score service and verdict title | build **0/0**, **606 passed** |
+| Gates | clean rebuild, tests, lint, contrast, IconGen | **0/0**; **606**; lint **357**; contrast OK; **113 icons / 213 geometries** |
+| Not checked | card selection and Optimize → review (V8-06c2); card detail tabs; OS edition/activation (no licensing read, omitted by the spec); non-125 % DPI; the Home tile with the shell visible while the check runs | open rather than assumed |
+
 ## 2026-12-02 — V8-06b Health check window, running state (§7.1)
 
 | Step | Evidence | Result |

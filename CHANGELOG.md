@@ -14,7 +14,14 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   rail with the Summary selected, live stage chips and a seven-row checklist that answers as each stage
   finishes, and a Cancel that always ends in a partial "Check incomplete" report rather than a fake
   result. It opens from the Home health-check tile, the tray and the palette, and reduced motion drops
-  the scanning pulse. The result cards and report tab arrive with V8-06c.
+  the scanning pulse.
+- **Health check result (V8-06c1)**: a finished check now replaces the ring with an FPM-worded verdict
+  ("Your PC is in good shape", "A few things need attention" or "Check incomplete") and two columns
+  of measured result cards — space that can be freed, installed apps, usage traces, startup, network and
+  PC information — with an Unavailable stage keeping its reason instead of showing a zero. The Report tab
+  shows the score with every deduction explained, the check date, the previous check and a redacted
+  Markdown export. The Home health-check card now remembers the last check's date and verdict.
+  Selection and **Optimize now** with the consolidated review arrive with V8-06c2.
 - **Rocket-in-button Boost and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
 - **Feature windows (V8-04)**: one window per surface, opened from the command palette, the tray, or a
   page's new **Pop out** button, with its own remembered size and position, a 140 ms entrance, Esc to
@@ -22,6 +29,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   its window share one view model.
 
 ### Fixed
+- The health result now actually replaces the running ring and checklist when a check finishes; both panels listen for the change instead of only reading it once.
+- A healthy network card is no longer painted as a problem just because its detail line does not begin with “Normal”.
+- Screen readers now hear each result card's title instead of its record's `ToString()`.
 - The health check checklist titles no longer clip to two letters, and the rail's selection and expanded labels render.
 - A finished health stage now shows its answer during the run instead of every row staying on “Scanning…” until the whole run ends.
 - The health check service could not be resolved because the cleanup coordinator's concrete scanner and executor were not registered; both now share one instance with their interfaces.
