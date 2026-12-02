@@ -95,6 +95,10 @@ public sealed class HealthCheckRunner
                     HealthCheckOutcome.Unavailable,
                     "Could not check: " + ex.Message);
             }
+
+            // The window resolves this stage's chip and row the moment it answers instead of
+            // leaving every earlier stage on "Scanning…" until the whole run ends.
+            progress?.Report(results[index]);
         }
 
         bool completed = !cancelled && results.All(stage => stage.IsAnswered);

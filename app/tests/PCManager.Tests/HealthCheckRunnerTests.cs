@@ -85,10 +85,9 @@ public sealed class HealthCheckRunnerTests
     }
 
     [Fact]
-    public async Task Progress_reports_each_stage_before_it_runs()
+    public async Task Progress_announces_each_stage_starting_and_answering()
     {
-        var announced = new List<HealthStage>();
-        var progress = new Progress<HealthCheckStageResult>(stage => announced.Add(stage.Stage));
+        var progress = new RecordingProgress();
 
         var probes = new[]
         {
@@ -98,9 +97,14 @@ public sealed class HealthCheckRunnerTests
 
         HealthCheckReport report = await new HealthCheckRunner(probes).RunAsync(progress);
 
-        Assert.Equal(2, announced.Count);
-        Assert.Equal(HealthStage.PcInformation, announced[0]);
-        Assert.Equal(HealthStage.Network, announced[1]);
+        Assert.Equal(4, progress.Rows.Count);
+        Assert.Equal(HealthStage.PcInformation, progress.Rows[0].Stage);
+        Assert.Equal(HealthCheckOutcome.Running, progress.Rows[0].Outcome);
+        Assert.Equal(HealthStage.PcInformation, progress.Rows[1].Stage);
+        Assert.Equal(HealthCheckOutcome.Done, progress.Rows[1].Outcome);
+        Assert.Equal(HealthStage.Network, progress.Rows[2].Stage);
+        Assert.Equal(HealthCheckOutcome.Running, progress.Rows[2].Outcome);
+        Assert.Equal(HealthCheckOutcome.Done, progress.Rows[3].Outcome);
         Assert.All(report.Stages, stage => Assert.Equal(HealthCheckOutcome.Done, stage.Outcome));
     }
 
@@ -126,6 +130,13 @@ public sealed class HealthCheckRunnerTests
         Assert.DoesNotContain(
             typeof(HealthCheckRunner).GetMethods(),
             method => method.Name.Contains("Delete", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private sealed class RecordingProgress : IProgress<HealthCheckStageResult>
+    {
+        public List<HealthCheckStageResult> Rows { get; } = new();
+
+        public void Report(HealthCheckStageResult value) => Rows.Add(value);
     }
 
     private static HealthCheckProbe Probe(HealthStage stage, Action? onRun = null) =>

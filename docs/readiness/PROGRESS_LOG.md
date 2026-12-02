@@ -1068,6 +1068,22 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-02 — V8-06b Health check window, running state (§7.1)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Surface | `Core/Windows/FeatureSurface` gained `OwnChrome` and per-surface minimums; `FeatureSurfaces.HealthCheck` = landscape 940×560, min 640×480, title `FPM - Health check`; `FeatureWindow` hosts an own-chrome body directly instead of the shared header | the window has its own rail and header, so no title is printed twice |
+| View model | `HealthCheckViewModel` starts the V8-06a runner on open, maps progress onto seven rows, shows the active stage in the subtitle, drives a determinate hairline, and cancels into `Check incomplete`; `CancelIfRunning` on unload | nothing in this view model changes the PC |
+| Running UI | icon rail (eight items, selected pill/wash, label toggle), header with status icon + Cancel, 2 px gold hairline, Level-1 disc (`Icon3D.HealthCheck` 96 on a 124 `App.AccentSoft` circle) with seven fixed chips (connectors built as `StreamGeometry`, no path-string parse), seven-row checklist | matches the §4 running anatomy; chips show Waiting → Scanning… → Normal/Unavailable |
+| Routes | Home health-check tile now opens this window (it opened Protection), tray `Health check`, palette `Open health check window` | §7.1 entry points reachable; hotkey deferred (no hotkey service) |
+| UIA proof | `RAIL=Summary…Report` all present at 48 px pitch; `LABELS-BEFORE=1 LABELS-AFTER=2`; expanded `Report` button 55 → **156 px**; running: `PC information + Network Normal, Space Scanning…, rest Waiting, 2 of 7`; after Cancel: `Check incomplete | Check cancelled after 2 of 7 stages — incomplete. | PC information + Network Normal, Space Stopped, rest Not run` | rail, expansion, live answers and the incomplete report all observed in the running app |
+| Captures | `artifacts/captures/v806b-{light,dark}-running.png`, `…-cancelled.png`, `…-min.png` (940×560 and 640×480 at 125 % DPI), plus `v806b-light-reduced-running.png`; rendered from the live visual tree because the locked desktop makes screen capture return an invalid display handle | all seven inspected: no clipping at default/min size, both themes legible, reduced motion has no pulse |
+| Repairs | (1) checklist titles clipped to `PC…` (label in the 24 px glyph column) → `Grid.Column=1`; (2) rail had no selected/expanded triggers → DataTemplate triggers (pill, wash, gold icon, label); (3) completed stages stayed `Scanning…` until the run ended → runner now reports each answer and the view model ignores late progress after the final report; (4) `Unable to resolve service for type CleanupScanner` → `CleanupScanner`/`CleanupExecutor` registered with both interfaces at one instance (the health window is the first running code path that resolves `IHealthCheckService`, so V8-06a's gap surfaced here) | all four visible in the captures/transcript |
+| Tests | `HealthCheckViewModelTests` (7): row order, completion, unavailable reason, cancel → incomplete, re-run reset, rail selection, reduced motion + cancel-before-run; runner progress test rewritten to expect start **and** answer reports | **595 passed** |
+| Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **595 passed**; lint **357**; contrast OK; **113 icons / 213 geometries** |
+| Rulings | global hotkey `Ctrl+Alt+Shift+H` deferred to V8-21c (no hotkey service exists; tray + palette ship now); the Home *result* card stays with V8-06c (card table), only the existing tile was repointed; V8-06a's runner gained per-stage answer reports because the running state requires it | each recorded where it applies |
+| Not checked | pulse smoothness (a still cannot record motion), non-125 % DPI, the Home tile clicked with the shell visible | open rather than assumed |
+
 ## 2026-12-01 — V8-06a Health check runner (§7.1)
 
 | Step | Evidence | Result |

@@ -1,16 +1,16 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-11-30 (V8-02); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-06b); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
 | Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **527 passed**, 0 failed (2026-11-30) |
-| XAML lint | `tools/lint-xaml.ps1` | 360 literals / 10 files, within baseline (2026-11-30) |
-| Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-11-30) |
-| Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-11-30) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **595 passed**, 0 failed (2026-12-02) |
+| XAML lint | `tools/lint-xaml.ps1` | 357 literals / 10 files, within baseline (2026-12-02) |
+| Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-02) |
+| Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-02) |
 
 ## Toolbar-only footprint (W3)
 
@@ -127,3 +127,20 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | `BoostVisualPolicyTests` (10) + `TempConsentTests` (8) + coordinator/consent additions, **579 total** |
 | Gates | clean rebuild 0/0 · 579 tests · lint 357 · contrast OK · IconGen 113/213 |
 | Not checked | animation smoothness between samples (stills), non-125 % DPI |
+
+## Health check window (V8-06b, measured 2026-12-02)
+
+| Fact | Verified value |
+|---|---|
+| Window | `FeatureWindow` with `OwnChrome` (the shared feature header is not used), landscape 940×560, min 640×480, title `FPM - Health check`; it starts the run in `Loaded` and cancels it in `Unloaded` |
+| Rail | eight icon items (Summary · PC information · Network · Space · Apps · Usage traces · Default settings · Report); selected = accent wash + left pill + gold icon; a stage icon highlights its checklist row; the hamburger expands labels (UIA: the Report button widens **55 → 156 px**, `Summary` text count **1 → 2**) |
+| Header | status icon, `Checking your PC…`, `Checking {stage}…`, outlined Cancel while running, `Check again` once finished, and a 2 px `App.AccentBar` hairline that shows stage progress from the seven known stages |
+| Illustration (Level 1) | one `Icon3D.HealthCheck` 96 DIP on a 124 DIP `App.AccentSoft` disc; seven chips on a fixed 440×196 ellipse through geometry built in code (no culture-parsed path string); no layout animation |
+| Checklist | seven rows (stage · what it reads · status word · glyph); answers fill live as each stage reports (UIA at 2 s: PC information + Network `Normal`, Space `Scanning…`, rest `Waiting`); cancel leaves `Check incomplete`, 2 of 7 answered, Space `Stopped`, rest `Not run` |
+| Reduced motion | with `ReduceMotion=true` the chip keeps its state outline and loses the gold pulse; the view model sets `PulseEnabled=false` on every row |
+| Routes | Home health-check tile (previously opened Protection) opens this window, tray `Health check`, palette `Open health check window`; the global hotkey stays with V8-21c because no hotkey service exists |
+| Captures | `artifacts/captures/v806b-{light,dark}-{running,cancelled}, …-min.png` (rendered from the live visual tree because the locked desktop blocks screen capture; 940×560 at 125 % DPI) and `v806b-light-reduced-running.png`; all inspected |
+| Repairs | (1) checklist titles clipped to `PC…` because the label sat in the 24 px glyph column → `Grid.Column=1`; (2) the rail had no selection or label triggers → DataTemplate triggers added; (3) earlier stages stayed `Scanning…` until the whole run ended → the runner reports each stage's answer, and the view model ignores a late progress report after the final one; (4) V8-06a's coordinator asked for the concrete `CleanupScanner`/`CleanupExecutor` that DI never registered → both registered with their interfaces pointing at the same instances (this window is the first code path that resolved `IHealthCheckService` in the running app) |
+| Tests | `HealthCheckViewModelTests` (7) and the runner progress rewrite, **595 total** |
+| Gates | clean rebuild 0/0 · 595 tests · lint 357 · contrast OK · IconGen 113/213 |
+| Not checked | pulse smoothness (stills cannot record motion), global hotkey, non-125 % DPI, the Home tile clicked with the shell visible |

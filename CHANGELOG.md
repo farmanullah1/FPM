@@ -9,14 +9,22 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 - **Health check runner (V8-06a)**: FPM can now run the seven read-only health stages — PC information,
   network, space, apps, usage traces, default settings and startup — in order, reporting each result
   with its evidence; cancelling yields an explicitly incomplete report and a stage that cannot read its
-  source says Unavailable with the reason. The window that shows it arrives with V8-06b.
- and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
+  source says Unavailable with the reason.
+- **Health check window (V8-06b)**: the seven checks now run in their own landscape window — an icon
+  rail with the Summary selected, live stage chips and a seven-row checklist that answers as each stage
+  finishes, and a Cancel that always ends in a partial "Check incomplete" report rather than a fake
+  result. It opens from the Home health-check tile, the tray and the palette, and reduced motion drops
+  the scanning pulse. The result cards and report tab arrive with V8-06c.
+- **Rocket-in-button Boost and temp-file consent (V8-05)**: Boost is now one control whose fill, flying rocket, `✓ Boosted`, shake and cancel all stay inside the button, on Home and in the floating toolbar, honouring reduced motion. The first Boost asks once whether it may release Safe-tier files from your own temp folder; “Don't ask again” remembers the answer (`SafeOnly`/`Never`) and a Settings card makes it reversible.
 - **Feature windows (V8-04)**: one window per surface, opened from the command palette, the tray, or a
   page's new **Pop out** button, with its own remembered size and position, a 140 ms entrance, Esc to
   close and taskbar progress. Health score and Growth watch are the first two surfaces; the page and
   its window share one view model.
 
 ### Fixed
+- The health check checklist titles no longer clip to two letters, and the rail's selection and expanded labels render.
+- A finished health stage now shows its answer during the run instead of every row staying on “Scanning…” until the whole run ends.
+- The health check service could not be resolved because the cleanup coordinator's concrete scanner and executor were not registered; both now share one instance with their interfaces.
 - Boost no longer says “Boost complete.” after a cancelled or failed run, its result state no longer looks disabled, and an in-flight run is cancelled by pressing the button again rather than a separate pill.
 - The Boost label stays readable at 360 px and in the floating toolbar (compact labels and scaled text instead of clipping), and the busy rocket no longer covers the label.
 - Command-palette rows now expose their title to UI Automation instead of the record's type name.

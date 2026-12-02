@@ -18,15 +18,14 @@ public sealed record FeatureSurface(
     string Title,
     string Subtitle,
     string IconKey,
-    FeaturePreset Preset)
+    FeaturePreset Preset,
+    bool OwnChrome = false,
+    double MinWidth = 420,
+    double MinHeight = 400)
 {
     public double Width => Preset == FeaturePreset.Portrait ? 560 : 940;
 
     public double Height => Preset == FeaturePreset.Portrait ? 760 : 560;
-
-    public double MinWidth => 420;
-
-    public double MinHeight => 400;
 
     /// <summary>SH-05: feature windows read "FPM - {Feature}".</summary>
     public string WindowTitle => $"FPM - {Title}";
@@ -35,12 +34,24 @@ public sealed record FeatureSurface(
 /// <summary>The feature windows FPM ships today. Adding one here is the only registration needed.</summary>
 public static class FeatureSurfaces
 {
+    public const string HealthCheck = "health-check";
+
     public const string HealthScore = "health-score";
 
     public const string GrowthWatch = "growth-watch";
 
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
+        // §7.1: landscape, its own rail and header, so the shared feature header is not used.
+        new FeatureSurface(
+            HealthCheck,
+            "Health check",
+            "Seven read-only checks across this PC",
+            "HealthCheck",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 640,
+            MinHeight: 480),
         new FeatureSurface(
             HealthScore,
             "Health score",

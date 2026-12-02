@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
 using PCManager.Cli;
 using PCManager.Core;
@@ -39,6 +41,9 @@ public partial class App : Application
     private System.Windows.Forms.NotifyIcon? _tray;
     private System.Windows.Forms.ContextMenuStrip? _trayMenu;
     private bool _traySmoke;
+    private bool _healthSmoke;
+    private string? _healthShotDirectory;
+    private string _healthShotTheme = "light";
     private bool _toolbarOnly;
     private bool _isExiting;
 
@@ -56,6 +61,22 @@ public partial class App : Application
         // Dev diagnostic: prove the tray menu routes without driving the user's mouse.
         _traySmoke = devInstance.IsDev && e.Args.Any(argument =>
             string.Equals(argument, "--tray-smoke", StringComparison.OrdinalIgnoreCase));
+
+        // Dev diagnostic: open the health check window directly so its running and cancelled
+        // states can be captured without driving the owner's mouse.
+        _healthSmoke = devInstance.IsDev && e.Args.Any(argument =>
+            string.Equals(argument, "--health-smoke", StringComparison.OrdinalIgnoreCase));
+
+        // Dev diagnostic: render the live window to PNG offscreen, which also works while the
+        // desktop is locked and hardware screen capture cannot read the display.
+        _healthShotTheme = devInstance.ThemeOverride?.ToString().ToLowerInvariant() ?? "light";
+        for (int index = 0; index + 1 < e.Args.Length; index++)
+        {
+            if (devInstance.IsDev && string.Equals(e.Args[index], "--health-shot", StringComparison.OrdinalIgnoreCase))
+            {
+                _healthShotDirectory = e.Args[index + 1];
+            }
+        }
 
         if (e.Args.Any(argument =>
                 string.Equals(argument, "--exit", StringComparison.OrdinalIgnoreCase)))
@@ -122,7 +143,8 @@ public partial class App : Application
             sp.GetRequiredService<ISettingsService>(),
             sp.GetRequiredService<IAppLogger>(),
             () => sp.GetRequiredService<HomeViewModel>(),
-            () => sp.GetRequiredService<StorageViewModel>()));
+            () => sp.GetRequiredService<StorageViewModel>(),
+            () => sp.GetRequiredService<HealthCheckViewModel>()));
 
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
@@ -138,6 +160,9 @@ public partial class App : Application
         // Navigation is a broker so pages never reference the shell.
         collection.AddSingleton<NavigationService>();
         collection.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
+
+        // §7.1: transient, because a new window runs its own check from the start.
+        collection.AddTransient<HealthCheckViewModel>();
 
         // Page view models.
         collection.AddSingleton<HealthScoreViewModel>();
@@ -302,6 +327,8 @@ public partial class App : Application
             menu.Items.Add("Open FPM", IconRasterizer.ToBitmap("Logo", 16), (_, _) => RequestShow());
 
             // §7.6: the tray opens the feature windows whether or not the main window is showing.
+            menu.Items.Add("Health check", IconRasterizer.ToBitmap("HealthCheck", 16),
+                (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthCheck));
             menu.Items.Add("Health score", IconRasterizer.ToBitmap("HealthCheck", 16),
                 (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthScore));
             menu.Items.Add("Growth watch", IconRasterizer.ToBitmap("Storage", 16),
@@ -327,6 +354,137 @@ public partial class App : Application
         {
             _services?.GetService<IAppLogger>()?.Error("Tray icon creation failed.", ex);
         }
+    }
+
+    /// <summary>
+    /// Dev-only smoke check for §7.1: hides the shell and opens the health check window, so the
+    /// running, cancelled and completed states can be observed on their real surface.
+    /// </summary>
+    private void RunHealthSmoke()
+    {
+        try
+        {
+            MainWindow?.Hide();
+            FeatureWindows.Show(FeatureSurfaces.HealthCheck);
+            _services?.GetService<IAppLogger>()?.Info("Health smoke: shell hidden; health check opened.");
+
+            if (_healthShotDirectory is not null)
+            {
+                _ = CaptureHealthStatesAsync(_healthShotDirectory);
+            }
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Health smoke failed.", ex);
+        }
+    }
+
+    /// <summary>
+    /// Dev-only §7.1 evidence: renders the live view at running, cancelled and minimum size. The
+    /// render comes from the arranged visual tree, so it does not depend on desktop composition.
+    /// </summary>
+    private async Task CaptureHealthStatesAsync(string directory)
+    {
+        try
+        {
+            Directory.CreateDirectory(directory);
+            await Task.Delay(1200);
+
+            FeatureWindow? window = Windows.OfType<FeatureWindow>()
+                .FirstOrDefault(candidate => candidate.Surface.Key == FeatureSurfaces.HealthCheck);
+            HealthCheckView? view = window is null ? null : FindChild<HealthCheckView>(window);
+
+            if (window is null || view is null)
+            {
+                _services?.GetService<IAppLogger>()?.Info("Health shot: window or view not found.");
+                return;
+            }
+
+            // The saved placement may have been left at the minimum size by an earlier run;
+            // the card's default is 940x560, so capture the primary state at that size.
+            window.Width = 940;
+            window.Height = 560;
+            await Task.Delay(350);
+
+            SaveVisual(view, Path.Combine(directory, $"v806b-{_healthShotTheme}-running.png"));
+            _services?.GetService<IAppLogger>()?.Info(
+                $"Health shot: running {view.ActualWidth}x{view.ActualHeight} in {directory}.");
+
+            if (view.DataContext is HealthCheckViewModel viewModel)
+            {
+                viewModel.Cancel();
+
+                // Space cleanup can take a moment to stop; capture only once the partial report
+                // has actually been applied, so the shot shows Incomplete and not Stopping.
+                for (int wait = 0; wait < 40 && !viewModel.HasFinished; wait++)
+                {
+                    await Task.Delay(150);
+                }
+            }
+
+            await Task.Delay(350);
+            SaveVisual(view, Path.Combine(directory, $"v806b-{_healthShotTheme}-cancelled.png"));
+
+            window.Width = 640;
+            window.Height = 480;
+            await Task.Delay(450);
+            SaveVisual(view, Path.Combine(directory, $"v806b-{_healthShotTheme}-min.png"));
+
+            _services?.GetService<IAppLogger>()?.Info("Health shot: three states rendered.");
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Health shot failed.", ex);
+        }
+    }
+
+    private static void SaveVisual(FrameworkElement element, string path)
+    {
+        element.UpdateLayout();
+
+        if (element.ActualWidth <= 0 || element.ActualHeight <= 0)
+        {
+            return;
+        }
+
+
+        DpiScale dpi = VisualTreeHelper.GetDpi(element);
+        var bitmap = new RenderTargetBitmap(
+            (int)Math.Ceiling(element.ActualWidth * dpi.DpiScaleX),
+            (int)Math.Ceiling(element.ActualHeight * dpi.DpiScaleY),
+            96 * dpi.DpiScaleX,
+            96 * dpi.DpiScaleY,
+            PixelFormats.Pbgra32);
+
+        bitmap.Render(element);
+
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+
+        using FileStream stream = File.Create(path);
+        encoder.Save(stream);
+    }
+
+    private static T? FindChild<T>(DependencyObject parent)
+        where T : DependencyObject
+    {
+        for (int index = 0; index < VisualTreeHelper.GetChildrenCount(parent); index++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+
+            if (child is T match)
+            {
+                return match;
+            }
+
+            T? nested = FindChild<T>(child);
+            if (nested is not null)
+            {
+                return nested;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>

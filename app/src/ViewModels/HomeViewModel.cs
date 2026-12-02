@@ -111,6 +111,8 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         CleanEverythingCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
         OpenProtectionCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Protection));
         OpenProcessesCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
+        OpenHealthCheckCommand = new RelayCommand(
+            () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.HealthCheck));
         OpenCleanupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
         OpenStartupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
         OpenTipLinkCommand = new RelayCommand(OpenTipLink);
@@ -157,6 +159,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     public AsyncRelayCommand CaptureCommand { get; }
     public RelayCommand CleanEverythingCommand { get; }
     public RelayCommand OpenProtectionCommand { get; }
+
+    /// <summary>§7.1: the Home health check tile opens the running window.</summary>
+    public RelayCommand OpenHealthCheckCommand { get; }
     public RelayCommand OpenProcessesCommand { get; }
     public RelayCommand OpenCleanupCommand { get; }
     public RelayCommand OpenStartupCommand { get; }

@@ -64,6 +64,44 @@ public sealed class FeatureWindowTests
     }
 
     [Fact]
+    public void Health_check_is_a_940x560_landscape_window_with_its_own_chrome()
+    {
+        FeatureSurface healthCheck = FeatureSurfaces.Find(FeatureSurfaces.HealthCheck)!;
+
+        Assert.Equal(FeaturePreset.Landscape, healthCheck.Preset);
+        Assert.Equal(940, healthCheck.Width);
+        Assert.Equal(560, healthCheck.Height);
+        Assert.Equal(640, healthCheck.MinWidth);
+        Assert.Equal(480, healthCheck.MinHeight);
+        Assert.True(healthCheck.OwnChrome);
+        Assert.False(Surface.OwnChrome);
+        Assert.Equal("FPM - Health check", healthCheck.WindowTitle);
+    }
+
+    [Fact]
+    public void Health_check_keeps_its_own_minimum_when_geometry_is_restored()
+    {
+        FeatureSurface healthCheck = FeatureSurfaces.Find(FeatureSurfaces.HealthCheck)!;
+        var saved = new Dictionary<string, WindowBounds>
+        {
+            [WindowBoundsTable.Key(@"\\.\DISPLAY1", 96)] = new()
+            {
+                Left = 0,
+                Top = 0,
+                Width = 200,
+                Height = 120,
+            },
+        };
+
+        WindowBounds bounds = FeatureWindowPlacement.Resolve(
+            saved, healthCheck, @"\\.\DISPLAY1", 96, 0, 0, 1920, 1040);
+
+        Assert.Equal(640, bounds.Width);
+        Assert.Equal(480, bounds.Height);
+        Assert.True(bounds.Left >= 0 && bounds.Top >= 0);
+    }
+
+    [Fact]
     public void First_open_is_centred_in_the_work_area_with_the_preset_size()
     {
         WindowBounds bounds = FeatureWindowPlacement.Resolve(

@@ -262,10 +262,10 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Health check -->
+                <!-- §7.1: Home → Health check opens the running window. -->
                 <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource ActionCard}"
-                        Margin="0,0,4,4" MinHeight="76" Command="{Binding OpenProtectionCommand}"
-                        ToolTip="Open Protection: Defender, updates and firewall">
+                        Margin="0,0,4,4" MinHeight="76" Command="{Binding OpenHealthCheckCommand}"
+                        ToolTip="Run the seven read-only checks on this PC">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -281,10 +281,10 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Grid.Row="2" Margin="0,6,0,0">
-                            <TextBlock Text="Protection &amp; updates" FontSize="9"
+                            <TextBlock Text="OS, network, space and apps" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}"
                                        TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="Check status" FontSize="10" FontWeight="SemiBold"
+                            <TextBlock Text="Check now" FontSize="10" FontWeight="SemiBold"
                                        Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0" />
                         </StackPanel>
                     </Grid>

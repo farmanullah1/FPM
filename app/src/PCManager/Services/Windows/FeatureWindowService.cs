@@ -19,17 +19,20 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly IAppLogger _logger;
     private readonly Func<HomeViewModel> _home;
     private readonly Func<StorageViewModel> _storage;
+    private readonly Func<HealthCheckViewModel> _healthCheck;
 
     public FeatureWindowService(
         ISettingsService settings,
         IAppLogger logger,
         Func<HomeViewModel> home,
-        Func<StorageViewModel> storage)
+        Func<StorageViewModel> storage,
+        Func<HealthCheckViewModel> healthCheck)
     {
         _settings = settings;
         _logger = logger;
         _home = home;
         _storage = storage;
+        _healthCheck = healthCheck;
     }
 
     public int OpenCount => _registry.Count;
@@ -83,6 +86,12 @@ public sealed class FeatureWindowService : IFeatureWindowService
 
     private FrameworkElement CreateBody(string key)
     {
+        // §7.1: a fresh run per window; closing and reopening starts over.
+        if (string.Equals(key, FeatureSurfaces.HealthCheck, StringComparison.Ordinal))
+        {
+            return new HealthCheckView { DataContext = _healthCheck() };
+        }
+
         // The window hosts the same view and view-model instance the page shows (§7.6).
         if (string.Equals(key, FeatureSurfaces.HealthScore, StringComparison.Ordinal))
         {

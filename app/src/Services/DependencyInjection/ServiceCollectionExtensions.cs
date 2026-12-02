@@ -71,10 +71,14 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IWhitelistService, WhitelistService>();
         services.AddSingleton<ISafetyGuard, SafetyGuard>();
         services.AddSingleton<ICleanupRuleCatalog, CleanupRuleCatalog>();
-        services.AddSingleton<ICleanupScanner, CleanupScanner>();
+        // The coordinator takes the concrete scanner and executor so one instance serves both the
+        // scan and the execution that reads its manifest; the interfaces point at the same ones.
+        services.AddSingleton<CleanupScanner>();
+        services.AddSingleton<ICleanupScanner>(sp => sp.GetRequiredService<CleanupScanner>());
         services.AddSingleton<ICleanupCommandParser, CleanupCommandParser>();
         services.AddSingleton<IQuarantineService, QuarantineService>();
-        services.AddSingleton<ICleanupExecutor, CleanupExecutor>();
+        services.AddSingleton<CleanupExecutor>();
+        services.AddSingleton<ICleanupExecutor>(sp => sp.GetRequiredService<CleanupExecutor>());
         services.AddSingleton<ICleanupLog, CleanupLog>();
         services.AddSingleton<ICleanupHistoryService, CleanupHistoryService>();
         services.AddSingleton<ICleanupReportExporter, CleanupReportExporter>();

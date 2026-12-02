@@ -31,8 +31,11 @@ public partial class FeatureWindow : FpmWindow
         MinHeight = surface.MinHeight;
         TaskbarItemInfo = _taskbar;
 
-        // The body belongs to the page's view model; the window only frames it.
-        BodyHost.Content = new FeatureWindowHost { Surface = surface, Body = body };
+        // The body belongs to the page's view model; the window only frames it. Surfaces with
+        // their own rail and header (the health check window) are hosted directly.
+        BodyHost.Content = surface.OwnChrome
+            ? body
+            : new FeatureWindowHost { Surface = surface, Body = body };
 
         Loaded += OnLoaded;
         PreviewKeyDown += OnPreviewKeyDown;
