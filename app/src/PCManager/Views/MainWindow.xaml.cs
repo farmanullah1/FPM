@@ -264,6 +264,7 @@ public partial class MainWindow : FpmWindow
         {
             HomeViewModel => new HomeView(),
             MemoryViewModel => new MemoryView(),
+            ProcessViewModel => new ProcessView(),
             ProtectionViewModel => new ProtectionView(),
             StorageViewModel => new StorageView(),
             AppsViewModel => new AppsView(),

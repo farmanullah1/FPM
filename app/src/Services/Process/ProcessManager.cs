@@ -65,12 +65,16 @@ public sealed class ProcessManager : IProcessManager
                 }
                 catch (Exception) { }
 
+                bool hasWindow = false;
+                try { hasWindow = process.MainWindowHandle != IntPtr.Zero; } catch { /* no window */ }
+
                 results.Add(new ProcessInfo
                 {
                     ProcessId = pid,
                     Name = name,
                     CpuPercent = Math.Round(cpu, 1),
                     MemoryBytes = memory,
+                    HasMainWindow = hasWindow,
                     // Our own process and Microsoft PC Manager are flagged as system so the
                     // Apps page never offers an End button for them.
                     IsSystem = sessionId == 0 || ProtectedNames.Contains(name) || AppInfo.IsProtectedProcessName(name)
@@ -101,30 +105,58 @@ public sealed class ProcessManager : IProcessManager
             .ToList();
     }
 
+    /// <summary>
+    /// §7.4 first step: asks the app to close, never terminates it. The wait is bounded so the page
+    /// stays responsive; a false result means the caller may ask once more before an End task.
+    /// </summary>
+    public OperationResult RequestClose(int processId, TimeSpan wait)
+    {
+        try
+        {
+            using Process process = Process.GetProcessById(processId);
+
+            if (Refuse(process, out OperationResult refusal))
+            {
+                return refusal;
+            }
+
+            string name = process.ProcessName;
+
+            if (process.HasExited)
+            {
+                return OperationResult.Ok($"{name} is no longer running.");
+            }
+
+            if (!process.CloseMainWindow())
+            {
+                return OperationResult.Fail($"{name} has no window to close.");
+            }
+
+            lock (_gate) { _samples.Remove(processId); }
+
+            return process.WaitForExit((int)Math.Clamp(wait.TotalMilliseconds, 250, 30_000))
+                ? OperationResult.Ok($"{name} closed itself.")
+                : OperationResult.Fail($"{name} is still running after the close request.");
+        }
+        catch (ArgumentException)
+        {
+            return OperationResult.Fail($"Process {processId} is no longer running.");
+        }
+        catch (Exception ex)
+        {
+            return OperationResult.Fail(ex.Message);
+        }
+    }
+
     public OperationResult EndProcess(int processId)
     {
         try
         {
             using Process process = Process.GetProcessById(processId);
 
-            if (process.Id <= 4 || ProtectedNames.Contains(process.ProcessName))
+            if (Refuse(process, out OperationResult refusal))
             {
-                return OperationResult.Fail($"{process.ProcessName} is a critical system process and cannot be ended.");
-            }
-
-            if (process.Id == Environment.ProcessId)
-            {
-                return OperationResult.Fail($"{AppInfo.ProductName} cannot end its own process.");
-            }
-
-            if (AppInfo.IsProtectedProcessName(process.ProcessName))
-            {
-                return OperationResult.Fail($"{process.ProcessName} is protected. Microsoft PC Manager and {AppInfo.ProductName} are never terminated from here.");
-            }
-
-            if (process.SessionId == 0)
-            {
-                return OperationResult.Fail("This process runs in session 0 (services) and cannot be ended from here.");
+                return refusal;
             }
 
             string name = process.ProcessName;
@@ -144,5 +176,36 @@ public sealed class ProcessManager : IProcessManager
         {
             return OperationResult.Fail(ex.Message);
         }
+    }
+
+    /// <summary>The one refusal list both End steps share; unchanged from the protected-list rules.</summary>
+    private static bool Refuse(Process process, out OperationResult refusal)
+    {
+        if (process.Id <= 4 || ProtectedNames.Contains(process.ProcessName))
+        {
+            refusal = OperationResult.Fail($"{process.ProcessName} is a critical system process and cannot be ended.");
+            return true;
+        }
+
+        if (process.Id == Environment.ProcessId)
+        {
+            refusal = OperationResult.Fail($"{AppInfo.ProductName} cannot end its own process.");
+            return true;
+        }
+
+        if (AppInfo.IsProtectedProcessName(process.ProcessName))
+        {
+            refusal = OperationResult.Fail($"{process.ProcessName} is protected. Microsoft PC Manager and {AppInfo.ProductName} are never terminated from here.");
+            return true;
+        }
+
+        if (process.SessionId == 0)
+        {
+            refusal = OperationResult.Fail("This process runs in session 0 (services) and cannot be ended from here.");
+            return true;
+        }
+
+        refusal = OperationResult.Ok(string.Empty);
+        return false;
     }
 }

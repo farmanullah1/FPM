@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Process page (V8-07)**: running processes now live on their own page with **Apps · Background · Memory** tabs.
+  The Apps tab follows the reference layout — the heaviest eight under "End these apps if needed", then "All apps" —
+  with each row's name, PID, memory usage, CPU chip and outlined **End**; search and sort stay. **End asks the app to
+  close first** and only offers a second, explicit **End task** after it is still running. The Background tab lists
+  non-system processes without a window, and the Memory tab hosts the existing Memory page, which remains reachable
+  from the palette and the Home card (those routes select the tab). The page pops out into its own window and keeps a
+  back arrow to Home.
 - **Health check Optimize now (V8-06c2)**: actionable result cards now carry a checkbox — only the Space card,
   because it is the only one backed by cleanup rows in this build — and start ticked. The header's primary button
   reads `Optimize now · {n} · {size}` and is disabled with the plain label at zero. Pressing it opens the Deep

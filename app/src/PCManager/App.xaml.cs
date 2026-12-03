@@ -44,6 +44,7 @@ public partial class App : Application
     private bool _healthSmoke;
     private string? _healthShotDirectory;
     private string? _cleanupShotDirectory;
+    private string? _processShotDirectory;
     private bool _cleanupSmoke;
     private string _healthShotTheme = "light";
     private bool _toolbarOnly;
@@ -86,6 +87,11 @@ public partial class App : Application
             if (devInstance.IsDev && string.Equals(e.Args[index], "--cleanup-shots", StringComparison.OrdinalIgnoreCase))
             {
                 _cleanupShotDirectory = e.Args[index + 1];
+            }
+
+            if (devInstance.IsDev && string.Equals(e.Args[index], "--process-shots", StringComparison.OrdinalIgnoreCase))
+            {
+                _processShotDirectory = e.Args[index + 1];
             }
         }
 
@@ -156,7 +162,8 @@ public partial class App : Application
             () => sp.GetRequiredService<HomeViewModel>(),
             () => sp.GetRequiredService<StorageViewModel>(),
             () => sp.GetRequiredService<HealthCheckViewModel>(),
-            () => sp.GetRequiredService<DeepCleanupViewModel>()));
+            () => sp.GetRequiredService<DeepCleanupViewModel>(),
+            () => sp.GetRequiredService<ProcessViewModel>()));
 
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
@@ -191,6 +198,7 @@ public partial class App : Application
         collection.AddSingleton<AppsViewModel>();
         collection.AddSingleton<ToolboxViewModel>();
         collection.AddSingleton<MemoryViewModel>();
+        collection.AddSingleton<ProcessViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
         collection.AddSingleton<SettingsViewModel>();
 
@@ -562,6 +570,78 @@ public partial class App : Application
 
         using FileStream stream = File.Create(path);
         encoder.Save(stream);
+    }
+
+    /// <summary>Dev-only §7.4 evidence: opens the Process page without driving the owner's mouse.</summary>
+    private void RunProcessShots()
+    {
+        try
+        {
+            if (_services?.GetService<MainViewModel>() is not { } shell
+                || _processShotDirectory is null)
+            {
+                return;
+            }
+
+            MainWindow?.Show();
+            NavigationItem? page = shell.Pages.FirstOrDefault(item => item.Key == PageKeys.Process);
+
+            if (page is not null)
+            {
+                shell.NavigateToPageCommand.Execute(page);
+            }
+
+            _ = CaptureProcessStatesAsync(_processShotDirectory);
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Process shot failed to open.", ex);
+        }
+    }
+
+    /// <summary>Renders the Apps, Background and Memory tabs from the live tree at two widths.</summary>
+    private async Task CaptureProcessStatesAsync(string directory)
+    {
+        try
+        {
+            Directory.CreateDirectory(directory);
+            await Task.Delay(1200);
+
+            if (MainWindow is not { } window
+                || window.DataContext is not MainViewModel
+                || _services?.GetService<ProcessViewModel>() is not { } process)
+            {
+                _services?.GetService<IAppLogger>()?.Info("Process shot: window or view model not found.");
+                return;
+            }
+
+            // A saved maximized state would ignore Width/Height; the shots need both widths.
+            window.WindowState = WindowState.Normal;
+            window.Width = 1280;
+            window.Height = 800;
+            await Task.Delay(500);
+            SaveVisual(window, Path.Combine(directory, $"v807-{_healthShotTheme}-apps.png"));
+
+            process.SelectTabCommand.Execute(ProcessViewModel.BackgroundTab);
+            await Task.Delay(400);
+            SaveVisual(window, Path.Combine(directory, $"v807-{_healthShotTheme}-background.png"));
+
+            process.ShowMemoryTab();
+            await Task.Delay(900);
+            SaveVisual(window, Path.Combine(directory, $"v807-{_healthShotTheme}-memory.png"));
+
+            process.SelectTabCommand.Execute(ProcessViewModel.AppsTab);
+            window.Width = 640;
+            window.Height = 680;
+            await Task.Delay(500);
+            SaveVisual(window, Path.Combine(directory, $"v807-{_healthShotTheme}-apps-640.png"));
+
+            _services?.GetService<IAppLogger>()?.Info("Process shot: apps, background, memory and 640 px rendered.");
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Process shot failed.", ex);
+        }
     }
 
     /// <summary>Dev-only §7.3 evidence: opens the Deep cleanup window without driving the owner's mouse.</summary>

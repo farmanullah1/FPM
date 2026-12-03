@@ -24,6 +24,12 @@ public sealed class ProcessService : IProcessService
     public Task<OperationResult> EndProcessAsync(int processId, CancellationToken cancellationToken = default)
         => Task.Run(() => _processManager.EndProcess(processId), cancellationToken);
 
+    public Task<OperationResult> RequestCloseAsync(
+        int processId,
+        TimeSpan wait,
+        CancellationToken cancellationToken = default)
+        => Task.Run(() => _processManager.RequestClose(processId, wait), cancellationToken);
+
     public Task<IReadOnlyList<StartupApp>> GetStartupAppsAsync(CancellationToken cancellationToken = default)
         => Task.Run(_startupManager.GetStartupApps, cancellationToken);
 

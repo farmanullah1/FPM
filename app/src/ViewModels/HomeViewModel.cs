@@ -112,7 +112,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         CleanEverythingCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         OpenProtectionCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Protection));
-        OpenProcessesCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
+        OpenProcessesCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Process));
         OpenHealthCheckCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.HealthCheck));
         OpenCleanupCommand = new RelayCommand(

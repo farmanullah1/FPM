@@ -7,4 +7,7 @@ public interface IProcessManager
 {
     IReadOnlyList<ProcessInfo> GetProcesses();
     OperationResult EndProcess(int processId);
+
+    /// <summary>§7.4 graceful step: asks the window to close and waits; never terminates.</summary>
+    OperationResult RequestClose(int processId, TimeSpan wait);
 }

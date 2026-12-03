@@ -10,6 +10,9 @@ public static class PageKeys
     public const string Toolbox = "toolbox";
     public const string Settings = "settings";
     public const string Memory = "memory";
+
+    /// <summary>§7.4: the in-app Process page; the Memory key redirects to its Memory tab.</summary>
+    public const string Process = "process";
     public const string Debloat = "debloat";
 }
 

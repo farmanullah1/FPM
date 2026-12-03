@@ -1,6 +1,6 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-03 (V8-06c2); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-03 (V8-07); runtime sections keep their measured dates.
 
 ## Build
 
@@ -191,3 +191,19 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | `HealthOptimizeTests`: only the actionable card, ticked default and word, Safe/Caution selection, button label, Optimize handoff request, handoff ticks and executes nothing before Confirm | **622 passed** |
 | Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **622** · **357** · OK · **113/213** |
 | Not checked | a full click-through of the handoff window (captures render the live visual tree but do not press Confirm); non-125 % DPI; the Apps/Startup destinations |
+
+## Process page (V8-07, measured 2026-12-03)
+
+| Fact | Verified value |
+|---|---|
+| Surface | in-app page `PageKeys.Process`, rail label **Process** (the old Memory key redirects to its Memory tab), breadcrumb `Home › Process`, back arrow and Pop out; the Pop-out (`FeatureSurfaces.Process`, landscape, own chrome) shares the page's view model and hides its own Pop-out button |
+| Tabs | `Apps · Background · Memory`; each button is named for UIA. The Memory tab hosts the existing `MemoryView`/`MemoryViewModel` unchanged |
+| Apps tab | heaviest eight under “End these apps if needed”, then “All apps”; rows read name, `PID n · Memory usage: x`, CPU chip and outlined **End**; search and sort (Memory/CPU/Name) filter both tabs; summary `5 apps · 314.93 MB in use` |
+| Background tab | measured non-system processes without a main window, each with its own End; same two-step rule |
+| End safety | `IProcessManager.RequestClose` asks the window to close and waits 5 s, never terminates; a refusal (critical, session 0, FPM/PC Manager, own process) never reaches the confirm; only `EndProcessAsync` kills, and only after the explicit **End task** |
+| Empty/partial states | first CPU sample reports `0.0%` (documented delta behaviour); an unreadable list says so in the summary and logs the error |
+| Captures | `artifacts/captures/v807-{light,dark}-{apps,background,memory}.png` at 1280×800 and `v807-{light,dark}-apps-640.png`; all inspected. The first attempt exposed the maximized window ignoring Width (fixed by resetting `WindowState`), and rows of same-name processes were indistinguishable (fixed by adding the PID to the row) |
+| Tests | `ProcessPageTests` (8): split by window/system, suggested eight in order, search/sort, footprint text, ignored close → one confirm then End, graceful close → no confirm, keep running, Memory tab route | **630 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **630** · **352** · OK · **113/213** |
+| Not checked | a live End against a real app; the Pop-out window rendered; the 360 px layout (rail goes compact, not captured); keyboard-only traversal; non-125 % DPI |
+| Deviation | the tray does not open the page yet (needs a shell navigation hook from the tray); the Home Process card keeps its measured “{n} apps” wording instead of “In progress · {n} apps” |

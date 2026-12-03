@@ -1068,6 +1068,22 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-03 — V8-07 Process page with Apps · Background · Memory tabs (§7.4, M4, O10)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Page and routes | new `PageKeys.Process` + `ProcessViewModel`/`ProcessView`; the rail item, the Home Process card, the palette (“Navigate to Process”, “Open Process window”, Ctrl+2) and Pop out all reach it. `PageKeys.Memory` redirects to the Memory tab, and a session that ended on Memory reopens Process | no route was removed (L11) |
+| Tabs | Apps · Background · Memory; the Memory tab hosts the existing `MemoryView`/`MemoryViewModel` rather than a copy | one Memory surface, reachable from the palette and the Home Memory card |
+| Apps tab | heaviest eight under “End these apps if needed”, then “All apps”; row = name, `PID n · Memory usage: x`, CPU chip, outlined End; search and sort kept; summary `5 apps · 314.93 MB in use` | measured rows only; same-name processes are told apart by PID |
+| Background tab | `ProcessList.Background`: non-system processes without a main window | the split is unit-tested, not guessed |
+| End safety | `IProcessManager.RequestClose` closes the main window and waits 5 s without terminating; refusals (critical, session 0, protected, own process) return before it; a still-running app sets `NeedsEndTaskConfirm` and only the explicit **End task** calls `EndProcessAsync`; **Keep running** clears it | graceful → confirm → End task, with the protected list unchanged |
+| Repairs | the maximized saved window ignored the shot's Width (reset `WindowState` before sizing); duplicate process names were indistinguishable (PID added to the row) | both visible in the captures |
+| Captures | `v807-{light,dark}-{apps,background,memory}.png` at 1280×800 and `v807-{light,dark}-apps-640.png`; all inspected | dark/light and both widths read correctly |
+| Tests | `ProcessPageTests` (8): split, suggested eight, search/sort, footprint, ignored close → confirm → End, graceful close, keep running, Memory route | **630 passed** |
+| Gates | build · tests · lint · contrast · IconGen | **0/0** · **630** · **352** · OK · **113/213** |
+| Not checked | a live End against a real app (the two-step path is unit-tested only); the Pop-out window rendered; 360 px; keyboard-only traversal; non-125 % DPI | open rather than assumed |
+| Deviation | the tray does not open the page (needs a shell navigation hook); the Home card keeps its measured “{n} apps” wording instead of “In progress · {n} apps” | recorded in CHECKLIST/BUILD_STATUS |
+
 ## 2026-12-03 — V8-06c2 Health check Optimize now → consolidated review (§7.1, L15)
 
 | Step | Evidence | Result |

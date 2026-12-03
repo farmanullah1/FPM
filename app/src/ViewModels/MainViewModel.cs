@@ -23,6 +23,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly StorageViewModel _storage;
     private readonly AppsViewModel _apps;
     private readonly MemoryViewModel _memory;
+    private readonly ProcessViewModel _process;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -34,6 +35,7 @@ public sealed partial class MainViewModel : ObservableObject
         AppsViewModel apps,
         ToolboxViewModel toolbox,
         MemoryViewModel memory,
+        ProcessViewModel process,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -46,6 +48,7 @@ public sealed partial class MainViewModel : ObservableObject
         _storage = storage;
         _apps = apps;
         _memory = memory;
+        _process = process;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -53,7 +56,9 @@ public sealed partial class MainViewModel : ObservableObject
         Pages = new ObservableCollection<NavigationItem>
         {
             new(PageKeys.Home, "Home", "Boost and health", "Home", home),
-            new(PageKeys.Memory, "Memory", "RAM and process relief", "Memory", memory),
+            // §7.4/M4: one Process page owns the Apps, Background and Memory tabs; the old Memory
+            // key still resolves there (L11) instead of disappearing.
+            new(PageKeys.Process, "Process", "Apps, background and memory", "ProcessList", process),
             new(PageKeys.Protection, "Protection", "Security and updates", "Protection", protection),
             new(PageKeys.Storage, "Storage", "Cleanup and disks", "Storage", storage),
             new(PageKeys.Apps, "Apps", "Processes and startup", "Apps", apps),
@@ -84,6 +89,12 @@ public sealed partial class MainViewModel : ObservableObject
             settings.Current.RememberLastPage,
             settings.Current.LastPageKey,
             Pages.Concat(SettingsItems).Select(p => p.Key));
+
+        // A session that ended on the old Memory page reopens the Process page (L11).
+        if (lastKey is null && string.Equals(settings.Current.LastPageKey, PageKeys.Memory, StringComparison.Ordinal))
+        {
+            lastKey = PageKeys.Process;
+        }
         NavigationItem start = lastKey is null
             ? Pages[0]
             : Pages.Concat(SettingsItems).First(p => p.Key == lastKey);
@@ -218,7 +229,8 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Clear();
 
         _allCommands.Add(new CommandPaletteEntry("Navigate to Home", "Navigation", "Ctrl+1", () => SelectPage(PageKeys.Home)));
-        _allCommands.Add(new CommandPaletteEntry("Navigate to Memory", "Navigation", "Ctrl+2", () => SelectPage(PageKeys.Memory)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Process", "Navigation", "Ctrl+2", () => SelectPage(PageKeys.Process)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Memory", "Navigation", string.Empty, () => SelectPage(PageKeys.Memory)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Protection", "Navigation", "Ctrl+3", () => SelectPage(PageKeys.Protection)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Storage", "Navigation", "Ctrl+4", () => SelectPage(PageKeys.Storage)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Apps", "Navigation", "Ctrl+5", () => SelectPage(PageKeys.Apps)));
@@ -231,6 +243,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Deep cleanup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepCleanup)));
         _allCommands.Add(new CommandPaletteEntry("Open Health score window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthScore)));
         _allCommands.Add(new CommandPaletteEntry("Open Growth watch window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.GrowthWatch)));
+        _allCommands.Add(new CommandPaletteEntry("Open Process window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Process)));
 
         // Actions execute the same command the page's button runs; page-bound commands also
         // navigate first so their progress and result are visible.
@@ -246,7 +259,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Check for Windows updates", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.CheckUpdatesCommand)));
         _allCommands.Add(new CommandPaletteEntry("Scan open windows (pop-ups)", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.ScanPopupsCommand)));
         _allCommands.Add(new CommandPaletteEntry("Remove FPM hosts block", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RemoveHostsBlockCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Refresh process list", "Action", string.Empty, () => RunOn(PageKeys.Apps, _apps.RefreshCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Refresh process list", "Action", string.Empty, () => RunOn(PageKeys.Process, _process.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Scan app leftovers", "Action", string.Empty, () => RunOn(PageKeys.Apps, _apps.ScanLeftoversCommand)));
         _allCommands.Add(new CommandPaletteEntry("Refresh memory diagnostics", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Run readiness check", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.RunReadinessCheckCommand)));
@@ -446,6 +459,13 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void SelectPage(string pageKey)
     {
+        // Every old Memory route lands on the Process page's Memory tab.
+        if (string.Equals(pageKey, PageKeys.Memory, StringComparison.Ordinal))
+        {
+            _process.ShowMemoryTab();
+            pageKey = PageKeys.Process;
+        }
+
         NavigationItem? target = Pages.Concat(SettingsItems).FirstOrDefault(i => i.Key == pageKey);
 
         if (target is not null)

@@ -17,6 +17,12 @@ public sealed class ProcessInfo
     /// <summary>True for session-0 / critical processes the UI will not kill.</summary>
     public bool IsSystem { get; set; }
 
+    /// <summary>
+    /// True when the process owns a visible top-level window. §7.4 uses it to split the Process page's
+    /// Apps tab (apps a person is using) from its Background tab (processes running without a window).
+    /// </summary>
+    public bool HasMainWindow { get; set; }
+
     // Display helpers so the XAML does not need value converters.
     public string CpuText => $"{CpuPercent:0.0}%";
     public string MemoryText => ByteFormatter.Format(MemoryBytes);

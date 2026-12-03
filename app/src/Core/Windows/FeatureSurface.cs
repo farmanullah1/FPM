@@ -42,6 +42,9 @@ public static class FeatureSurfaces
 
     public const string GrowthWatch = "growth-watch";
 
+    /// <summary>§7.4: the Process page's Pop-out; the same view and view model as the page.</summary>
+    public const string Process = "process";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -76,6 +79,16 @@ public static class FeatureSurfaces
             "Free-space snapshots and forecasts",
             "Storage",
             FeaturePreset.Landscape),
+        // §7.4: the Process page brings its own header and tabs, so the shared header is not used.
+        new FeatureSurface(
+            Process,
+            "Process",
+            "Apps, background and memory",
+            "ProcessList",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
     };
 
     public static FeatureSurface? Find(string key) =>

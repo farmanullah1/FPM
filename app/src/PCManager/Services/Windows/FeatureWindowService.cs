@@ -22,6 +22,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<StorageViewModel> _storage;
     private readonly Func<HealthCheckViewModel> _healthCheck;
     private readonly Func<DeepCleanupViewModel> _deepCleanup;
+    private readonly Func<ProcessViewModel> _process;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -29,7 +30,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<HomeViewModel> home,
         Func<StorageViewModel> storage,
         Func<HealthCheckViewModel> healthCheck,
-        Func<DeepCleanupViewModel> deepCleanup)
+        Func<DeepCleanupViewModel> deepCleanup,
+        Func<ProcessViewModel> process)
     {
         _settings = settings;
         _logger = logger;
@@ -37,6 +39,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _storage = storage;
         _healthCheck = healthCheck;
         _deepCleanup = deepCleanup;
+        _process = process;
     }
 
     public int OpenCount => _registry.Count;
@@ -117,6 +120,15 @@ public sealed class FeatureWindowService : IFeatureWindowService
             }
 
             return new Views.Cleanup.DeepCleanupView { DataContext = cleanup };
+        }
+
+        // §7.4: the Process page's Pop-out shares the page's one view model, and hides its own
+        // Pop-out button because it already lives in that window.
+        if (string.Equals(key, FeatureSurfaces.Process, StringComparison.Ordinal))
+        {
+            var process = new ProcessView { DataContext = _process() };
+            process.HidePopOut();
+            return process;
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).
