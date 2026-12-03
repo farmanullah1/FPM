@@ -313,7 +313,7 @@ public sealed partial class FilesPageViewModel
                     }
 
                     OperationResult res = await Task.Run(() => _recycler.Recycle(item.Path)).ConfigureAwait(true);
-                    if (res.Succeeded)
+                    if (res.Success)
                     {
                         moved++;
                         list.Remove(item);
