@@ -6,6 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Disk analysis window (V8-10b)**: Storage's Map, Treemap, Growth & forecast and Drive health views now share
+  a landscape Disk analysis feature window with lazy tab loading. Map and Growth retain their existing read-only
+  services; Treemap uses the existing measured folder service; Drive health uses the existing physical-drive probe.
+  The Storage page's old embedded Map/Growth cards now redirect to this window, and the command palette has a
+  direct route. No category, forecast or health result is invented.
 - **Storage page rows (V8-10a)**: the Storage page now leads with `Storage management`, a real fixed-drive
   dropdown, used/free measurements and an honest unavailable category-breakdown state. Reference-order rows route
   through existing real actions for Disk analysis, Deep cleanup, Downloads, 100 MB large-file scans, duplicate

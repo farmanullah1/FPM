@@ -248,6 +248,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Deep cleanup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepCleanup)));
         _allCommands.Add(new CommandPaletteEntry("Open Health score window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthScore)));
         _allCommands.Add(new CommandPaletteEntry("Open Growth watch window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.GrowthWatch)));
+        _allCommands.Add(new CommandPaletteEntry("Open Disk analysis window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DiskAnalysis)));
         _allCommands.Add(new CommandPaletteEntry("Open Process window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Process)));
         _allCommands.Add(new CommandPaletteEntry("Open Startup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Startup)));
 

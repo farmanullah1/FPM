@@ -204,11 +204,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Storage map (v7 §14) -->
-            <views:StorageMapView DataContext="{Binding StorageMap}" />
-
-            <!-- Growth watch (v7 §14): snapshots, forecasts and text-only alerts. -->
-            <views:GrowthWatchView DataContext="{Binding GrowthWatch}" />
 
             <!-- V8-08b: the Cleanup Center itself moved into the Deep cleanup window's Advanced tab. -->
             <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}">

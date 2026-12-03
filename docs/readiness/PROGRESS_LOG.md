@@ -1246,3 +1246,20 @@ matrix remain explicitly unverified; V8-09 is next. not automatable with the sti
 
 **V8-10a acceptance:** implemented and unit-tested. Disk analysis remains scheduled for V8-10b; live
 multi-drive and visual verification remain open. not automatable with the still-capture harness |
+
+## 2026-12-03 — V8-10b Disk analysis window
+
+| Step | Evidence | Result |
+|---|---|---|
+| Window | `DiskAnalysisViewModel` + `DiskAnalysisView` provide Map, Treemap, Growth and Drive health tabs in one feature window | tabs load their existing services when selected |
+| Map redirect | `StorageViewModel.OpenDiskAnalysisCommand` opens `FeatureSurfaces.DiskAnalysis`; old embedded Storage Map/Growth cards were removed | Storage keeps one Disk analysis row |
+| Treemap | uses `IStorageIntelligenceService.AnalyzeStorageMapAsync` and lists measured folders | unavailable/error states do not show fake bytes |
+| Drive health | uses `IStorageIntelligenceService.GetDrivesHealthAsync` | no physical drive data is fabricated |
+| Growth | reuses `GrowthWatchViewModel` and its stored snapshots/forecast | old Growth card redirect moves behavior, not implementation |
+| Registration | FeatureSurface, DI and FeatureWindowService register and create the window; palette exposes it | no duplicate surface implementation |
+| Tests | `FeatureWindowTests.Disk_analysis_is_a_landscape_feature_with_four_tabs_and_own_chrome` | 645 tests passed |
+| Build/gates | solution build, tests, XAML lint, contrast, IconGen | 0 warnings / 0 errors; 645 passed; lint 350; contrast OK; 113/213 icons |
+| Not checked | live Map/Treemap scan, physical drive health probe, Growth tab and 360/460/640/1280/Light/Dark captures | owner-runtime evidence remains open |
+
+**V8-10b acceptance:** implemented and unit-tested. Live storage intelligence, physical-drive and visual
+verification remain open. not automatable with the still-capture harness |

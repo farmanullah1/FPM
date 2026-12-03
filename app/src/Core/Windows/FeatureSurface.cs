@@ -47,6 +47,8 @@ public static class FeatureSurfaces
 
     public const string Startup = "startup";
 
+    public const string DiskAnalysis = "disk-analysis";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -99,6 +101,15 @@ public static class FeatureSurfaces
             FeaturePreset.Portrait,
             OwnChrome: true,
             MinWidth: 460,
+            MinHeight: 480),
+        new FeatureSurface(
+            DiskAnalysis,
+            "Disk analysis",
+            "Map, treemap, growth and drive health",
+            "DiskAnalysis",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 640,
             MinHeight: 480),
     };
 

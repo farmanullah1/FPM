@@ -147,7 +147,7 @@ public sealed partial class StorageViewModel : ViewModelBase
         OpenDeepCleanupCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         OpenDiskAnalysisCommand = new RelayCommand(
-            () => _ = StorageMap.LoadAsync());
+            () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DiskAnalysis));
         OpenDownloadsCommand = new RelayCommand(() => _ = ScanDownloadsAsync());
         OpenLargeFilesCommand = new RelayCommand(() =>
             _ = FilterLargeFilesAsync("100"));

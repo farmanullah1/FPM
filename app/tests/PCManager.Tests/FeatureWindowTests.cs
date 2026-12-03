@@ -102,6 +102,20 @@ public sealed class FeatureWindowTests
     }
 
     [Fact]
+    public void Disk_analysis_is_a_landscape_feature_with_four_tabs_and_own_chrome()
+    {
+        FeatureSurface disk = FeatureSurfaces.Find(FeatureSurfaces.DiskAnalysis)!;
+
+        Assert.Equal(FeaturePreset.Landscape, disk.Preset);
+        Assert.Equal(940, disk.Width);
+        Assert.Equal(560, disk.Height);
+        Assert.Equal(640, disk.MinWidth);
+        Assert.Equal(480, disk.MinHeight);
+        Assert.True(disk.OwnChrome);
+        Assert.Equal("FPM - Disk analysis", disk.WindowTitle);
+    }
+
+    [Fact]
     public void First_open_is_centred_in_the_work_area_with_the_preset_size()
     {
         WindowBounds bounds = FeatureWindowPlacement.Resolve(

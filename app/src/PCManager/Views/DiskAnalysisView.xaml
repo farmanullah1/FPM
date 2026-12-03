@@ -1,0 +1,101 @@
+<UserControl x:Class="PCManager.Views.DiskAnalysisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             xmlns:views="clr-namespace:PCManager.Views"
+             AutomationProperties.Name="Disk analysis">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <TextBlock Text="Disk analysis" FontSize="18" FontWeight="Bold" />
+            <WrapPanel Margin="{StaticResource Thickness.1}">
+                <Button Content="Map" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="map"
+                        AutomationProperties.Name="Disk analysis Map tab" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Treemap" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="treemap"
+                        AutomationProperties.Name="Disk analysis Treemap tab" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Growth" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="growth"
+                        AutomationProperties.Name="Disk analysis Growth tab" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Drive health" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="health"
+                        AutomationProperties.Name="Disk analysis Drive health tab" Margin="{StaticResource Thickness.1}" />
+            </WrapPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <StackPanel>
+                <views:StorageMapView DataContext="{Binding Map}"
+                                      Visibility="{Binding DataContext.IsMapTab, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}" />
+
+                <StackPanel Visibility="{Binding IsTreemapTab, Converter={StaticResource BoolToVisibility}}">
+                    <Grid Margin="{StaticResource Thickness.1}">
+                        <TextBlock Text="{Binding TreemapStatus}" Style="{StaticResource CaptionText}" />
+                        <Button Content="Measure" Style="{StaticResource SecondaryButton}"
+                                HorizontalAlignment="Right" Command="{Binding RefreshTreemapCommand}"
+                                AutomationProperties.Name="Measure treemap folders" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding TreemapItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Thickness.1}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding FullPath}" Style="{StaticResource CaptionText}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding FormattedSize}"
+                                                   FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <views:GrowthWatchView DataContext="{Binding Growth}"
+                                       Visibility="{Binding IsGrowthTab, Converter={StaticResource BoolToVisibility}}" />
+
+                <StackPanel Visibility="{Binding IsHealthTab, Converter={StaticResource BoolToVisibility}}">
+                    <Grid Margin="{StaticResource Thickness.1}">
+                        <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" />
+                        <Button Content="Refresh" Style="{StaticResource SecondaryButton}"
+                                HorizontalAlignment="Right" Command="{Binding RefreshHealthCommand}"
+                                AutomationProperties.Name="Refresh physical drive health" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Drives}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Thickness.1}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
+                                        <TextBlock Style="{StaticResource CaptionText}">
+                                            <Run Text="{Binding HealthStatus, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding OperationalStatus, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource CaptionText}">
+                                            <Run Text="{Binding MediaType, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding BusType, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

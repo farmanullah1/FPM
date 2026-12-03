@@ -45,6 +45,9 @@
             <DataTemplate DataType="{x:Type vm:StartupPageViewModel}">
                 <views:StartupView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DiskAnalysisViewModel}">
+                <views:DiskAnalysisView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsView />
             </DataTemplate>
