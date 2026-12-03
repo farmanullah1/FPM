@@ -1,4 +1,3 @@
-using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,7 +22,6 @@ public partial class StorageView : UserControl
         if (_viewModel is not null)
         {
             _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
-            _viewModel.CleanupItems.CollectionChanged -= OnCleanupItemsChanged;
         }
 
         _viewModel = e.NewValue as StorageViewModel;
@@ -33,7 +31,6 @@ public partial class StorageView : UserControl
         }
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        _viewModel.CleanupItems.CollectionChanged += OnCleanupItemsChanged;
         ApplyBusyMotion(_viewModel.IsBusy);
     }
 
@@ -48,31 +45,14 @@ public partial class StorageView : UserControl
 
     private void ApplyBusyMotion(bool busy)
     {
+        // The Cleanup Center's icon and rows now shimmer inside CleanupCenterView (V8-08b).
         if (busy)
         {
-            MotionKit.StartShimmer(CleanupScanIcon);
             MotionKit.StartShimmer(StorageStatusText);
         }
         else
         {
-            MotionKit.StopShimmer(CleanupScanIcon);
             MotionKit.StopShimmer(StorageStatusText);
         }
-    }
-
-    private void OnCleanupItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        Dispatcher.BeginInvoke(() =>
-        {
-            var elements = new List<FrameworkElement>();
-            for (int index = 0; index < CleanupItemsList.Items.Count && elements.Count < 12; index++)
-            {
-                if (CleanupItemsList.ItemContainerGenerator.ContainerFromIndex(index) is FrameworkElement element)
-                {
-                    elements.Add(element);
-                }
-            }
-            MotionKit.Stagger(elements);
-        });
     }
 }

@@ -107,274 +107,31 @@
             <!-- Growth watch (v7 §14): snapshots, forecasts and text-only alerts. -->
             <views:GrowthWatchView DataContext="{Binding GrowthWatch}" />
 
-            <!-- Cleanup Center: phase 1 scan, phase 2 approval -->
-            <Border Style="{StaticResource Card}" Padding="12">
-                <StackPanel>
-                    <StackPanel Margin="0,0,0,6">
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D x:Name="CleanupScanIcon" Key="Scan" Size="22" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Cleanup Center" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        </StackPanel>
-                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                   Text="The scan only measures. Tick rows or type an approval command; deletion starts after you confirm." />
-                        <WrapPanel Margin="0,6,0,0">
-                            <Button Style="{StaticResource PrimaryButton}"
-                                    Margin="0,0,8,0"
-                                    Command="{Binding OpenDeepCleanupCommand}"
-                                    ToolTip="Open the Deep cleanup window: scan, review, one confirm">
-                                <StackPanel Orientation="Horizontal">
-                                    <controls:Icon3D Key="DeepCleanup" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                                    <TextBlock Text="Deep cleanup" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Button>
-                            <Button Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding ScanCleanupCommand}">
-                                <StackPanel Orientation="Horizontal">
-                                    <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
-                                    <TextBlock Text="Quick Scan" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Button>
-                        </WrapPanel>
-                    </StackPanel>
-
-                    <TextBlock Text="{Binding CleanupSummary}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
-                    <TextBlock Text="{Binding CleanupTotalText}" FontWeight="SemiBold" Margin="0,4,0,0" />
-                    <TextBlock Text="{Binding CleanupNotesText}" Style="{StaticResource CaptionText}" Margin="0,4,0,8" />
-
-                    <TextBlock Text="Profiles (they only tick rows; approval is still required)"
-                               Style="{StaticResource CaptionText}" Margin="0,0,0,4" />
-                    <ItemsControl ItemsSource="{Binding CleanupProfiles}" Margin="0,0,0,6">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Button Content="{Binding Name}" ToolTip="{Binding Hint}"
-                                        Style="{StaticResource PillButton}" Margin="0,0,6,6"
-                                        Command="{Binding DataContext.ApplyProfileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding Id}" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <ItemsControl x:Name="CleanupItemsList" ItemsSource="{Binding CleanupItems}" Style="{StaticResource CardList}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Style="{StaticResource RowCard}" Padding="10" Margin="0,0,0,6">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal">
-                                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Top" Margin="0,2,0,0" />
-                                                <TextBlock Text="{Binding NumberText}" FontWeight="SemiBold"
-                                                           Margin="7,1,0,0" VerticalAlignment="Top" />
-                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"
-                                                           Margin="7,0,0,0" />
-                                            </StackPanel>
-                                            <TextBlock Text="{Binding PathText}" Style="{StaticResource CaptionText}"
-                                                       TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                                                       ToolTip="{Binding PathText}" Margin="0,2,0,0" />
-                                            <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                                            <TextBlock Text="{Binding SafetyText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                                        </StackPanel>
-
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0" HorizontalAlignment="Right">
-                                            <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                                            <TextBlock Text="{Binding TierText}" FontSize="11" FontWeight="SemiBold"
-                                                       HorizontalAlignment="Right" Margin="0,2,0,0">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="{DynamicResource App.Success}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Tier}" Value="{x:Static core:CleanupTier.Caution}">
-                                                                <Setter Property="Foreground" Value="{DynamicResource App.Warning}" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Tier}" Value="{x:Static core:CleanupTier.OptIn}">
-                                                                <Setter Property="Foreground" Value="{DynamicResource App.Critical}" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                            <TextBlock Text="{Binding Category}" Style="{StaticResource CaptionText}"
-                                                       HorizontalAlignment="Right" Margin="0,2,0,0" />
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <!-- Approval gate -->
-                    <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="8" Padding="14" Margin="0,8,0,0">
-                        <StackPanel>
-                            <TextBlock Text="Approval gate" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding ApprovalHint}" Style="{StaticResource CaptionText}" Margin="0,2,0,8" />
-
-                                                            <StackPanel>
-                                    <TextBox Text="{Binding ApprovalCommand, UpdateSourceTrigger=PropertyChanged}"
-                                             ToolTip="proceed | only 1, 2 | keep 1, 2" />
-                                    <WrapPanel Margin="0,6,0,0">
-                                        <Button Content="Review command" Style="{StaticResource PrimaryButton}"
-                                                Command="{Binding ReviewApprovalCommand}" Margin="0,0,6,4" />
-                                        <Button Content="Review ticked rows" Style="{StaticResource SecondaryButton}"
-                                                Command="{Binding ReviewSelectedCommand}" Margin="0,0,0,4" />
-                                    </WrapPanel>
-                                </StackPanel>
-
-                            <TextBlock Text="{Binding ApprovalReviewText}" Style="{StaticResource CaptionText}" Margin="0,8,0,0" />
-
-                            <StackPanel Visibility="{Binding HasPendingPlan, Converter={StaticResource BoolToVisibility}}"
-                                        Margin="0,8,0,0">
-                                <CheckBox Content="Create a System Restore point first (administrator approval)"
-                                          IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}" Margin="0,0,0,2" />
-                                <TextBlock Text="Windows may skip it if a restore point was created in the last 24 hours; the report states what happened. Ignored for dry runs."
-                                           Style="{StaticResource CaptionText}" Margin="0,0,0,8" />
-                                <CheckBox Content="Move eligible files to quarantine instead of deleting them"
-                                          IsChecked="{Binding QuarantineEnabled, Mode=TwoWay}" Margin="0,0,0,2" />
-                                <TextBlock Text="{Binding QuarantinePolicyText}"
-                                           Style="{StaticResource CaptionText}" Margin="0,0,0,8" />
-                                <CheckBox Content="Dry run (record what would be removed, delete nothing)"
-                                          IsChecked="{Binding IsDryRun, Mode=TwoWay}" Margin="0,0,0,8" />
-                                <StackPanel Orientation="Horizontal">
-                                    <Button Content="Confirm and clean" Style="{StaticResource PrimaryButton}"
-                                            Command="{Binding ExecutePlanCommand}" />
-                                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
-                                            Command="{Binding CancelPlanCommand}" Margin="8,0,0,0" />
-                                </StackPanel>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Last report -->
-                    <Border Visibility="{Binding HasCleanupReport, Converter={StaticResource BoolToVisibility}}"
-                            Style="{StaticResource RowCard}" Margin="0,10,0,0">
-                        <StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="Last cleanup report" FontWeight="SemiBold" />
-                                <WrapPanel Margin="0,4,0,0">
-                                    <Button Content="Export Markdown" Style="{StaticResource PillButton}"
-                                            Command="{Binding ExportMarkdownCommand}" Margin="0,0,6,4" />
-                                    <Button Content="Export CSV" Style="{StaticResource PillButton}"
-                                            Command="{Binding ExportCsvCommand}" Margin="0,0,6,4" />
-                                    <Button Content="Open log folder" Style="{StaticResource PillButton}"
-                                            Command="{Binding OpenCleanupLogCommand}" Margin="0,0,0,4" />
-                                </WrapPanel>
-                            </StackPanel>
-                            <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
-                                <TextBlock Text="{Binding CleanupReportText}" Style="{StaticResource CaptionText}" />
-                            </ScrollViewer>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </Border>
-
-            <!-- Cleanup history -->
-            <Border Visibility="{Binding HasCleanupHistory, Converter={StaticResource BoolToVisibility}}"
-                    Style="{StaticResource Card}" Padding="12" Margin="0,10,0,0">
-                <StackPanel>
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="History" Size="22" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Cleanup history" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        </StackPanel>
-                        <Button Content="Open reports folder" Style="{StaticResource PillButton}"
-                                HorizontalAlignment="Left" Margin="0,4,0,0" Command="{Binding OpenReportsCommand}" />
-                    </StackPanel>
-                    <TextBlock Text="{Binding CleanupHistoryText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="0,6,0,0" />
-                </StackPanel>
-            </Border>
-
-            <!-- Cleanup schedule preview (v7 §16.15): local calculation only; no Windows task is created. -->
-            <Border Style="{StaticResource Card}">
+            <!-- V8-08b: the Cleanup Center itself moved into the Deep cleanup window's Advanced tab. -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Schedule" Size="22" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Cleanup schedule preview" FontSize="14" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" />
+                        <controls:Icon3D Key="Scan" Size="22" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="Cleanup Center" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
-                    <TextBlock Text="{Binding CleanupScheduleSummary}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding CleanupScheduleNextRunText}" FontWeight="SemiBold"
-                               Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{Binding CleanupSchedulePausedText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding CleanupScheduleLastRunText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding CleanupScheduleCategoriesText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Preview only. FPM does not create or edit a Windows task from this card; a scheduled run is always scan-only and never approves cleanup." />
-
-                    <Grid Margin="{StaticResource Thickness.3}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="Cadence" Style="{StaticResource SectionTitle}" />
-                            <ComboBox ItemsSource="{Binding CleanupScheduleCadences}"
-                                      SelectedItem="{Binding CleanupScheduleCadence, Mode=TwoWay}"
-                                      MinWidth="120" AutomationProperties.Name="Cleanup schedule cadence" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="Time (HH:mm)" Style="{StaticResource SectionTitle}" />
-                            <TextBox Text="{Binding CleanupScheduleTimeText, UpdateSourceTrigger=PropertyChanged}"
-                                     MinWidth="80" AutomationProperties.Name="Cleanup schedule time" />
-                        </StackPanel>
-                        <Button Grid.Column="2" Content="Apply time" Style="{StaticResource PillButton}"
-                                VerticalAlignment="Bottom" Command="{Binding ApplyCleanupScheduleTimeCommand}" />
-                    </Grid>
-
-                    <StackPanel Margin="{StaticResource Thickness.2}"
-                                Visibility="{Binding IsCleanupScheduleWeekly, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="Day of week" Style="{StaticResource SectionTitle}" />
-                        <ComboBox ItemsSource="{Binding CleanupScheduleWeekDays}"
-                                  SelectedItem="{Binding CleanupScheduleWeeklyDay, Mode=TwoWay}"
-                                  MinWidth="140" AutomationProperties.Name="Cleanup schedule weekday" />
-                    </StackPanel>
-
-                    <StackPanel Margin="{StaticResource Thickness.2}"
-                                Visibility="{Binding IsCleanupScheduleMonthly, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="Day of month" Style="{StaticResource SectionTitle}" />
-                        <ComboBox ItemsSource="{Binding CleanupScheduleMonthDays}"
-                                  SelectedItem="{Binding CleanupScheduleMonthlyDay, Mode=TwoWay}"
-                                  MinWidth="80" AutomationProperties.Name="Cleanup schedule month day" />
-                    </StackPanel>
-
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Scan only (never clean automatically)"
-                              Margin="{StaticResource Thickness.2}"
-                              IsChecked="{Binding CleanupScheduleScanOnly, Mode=TwoWay}"
-                              AutomationProperties.Name="Cleanup schedule scan only" />
-
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                               Text="The rule inspector, approval ledger, history, profiles and schedule now live in the Deep cleanup window's Advanced tab. The scan still only measures; deletion starts after you confirm." />
                     <WrapPanel Margin="{StaticResource Thickness.2}">
-                        <Button Content="Pause 1 hour" Style="{StaticResource PillButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
-                                CommandParameter="1" />
-                        <Button Content="Pause 1 day" Style="{StaticResource PillButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
-                                CommandParameter="24" />
-                        <Button Content="Resume" Style="{StaticResource PillButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding ResumeCleanupScheduleCommand}" />
-                        <Button Content="Skip next run" Style="{StaticResource PillButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding SkipNextCleanupRunCommand}" />
-                        <Button Content="Run scan now" Style="{StaticResource PillButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding RunScheduledScanNowCommand}" />
+                        <Button Style="{StaticResource PrimaryButton}" Margin="{StaticResource Thickness.1}"
+                                Command="{Binding OpenCleanupCenterCommand}"
+                                AutomationProperties.Name="Open the Cleanup Center in the Deep cleanup window">
+                            <TextBlock Text="Open Cleanup Center" />
+                        </Button>
+                        <Button Style="{StaticResource SecondaryButton}" Margin="{StaticResource Thickness.1}"
+                                Command="{Binding ScanCleanupCommand}"
+                                AutomationProperties.Name="Quick scan the cleanup roots">
+                            <TextBlock Text="Quick Scan" />
+                        </Button>
                     </WrapPanel>
-
-                    <TextBlock Text="{Binding CleanupScheduleStatusText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="{Binding CleanupSummary}" Style="{StaticResource CaptionText}"
+                               Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
             </Border>
-
             <!-- Quarantine -->
             <Border Style="{StaticResource Card}" Padding="12" Margin="0,10,0,0">
                 <StackPanel>

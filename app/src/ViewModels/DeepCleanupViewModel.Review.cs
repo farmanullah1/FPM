@@ -21,8 +21,6 @@ public sealed partial class DeepCleanupViewModel
 
     internal CleanupPlan? PendingPlan { get; private set; }
 
-    public ObservableCollection<string> ReviewLines { get; } = new();
-
     /// <summary>The review sheet replaces the list until Back or Confirm.</summary>
     public bool IsReviewVisible
     {
@@ -128,24 +126,13 @@ public sealed partial class DeepCleanupViewModel
         PendingPlan = result.Plan;
         AdvancedHint = result.Message;
 
-        int caution = result.Plan.Items.Count(item => item.Tier == CleanupTier.Caution);
-        int optIn = result.Plan.Items.Count(item => item.Tier == CleanupTier.OptIn);
-
         ReviewHeadline = result.Plan.Items.Count == 1
             ? $"You are about to delete 1 item, {result.Plan.TotalText}"
             : $"You are about to delete {result.Plan.Items.Count} items, {result.Plan.TotalText}";
 
-        ReviewTierText = $"{(caution == 0 ? "No" : caution.ToString())} caution row(s) and {optIn} opt-in row(s) in this plan. " +
-                         "Files are removed from the measured roots only; the safety guard re-checks every path.";
-
+        UpdateReviewTierText(result.Plan);
         ReviewNote = result.Message;
-
-        ReviewLines.Clear();
-
-        foreach (CleanupPlanItem item in result.Plan.Items)
-        {
-            ReviewLines.Add($"{item.Number}. {item.Name} · {ByteFormatter.Format(item.Bytes)} · {TierWord(item.Tier)}");
-        }
+        BuildReviewRows(result.Plan);
 
         RunStatus = string.Empty;
         IsReviewVisible = true;
@@ -155,11 +142,22 @@ public sealed partial class DeepCleanupViewModel
         SetStep(2);
     }
 
+    /// <summary>§7.3 sheet copy: the caution/opt-in counts and the safety-guard promise, once per plan.</summary>
+    private void UpdateReviewTierText(CleanupPlan plan)
+    {
+        int caution = plan.Items.Count(item => item.Tier == CleanupTier.Caution);
+        int optIn = plan.Items.Count(item => item.Tier == CleanupTier.OptIn);
+
+        ReviewTierText = $"{(caution == 0 ? "No" : caution.ToString())} caution row(s) and {optIn} opt-in row(s) in this plan. " +
+                         "Files are removed from the measured roots only; the safety guard re-checks every path.";
+    }
+
     private void Back() => CloseReview("Review cancelled. The ticked rows are unchanged; scan again to refresh sizes.");
 
     private void CloseReview(string note)
     {
         PendingPlan = null;
+        ReviewRows.Clear();
         IsReviewVisible = false;
         RunStatus = string.Empty;
         OnPropertyChanged(nameof(CanConfirm));
@@ -185,13 +183,26 @@ public sealed partial class DeepCleanupViewModel
         RunStatus = "Removing the approved items…";
         SetStep(3);
 
+        string restoreNote = string.Empty;
+
         try
         {
-            CleanupReport report = await _executor.ExecuteAsync(plan, dryRun: false, quarantine: false);
+            // §7.3 restore point: offered on the sheet, created through the existing elevated helper.
+            if (CreateRestorePoint && _restorePoints is not null)
+            {
+                RunStatus = "Creating a System Restore point…";
+                Core.Elevation.ElevationOutcome restore = await _restorePoints.CreateAsync();
+                restoreNote = restore.Success
+                    ? "Restore point created. "
+                    : $"Restore point not created: {restore.Message} ";
+                _logger.Info(restoreNote);
+            }
+
+            CleanupReport report = await _executor.ExecuteAsync(plan, dryRun: false, quarantine: UseQuarantine);
             _history.Add(report);
 
             HasResult = true;
-            ResultText = $"{report.Summary} Only the approved rows were touched.";
+            ResultText = $"{restoreNote}{report.Summary} Only the approved rows were touched.";
             AdvancedHint = report.Summary;
             RunStatus = report.Summary;
             SetStep(4);

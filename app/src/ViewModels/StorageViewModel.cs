@@ -134,6 +134,12 @@ public sealed partial class StorageViewModel : ViewModelBase
         OpenCleanupLogCommand = new RelayCommand(OpenCleanupLogFolder);
         OpenDeepCleanupCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
+
+        // V8-08b: the Cleanup Center moved into the Deep cleanup window's Advanced tab; this route opens it there.
+        OpenCleanupCenterCommand = new RelayCommand(
+            () => Core.Windows.FeatureWindows.Show(
+                PCManager.Core.Windows.FeatureSurfaces.DeepCleanup,
+                Core.Cleanup.CleanupWindowSection.Advanced));
         ExportMarkdownCommand = new RelayCommand(ExportMarkdown, () => HasCleanupReport);
         ExportCsvCommand = new RelayCommand(ExportCsv, () => HasCleanupReport);
         OpenReportsCommand = new RelayCommand(OpenReportsFolder);
@@ -179,6 +185,7 @@ public sealed partial class StorageViewModel : ViewModelBase
     public RelayCommand CancelPlanCommand { get; }
     public RelayCommand OpenCleanupLogCommand { get; }
     public RelayCommand OpenDeepCleanupCommand { get; }
+    public RelayCommand OpenCleanupCenterCommand { get; }
     public RelayCommand ExportMarkdownCommand { get; }
     public RelayCommand ExportCsvCommand { get; }
     public RelayCommand OpenReportsCommand { get; }

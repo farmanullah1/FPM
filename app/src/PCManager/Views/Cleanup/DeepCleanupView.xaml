@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
+             xmlns:views="clr-namespace:PCManager.Views"
              Background="{DynamicResource App.Background}"
              AutomationProperties.Name="Deep cleanup">
 
@@ -56,6 +57,37 @@
             </Style.Triggers>
         </Style>
 
+        <!-- V8-08b: Cleanup / Advanced section tabs; the active one carries the accent border. -->
+        <Style x:Key="SectionTab" TargetType="Button" BasedOn="{StaticResource ModeButton}">
+            <Setter Property="AutomationProperties.Name" Value="Deep cleanup section" />
+        </Style>
+
+        <Style x:Key="CleanupTab" TargetType="Button" BasedOn="{StaticResource SectionTab}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsAdvancedVisible}" Value="False">
+                    <Setter Property="Background" Value="{DynamicResource App.AccentSoft}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource App.AccentBorder}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AdvancedTab" TargetType="Button" BasedOn="{StaticResource SectionTab}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsAdvancedVisible}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource App.AccentSoft}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource App.AccentBorder}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <CollectionViewSource x:Key="ReviewRowsByCategory" Source="{Binding ReviewRows}">
+            <CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="Category" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
+
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -90,7 +122,7 @@
                 </StackPanel>
             </StackPanel>
 
-            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal"
+            <WrapPanel Grid.Row="1" Grid.ColumnSpan="2"
                         Margin="{StaticResource Thickness.2}">
                 <Border Background="{DynamicResource Surface.2}" BorderBrush="{DynamicResource App.Border}"
                         BorderThickness="1" CornerRadius="{StaticResource Radius.Pill}"
@@ -111,11 +143,23 @@
                             Visibility="{Binding IsNotScanning, Converter={StaticResource BoolToVisibility}}"
                             Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Scan for cleanup candidates" />
                 </StackPanel>
-            </StackPanel>
+
+                <!-- V8-08b: the Advanced tab hosts the Cleanup Center behind this one window. -->
+                <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}" VerticalAlignment="Center">
+                    <Button Content="Cleanup" Style="{StaticResource CleanupTab}"
+                            Command="{Binding ShowCleanupCommand}"
+                            AutomationProperties.Name="Show the cleanup flow" />
+                    <Button Content="Advanced" Style="{StaticResource AdvancedTab}"
+                            Command="{Binding ShowAdvancedCommand}"
+                            Margin="{StaticResource Thickness.1}"
+                            AutomationProperties.Name="Show the Advanced tab" />
+                </StackPanel>
+            </WrapPanel>
         </Grid>
 
         <!-- Mode chooser and the five-step header. -->
-        <StackPanel Grid.Row="1" Margin="{StaticResource Thickness.3}">
+        <StackPanel Grid.Row="1" Margin="{StaticResource Thickness.3}"
+                    Visibility="{Binding IsCleanupVisible, Converter={StaticResource BoolToVisibility}}">
             <!-- V8-06c2: says where the ticked rows came from when the health check handed them over. -->
             <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="{StaticResource Radius.Small}"
                     Padding="{StaticResource Thickness.2}" HorizontalAlignment="Left"
@@ -186,6 +230,7 @@
         <!-- Results: one scroll region for every category. -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
+                      Visibility="{Binding IsCleanupVisible, Converter={StaticResource BoolToVisibility}}"
                       Padding="{StaticResource Thickness.3}">
             <StackPanel>
                 <TextBlock Text="{Binding ScanStateText}" Style="{StaticResource CaptionText}"
@@ -208,6 +253,7 @@
         <!-- Sticky approval bar: live selection, the command path and the one primary button. -->
         <Border Grid.Row="3" Background="{DynamicResource Surface.1}"
                 BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0"
+                Visibility="{Binding IsCleanupVisible, Converter={StaticResource BoolToVisibility}}"
                 Padding="{StaticResource Thickness.3}">
             <StackPanel>
                 <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="{StaticResource Radius.Small}"
@@ -246,6 +292,13 @@
             </StackPanel>
         </Border>
 
+        <!-- Advanced tab (§7.3): the Cleanup Center itself, unchanged, bound to the Storage page's state. -->
+        <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
+                Visibility="{Binding IsAdvancedVisible, Converter={StaticResource BoolToVisibility}}"
+                AutomationProperties.Name="Advanced cleanup tools">
+            <views:CleanupCenterView DataContext="{Binding Storage}" />
+        </Border>
+
         <!-- Review sheet: the plan, then the single Confirm. -->
         <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
                 Padding="{StaticResource Thickness.3}"
@@ -266,34 +319,85 @@
                                Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
 
+                <!-- §7.3 grouped review: each approved row keeps its number, category, tier, size and method,
+                     and can be unticked here; the plan is rebuilt through the parser. -->
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                              Margin="{StaticResource Thickness.1}" MaxHeight="320">
-                    <ItemsControl ItemsSource="{Binding ReviewLines}">
+                              Margin="{StaticResource Thickness.1}">
+                    <ItemsControl ItemsSource="{Binding Source={StaticResource ReviewRowsByCategory}}">
+                        <ItemsControl.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" FontSize="10.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource App.TextSubtle}"
+                                                   Margin="{StaticResource Thickness.2}" />
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ItemsControl.GroupStyle>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
-                                           Margin="{StaticResource Thickness.1}" />
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Thickness.1}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Top"
+                                                  Margin="{StaticResource Thickness.1}" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                                                <Run Text="{Binding NumberText, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding TierText, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding MethodText, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Top" Margin="{StaticResource Thickness.1}" />
+                                    </Grid>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
 
-                <StackPanel Grid.Row="2">
-                    <TextBlock Text="{Binding RunStatus}" Style="{StaticResource CaptionText}"
-                               Margin="{StaticResource Thickness.1}"
-                               AutomationProperties.Name="Cleanup progress" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                                Margin="{StaticResource Thickness.1}">
-                        <Button Content="Back to the list" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding BackCommand}"
-                                Margin="{StaticResource Thickness.1}" />
-                        <Button Style="{StaticResource PrimaryButton}"
-                                Content="{Binding ConfirmButtonText}"
-                                Command="{Binding ConfirmCommand}"
-                                Margin="{StaticResource Thickness.1}"
-                                AutomationProperties.Name="Confirm the cleanup plan" />
+                <!-- A raised footer so the reviewed rows end at a clean edge instead of under the toggles. -->
+                <Border Grid.Row="2" Background="{DynamicResource Surface.1}"
+                        BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0"
+                        Margin="{StaticResource Thickness.Top.2}" Padding="{StaticResource Thickness.2}">
+                    <StackPanel>
+                        <CheckBox Content="Keep a restorable copy (quarantine)"
+                                  IsChecked="{Binding UseQuarantine, Mode=TwoWay}"
+                                  Margin="{StaticResource Thickness.1}"
+                                  AutomationProperties.Name="Keep a restorable copy" />
+                        <TextBlock Text="{Binding MethodNote}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="Create a System Restore point first"
+                                  IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}"
+                                  Margin="{StaticResource Thickness.1}"
+                                  AutomationProperties.Name="Create a System Restore point first" />
+                        <TextBlock Text="{Binding RunStatus}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.1}"
+                                   AutomationProperties.Name="Cleanup progress" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    Margin="{StaticResource Thickness.1}">
+                            <Button Content="Back to the list" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding BackCommand}"
+                                    Margin="{StaticResource Thickness.1}" />
+                            <Button Style="{StaticResource PrimaryButton}"
+                                    Content="{Binding ConfirmButtonText}"
+                                    Command="{Binding ConfirmCommand}"
+                                    Margin="{StaticResource Thickness.1}"
+                                    AutomationProperties.Name="Confirm the cleanup plan" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+                </Border>
             </Grid>
         </Border>
     </Grid>

@@ -389,11 +389,12 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
             IReadOnlyList<ProcessInfo> processes = await _processes.GetProcessesAsync();
             int count = processes.Count(p =>
                 !p.IsSystem && !AppInfo.IsProtectedProcessName(p.Name) && !string.IsNullOrWhiteSpace(p.Name));
-            ProcessCountText = count == 1 ? "1 app" : $"{count} apps";
+            // §7.4/V8-07: the Home card reports the live state as one line, not a bare count.
+            ProcessCountText = $"In progress · {(count == 1 ? "1 app" : $"{count} apps")}";
         }
         catch (Exception ex)
         {
-            ProcessCountText = "unavailable";
+            ProcessCountText = "In progress · unavailable";
             _logger.Error("Process count failed.", ex);
         }
 

@@ -131,6 +131,12 @@ public sealed class AppSettings
     /// <summary>Days a file may stay in the quarantine before the retention pass removes it.</summary>
     public int QuarantineRetentionDays { get; set; } = 7;
 
+    /// <summary>§7.3 confirm sheet (V8-08b): keep a restorable copy instead of deleting outright.</summary>
+    public bool CleanupQuarantineByDefault { get; set; } = true;
+
+    /// <summary>§7.3 confirm sheet (V8-08b): ask the helper for a System Restore point before cleaning.</summary>
+    public bool CleanupCreateRestorePoint { get; set; } = true;
+
     /// <summary>Active application language code ("en" or "ur").</summary>
     public string Language { get; set; } = "en";
 

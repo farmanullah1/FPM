@@ -175,7 +175,11 @@ public sealed record CleanupPlanItem(
     TimeSpan MinimumAge,
     bool RequiresElevation,
     bool RequiresAppClosed,
-    string? ProcessName);
+    string? ProcessName)
+{
+    /// <summary>The measured category, so the confirm sheet can group and label each row (§7.3).</summary>
+    public string Category { get; init; } = string.Empty;
+}
 
 /// <summary>
 /// The only object the executor accepts. Created by the command parser (or by the checkbox

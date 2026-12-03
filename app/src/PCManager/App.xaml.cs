@@ -335,6 +335,24 @@ public partial class App : Application
         }
     }
 
+    /// <summary>Shows the main window and lands it on the Process page (§7.4, V8-07).</summary>
+    private void OpenProcessPageFromTray()
+    {
+        RequestShow();
+
+        if (MainWindow?.DataContext is not MainViewModel shell)
+        {
+            return;
+        }
+
+        NavigationItem? page = shell.Pages.FirstOrDefault(item => item.Key == PageKeys.Process);
+
+        if (page is not null)
+        {
+            shell.NavigateToPageCommand.Execute(page);
+        }
+    }
+
     private void CreateTrayIcon(bool toolbarOnly = false)
     {
         try
@@ -358,6 +376,10 @@ public partial class App : Application
                 (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthScore));
             menu.Items.Add("Growth watch", IconRasterizer.ToBitmap("Storage", 16),
                 (_, _) => FeatureWindows.Show(FeatureSurfaces.GrowthWatch));
+
+            // V8-07: the tray reaches the Process page, not only the pop-out windows.
+            menu.Items.Add("Process page", IconRasterizer.ToBitmap("Process", 16),
+                (_, _) => OpenProcessPageFromTray());
 
             if (toolbarOnly)
             {
@@ -706,6 +728,20 @@ public partial class App : Application
             window.Height = 640;
             await Task.Delay(600);
             SaveVisual(view, Path.Combine(directory, $"v808a-{_healthShotTheme}-min.png"));
+
+            // V8-08b: the polished review sheet and the Advanced tab, maximized to 1280x800 first.
+            window.Width = 1280;
+            window.Height = 800;
+            await Task.Delay(600);
+            viewModel.ReviewCommand.Execute(null);
+            await Task.Delay(400);
+            SaveVisual(view, Path.Combine(directory, $"v808b-{_healthShotTheme}-sheet.png"));
+            viewModel.BackCommand.Execute(null);
+
+            viewModel.ShowSection(Core.Cleanup.CleanupWindowSection.Advanced);
+            await Task.Delay(700);
+            SaveVisual(view, Path.Combine(directory, $"v808b-{_healthShotTheme}-advanced.png"));
+            viewModel.ShowSection(Core.Cleanup.CleanupWindowSection.Cleanup);
 
             string groups = string.Join(" | ", viewModel.Groups.Select(group => $"{group.Title} {group.SizeText}"));
             _services?.GetService<IAppLogger>()?.Info(

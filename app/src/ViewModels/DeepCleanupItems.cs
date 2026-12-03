@@ -252,3 +252,70 @@ public sealed class DeepCleanupStepViewModel : ObservableObject
     }
 }
 
+
+/// <summary>
+/// §7.3 confirm sheet (V8-08b): one approved row with its own tick, stable number, category, size,
+/// tier and the method that will be used. Unticking a row removes it from the plan through the same
+/// parser the command box uses.
+/// </summary>
+public sealed class CleanupReviewRowViewModel : ObservableObject
+{
+    private readonly Action<CleanupReviewRowViewModel> _changed;
+    private bool _isSelected = true;
+    private string _methodText;
+
+    public CleanupReviewRowViewModel(
+        CleanupPlanItem item,
+        bool quarantine,
+        Action<CleanupReviewRowViewModel> changed)
+    {
+        Item = item;
+        _changed = changed;
+        _methodText = MethodFor(item, quarantine);
+    }
+
+    public CleanupPlanItem Item { get; }
+
+    public string NumberText => $"#{Item.Number}";
+
+    public string Name => Item.Name;
+
+    public string Category => string.IsNullOrWhiteSpace(Item.Category) ? "Cleanup" : Item.Category;
+
+    public string SizeText => PCManager.Core.Formatting.ByteFormatter.Format(Item.Bytes);
+
+    public string TierText => Item.Tier switch
+    {
+        CleanupTier.Safe => "Safe",
+        CleanupTier.Caution => "Caution",
+        _ => "Opt-in",
+    };
+
+    public string MethodText => _methodText;
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (SetProperty(ref _isSelected, value))
+            {
+                _changed(this);
+            }
+        }
+    }
+
+    /// <summary>The method is a property of the approved plan, so the sheet can show it per row.</summary>
+    public void ApplyMethod(bool quarantine)
+    {
+        _methodText = MethodFor(Item, quarantine);
+        OnPropertyChanged(nameof(MethodText));
+    }
+
+    private static string MethodFor(CleanupPlanItem item, bool quarantine) =>
+        item.Action == CleanupActionKind.EmptyRecycleBin
+            ? "Empty Recycle Bin"
+            : quarantine
+                ? "Quarantine (restorable)"
+                : "Delete permanently";
+}

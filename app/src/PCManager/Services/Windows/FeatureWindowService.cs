@@ -68,6 +68,14 @@ public sealed class FeatureWindowService : IFeatureWindowService
                 openCleanup.OpenFromHealthCheck(request);
             }
 
+            // V8-08b: a route to the Advanced tab lands on the open window instead of a second one.
+            if (argument is Core.Cleanup.CleanupWindowSection section
+                && open.Content is FrameworkElement sectionBody
+                && sectionBody.DataContext is DeepCleanupViewModel openSection)
+            {
+                openSection.ShowSection(section);
+            }
+
             Focus(open);
             _logger.Info($"Feature window '{key}' is already open; focused instead of a duplicate.");
             return;
@@ -117,6 +125,11 @@ public sealed class FeatureWindowService : IFeatureWindowService
             if (argument is HealthCleanupRequest request)
             {
                 cleanup.OpenFromHealthCheck(request);
+            }
+
+            if (argument is Core.Cleanup.CleanupWindowSection section)
+            {
+                cleanup.ShowSection(section);
             }
 
             return new Views.Cleanup.DeepCleanupView { DataContext = cleanup };

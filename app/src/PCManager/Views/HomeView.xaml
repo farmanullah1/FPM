@@ -311,10 +311,10 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Grid.Row="2" Margin="0,6,0,0">
-                            <TextBlock Text="Running now" FontSize="9"
-                                       Foreground="{DynamicResource App.Subtle}" />
+                            <!-- V8-07: one live line, "In progress · {n} apps", bound to the running count. -->
                             <TextBlock Text="{Binding ProcessCountText}" FontSize="10" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0" />
+                                       Foreground="{DynamicResource App.AccentLabel}"
+                                       AutomationProperties.Name="Running apps" />
                         </StackPanel>
                     </Grid>
                 </Button>

@@ -1068,6 +1068,22 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-03 — V8-08b Deep cleanup review sheet + Advanced tab (§7.3, M1)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Sheet | `ReviewRows` (grouped by category) replaces the plain `ReviewLines`: `#n · tier · method`, size and a checkbox per row, header counts, and a raised footer with the two toggles, the progress line and Back/Confirm | `v808b-{light,dark}-sheet.png` at 1280×800 and `v808a-{light,dark}-review.png` at 560×760 |
+| One plan | unticking a sheet row clears the parser's own tick and re-parses `proceed`; zero ticks disable Confirm with “Nothing is selected on this sheet” | test `Unticking_a_sheet_row_rebuilds_the_plan_and_zero_rows_disable_confirm`; the command-path/button-path identity test still passes |
+| Methods | `Quarantine (restorable)` / `Delete permanently` / `Empty Recycle Bin` per row; **Keep a restorable copy** passes the executor's real `quarantine` flag; **Create a System Restore point first** uses `IRestorePointService` and reports its result in the report line | tests `The_sheet_lists_each_row_with_its_category_tier_and_method`, `Confirm_quarantines_when_asked_and_reports_the_restore_point` |
+| Persistence | `AppSettings.CleanupQuarantineByDefault` / `CleanupCreateRestorePoint` are saved on change and read at open | test `The_sheet_settings_round_trip_through_the_settings_service` |
+| Protected items | the sheet does not paraphrase refusals: the executor's summary (e.g. skipped protected items) is shown and stored in history | test `A_refused_protected_item_is_reported_instead_of_claimed_as_cleaned` |
+| Advanced tab | the Storage page's Cleanup Center was extracted into `Views/CleanupCenterView` (same `StorageViewModel`, motion moved with it) and now lives in the window's **Advanced** tab; Storage keeps an “Open Cleanup Center” card and the palette route opens that tab through `CleanupWindowSection` | `v808b-{light,dark}-advanced.png`; test `The_advanced_tab_swaps_the_cleanup_center_in_and_back` |
+| V8-07 deviations | tray gained **Process page** (show shell + select `PageKeys.Process`); Home Process card now reads the live `In progress · {n} apps` on one line | code paths above; neither was exercised in a live shell this card |
+| Repairs | sheet crashed on open (`Run.Text` two-way binding) → `Mode=OneWay`; rows ran under the footer → bordered raised footer and a new `Thickness.Top.2` token; lint baseline re-baselined because 41 pre-existing literals moved files (total unchanged) | visible in the final captures, lint 351 |
+| Tests | 6 new DeepCleanup cases (rows/methods, untick + zero-tick guard, quarantine + restore point, protected refusal, settings round-trip, Advanced swap); `ReviewLines` assertion replaced | **636 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **636** · **351** · OK · **113/213** |
+| Not checked | Confirm pressed in the live window; the tray item clicked in a running shell; the Home card wording in a capture; keyboard-only traversal; non-125 % DPI; 360 px | open rather than assumed |
+
 ## 2026-12-03 — V8-07 Process page with Apps · Background · Memory tabs (§7.4, M4, O10)
 
 | Step | Evidence | Result |

@@ -95,7 +95,10 @@ public sealed class CleanupCommandParser : ICleanupCommandParser
                 candidate.Rule.MinimumAge,
                 candidate.Rule.RequiresElevation,
                 candidate.Rule.RequiresAppClosed,
-                candidate.Rule.ProcessName))
+                candidate.Rule.ProcessName)
+            {
+                Category = candidate.Rule.Category,
+            })
             .ToList();
 
         var plan = new CleanupPlan { Items = items };

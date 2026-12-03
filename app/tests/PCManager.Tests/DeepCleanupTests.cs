@@ -141,7 +141,7 @@ public sealed class DeepCleanupTests
         Assert.True(viewModel.IsReviewVisible);
         Assert.Contains("2 items", viewModel.ReviewHeadline);
         Assert.Empty(executor.Plans);
-        Assert.Equal(2, viewModel.ReviewLines.Count);
+        Assert.Equal(2, viewModel.ReviewRows.Count);
 
         await viewModel.ConfirmCommand.ExecuteAsync(null);
 
@@ -213,15 +213,161 @@ public sealed class DeepCleanupTests
         Assert.Contains("not one of the three approval commands", viewModel.AdvancedHint);
     }
 
-    private static DeepCleanupViewModel CreateViewModel(CleanupScanResult scan, RecordingExecutor? executor = null) =>
+    [Fact]
+    public async Task The_sheet_lists_each_row_with_its_category_tier_and_method()
+    {
+        DeepCleanupViewModel viewModel = CreateViewModel(Scan(
+            Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048),
+            Candidate(2, "Logs & crash reports", "logs.crash", CleanupTier.Caution, 1024)));
+
+        await viewModel.StartAsync();
+        viewModel.Groups[0].IsSelected = true;
+        viewModel.Groups[1].IsSelected = true;
+        viewModel.ReviewCommand.Execute(null);
+
+        Assert.Equal(new[] { 1, 2 }, viewModel.ReviewRows.Select(row => row.Item.Number));
+        Assert.Equal("#1", viewModel.ReviewRows[0].NumberText);
+        Assert.Equal("Windows cleanup", viewModel.ReviewRows[0].Category);
+        Assert.Equal("Caution", viewModel.ReviewRows[1].TierText);
+        Assert.All(viewModel.ReviewRows, row => Assert.Equal("Quarantine (restorable)", row.MethodText));
+        Assert.Contains("quarantine", viewModel.MethodNote);
+
+        viewModel.UseQuarantine = false;
+
+        Assert.All(viewModel.ReviewRows, row => Assert.Equal("Delete permanently", row.MethodText));
+        Assert.Contains("cannot be undone", viewModel.MethodNote);
+    }
+
+    [Fact]
+    public async Task Unticking_a_sheet_row_rebuilds_the_plan_and_zero_rows_disable_confirm()
+    {
+        var executor = new RecordingExecutor();
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(
+                Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048),
+                Candidate(2, "Windows cleanup", "windows.reports", CleanupTier.Safe, 1024)),
+            executor);
+
+        await viewModel.StartAsync();
+        viewModel.Groups[0].IsSelected = true;
+        viewModel.ReviewCommand.Execute(null);
+        Assert.Equal("Confirm · delete 2 item(s), 3 KB", viewModel.ConfirmButtonText);
+
+        viewModel.ReviewRows[0].IsSelected = false;
+
+        Assert.Equal(1, viewModel.SelectedCount);
+        Assert.Equal("Confirm · delete 1 item(s), 1 KB", viewModel.ConfirmButtonText);
+        Assert.True(viewModel.ConfirmCommand.CanExecute(null));
+
+        viewModel.ReviewRows[1].IsSelected = false;
+
+        Assert.False(viewModel.ConfirmCommand.CanExecute(null));
+        Assert.Equal("Nothing is selected on this sheet", viewModel.ReviewHeadline);
+        Assert.Empty(executor.Plans);
+    }
+
+    [Fact]
+    public async Task Confirm_quarantines_when_asked_and_reports_the_restore_point()
+    {
+        var executor = new RecordingExecutor();
+        var restore = new FakeRestorePoint();
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)),
+            executor,
+            restorePoints: restore);
+
+        await viewModel.StartAsync();
+        viewModel.ReviewCommand.Execute(null);
+        viewModel.CreateRestorePoint = true;
+
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, restore.Calls);
+        Assert.True(viewModel.UseQuarantine);
+        Assert.Equal(new[] { true }, executor.Quarantines);
+        Assert.Contains("Restore point created.", viewModel.ResultText);
+    }
+
+    [Fact]
+    public async Task A_refused_protected_item_is_reported_instead_of_claimed_as_cleaned()
+    {
+        var executor = new RecordingExecutor
+        {
+            Summary = "Skipped 1 protected item; released 0 B.",
+        };
+        var history = new FakeHistory();
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)),
+            executor,
+            history: history);
+
+        await viewModel.StartAsync();
+        viewModel.ReviewCommand.Execute(null);
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Contains("Skipped 1 protected item", viewModel.ResultText);
+        Assert.Single(history.Reports);
+    }
+
+    [Fact]
+    public async Task The_sheet_settings_round_trip_through_the_settings_service()
+    {
+        var settings = new DeepCleanupTestsSettings();
+        DeepCleanupViewModel first = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)),
+            settings: settings);
+
+        first.UseQuarantine = false;
+        first.CreateRestorePoint = false;
+
+        Assert.Equal(2, settings.Saves);
+        Assert.False(settings.Current.CleanupQuarantineByDefault);
+        Assert.False(settings.Current.CleanupCreateRestorePoint);
+
+        DeepCleanupViewModel reopened = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)),
+            settings: settings);
+
+        Assert.False(reopened.UseQuarantine);
+        Assert.False(reopened.CreateRestorePoint);
+        await Task.CompletedTask;
+    }
+
+    [Fact]
+    public void The_advanced_tab_swaps_the_cleanup_center_in_and_back()
+    {
+        DeepCleanupViewModel viewModel = CreateViewModel(Scan());
+
+        Assert.True(viewModel.IsCleanupVisible);
+        Assert.False(viewModel.IsAdvancedVisible);
+
+        viewModel.ShowAdvancedCommand.Execute(null);
+
+        Assert.True(viewModel.IsAdvancedVisible);
+        Assert.False(viewModel.IsCleanupVisible);
+
+        viewModel.ShowCleanupCommand.Execute(null);
+
+        Assert.False(viewModel.IsAdvancedVisible);
+        Assert.True(viewModel.IsCleanupVisible);
+    }
+
+    private static DeepCleanupViewModel CreateViewModel(
+        CleanupScanResult scan,
+        RecordingExecutor? executor = null,
+        FakeHistory? history = null,
+        IRestorePointService? restorePoints = null,
+        DeepCleanupTestsSettings? settings = null) =>
         new(
             new FakeScanner(scan),
             new CleanupCommandParser(),
             executor ?? new RecordingExecutor(),
-            new FakeHistory(),
+            history ?? new FakeHistory(),
             new FakeStorage(),
             new FakeLauncher(),
-            new TestLogger());
+            new TestLogger(),
+            restorePoints: restorePoints,
+            settings: settings);
 
     private static int CurrentStep(DeepCleanupViewModel viewModel) =>
         viewModel.Steps.ToList().FindIndex(step => step.IsCurrent);
@@ -267,6 +413,10 @@ public sealed class DeepCleanupTests
     {
         public List<CleanupPlan> Plans { get; } = new();
 
+        public List<bool> Quarantines { get; } = new();
+
+        public string? Summary { get; init; }
+
         public Task<CleanupReport> ExecuteAsync(
             CleanupPlan plan,
             bool dryRun,
@@ -274,15 +424,39 @@ public sealed class DeepCleanupTests
             CancellationToken cancellationToken = default)
         {
             Plans.Add(plan);
+            Quarantines.Add(quarantine);
 
             return Task.FromResult(new CleanupReport
             {
                 PlanId = plan.PlanId,
                 EstimatedBytes = plan.TotalBytes,
                 BytesDeleted = plan.TotalBytes,
-                Summary = $"Cleaned {plan.Items.Count} items, released {plan.TotalText}.",
+                Summary = Summary ?? $"Cleaned {plan.Items.Count} items, released {plan.TotalText}.",
             });
         }
+    }
+
+    private sealed class FakeRestorePoint : IRestorePointService
+    {
+        public int Calls { get; private set; }
+
+        public Task<Core.Elevation.ElevationOutcome> CreateAsync(CancellationToken cancellationToken = default)
+        {
+            Calls++;
+            return Task.FromResult(new Core.Elevation.ElevationOutcome(
+                true, false, 0, 0, 0, "A System Restore point was created."));
+        }
+    }
+
+    private sealed class DeepCleanupTestsSettings : ISettingsService
+    {
+        public AppSettings Current { get; } = new();
+
+        public bool IsFirstRun => true;
+
+        public int Saves { get; private set; }
+
+        public void Save() => Saves++;
     }
 
     private sealed class FakeHistory : ICleanupHistoryService

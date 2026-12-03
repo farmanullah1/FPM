@@ -26,6 +26,9 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
     private readonly IStorageService _storage;
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
+    private readonly StorageViewModel? _storageCenter;
+    private readonly IRestorePointService? _restorePoints;
+    private readonly ISettingsService? _settings;
 
     private CleanupScanResult? _scan;
     private CancellationTokenSource? _scanCancellation;
@@ -48,7 +51,10 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         ICleanupHistoryService history,
         IStorageService storage,
         IToolLauncher launcher,
-        IAppLogger logger)
+        IAppLogger logger,
+        StorageViewModel? storageCenter = null,
+        IRestorePointService? restorePoints = null,
+        ISettingsService? settings = null)
     {
         _scanner = scanner;
         _parser = parser;
@@ -57,6 +63,10 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         _storage = storage;
         _launcher = launcher;
         _logger = logger;
+        _storageCenter = storageCenter;
+        _restorePoints = restorePoints;
+        _settings = settings;
+        InitializeSheetSettings();
 
         foreach (CleanupMode mode in CleanupModes.Selectable)
         {
@@ -72,6 +82,8 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         CancelScanCommand = new RelayCommand(CancelScan, () => IsScanning);
         ApplyModeCommand = new RelayCommand<string>(ApplyMode, _ => HasGroups && !IsScanning && !IsApplying);
         ReviewCommand = new RelayCommand(ReviewSelected, () => CanReview);
+        ShowAdvancedCommand = new RelayCommand(() => ShowSection(CleanupWindowSection.Advanced));
+        ShowCleanupCommand = new RelayCommand(() => ShowSection(CleanupWindowSection.Cleanup));
         RunAdvancedCommand = new RelayCommand(RunAdvanced, () => HasGroups && !IsScanning && !IsApplying);
         ConfirmCommand = new AsyncRelayCommand(ConfirmAsync, () => CanConfirm);
         BackCommand = new RelayCommand(Back, () => IsReviewVisible && !IsApplying);
@@ -94,6 +106,10 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
     public RelayCommand<string> ApplyModeCommand { get; }
 
     public RelayCommand ReviewCommand { get; }
+
+    public RelayCommand ShowAdvancedCommand { get; }
+
+    public RelayCommand ShowCleanupCommand { get; }
 
     public RelayCommand RunAdvancedCommand { get; }
 

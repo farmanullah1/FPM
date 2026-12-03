@@ -21,6 +21,7 @@
     <sys:Double x:Key="Space.10">40</sys:Double>
 
     <!-- Uniform Thickness variants of the same steps -->
+    <Thickness x:Key="Thickness.Top.2">0,8,0,0</Thickness>
     <Thickness x:Key="Thickness.1">4</Thickness>
     <Thickness x:Key="Thickness.2">8</Thickness>
     <Thickness x:Key="Thickness.3">12</Thickness>

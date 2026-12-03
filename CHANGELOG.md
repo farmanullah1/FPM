@@ -6,6 +6,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Deep cleanup review sheet and Advanced tab (V8-08b)**: the review is now a grouped sheet. Every approved row keeps
+  its stable `#`, category, tier, size and the method it will use, and each row can be unticked right there; the plan
+  is rebuilt through the same parser the command box uses, so the sheet and a typed command can never approve different
+  items. The sheet names the method (`Quarantine (restorable)`, `Delete permanently`, `Empty Recycle Bin`), offers
+  **Keep a restorable copy** (the executor's existing quarantine flag) and **Create a System Restore point first**
+  through the elevated helper, and both choices are remembered in settings. The Cleanup Center moved out of the Storage
+  page into the window's **Advanced** tab (rule inspector, approval ledger, history, profiles, schedule); Storage keeps a
+  card that opens that tab, and every old route still reaches the same window. V8-07's two deviations are closed: the
+  tray gained a **Process page** item that navigates the shell, and the Home Process card now reads the live
+  `In progress · {n} apps`.
 - **Process page (V8-07)**: running processes now live on their own page with **Apps · Background · Memory** tabs.
   The Apps tab follows the reference layout — the heaviest eight under "End these apps if needed", then "All apps" —
   with each row's name, PID, memory usage, CPU chip and outlined **End**; search and sort stay. **End asks the app to
