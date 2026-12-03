@@ -25,6 +25,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<ProcessViewModel> _process;
     private readonly Func<StartupPageViewModel> _startup;
     private readonly Func<DiskAnalysisViewModel> _diskAnalysis;
+    private readonly Func<FilesPageViewModel> _files;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -35,7 +36,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<DeepCleanupViewModel> deepCleanup,
         Func<ProcessViewModel> process,
         Func<StartupPageViewModel> startup,
-        Func<DiskAnalysisViewModel> diskAnalysis)
+        Func<DiskAnalysisViewModel> diskAnalysis,
+        Func<FilesPageViewModel> files)
     {
         _settings = settings;
         _logger = logger;
@@ -46,6 +48,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _process = process;
         _startup = startup;
         _diskAnalysis = diskAnalysis;
+        _files = files;
     }
 
     public int OpenCount => _registry.Count;
@@ -160,6 +163,13 @@ public sealed class FeatureWindowService : IFeatureWindowService
         if (string.Equals(key, FeatureSurfaces.DiskAnalysis, StringComparison.Ordinal))
         {
             return new DiskAnalysisView { DataContext = _diskAnalysis() };
+        }
+
+        if (string.Equals(key, FeatureSurfaces.Files, StringComparison.Ordinal))
+        {
+            var files = new FilesPage { DataContext = _files() };
+            files.HidePopOut();
+            return files;
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

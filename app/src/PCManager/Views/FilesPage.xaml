@@ -1,0 +1,274 @@
+<UserControl x:Class="PCManager.Views.FilesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             xmlns:converters="clr-namespace:PCManager.Converters"
+             xmlns:core="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
+             AutomationProperties.Name="Files">
+
+    <UserControl.Resources>
+        <converters:LocalThumbnailConverter x:Key="LocalThumbnail" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Storage › Files"
+                                    IconKey="Storage"
+                                    Title="Files"
+                                    Subtitle="Downloads, large files, and duplicates — review and move to the Recycle Bin."
+                                    PrimaryText="Scan"
+                                    PrimaryCommand="{Binding ScanActiveCommand}"
+                                    PopOutKey="files" />
+
+            <!-- Shared tab bar (§M3) -->
+            <WrapPanel Margin="{StaticResource Thickness.1}">
+                <Button Content="Downloads" Style="{StaticResource PillButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.Downloads}"
+                        AutomationProperties.Name="Downloads tab" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Large files" Style="{StaticResource PillButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.LargeFiles}"
+                        AutomationProperties.Name="Large files tab" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Duplicates" Style="{StaticResource PillButton}"
+                        Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.Duplicates}"
+                        AutomationProperties.Name="Duplicates tab" Margin="{StaticResource Thickness.1}" />
+            </WrapPanel>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                       AutomationProperties.Name="Files status" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <StackPanel>
+                <!-- Downloads tab (ST-06) -->
+                <StackPanel Visibility="{Binding IsDownloadsTab, Converter={StaticResource BoolToVisibility}}">
+                    <WrapPanel Margin="{StaticResource Thickness.1}">
+                        <ComboBox ItemsSource="{Binding DownloadsFilterOptions}"
+                                  SelectedValue="{Binding SelectedDownloadsFilter, Mode=TwoWay}"
+                                  SelectedValuePath="Value" DisplayMemberPath="Label"
+                                  MinWidth="170" AutomationProperties.Name="Downloads filter"
+                                  Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="{Binding DownloadsSummary}" Style="{StaticResource CaptionText}"
+                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                    </WrapPanel>
+
+                    <ItemsControl ItemsSource="{Binding VisibleDownloads}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Row.Margin}"
+                                        AutomationProperties.Name="{Binding AutomationName}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
+                                                  Margin="{StaticResource Thickness.1}"
+                                                  AutomationProperties.Name="{Binding AutomationName}" />
+                                        <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.1}">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                                        <Button Grid.Column="3" Content="Open folder" Style="{StaticResource PillButton}"
+                                                Command="{Binding DataContext.OpenFileLocationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding Path}"
+                                                AutomationProperties.Name="Open file location" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Large files tab (ST-04) -->
+                <StackPanel Visibility="{Binding IsLargeFilesTab, Converter={StaticResource BoolToVisibility}}">
+                    <Grid Margin="{StaticResource Thickness.1}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding ScanPath, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Folder or drive to scan" AutomationProperties.Name="Large files scan path" />
+                        <TextBlock Grid.Column="1" Text="{Binding LargeThresholdText}" Style="{StaticResource CaptionText}"
+                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                    </Grid>
+                    <WrapPanel Margin="{StaticResource Thickness.1}">
+                        <Button Content="&gt; 10 MB" Style="{StaticResource PillButton}" Command="{Binding ScanLargeThresholdCommand}" CommandParameter="10" Margin="{StaticResource Thickness.1}" />
+                        <Button Content="&gt; 50 MB" Style="{StaticResource PillButton}" Command="{Binding ScanLargeThresholdCommand}" CommandParameter="50" Margin="{StaticResource Thickness.1}" />
+                        <Button Content="&gt; 100 MB" Style="{StaticResource PillButton}" Command="{Binding ScanLargeThresholdCommand}" CommandParameter="100" Margin="{StaticResource Thickness.1}" />
+                        <Button Content="&gt; 500 MB" Style="{StaticResource PillButton}" Command="{Binding ScanLargeThresholdCommand}" CommandParameter="500" Margin="{StaticResource Thickness.1}" />
+                        <Button Content="&gt; 1 GB" Style="{StaticResource PillButton}" Command="{Binding ScanLargeThresholdCommand}" CommandParameter="1024" Margin="{StaticResource Thickness.1}" />
+                        <ComboBox ItemsSource="{Binding LargeCategoryOptions}"
+                                  SelectedValue="{Binding SelectedLargeCategory, Mode=TwoWay}"
+                                  SelectedValuePath="Value" DisplayMemberPath="Label"
+                                  MinWidth="130" AutomationProperties.Name="Large file type filter"
+                                  Margin="{StaticResource Thickness.1}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding LargeFilesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
+
+                    <ItemsControl ItemsSource="{Binding VisibleLargeFiles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Row.Margin}"
+                                        AutomationProperties.Name="{Binding AutomationName}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
+                                                  Margin="{StaticResource Thickness.1}"
+                                                  AutomationProperties.Name="{Binding AutomationName}" />
+                                        <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.1}">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Path}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <Border Grid.Column="2" Style="{StaticResource Chip}" Margin="{StaticResource Thickness.1}" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CategoryText}" Style="{StaticResource CaptionText}" />
+                                        </Border>
+                                        <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                                        <Button Grid.Column="4" Content="Open file location" Style="{StaticResource PillButton}"
+                                                Command="{Binding DataContext.OpenFileLocationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding Path}"
+                                                AutomationProperties.Name="Open file location" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Duplicates tab (ST-05) -->
+                <StackPanel Visibility="{Binding IsDuplicatesTab, Converter={StaticResource BoolToVisibility}}">
+                    <WrapPanel Margin="{StaticResource Thickness.1}">
+                        <ComboBox ItemsSource="{Binding KeepRuleOptions}"
+                                  SelectedValue="{Binding SelectedKeepRule, Mode=TwoWay}"
+                                  SelectedValuePath="Value" DisplayMemberPath="Label"
+                                  MinWidth="140" AutomationProperties.Name="Duplicate keep rule"
+                                  Margin="{StaticResource Thickness.1}" />
+                        <TextBox Text="{Binding PreferredKeepFolder, UpdateSourceTrigger=PropertyChanged}"
+                                 MinWidth="180" ToolTip="Preferred folder when keeping copies in folder"
+                                 AutomationProperties.Name="Preferred keep folder"
+                                 Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="Show thumbnails" IsChecked="{Binding ShowThumbnails, Mode=TwoWay}"
+                                  VerticalAlignment="Center" Margin="{StaticResource Thickness.2}"
+                                  AutomationProperties.Name="Show local thumbnails" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding DuplicatesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Full SHA-256 check. At least one copy is always kept; extras move to the Recycle Bin."
+                               Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+
+                    <ItemsControl ItemsSource="{Binding DuplicateGroups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Row.Margin}"
+                                        AutomationProperties.Name="{Binding AutomationName}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
+                                                  Margin="{StaticResource Thickness.1}"
+                                                  AutomationProperties.Name="{Binding AutomationName}" />
+                                        <Image Grid.Column="1" Width="36" Height="36" Margin="{StaticResource Thickness.1}"
+                                               Stretch="UniformToFill"
+                                               Visibility="{Binding HasThumbnail, Converter={StaticResource BoolToVisibility}}">
+                                            <Image.Source>
+                                                <MultiBinding Converter="{StaticResource LocalThumbnail}">
+                                                    <Binding Path="ThumbnailPath" />
+                                                    <Binding Path="DataContext.ShowThumbnails" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                                </MultiBinding>
+                                            </Image.Source>
+                                        </Image>
+                                        <StackPanel Grid.Column="2" Margin="{StaticResource Thickness.1}">
+                                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding KeepText}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding KeepPath}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="3" Text="{Binding CountText}" Style="{StaticResource CaptionText}"
+                                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                                        <TextBlock Grid.Column="4" Text="{Binding WasteText}" FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Inline Recycle Bin review sheet (§M3) -->
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}"
+                        Margin="{StaticResource Card.Margin}"
+                        Visibility="{Binding IsReviewOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ReviewHeadline}" FontWeight="SemiBold" />
+                        <TextBlock Text="Recycle Bin only — nothing is permanently deleted; at least one copy of every duplicate is always kept."
+                                   Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                        <ItemsControl ItemsSource="{Binding ReviewPreviewLines}" MaxHeight="160" Margin="{StaticResource Thickness.1}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                            <Button Content="Confirm move to Recycle Bin" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding ConfirmRecycleCommand}"
+                                    AutomationProperties.Name="Confirm move to Recycle Bin"
+                                    Margin="{StaticResource Thickness.1}" />
+                            <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelReviewCommand}"
+                                    AutomationProperties.Name="Cancel recycle review"
+                                    Margin="{StaticResource Thickness.1}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Sticky shared selection bar (§M3) -->
+        <Border Grid.Row="2" Background="{DynamicResource Surface.2}"
+                BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0"
+                Padding="{StaticResource Thickness.3}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding SelectionSummary}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="Clear" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ClearSelectionCommand}"
+                        AutomationProperties.Name="Clear file selection"
+                        Margin="{StaticResource Thickness.1}" />
+                <Button Grid.Column="2" Content="{Binding RecycleButtonText}" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding ReviewRecycleCommand}"
+                        AutomationProperties.Name="Move selected to Recycle Bin"
+                        Margin="{StaticResource Thickness.1}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

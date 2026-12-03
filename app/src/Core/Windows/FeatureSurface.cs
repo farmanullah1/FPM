@@ -49,6 +49,8 @@ public static class FeatureSurfaces
 
     public const string DiskAnalysis = "disk-analysis";
 
+    public const string Files = "files";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -110,6 +112,15 @@ public static class FeatureSurfaces
             FeaturePreset.Landscape,
             OwnChrome: true,
             MinWidth: 640,
+            MinHeight: 480),
+        new FeatureSurface(
+            Files,
+            "Files",
+            "Downloads, large files and duplicates",
+            "Storage",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
             MinHeight: 480),
     };
 

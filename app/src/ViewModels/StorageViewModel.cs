@@ -92,6 +92,8 @@ public sealed partial class StorageViewModel : ViewModelBase
     private readonly IQuarantineService _quarantine;
     private readonly IUserConfirmationService _confirmation;
     private readonly IStorageIntelligenceService? _storageIntelligence;
+    private readonly FilesPageViewModel? _filesPage;
+    private readonly INavigationService? _navigation;
 
     private long _largeFileThresholdBytes;
     private CleanupScanResult? _scan;
@@ -116,7 +118,9 @@ public sealed partial class StorageViewModel : ViewModelBase
         IUserConfirmationService confirmation,
         StorageMapViewModel storageMap,
         GrowthWatchViewModel growthWatch,
-        IStorageIntelligenceService? storageIntelligence = null)
+        IStorageIntelligenceService? storageIntelligence = null,
+        FilesPageViewModel? filesPage = null,
+        INavigationService? navigation = null)
     {
         _storage = storage;
         _cleanupScanner = cleanupScanner;
@@ -136,6 +140,8 @@ public sealed partial class StorageViewModel : ViewModelBase
         StorageMap = storageMap;
         GrowthWatch = growthWatch;
         _storageIntelligence = storageIntelligence;
+        _filesPage = filesPage;
+        _navigation = navigation;
 
         ScanCleanupCommand = new AsyncRelayCommand(ScanCleanupAsync, () => !IsBusy);
         ReviewSelectedCommand = new AsyncRelayCommand(ReviewSelectedAsync, () => !IsBusy && CleanupItems.Count > 0);
@@ -148,10 +154,9 @@ public sealed partial class StorageViewModel : ViewModelBase
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
         OpenDiskAnalysisCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DiskAnalysis));
-        OpenDownloadsCommand = new RelayCommand(() => _ = ScanDownloadsAsync());
-        OpenLargeFilesCommand = new RelayCommand(() =>
-            _ = FilterLargeFilesAsync("100"));
-        OpenDuplicatesCommand = new RelayCommand(() => _ = FindDuplicatesAsync());
+        OpenDownloadsCommand = new RelayCommand(() => OpenFilesTab(FilesTab.Downloads));
+        OpenLargeFilesCommand = new RelayCommand(() => OpenFilesTab(FilesTab.LargeFiles));
+        OpenDuplicatesCommand = new RelayCommand(() => OpenFilesTab(FilesTab.Duplicates));
         OpenGrowthForecastCommand = new RelayCommand(
             () => _ = GrowthWatch.LoadAsync());
         OpenRecycleBinRouteCommand = new RelayCommand(OpenRecycleBin);
@@ -515,6 +520,29 @@ public sealed partial class StorageViewModel : ViewModelBase
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    private void OpenFilesTab(FilesTab tab)
+    {
+        if (_filesPage is not null && _navigation is not null)
+        {
+            _filesPage.OpenTab(tab);
+            _navigation.Navigate(PageKeys.Files);
+            return;
+        }
+
+        switch (tab)
+        {
+            case FilesTab.Downloads:
+                _ = ScanDownloadsAsync();
+                break;
+            case FilesTab.LargeFiles:
+                _ = FilterLargeFilesAsync("100");
+                break;
+            case FilesTab.Duplicates:
+                _ = FindDuplicatesAsync();
+                break;
         }
     }
 

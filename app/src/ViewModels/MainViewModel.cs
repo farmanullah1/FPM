@@ -25,6 +25,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly MemoryViewModel _memory;
     private readonly ProcessViewModel _process;
     private readonly StartupPageViewModel _startup;
+    private readonly FilesPageViewModel _files;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -38,6 +39,7 @@ public sealed partial class MainViewModel : ObservableObject
         MemoryViewModel memory,
         ProcessViewModel process,
         StartupPageViewModel startup,
+        FilesPageViewModel files,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -52,6 +54,7 @@ public sealed partial class MainViewModel : ObservableObject
         _memory = memory;
         _process = process;
         _startup = startup;
+        _files = files;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -66,6 +69,7 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Storage, "Storage", "Cleanup and disks", "Storage", storage),
             new(PageKeys.Apps, "Apps", "Processes and startup", "Apps", apps),
             new(PageKeys.Startup, "Startup", "Apps that start with Windows", "StartupApps", startup),
+            new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
             new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
             new(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat)
         };
@@ -239,6 +243,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Storage", "Navigation", "Ctrl+4", () => SelectPage(PageKeys.Storage)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Apps", "Navigation", "Ctrl+5", () => SelectPage(PageKeys.Apps)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Startup", "Navigation", string.Empty, () => SelectPage(PageKeys.Startup)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Files", "Navigation", string.Empty, () => SelectPage(PageKeys.Files)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
@@ -251,6 +256,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Disk analysis window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DiskAnalysis)));
         _allCommands.Add(new CommandPaletteEntry("Open Process window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Process)));
         _allCommands.Add(new CommandPaletteEntry("Open Startup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Startup)));
+        _allCommands.Add(new CommandPaletteEntry("Open Files window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Files)));
 
         // Actions execute the same command the page's button runs; page-bound commands also
         // navigate first so their progress and result are visible.
@@ -258,8 +264,16 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Capture every screen", "Action", string.Empty, () => Invoke(_home.CaptureCommand)));
         _allCommands.Add(new CommandPaletteEntry("One-Click Cleanup scan", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.ScanCleanupCommand)));
         _allCommands.Add(new CommandPaletteEntry("Analyze Component Store (DISM)", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.AnalyzeDismCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Scan Downloads folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.ScanDownloadsCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Find duplicate files", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.FindDuplicatesCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Scan Downloads folder", "Action", string.Empty, () =>
+        {
+            _files.OpenTab(FilesTab.Downloads);
+            RunOn(PageKeys.Files, _files.ScanActiveCommand);
+        }));
+        _allCommands.Add(new CommandPaletteEntry("Find duplicate files", "Action", string.Empty, () =>
+        {
+            _files.OpenTab(FilesTab.Duplicates);
+            RunOn(PageKeys.Files, _files.ScanActiveCommand);
+        }));
         _allCommands.Add(new CommandPaletteEntry("Windows Defender quick scan", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.StartQuickScanCommand)));
         _allCommands.Add(new CommandPaletteEntry("Flush DNS resolver cache", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.FlushDnsCommand)));
         _allCommands.Add(new CommandPaletteEntry("Network diagnostics and latency test", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RunNetworkDiagnosticsCommand)));
