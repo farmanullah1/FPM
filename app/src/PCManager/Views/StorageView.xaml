@@ -31,24 +31,40 @@
                 </Button>
             </Grid>
 
-            <!-- System drive -->
+            <!-- V8-10a: Storage management drive card and reference-order rows. -->
             <Border x:Name="CleanupCenterCard" Style="{StaticResource Card}" Padding="12">
                 <StackPanel>
                     <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
                         <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Drive" Size="20" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="System drive" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                            <controls:Icon3D Key="Drive" Size="22" Margin="{StaticResource Thickness.1}" />
+                            <TextBlock Text="Storage management" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
-                        <TextBlock Text="{Binding SystemDriveName}" FontSize="18" FontWeight="SemiBold"
-                                   HorizontalAlignment="Right" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding AvailableDrives}"
+                                  SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"
+                                  MinWidth="90"
+                                  AutomationProperties.Name="System drive"
+                                  ToolTip="Choose a measured fixed drive" />
                     </Grid>
-                    <ProgressBar Style="{StaticResource ThinProgress}" Height="10" Margin="0,10,0,8"
+                    <ProgressBar Style="{StaticResource ThinProgress}" Height="10" Margin="{StaticResource Thickness.2}"
                                  Value="{Binding DriveUsedPercent, Mode=OneWay}" />
                     <Grid>
-                        <TextBlock Text="{Binding DriveUsedText}" Style="{StaticResource CaptionText}" />
-                        <TextBlock Text="{Binding DriveFreeText}" Style="{StaticResource CaptionText}" HorizontalAlignment="Right" />
+                        <TextBlock Text="{Binding DriveUsedText}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding DriveFreeText}" Style="{StaticResource CaptionText}"
+                                   HorizontalAlignment="Right" />
                     </Grid>
-                    <TextBlock Text="{Binding DriveSummary}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                    <WrapPanel Margin="{StaticResource Thickness.1}">
+                        <TextBlock Text="Used" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}" />
+                        <TextBlock Text="Free" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}" />
+                        <TextBlock Text="Category breakdown: unavailable until measured"
+                                   Style="{StaticResource CaptionText}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding DriveSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
 
                     <!-- Physical Drive Hardware Health -->
                     <ItemsControl ItemsSource="{Binding PhysicalDrives}" Margin="0,10,0,0">
@@ -98,6 +114,93 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Reference-order storage routes. Commands stay on the existing measured services. -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
+                    Margin="0,10,0,0">
+                <StackPanel>
+                    <Grid Margin="{StaticResource Thickness.1}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Disk analysis" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="›" Style="{StaticResource CaptionButton}"
+                                Command="{Binding OpenDiskAnalysisCommand}"
+                                AutomationProperties.Name="Open Disk analysis" />
+                    </Grid>
+                    <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="Deep cleanup" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding CleanupSummary}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                            <Button Content="Scan" Style="{StaticResource SecondaryButton}"
+                                    HorizontalAlignment="Right" Command="{Binding OpenDeepCleanupCommand}"
+                                    AutomationProperties.Name="Open Deep cleanup" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
+                        <Grid>
+                            <TextBlock Text="Downloaded files" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Content="›" Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
+                                    Command="{Binding OpenDownloadsCommand}"
+                                    AutomationProperties.Name="Open Downloaded files" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Large files" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Content="100 MB ›" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding OpenLargeFilesCommand}"
+                                    AutomationProperties.Name="Scan for large files" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Duplicate files" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding DuplicateSummary}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Scan ›" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding OpenDuplicatesCommand}"
+                                    AutomationProperties.Name="Scan duplicate files" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
+                        <Grid>
+                            <TextBlock Text="Storage Sense" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <CheckBox HorizontalAlignment="Right" IsChecked="{Binding StorageSenseEnabled, Mode=TwoWay}"
+                                      AutomationProperties.Name="Storage Sense enabled" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                        <Button Content="One-Click Cleanup" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding OpenDeepCleanupCommand}"
+                                AutomationProperties.Name="Open One-Click Cleanup"
+                                Margin="{StaticResource Thickness.1}" />
+                        <Button Content="Recycle Bin" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenRecycleBinRouteCommand}"
+                                AutomationProperties.Name="Open Recycle Bin"
+                                Margin="{StaticResource Thickness.1}" />
+                        <Button Content="Growth forecast" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenGrowthForecastCommand}"
+                                AutomationProperties.Name="Open Growth forecast"
+                                Margin="{StaticResource Thickness.1}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CleanupScheduleNextRunText}" Style="{StaticResource CaptionText}"
+                               Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
             </Border>
 

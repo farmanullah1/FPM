@@ -166,7 +166,8 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-08b | Review and confirm sheet polish (per-row review, methods, restore-point toggle), Advanced tab hosting the Cleanup Center | **DONE 2026-12-03** — grouped review sheet with a tick per row (unticking rebuilds the plan through the same parser), `#`/category/tier/size/method per row, quarantine and System Restore point toggles persisted in settings, raised footer with Back/Confirm; the Cleanup Center moved out of Storage into the window's **Advanced** tab (`CleanupCenterView`, palette and Storage-card routes land on that tab); 6 new tests, **636 total**; sheet and Advanced captured at 1280×800 plus the 560×760 sheet in both themes |
 | V8-08c | Cleanup report (cleaned vs skipped, per-drive free space, Undo/quarantine, Export) | **DONE 2026-12-03** — the Deep cleanup window now shows a measured report with cleaned/skipped rows, freed space, executor re-measurement per drive, quarantine Undo routing and Markdown/CSV export; focused report test plus 639 tests |
 | V8-09 | Startup page | **DONE 2026-12-03** — dedicated in-app Startup page, real entry filters, persisted New baseline, boot-time header, toggle undo, Windows settings link, Home/Apps/palette/Pop-out routes, and Pop-out feature registration; 641 tests |
-| V8-10a–c | Storage rows, Disk analysis window, Files page | open |
+| V8-10a | Storage page rows and drive card | **DONE 2026-12-03** — Storage management drive dropdown, real used/free values, honest unavailable category state, reference-order routes and FPM extras; 644 tests |
+| V8-10b–c | Disk analysis window, Files page | open |
 | V8-11 | Apps v2 (hub, deep uninstall, updates) | open |
 | V8-12 | AI Tools v2 | open |
 | V8-13a–d | Toolbar pill, vertical dock, editor, virtual-desktop test | open |

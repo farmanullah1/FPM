@@ -1232,3 +1232,17 @@ matrix remain explicitly unverified; V8-09 is next. not automatable with the sti
 | Not checked | live registry/task/Startup-folder toggles, live Undo, Windows settings launch, 360/460/640/1280 and Light/Dark captures | runtime destructive/toggle checks remain owner-machine work |
 
 **V8-09 acceptance:** implemented and unit-tested; live startup mutations and visual captures remain open. not automatable with the still-capture harness |
+
+## 2026-12-03 — V8-10a Storage page rows
+
+| Step | Evidence | Result |
+|---|---|---|
+| Drive card | `StorageViewModel.ResolveSelectedDrive` and `AvailableDrives` prefer the system root, then fall back to the first measured fixed drive | drive dropdown uses real `DriveSpace` values; blank names are rejected |
+| Reference layout | `StorageView.xaml` leads with Storage management and adds Disk analysis, Deep cleanup, Downloads, Large files, Duplicate files and Storage Sense rows | category breakdown explicitly says unavailable instead of inventing allocations |
+| Existing routes | rows reuse Deep cleanup, Downloads scan, 100 MB large-file scan, duplicate scan, Storage Sense, Recycle Bin and Growth forecast commands | no new destructive paths; Storage Sense and duplicate actions remain the existing services |
+| Tests | `StoragePageTests` system-root preference, fallback and blank-name rejection | 644 tests passed |
+| Build/gates | solution build, full tests, XAML lint, contrast and IconGen | 0 warnings / 0 errors; 644 passed; lint 350 now, contrast OK; 113/213 icons |
+| Not checked | live dropdown across multiple drives, Disk analysis window (V8-10b), 360/460/640/1280 and Light/Dark captures | not claimed; live Storage captures remain open |
+
+**V8-10a acceptance:** implemented and unit-tested. Disk analysis remains scheduled for V8-10b; live
+multi-drive and visual verification remain open. not automatable with the still-capture harness |

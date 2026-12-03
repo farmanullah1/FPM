@@ -6,6 +6,11 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Storage page rows (V8-10a)**: the Storage page now leads with `Storage management`, a real fixed-drive
+  dropdown, used/free measurements and an honest unavailable category-breakdown state. Reference-order rows route
+  through existing real actions for Disk analysis, Deep cleanup, Downloads, 100 MB large-file scans, duplicate
+  scans and Storage Sense. FPM extras keep One-Click Cleanup, Recycle Bin, Growth forecast and the next-scheduled
+  preview visible. No duplicate or category size is fabricated.
 - **Startup page (V8-09)**: Startup is now a dedicated in-app page reachable from the Home card, Apps route,
   command palette and Pop-out window. It lists real startup entries, enabled/disabled filters, New entries measured
   against a persisted baseline, measured boot time, and the existing Windows startup-settings link. Toggles revert

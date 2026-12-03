@@ -64,6 +64,18 @@ public sealed class CleanupItemViewModel : ObservableObject
 /// </summary>
 public sealed partial class StorageViewModel : ViewModelBase
 {
+    public static DriveSpace? ResolveSelectedDrive(
+        IEnumerable<DriveSpace> drives,
+        string systemRoot)
+    {
+        DriveSpace[] measured = drives.Where(drive =>
+            !string.IsNullOrWhiteSpace(drive.Name)).ToArray();
+
+        return measured.FirstOrDefault(drive =>
+                   string.Equals(drive.Name, systemRoot, StringComparison.OrdinalIgnoreCase))
+               ?? measured.FirstOrDefault();
+    }
+
     private readonly IStorageService _storage;
     private readonly ICleanupScanner _cleanupScanner;
     private readonly ICleanupCommandParser _cleanupParser;
@@ -134,6 +146,15 @@ public sealed partial class StorageViewModel : ViewModelBase
         OpenCleanupLogCommand = new RelayCommand(OpenCleanupLogFolder);
         OpenDeepCleanupCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
+        OpenDiskAnalysisCommand = new RelayCommand(
+            () => _ = StorageMap.LoadAsync());
+        OpenDownloadsCommand = new RelayCommand(() => _ = ScanDownloadsAsync());
+        OpenLargeFilesCommand = new RelayCommand(() =>
+            _ = FilterLargeFilesAsync("100"));
+        OpenDuplicatesCommand = new RelayCommand(() => _ = FindDuplicatesAsync());
+        OpenGrowthForecastCommand = new RelayCommand(
+            () => _ = GrowthWatch.LoadAsync());
+        OpenRecycleBinRouteCommand = new RelayCommand(OpenRecycleBin);
 
         // V8-08b: the Cleanup Center moved into the Deep cleanup window's Advanced tab; this route opens it there.
         OpenCleanupCenterCommand = new RelayCommand(
@@ -166,6 +187,7 @@ public sealed partial class StorageViewModel : ViewModelBase
     public ObservableCollection<QuarantineEntry> QuarantineEntries { get; } = new();
     public ObservableCollection<DriveHealthInfo> PhysicalDrives { get; } = new();
     public ObservableCollection<StorageFolderItem> DownloadItems { get; } = new();
+    public ObservableCollection<DriveSpace> AvailableDrives { get; } = new();
 
     /// <summary>v7 §14 Storage map card; a separate view model so the map measures on demand.</summary>
     public StorageMapViewModel StorageMap { get; }
@@ -185,6 +207,12 @@ public sealed partial class StorageViewModel : ViewModelBase
     public RelayCommand CancelPlanCommand { get; }
     public RelayCommand OpenCleanupLogCommand { get; }
     public RelayCommand OpenDeepCleanupCommand { get; }
+    public RelayCommand OpenDiskAnalysisCommand { get; }
+    public RelayCommand OpenDownloadsCommand { get; }
+    public RelayCommand OpenLargeFilesCommand { get; }
+    public RelayCommand OpenDuplicatesCommand { get; }
+    public RelayCommand OpenGrowthForecastCommand { get; }
+    public RelayCommand OpenRecycleBinRouteCommand { get; }
     public RelayCommand OpenCleanupCenterCommand { get; }
     public RelayCommand ExportMarkdownCommand { get; }
     public RelayCommand ExportCsvCommand { get; }
@@ -200,6 +228,9 @@ public sealed partial class StorageViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _systemDriveName = "C:";
+
+    [ObservableProperty]
+    private DriveSpace? _selectedDrive;
 
     [ObservableProperty]
     private string _driveSummary = "Reading drive information...";
@@ -311,6 +342,21 @@ public sealed partial class StorageViewModel : ViewModelBase
         }
     }
 
+    partial void OnSelectedDriveChanged(DriveSpace? value)
+    {
+        if (value is null)
+        {
+            return;
+        }
+
+        SystemDriveName = value.Name.TrimEnd('\\');
+        DriveUsedPercent = value.UsedPercent;
+        DriveUsedText = $"{ByteFormatter.Format(value.UsedBytes)} used";
+        DriveFreeText = $"{ByteFormatter.Format(value.FreeBytes)} free";
+        DriveSummary = $"{value.Format} · {value.SizeSummary}";
+        ScanPath = value.Name;
+    }
+
     partial void OnHasPendingPlanChanged(bool value)
     {
         ExecutePlanCommand.NotifyCanExecuteChanged();
@@ -358,6 +404,12 @@ public sealed partial class StorageViewModel : ViewModelBase
         try
         {
             IReadOnlyList<DriveSpace> drives = await _storage.GetDrivesAsync();
+            AvailableDrives.Clear();
+            foreach (DriveSpace drive in drives.Where(drive => !string.IsNullOrWhiteSpace(drive.Name)))
+            {
+                AvailableDrives.Add(drive);
+            }
+
             string systemRoot = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) ?? "C:\\";
 
             DriveSpace? system = drives.FirstOrDefault(d => string.Equals(d.Name, systemRoot, StringComparison.OrdinalIgnoreCase))
@@ -369,11 +421,7 @@ public sealed partial class StorageViewModel : ViewModelBase
                 return;
             }
 
-            SystemDriveName = system.Name.TrimEnd('\\');
-            DriveUsedPercent = system.UsedPercent;
-            DriveUsedText = $"{ByteFormatter.Format(system.UsedBytes)} used";
-            DriveFreeText = $"{ByteFormatter.Format(system.FreeBytes)} free";
-            DriveSummary = $"{system.Format} · {system.SizeSummary}";
+            SelectedDrive = ResolveSelectedDrive(AvailableDrives, systemRoot);
 
             if (_storageIntelligence is not null)
             {
