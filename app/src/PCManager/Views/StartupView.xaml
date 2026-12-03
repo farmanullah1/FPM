@@ -1,0 +1,113 @@
+<UserControl x:Class="PCManager.Views.StartupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             xmlns:views="clr-namespace:PCManager.Views"
+             AutomationProperties.Name="Startup">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Apps › Startup"
+                                    IconKey="StartupApps"
+                                    Title="Startup"
+                                    Subtitle="{Binding HeaderText}"
+                                    PrimaryText="Refresh"
+                                    PrimaryCommand="{Binding RefreshCommand}"
+                                    PopOutKey="startup" />
+
+            <WrapPanel Margin="{StaticResource Thickness.1}">
+                <ComboBox ItemsSource="{Binding Filters}"
+                          SelectedItem="{Binding Filter, Mode=TwoWay}"
+                          MinWidth="120"
+                          AutomationProperties.Name="Filter startup apps"
+                          Margin="{StaticResource Thickness.1}" />
+                <Button Content="Set New baseline"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding SetBaselineCommand}"
+                        AutomationProperties.Name="Set startup New baseline"
+                        Margin="{StaticResource Thickness.1}" />
+                <Button Content="Open Windows startup settings"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding OpenSettingsCommand}"
+                        AutomationProperties.Name="Open Windows startup settings"
+                        Margin="{StaticResource Thickness.1}" />
+            </WrapPanel>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                       AutomationProperties.Name="Startup status" />
+
+            <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                    Margin="{StaticResource Thickness.1}"
+                    Visibility="{Binding HasUndo, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    <Button Grid.Column="1" Content="Undo" Style="{StaticResource PillButton}"
+                            Command="{Binding UndoCommand}" AutomationProperties.Name="Undo startup change"
+                            Margin="{StaticResource Thickness.1}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <ItemsControl ItemsSource="{Binding VisibleApps}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                Margin="{StaticResource Thickness.1}"
+                                AutomationProperties.Name="{Binding Name}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <controls:Icon3D Key="StartupApps" Size="24" Tint="Neutral"
+                                                 VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                            Margin="{StaticResource Thickness.1}">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Command}" Style="{StaticResource CaptionText}"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}" />
+                                    <TextBlock Text="{Binding PublisherText}" Style="{StaticResource CaptionText}" />
+                                    <TextBlock Text="{Binding ImpactText}" Style="{StaticResource CaptionText}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                            Margin="{StaticResource Thickness.2}">
+                                    <TextBlock Text="{Binding SourceText}" Style="{StaticResource CaptionText}"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding SignatureText}" Style="{StaticResource CaptionText}"
+                                               HorizontalAlignment="Right" />
+                                </StackPanel>
+
+                                <CheckBox Grid.Column="3" Style="{StaticResource ToggleSwitch}"
+                                          VerticalAlignment="Center"
+                                          IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                          IsEnabled="{Binding CanToggle}"
+                                          AutomationProperties.Name="{Binding Name}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

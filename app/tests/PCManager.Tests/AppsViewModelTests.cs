@@ -79,6 +79,38 @@ public sealed class AppsViewModelTests
         Assert.Equal(2, AppsViewModel.FilterStartupApps(apps, "missing").Count);
     }
 
+    [Fact]
+    public void Dedicated_startup_New_filter_marks_only_entries_outside_the_baseline()
+    {
+        StartupAppViewModel[] apps =
+        {
+            Startup("Existing", true),
+            Startup("Added", false),
+        };
+
+        IReadOnlySet<string> baseline = new HashSet<string> { "Existing" };
+        IReadOnlyList<StartupAppViewModel> filtered =
+            StartupPageViewModel.FilterApps(apps, "New", baseline);
+
+        Assert.Equal("Added", Assert.Single(filtered).Name);
+    }
+
+    [Fact]
+    public void Dedicated_startup_filters_enabled_disabled_and_all_by_real_state()
+    {
+        StartupAppViewModel[] apps =
+        {
+            Startup("Enabled app", true),
+            Startup("Disabled app", false),
+        };
+
+        Assert.Equal(2, StartupPageViewModel.FilterApps(apps, "All", null).Count);
+        Assert.Equal("Enabled app",
+            Assert.Single(StartupPageViewModel.FilterApps(apps, "Enabled", null)).Name);
+        Assert.Equal("Disabled app",
+            Assert.Single(StartupPageViewModel.FilterApps(apps, "Disabled", null)).Name);
+    }
+
     private static StartupAppViewModel Startup(string name, bool enabled) =>
         new(
             new StartupApp

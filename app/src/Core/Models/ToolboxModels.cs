@@ -137,6 +137,12 @@ public sealed class AppSettings
     /// <summary>§7.3 confirm sheet (V8-08b): ask the helper for a System Restore point before cleaning.</summary>
     public bool CleanupCreateRestorePoint { get; set; } = true;
 
+    /// <summary>V8-09: startup IDs seen when the New baseline was established.</summary>
+    public List<string> StartupBaselineIds { get; set; } = new();
+
+    /// <summary>V8-09: false until the first startup list establishes its baseline.</summary>
+    public bool StartupBaselineInitialized { get; set; }
+
     /// <summary>Active application language code ("en" or "ur").</summary>
     public string Language { get; set; } = "en";
 

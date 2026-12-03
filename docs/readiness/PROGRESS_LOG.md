@@ -1218,3 +1218,17 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 
 **V8-08c acceptance:** implemented and unit-tested. Live destructive confirmation and the visual/report
 matrix remain explicitly unverified; V8-09 is next. not automatable with the still-capture harness |
+
+## 2026-12-03 — V8-09 Startup page
+
+| Step | Evidence | Result |
+|---|---|---|
+| Dedicated page | `StartupPageViewModel` + `StartupView.xaml` provide All/Enabled/Disabled/New filters, real startup rows, refresh, baseline, Windows settings link and undo | no fake startup, publisher or impact values |
+| Baseline | `AppSettings.StartupBaselineIds` and `StartupBaselineInitialized` persist the first observed set and support Set New baseline | New filter excludes baseline IDs |
+| Toggle/undo | `StartupAppViewModel` keeps the existing real process toggle path and reverts failed writes; the page records the inverse of a successful toggle | Undo routes through `IProcessService`; no registry shortcut is written outside the existing manager |
+| Routing | `PageKeys.Startup`, MainViewModel, Home, Apps and command palette navigate to the page; `FeatureSurfaces.Startup` provides the Pop-out | old Apps startup card exposes an Open page button |
+| Tests | `AppsViewModelTests` startup baseline/filter cases | 641 tests passed |
+| Build/gates | solution build, tests, XAML lint, contrast, IconGen | 0 warnings / 0 errors; 641 passed; lint 351; contrast OK both themes; 113/213 icons |
+| Not checked | live registry/task/Startup-folder toggles, live Undo, Windows settings launch, 360/460/640/1280 and Light/Dark captures | runtime destructive/toggle checks remain owner-machine work |
+
+**V8-09 acceptance:** implemented and unit-tested; live startup mutations and visual captures remain open. not automatable with the still-capture harness |

@@ -42,6 +42,9 @@
             <DataTemplate DataType="{x:Type vm:ProcessViewModel}">
                 <views:ProcessView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:StartupPageViewModel}">
+                <views:StartupView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsView />
             </DataTemplate>

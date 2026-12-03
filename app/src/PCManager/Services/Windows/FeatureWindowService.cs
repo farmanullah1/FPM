@@ -23,6 +23,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<HealthCheckViewModel> _healthCheck;
     private readonly Func<DeepCleanupViewModel> _deepCleanup;
     private readonly Func<ProcessViewModel> _process;
+    private readonly Func<StartupPageViewModel> _startup;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -31,7 +32,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<StorageViewModel> storage,
         Func<HealthCheckViewModel> healthCheck,
         Func<DeepCleanupViewModel> deepCleanup,
-        Func<ProcessViewModel> process)
+        Func<ProcessViewModel> process,
+        Func<StartupPageViewModel> startup)
     {
         _settings = settings;
         _logger = logger;
@@ -40,6 +42,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _healthCheck = healthCheck;
         _deepCleanup = deepCleanup;
         _process = process;
+        _startup = startup;
     }
 
     public int OpenCount => _registry.Count;
@@ -142,6 +145,13 @@ public sealed class FeatureWindowService : IFeatureWindowService
             var process = new ProcessView { DataContext = _process() };
             process.HidePopOut();
             return process;
+        }
+
+        if (string.Equals(key, FeatureSurfaces.Startup, StringComparison.Ordinal))
+        {
+            var startup = new StartupView { DataContext = _startup() };
+            startup.HidePopOut();
+            return startup;
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

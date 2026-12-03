@@ -92,6 +92,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
     private readonly ISettingsService _settings;
     private readonly IAppLogger _logger;
     private readonly IAppLeftoverScanner? _leftoverScanner;
+    private readonly INavigationService? _navigation;
     private readonly DispatcherTimer _timer;
 
     private IReadOnlyList<InstalledApp> _allInstalled = Array.Empty<InstalledApp>();
@@ -107,7 +108,8 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         ISettingsService settings,
         IAppLogger logger,
         BootTimeViewModel bootTime,
-        IAppLeftoverScanner? leftoverScanner = null)
+        IAppLeftoverScanner? leftoverScanner = null,
+        INavigationService? navigation = null)
     {
         _processes = processes;
         _installedApps = installedApps;
@@ -117,12 +119,14 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
         _logger = logger;
         BootTime = bootTime;
         _leftoverScanner = leftoverScanner;
+        _navigation = navigation;
 
         RefreshCommand = new AsyncRelayCommand(LoadAsync, () => !IsBusy);
         RefreshStartupCommand = new AsyncRelayCommand(LoadStartupAsync, () => !IsBusy);
         ScanLeftoversCommand = new AsyncRelayCommand(() => ScanLeftoversAsync(LeftoverTargetApp), () => !IsBusy && !IsScanningLeftovers);
         CleanLeftoversCommand = new AsyncRelayCommand(CleanLeftoversAsync, () => !IsBusy && HasLeftoverItems);
         ExportRegBackupCommand = new AsyncRelayCommand(ExportRegBackupAsync, () => !IsBusy && HasLeftoverItems);
+        OpenStartupCommand = new RelayCommand(() => _navigation?.Navigate(PageKeys.Startup));
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
         _timer.Tick += async (_, _) =>
@@ -155,6 +159,7 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
     public AsyncRelayCommand ScanLeftoversCommand { get; }
     public AsyncRelayCommand CleanLeftoversCommand { get; }
     public AsyncRelayCommand ExportRegBackupCommand { get; }
+    public RelayCommand OpenStartupCommand { get; }
 
     [ObservableProperty]
     private string _appSearch = string.Empty;

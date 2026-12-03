@@ -39,6 +39,10 @@
                             <TextBlock Text="Startup apps" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Open page" Style="{StaticResource PillButton}"
+                                    Command="{Binding OpenStartupCommand}"
+                                    AutomationProperties.Name="Open Startup page"
+                                    Margin="{StaticResource Thickness.1}" />
                             <ComboBox ItemsSource="{Binding StartupFilters}"
                                       SelectedItem="{Binding StartupFilter, Mode=TwoWay}"
                                       MinWidth="108" VerticalAlignment="Center"

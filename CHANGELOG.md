@@ -6,6 +6,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Startup page (V8-09)**: Startup is now a dedicated in-app page reachable from the Home card, Apps route,
+  command palette and Pop-out window. It lists real startup entries, enabled/disabled filters, New entries measured
+  against a persisted baseline, measured boot time, and the existing Windows startup-settings link. Toggles revert
+  on failure and expose an Undo toast for the last successful change. Publisher and signature details stay honestly
+  unavailable/unverified until an implementation actually verifies them, and per-app startup impact stays
+  “Impact not measured”.
 - **Deep cleanup report (V8-08c)**: completed cleanup now leaves a measured report inside the Deep cleanup window instead
   of only a summary line. The report lists cleaned and skipped rows with outcomes and reasons, the space released,
   and the executor's re-measured free-space changes for each drive before/after. Markdown and CSV export reuse the

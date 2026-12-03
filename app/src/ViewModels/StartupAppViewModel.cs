@@ -13,14 +13,20 @@ public sealed class StartupAppViewModel : ObservableObject
 {
     private readonly IProcessService _processService;
     private readonly Action<string> _report;
+    private readonly Action<StartupApp, bool>? _changed;
     private bool _suppressWrite;
     private bool _isEnabled;
 
-    public StartupAppViewModel(StartupApp model, IProcessService processService, Action<string> report)
+    public StartupAppViewModel(
+        StartupApp model,
+        IProcessService processService,
+        Action<string> report,
+        Action<StartupApp, bool>? changed = null)
     {
         Model = model;
         _processService = processService;
         _report = report;
+        _changed = changed;
         _isEnabled = model.IsEnabled;
     }
 
@@ -41,6 +47,12 @@ public sealed class StartupAppViewModel : ObservableObject
         StartupSource.StartupFolder => "Startup folder",
         _ => "Unknown"
     };
+
+    public string PublisherText => $"Publisher: {Model.Publisher}";
+
+    public string SignatureText => $"Signature: {Model.SignatureStatus}";
+
+    public string ImpactText => $"Startup impact: {Model.ImpactText}";
 
     public bool IsEnabled
     {
@@ -65,6 +77,7 @@ public sealed class StartupAppViewModel : ObservableObject
             if (result.Success)
             {
                 Model.IsEnabled = enabled;
+                _changed?.Invoke(Model, !enabled);
             }
             else
             {

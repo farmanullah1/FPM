@@ -17,6 +17,15 @@ public sealed class ProcessInfo
     /// <summary>True for session-0 / critical processes the UI will not kill.</summary>
     public bool IsSystem { get; set; }
 
+    /// <summary>Publisher information. No publisher extraction is claimed by this build.</summary>
+    public string Publisher { get; set; } = "Unavailable";
+
+    /// <summary>Signature status. No signature is claimed as verified unless measured.</summary>
+    public string SignatureStatus { get; set; } = "Unverified";
+
+    /// <summary>Windows does not expose per-app startup impact through this source.</summary>
+    public string ImpactText { get; set; } = "Impact not measured";
+
     /// <summary>
     /// True when the process owns a visible top-level window. §7.4 uses it to split the Process page's
     /// Apps tab (apps a person is using) from its Background tab (processes running without a window).
@@ -57,6 +66,15 @@ public sealed class StartupApp
 
     /// <summary>True for tasks under \Microsoft\ - these must not be toggled.</summary>
     public bool IsSystem { get; set; }
+
+    /// <summary>Publisher information; unavailable until a verified source supplies it.</summary>
+    public string Publisher { get; set; } = "Unavailable";
+
+    /// <summary>Signature status; unverified until Authenticode inspection supplies it.</summary>
+    public string SignatureStatus { get; set; } = "Unverified";
+
+    /// <summary>Windows diagnostics do not expose per-app startup impact here.</summary>
+    public string ImpactText { get; set; } = "Impact not measured";
 
     // --- Fields used by the registry / task scheduler implementations ---
 

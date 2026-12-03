@@ -45,6 +45,8 @@ public static class FeatureSurfaces
     /// <summary>§7.4: the Process page's Pop-out; the same view and view model as the page.</summary>
     public const string Process = "process";
 
+    public const string Startup = "startup";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -86,6 +88,15 @@ public static class FeatureSurfaces
             "Apps, background and memory",
             "ProcessList",
             FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
+        new FeatureSurface(
+            Startup,
+            "Startup",
+            "Apps that start with Windows",
+            "StartupApps",
+            FeaturePreset.Portrait,
             OwnChrome: true,
             MinWidth: 460,
             MinHeight: 480),

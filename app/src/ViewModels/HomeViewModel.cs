@@ -117,7 +117,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.HealthCheck));
         OpenCleanupCommand = new RelayCommand(
             () => Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.DeepCleanup));
-        OpenStartupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Apps));
+        OpenStartupCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Startup));
         OpenTipLinkCommand = new RelayCommand(OpenTipLink);
         PreviousTipCommand = new RelayCommand(() => MoveTip(-1));
         NextTipCommand = new RelayCommand(() => MoveTip(1));
