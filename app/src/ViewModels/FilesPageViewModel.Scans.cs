@@ -308,6 +308,7 @@ public sealed partial class FilesPageViewModel
                 {
                     if (_whitelist.IsWhitelisted(item.Path))
                     {
+                        item.IsSelected = false;
                         skipped++;
                         continue;
                     }
@@ -320,6 +321,7 @@ public sealed partial class FilesPageViewModel
                     }
                     else
                     {
+                        item.IsSelected = false;
                         skipped++;
                     }
                 }

@@ -10,5 +10,5 @@ public partial class FilesPage : UserControl
         InitializeComponent();
     }
 
-    public void HidePopOut() => PageHeader.HidePopOut();
+    public void HidePopOut() => PageHeader.PopOutKey = string.Empty;
 }

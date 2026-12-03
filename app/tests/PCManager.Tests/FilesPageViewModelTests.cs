@@ -34,11 +34,12 @@ public sealed class FilesPageViewModelTests
     [Fact]
     public void SelectKeepPath_SupportsOldest_Newest_AndInFolder()
     {
-        var group = new DuplicateGroup(
-            "abc",
-            100,
-            new[] { @"C:\Old\a.png", @"C:\KeepHere\a.png", @"C:\New\a.png" },
-            @"C:\Old\a.png");
+        var group = new DuplicateGroup
+        {
+            FileSize = 100,
+            Paths = [@"C:\Old\a.png", @"C:\KeepHere\a.png", @"C:\New\a.png"],
+            KeepPath = @"C:\Old\a.png"
+        };
 
         DateTime Stamp(string path) => path switch
         {
@@ -60,9 +61,9 @@ public sealed class FilesPageViewModelTests
         {
             LargeFiles =
             [
-                new LargeFile(@"C:\Temp\movie.mp4", 500),
-                new LargeFile(@"C:\Temp\setup.exe", 300),
-                new LargeFile(@"C:\Temp\protected.iso", 200)
+                new LargeFile { Path = @"C:\Temp\movie.mp4", Bytes = 500 },
+                new LargeFile { Path = @"C:\Temp\setup.exe", Bytes = 300 },
+                new LargeFile { Path = @"C:\Temp\protected.iso", Bytes = 200 }
             ]
         };
         var recycler = new FakeFileRecycler();
@@ -142,11 +143,12 @@ public sealed class FilesPageViewModelTests
     [Fact]
     public async Task Duplicates_UsesSelectedKeepRule_AndPassesKeepPathToRemovalService()
     {
-        var group = new DuplicateGroup(
-            "hash1",
-            250,
-            new[] { @"C:\A\pic.png", @"C:\KeepFolder\pic.png" },
-            @"C:\A\pic.png");
+        var group = new DuplicateGroup
+        {
+            FileSize = 250,
+            Paths = [@"C:\A\pic.png", @"C:\KeepFolder\pic.png"],
+            KeepPath = @"C:\A\pic.png"
+        };
         var finder = new FakeDuplicateFinder([group]);
         var removal = new FakeDuplicateRemoval();
         var vm = CreateVm(duplicates: finder, removal: removal);
@@ -198,7 +200,10 @@ public sealed class FilesPageViewModelTests
 
     private sealed class FakeDuplicateFinder(IReadOnlyList<DuplicateGroup> groups) : IDuplicateFinderService
     {
-        public Task<IReadOnlyList<DuplicateGroup>> FindDuplicatesAsync(string rootPath, CancellationToken cancellationToken = default) => Task.FromResult(groups);
+        public Task<IReadOnlyList<DuplicateGroup>> FindDuplicatesAsync(
+            string root,
+            long minimumFileSizeBytes = 1024 * 1024,
+            CancellationToken cancellationToken = default) => Task.FromResult(groups);
     }
 
     private sealed class FakeDuplicateRemoval : IDuplicateRemovalService
@@ -207,7 +212,7 @@ public sealed class FilesPageViewModelTests
         public Task<DuplicateRemovalResult> MoveExtrasToRecycleBinAsync(DuplicateGroup group, string keepPath, CancellationToken cancellationToken = default)
         {
             Calls.Add((group, keepPath));
-            return Task.FromResult(new DuplicateRemovalResult(group.Paths.Count - 1, 0, group.WasteBytes, []));
+            return Task.FromResult(new DuplicateRemovalResult(group.Paths.Count - 1, group.WasteBytes, 0, []));
         }
     }
 
@@ -224,25 +229,25 @@ public sealed class FilesPageViewModelTests
     private sealed class FakeWhitelist(params string[] paths) : IWhitelistService
     {
         private readonly HashSet<string> _paths = new(paths, StringComparer.OrdinalIgnoreCase);
-        public IReadOnlyList<string> Paths => _paths.ToList();
+        public string FilePath => string.Empty;
+        public IReadOnlyList<string> GetEntries() => _paths.ToList();
         public bool IsWhitelisted(string path) => _paths.Contains(path);
+        public void Reload() { }
         public void Add(string path) => _paths.Add(path);
-        public void Remove(string path) => _paths.Remove(path);
+        public bool Remove(string path) => _paths.Remove(path);
     }
 
     private sealed class FakeSettingsService : ISettingsService
     {
         public AppSettings Current { get; } = new();
-        public string SettingsFilePath => string.Empty;
+        public bool IsFirstRun => false;
         public void Save() { }
-        public OperationResult ExportTo(string destinationPath) => OperationResult.Ok("ok");
-        public OperationResult ImportFrom(string sourcePath) => OperationResult.Ok("ok");
-        public void ResetToDefaults() { }
     }
 
     private sealed class FakeToolLauncher : IToolLauncher
     {
-        public OperationResult Launch(string command, string? arguments = null) => OperationResult.Ok("ok");
-        public OperationResult OpenFolder(string path) => OperationResult.Ok("ok");
+        public void Start(string fileName, string? arguments = null) { }
+        public void OpenUri(string uri) { }
+        public void OpenFolder(string path) { }
     }
 }
