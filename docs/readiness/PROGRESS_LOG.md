@@ -1203,3 +1203,18 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Tests | `BoostVisualPolicyTests` (10), `TempConsentTests` (8), coordinator consent/settle/cancel/result cases + updated fakes | **579 passed** |
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **579 passed**; lint **357**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | animation smoothness between the sampled frames (a capture cannot record motion), behaviour at non-125 % DPI | not automatable with the still-capture harness |
+
+## 2026-12-03 — V8-08c Deep cleanup report
+
+| Step | Evidence | Result |
+|---|---|---|
+| Report state | `DeepCleanupViewModel.Report.cs` collects the completed `CleanupReport`, released bytes, skipped count and executor `DriveChanges`; per-item rows expose outcome/reason | no UI-calculated or fabricated disk total |
+| Report surface | `DeepCleanupView.xaml` adds a report overlay with cleaned/skipped rows, released/skip cards, before/after drive text and Done/Undo/Markdown/CSV actions | automation names and token-based styles included |
+| Undo route | `UndoReportCommand` opens the existing Cleanup Center in the Deep cleanup window's Advanced tab, which owns quarantine restore and purge actions | no second restore implementation |
+| Export route | report commands reuse `ICleanupReportExporter`; Markdown/CSV remain under the app reports folder | existing exporter tests remain green |
+| Focused test | `DeepCleanupTests.The_report_shows_remeasured_drive_space_skips_and_report_rows` | re-measured drive text, skipped count, report rows and skipped outcome pass |
+| Build/tests/gates | solution build, full test project, XAML lint, contrast and IconGen | 0 warnings / 0 errors; **639 passed, 0 failed**; lint **351**; contrast OK; **113 / 213** icons |
+| Not checked | live report after a destructive cleanup/confirm, report row dissolve animation, 360/460/640/1280 and Light/Dark report captures | no live destructive run was performed; owner-runtime capture and keyboard traversal remain open |
+
+**V8-08c acceptance:** implemented and unit-tested. Live destructive confirmation and the visual/report
+matrix remain explicitly unverified; V8-09 is next. not automatable with the still-capture harness |

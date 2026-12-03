@@ -26,6 +26,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
     private readonly IStorageService _storage;
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
+    private readonly ICleanupReportExporter? _exporter;
     private readonly StorageViewModel? _storageCenter;
     private readonly IRestorePointService? _restorePoints;
     private readonly ISettingsService? _settings;
@@ -54,7 +55,8 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         IAppLogger logger,
         StorageViewModel? storageCenter = null,
         IRestorePointService? restorePoints = null,
-        ISettingsService? settings = null)
+        ISettingsService? settings = null,
+        ICleanupReportExporter? exporter = null)
     {
         _scanner = scanner;
         _parser = parser;
@@ -63,6 +65,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         _storage = storage;
         _launcher = launcher;
         _logger = logger;
+        _exporter = exporter;
         _storageCenter = storageCenter;
         _restorePoints = restorePoints;
         _settings = settings;
@@ -89,6 +92,11 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         BackCommand = new RelayCommand(Back, () => IsReviewVisible && !IsApplying);
         OpenFolderCommand = new RelayCommand<string>(OpenFolder, path => !string.IsNullOrWhiteSpace(path));
         CopyPathCommand = new RelayCommand<string>(CopyPath, path => !string.IsNullOrWhiteSpace(path));
+        ExportReportMarkdownCommand = new RelayCommand(ExportReportMarkdown, () => HasReport && _exporter is not null);
+        ExportReportCsvCommand = new RelayCommand(ExportReportCsv, () => HasReport && _exporter is not null);
+        OpenReportFolderCommand = new RelayCommand(OpenReportFolder, () => _exporter is not null);
+        UndoReportCommand = new RelayCommand(UndoReport, () => HasReport);
+        CloseReportCommand = new RelayCommand(CloseReport);
 
         SetStep(0);
     }

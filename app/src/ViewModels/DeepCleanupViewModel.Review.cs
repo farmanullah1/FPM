@@ -205,6 +205,7 @@ public sealed partial class DeepCleanupViewModel
             ResultText = $"{restoreNote}{report.Summary} Only the approved rows were touched.";
             AdvancedHint = report.Summary;
             RunStatus = report.Summary;
+            BuildReport(report, restoreNote);
             SetStep(4);
 
             _logger.Info($"Deep cleanup plan {plan.PlanId} finished: {report.Summary}");

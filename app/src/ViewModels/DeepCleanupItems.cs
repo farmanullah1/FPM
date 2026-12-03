@@ -319,3 +319,36 @@ public sealed class CleanupReviewRowViewModel : ObservableObject
                 ? "Quarantine (restorable)"
                 : "Delete permanently";
 }
+
+/// <summary>One verified row in the post-cleanup report.</summary>
+public sealed class CleanupReportRowViewModel
+{
+    public CleanupReportRowViewModel(CleanupItemResult item)
+    {
+        Item = item;
+    }
+
+    public CleanupItemResult Item { get; }
+
+    public string NumberText => $"#{Item.Number}";
+
+    public string Name => Item.Name;
+
+    public string OutcomeText => Item.OutcomeText;
+
+    public string DetailText =>
+        Item.BytesDeleted > 0
+            ? $"{PCManager.Core.Formatting.ByteFormatter.Format(Item.BytesDeleted)} removed · {Item.FilesDeleted:N0} file(s)"
+            : Item.BytesQuarantined > 0
+                ? $"{PCManager.Core.Formatting.ByteFormatter.Format(Item.BytesQuarantined)} quarantined · {Item.FilesQuarantined:N0} file(s)"
+                : Item.Message;
+
+    public string AutomationName => $"{NumberText} {Name}: {OutcomeText}";
+
+    public bool IsSkipped => Item.Outcome is CleanupItemOutcome.SkippedProtected
+        or CleanupItemOutcome.SkippedLocked
+        or CleanupItemOutcome.SkippedElevation
+        or CleanupItemOutcome.SkippedRunning
+        or CleanupItemOutcome.ChangedSinceScan
+        or CleanupItemOutcome.Failed;
+}

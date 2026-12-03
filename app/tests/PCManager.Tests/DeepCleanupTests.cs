@@ -353,6 +353,53 @@ public sealed class DeepCleanupTests
     }
 
     [Fact]
+    public async Task The_report_shows_remeasured_drive_space_skips_and_report_rows()
+    {
+        CleanupScanResult scan = Scan(Candidate(1, "Browser", "browser.cache", CleanupTier.Safe, 12_000));
+        var executor = new RecordingExecutor
+        {
+            Summary = "Cleaned 1 item.",
+            DriveChanges = new[] { "C: 100 MB → 112 MB free (+12 MB)" },
+            ResultItems = new[]
+            {
+                new CleanupItemResult
+                {
+                    Number = 1,
+                    Name = "Browser cache",
+                    PathText = "C:\\cache",
+                    BytesDeleted = 12_000,
+                    FilesDeleted = 3,
+                    Outcome = CleanupItemOutcome.Deleted,
+                    Message = "Removed the measured cache.",
+                },
+                new CleanupItemResult
+                {
+                    Number = 2,
+                    Name = "Protected row",
+                    PathText = "C:\\Windows",
+                    FilesSkipped = 1,
+                    Outcome = CleanupItemOutcome.SkippedProtected,
+                    Message = "Protected path.",
+                },
+            },
+        };
+
+        DeepCleanupViewModel viewModel = CreateViewModel(scan, executor);
+        await viewModel.StartAsync();
+        viewModel.ApplyModeCommand.Execute("one-click");
+        viewModel.ReviewCommand.Execute(null);
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.True(viewModel.HasReport);
+        Assert.True(viewModel.IsReportVisible);
+        Assert.Equal(2, viewModel.ReportRows.Count);
+        Assert.Contains("112 MB", viewModel.ReportDriveText);
+        Assert.Contains("1 skipped", viewModel.ReportSkippedText);
+        Assert.Contains("Browser cache", viewModel.ReportRows[0].Name);
+        Assert.True(viewModel.ReportRows[1].IsSkipped);
+    }
+
+    [Fact]
     public async Task Cancelling_the_sheet_executes_nothing_and_keeps_the_ticks_it_showed()
     {
         var executor = new RecordingExecutor();
@@ -513,6 +560,10 @@ public sealed class DeepCleanupTests
 
         public string? Summary { get; init; }
 
+        public IReadOnlyList<string> DriveChanges { get; init; } = Array.Empty<string>();
+
+        public IReadOnlyList<CleanupItemResult>? ResultItems { get; init; }
+
         public Task<CleanupReport> ExecuteAsync(
             CleanupPlan plan,
             bool dryRun,
@@ -527,6 +578,8 @@ public sealed class DeepCleanupTests
                 PlanId = plan.PlanId,
                 EstimatedBytes = plan.TotalBytes,
                 BytesDeleted = plan.TotalBytes,
+                DriveChanges = DriveChanges,
+                Items = ResultItems ?? Array.Empty<CleanupItemResult>(),
                 Summary = Summary ?? $"Cleaned {plan.Items.Count} items, released {plan.TotalText}.",
             });
         }

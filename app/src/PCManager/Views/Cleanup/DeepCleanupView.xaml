@@ -404,5 +404,103 @@
                 </Border>
             </Grid>
         </Border>
+
+        <!-- Measured report: cleaned and skipped rows, re-measured drive space, and undo/export actions. -->
+        <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
+                Padding="{StaticResource Thickness.3}"
+                Visibility="{Binding IsReportVisible, Converter={StaticResource BoolToVisibility}}"
+                AutomationProperties.Name="Deep cleanup report">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Cleanup report" FontSize="16" FontWeight="Bold" />
+                    <TextBlock Text="{Binding ReportText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                    <WrapPanel Margin="{StaticResource Thickness.1}">
+                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                Margin="{StaticResource Thickness.1}">
+                            <StackPanel>
+                                <TextBlock Text="Space released" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding ReportFreedText}" FontSize="13" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                Margin="{StaticResource Thickness.1}">
+                            <StackPanel>
+                                <TextBlock Text="Skipped" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding ReportSkippedText}" FontSize="13" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding ReportDriveText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                               AutomationProperties.Name="Free space before and after" />
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              Margin="{StaticResource Thickness.1}">
+                    <ItemsControl ItemsSource="{Binding ReportRows}">
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:CleanupReportRowViewModel}">
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
+                                        Margin="{StaticResource Thickness.1}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding NumberText}" Style="{StaticResource CaptionText}"
+                                                   Margin="{StaticResource Thickness.1}" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding OutcomeText}"
+                                                   FontWeight="SemiBold" VerticalAlignment="Top"
+                                                   Margin="{StaticResource Thickness.1}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <Border Grid.Row="2" Background="{DynamicResource Surface.1}"
+                        BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0"
+                        Padding="{StaticResource Thickness.2}">
+                    <WrapPanel HorizontalAlignment="Right">
+                        <Button Content="Undo / quarantine" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding UndoReportCommand}"
+                                Margin="{StaticResource Thickness.1}"
+                                AutomationProperties.Name="Open quarantine and undo" />
+                        <Button Content="Export Markdown" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ExportReportMarkdownCommand}"
+                                Margin="{StaticResource Thickness.1}"
+                                AutomationProperties.Name="Export cleanup report as Markdown" />
+                        <Button Content="Export CSV" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ExportReportCsvCommand}"
+                                Margin="{StaticResource Thickness.1}"
+                                AutomationProperties.Name="Export cleanup report as CSV" />
+                        <Button Content="Done" Style="{StaticResource PrimaryButton}"
+                                Command="{Binding CloseReportCommand}"
+                                Margin="{StaticResource Thickness.1}"
+                                AutomationProperties.Name="Close cleanup report" />
+                    </WrapPanel>
+                </Border>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
