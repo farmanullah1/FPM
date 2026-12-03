@@ -304,6 +304,10 @@
                 Padding="{StaticResource Thickness.3}"
                 Visibility="{Binding IsReviewVisible, Converter={StaticResource BoolToVisibility}}"
                 AutomationProperties.Name="Review the cleanup plan">
+            <!-- Keyboard path on the sheet: Space toggles a focused row's tick, Escape cancels the whole plan. -->
+            <Border.InputBindings>
+                <KeyBinding Key="Escape" Command="{Binding BackCommand}" />
+            </Border.InputBindings>
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

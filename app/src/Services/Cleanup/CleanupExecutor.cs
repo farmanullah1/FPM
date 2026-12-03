@@ -406,7 +406,9 @@ public sealed class CleanupExecutor : ICleanupExecutor
                 : $"Dry run: {ByteFormatter.Format(deletedBytes)} across {deletedFiles:N0} file(s) would be removed. " +
                   "Nothing was removed.";
         }
-        else if (eligible == 0)
+        // A refused root or file leaves eligible at zero, so that case must fall through to the
+        // skip branches below instead of reporting "already clean" as if something had run.
+        else if (eligible == 0 && skippedProtected + skippedElevation + skippedLocked + failed == 0)
         {
             itemOutcome = CleanupItemOutcome.Deleted;
             message = "Nothing matched the rule at execution time; the folder was already clean or changed since the scan.";

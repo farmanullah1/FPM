@@ -352,9 +352,104 @@ public sealed class DeepCleanupTests
         Assert.True(viewModel.IsCleanupVisible);
     }
 
+    [Fact]
+    public async Task Cancelling_the_sheet_executes_nothing_and_keeps_the_ticks_it_showed()
+    {
+        var executor = new RecordingExecutor();
+        var restore = new FakeRestorePoint();
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(
+                Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048),
+                Candidate(2, "Windows cleanup", "windows.reports", CleanupTier.Safe, 1024)),
+            executor,
+            restorePoints: restore);
+
+        await viewModel.StartAsync();
+        viewModel.Groups[0].IsSelected = true;
+        viewModel.ReviewCommand.Execute(null);
+        viewModel.CreateRestorePoint = true;
+        viewModel.ReviewRows[0].IsSelected = false;
+
+        Assert.Equal("Confirm · delete 1 item(s), 1 KB", viewModel.ConfirmButtonText);
+
+        viewModel.BackCommand.Execute(null);
+
+        Assert.False(viewModel.IsReviewVisible);
+        Assert.False(viewModel.ConfirmCommand.CanExecute(null));
+        Assert.Empty(viewModel.ReviewRows);
+        Assert.Empty(executor.Plans);
+        Assert.Empty(executor.Quarantines);
+        Assert.Equal(0, restore.Calls);
+        Assert.False(viewModel.HasResult);
+        Assert.Contains("cancelled", viewModel.AdvancedHint);
+        Assert.Equal(1, viewModel.SelectedCount);
+
+        // The list kept exactly the state the sheet was cancelled with, so approving again
+        // produces the narrowed plan and nothing that was on the cancelled sheet sneaks back in.
+        viewModel.ReviewCommand.Execute(null);
+
+        Assert.Equal("Confirm · delete 1 item(s), 1 KB", viewModel.ConfirmButtonText);
+
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Equal(new[] { 2 }, Assert.Single(executor.Plans).Items.Select(item => item.Number));
+    }
+
+    [Fact]
+    public async Task The_sheet_stops_at_a_protected_root_and_the_real_executor_refuses_it()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "fpm-guard-" + Guid.NewGuid().ToString("N"));
+        string denied = Path.Combine(root, "node_modules");
+        string file = Path.Combine(denied, "cache.bin");
+        Directory.CreateDirectory(denied);
+
+        try
+        {
+            File.WriteAllBytes(file, new byte[16]);
+
+            CleanupCandidate candidate = Candidate(1, "Developer cache", "dev.node", CleanupTier.Safe, 16, denied);
+
+            var settings = new DeepCleanupTestsSettings();
+            settings.Current.CleanupCreateRestorePoint = false;
+            settings.Current.CleanupQuarantineByDefault = false;
+
+            var history = new FakeHistory();
+            var executor = new CleanupExecutor(
+                new SafetyGuard(new FakeWhitelist()),
+                new FakeCleanupLog(),
+                new TestLogger(),
+                new FakeRecycleBin(),
+                new FakeElevation(),
+                new FakeQuarantine(),
+                settings);
+
+            DeepCleanupViewModel viewModel = CreateViewModel(
+                Scan(candidate),
+                executor,
+                history: history,
+                settings: settings);
+
+            await viewModel.StartAsync();
+            viewModel.ReviewCommand.Execute(null);
+            await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+            CleanupReport report = Assert.Single(history.Reports);
+
+            Assert.Equal(0, report.BytesDeleted);
+            Assert.Equal(0, report.FilesDeleted);
+            Assert.Equal(CleanupItemOutcome.SkippedProtected, Assert.Single(report.Items).Outcome);
+            Assert.Contains("1 item(s) skipped", viewModel.ResultText);
+            Assert.True(File.Exists(file));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     private static DeepCleanupViewModel CreateViewModel(
         CleanupScanResult scan,
-        RecordingExecutor? executor = null,
+        ICleanupExecutor? executor = null,
         FakeHistory? history = null,
         IRestorePointService? restorePoints = null,
         DeepCleanupTestsSettings? settings = null) =>
@@ -380,7 +475,8 @@ public sealed class DeepCleanupTests
         string category,
         string ruleId,
         CleanupTier tier,
-        long bytes) =>
+        long bytes,
+        string? root = null) =>
         new()
         {
             Number = number,
@@ -396,7 +492,7 @@ public sealed class DeepCleanupTests
                 RebuildImpact = "The app rebuilds this cache on first use.",
                 Tier = tier,
             },
-            Roots = new[] { Path.Combine(Path.GetTempPath(), ruleId) },
+            Roots = new[] { root ?? Path.Combine(Path.GetTempPath(), ruleId) },
         };
 
     private sealed class FakeScanner : ICleanupScanner
@@ -457,6 +553,83 @@ public sealed class DeepCleanupTests
         public int Saves { get; private set; }
 
         public void Save() => Saves++;
+    }
+
+    private sealed class FakeWhitelist : IWhitelistService
+    {
+        public string FilePath => "whitelist.txt";
+
+        public IReadOnlyList<string> GetEntries() => Array.Empty<string>();
+
+        public bool IsWhitelisted(string path) => false;
+
+        public void Reload()
+        {
+        }
+
+        public void Add(string path)
+        {
+        }
+
+        public bool Remove(string path) => false;
+    }
+
+    private sealed class FakeCleanupLog : ICleanupLog
+    {
+        public string FilePath => "cleanup_log.txt";
+
+        public void Write(CleanupPlanItem item, CleanupItemOutcome outcome, long bytes, string detail)
+        {
+        }
+
+        public void WriteLine(string message)
+        {
+        }
+    }
+
+    private sealed class FakeRecycleBin : IRecycleBinService
+    {
+        public long GetSize() => 0;
+
+        public long Empty() => 0;
+    }
+
+    private sealed class FakeElevation : IElevationService
+    {
+        public bool IsHelperAvailable => false;
+
+        public Task<Core.Elevation.ElevationOutcome> RunAsync(
+            Core.Elevation.HelperCommand command,
+            string? ruleId = null,
+            IReadOnlyList<string>? domains = null,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(Core.Elevation.ElevationOutcome.Failed("The helper is not available in tests."));
+
+        public Task<Core.Debloat.DebloatHelperOutcome> RunDebloatAsync(
+            Core.Elevation.HelperCommand command,
+            string tweakId,
+            IReadOnlyList<Core.Debloat.RegistryValueState>? restore = null,
+            string targetUser = "",
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(new Core.Debloat.DebloatHelperOutcome());
+    }
+
+    private sealed class FakeQuarantine : IQuarantineService
+    {
+        public string RootPath => "quarantine";
+
+        public string ManifestPath => "quarantine.json";
+
+        public IReadOnlyList<QuarantineEntry> GetEntries() => Array.Empty<QuarantineEntry>();
+
+        public IReadOnlyList<QuarantineFileResult> QuarantineFiles(
+            IReadOnlyList<string> filePaths,
+            string ruleId,
+            string reason) => Array.Empty<QuarantineFileResult>();
+
+        public OperationResult Restore(string entryId) => OperationResult.Ok("not exercised");
+
+        public QuarantinePurgeResult Purge(TimeSpan retention, long maximumBytes) => new(0, 0);
     }
 
     private sealed class FakeHistory : ICleanupHistoryService

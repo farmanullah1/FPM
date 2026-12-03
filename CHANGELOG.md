@@ -60,6 +60,7 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   its window share one view model.
 
 ### Fixed
+- A cleanup row whose folder the safety guard refuses now reports `SkippedProtected` instead of “Nothing matched the rule at execution time”, so a refused protected root is never shown as already clean.
 - The health result now actually replaces the running ring and checklist when a check finishes; both panels listen for the change instead of only reading it once.
 - A healthy network card is no longer painted as a problem just because its detail line does not begin with “Normal”.
 - Screen readers now hear each result card's title instead of its record's `ToString()`.
