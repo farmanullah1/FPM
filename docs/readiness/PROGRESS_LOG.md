@@ -1068,6 +1068,20 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **559 passed**; lint **359**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | Esc-to-close, taskbar progress, 640/1280 window captures, reduced-motion entrance (code path only), DPI change while a window is open | open rather than assumed |
 
+## 2026-12-03 — V8-06c2 Health check Optimize now → consolidated review (§7.1, L15)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Card selection | `HealthResultCardViewModel` wraps each measured card; `HealthCleanupSelection.IsActionable` limits the checkbox to the Space card, which is the only one backed by cleanup rows. Cards start ticked; `SelectionWord` says Selected / Not selected in words | healthy, unavailable and not-yet-cleanable cards never show a checkbox, so none can claim an action it does not have |
+| Primary button | `OptimizeText` = `Optimize now · {n} · {size}`, plain `Optimize now` and disabled at zero | captured in both themes at 940×560, and at 640×480 without clipping |
+| Handoff | `FeatureWindows.Show(key, argument)` + `HealthCleanupRequest`; the window applies `HealthCleanupSelection` instead of a preset, shows `From Health check · 1 card ticked`, clears the active preset and reticks an already-open window | Space-ticked rows only: Safe + Caution, never Opt-in; the note above the list and the bar agree (`11 selected · 2.73 GB`) |
+| Nothing deleted before Confirm | the handoff only sets `IsSelected`; `ReviewCommand`/`ConfirmCommand` are untouched, and the test asserts the executor received no plan until Confirm | L15 holds for this path |
+| Deviation | usage-history cleaning has no executor in this build and the Apps/Startup cards have no destination yet, so only Space is actionable; recorded in CHECKLIST and BUILD_STATUS | no inert checkbox or button ships |
+| Evidence harness | `--health-smoke --health-shot <dir>` re-runs the check and now opens the handoff; the re-run waits for the cancelled run to finish unwinding so the shot cannot keep the old partial result | `v806c2-{light,dark}-{result,handoff}.png` inspected; the earlier attempt exposed the harness race, not a product fault |
+| Tests | `HealthOptimizeTests` (6): actionable card only, ticked default and word, Safe/Caution selection, button label, handoff request, window ticks and executes nothing before Confirm | **622 passed** |
+| Gates | `dotnet build`, full test run, `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | build **0/0**; **622**; lint **357**; contrast OK; **113 / 213** |
+| Not checked | pressing Confirm in the handoff window (unit-tested only), non-125 % DPI, keyboard-only traversal, the Apps/Startup destinations | open rather than assumed |
+
 ## 2026-12-02 — V8-08a Deep cleanup window shell (§7.3, M1)
 
 | Step | Evidence | Result |

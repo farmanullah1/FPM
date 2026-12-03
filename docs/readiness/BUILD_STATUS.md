@@ -1,6 +1,6 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-02 (V8-08a); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-03 (V8-06c2); runtime sections keep their measured dates.
 
 ## Build
 
@@ -177,3 +177,17 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | `DeepCleanupTests`: group order and worst tier, mode ticks, chooser contents, scan/ticks, group and row selection, review plan, command/button plan identity, Back, unreadable command | **616 passed** |
 | Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **616** · **357** · OK · **113/213** |
 | Not checked | a live Confirm run in the window (the destructive path is unit-tested only); 360 px (window minimum 460); non-125 % DPI; keyboard-only traversal; the Advanced tab and the polished confirm sheet, which are V8-08b |
+
+## Health check Optimize handoff (V8-06c2, measured 2026-12-03)
+
+| Fact | Verified value |
+|---|---|
+| Cards | only the Space card gets a checkbox (`HealthCleanupSelection.IsActionable`); it starts ticked. `v806c2-{light,dark}-result.png` shows `2.73 GB can be freed` with its checkbox, the other six cards without one |
+| Primary | the header reads `Optimize now · 1 · 2.73 GB`; unticking the card returns `Optimize now` and disables the command (unit-tested); both themes captured at 940×560 |
+| Handoff | new `FeatureWindows.Show(key, argument)` overload; `HealthCleanupRequest` carries the ticked stages, count and bytes. The window shows `From Health check · 1 card ticked`, ticks 11 rows / 2.73 GB (Safe + Caution only, Opt-in untouched) and adds the from-health note; a second handoff reticks the open window instead of opening a duplicate |
+| Nothing deleted | the handoff only ticks rows; the existing review and single Confirm remain the only executor call. Tests assert `RecordingExecutor.Plans` is empty after the handoff and until Confirm |
+| Deviation | usage-history cleaning has no executor in this build, so only Space is actionable; the Apps and Startup cards stay informational until V8-11/V8-09 |
+| Captures | `artifacts/captures/v806c2-{light,dark}-{result,handoff}.png` at 940×560 and 560×760, plus the 640×480 result shot; all inspected |
+| Tests | `HealthOptimizeTests`: only the actionable card, ticked default and word, Safe/Caution selection, button label, Optimize handoff request, handoff ticks and executes nothing before Confirm | **622 passed** |
+| Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **622** · **357** · OK · **113/213** |
+| Not checked | a full click-through of the handoff window (captures render the live visual tree but do not press Confirm); non-125 % DPI; the Apps/Startup destinations |

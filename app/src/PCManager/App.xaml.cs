@@ -453,6 +453,13 @@ public partial class App : Application
 
             if (view.DataContext is HealthCheckViewModel resultViewModel)
             {
+                // Let the cancelled run finish unwinding first, or the guard in StartAsync drops
+                // the re-run and the shot keeps showing the incomplete result.
+                for (int wait = 0; wait < 40 && resultViewModel.IsRunning; wait++)
+                {
+                    await Task.Delay(150);
+                }
+
                 resultViewModel.CheckAgainCommand.Execute(null);
 
                 for (int wait = 0; wait < 260; wait++)

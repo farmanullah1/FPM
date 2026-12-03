@@ -6,6 +6,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Health check Optimize now (V8-06c2)**: actionable result cards now carry a checkbox — only the Space card,
+  because it is the only one backed by cleanup rows in this build — and start ticked. The header's primary button
+  reads `Optimize now · {n} · {size}` and is disabled with the plain label at zero. Pressing it opens the Deep
+  cleanup window in a **From Health check** mode that ticks exactly the rows the card measured (Safe and Caution,
+  never Opt-in) and keeps the one review and single Confirm, so nothing is deleted before approval. Apps, Startup
+  and usage-trace cards stay informational until their own cards and the history cleaner exist.
 - **Deep cleanup window (V8-08a)**: cleanup now has one portrait window (560×760, minimum 460×640) with the
   live drive chip, a mode chooser (One-Click, AI & Developer, Browser & Apps, Windows, Custom) and one
   read-only scan grouped into collapsible categories, each with its own tick-all checkbox, size and tier.
