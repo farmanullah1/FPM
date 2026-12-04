@@ -26,6 +26,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<StartupPageViewModel> _startup;
     private readonly Func<DiskAnalysisViewModel> _diskAnalysis;
     private readonly Func<FilesPageViewModel> _files;
+    private readonly Func<DeepUninstallViewModel> _deepUninstall;
+    private readonly Func<AppUpdatesViewModel> _appUpdates;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -37,7 +39,9 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<ProcessViewModel> process,
         Func<StartupPageViewModel> startup,
         Func<DiskAnalysisViewModel> diskAnalysis,
-        Func<FilesPageViewModel> files)
+        Func<FilesPageViewModel> files,
+        Func<DeepUninstallViewModel> deepUninstall,
+        Func<AppUpdatesViewModel> appUpdates)
     {
         _settings = settings;
         _logger = logger;
@@ -49,6 +53,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _startup = startup;
         _diskAnalysis = diskAnalysis;
         _files = files;
+        _deepUninstall = deepUninstall;
+        _appUpdates = appUpdates;
     }
 
     public int OpenCount => _registry.Count;
@@ -170,6 +176,20 @@ public sealed class FeatureWindowService : IFeatureWindowService
             var files = new FilesPage { DataContext = _files() };
             files.HidePopOut();
             return files;
+        }
+
+        if (string.Equals(key, FeatureSurfaces.DeepUninstall, StringComparison.Ordinal))
+        {
+            var deepUninstall = new DeepUninstallView { DataContext = _deepUninstall() };
+            deepUninstall.HidePopOut();
+            return deepUninstall;
+        }
+
+        if (string.Equals(key, FeatureSurfaces.AppUpdates, StringComparison.Ordinal))
+        {
+            var appUpdates = new AppUpdatesView { DataContext = _appUpdates() };
+            appUpdates.HidePopOut();
+            return appUpdates;
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

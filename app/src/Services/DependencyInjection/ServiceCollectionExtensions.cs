@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Apps;
 using PCManager.Services.Boost;
 using PCManager.Services.Cleaners;
 using PCManager.Services.Cleanup;
@@ -61,6 +62,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IDuplicateRemovalService, DuplicateRemovalService>();
         services.AddSingleton<IInstalledAppService, InstalledAppService>();
         services.AddSingleton<IAppxPackageService, AppxPackageService>();
+        services.AddSingleton<IAppUpdateService, WingetAppUpdateService>();
+        services.AddSingleton<IAppSignatureService, AppSignatureService>();
         services.AddSingleton<ISystemRepairService, SystemRepairService>();
         services.AddSingleton<IDefenderStatusService, DefenderStatusService>();
         services.AddSingleton<IWindowsUpdateStatusService, WindowsUpdateStatusService>();

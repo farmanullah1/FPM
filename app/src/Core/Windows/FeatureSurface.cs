@@ -51,6 +51,10 @@ public static class FeatureSurfaces
 
     public const string Files = "files";
 
+    public const string DeepUninstall = "deep-uninstall";
+
+    public const string AppUpdates = "app-updates";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -119,6 +123,24 @@ public static class FeatureSurfaces
             "Downloads, large files and duplicates",
             "Storage",
             FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
+        new FeatureSurface(
+            DeepUninstall,
+            "Deep uninstall",
+            "Uninstall and review leftovers",
+            "DeepUninstall",
+            FeaturePreset.Portrait,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
+        new FeatureSurface(
+            AppUpdates,
+            "App updates",
+            "winget upgrade check",
+            "WindowsUpdate",
+            FeaturePreset.Portrait,
             OwnChrome: true,
             MinWidth: 460,
             MinHeight: 480),

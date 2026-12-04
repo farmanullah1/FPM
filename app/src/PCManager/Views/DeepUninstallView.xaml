@@ -1,0 +1,239 @@
+<UserControl x:Class="PCManager.Views.DeepUninstallView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             AutomationProperties.Name="Deep uninstall">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Apps › Deep uninstall"
+                                    IconKey="DeepUninstall"
+                                    Title="Deep uninstall"
+                                    Subtitle="Uninstall, wait for the uninstaller, then review what it left behind."
+                                    PrimaryText="Refresh"
+                                    PrimaryCommand="{Binding RefreshCommand}"
+                                    PopOutKey="deep-uninstall" />
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                       AutomationProperties.Name="Deep uninstall status" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <StackPanel>
+                <WrapPanel Margin="{StaticResource Thickness.1}">
+                    <TextBox Text="{Binding AppSearch, UpdateSourceTrigger=PropertyChanged}"
+                             MinWidth="220" Margin="{StaticResource Thickness.1}"
+                             AutomationProperties.Name="Search installed apps"
+                             ToolTip="Search name, publisher or install path" />
+                    <ComboBox ItemsSource="{Binding SortOptions}"
+                              SelectedItem="{Binding SelectedSort, Mode=TwoWay}"
+                              MinWidth="130" Margin="{StaticResource Thickness.1}"
+                              AutomationProperties.Name="Sort installed apps" />
+                    <CheckBox Content="Rarely used" IsChecked="{Binding RarelyUsedOnly, Mode=TwoWay}"
+                              IsEnabled="{Binding HasUsageData}"
+                              ToolTip="{Binding UsageHint}"
+                              Margin="{StaticResource Thickness.1}"
+                              AutomationProperties.Name="Rarely used filter" />
+                </WrapPanel>
+                <TextBlock Text="{Binding UsageHint}" Style="{StaticResource CaptionText}"
+                           Margin="{StaticResource Thickness.1}" />
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="Installed applications" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding InstalledSummary}" Style="{StaticResource CaptionText}"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding VisibleApps}" Style="{StaticResource CardList}"
+                                      Margin="{StaticResource Thickness.2}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource CaptionText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <WrapPanel>
+                                                    <TextBlock Text="{Binding InstallDateText}" Style="{StaticResource CaptionText}"
+                                                               Margin="{StaticResource Thickness.1}" />
+                                                    <TextBlock Text="{Binding LastUsedText}" Style="{StaticResource CaptionText}"
+                                                               Margin="{StaticResource Thickness.1}" />
+                                                </WrapPanel>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="Details" Style="{StaticResource PillButton}"
+                                                        Command="{Binding OpenDetailsCommand}"
+                                                        AutomationProperties.Name="App details"
+                                                        Margin="{StaticResource Thickness.1}" />
+                                                <Button Content="Leftovers" Style="{StaticResource PillButton}"
+                                                        Command="{Binding ScanLeftoversCommand}"
+                                                        AutomationProperties.Name="Scan app leftovers"
+                                                        Margin="{StaticResource Thickness.1}" />
+                                                <Button Content="Uninstall" Style="{StaticResource PillButton}"
+                                                        Command="{Binding UninstallCommand}"
+                                                        AutomationProperties.Name="Uninstall app"
+                                                        Margin="{StaticResource Thickness.1}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="Store / MSIX packages" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding StoreSummary}" Style="{StaticResource CaptionText}"
+                                       HorizontalAlignment="Right" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding StoreApps}" Style="{StaticResource CardList}"
+                                      Margin="{StaticResource Thickness.2}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource CaptionText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="Uninstall" Style="{StaticResource PillButton}"
+                                                    Command="{Binding UninstallCommand}"
+                                                    AutomationProperties.Name="Uninstall Store app" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
+                    <StackPanel>
+                        <TextBlock Text="Leftover review" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding LeftoverSummary}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                        <WrapPanel Margin="{StaticResource Thickness.1}">
+                            <TextBox Text="{Binding LeftoverTargetApp, UpdateSourceTrigger=PropertyChanged}"
+                                     MinWidth="180" Margin="{StaticResource Thickness.1}"
+                                     AutomationProperties.Name="Leftover app name" />
+                            <Button Content="Scan for leftovers" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ScanLeftoversCommand}"
+                                    Margin="{StaticResource Thickness.1}" />
+                            <Button Content="Clean selected" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CleanLeftoversCommand}"
+                                    Margin="{StaticResource Thickness.1}" />
+                            <Button Content="Back up registry" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ExportRegBackupCommand}"
+                                    Margin="{StaticResource Thickness.1}" />
+                        </WrapPanel>
+                        <ItemsControl ItemsSource="{Binding LeftoverItems}" Style="{StaticResource CardList}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                      IsEnabled="{Binding IsSafeToRemove}"
+                                                      ToolTip="{Binding SafetyReason}"
+                                                      Margin="{StaticResource Thickness.1}" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding TargetPath}" Style="{StaticResource CaptionText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding FormattedSize}"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="10"
+                Visibility="{Binding IsDetailsOpen, Converter={StaticResource BoolToVisibility}}"
+                Background="{DynamicResource App.CardBackground}"
+                BorderBrush="{DynamicResource App.Border}"
+                BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}"
+                Margin="{StaticResource Thickness.3}" Padding="{StaticResource Thickness.3}"
+                AutomationProperties.Name="App details sheet">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{Binding DetailsIcon}" Width="48" Height="48"
+                                   Margin="{StaticResource Thickness.2}"
+                                   AutomationProperties.Name="App icon" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding DetailsName}" FontSize="20" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding DetailsPublisher}" Style="{StaticResource CaptionText}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Content="Close" Style="{StaticResource PillButton}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                Command="{Binding CloseDetailsCommand}"
+                                AutomationProperties.Name="Close app details" />
+                    </Grid>
+                    <TextBlock Text="{Binding DetailsSignature}" Style="{StaticResource CaptionText}"
+                               Margin="{StaticResource Thickness.2}" />
+                    <TextBlock Text="{Binding DetailsVersion}" Style="{StaticResource CaptionText}" />
+                    <TextBlock Text="{Binding DetailsInstallPath}" TextWrapping="Wrap"
+                               Margin="{StaticResource Thickness.2}" />
+                    <WrapPanel Margin="{StaticResource Thickness.2}">
+                        <TextBlock Text="{Binding DetailsSize}" Margin="{StaticResource Thickness.2}" />
+                        <TextBlock Text="{Binding DetailsInstallDate}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.2}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding DetailsLastUsed}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+                    <TextBlock Text="{Binding DetailsStartup}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+                    <WrapPanel Margin="{StaticResource Thickness.2}">
+                        <Button Content="Open install folder" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenDetailsFolderCommand}"
+                                Margin="{StaticResource Thickness.1}" />
+                        <Button Content="Scan leftovers" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ScanDetailsLeftoversCommand}"
+                                Margin="{StaticResource Thickness.1}" />
+                        <Button Content="Uninstall" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding UninstallDetailsCommand}"
+                                Margin="{StaticResource Thickness.1}" />
+                    </WrapPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

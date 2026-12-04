@@ -1,0 +1,102 @@
+<UserControl x:Class="PCManager.Views.AppUpdatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             AutomationProperties.Name="App updates">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Apps › App updates"
+                                    IconKey="WindowsUpdate"
+                                    Title="App updates"
+                                    Subtitle="winget lists what is upgradable. Nothing changes until you tick apps and confirm."
+                                    PrimaryText="Check"
+                                    PrimaryCommand="{Binding ScanCommand}"
+                                    PopOutKey="app-updates" />
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
+                       AutomationProperties.Name="App updates status" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <StackPanel>
+                <TextBlock Text="{Binding Summary}" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.2}"
+                           AutomationProperties.Name="App updates summary" />
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Unavailable" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding UnavailableMessage}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+                        <Button Content="Try again" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding ScanCommand}" HorizontalAlignment="Left"
+                                Margin="{StaticResource Thickness.1}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
+                    <StackPanel>
+                        <TextBlock Text="Upgradable packages" FontWeight="SemiBold" />
+                        <TextBlock Text="Read-only list from winget upgrade. This page never updates anything on its own."
+                                   Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
+                        <ItemsControl ItemsSource="{Binding Updates}" Style="{StaticResource CardList}"
+                                      Margin="{StaticResource Thickness.2}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowCard}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                      Margin="{StaticResource Thickness.1}"
+                                                      AutomationProperties.Name="Select app update" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Id}" Style="{StaticResource CaptionText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding AvailableVersion}" FontWeight="SemiBold"
+                                                           HorizontalAlignment="Right" />
+                                                <TextBlock Style="{StaticResource CaptionText}"
+                                                           HorizontalAlignment="Right">
+                                                    <Run Text="from " /><Run Text="{Binding InstalledVersion, Mode=OneWay}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{DynamicResource Surface.1}"
+                BorderBrush="{DynamicResource App.Border}" BorderThickness="1"
+                Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}">
+            <Grid>
+                <TextBlock Text="{Binding SelectionSummary}" Style="{StaticResource CaptionText}"
+                           VerticalAlignment="Center" />
+                <Button Content="Update selected" Style="{StaticResource PrimaryButton}"
+                        HorizontalAlignment="Right" Command="{Binding UpdateSelectedCommand}"
+                        AutomationProperties.Name="Update selected apps" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

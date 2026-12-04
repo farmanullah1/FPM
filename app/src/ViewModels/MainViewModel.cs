@@ -26,6 +26,8 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ProcessViewModel _process;
     private readonly StartupPageViewModel _startup;
     private readonly FilesPageViewModel _files;
+    private readonly DeepUninstallViewModel _deepUninstall;
+    private readonly AppUpdatesViewModel _appUpdates;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -40,6 +42,8 @@ public sealed partial class MainViewModel : ObservableObject
         ProcessViewModel process,
         StartupPageViewModel startup,
         FilesPageViewModel files,
+        DeepUninstallViewModel deepUninstall,
+        AppUpdatesViewModel appUpdates,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -55,6 +59,8 @@ public sealed partial class MainViewModel : ObservableObject
         _process = process;
         _startup = startup;
         _files = files;
+        _deepUninstall = deepUninstall;
+        _appUpdates = appUpdates;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -68,8 +74,10 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Protection, "Protection", "Security and updates", "Protection", protection),
             new(PageKeys.Storage, "Storage", "Cleanup and disks", "Storage", storage),
             new(PageKeys.Apps, "Apps", "Processes and startup", "Apps", apps),
+            new(PageKeys.DeepUninstall, "Deep uninstall", "Uninstall and review leftovers", "DeepUninstall", deepUninstall),
             new(PageKeys.Startup, "Startup", "Apps that start with Windows", "StartupApps", startup),
             new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
+            new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
             new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
             new(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat)
         };
@@ -242,8 +250,10 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Protection", "Navigation", "Ctrl+3", () => SelectPage(PageKeys.Protection)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Storage", "Navigation", "Ctrl+4", () => SelectPage(PageKeys.Storage)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Apps", "Navigation", "Ctrl+5", () => SelectPage(PageKeys.Apps)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Deep uninstall", "Navigation", string.Empty, () => SelectPage(PageKeys.DeepUninstall)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Startup", "Navigation", string.Empty, () => SelectPage(PageKeys.Startup)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Files", "Navigation", string.Empty, () => SelectPage(PageKeys.Files)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to App updates", "Navigation", string.Empty, () => SelectPage(PageKeys.AppUpdates)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
@@ -257,6 +267,8 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Process window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Process)));
         _allCommands.Add(new CommandPaletteEntry("Open Startup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Startup)));
         _allCommands.Add(new CommandPaletteEntry("Open Files window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Files)));
+        _allCommands.Add(new CommandPaletteEntry("Open Deep uninstall window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepUninstall)));
+        _allCommands.Add(new CommandPaletteEntry("Open App updates window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.AppUpdates)));
 
         // Actions execute the same command the page's button runs; page-bound commands also
         // navigate first so their progress and result are visible.
@@ -281,7 +293,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Scan open windows (pop-ups)", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.ScanPopupsCommand)));
         _allCommands.Add(new CommandPaletteEntry("Remove FPM hosts block", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RemoveHostsBlockCommand)));
         _allCommands.Add(new CommandPaletteEntry("Refresh process list", "Action", string.Empty, () => RunOn(PageKeys.Process, _process.RefreshCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Scan app leftovers", "Action", string.Empty, () => RunOn(PageKeys.Apps, _apps.ScanLeftoversCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Scan app leftovers", "Action", string.Empty, () => RunOn(PageKeys.DeepUninstall, _deepUninstall.ScanLeftoversCommand)));
         _allCommands.Add(new CommandPaletteEntry("Refresh memory diagnostics", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Run readiness check", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.RunReadinessCheckCommand)));
         _allCommands.Add(new CommandPaletteEntry("Review selected Windows debloat tweaks", "Action", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ReviewCommand)));

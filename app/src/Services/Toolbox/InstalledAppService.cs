@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Microsoft.Win32;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
@@ -131,7 +132,9 @@ public sealed class InstalledAppService : IInstalledAppService
                     InstallLocation = entry.GetValue("InstallLocation") as string ?? string.Empty,
                     UninstallCommand = uninstall,
                     IsStoreApp = isStore,
-                    SizeBytes = sizeBytes
+                    SizeBytes = sizeBytes,
+                    InstallDate = ParseInstallDate(entry.GetValue("InstallDate")),
+                    DisplayIcon = entry.GetValue("DisplayIcon") as string ?? string.Empty
                 };
             }
             catch (Exception)
@@ -139,6 +142,21 @@ public sealed class InstalledAppService : IInstalledAppService
                 // One malformed key must not hide the rest of the list.
             }
         }
+    }
+
+    /// <summary>Reads the yyyyMMdd install timestamp Windows stores in the Uninstall key.</summary>
+    public static DateTime? ParseInstallDate(object? value)
+    {
+        string text = value?.ToString()?.Trim() ?? string.Empty;
+
+        return DateTime.TryParseExact(
+            text,
+            "yyyyMMdd",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out DateTime date)
+            ? date
+            : null;
     }
 
     public Task<OperationResult> UninstallAsync(InstalledApp app, CancellationToken cancellationToken = default)

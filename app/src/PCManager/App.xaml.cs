@@ -166,7 +166,9 @@ public partial class App : Application
             () => sp.GetRequiredService<ProcessViewModel>(),
             () => sp.GetRequiredService<StartupPageViewModel>(),
             () => sp.GetRequiredService<DiskAnalysisViewModel>(),
-            () => sp.GetRequiredService<FilesPageViewModel>()));
+            () => sp.GetRequiredService<FilesPageViewModel>(),
+            () => sp.GetRequiredService<DeepUninstallViewModel>(),
+            () => sp.GetRequiredService<AppUpdatesViewModel>()));
 
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
@@ -199,6 +201,8 @@ public partial class App : Application
         collection.AddSingleton<PrivacyViewModel>();
         collection.AddSingleton<StorageViewModel>();
         collection.AddSingleton<AppsViewModel>();
+        collection.AddSingleton<DeepUninstallViewModel>();
+        collection.AddSingleton<AppUpdatesViewModel>();
         collection.AddSingleton<ToolboxViewModel>();
         collection.AddSingleton<MemoryViewModel>();
         collection.AddSingleton<ProcessViewModel>();

@@ -33,6 +33,12 @@
             <DataTemplate DataType="{x:Type vm:AppsViewModel}">
                 <views:AppsView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:DeepUninstallViewModel}">
+                <views:DeepUninstallView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AppUpdatesViewModel}">
+                <views:AppUpdatesView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:ToolboxViewModel}">
                 <views:ToolboxView />
             </DataTemplate>

@@ -16,6 +16,19 @@ internal static class ProcessRunner
     internal static ProcessResult Run(string fileName, string arguments, TimeSpan timeout)
         => Execute(new ProcessStartInfo(fileName, arguments), fileName, timeout);
 
+    /// <summary>Runs a console tool with typed arguments (no command-line concatenation).</summary>
+    internal static ProcessResult Run(string fileName, IReadOnlyList<string> arguments, TimeSpan timeout)
+    {
+        var startInfo = new ProcessStartInfo(fileName);
+
+        foreach (string argument in arguments)
+        {
+            startInfo.ArgumentList.Add(argument);
+        }
+
+        return Execute(startInfo, fileName, timeout);
+    }
+
     private static ProcessResult Execute(ProcessStartInfo startInfo, string displayName, TimeSpan timeout)
     {
         startInfo.UseShellExecute = false;

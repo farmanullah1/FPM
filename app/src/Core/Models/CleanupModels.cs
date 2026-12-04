@@ -57,7 +57,17 @@ public sealed class InstalledApp
 
     public long SizeBytes { get; init; }
 
+    /// <summary>Optional install date from the Uninstall registry key.</summary>
+    public DateTime? InstallDate { get; init; }
+
+    /// <summary>Executable or icon path stored by the installer, for the details sheet.</summary>
+    public string DisplayIcon { get; init; } = string.Empty;
+
     public string SizeText => SizeBytes > 0 ? ByteFormatter.Format(SizeBytes) : "-";
+
+    public string InstallDateText => InstallDate is null
+        ? "Install date unavailable"
+        : InstallDate.Value.ToString("yyyy-MM-dd");
 
     public string Subtitle => string.IsNullOrWhiteSpace(Publisher)
         ? (IsStoreApp ? "Store app" : "Desktop app")
