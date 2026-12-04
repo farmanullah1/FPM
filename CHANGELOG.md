@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Toolbar pill redesign (V8-13a)**: the floating toolbar now uses a FPM grip-and-pill layout,
+  a live memory ring that opens the existing Boost action, two stacked upload/download metric lines,
+  a vertical divider, a `…` quick-tools affordance and live ring/toolbar source tooltip copy. Ring
+  geometry stays in Core and is covered by pure unit tests. Runtime window captures remain owner-checked.
 - **AI Tools v2 (V8-12)**: the Toolbox is now the **AI Toolbox** with the O11 settings expander, recorded
   Circle to Act shortcut (reserved-chord check, clear and info), text-selection and desktop-toolbar
   toggles, category chips, a responsive 3/4–6-column grid, and right-click pin/hide with restore. The

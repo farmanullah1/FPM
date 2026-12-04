@@ -264,6 +264,12 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private string _loadText = "-";
 
     [ObservableProperty]
+    private double _loadPercent;
+
+    [ObservableProperty]
+    private string _toolbarTooltip = "Memory and network readings";
+
+    [ObservableProperty]
     private string _freeText = string.Empty;
 
     [ObservableProperty]
@@ -303,6 +309,7 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         catch (Exception)
         {
             LoadText = "-";
+            LoadPercent = 0;
         }
 
         try
@@ -312,11 +319,13 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
             DownloadSpeedText = $"↓ {net.FormattedDownloadSpeed}";
             UploadSpeedText = $"↑ {net.FormattedUploadSpeed}";
             NetworkTooltip = $"Adapter: {net.ActiveAdapterName}\nDownload: {net.FormattedDownloadSpeed}\nUpload: {net.FormattedUploadSpeed}";
+            ToolbarTooltip = $"Memory: {LoadText} ({FreeText})\nUpload: {net.FormattedUploadSpeed}\nDownload: {net.FormattedDownloadSpeed}\nAdapter: {net.ActiveAdapterName}\nUpdated: {DateTime.Now:HH:mm:ss}";
         }
         catch (Exception)
         {
             DownloadSpeedText = "↓ 0 KB/s";
             UploadSpeedText = "↑ 0 KB/s";
+            ToolbarTooltip = $"Memory: {LoadText} ({FreeText})\nUpload: 0 KB/s\nDownload: 0 KB/s\nUpdated: {DateTime.Now:HH:mm:ss}";
         }
     }
 
@@ -393,6 +402,7 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private void ApplySnapshot(MemorySnapshot snapshot)
     {
         LoadText = $"{snapshot.LoadPercent:0}%";
+        LoadPercent = snapshot.LoadPercent;
         FreeText = $"{ByteFormatter.Format((long)snapshot.AvailableBytes)} free";
     }
 

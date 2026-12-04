@@ -41,90 +41,67 @@
 
         <!-- Undocked / expanded: the familiar pill plus its quick-tools drawer. -->
         <Border x:Name="CompactShell"
+                Width="178" MinHeight="66"
                 Background="{DynamicResource App.Card}"
                 BorderBrush="{DynamicResource App.Border}"
                 BorderThickness="1"
-                CornerRadius="16"
-                Padding="12,7"
+                CornerRadius="{StaticResource Radius.Hero}"
+                Padding="8,3,8,5"
                 MouseLeftButtonDown="Root_MouseLeftButtonDown">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.25" />
             </Border.Effect>
 
-            <StackPanel Orientation="Vertical">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource CaptionButton}" Width="24" Height="24"
-                            Command="{Binding OpenFpmCommand}" ToolTip="Open FPM" Margin="0,0,4,0"
-                            AutomationProperties.Name="Open FPM">
-                        <controls:Icon3D Key="Logo" Size="16" VerticalAlignment="Center"
-                                         AutomationProperties.Name="FPM emblem" />
-                    </Button>
+            <StackPanel>
+                <!-- O5: the grip is the visual drag affordance; the whole shell still drags. -->
+                <Border x:Name="GripBar" Width="30" Height="3" CornerRadius="2"
+                        HorizontalAlignment="Center" Background="{DynamicResource App.Border}"
+                        Margin="0,0,0,3" Cursor="SizeAll" />
 
-                    <StackPanel Visibility="{Binding RamEnabled, Converter={StaticResource BoolToVisibility}}"
-                                Orientation="Horizontal" Margin="6,0,0,0" VerticalAlignment="Center"
-                                ToolTip="{Binding FreeText}">
-                        <controls:Icon3D Key="Memory" Size="18" Margin="{StaticResource Thickness.1}" />
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{Binding LoadText}" FontSize="13" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource App.AccentBar}" />
-                            <TextBlock Text="RAM" Style="{StaticResource CaptionText}" FontSize="9" />
-                        </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- The ring is both the memory readout and the Boost button (O5). -->
+                    <controls:ToolbarRing Value="{Binding LoadPercent}" />
+
+                    <StackPanel Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center"
+                                ToolTip="{Binding ToolbarTooltip}">
+                        <TextBlock Text="{Binding UploadSpeedText}" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource App.Text}"
+                                   Typography.NumeralAlignment="Tabular" />
+                        <TextBlock Text="{Binding DownloadSpeedText}" FontSize="10"
+                                   Style="{StaticResource CaptionText}"
+                                   Typography.NumeralAlignment="Tabular" />
                     </StackPanel>
 
-                    <!-- T1: the shared battery tile; hides itself when Windows reports no battery. -->
-                    <controls:BatteryTile Visibility="{Binding BatteryEnabled, Converter={StaticResource BoolToVisibility}}"
-                                          IsCompact="True" DataContext="{Binding Battery}"
-                                         Margin="{StaticResource Thickness.2}" />
-                    <controls:TemperatureTile Visibility="{Binding TemperatureEnabled, Converter={StaticResource BoolToVisibility}}"
-                                              IsCompact="True" DataContext="{Binding Temperature}"
-                                              Margin="{StaticResource Thickness.2}" />
+                    <Border Grid.Column="2" Width="1" Height="28"
+                            Background="{DynamicResource App.Border}" Margin="6,0" />
 
-                    <!-- W5/§7.2: the same in-button Boost as Home, at toolbar scale. -->
-                    <controls:BoostButton Height="24" Margin="8,0,0,0"
-                                          Visibility="{Binding BoostEnabled, Converter={StaticResource BoolToVisibility}}"
-                                          Phase="{Binding BoostPhase}"
-                                          Progress="{Binding BoostProgress}"
-                                          MotionLevel="{Binding BoostMotionLevel}"
-                                          WasCancelled="{Binding BoostWasCancelled}"
-                                          Command="{Binding PrimaryBoostCommand}" />
+                    <Button Grid.Column="3" Content="…" Style="{StaticResource CaptionButton}"
+                            Width="24" Height="24" Command="{Binding ToggleDrawerCommand}"
+                            ToolTip="Quick tools" AutomationProperties.Name="Quick tools" />
 
-                    <Border Width="1" Height="22" Background="{DynamicResource App.Border}" Margin="10,0" />
-
-                    <StackPanel Orientation="Vertical" VerticalAlignment="Center" ToolTip="{Binding NetworkTooltip}">
-                        <TextBlock Text="{Binding DownloadSpeedText}" FontSize="10" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource App.Text}" />
-                        <TextBlock Text="{Binding UploadSpeedText}" FontSize="10"
-                                   Style="{StaticResource CaptionText}" />
-                    </StackPanel>
-
-                    <Border Width="1" Height="22" Background="{DynamicResource App.Border}" Margin="10,0" />
-
-                    <Button Style="{StaticResource CaptionButton}" Width="24" Height="24"
-                            Command="{Binding ToggleDrawerCommand}" ToolTip="Quick tools"
-                            AutomationProperties.Name="Quick tools">
-                        <controls:Icon3D Key="More" Size="14" Tint="Neutral" />
+                    <!-- V8-13c owns pin/close placement in the “…” flyout; keep the names for
+                         the existing dock pin behaviour until that card lands. -->
+                    <Button x:Name="PinButton" Visibility="Collapsed" Width="0" Height="0"
+                            Click="Pin_Click" AutomationProperties.Name="Pin expanded">
+                        <Path x:Name="PinIcon" />
                     </Button>
+                </Grid>
 
-                    <Button x:Name="PinButton" Style="{StaticResource CaptionButton}" Width="24" Height="24"
-                            Click="Pin_Click" ToolTip="Pin expanded"
-                            AutomationProperties.Name="Pin expanded">
-                        <Path x:Name="PinIcon" Data="{DynamicResource Icon.Pin}" Width="12" Height="12"
-                              Stretch="Uniform" Fill="{DynamicResource App.Subtle}" />
-                    </Button>
-
-                    <Button Style="{StaticResource CaptionButton}" Width="24" Height="24" Margin="2,0,0,0"
-                            Click="Close_Click" ToolTip="Hide toolbar" AutomationProperties.Name="Hide toolbar">
-                        <controls:Icon3D Key="Close" Size="12" Tint="Neutral" />
-                    </Button>
-                </StackPanel>
-
+                <!-- The existing quick-tools drawer remains the “…” destination until V8-13c. -->
                 <Border Visibility="{Binding IsDrawerOpen, Converter={StaticResource BoolToVisibility}}"
-                        Margin="0,8,0,0" Padding="0,6,0,0"
+                        Margin="0,6,0,0" Padding="0,4,0,0"
                         BorderBrush="{DynamicResource App.Border}" BorderThickness="0,1,0,0">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <WrapPanel HorizontalAlignment="Center">
                         <Button Visibility="{Binding ScreenshotEnabled, Converter={StaticResource BoolToVisibility}}"
                                 Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
-                                FontSize="11" Command="{Binding ScreenshotCommand}" ToolTip="Take full screenshot">
+                                Command="{Binding ScreenshotCommand}" ToolTip="Take full screenshot">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Screenshot" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Shot" VerticalAlignment="Center" />
@@ -132,7 +109,7 @@
                         </Button>
                         <Button Visibility="{Binding NotepadEnabled, Converter={StaticResource BoolToVisibility}}"
                                 Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
-                                FontSize="11" Command="{Binding NotepadCommand}" ToolTip="Open Notepad">
+                                Command="{Binding NotepadCommand}" ToolTip="Open Notepad">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Notepad" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Note" VerticalAlignment="Center" />
@@ -140,7 +117,7 @@
                         </Button>
                         <Button Visibility="{Binding CalculatorEnabled, Converter={StaticResource BoolToVisibility}}"
                                 Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
-                                FontSize="11" Command="{Binding CalculatorCommand}" ToolTip="Open Calculator">
+                                Command="{Binding CalculatorCommand}" ToolTip="Open Calculator">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Calculator" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Calc" VerticalAlignment="Center" />
@@ -148,30 +125,30 @@
                         </Button>
                         <Button Visibility="{Binding TaskManagerEnabled, Converter={StaticResource BoolToVisibility}}"
                                 Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
-                                FontSize="11" Command="{Binding TaskManagerCommand}" ToolTip="Open Task Manager">
+                                Command="{Binding TaskManagerCommand}" ToolTip="Open Task Manager">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="ProcessList" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Task" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Visibility="{Binding QuickLinksEnabled, Converter={StaticResource BoolToVisibility}}"
-                                Style="{StaticResource PillButton}" Height="24"
-                                FontSize="11" Command="{Binding LaunchLayoutToolCommand}"
-                                CommandParameter="tool_quick_links" ToolTip="Open quick web links">
+                                Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
+                                Command="{Binding LaunchLayoutToolCommand}" CommandParameter="tool_quick_links"
+                                ToolTip="Open quick web links">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="QuickLinks" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Links" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource PillButton}" Height="24"
-                                FontSize="11" Command="{Binding OpenFpmCommand}" ToolTip="Open FPM Window">
+                        <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
+                                Command="{Binding OpenFpmCommand}" ToolTip="Open FPM Window">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Logo" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Open" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource PillButton}" Height="24" Margin="{StaticResource Thickness.1}"
-                                FontSize="11" Command="{Binding FocusTimerCommand}" ToolTip="Start or pause the focus timer">
+                        <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
+                                Command="{Binding FocusTimerCommand}" ToolTip="Start or pause the focus timer">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="ResourceMonitor" Size="12" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="{Binding FocusTimerText}" VerticalAlignment="Center" />
@@ -180,12 +157,12 @@
                         <ItemsControl ItemsSource="{Binding PinnedTools}"
                                       Visibility="{Binding HasPinnedTools, Converter={StaticResource BoolToVisibility}}">
                             <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Button Style="{StaticResource PillButton}" Height="24" Margin="{StaticResource Thickness.1}"
-                                            FontSize="11" Command="{Binding DataContext.LaunchPinnedToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            Command="{Binding DataContext.LaunchPinnedToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}" ToolTip="{Binding Description}">
                                         <StackPanel Orientation="Horizontal">
                                             <controls:Icon3D Key="{Binding Icon3DKey}" Size="12" Margin="{StaticResource Thickness.1}" />
@@ -195,7 +172,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </StackPanel>
+                    </WrapPanel>
                 </Border>
             </StackPanel>
         </Border>

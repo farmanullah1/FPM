@@ -1328,3 +1328,18 @@ implemented on real services; OCR is verified against a generated bitmap and the
 path is wired end to end. Unavailable capabilities are not fabricated: QR is omitted, provider tools use
 the honest browser fallback, and the global-hotkey/selection-toolbar surfaces remain for their later
 cards. `AGENT_STATE.md` stays git-ignored/local as in every card. Code commit `a02da69`.
+
+## 2026-12-04 — V8-13a Toolbar pill redesign
+
+| Step | Evidence | Result |
+|---|---|---|
+| Pill layout | `FloatingToolbarWindow.xaml` now opens with a grip bar, 44 px memory ring, stacked upload/download metric lines, divider and ellipsis affordance | ring and compact controls replace the older separate RAM/Boost/sensor row |
+| Ring | `ToolbarRing` draws the live `LoadPercent` arc and inherits `PrimaryBoostCommand`; `ToolbarRingGeometry` keeps the arc math in Core | 4 ring geometry tests cover 0/25/50/full/clamped/negative values |
+| Tooltip | `FloatingToolbarViewModel.ToolbarTooltip` carries memory, free memory, upload/download and last-update text | hover/source data comes from the live sampler, not a placeholder |
+| Meter order | toolbar rows show upload as the first line and download as the second, tabular; ellipsis opens the existing quick-tools drawer | the existing Screenshot/Notepad/Calculator/Task/Quick Links/Open/Focus/pinned-tool actions remain |
+| AI Toolbox integration | `ToolboxView.xaml` was normalized with automation names/help text on tool cards | partial V8-13a UI accessibility repair remains in scope |
+| Tests/gates | ring tests, full suite, build, XAML lint, contrast, IconGen | build **0 warnings / 0 errors** with `-p:NoWarn=NU1900`; **684 passed**; lint **287 literals / 11 files**; contrast OK both themes; 113/213 icons |
+| Not checked | live toolbar capture, ring-to-Boost click in a toolbar-only process, Light/Dark 360/460/640/1280 matrix, motion and left/right vertical expanded shell | those owner-runtime checks remain open |
+
+**V8-13a acceptance:** the redesigned pill structure and ring-to-Boost binding are implemented and
+unit-tested. Live toolbar and capture evidence remain open; V8-13b continues vertical docking.
