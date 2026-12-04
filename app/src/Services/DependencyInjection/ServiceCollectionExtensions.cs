@@ -180,6 +180,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IOcrService, PCManager.Services.Toolbox.OcrService>();
         services.AddSingleton<IFocusTimerService, PCManager.Services.Toolbox.FocusTimerService>();
         services.AddSingleton<IProtectionService, ProtectionService>();
+        services.AddSingleton<ITroubleshootService, PCManager.Services.Troubleshoot.TroubleshootService>();
 
         return services;
     }
