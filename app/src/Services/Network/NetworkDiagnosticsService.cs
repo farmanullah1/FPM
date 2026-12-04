@@ -97,6 +97,16 @@ public sealed class NetworkDiagnosticsService : INetworkDiagnosticsService
             }
         }, cancellationToken);
 
+    public Task<OperationResult> CancelQuickVirusScanAsync(CancellationToken cancellationToken = default)
+        => Task.Run(() =>
+        {
+            const string script = "Stop-MpScan";
+            ProcessResult result = ProcessRunner.RunPowerShell(script, TimeSpan.FromSeconds(30));
+            return result.Success
+                ? OperationResult.Ok("Windows Defender scan cancellation was requested.")
+                : OperationResult.Fail(result.Message);
+        }, cancellationToken);
+
     private static NetworkAdapterDetails? GetActiveAdapter()
     {
         try

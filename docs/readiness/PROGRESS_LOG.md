@@ -1381,3 +1381,18 @@ Live reorder/editor/runtime evidence remains open.
 | Ledger | `docs/readiness/ACCEPTANCE_RUNS.md` AR-10 links the runbook and remains BLOCKED pending the owner run | unit tests and COM activation remain insufficient evidence |
 | Gates | solution build, tests, lint, contrast, IconGen | rerun after the feature-window follower change |
 | Not checked | three-desktop/two-monitor switching and feature-window movement | owner-machine runtime evidence remains open |
+
+## 2026-12-04 — V8-14a Protection rows
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reference rows | `ProtectionView.xaml` uses full-width Virus & threat, Windows Update and protection-tool rows | existing popup, hosts, network and speed-test tools remain on the page |
+| Status banner | `ProtectionViewModel` names "Your PC is protected" or "1 item needs attention" and names Defender or Windows Update in the detail | Fix button refreshes or opens the relevant Windows settings |
+| Quick scan | `INetworkDiagnosticsService` and `NetworkDiagnosticsService` add Start and `Stop-MpScan` cancel operations | progress is real request state; cancellation calls Windows Defender, not a fake UI-only timer |
+| Scan history | the VM keeps the last five start/cancel results | no scan result or progress is fabricated |
+| Tests | banner attention and quick-scan start/cancel history tests | 688 tests passed |
+| Gates | build, tests, lint, contrast, IconGen | 0 warnings / 0 errors with NU1900 suppressed; 688 passed; lint 289; contrast OK; 113/213 icons |
+| Not checked | live Defender scan/cancel, Windows Security/Update launch, 360/460/640/1280 and Light/Dark captures | runtime owner evidence remains open |
+
+**V8-14a acceptance:** the real status banner, row layout and quick-scan start/cancel/report paths
+are implemented and unit-tested. Live protection actions and captures remain open.

@@ -10,4 +10,5 @@ public interface INetworkDiagnosticsService
     Task<NetworkDiagnosticsSummary> RunDiagnosticsAsync(CancellationToken cancellationToken = default);
     Task<OperationResult> FlushDnsCacheAsync(CancellationToken cancellationToken = default);
     Task<OperationResult> StartQuickVirusScanAsync(CancellationToken cancellationToken = default);
+    Task<OperationResult> CancelQuickVirusScanAsync(CancellationToken cancellationToken = default);
 }

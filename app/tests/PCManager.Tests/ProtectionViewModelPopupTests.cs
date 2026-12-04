@@ -57,9 +57,22 @@ public sealed class ProtectionViewModelPopupTests
 
     private sealed class FakeProtectionService : IProtectionService
     {
-        public DefenderStatus GetDefenderStatus() => new();
+        public bool DefenderOk { get; init; } = true;
+        public bool UpdatesOk { get; init; } = true;
 
-        public UpdateStatus GetUpdateStatus() => new();
+        public DefenderStatus GetDefenderStatus() => new()
+        {
+            RealTimeEnabled = DefenderOk,
+            AntivirusEnabled = DefenderOk,
+            StatusText = DefenderOk ? "Real-time protection on" : "Real-time protection off",
+        };
+
+        public UpdateStatus GetUpdateStatus() => new()
+        {
+            UpdateServiceRunning = UpdatesOk,
+            PendingReboot = false,
+            StatusText = UpdatesOk ? "Windows Update healthy" : "Update service stopped",
+        };
     }
 
     private sealed class FakeRepairService : ISystemRepairService
@@ -91,6 +104,34 @@ public sealed class ProtectionViewModelPopupTests
         public int SaveCount { get; private set; }
 
         public void Save() => SaveCount++;
+    }
+
+    private sealed class FakeNetworkDiagnostics : INetworkDiagnosticsService
+    {
+        public int StartCalls { get; private set; }
+        public int CancelCalls { get; private set; }
+
+        public Task<NetworkDiagnosticsSummary> RunDiagnosticsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new NetworkDiagnosticsSummary(
+                new NetworkAdapterDetails("Ethernet", "Test adapter", "192.0.2.10", "192.0.2.1", "192.0.2.53", "1 Gbps", true),
+                Array.Empty<PingResultItem>(),
+                true,
+                "Test network"));
+
+        public Task<OperationResult> FlushDnsCacheAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(OperationResult.Ok("DNS flushed"));
+
+        public Task<OperationResult> StartQuickVirusScanAsync(CancellationToken cancellationToken = default)
+        {
+            StartCalls++;
+            return Task.FromResult(OperationResult.Ok("Quick scan initiated"));
+        }
+
+        public Task<OperationResult> CancelQuickVirusScanAsync(CancellationToken cancellationToken = default)
+        {
+            CancelCalls++;
+            return Task.FromResult(OperationResult.Ok("Quick scan cancelled"));
+        }
     }
 
     [Fact]
@@ -196,5 +237,45 @@ public sealed class ProtectionViewModelPopupTests
         Assert.False(vm.HasPopupResults);
         Assert.Empty(vm.PopupSources);
         Assert.Contains("sighting history cleared", vm.PopupSummary, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Protection_banner_names_the_real_attention_item()
+    {
+        var vm = new ProtectionViewModel(
+            new FakeProtectionService { DefenderOk = true, UpdatesOk = false },
+            new FakeRepairService(),
+            new FakeBrowserService(),
+            new TestLogger());
+
+        await vm.LoadAsync();
+
+        Assert.False(vm.BannerHealthy);
+        Assert.Equal("1 item needs attention", vm.BannerTitle);
+        Assert.Contains("Windows Update", vm.BannerDetail);
+        Assert.Equal("Fix Windows Update", vm.BannerActionText);
+    }
+
+    [Fact]
+    public async Task Quick_scan_dispatch_and_cancel_are_reported_in_history()
+    {
+        var network = new FakeNetworkDiagnostics();
+        var vm = new ProtectionViewModel(
+            new FakeProtectionService(),
+            new FakeRepairService(),
+            new FakeBrowserService(),
+            new TestLogger(),
+            networkDiag: network);
+
+        await vm.StartQuickScanCommand.ExecuteAsync(null);
+        Assert.Equal(1, network.StartCalls);
+        Assert.False(vm.IsQuickScanRunning);
+        Assert.Single(vm.QuickScanHistory);
+
+        vm.IsQuickScanRunning = true;
+        await vm.CancelQuickScanCommand.ExecuteAsync(null);
+        Assert.Equal(1, network.CancelCalls);
+        Assert.False(vm.IsQuickScanRunning);
+        Assert.Equal(2, vm.QuickScanHistory.Count);
     }
 }

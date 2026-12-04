@@ -22,6 +22,8 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     private readonly IPopupMonitorService? _popups;
     private readonly IHostsBlockService? _hosts;
     private readonly ISettingsService? _settings;
+    private readonly IToolLauncher? _launcher;
+    private bool _defenderNeedsAttention;
 
     public ProtectionViewModel(
         IProtectionService protection,
@@ -32,7 +34,8 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         INetworkSpeedTestService? speedTest = null,
         IPopupMonitorService? popups = null,
         IHostsBlockService? hosts = null,
-        ISettingsService? settings = null)
+        ISettingsService? settings = null,
+        IToolLauncher? launcher = null)
     {
         _protection = protection;
         _repair = repair;
@@ -43,6 +46,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         _popups = popups;
         _hosts = hosts;
         _settings = settings;
+        _launcher = launcher;
 
         if (!string.IsNullOrWhiteSpace(settings?.Current.SpeedTestEndpoint))
         {
@@ -58,6 +62,8 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         RunNetworkDiagnosticsCommand = new AsyncRelayCommand(RunNetworkDiagnosticsAsync, () => !IsBusy && !IsRunningNetworkDiag);
         FlushDnsCommand = new AsyncRelayCommand(FlushDnsAsync, () => !IsBusy);
         StartQuickScanCommand = new AsyncRelayCommand(StartQuickScanAsync, () => !IsBusy);
+        CancelQuickScanCommand = new AsyncRelayCommand(CancelQuickScanAsync, () => IsQuickScanRunning);
+        FixBannerCommand = new RelayCommand(FixBanner);
         RunSpeedTestCommand = new AsyncRelayCommand(RunSpeedTestAsync, () => !IsBusy && !IsSpeedTesting);
         ScanPopupsCommand = new AsyncRelayCommand(ScanPopupsAsync, () => !IsBusy && !IsScanningPopups);
         TogglePopupAllowCommand = new AsyncRelayCommand<PopupSourceInfo>(TogglePopupAllowAsync);
@@ -80,6 +86,8 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     public AsyncRelayCommand RunNetworkDiagnosticsCommand { get; }
     public AsyncRelayCommand FlushDnsCommand { get; }
     public AsyncRelayCommand StartQuickScanCommand { get; }
+    public AsyncRelayCommand CancelQuickScanCommand { get; }
+    public RelayCommand FixBannerCommand { get; }
     public AsyncRelayCommand RunSpeedTestCommand { get; }
     public AsyncRelayCommand ScanPopupsCommand { get; }
     public AsyncRelayCommand<PopupSourceInfo> TogglePopupAllowCommand { get; }
@@ -150,6 +158,20 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     [ObservableProperty]
     private string _browserName = "-";
 
+    [ObservableProperty]
+    private bool _isQuickScanRunning;
+
+    [ObservableProperty]
+    private string _quickScanStatus = "No quick scan has been requested.";
+
+    [ObservableProperty]
+    private string _quickScanElapsedText = string.Empty;
+
+    [ObservableProperty]
+    private string _bannerActionText = "Check for updates";
+
+    public ObservableCollection<string> QuickScanHistory { get; } = new();
+
     public override Task LoadAsync() => RefreshAsync();
 
     protected override void OnBusyChanged()
@@ -161,6 +183,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         RunNetworkDiagnosticsCommand.NotifyCanExecuteChanged();
         FlushDnsCommand.NotifyCanExecuteChanged();
         StartQuickScanCommand.NotifyCanExecuteChanged();
+        CancelQuickScanCommand.NotifyCanExecuteChanged();
         RunSpeedTestCommand.NotifyCanExecuteChanged();
         ScanPopupsCommand.NotifyCanExecuteChanged();
         ApplyHostsBlockCommand.NotifyCanExecuteChanged();
@@ -170,6 +193,12 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     partial void OnIsSpeedTestingChanged(bool value) => RunSpeedTestCommand.NotifyCanExecuteChanged();
 
     partial void OnIsScanningPopupsChanged(bool value) => ScanPopupsCommand.NotifyCanExecuteChanged();
+
+    partial void OnIsQuickScanRunningChanged(bool value)
+    {
+        CancelQuickScanCommand.NotifyCanExecuteChanged();
+        StartQuickScanCommand.NotifyCanExecuteChanged();
+    }
 
     partial void OnSpeedTestEndpointChanged(string value)
     {
@@ -206,16 +235,23 @@ public sealed partial class ProtectionViewModel : ViewModelBase
 
             BannerHealthy = defenderOk && updateOk;
             BannerTitle = BannerHealthy
-                ? "You are protected"
+                ? "Your PC is protected"
                 : defenderOk
-                    ? "Windows Update needs attention"
-                    : "Real-time protection needs attention";
+                    ? "1 item needs attention"
+                    : "1 item needs attention";
 
             BannerDetail = string.Join(" · ", new[]
             {
                 defenderOk ? "Defender real-time protection on" : "Defender real-time protection off",
-                updateOk ? "Windows Update healthy" : update.PendingReboot ? "Restart pending" : "Update service stopped"
+                updateOk ? "Windows Update healthy" : update.PendingReboot ? "Windows Update restart pending" : "Windows Update service stopped"
             });
+            _defenderNeedsAttention = !defenderOk;
+            BannerActionText = BannerHealthy
+                ? "Refresh"
+                : defenderOk
+                    ? "Fix Windows Update"
+                    : "Fix real-time protection";
+            BannerActionText = defenderOk ? "Fix Windows Update" : "Fix real-time protection";
 
             StatusMessage = $"Checked at {DateTime.Now:HH:mm}.";
         }
@@ -354,13 +390,19 @@ public sealed partial class ProtectionViewModel : ViewModelBase
             return;
         }
 
-        IsBusy = true;
-        StatusMessage = "Initiating Windows Defender Quick Scan...";
+        IsQuickScanRunning = true;
+        QuickScanStatus = "Initiating Windows Defender Quick Scan...";
+        QuickScanElapsedText = "Elapsed: 0 s";
+        StatusMessage = QuickScanStatus;
+        DateTime started = DateTime.UtcNow;
 
         try
         {
             OperationResult result = await _networkDiag.StartQuickVirusScanAsync();
+            QuickScanElapsedText = $"Elapsed: {(int)(DateTime.UtcNow - started).TotalSeconds} s";
+            QuickScanStatus = result.Message;
             StatusMessage = result.Message;
+            AddQuickScanHistory(result.Message);
         }
         catch (Exception ex)
         {
@@ -369,8 +411,51 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         }
         finally
         {
-            IsBusy = false;
+            IsQuickScanRunning = false;
         }
+    }
+
+    private async Task CancelQuickScanAsync()
+    {
+        if (_networkDiag is null)
+        {
+            return;
+        }
+
+        QuickScanStatus = "Requesting Windows Defender scan cancellation...";
+        OperationResult result = await _networkDiag.CancelQuickVirusScanAsync();
+        QuickScanStatus = result.Message;
+        StatusMessage = result.Message;
+        AddQuickScanHistory(result.Message);
+        IsQuickScanRunning = false;
+    }
+
+    private void AddQuickScanHistory(string message)
+    {
+        QuickScanHistory.Insert(0, $"{DateTime.Now:HH:mm} · {message}");
+        while (QuickScanHistory.Count > 5)
+        {
+            QuickScanHistory.RemoveAt(QuickScanHistory.Count - 1);
+        }
+    }
+
+    private void FixBanner()
+    {
+        if (BannerHealthy)
+        {
+            _ = RefreshAsync();
+            return;
+        }
+
+        if (_defenderNeedsAttention)
+        {
+            _launcher?.OpenUri("ms-settings:windowsdefender");
+            StatusMessage = "Opened Windows Security.";
+            return;
+        }
+
+        _repair.OpenWindowsUpdateSettings();
+        StatusMessage = "Opened Windows Update.";
     }
 
     private async Task RunSpeedTestAsync()

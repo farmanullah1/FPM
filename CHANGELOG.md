@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Protection rows (V8-14a)**: the Protection page now uses full-width reference-style rows,
+  an honest status banner that names the real Defender or Windows Update item, and a Fix button
+  routed to Windows Security or Windows Update. Virus & threat protection adds inline indeterminate
+  progress, elapsed text and a real `Stop-MpScan` cancellation request with the last five results.
 - **Virtual-desktop acceptance runbook (V8-13d)**: a two-monitor, three-desktop procedure now
   defines the real main-window, toolbar and feature-window matrix for both follow settings,
   including failure evidence fields and the rule that the run may not be inferred from unit tests.

@@ -53,10 +53,11 @@
                     </StackPanel>
 
                     <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
-                            VerticalAlignment="Center" Command="{Binding CheckUpdatesCommand}">
+                            VerticalAlignment="Center" Command="{Binding FixBannerCommand}"
+                            AutomationProperties.Name="Fix the protection item or refresh status">
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="WindowsUpdate" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Check for updates" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding BannerActionText}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </Grid>
@@ -66,21 +67,43 @@
                 <TextBlock Text="Security details" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
             </Grid>
 
-            <UniformGrid Columns="2" Margin="0,0,0,4">
-                <Border Style="{StaticResource Card}" Margin="0,0,6,12">
+            <StackPanel Margin="0,0,0,4">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.1}">
                     <StackPanel>
                         <Grid>
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="VirusScan" Size="22" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="Windows Defender" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="Virus &amp; threat protection" FontWeight="SemiBold" VerticalAlignment="Center" />
                             </StackPanel>
                             <Button Content="Quick Scan" Style="{StaticResource PillButton}"
                                     HorizontalAlignment="Right" Command="{Binding StartQuickScanCommand}" />
                         </Grid>
-                        <TextBlock Text="{Binding DefenderDetail}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding DefenderDetail}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
+                        <ProgressBar IsIndeterminate="{Binding IsQuickScanRunning}"
+                                     Visibility="{Binding IsQuickScanRunning, Converter={StaticResource BoolToVisibility}}"
+                                     Height="3" Margin="{StaticResource Thickness.2}" />
+                        <Grid Margin="{StaticResource Thickness.1}"
+                              Visibility="{Binding IsQuickScanRunning, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding QuickScanStatus}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding QuickScanElapsedText}" Style="{StaticResource CaptionText}"
+                                       HorizontalAlignment="Right" />
+                            <Button Content="Cancel" Style="{StaticResource PillButton}"
+                                    HorizontalAlignment="Right" Command="{Binding CancelQuickScanCommand}"
+                                    Margin="0,0,80,0" AutomationProperties.Name="Cancel Windows Defender quick scan" />
+                        </Grid>
+                        <TextBlock Text="{Binding QuickScanStatus}" Style="{StaticResource CaptionText}"
+                                   Margin="0,4,0,0" />
+                        <ItemsControl ItemsSource="{Binding QuickScanHistory}" Margin="0,4,0,0"
+                                      MaxHeight="90">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Margin="6,0,0,12">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.1}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="WindowsUpdate" Size="22" Margin="{StaticResource Thickness.1}" />
@@ -89,11 +112,11 @@
                         <TextBlock Text="{Binding UpdateDetail}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
-            </UniformGrid>
+            </StackPanel>
 
             <TextBlock Text="Protection tools" Style="{StaticResource SectionTitle}" Margin="0,8,0,10" />
 
-            <UniformGrid Columns="2">
+            <UniformGrid Columns="1">
                 <Button Style="{StaticResource ActionCard}" Command="{Binding PopupCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="Popup" Size="26" HorizontalAlignment="Left" Animated="True" />
