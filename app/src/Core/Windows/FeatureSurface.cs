@@ -49,6 +49,8 @@ public static class FeatureSurfaces
 
     public const string DiskAnalysis = "disk-analysis";
 
+    public const string Troubleshoot = "troubleshoot";
+
     public const string Files = "files";
 
     public const string DeepUninstall = "deep-uninstall";
@@ -107,6 +109,15 @@ public static class FeatureSurfaces
             FeaturePreset.Portrait,
             OwnChrome: true,
             MinWidth: 460,
+            MinHeight: 480),
+        new FeatureSurface(
+            Troubleshoot,
+            "Troubleshoot",
+            "Explain, preview, confirm and run",
+            "Shield",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 640,
             MinHeight: 480),
         new FeatureSurface(
             DiskAnalysis,

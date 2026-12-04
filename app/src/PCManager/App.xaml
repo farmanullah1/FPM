@@ -39,6 +39,9 @@
             <DataTemplate DataType="{x:Type vm:AppUpdatesViewModel}">
                 <views:AppUpdatesView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TroubleshootViewModel}">
+                <views:TroubleshootView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:ToolboxViewModel}">
                 <views:ToolboxView />
             </DataTemplate>

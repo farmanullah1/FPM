@@ -28,6 +28,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<FilesPageViewModel> _files;
     private readonly Func<DeepUninstallViewModel> _deepUninstall;
     private readonly Func<AppUpdatesViewModel> _appUpdates;
+    private readonly Func<TroubleshootViewModel> _troubleshoot;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -41,7 +42,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<DiskAnalysisViewModel> diskAnalysis,
         Func<FilesPageViewModel> files,
         Func<DeepUninstallViewModel> deepUninstall,
-        Func<AppUpdatesViewModel> appUpdates)
+        Func<AppUpdatesViewModel> appUpdates,
+        Func<TroubleshootViewModel> troubleshoot)
     {
         _settings = settings;
         _logger = logger;
@@ -55,6 +57,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _files = files;
         _deepUninstall = deepUninstall;
         _appUpdates = appUpdates;
+        _troubleshoot = troubleshoot;
     }
 
     public int OpenCount => _registry.Count;
@@ -195,6 +198,13 @@ public sealed class FeatureWindowService : IFeatureWindowService
             var appUpdates = new AppUpdatesView { DataContext = _appUpdates() };
             appUpdates.HidePopOut();
             return appUpdates;
+        }
+
+        if (string.Equals(key, FeatureSurfaces.Troubleshoot, StringComparison.Ordinal))
+        {
+            var troubleshoot = new TroubleshootView { DataContext = _troubleshoot() };
+            troubleshoot.HidePopOut();
+            return troubleshoot;
         }
 
         // The window hosts the same view and view-model instance the page shows (§7.6).

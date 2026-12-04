@@ -23,6 +23,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     private readonly IHostsBlockService? _hosts;
     private readonly ISettingsService? _settings;
     private readonly IToolLauncher? _launcher;
+    private readonly INavigationService? _navigation;
     private bool _defenderNeedsAttention;
 
     public ProtectionViewModel(
@@ -35,7 +36,8 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         IPopupMonitorService? popups = null,
         IHostsBlockService? hosts = null,
         ISettingsService? settings = null,
-        IToolLauncher? launcher = null)
+        IToolLauncher? launcher = null,
+        INavigationService? navigation = null)
     {
         _protection = protection;
         _repair = repair;
@@ -47,6 +49,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         _hosts = hosts;
         _settings = settings;
         _launcher = launcher;
+        _navigation = navigation;
 
         if (!string.IsNullOrWhiteSpace(settings?.Current.SpeedTestEndpoint))
         {
@@ -71,6 +74,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
         ClearPopupHistoryCommand = new AsyncRelayCommand(ClearPopupHistoryAsync);
         ApplyHostsBlockCommand = new AsyncRelayCommand(ApplyHostsBlockAsync, () => !IsBusy);
         RemoveHostsBlockCommand = new AsyncRelayCommand(RemoveHostsBlockAsync, () => !IsBusy);
+        OpenTroubleshootCommand = new RelayCommand(() => _navigation?.Navigate(PageKeys.Troubleshoot));
 
         RefreshHostsState();
     }
@@ -95,6 +99,7 @@ public sealed partial class ProtectionViewModel : ViewModelBase
     public AsyncRelayCommand ClearPopupHistoryCommand { get; }
     public AsyncRelayCommand ApplyHostsBlockCommand { get; }
     public AsyncRelayCommand RemoveHostsBlockCommand { get; }
+    public RelayCommand OpenTroubleshootCommand { get; }
 
     public ObservableCollection<PopupSourceInfo> PopupSources { get; } = new();
 

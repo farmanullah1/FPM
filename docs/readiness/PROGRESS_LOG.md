@@ -1411,3 +1411,18 @@ are implemented and unit-tested. Live protection actions and captures remain ope
 
 **V8-14b acceptance:** the closed helper command protocol and argument refusal tests are implemented.
 Live elevated execution remains owner-runtime evidence.
+
+## 2026-12-04 — V8-14c Troubleshoot page
+
+| Step | Evidence | Result |
+|---|---|---|
+| Page | `TroubleshootViewModel`/`TroubleshootView` provide category pills, real fix cards, selected-fix preview and confirm/cancel | no free-form command or script entry |
+| Runner | `TroubleshootService` uses existing network/repair/readiness services or `IElevationService.RunTroubleshootAsync` | every elevated fix carries a typed helper command/request |
+| Safety | confirmation is required before execution; declined UAC maps to `SKIPPED_ELEVATION`; app logger records id/result | no silent retry or fake success |
+| Routing | `PageKeys.Troubleshoot`, MainViewModel, palette, Protection card, App.xaml and `FeatureSurfaces.Troubleshoot` route/page/pop-out | all surfaces share one view model |
+| Tests | catalog/no-free-form and confirmation/declined elevation tests | 693 tests passed |
+| Gates | build, tests, lint, contrast, IconGen | 0 warnings / 0 errors; 693 passed; lint 289; contrast OK; 113/213 icons |
+| Not checked | live UAC decline, elevated fixes, verify output and runtime captures | owner elevated evidence remains open |
+
+**V8-14c acceptance:** the Troubleshoot page and typed runner flow are implemented and unit-tested.
+Live elevated execution and verification remain open.

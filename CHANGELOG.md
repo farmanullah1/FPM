@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Troubleshoot page (V8-14c)**: Protection now opens a dedicated in-app Troubleshoot surface
+  with category cards, exact fix preview, confirm, run, verification/status and app-log records.
+  Elevated fixes use the closed helper protocol; declined UAC is reported as
+  `SKIPPED_ELEVATION`. Read-only and existing repair actions stay separate from typed commands.
 - **Typed troubleshooting helper commands (V8-14b)**: the elevated helper now accepts
   closed `RunSfc`, `RunDism`, `RestartService` and `ChkdskScan` commands. SFC and DISM modes,
   restartable service names and volumes are allow-listed; unknown values are refused before a

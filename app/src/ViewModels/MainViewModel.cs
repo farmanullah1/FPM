@@ -28,6 +28,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly FilesPageViewModel _files;
     private readonly DeepUninstallViewModel _deepUninstall;
     private readonly AppUpdatesViewModel _appUpdates;
+    private readonly TroubleshootViewModel _troubleshoot;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -44,6 +45,7 @@ public sealed partial class MainViewModel : ObservableObject
         FilesPageViewModel files,
         DeepUninstallViewModel deepUninstall,
         AppUpdatesViewModel appUpdates,
+        TroubleshootViewModel troubleshoot,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -61,6 +63,7 @@ public sealed partial class MainViewModel : ObservableObject
         _files = files;
         _deepUninstall = deepUninstall;
         _appUpdates = appUpdates;
+        _troubleshoot = troubleshoot;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -72,6 +75,7 @@ public sealed partial class MainViewModel : ObservableObject
             // key still resolves there (L11) instead of disappearing.
             new(PageKeys.Process, "Process", "Apps, background and memory", "ProcessList", process),
             new(PageKeys.Protection, "Protection", "Security and updates", "Protection", protection),
+            new(PageKeys.Troubleshoot, "Troubleshoot", "Diagnose and repair", "Shield", troubleshoot),
             new(PageKeys.Storage, "Storage", "Cleanup and disks", "Storage", storage),
             new(PageKeys.Apps, "Apps", "Processes and startup", "Apps", apps),
             new(PageKeys.DeepUninstall, "Deep uninstall", "Uninstall and review leftovers", "DeepUninstall", deepUninstall),
@@ -248,6 +252,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Process", "Navigation", "Ctrl+2", () => SelectPage(PageKeys.Process)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Memory", "Navigation", string.Empty, () => SelectPage(PageKeys.Memory)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Protection", "Navigation", "Ctrl+3", () => SelectPage(PageKeys.Protection)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Troubleshoot", "Navigation", string.Empty, () => SelectPage(PageKeys.Troubleshoot)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Storage", "Navigation", "Ctrl+4", () => SelectPage(PageKeys.Storage)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Apps", "Navigation", "Ctrl+5", () => SelectPage(PageKeys.Apps)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Deep uninstall", "Navigation", string.Empty, () => SelectPage(PageKeys.DeepUninstall)));
@@ -266,6 +271,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Disk analysis window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DiskAnalysis)));
         _allCommands.Add(new CommandPaletteEntry("Open Process window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Process)));
         _allCommands.Add(new CommandPaletteEntry("Open Startup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Startup)));
+        _allCommands.Add(new CommandPaletteEntry("Open Troubleshoot window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Troubleshoot)));
         _allCommands.Add(new CommandPaletteEntry("Open Files window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Files)));
         _allCommands.Add(new CommandPaletteEntry("Open Deep uninstall window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepUninstall)));
         _allCommands.Add(new CommandPaletteEntry("Open App updates window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.AppUpdates)));

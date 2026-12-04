@@ -18,6 +18,7 @@ public static class PageKeys
     public const string Debloat = "debloat";
     public const string DeepUninstall = "deep-uninstall";
     public const string AppUpdates = "app-updates";
+    public const string Troubleshoot = "troubleshoot";
 }
 
 /// <summary>Cross-page navigation, implemented by the shell view model.</summary>

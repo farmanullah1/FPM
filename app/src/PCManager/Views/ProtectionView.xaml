@@ -150,6 +150,15 @@
                         <TextBlock Text="Reset file and link handlers to your preferred apps." Style="{StaticResource CaptionText}" />
                     </StackPanel>
                 </Button>
+
+                <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTroubleshootCommand}">
+                    <StackPanel>
+                        <controls:Icon3D Key="Shield" Size="26" HorizontalAlignment="Left" Animated="True" />
+                        <TextBlock Text="Troubleshoot" FontWeight="SemiBold" Margin="{StaticResource Thickness.2}" />
+                        <TextBlock Text="Diagnose network, system files, services and FPM with preview and confirm."
+                                   Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Button>
             </UniformGrid>
 
             <!-- Pop-up management: visible-window monitor + reversible hosts block -->
