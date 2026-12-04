@@ -24,6 +24,11 @@ public interface IElevationService
         IReadOnlyList<RegistryValueState>? restore = null,
         string targetUser = "",
         CancellationToken cancellationToken = default);
+
+    Task<ElevationOutcome> RunTroubleshootAsync(
+        HelperCommand command,
+        TroubleshootRequest request,
+        CancellationToken cancellationToken = default);
 }
 
 /// <summary>Offers a System Restore checkpoint before destructive cleanup.</summary>

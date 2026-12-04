@@ -943,6 +943,12 @@ public sealed class DeepCleanupTests
             string targetUser = "",
             CancellationToken cancellationToken = default) =>
             Task.FromResult(new Core.Debloat.DebloatHelperOutcome());
+
+        public Task<Core.Elevation.ElevationOutcome> RunTroubleshootAsync(
+            Core.Elevation.HelperCommand command,
+            Core.Elevation.TroubleshootRequest request,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(Core.Elevation.ElevationOutcome.Failed("The helper is not available in tests."));
     }
 
     private sealed class FakeQuarantine : IQuarantineService

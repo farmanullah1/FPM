@@ -23,7 +23,19 @@ public enum HelperCommand
     RevertTweak,
 
     /// <summary>Detect one catalog tweak and return its current registry states.</summary>
-    DetectTweak
+    DetectTweak,
+
+    RunSfc,
+    RunDism,
+    RestartService,
+    ChkdskScan
+}
+
+public sealed class TroubleshootRequest
+{
+    public string Action { get; set; } = string.Empty;
+    public string ServiceName { get; set; } = string.Empty;
+    public string Volume { get; set; } = string.Empty;
 }
 
 /// <summary>One request line on the helper pipe. Maximum 8 KB, enforced by both ends.</summary>
@@ -47,6 +59,8 @@ public sealed class HelperRequest
     /// The helper resolves it against ProfileList; no path is accepted here.
     /// </summary>
     public string TargetUser { get; set; } = string.Empty;
+
+    public TroubleshootRequest Troubleshoot { get; set; } = new();
 }
 
 /// <summary>One response line from the helper.</summary>

@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Typed troubleshooting helper commands (V8-14b)**: the elevated helper now accepts
+  closed `RunSfc`, `RunDism`, `RestartService` and `ChkdskScan` commands. SFC and DISM modes,
+  restartable service names and volumes are allow-listed; unknown values are refused before a
+  process starts. The helper never receives an executable or free-form command line.
 - **Protection rows (V8-14a)**: the Protection page now uses full-width reference-style rows,
   an honest status banner that names the real Defender or Windows Update item, and a Fix button
   routed to Windows Security or Windows Update. Virus & threat protection adds inline indeterminate

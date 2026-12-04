@@ -126,10 +126,142 @@ internal static class Program
             HelperCommand.CleanRule => CleanRule(request),
             HelperCommand.CreateRestorePoint => await CreateRestorePointAsync(request).ConfigureAwait(false),
             HelperCommand.ManageHostsBlock => ManageHostsBlock(request),
+            HelperCommand.RunSfc => RunSfc(request),
+            HelperCommand.RunDism => RunDism(request),
+            HelperCommand.RestartService => RestartService(request),
+            HelperCommand.ChkdskScan => ChkdskScan(request),
             HelperCommand.ApplyTweak or HelperCommand.RevertTweak or HelperCommand.DetectTweak
                 => DebloatCommands.Handle(request),
             _ => Failure(request, "Unsupported helper command.")
         };
+
+    private static HelperResponse RunSfc(HelperRequest request)
+    {
+        if (!TroubleshootCommandValidator.TryValidate(
+                HelperCommand.RunSfc,
+                request.Troubleshoot,
+                out string action,
+                out _,
+                out _))
+        {
+            return Failure(request, "Unsupported SFC mode.");
+        }
+
+        string arguments = action == "ScanNow"
+            ? "/scannow"
+            : "/verifyonly";
+        ProcessResult result = RunFixedProcess("sfc.exe", arguments, TimeSpan.FromMinutes(20));
+
+        return result.Success
+            ? Success(request, 0, 0, 0, $"SFC {action} completed.")
+            : Failure(request, $"SFC {action} failed: {result.Message}");
+    }
+
+    private static HelperResponse RunDism(HelperRequest request)
+    {
+        if (!TroubleshootCommandValidator.TryValidate(
+                HelperCommand.RunDism,
+                request.Troubleshoot,
+                out string action,
+                out _,
+                out _))
+        {
+            return Failure(request, "Unsupported DISM mode.");
+        }
+
+        string arguments = action == "RestoreHealth"
+            ? "/Online /Cleanup-Image /RestoreHealth"
+            : "/Online /Cleanup-Image /ScanHealth";
+        ProcessResult result = RunFixedProcess("dism.exe", arguments, TimeSpan.FromMinutes(30));
+
+        return result.Success
+            ? Success(request, 0, 0, 0, $"DISM {action} completed.")
+            : Failure(request, $"DISM {action} failed: {result.Message}");
+    }
+
+    private static HelperResponse RestartService(HelperRequest request)
+    {
+        if (!TroubleshootCommandValidator.TryValidate(
+                HelperCommand.RestartService,
+                request.Troubleshoot,
+                out _,
+                out string serviceName,
+                out _))
+        {
+            return Failure(request, "Unsupported service name.");
+        }
+
+        try
+        {
+            using var controller = new ServiceController(serviceName);
+            if (controller.Status != ServiceControllerStatus.Stopped)
+            {
+                controller.Stop();
+                controller.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(30));
+            }
+
+            controller.Start();
+            controller.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(30));
+            return Success(request, 0, 0, 0, $"Service {serviceName} restarted.");
+        }
+        catch (Exception ex)
+        {
+            return Failure(request, $"Could not restart {serviceName}: {ex.Message}");
+        }
+    }
+
+    private static HelperResponse ChkdskScan(HelperRequest request)
+    {
+        if (!TroubleshootCommandValidator.TryValidate(
+                HelperCommand.ChkdskScan,
+                request.Troubleshoot,
+                out _,
+                out _,
+                out string volume))
+        {
+            return Failure(request, "Unsupported volume.");
+        }
+
+        string drive = volume.TrimEnd('\\');
+        ProcessResult result = RunFixedProcess("chkdsk.exe", $"{drive} /scan", TimeSpan.FromMinutes(30));
+        return result.Success
+            ? Success(request, 0, 0, 0, $"CHKDSK scan requested for {drive}.")
+            : Failure(request, $"CHKDSK scan failed: {result.Message}");
+    }
+
+    private static ProcessResult RunFixedProcess(
+        string fileName,
+        string arguments,
+        TimeSpan timeout)
+    {
+        using var process = Process.Start(new ProcessStartInfo
+        {
+            FileName = fileName,
+            Arguments = arguments,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        });
+
+        if (process is null)
+        {
+            return ProcessResult.Fail($"Could not start {fileName}.");
+        }
+
+        string stdout = process.StandardOutput.ReadToEnd();
+        string stderr = process.StandardError.ReadToEnd();
+        if (!process.WaitForExit((int)timeout.TotalMilliseconds))
+        {
+            process.Kill(true);
+            return ProcessResult.Fail($"{fileName} timed out.");
+        }
+
+        string detail = string.IsNullOrWhiteSpace(stderr) ? stdout : stderr;
+        return process.ExitCode == 0
+            ? ProcessResult.Ok(detail)
+            : ProcessResult.Fail(detail);
+    }
 
     private static HelperResponse CleanRule(HelperRequest request)
     {
@@ -667,5 +799,11 @@ internal static class Program
         {
             // The helper must not fail because its own log is unavailable.
         }
+    }
+
+    private readonly record struct ProcessResult(bool Success, string Message)
+    {
+        public static ProcessResult Ok(string message) => new(true, message);
+        public static ProcessResult Fail(string message) => new(false, message);
     }
 }

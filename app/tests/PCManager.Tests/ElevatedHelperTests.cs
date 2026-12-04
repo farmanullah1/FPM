@@ -88,6 +88,63 @@ public sealed class ElevatedHelperTests
         Assert.Null(fake.LastRuleId);
     }
 
+    [Fact]
+    public void Troubleshoot_arguments_are_allow_listed()
+    {
+        Assert.True(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RunSfc,
+            new TroubleshootRequest { Action = "ScanNow" },
+            out string sfcAction,
+            out _,
+            out _));
+        Assert.Equal("ScanNow", sfcAction);
+
+        Assert.True(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RunDism,
+            new TroubleshootRequest { Action = "RestoreHealth" },
+            out string dismAction,
+            out _,
+            out _));
+        Assert.Equal("RestoreHealth", dismAction);
+
+        Assert.True(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RestartService,
+            new TroubleshootRequest { ServiceName = "Spooler" },
+            out _,
+            out string service,
+            out _));
+        Assert.Equal("spooler", service);
+
+        Assert.True(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.ChkdskScan,
+            new TroubleshootRequest { Volume = "C:\\" },
+            out _,
+            out _,
+            out string volume));
+        Assert.Equal("C:\\", volume);
+    }
+
+    [Fact]
+    public void Troubleshoot_arguments_reject_unknown_values()
+    {
+        Assert.False(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RunSfc,
+            new TroubleshootRequest { Action = "free-form-command" },
+            out _, out _, out _));
+        Assert.False(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RunDism,
+            new TroubleshootRequest { Action = "/online /cleanup-image /restorehealth" },
+            out _, out _, out _));
+        Assert.False(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.RestartService,
+            new TroubleshootRequest { ServiceName = "winlogon" },
+            out _, out _, out _));
+        Assert.False(TroubleshootCommandValidator.TryValidate(
+            HelperCommand.ChkdskScan,
+            new TroubleshootRequest { Volume = @"..\C:" },
+            out _, out _, out _));
+    }
+
     private sealed class FakeElevation : IElevationService
     {
         public HelperCommand? LastCommand { get; private set; }
@@ -112,6 +169,12 @@ public sealed class ElevatedHelperTests
             string targetUser = "",
             CancellationToken cancellationToken = default) =>
             Task.FromResult(new DebloatHelperOutcome { Success = true, Message = "ok" });
+
+        public Task<ElevationOutcome> RunTroubleshootAsync(
+            HelperCommand command,
+            TroubleshootRequest request,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ElevationOutcome(true, false, 0, 0, 0, "ok"));
     }
 
     private sealed class FakeLogger : IAppLogger

@@ -115,6 +115,36 @@ public sealed class ElevationService : IElevationService
         };
     }
 
+    public async Task<ElevationOutcome> RunTroubleshootAsync(
+        HelperCommand command,
+        TroubleshootRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var helperRequest = new HelperRequest
+        {
+            Command = command,
+            RequestId = Guid.NewGuid().ToString("N"),
+            Troubleshoot = request,
+        };
+
+        ExchangeResult exchange = await ExchangeAsync(helperRequest, cancellationToken).ConfigureAwait(false);
+        if (exchange.Response is not { } response)
+        {
+            return exchange.Cancelled
+                ? ElevationOutcome.Declined()
+                : ElevationOutcome.Failed(exchange.Error ?? "The elevated helper failed.");
+        }
+
+        _logger.Info($"Elevation troubleshoot {command}: success={response.Success}, cancelled={response.Cancelled}.");
+        return new ElevationOutcome(
+            response.Success,
+            response.Cancelled,
+            response.BytesFreed,
+            response.FilesDeleted,
+            response.FilesSkipped,
+            response.Message);
+    }
+
     private async Task<ExchangeResult> ExchangeAsync(
         HelperRequest request,
         CancellationToken cancellationToken)

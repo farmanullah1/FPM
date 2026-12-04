@@ -176,7 +176,8 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-13c | Toolbar editor and layout migration | **DONE 2026-12-04** — live preview, one-ring/three-line limit, unavailable metrics, reset/export/import, ellipsis Edit/Hide routes, existing migration and toolbar-only layout persistence; 686 tests |
 | V8-13d | Virtual-desktop test | **DONE 2026-12-04** — runbook and owner acceptance ledger prepared; implementation now starts desktop followers for feature windows; live 3-desktop/2-monitor run remains owner-blocked |
 | V8-14a | Protection rows, inline scan progress, status banner | **DONE 2026-12-04** — full-width reference rows, real Defender/Update attention banner, item-specific Fix routing, quick-scan progress/cancel/history |
-| V8-14b–c | Helper commands, Troubleshoot page | open |
+| V8-14b | Helper typed troubleshoot commands | **DONE 2026-12-04** — closed RunSfc/RunDism/RestartService/ChkdskScan protocol, fixed process arguments and allow-list validation; 690 tests |
+| V8-14c | Troubleshoot page | open |
 | V8-15 | Restore v2 | open |
 | V8-16 | Agents v2 | open |
 | V8-17 | Debloat gate | open |

@@ -1396,3 +1396,18 @@ Live reorder/editor/runtime evidence remains open.
 
 **V8-14a acceptance:** the real status banner, row layout and quick-scan start/cancel/report paths
 are implemented and unit-tested. Live protection actions and captures remain open.
+
+## 2026-12-04 — V8-14b Typed troubleshooting helper commands
+
+| Step | Evidence | Result |
+|---|---|---|
+| Protocol | `HelperCommand` adds `RunSfc`, `RunDism`, `RestartService` and `ChkdskScan`; `HelperRequest.Troubleshoot` carries only typed action/service/volume fields | no executable, path or free-form command field is accepted |
+| Validator | `TroubleshootCommandValidator` allow-lists SFC VerifyOnly/ScanNow, DISM ScanHealth/RestoreHealth, audiosrv/bthserv/spooler/wuauserv/bits, and one-letter drive volumes | unknown SFC/DISM values, services and volumes are refused |
+| Helper dispatch | `FPM.Helper.exe` dispatches fixed `sfc.exe`, `dism.exe`, ServiceController and `chkdsk.exe /scan` operations | helper never interpolates user text into a command line |
+| Elevation client | `IElevationService.RunTroubleshootAsync` sends the typed request over the existing random named pipe | existing UAC declined/missing-helper behavior remains |
+| Tests | allow-list acceptance/rejection tests plus existing elevated-helper cleanup tests | 690 tests passed |
+| Gates | build, tests, lint, contrast, IconGen | 0 warnings / 0 errors with NU1900 suppressed; 690 passed; lint 289; contrast OK; 113/213 icons |
+| Not checked | live UAC, SFC/DISM/CHKDSK execution, service restart and command output | owner elevated runtime remains open |
+
+**V8-14b acceptance:** the closed helper command protocol and argument refusal tests are implemented.
+Live elevated execution remains owner-runtime evidence.
