@@ -1,4 +1,5 @@
 using PCManager.Services.Toolbox;
+using PCManager.Core.Models;
 using Xunit;
 
 namespace PCManager.Tests;
@@ -65,6 +66,30 @@ public sealed class ToolboxLayoutTests
         layout.SetEnabled("unknown", false);
         Assert.False(layout.Move("unknown", -1));
         Assert.DoesNotContain(layout.Layout, entry => entry.Id == "unknown");
+    }
+
+    [Fact]
+    public void Toolbar_preview_and_line_limit_keep_one_ring_plus_three_lines()
+    {
+        var entries = new[]
+        {
+            new ToolboxLayoutEntry { Id = "metric_ram", Title = "RAM", Kind = ToolboxLayoutKind.Metric, Enabled = true },
+            new ToolboxLayoutEntry { Id = "metric_battery", Title = "Battery", Kind = ToolboxLayoutKind.Metric, Enabled = true },
+            new ToolboxLayoutEntry { Id = "metric_temperature", Title = "Temperature", Kind = ToolboxLayoutKind.Metric, Enabled = true },
+            new ToolboxLayoutEntry { Id = "metric_cpu", Title = "CPU", Kind = ToolboxLayoutKind.Metric, Enabled = true },
+            new ToolboxLayoutEntry { Id = "action_boost", Title = "Boost", Kind = ToolboxLayoutKind.Action, Enabled = true },
+        };
+
+        Assert.Equal(3, ToolbarLayoutRules.EnabledLineCount(entries));
+        Assert.True(ToolbarLayoutRules.CanEnableMetric(entries, entries[0]));
+        Assert.False(ToolbarLayoutRules.CanEnableMetric(entries, new ToolboxLayoutEntry
+        {
+            Id = "metric_gpu",
+            Kind = ToolboxLayoutKind.Metric,
+        }));
+        Assert.Equal(
+            "RAM ring · Battery · Temperature · CPU · 1 tool(s)",
+            ToolbarLayoutRules.BuildPreview(entries));
     }
 
     private sealed class TempLayout : IDisposable

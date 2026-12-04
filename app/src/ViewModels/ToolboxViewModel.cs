@@ -46,6 +46,17 @@ public sealed partial class ToolboxViewModel : ViewModelBase
         VisibleTools = new ObservableCollection<ToolboxTool>();
         CategoryFilters = new ObservableCollection<string> { "All", "Capture", "Text", "Convert", "System", "Web" };
         LayoutItems = new ObservableCollection<ToolboxLayoutEntry>();
+        UnavailableMetricItems = new ObservableCollection<ToolboxLayoutEntry>(
+            new[]
+            {
+                new ToolboxLayoutEntry { Id = "metric_cpu", Title = "CPU", Icon3DKey = "ProcessList", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — CPU percentage requires a running performance sampler" },
+                new ToolboxLayoutEntry { Id = "metric_gpu", Title = "GPU", Icon3DKey = "ResourceMonitor", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — GPU telemetry needs a verified vendor probe" },
+                new ToolboxLayoutEntry { Id = "metric_disk", Title = "Disk", Icon3DKey = "Storage", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — disk activity is not measured here" },
+                new ToolboxLayoutEntry { Id = "metric_network", Title = "Network", Icon3DKey = "Network", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — upload/download is one paired metric" },
+                new ToolboxLayoutEntry { Id = "metric_battery_time", Title = "Battery time", Icon3DKey = "Battery", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — remaining-time estimate needs a measured battery source" },
+                new ToolboxLayoutEntry { Id = "metric_cpu_temp", Title = "CPU temperature", Icon3DKey = "Temperature", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — needs owner-approved hardware sensors" },
+                new ToolboxLayoutEntry { Id = "metric_gpu_temp", Title = "GPU temperature", Icon3DKey = "Temperature", Kind = ToolboxLayoutKind.Metric, Enabled = false, Status = "Unavailable — needs owner-approved hardware sensors" },
+            });
         LaunchToolCommand = new AsyncRelayCommand<string>(LaunchAsync, _ => !IsBusy);
         SelectCategoryCommand = new RelayCommand<string>(SelectCategory);
         PinToolCommand = new RelayCommand<ToolboxTool>(PinTool);
@@ -63,7 +74,19 @@ public sealed partial class ToolboxViewModel : ViewModelBase
         });
         ToggleLayoutCommand = new RelayCommand<ToolboxLayoutEntry>(entry =>
         {
-            if (entry is not null) _layout.SetEnabled(entry.Id, entry.Enabled);
+            if (entry is not null)
+            {
+                if (entry.Enabled &&
+                    !ToolbarLayoutRules.CanEnableMetric(_layout.Layout, entry))
+                {
+                    entry.Enabled = false;
+                    StatusMessage = $"The toolbar supports 1 ring plus up to {ToolbarLayoutRules.MaximumLines} metric lines.";
+                    RefreshLayout();
+                    return;
+                }
+
+                _layout.SetEnabled(entry.Id, entry.Enabled);
+            }
         });
         ResetLayoutCommand = new RelayCommand(() =>
         {
@@ -84,6 +107,9 @@ public sealed partial class ToolboxViewModel : ViewModelBase
     public ObservableCollection<ToolboxTool> VisibleTools { get; }
     public ObservableCollection<string> CategoryFilters { get; }
     public ObservableCollection<ToolboxLayoutEntry> LayoutItems { get; }
+    public ObservableCollection<ToolboxLayoutEntry> UnavailableMetricItems { get; } = new();
+    public string ToolbarPreviewText { get; private set; } =
+        "RAM ring · Battery · Temperature · tools";
 
     public AsyncRelayCommand<string> LaunchToolCommand { get; }
     public RelayCommand<string> SelectCategoryCommand { get; }
@@ -212,6 +238,8 @@ public sealed partial class ToolboxViewModel : ViewModelBase
         {
             LayoutItems.Add(entry);
         }
+        ToolbarPreviewText = ToolbarLayoutRules.BuildPreview(_layout.Layout);
+        OnPropertyChanged(nameof(ToolbarPreviewText));
     }
 
     private void SelectCategory(string? category)

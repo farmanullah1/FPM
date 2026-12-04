@@ -27,6 +27,9 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private readonly IFocusTimerService _focus;
     private readonly ISettingsService _settings;
     private readonly ITempFileCleaner _tempCleaner;
+    private readonly IFloatingToolbarHost? _toolbarHost;
+    private readonly ToolboxViewModel? _toolboxPage;
+    private readonly INavigationService? _navigation;
     private readonly DispatcherTimer _timer;
 
     public FloatingToolbarViewModel(
@@ -40,7 +43,10 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         IAiToolWindowService aiTools,
         IFocusTimerService focus,
         ISettingsService settings,
-        ITempFileCleaner tempCleaner)
+        ITempFileCleaner tempCleaner,
+        IFloatingToolbarHost? toolbarHost = null,
+        ToolboxViewModel? toolboxPage = null,
+        INavigationService? navigation = null)
     {
         _boost = boost;
         _boostCoordinator = boostCoordinator;
@@ -51,6 +57,9 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         _focus = focus;
         _settings = settings;
         _tempCleaner = tempCleaner;
+        _toolbarHost = toolbarHost;
+        _toolboxPage = toolboxPage;
+        _navigation = navigation;
         Battery = battery;
         Temperature = temperature;
 
@@ -76,6 +85,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         TaskManagerCommand = new AsyncRelayCommand(() => RunToolAsync("taskmgr"));
         ToggleDrawerCommand = new RelayCommand(() => IsDrawerOpen = !IsDrawerOpen);
         OpenFpmCommand = new RelayCommand(OpenFpm);
+        OpenToolbarEditorCommand = new RelayCommand(OpenToolbarEditor);
+        HideToolbarCommand = new RelayCommand(HideToolbar);
         LaunchLayoutToolCommand = new AsyncRelayCommand<string>(async id =>
         {
             if (string.Equals(id, "tool_quick_links", StringComparison.OrdinalIgnoreCase))
@@ -137,6 +148,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     public AsyncRelayCommand TaskManagerCommand { get; }
     public RelayCommand ToggleDrawerCommand { get; }
     public RelayCommand OpenFpmCommand { get; }
+    public RelayCommand OpenToolbarEditorCommand { get; }
+    public RelayCommand HideToolbarCommand { get; }
     public AsyncRelayCommand<string> LaunchLayoutToolCommand { get; }
     public AsyncRelayCommand<ToolboxTool> LaunchPinnedToolCommand { get; }
     public RelayCommand FocusTimerCommand { get; }
@@ -397,6 +410,25 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
             mainWindow.WindowState = WindowState.Normal;
         }
         mainWindow.Activate();
+    }
+
+    private void OpenToolbarEditor()
+    {
+        OpenFpm();
+        _navigation?.Navigate(PageKeys.Toolbox);
+        if (_toolboxPage is not null)
+        {
+            _toolboxPage.IsToolbarEditorOpen = true;
+        }
+        IsDrawerOpen = false;
+    }
+
+    private void HideToolbar()
+    {
+        _settings.Current.ShowFloatingToolbar = false;
+        _settings.Save();
+        _toolbarHost?.Hide();
+        IsDrawerOpen = false;
     }
 
     private void ApplySnapshot(MemorySnapshot snapshot)

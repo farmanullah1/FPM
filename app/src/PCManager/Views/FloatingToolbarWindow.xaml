@@ -148,6 +148,17 @@
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
+                                Command="{Binding OpenToolbarEditorCommand}" ToolTip="Edit toolbar layout">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon3D Key="Toolbar" Size="12" Margin="{StaticResource Thickness.1}" />
+                                <TextBlock Text="Edit toolbar" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
+                                Command="{Binding HideToolbarCommand}" ToolTip="Hide the floating toolbar">
+                            <TextBlock Text="Hide" VerticalAlignment="Center" />
+                        </Button>
+                        <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}" Height="24"
                                 Command="{Binding FocusTimerCommand}" ToolTip="Start or pause the focus timer">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="ResourceMonitor" Size="12" Margin="{StaticResource Thickness.1}" />

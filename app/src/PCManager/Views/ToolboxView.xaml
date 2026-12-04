@@ -111,6 +111,17 @@
                         <StackPanel>
                             <TextBlock Text="Choose and reorder the metrics and tools shown by the floating toolbar."
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"
+                                    Margin="{StaticResource Row.Margin}"
+                                    AutomationProperties.Name="Toolbar preview">
+                                <StackPanel>
+                                    <TextBlock Text="Live preview" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding ToolbarPreviewText}"
+                                               Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                    <TextBlock Text="1 ring · up to 3 metric lines"
+                                               Style="{StaticResource CaptionText}" />
+                                </StackPanel>
+                            </Border>
                             <ItemsControl ItemsSource="{Binding LayoutItems}" AutomationProperties.Name="Toolbar layout">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -138,6 +149,30 @@
                                                         Command="{Binding DataContext.MoveLayoutDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding Id}" Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding Title, StringFormat='Move {0} down'}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Unavailable metrics" Style="{StaticResource SectionTitle}"
+                                       Margin="{StaticResource Section.HeaderMargin}" />
+                            <ItemsControl ItemsSource="{Binding UnavailableMetricItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"
+                                                Margin="{StaticResource Row.Margin}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsEnabled="False" IsChecked="False"
+                                                          AutomationProperties.Name="{Binding Title}" />
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Status}" Style="{StaticResource CaptionText}"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
