@@ -1218,7 +1218,8 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 
 **V8-08c acceptance:** every behavior the §19 card names now exists, and the re-measurement evidence
 is a real executor test rather than a fake string. `AGENT_STATE.md` stays git-ignored and untracked,
-as it has for every card; the committed records state that. V8-10c is next.
+as it has for every card; the committed records state that. V8-10c was completed on 2026-12-04 as
+code commit `270e741` (see its own section below).
 
 ## 2026-12-03 — V8-09 Startup page
 
@@ -1264,3 +1265,21 @@ multi-drive and visual verification remain open. not automatable with the still-
 
 **V8-10b acceptance:** implemented and unit-tested. Live storage intelligence, physical-drive and visual
 verification remain open. not automatable with the still-capture harness |
+
+## 2026-12-04 — V8-10c Files page (Downloads · Large files · Duplicates)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Shared surface and routes | `FilesPageViewModel`/`FilesPage.xaml` already provided the Downloads, Large files and Duplicates tabs, one sticky selection bar and one Recycle Bin review; the Storage page rows now set `ScanPath` from the selected `DriveSpace`, navigate to `PageKeys.Files`, and start the active tab's read-only scan. The palette and Files pop-out routes remain. | all three views reachable from Storage and the existing palette/pop-out paths |
+| Downloads | `ScanDownloadsAsync` reads each real `FileInfo` (`Name`, `Length`, `LastWriteTimeUtc`), keeps the newest first, shows size and `Modified yyyy-MM-dd HH:mm`, and applies the real age/installer/extracted-folder filters. | no sample rows; a temp-folder test proves two real files order newest first with their measured size and local date |
+| Large files | `StorageAnalyzer.FindLargeFiles` still applies the real byte threshold and `FileInfo.LastWriteTime`; `ScanLargeFilesAsync` now passes that timestamp instead of `DateTime.UtcNow`, shows `folder · modified date`, and sorts through the testable `FilesPageOrdering` by size, name, date or location. `SelectableFileItem` exposes `ModifiedText`/`LocationText`. | temp files at 2,048 / 5,000 / 7,000 / 9,000 B prove the 4,096 B threshold excludes the small file, all four sort modes, and real location/date metadata |
+| Duplicates | The existing `DuplicateFinderService` groups by exact size and then full SHA-256, orders each group oldest-first and sets `KeepPath` to the oldest; the VM shows `GroupTotalText` (`N copies · size each`) plus group waste, applies the oldest/newest/in-folder keep rule, and the review passes the chosen `KeepPath` to `IDuplicateRemovalService`. | a real temp tree with two identical files, a same-size different-content file and a different-size file yields one 2-copy group, keep=oldest, waste=one file; the existing removal suite proves extra copies are recycled and the kept copy remains |
+| Recycle Bin safety | Individual moves call the existing `IFileRecycler` (`ShellFileRecycler`); duplicate moves call the existing `IDuplicateRemovalService`. `ConfirmRecycleAsync` measures moved bytes, logs the result and never calls `File.Delete` or the permanent-delete `CleanupExecutor`. The removal service re-hashes, checks the whitelist/protected roots, and refuses the last copy. | `A_group_with_one_copy_refuses_to_recycle_the_last_file` proves 0 moved, 0 recycled, the only file still exists; all previous duplicate-removal tests stay green |
+| Tests | `FilesPageViewModelTests` (9) and `DuplicateRemovalServiceTests` (6); full project | focused **15 passed**; full suite **662 passed, 0 failed** |
+| Gates | solution build, full tests, XAML lint, contrast, IconGen | build **0 warnings / 0 errors** with `-p:NoWarn=NU1900`; lint **321 literals / 11 files** (baseline 351); contrast **OK both themes**; **113 icons / 213 geometries** |
+| Not checked | live UI route/scan/review/Confirm, captures, DPI | the Files page was not driven in a running app and no 360/460/640/1280 Light/Dark captures were taken; a live destructive Confirm and non-125 % DPI remain open. |
+
+**V8-10c acceptance:** Downloads, Large files and Duplicates are implemented on the shared Files page and
+backed by the real services/scans; threshold, sorting and grouping are exercised against actual temp files;
+all moves are Recycle Bin only and the last duplicate is explicitly refused. `AGENT_STATE.md` remains
+git-ignored/local, as in every card; the committed records carry the evidence. Code commit `270e741`.

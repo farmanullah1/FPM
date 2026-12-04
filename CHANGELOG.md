@@ -6,6 +6,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Files page (V8-10c)**: Downloads, Large files and Duplicates now share one in-app page with a single
+  selection bar and one Recycle Bin review. Downloads reads real file sizes and modified dates and lists the
+  newest first; Large files scans the selected drive, shows its folder and real modified time, and sorts by
+  size, name, date or location; Duplicates reuses the exact-size + full SHA-256 finder, keeps the oldest copy,
+  shows each group's copy count/size/waste and supports oldest/newest/in-folder keep rules. Moves use the
+  existing `IFileRecycler` and `IDuplicateRemovalService` (Recycle Bin only) and a group with one copy is
+  refused. The Storage file rows now open the shared page and start its read-only scan.
 - **Disk analysis window (V8-10b)**: Storage's Map, Treemap, Growth & forecast and Drive health views now share
   a landscape Disk analysis feature window with lazy tab loading. Map and Growth retain their existing read-only
   services; Treemap uses the existing measured folder service; Drive health uses the existing physical-drive probe.

@@ -168,7 +168,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-09 | Startup page | **DONE 2026-12-03** — dedicated in-app Startup page, real entry filters, persisted New baseline, boot-time header, toggle undo, Windows settings link, Home/Apps/palette/Pop-out routes, and Pop-out feature registration; 641 tests |
 | V8-10a | Storage page rows and drive card | **DONE 2026-12-03** — Storage management drive dropdown, real used/free values, honest unavailable category state, reference-order routes and FPM extras; 644 tests |
 | V8-10b | Disk analysis window (Map, Treemap, Growth, Drive health) | **DONE 2026-12-03** — one lazy-loaded landscape feature window, existing Map/Growth services retained, Treemap and Drive health wired to existing probes, Storage redirects and palette route; 645 tests |
-| V8-10c | Files page | open |
+| V8-10c | Files page | **DONE 2026-12-04** — shared Downloads · Large files · Duplicates page: real Downloads `FileInfo` size/date and newest-first order, real large-file scans with the selected drive, fixed modified timestamps, location text and size/name/date/location sorting, and real size + full SHA-256 duplicate groups with oldest-copy retention and per-group totals. One sticky selection bar and one Recycle Bin review; actions use the existing `IFileRecycler`/`IDuplicateRemovalService`, never a permanent delete, and a group’s only copy is refused. 662 tests including real temp-file threshold/sort/grouping and never-last-copy coverage; build 0/0, lint 321 (baseline 351), contrast OK both themes, IconGen 113/213. Code commit `270e741`. Live UI/captures and a destructive Confirm remain open |
 | V8-11 | Apps v2 (hub, deep uninstall, updates) | open |
 | V8-12 | AI Tools v2 | open |
 | V8-13a–d | Toolbar pill, vertical dock, editor, virtual-desktop test | open |
@@ -183,4 +183,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-10c (Files page: Downloads · Large files · Duplicates).
+**Next card:** V8-11 (Apps v2: hub, deep uninstall, updates).

@@ -1,16 +1,31 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-08c); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-10c); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
 | Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900` | **0 warnings, 0 errors** (NU1900 is the offline vulnerability-feed warning) |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **658 passed**, 0 failed (2026-12-04) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **662 passed**, 0 failed (2026-12-04) |
 | XAML lint | `tools/lint-xaml.ps1` | 321 literals / 11 files, none above the 351 baseline (2026-12-04) |
 | Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-04) |
 | Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-04) |
+
+## Files page (V8-10c, measured 2026-12-04)
+
+Code commit `270e741`.
+
+Downloads, Large files and Duplicates share the in-app Files page. Downloads uses real `FileInfo`
+lengths and timestamps (newest first); Large files uses the real `StorageAnalyzer` through
+`StorageService`, records the scanner's modified time (not the scan clock), shows the containing
+folder and sorts by size/name/date/location; Duplicates uses the existing exact-size + full SHA-256
+finder and keeps the oldest copy. Every action is Recycle Bin only through the existing
+`IFileRecycler` / `IDuplicateRemovalService`; a single-copy group is refused. The real-disk tests
+cover threshold filtering, all four sorts, duplicate grouping and the last-copy refusal.
+
+**Not checked:** the live Files-page tab route, scan, Recycle Bin review and Confirm were not driven
+in a running app; no 360/460/640/1280 Light/Dark captures were taken; non-125 % DPI is open.
 
 ## Toolbar-only footprint (W3)
 
