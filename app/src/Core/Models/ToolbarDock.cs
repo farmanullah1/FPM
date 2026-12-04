@@ -22,6 +22,9 @@ public static class DockMath
     public const double StripThickness = 32;
     public const double StripLength = 168;
 
+    public static bool IsVertical(DockEdge edge) =>
+        edge is DockEdge.Left or DockEdge.Right;
+
     /// <summary>The edge within the snap threshold of the released window, or None.</summary>
     public static DockEdge Resolve(
         WindowBounds window,

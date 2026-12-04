@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Vertical toolbar dock (V8-13b)**: left/right edge docking now expands a vertical ring-and-metrics
+  toolbar; top/bottom edges keep the horizontal pill. The dock test helper identifies vertical and
+  horizontal edges explicitly, while the existing hover/collapse timer and fullscreen hide logic remain
+  unchanged.
 - **Toolbar pill redesign (V8-13a)**: the floating toolbar now uses a FPM grip-and-pill layout,
   a live memory ring that opens the existing Boost action, two stacked upload/download metric lines,
   a vertical divider, a `…` quick-tools affordance and live ring/toolbar source tooltip copy. Ring

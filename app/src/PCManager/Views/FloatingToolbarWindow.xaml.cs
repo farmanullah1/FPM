@@ -226,6 +226,7 @@ public partial class FloatingToolbarWindow : Window
         Height = double.NaN;
         DockTab.Visibility = Visibility.Collapsed;
         CompactShell.Visibility = Visibility.Visible;
+        VerticalDockShell.Visibility = Visibility.Collapsed;
         _expanded = false;
 
         (Rect work, _, _) = WorkArea();
@@ -240,6 +241,7 @@ public partial class FloatingToolbarWindow : Window
         _expanded = false;
         _viewModel.IsDrawerOpen = false;
         CompactShell.Visibility = Visibility.Collapsed;
+        VerticalDockShell.Visibility = Visibility.Collapsed;
         DockTab.Visibility = Visibility.Visible;
     }
 
@@ -253,7 +255,16 @@ public partial class FloatingToolbarWindow : Window
         _expanded = true;
         _viewModel.IsDrawerOpen = true;
         DockTab.Visibility = Visibility.Collapsed;
-        CompactShell.Visibility = Visibility.Visible;
+        if (DockMath.IsVertical(_edge))
+        {
+            CompactShell.Visibility = Visibility.Collapsed;
+            VerticalDockShell.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            VerticalDockShell.Visibility = Visibility.Collapsed;
+            CompactShell.Visibility = Visibility.Visible;
+        }
         SizeToContent = SizeToContent.WidthAndHeight;
         Width = double.NaN;
         Height = double.NaN;

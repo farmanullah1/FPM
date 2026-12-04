@@ -1343,3 +1343,17 @@ cards. `AGENT_STATE.md` stays git-ignored/local as in every card. Code commit `a
 
 **V8-13a acceptance:** the redesigned pill structure and ring-to-Boost binding are implemented and
 unit-tested. Live toolbar and capture evidence remain open; V8-13b continues vertical docking.
+
+## 2026-12-04 — V8-13b Vertical edge dock
+
+| Step | Evidence | Result |
+|---|---|---|
+| Orientation | `DockMath.IsVertical` distinguishes left/right from top/bottom/none | 1 focused test; 685 tests overall |
+| Expanded shell | `FloatingToolbarWindow.xaml` adds a 66×178 vertical shell with grip, ring, upload/download lines, divider and ellipsis affordance | left/right expansions switch to the vertical shell |
+| Horizontal edge | top/bottom expansions continue to use the horizontal `CompactShell` | no forced vertical layout on top/bottom |
+| Collapse/undock/reset | `ShowDockTab`, `Undock` and reset collapse both shell variants and restore the horizontal shell | existing 32 px strip and hover/collapse timers remain |
+| Gates | build, tests, lint, contrast, IconGen | 0 warnings / 0 errors with NU1900 suppressed; 685 passed; lint 289; contrast OK; 113/213 icons |
+| Not checked | live left/right captures, 40% tuck visual, hover/slide timing and fullscreen hide | owner-runtime toolbar evidence remains open |
+
+**V8-13b acceptance:** the left/right vertical shell and top/bottom horizontal rule are implemented.
+Live dock/capture/fullscreen evidence remains open.

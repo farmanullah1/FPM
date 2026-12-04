@@ -67,4 +67,14 @@ public sealed class DockMathTests
         Assert.True(expanded.Top >= 0);
         Assert.Equal(448, expanded.Width);
     }
+
+    [Fact]
+    public void OnlyLeftAndRightEdgesUseTheVerticalOrientation()
+    {
+        Assert.True(DockMath.IsVertical(DockEdge.Left));
+        Assert.True(DockMath.IsVertical(DockEdge.Right));
+        Assert.False(DockMath.IsVertical(DockEdge.Top));
+        Assert.False(DockMath.IsVertical(DockEdge.Bottom));
+        Assert.False(DockMath.IsVertical(DockEdge.None));
+    }
 }
