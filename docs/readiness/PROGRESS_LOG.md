@@ -1283,3 +1283,22 @@ verification remain open. not automatable with the still-capture harness |
 backed by the real services/scans; threshold, sorting and grouping are exercised against actual temp files;
 all moves are Recycle Bin only and the last duplicate is explicitly refused. `AGENT_STATE.md` remains
 git-ignored/local, as in every card; the committed records carry the evidence. Code commit `270e741`.
+
+## 2026-12-04 — V8-11 Apps v2 (hub · Deep uninstall · app details · App updates spike)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Hub | `AppsViewModel`/`AppsView.xaml` now route to Process management (`{n} running` from the real `IProcessService` list, system/protected filtered), Deep uninstall, Microsoft Store (`ms-windows-store:`), Startup apps, Debloat (Visibility bound to `IsDebloatEnabled`) and App updates | no old all-in-one sections remain on the hub; Startup, Process, Store and Debloat keep their existing destinations |
+| Deep uninstall | `DeepUninstallViewModel` reads `IInstalledAppService.GetInstalledAppsAsync`, filters by name/publisher/path, sorts through `InstalledAppOrdering` by size/install date/last used, shows size and real install date, and keeps the existing `UninstallAsync` bounded wait followed by `IAppLeftoverScanner.ScanLeftoversAsync`; manual leftover scan, Recycle-Bin cleanup and registry backup commands are preserved | `InstalledAppService` now reads `InstallDate` (`yyyyMMdd`, parsed by a public tested helper) and `DisplayIcon`; no sample app rows exist |
+| App details (AP-04) | Inline sheet binds `DetailsName`, publisher, `AppSignatureService.Inspect(DisplayIcon)`, install path, size, install date, matching `StartupApp` entries, last-used text, real `AppIconLoader` executable icon, and Open folder / Scan leftovers / Uninstall / Close actions | signature reader uses real Authenticode file data; icon reader extracts the real associated icon and returns null rather than a fake placeholder |
+| App updates (AP-03) | `WingetAppUpdateService` runs `winget --version` then `winget upgrade --include-unknown --disable-interactivity` read-only; `WingetOutputParser` reads the real table columns and footer; `WingetArguments.Upgrade` builds `upgrade --id <id> --exact --disable-interactivity`; updates run one package at a time only after `IUserConfirmationService` approves the ticked list; no auto-update path exists | absent/failed/unparseable winget becomes `AppUpdateScanResult.Unavailable` with a reason; a real `winget` run on this PC returned 19 updates and the focused test accepts a real available list or an honest unavailable result |
+| Routing/registration | `PageKeys.DeepUninstall`/`AppUpdates`, App.xaml templates, MainViewModel pages and palette routes, FeatureSurfaces, FeatureWindowService and DI all register the two pages; `MainWindow.GetPageView` also gained the previously missing Startup, Files and Disk analysis cases so prewarm cannot throw | page, palette, Pop-out and idle-prewarm paths share the same view models/views |
+| Tests | new `AppUpdateTests` (5) and `DeepUninstallTests` (4), plus the existing 662 | **671 passed, 0 failed**; parser fixture is captured from the real `winget upgrade` output; registry sort test reads the actual Uninstall inventory; signature test reads a real embedded-signed executable and a real unsigned assembly; icon path test uses a real system executable; update orchestration test proves zero update calls before confirmation and exactly the ticked ID after |
+| Gates | solution build, full test project, XAML lint, contrast, IconGen | build **0 warnings / 0 errors** with `-p:NoWarn=NU1900`; **671 passed**; lint **290 literals / 11 files** (baseline 351); contrast **OK both themes**; **113 icons / 213 geometries** (unchanged) |
+| Not checked | live runtime and visuals | no local usage tracker exists yet (V8-21c), so last-used is unavailable and the Rarely-used filter is disabled rather than fabricated; no live uninstall, leftover clean or winget update was executed; no 360/460/640/1280 Light/Dark captures, keyboard traversal, motion smoothness or non-125 % DPI evidence |
+
+**V8-11 acceptance:** AP-01…AP-04 are implemented on the real registry, Store, startup, signature,
+icon and winget paths; the 9 new tests exercise the production parser/order/signature logic and the
+confirmation gate, and every gate is green. `AGENT_STATE.md` remains git-ignored/local, as in every
+card; the committed records carry the evidence. Code commit `758e4bd`. The usage-tracker dependency
+(last used / Rarely used) is explicitly open for V8-21c, not simulated.

@@ -1,16 +1,33 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-10c); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-11); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
 | Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900` | **0 warnings, 0 errors** (NU1900 is the offline vulnerability-feed warning) |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **662 passed**, 0 failed (2026-12-04) |
-| XAML lint | `tools/lint-xaml.ps1` | 321 literals / 11 files, none above the 351 baseline (2026-12-04) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **671 passed**, 0 failed (2026-12-04) |
+| XAML lint | `tools/lint-xaml.ps1` | 290 literals / 11 files, none above the 351 baseline (2026-12-04) |
 | Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-04) |
 | Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-04) |
+
+## Apps v2 (V8-11, measured 2026-12-04)
+
+Code commit `758e4bd`.
+
+The Apps page is a six-row hub over the live running count and the dedicated Deep uninstall,
+Microsoft Store, Startup and App updates routes. Deep uninstall reads the real Uninstall registry and
+keeps the existing bounded uninstall wait plus `IAppLeftoverScanner` review; it searches, sorts by
+size/install date/last used, shows install date and size, and opens a sheet with the real executable
+icon, publisher, Authenticode signer, install path, size, matching startup entries, last-used state and
+actions. App updates detects `winget`, parses its captured upgrade table, lists packages read-only and
+updates only ticked packages through typed `ArgumentList` commands after confirmation. Missing or
+unparseable winget is Unavailable, never an empty success.
+
+**Not checked:** no local usage tracker exists yet, so last-used and the Rarely-used filter are disabled
+and labelled unavailable (V8-21c); no live uninstall, leftover clean or update was run; no
+360/460/640/1280 Light/Dark captures, keyboard traversal or non-125 % DPI evidence.
 
 ## Files page (V8-10c, measured 2026-12-04)
 

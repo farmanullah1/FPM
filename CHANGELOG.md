@@ -6,6 +6,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Apps v2 (V8-11)**: the Apps page is a six-row hub for Process management, Deep uninstall, Microsoft
+  Store, Startup apps, Debloat (shown through its feature flag) and App updates. Deep uninstall reads the
+  real Uninstall registry, searches and sorts by size, install date or last used, shows the install date
+  and size columns, keeps the existing uninstall → bounded wait → leftover review flow, and adds an app
+  details sheet with the real executable icon, publisher, Authenticode signer, install path, size,
+  matching startup entries, last-used state and actions. App updates detects winget, reads its real
+  upgradable list without changing anything, and updates only the packages the user ticks through typed
+  `winget upgrade --id <id> --exact` calls after confirmation; missing or unparseable winget says
+  Unavailable instead of showing a false empty list. Last-used and the Rarely-used chip remain disabled
+  until the local usage tracker ships (V8-21c).
 - **Files page (V8-10c)**: Downloads, Large files and Duplicates now share one in-app page with a single
   selection bar and one Recycle Bin review. Downloads reads real file sizes and modified dates and lists the
   newest first; Large files scans the selected drive, shows its folder and real modified time, and sorts by
