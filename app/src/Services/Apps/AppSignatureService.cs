@@ -17,14 +17,16 @@ public sealed class AppSignatureService : IAppSignatureService
             return "Signature unavailable — no executable path was reported.";
         }
 
-        if (!File.Exists(executablePath))
+        string path = NormalizePath(executablePath);
+
+        if (!File.Exists(path))
         {
             return "Signature unavailable — the executable was not found.";
         }
 
         try
         {
-            using X509Certificate certificate = X509Certificate.CreateFromSignedFile(executablePath);
+            using X509Certificate certificate = X509Certificate.CreateFromSignedFile(path);
             using var certificate2 = new X509Certificate2(certificate);
             string publisher = certificate2.GetNameInfo(X509NameType.SimpleName, forIssuer: false);
 
@@ -40,5 +42,19 @@ public sealed class AppSignatureService : IAppSignatureService
         {
             return "Signature unavailable — the certificate could not be read.";
         }
+    }
+
+    /// <summary>Registry DisplayIcon values commonly end in a resource index such as “,0”.</summary>
+    private static string NormalizePath(string displayIcon)
+    {
+        string path = displayIcon.Trim().Trim('"');
+        int comma = path.LastIndexOf(',');
+
+        if (comma > 0 && int.TryParse(path[(comma + 1)..].Trim(), out _))
+        {
+            path = path[..comma].Trim().Trim('"');
+        }
+
+        return path;
     }
 }

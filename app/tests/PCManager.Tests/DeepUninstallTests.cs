@@ -62,7 +62,7 @@ public sealed class DeepUninstallTests
         // third-party embedded signature when this PC has one, and always verify the unsigned path.
         if (embeddedSigned is not null)
         {
-            Assert.StartsWith("Signed by ", signatures.Inspect(embeddedSigned));
+            Assert.StartsWith("Signed by ", signatures.Inspect($"{embeddedSigned},0"));
         }
 
         string unsignedAssembly = typeof(AppSignatureService).Assembly.Location;
