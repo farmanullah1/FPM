@@ -18,7 +18,7 @@ quoted), **FAIL** (with the defect that must be fixed).
 | AR-07 | Capture matrix at 360/460/640/1280, Light and Dark | `tools/capture-matrix.ps1` on the dev instance | **PASS 2026-11-30** — 8 PNGs, 75–160 KB; visually checked Light 460 and Dark 640 |
 | AR-08 | UIA probe of a named view | `tools/uia-probe.ps1 -View Home` | **PASS 2026-11-30** — 182 rows, 154 named, window `FPM DEV` |
 | AR-09 | Tools at 125 % / 200 % DPI | Repeat AR-07/08 after changing display scaling | **OPEN** — only this machine's scale was used |
-| AR-10 | Virtual desktops (3 desktops, 2 monitors) | Runbook `docs/dev/VIRTUAL_DESKTOP_TEST.md` once V8-13d writes it | **BLOCKED** — owner run required |
+| AR-10 | Virtual desktops (3 desktops, 2 monitors) | Follow `docs/dev/VIRTUAL_DESKTOP_TEST.md`; run all four settings phases for the main window, toolbar and feature windows on two monitors | **BLOCKED** — runbook prepared by V8-13d; owner run required |
 | AR-11 | Toolbar-only restart keeps layout | Set a toolbar layout, close the main window, relaunch `--toolbar-only` | **OPEN** |
 | AR-12 | Hardware sensors (CPU/GPU temperature) | Owner decision D-043 on the LibreHardwareMonitor/helper approach, then a live reading | **BLOCKED** — kernel driver needs owner approval |
 | AR-13 | Android on a real device | Enable developer options, authorize adb, run a listed action and its undo | **BLOCKED** — no device attached |

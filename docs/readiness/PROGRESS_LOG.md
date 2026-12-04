@@ -1371,3 +1371,13 @@ Live dock/capture/fullscreen evidence remains open.
 
 **V8-13c acceptance:** editor rules, preview, unavailable states and flyout routes are implemented.
 Live reorder/editor/runtime evidence remains open.
+
+## 2026-12-04 — V8-13d Virtual-desktop runbook
+
+| Step | Evidence | Result |
+|---|---|---|
+| Runbook | `docs/dev/VIRTUAL_DESKTOP_TEST.md` defines three desktops, two monitors, four settings phases, required surfaces and exact pass/failure fields | prepared; no PASS claimed |
+| Feature windows | `FeatureWindow` now starts the existing `DesktopFollowLoop` with the same `MainWindowFollowDesktops` setting and disposes it on close | settings-off stays, settings-on follows, focused windows do not activate on move |
+| Ledger | `docs/readiness/ACCEPTANCE_RUNS.md` AR-10 links the runbook and remains BLOCKED pending the owner run | unit tests and COM activation remain insufficient evidence |
+| Gates | solution build, tests, lint, contrast, IconGen | rerun after the feature-window follower change |
+| Not checked | three-desktop/two-monitor switching and feature-window movement | owner-machine runtime evidence remains open |

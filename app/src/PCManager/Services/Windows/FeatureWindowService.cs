@@ -97,7 +97,12 @@ public sealed class FeatureWindowService : IFeatureWindowService
         }
 
         FrameworkElement body = CreateBody(key, argument);
-        var window = new FeatureWindow(surface, body, _settings.Current.ReduceMotion);
+        var window = new FeatureWindow(
+            surface,
+            body,
+            _settings.Current.ReduceMotion,
+            _settings,
+            _logger);
         ApplyPlacement(window, surface);
 
         window.Closed += (_, _) =>

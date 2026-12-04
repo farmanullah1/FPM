@@ -3,7 +3,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shell;
+using System.Windows.Interop;
 using PCManager.Core.Windows;
+using PCManager.Services;
+using PCManager.Services.Abstractions;
 
 namespace PCManager.Views;
 
@@ -16,13 +19,23 @@ public partial class FeatureWindow : FpmWindow
 {
     private readonly bool _reduceMotion;
     private readonly TaskbarItemInfo _taskbar = new();
+    private DesktopFollowLoop? _desktopFollower;
+    private readonly ISettingsService? _settings;
+    private readonly IAppLogger? _logger;
 
-    public FeatureWindow(FeatureSurface surface, object body, bool reduceMotion)
+    public FeatureWindow(
+        FeatureSurface surface,
+        object body,
+        bool reduceMotion,
+        ISettingsService? settings = null,
+        IAppLogger? logger = null)
     {
         InitializeComponent();
 
         Surface = surface;
         _reduceMotion = reduceMotion;
+        _settings = settings;
+        _logger = logger;
 
         Title = surface.WindowTitle;
         Width = surface.Width;
@@ -39,9 +52,37 @@ public partial class FeatureWindow : FpmWindow
 
         Loaded += OnLoaded;
         PreviewKeyDown += OnPreviewKeyDown;
+        SourceInitialized += OnDesktopSourceInitialized;
+        Closed += OnDesktopClosed;
     }
 
     public FeatureSurface Surface { get; }
+
+    private void OnDesktopSourceInitialized(object? sender, EventArgs e)
+    {
+        if (_settings is null || _logger is null)
+        {
+            return;
+        }
+
+        IntPtr handle = new WindowInteropHelper(this).Handle;
+        FollowDesktops = _settings.Current.MainWindowFollowDesktops;
+        _desktopFollower = DesktopFollowLoop.Start(
+            () => handle,
+            () =>
+                _settings!.Current.MainWindowFollowDesktops &&
+                IsVisible &&
+                WindowState != WindowState.Minimized,
+            _logger);
+    }
+
+    private void OnDesktopClosed(object? sender, EventArgs e)
+    {
+        _desktopFollower?.Dispose();
+        _desktopFollower = null;
+        SourceInitialized -= OnDesktopSourceInitialized;
+        Closed -= OnDesktopClosed;
+    }
 
     /// <summary>Esc closes the window when nothing destructive is in flight (the surface owns that guard).</summary>
     public bool CanCancelOnEscape { get; set; } = true;

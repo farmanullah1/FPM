@@ -174,7 +174,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-13a | Toolbar pill redesign | **DONE 2026-12-04** — grip, live memory ring/Boost, two stacked upload/download lines, divider and ellipsis quick-tools redesign; ring geometry and partial pill implementation verified |
 | V8-13b | Vertical edge dock + tuck/slide-out | **DONE 2026-12-04** — left/right edges use a 66×178 vertical expanded shell; top/bottom keep the horizontal pill; hover/collapse and fullscreen hide remain |
 | V8-13c | Toolbar editor and layout migration | **DONE 2026-12-04** — live preview, one-ring/three-line limit, unavailable metrics, reset/export/import, ellipsis Edit/Hide routes, existing migration and toolbar-only layout persistence; 686 tests |
-| V8-13d | Virtual-desktop test | open |
+| V8-13d | Virtual-desktop test | **DONE 2026-12-04** — runbook and owner acceptance ledger prepared; implementation now starts desktop followers for feature windows; live 3-desktop/2-monitor run remains owner-blocked |
 | V8-14a–c | Protection rows, helper commands, Troubleshoot page | open |
 | V8-15 | Restore v2 | open |
 | V8-16 | Agents v2 | open |

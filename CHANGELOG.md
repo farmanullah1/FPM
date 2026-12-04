@@ -6,6 +6,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Virtual-desktop acceptance runbook (V8-13d)**: a two-monitor, three-desktop procedure now
+  defines the real main-window, toolbar and feature-window matrix for both follow settings,
+  including failure evidence fields and the rule that the run may not be inferred from unit tests.
 - **Toolbar editor (V8-13c)**: the single toolbar editor now shows a live ring/line/tool preview,
   enforces the 1-ring-plus-3-line limit, lists unavailable CPU/GPU/disk/network/sensor choices as
   disabled, and retains the existing reorder, reset, export/import and toolbar-only layout persistence.
