@@ -1357,3 +1357,17 @@ unit-tested. Live toolbar and capture evidence remain open; V8-13b continues ver
 
 **V8-13b acceptance:** the left/right vertical shell and top/bottom horizontal rule are implemented.
 Live dock/capture/fullscreen evidence remains open.
+
+## 2026-12-04 — V8-13c Toolbar editor
+
+| Step | Evidence | Result |
+|---|---|---|
+| Layout rules | `ToolbarLayoutRules` limits enabled non-RAM metric lines to 3 and builds the RAM-ring preview | 1 focused preview/limit test; 686 tests overall |
+| Editor | `ToolboxViewModel` refreshes a live preview and exposes unavailable CPU/GPU/disk/network/sensor entries as disabled rows | no unsupported metric claims a live reading |
+| Flyout | `FloatingToolbarViewModel.OpenToolbarEditorCommand` opens FPM at Toolbox and opens the editor expander; Hide uses the existing host and saves the setting | ellipsis now exposes Edit toolbar and Hide |
+| Persistence | existing `ToolboxLayoutService` keeps versioned JSON, reorder, reset and export/import | existing migration/round-trip tests remain green |
+| Gates | build, tests, lint, contrast, IconGen | 0 warnings / 0 errors with NU1900 suppressed; 686 passed; lint 289; contrast OK; 113/213 icons |
+| Not checked | live reorder/restart, ellipsis-to-editor navigation, preview visual and toolbar-only layout refresh | owner-runtime toolbar evidence remains open |
+
+**V8-13c acceptance:** editor rules, preview, unavailable states and flyout routes are implemented.
+Live reorder/editor/runtime evidence remains open.

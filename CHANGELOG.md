@@ -6,6 +6,10 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Toolbar editor (V8-13c)**: the single toolbar editor now shows a live ring/line/tool preview,
+  enforces the 1-ring-plus-3-line limit, lists unavailable CPU/GPU/disk/network/sensor choices as
+  disabled, and retains the existing reorder, reset, export/import and toolbar-only layout persistence.
+  The ellipsis flyout routes to Edit toolbar and Hide toolbar.
 - **Vertical toolbar dock (V8-13b)**: left/right edge docking now expands a vertical ring-and-metrics
   toolbar; top/bottom edges keep the horizontal pill. The dock test helper identifies vertical and
   horizontal edges explicitly, while the existing hover/collapse timer and fullscreen hide logic remain
