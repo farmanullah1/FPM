@@ -1,0 +1,16 @@
+<Window x:Class="PCManager.Views.RegionCaptureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Cursor="Cross">
+    <Grid>
+        <Image x:Name="ScreenImage" Stretch="Fill" />
+        <Border x:Name="SelectionBorder" BorderBrush="{DynamicResource App.Accent}"
+                BorderThickness="2" Background="Transparent" Visibility="Collapsed" />
+        <Border Background="{DynamicResource App.Card}" CornerRadius="{StaticResource Radius.Button}" Padding="{StaticResource Thickness.2}"
+                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="{StaticResource Thickness.2}">
+            <TextBlock x:Name="HintText" Foreground="{DynamicResource App.Text}" FontSize="12" />
+        </Border>
+    </Grid>
+</Window>

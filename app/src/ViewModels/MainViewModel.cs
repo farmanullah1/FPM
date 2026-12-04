@@ -273,7 +273,7 @@ public sealed partial class MainViewModel : ObservableObject
         // Actions execute the same command the page's button runs; page-bound commands also
         // navigate first so their progress and result are visible.
         _allCommands.Add(new CommandPaletteEntry("Boost memory now", "Action", string.Empty, () => Invoke(_home.BoostCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Capture every screen", "Action", string.Empty, () => Invoke(_home.CaptureCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Circle to Act", "Action", string.Empty, () => Invoke(_home.CaptureCommand)));
         _allCommands.Add(new CommandPaletteEntry("One-Click Cleanup scan", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.ScanCleanupCommand)));
         _allCommands.Add(new CommandPaletteEntry("Analyze Component Store (DISM)", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.AnalyzeDismCommand)));
         _allCommands.Add(new CommandPaletteEntry("Scan Downloads folder", "Action", string.Empty, () =>

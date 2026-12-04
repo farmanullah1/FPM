@@ -35,15 +35,40 @@ public sealed class ToolboxService : IToolboxService
         _logger = logger;
     }
 
+    public event EventHandler? Changed;
+
+    public void NotifyChanged() => Changed?.Invoke(this, EventArgs.Empty);
+
     public IReadOnlyList<ToolboxTool> GetTools() => new List<ToolboxTool>
     {
-        new() { Id = "screenshot", Title = "Screenshot", Description = "Capture every screen and save a PNG.", Icon3DKey = "Screenshot" },
-        new() { Id = "screen-recorder", Title = "Screen recorder", Description = "Record the screen with Windows Game Bar.", Icon3DKey = "Screenshot" },
-        new() { Id = "calculator", Title = "Calculator", Description = "Open the Windows calculator.", Icon3DKey = "Calculator" },
-        new() { Id = "notepad", Title = "Notepad", Description = "Open a blank text document.", Icon3DKey = "Notepad" },
-        new() { Id = "taskmgr", Title = "Task Manager", Description = "Open Windows Task Manager.", Icon3DKey = "ProcessList" },
-        new() { Id = "dns-flush", Title = "DNS / network flush", Description = "Clear the DNS cache and renew the resolver state.", Icon3DKey = "Network" },
-        new() { Id = "quick-links", Title = "Quick web links", Description = "Open Bing, GitHub and Microsoft Learn.", Icon3DKey = "QuickLinks" }
+        new() { Id = "circle-to-act", Title = "Circle to Act", Description = "Capture a region, read its text and copy the result.", Icon3DKey = "CircleToAct", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.CircleToAct },
+        new() { Id = "screenshot", Title = "Screenshot", Description = "Capture every screen and save a PNG.", Icon3DKey = "Screenshot", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.Screenshot },
+        new() { Id = "screenshot-folder", Title = "Screenshot folder", Description = "Open the folder where FPM saves screenshots.", Icon3DKey = "Screenshot", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.OpenFolder },
+        new() { Id = "color-picker", Title = "Color picker", Description = "Pick a pixel and copy HEX, RGB or HSL.", Icon3DKey = "ImageSearch", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "screen-recorder", Title = "Screen recorder", Description = "Record the screen with Windows Game Bar.", Icon3DKey = "Screenshot", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.External },
+
+        new() { Id = "translate", Title = "Translate", Description = "Translate text in your browser; no provider key is required.", Icon3DKey = "Translate", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/translator", RequiresProvider = true },
+        new() { Id = "ocr", Title = "OCR text & table", Description = "Read text from a captured region with Windows OCR.", Icon3DKey = "Ocr", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "captions", Title = "Captions", Description = "Open Windows live captions settings.", Icon3DKey = "Captions", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.External, Target = "ms-settings:easeofaccess-closedcaptioning" },
+        new() { Id = "notepad", Title = "Notepad", Description = "Open a blank text document.", Icon3DKey = "Notepad", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.External, Target = "notepad.exe" },
+        new() { Id = "text-cleaner", Title = "Text cleaner", Description = "Remove line breaks and extra spaces, change case and copy.", Icon3DKey = "Notepad", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "clipboard-history", Title = "Clipboard history", Description = "Open Windows clipboard history settings; FPM never monitors it.", Icon3DKey = "Lock", Category = AiToolCategory.Text, LaunchKind = AiToolLaunchKind.ClipboardSettings },
+
+        new() { Id = "file-hash", Title = "File hash checker", Description = "Verify SHA-256, SHA-1 and MD5 against a pasted value.", Icon3DKey = "Lock", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "image-resize", Title = "Image resize & convert", Description = "Resize to a maximum side and save PNG, JPG or BMP.", Icon3DKey = "ImageSearch", Category = AiToolCategory.Convert, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "unit-converter", Title = "Unit converter", Description = "Convert length, mass, temperature, data size and speed offline.", Icon3DKey = "Calculator", Category = AiToolCategory.Convert, LaunchKind = AiToolLaunchKind.LocalWindow },
+
+        new() { Id = "calculator", Title = "Calculator", Description = "Open the Windows calculator.", Icon3DKey = "Calculator", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External, Target = "calc.exe" },
+        new() { Id = "taskmgr", Title = "Task Manager", Description = "Open Windows Task Manager.", Icon3DKey = "ProcessList", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External, Target = "taskmgr.exe" },
+        new() { Id = "dns-flush", Title = "DNS / network flush", Description = "Clear the DNS cache and renew the resolver state.", Icon3DKey = "Network", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External },
+        new() { Id = "focus-timer", Title = "Focus timer", Description = "Start a Pomodoro timer that respects quiet mode.", Icon3DKey = "ResourceMonitor", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.LocalWindow },
+
+        new() { Id = "quick-links", Title = "Quick web links", Description = "Open Bing, GitHub and Microsoft Learn.", Icon3DKey = "QuickLinks", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser },
+        new() { Id = "translator", Title = "Translator", Description = "Open a full translator in your browser.", Icon3DKey = "Translate", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://translate.google.com/", RequiresProvider = true },
+        new() { Id = "currency", Title = "Currency converter", Description = "Open a currency converter in your browser.", Icon3DKey = "Currency", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/search?q=currency+converter", RequiresProvider = true },
+        new() { Id = "weather", Title = "Weather", Description = "Open the weather forecast in your browser.", Icon3DKey = "Weather", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/weather", RequiresProvider = true },
+        new() { Id = "image-search", Title = "Image search", Description = "Search images in your browser.", Icon3DKey = "ImageSearch", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/images", RequiresProvider = true },
+        new() { Id = "calendar", Title = "Calendar", Description = "Open the Windows calendar app.", Icon3DKey = "Calendar", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.External, Target = "outlookcal:" },
     };
 
     public async Task<OperationResult> LaunchAsync(string toolId, CancellationToken cancellationToken = default)
@@ -92,6 +117,62 @@ public sealed class ToolboxService : IToolboxService
                     }
 
                     return OperationResult.Ok("Opened quick links in your browser.");
+
+                case "screenshot-folder":
+                {
+                    string folder = Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+                        "Farmanullah PC Manager Screenshots");
+                    Directory.CreateDirectory(folder);
+                    _launcher.OpenFolder(folder);
+                    return OperationResult.Ok("Screenshot folder opened.");
+                }
+
+                case "translate":
+                case "translator":
+                case "currency":
+                case "weather":
+                case "image-search":
+                {
+                    ToolboxTool? browserTool = GetTools().FirstOrDefault(tool => tool.Id == toolId);
+                    if (browserTool is not null && browserTool.Target.Length > 0)
+                    {
+                        _launcher.OpenUri(browserTool.Target);
+                        return OperationResult.Ok($"{browserTool.Title} opened in your browser. No provider key is configured, so the browser fallback was used.");
+                    }
+
+                    return OperationResult.Fail("No browser address is configured for this tool.");
+                }
+
+                case "captions":
+                    _launcher.OpenUri("ms-settings:easeofaccess-closedcaptioning");
+                    return OperationResult.Ok("Windows captions settings opened.");
+
+                case "clipboard-history":
+                    _launcher.OpenUri("ms-settings:clipboard");
+                    return OperationResult.Ok("Windows clipboard history settings opened. FPM does not monitor the clipboard.");
+
+                case "calendar":
+                    try
+                    {
+                        _launcher.Start("outlookcal:");
+                    }
+                    catch (Exception)
+                    {
+                        _launcher.OpenUri("https://outlook.live.com/calendar/");
+                    }
+
+                    return OperationResult.Ok("Calendar opened.");
+
+                case "circle-to-act":
+                case "color-picker":
+                case "ocr":
+                case "file-hash":
+                case "image-resize":
+                case "unit-converter":
+                case "focus-timer":
+                case "text-cleaner":
+                    return OperationResult.Fail("This local tool opens its own panel; launch it from AI Tools.");
 
                 default:
                     return OperationResult.Fail($"Unknown tool '{toolId}'.");

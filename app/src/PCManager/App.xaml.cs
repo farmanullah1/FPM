@@ -153,6 +153,8 @@ public partial class App : Application
         collection.AddSingleton<IThemeService, ThemeService>();
         collection.AddSingleton<IMotionPolicy, AppMotionPolicy>();
         collection.AddSingleton<IFloatingToolbarHost, FloatingToolbarHost>();
+        collection.AddSingleton<IAiToolWindowService>(sp => new AiToolWindowService(
+            () => sp.GetRequiredService<AiToolWindowViewModel>()));
         collection.AddSingleton<IUserConfirmationService, MessageBoxConfirmationService>();
 
         // §7.6: one feature window per key, opened from the palette, the tray or a page's Pop-out.
@@ -204,6 +206,7 @@ public partial class App : Application
         collection.AddSingleton<DeepUninstallViewModel>();
         collection.AddSingleton<AppUpdatesViewModel>();
         collection.AddSingleton<ToolboxViewModel>();
+        collection.AddTransient<AiToolWindowViewModel>();
         collection.AddSingleton<MemoryViewModel>();
         collection.AddSingleton<ProcessViewModel>();
         collection.AddSingleton<StartupPageViewModel>();

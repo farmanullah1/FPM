@@ -449,14 +449,16 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Border Width="30" Height="30" CornerRadius="6"
                                 Background="{DynamicResource App.AccentSoft}" VerticalAlignment="Center">
-                            <controls:Icon3D Key="Screenshot" Size="20" Tint="Neutral"
+                            <controls:Icon3D Key="CircleToAct" Size="20" Tint="Neutral"
                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <StackPanel Margin="9,0,6,0" VerticalAlignment="Center">
-                            <TextBlock Text="Quick capture" FontSize="12" FontWeight="Bold" />
-                            <TextBlock Text="Screenshot every monitor to Pictures"
+                            <TextBlock Text="Circle to Act" FontSize="12" FontWeight="Bold" />
+                            <TextBlock Text="Drag a region to read its text"
                                        FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
                                        TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding CircleToActShortcut}" FontSize="9"
+                                       Foreground="{DynamicResource App.Subtle}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -465,7 +467,7 @@
                                 VerticalAlignment="Center"
                                 ToolTip="{Binding StatusMessage}">
                             <StackPanel Orientation="Horizontal">
-                                <controls:Icon3D Key="Screenshot" Size="14" Margin="{StaticResource Thickness.1}" />
+                                <controls:Icon3D Key="CircleToAct" Size="14" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="Capture" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>

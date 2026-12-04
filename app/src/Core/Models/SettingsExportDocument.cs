@@ -28,6 +28,10 @@ public sealed class SettingsExportDocument
     public TemperatureUnit TemperatureUnit { get; set; }
     public bool UsageTrackingEnabled { get; set; } = true;
     public bool AndroidDisableInsteadOfUninstall { get; set; }
+    public string CircleToActShortcut { get; set; } = AiShortcut.Default;
+    public bool TextSelectionToolbarEnabled { get; set; }
+    public List<string> PinnedAiToolIds { get; set; } = new();
+    public List<string> HiddenAiToolIds { get; set; } = new();
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -54,6 +58,10 @@ public sealed class SettingsExportDocument
             TemperatureUnit = settings.TemperatureUnit,
             UsageTrackingEnabled = settings.UsageTrackingEnabled,
             AndroidDisableInsteadOfUninstall = settings.AndroidDisableInsteadOfUninstall,
+            CircleToActShortcut = settings.CircleToActShortcut,
+            TextSelectionToolbarEnabled = settings.TextSelectionToolbarEnabled,
+            PinnedAiToolIds = new List<string>(settings.PinnedAiToolIds),
+            HiddenAiToolIds = new List<string>(settings.HiddenAiToolIds),
         };
 
     public string Serialize() => JsonSerializer.Serialize(this, JsonOptions);
@@ -149,5 +157,11 @@ public sealed class SettingsExportDocument
         settings.TemperatureUnit = TemperatureUnit;
         settings.UsageTrackingEnabled = UsageTrackingEnabled;
         settings.AndroidDisableInsteadOfUninstall = AndroidDisableInsteadOfUninstall;
+        settings.CircleToActShortcut = AiShortcut.TryValidate(CircleToActShortcut, out _)
+            ? CircleToActShortcut
+            : AiShortcut.Default;
+        settings.TextSelectionToolbarEnabled = TextSelectionToolbarEnabled;
+        settings.PinnedAiToolIds = new List<string>(PinnedAiToolIds);
+        settings.HiddenAiToolIds = new List<string>(HiddenAiToolIds);
     }
 }

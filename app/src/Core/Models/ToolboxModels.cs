@@ -7,6 +7,10 @@ public sealed class ToolboxTool
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Icon3DKey { get; set; } = string.Empty;
+    public AiToolCategory Category { get; set; } = AiToolCategory.System;
+    public AiToolLaunchKind LaunchKind { get; set; } = AiToolLaunchKind.External;
+    public string Target { get; set; } = string.Empty;
+    public bool RequiresProvider { get; set; }
 }
 
 public sealed class ToolboxLayoutEntry
@@ -193,6 +197,18 @@ public sealed class AppSettings
 
     /// <summary>v7 §16.2: first-run onboarding was completed or deliberately skipped.</summary>
     public bool OnboardingCompleted { get; set; } = true;
+
+    /// <summary>O11: recorded Circle to Act shortcut; registration happens with V8-21c.</summary>
+    public string CircleToActShortcut { get; set; } = AiShortcut.Default;
+
+    /// <summary>O11: the text-selection toolbar is off until the user asks for it.</summary>
+    public bool TextSelectionToolbarEnabled { get; set; }
+
+    /// <summary>O11: AI tool ids pinned to the desktop toolbar.</summary>
+    public List<string> PinnedAiToolIds { get; set; } = new();
+
+    /// <summary>O11: AI tool ids hidden from the All tools grid.</summary>
+    public List<string> HiddenAiToolIds { get; set; } = new();
 }
 
 public enum ThemeOption

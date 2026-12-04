@@ -46,8 +46,8 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     private readonly INavigationService _navigation;
     private readonly IProcessService _processes;
     private readonly IStorageService _storage;
-    private readonly IToolboxService _toolbox;
     private readonly IToolLauncher _launcher;
+    private readonly IAiToolWindowService _aiTools;
     private readonly IAppLogger _logger;
     private readonly DispatcherTimer _timer;
 
@@ -62,8 +62,8 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         INavigationService navigation,
         IProcessService processes,
         IStorageService storage,
-        IToolboxService toolbox,
         IToolLauncher launcher,
+        IAiToolWindowService aiTools,
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
         HealthScoreViewModel healthScore,
@@ -76,8 +76,8 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         _navigation = navigation;
         _processes = processes;
         _storage = storage;
-        _toolbox = toolbox;
         _launcher = launcher;
+        _aiTools = aiTools;
         Battery = battery;
         Temperature = temperature;
         HealthScore = healthScore;
@@ -160,6 +160,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     public AsyncRelayCommand SkipTempBoostCommand { get; }
     public RelayCommand CancelTempConsentCommand { get; }
     public AsyncRelayCommand CaptureCommand { get; }
+
+    /// <summary>HM-04: the Home strip badge mirrors the recorded Circle to Act shortcut.</summary>
+    public string CircleToActShortcut => _settings.Current.CircleToActShortcut;
     public RelayCommand CleanEverythingCommand { get; }
     public RelayCommand OpenProtectionCommand { get; }
 
@@ -425,27 +428,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     private async Task CaptureAsync()
     {
-        IsBusy = true;
-        StatusMessage = "Capturing every screen...";
-
-        try
-        {
-            OperationResult result = await _toolbox.LaunchAsync("screenshot");
-            StatusMessage = result.Message;
-            if (!result.Success)
-            {
-                _logger.Error($"Screenshot failed: {result.Message}");
-            }
-        }
-        catch (Exception ex)
-        {
-            StatusMessage = $"Capture failed: {ex.Message}";
-            _logger.Error("Capture failed.", ex);
-        }
-        finally
-        {
-            IsBusy = false;
-        }
+        _aiTools.Open("circle-to-act");
+        StatusMessage = "Circle to Act opened. Drag a region to read its text.";
+        await Task.CompletedTask;
     }
 
     /// <summary>§7.2: the in-button visual follows the shared phase and the motion level.</summary>

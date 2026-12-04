@@ -175,6 +175,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IStorageService, StorageService>();
         services.AddSingleton<IToolboxService, ToolboxService>();
         services.AddSingleton<IToolboxLayoutService, ToolboxLayoutService>();
+        services.AddSingleton<IFileHashService, PCManager.Services.Toolbox.FileHashService>();
+        services.AddSingleton<IImageResizeService, PCManager.Services.Toolbox.ImageResizeService>();
+        services.AddSingleton<IOcrService, PCManager.Services.Toolbox.OcrService>();
+        services.AddSingleton<IFocusTimerService, PCManager.Services.Toolbox.FocusTimerService>();
         services.AddSingleton<IProtectionService, ProtectionService>();
 
         return services;

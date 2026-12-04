@@ -3,136 +3,155 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,10,12,14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.3}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
-        <StackPanel>
-
-            <Grid Margin="0,0,0,16">
-                <StackPanel Orientation="Horizontal">
-                    <controls:Icon3D Key="Toolbar" Size="44" Margin="{StaticResource Thickness.3}" />
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Toolbox" Style="{StaticResource PageTitle}" />
-                        <TextBlock Style="{StaticResource CaptionText}"
-                                   Text="Everyday utilities plus the floating toolbar for quick access from anywhere." />
-                    </StackPanel>
-                </StackPanel>
-            </Grid>
-
-            <!-- Floating toolbar -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <controls:Icon3D Key="Toolbar" Size="40" VerticalAlignment="Center" Animated="True" />
-
-                    <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
-                        <TextBlock Text="Show floating toolbar" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Style="{StaticResource CaptionText}"
-                                   Text="A small always-on-top pill with live RAM, one-click Boost, screenshot, Notepad and Calculator. Drag it anywhere." />
-                    </StackPanel>
-
-                    <CheckBox Grid.Column="2" Style="{StaticResource ToggleSwitch}" VerticalAlignment="Center"
-                              IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}" />
-                </Grid>
-            </Border>
-
-            <!-- T3: persisted toolbox/widget layout -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
-                <StackPanel>
+            <StackPanel>
+                <Grid Margin="0,0,0,16">
                     <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Toolbox" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Widgets &amp; tools" FontSize="17" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" />
+                        <controls:Icon3D Key="AiTools" Size="44" Margin="{StaticResource Thickness.3}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="AI Toolbox" Style="{StaticResource PageTitle}" />
+                            <TextBlock Style="{StaticResource CaptionText}"
+                                       Text="Local-first utilities, quick browser fallbacks and the desktop toolbar. Nothing is uploaded." />
+                        </StackPanel>
                     </StackPanel>
-                    <TextBlock Text="Choose and reorder the metrics/tools shown by the floating toolbar."
-                               Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Margin="{StaticResource Thickness.2}" />
+                </Grid>
 
-                    <ItemsControl ItemsSource="{Binding LayoutItems}"
-                                  AutomationProperties.Name="Toolbox layout">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Style="{StaticResource RowCard}"
-                                        Padding="{StaticResource Row.Padding}"
-                                        Margin="{StaticResource Row.Margin}">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <CheckBox IsChecked="{Binding Enabled, Mode=TwoWay}"
-                                                  Command="{Binding DataContext.ToggleLayoutCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                  CommandParameter="{Binding}"
-                                                  VerticalAlignment="Center"
-                                                  AutomationProperties.Name="{Binding Title}" />
-                                        <controls:Icon3D Grid.Column="1" Key="{Binding Icon3DKey}" Size="20"
-                                                         Margin="{StaticResource Thickness.2}" />
-                                        <StackPanel Grid.Column="2">
-                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding Status}" Style="{StaticResource CaptionText}"
-                                                       TextWrapping="Wrap" />
-                                        </StackPanel>
-                                        <Button Grid.Column="3" Content="&#x25B2;" Style="{StaticResource PillButton}"
-                                                Command="{Binding DataContext.MoveLayoutUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                CommandParameter="{Binding Id}"
-                                                AutomationProperties.Name="{Binding Title, StringFormat='Move {0} up'}"
-                                                Margin="{StaticResource Thickness.1}" />
-                                        <Button Grid.Column="4" Content="&#x25BC;" Style="{StaticResource PillButton}"
-                                                Command="{Binding DataContext.MoveLayoutDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                CommandParameter="{Binding Id}"
-                                                AutomationProperties.Name="{Binding Title, StringFormat='Move {0} down'}"
-                                                Margin="{StaticResource Thickness.1}" />
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-
-                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                        <Button Content="Reset layout" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding ResetLayoutCommand}" />
-                        <Button Content="Export layout" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding ExportLayoutCommand}" Margin="{StaticResource Thickness.2}" />
-                        <Button Content="Import layout" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding ImportLayoutCommand}" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <TextBlock Text="Tools" Style="{StaticResource SectionTitle}" Margin="0,6,0,10" />
-
-            <ItemsControl ItemsSource="{Binding Tools}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Columns="3" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource ActionCard}"
-                                Command="{Binding DataContext.LaunchToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                CommandParameter="{Binding Id}">
-                            <StackPanel>
-                                <controls:Icon3D Key="{Binding Icon3DKey}" Size="32"
-                                                 HorizontalAlignment="Left" Animated="True" />
-                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,10,0,2" />
-                                <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}" />
+                <!-- O11: the tools settings expander keeps the toolbar switch and shortcut together. -->
+                <Expander Header="Tools settings" IsExpanded="{Binding IsToolsSettingsOpen, Mode=TwoWay}"
+                          Margin="0,0,0,10" AutomationProperties.Name="Tools settings">
+                    <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
+                        <StackPanel>
+                            <TextBlock Text="Circle to Act shortcut" Style="{StaticResource SectionTitle}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="ShortcutBox" Text="{Binding CircleToActShortcut, Mode=OneWay}"
+                                         IsReadOnly="True" PreviewKeyDown="ShortcutBox_PreviewKeyDown"
+                                         AutomationProperties.Name="Circle to Act shortcut" />
+                                <Button Grid.Column="1" Content="i" Style="{StaticResource PillButton}"
+                                        ToolTip="Press a modifier plus a key. The shortcut is recorded here; global registration is completed with V8-21c."
+                                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Shortcut help" />
+                                <Button Grid.Column="2" Content="×" Style="{StaticResource PillButton}"
+                                        Command="{Binding ClearShortcutCommand}" Margin="{StaticResource Thickness.1}"
+                                        AutomationProperties.Name="Clear shortcut" />
+                            </Grid>
+                            <TextBlock Text="{Binding ShortcutStatus}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                            <CheckBox Content="Show the text selection toolbar"
+                                      IsChecked="{Binding TextSelectionToolbarEnabled, Mode=TwoWay}"
+                                      Margin="{StaticResource Thickness.2}" />
+                            <CheckBox Content="Show toolbar on the desktop"
+                                      IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}"
+                                      Margin="{StaticResource Thickness.2}" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Edit toolbar ›" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding OpenToolbarEditorCommand}" />
+                                <Button Content="Restore hidden tools" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding RestoreHiddenToolsCommand}" Margin="{StaticResource Thickness.2}" />
                             </StackPanel>
-                        </Button>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Expander>
 
-            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                <ItemsControl ItemsSource="{Binding CategoryFilters}" Margin="0,4,0,8">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" Style="{StaticResource PillButton}"
+                                    Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}"
+                                    AutomationProperties.Name="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
-        </StackPanel>
+                <TextBlock Text="All tools" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                <ItemsControl ItemsSource="{Binding VisibleTools}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="{Binding ToolColumns}" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource ActionCard}"
+                                    Command="{Binding DataContext.LaunchToolCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding Id}"
+                                    Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    ToolTip="{Binding Description}">
+                                <Button.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Pin to toolbar / unpin"
+                                                  Command="{Binding PinToolCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                        <MenuItem Header="Hide"
+                                                  Command="{Binding HideToolCommand}"
+                                                  CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                                <StackPanel>
+                                    <controls:Icon3D Key="{Binding Icon3DKey}" Size="32" HorizontalAlignment="Left" Animated="True" />
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                    <TextBlock Text="{Binding Category}" Style="{StaticResource CaptionText}" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Expander Header="Desktop toolbar" IsExpanded="{Binding IsToolbarEditorOpen, Mode=TwoWay}"
+                          Margin="0,10,0,0" AutomationProperties.Name="Desktop toolbar editor">
+                    <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
+                        <StackPanel>
+                            <TextBlock Text="Choose and reorder the metrics and tools shown by the floating toolbar."
+                                       Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            <ItemsControl ItemsSource="{Binding LayoutItems}" AutomationProperties.Name="Toolbar layout">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}" Margin="{StaticResource Row.Margin}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                                          Command="{Binding DataContext.ToggleLayoutCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                          CommandParameter="{Binding}" VerticalAlignment="Center"
+                                                          AutomationProperties.Name="{Binding Title}" />
+                                                <controls:Icon3D Grid.Column="1" Key="{Binding Icon3DKey}" Size="20" Margin="{StaticResource Thickness.2}" />
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Status}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <Button Grid.Column="3" Content="▲" Style="{StaticResource PillButton}"
+                                                        Command="{Binding DataContext.MoveLayoutUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding Id}" Margin="{StaticResource Thickness.1}"
+                                                        AutomationProperties.Name="{Binding Title, StringFormat='Move {0} up'}" />
+                                                <Button Grid.Column="4" Content="▼" Style="{StaticResource PillButton}"
+                                                        Command="{Binding DataContext.MoveLayoutDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding Id}" Margin="{StaticResource Thickness.1}"
+                                                        AutomationProperties.Name="{Binding Title, StringFormat='Move {0} down'}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                                <Button Content="Reset layout" Style="{StaticResource SecondaryButton}" Command="{Binding ResetLayoutCommand}" />
+                                <Button Content="Export layout" Style="{StaticResource SecondaryButton}" Command="{Binding ExportLayoutCommand}" Margin="{StaticResource Thickness.2}" />
+                                <Button Content="Import layout" Style="{StaticResource SecondaryButton}" Command="{Binding ImportLayoutCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Expander>
+
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" Margin="0,8,0,0" />
+            </StackPanel>
         </Grid>
     </ScrollViewer>
 </UserControl>

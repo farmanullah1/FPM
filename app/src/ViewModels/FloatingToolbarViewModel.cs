@@ -23,6 +23,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     private readonly IToolboxService _toolbox;
     private readonly INetworkThroughputService _network;
     private readonly IToolboxLayoutService _layout;
+    private readonly IAiToolWindowService _aiTools;
+    private readonly IFocusTimerService _focus;
     private readonly ISettingsService _settings;
     private readonly ITempFileCleaner _tempCleaner;
     private readonly DispatcherTimer _timer;
@@ -35,6 +37,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
         IToolboxLayoutService layout,
+        IAiToolWindowService aiTools,
+        IFocusTimerService focus,
         ISettingsService settings,
         ITempFileCleaner tempCleaner)
     {
@@ -43,6 +47,8 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         _toolbox = toolbox;
         _network = network;
         _layout = layout;
+        _aiTools = aiTools;
+        _focus = focus;
         _settings = settings;
         _tempCleaner = tempCleaner;
         Battery = battery;
@@ -84,8 +90,27 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
                 await RunToolAsync(toolId);
             }
         });
+        LaunchPinnedToolCommand = new AsyncRelayCommand<ToolboxTool>(async tool =>
+        {
+            if (tool is null)
+            {
+                return;
+            }
+
+            if (tool.LaunchKind is AiToolLaunchKind.LocalWindow or AiToolLaunchKind.CircleToAct)
+            {
+                _aiTools.Open(tool.Id);
+                return;
+            }
+
+            await RunToolAsync(tool.Id);
+        });
+        FocusTimerCommand = new RelayCommand(ToggleFocusTimer);
         _layout.Changed += OnLayoutChanged;
+        _toolbox.Changed += OnToolboxChanged;
+        _focus.Changed += OnFocusChanged;
         RefreshLayout();
+        RefreshPinnedTools();
 
         _boostCoordinator.Changed += OnBoostChanged;
         Refresh();
@@ -113,7 +138,16 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
     public RelayCommand ToggleDrawerCommand { get; }
     public RelayCommand OpenFpmCommand { get; }
     public AsyncRelayCommand<string> LaunchLayoutToolCommand { get; }
+    public AsyncRelayCommand<ToolboxTool> LaunchPinnedToolCommand { get; }
+    public RelayCommand FocusTimerCommand { get; }
     public ObservableCollection<ToolboxLayoutEntry> ToolbarLayout { get; } = new();
+    public ObservableCollection<ToolboxTool> PinnedTools { get; } = new();
+
+    [ObservableProperty]
+    private string _focusTimerText = "Focus";
+
+    [ObservableProperty]
+    private bool _focusTimerRunning;
     public bool RamEnabled => IsLayoutEnabled("metric_ram");
     public bool BatteryEnabled => IsLayoutEnabled("metric_battery");
     public bool TemperatureEnabled => IsLayoutEnabled("metric_temperature");
@@ -157,6 +191,73 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         OnPropertyChanged(nameof(CalculatorEnabled));
         OnPropertyChanged(nameof(TaskManagerEnabled));
         OnPropertyChanged(nameof(QuickLinksEnabled));
+    }
+
+    private void OnToolboxChanged(object? sender, EventArgs e)
+    {
+        if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
+        {
+            dispatcher.Invoke(RefreshPinnedTools);
+            return;
+        }
+
+        RefreshPinnedTools();
+    }
+
+    private void RefreshPinnedTools()
+    {
+        PinnedTools.Clear();
+        foreach (ToolboxTool tool in _toolbox.GetTools())
+        {
+            if (!_settings.Current.PinnedAiToolIds.Contains(tool.Id, StringComparer.OrdinalIgnoreCase) ||
+                _settings.Current.HiddenAiToolIds.Contains(tool.Id, StringComparer.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            PinnedTools.Add(tool);
+        }
+
+        OnPropertyChanged(nameof(HasPinnedTools));
+    }
+
+    public bool HasPinnedTools => PinnedTools.Count > 0;
+
+    private void ToggleFocusTimer()
+    {
+        FocusTimerSnapshot snapshot = _focus.Snapshot;
+        if (snapshot.IsRunning)
+        {
+            _focus.TogglePause();
+        }
+        else if (!snapshot.IsComplete && snapshot.Remaining < TimeSpan.FromMinutes(snapshot.TotalMinutes))
+        {
+            _focus.TogglePause();
+        }
+        else
+        {
+            _focus.Start(25);
+        }
+    }
+
+    private void OnFocusChanged(object? sender, EventArgs e)
+    {
+        if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
+        {
+            dispatcher.Invoke(RefreshFocusTimer);
+            return;
+        }
+
+        RefreshFocusTimer();
+    }
+
+    private void RefreshFocusTimer()
+    {
+        FocusTimerSnapshot snapshot = _focus.Snapshot;
+        FocusTimerRunning = snapshot.IsRunning;
+        FocusTimerText = snapshot.IsRunning || snapshot.IsComplete || snapshot.Remaining < TimeSpan.FromMinutes(snapshot.TotalMinutes)
+            ? $"Focus {snapshot.Remaining.Minutes:00}:{snapshot.Remaining.Seconds:00}"
+            : "Focus";
     }
 
     [ObservableProperty]
@@ -300,5 +401,7 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
         _timer.Stop();
         _boostCoordinator.Changed -= OnBoostChanged;
         _layout.Changed -= OnLayoutChanged;
+        _toolbox.Changed -= OnToolboxChanged;
+        _focus.Changed -= OnFocusChanged;
     }
 }
