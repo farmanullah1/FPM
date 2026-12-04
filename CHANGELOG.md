@@ -6,6 +6,17 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **AI Tools v2 (V8-12)**: the Toolbox is now the **AI Toolbox** with the O11 settings expander, recorded
+  Circle to Act shortcut (reserved-chord check, clear and info), text-selection and desktop-toolbar
+  toggles, category chips, a responsive 3/4–6-column grid, and right-click pin/hide with restore. The
+  local tools are real: SHA-256/SHA-1/MD5 file hashing, image resize/convert to a new PNG/JPG/BMP,
+  offline length/mass/temperature/data/speed conversion, text cleanup, screen color picking (HEX/RGB/HSL),
+  Windows OCR, a shared focus timer in the toolbar, and a clipboard-history settings shortcut that never
+  monitors the clipboard. Circle to Act opens the region overlay and reads text through the verified
+  Windows OCR engine; the Home strip shows the configured shortcut. Translate, Translator, Currency,
+  Weather and Image search use the honest browser fallback; QR/barcode is not shown because no decoder
+  package is bundled. Provider-key DPAPI configuration, global hotkey registration and the real
+  text-selection toolbar remain open.
 - **Apps v2 (V8-11)**: the Apps page is a six-row hub for Process management, Deep uninstall, Microsoft
   Store, Startup apps, Debloat (shown through its feature flag) and App updates. Deep uninstall reads the
   real Uninstall registry, searches and sorts by size, install date or last used, shows the install date

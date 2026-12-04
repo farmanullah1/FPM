@@ -261,3 +261,17 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Tests | 8 new DeepCleanup cases: sheet rows/methods, untick rebuild and zero-tick guard, quarantine + restore point, protected refusal, settings round-trip, Advanced tab swap, cancel path, real-executor refusal | **638 passed** |
 | Gates | clean rebuild · tests · lint · contrast · IconGen | **0/0** · **638** · **351** · OK · **113/213** |
 | Not checked | pressing Confirm inside the live window (the unit tests cover the plan, quarantine flag, restore point and refusal reporting); the tray **Process page** item driven in a running shell; the Home card's new wording in a capture; keyboard-only traversal; non-125 % DPI; 360 px |
+
+## AI Tools v2 (V8-12, measured 2026-12-04)
+
+| Fact | Verified value |
+|---|---|
+| Surface | `PageKeys.Toolbox` renders **AI Toolbox**; the **Tools settings** expander, category chips, tool grid and **Desktop toolbar** editor are all on the existing in-app page. No page key or nav route changed |
+| Settings | `CircleToActShortcut` defaults to `Ctrl+Alt+Shift+Y`; the shortcut box records a key chord, rejects `Ctrl+Shift+A`/reserved chords, can be cleared, and persists via `AppSettings`. Text-selection toolbar defaults off; desktop toolbar is the existing switch; **Edit toolbar ›** expands the existing layout editor |
+| Grid | Real `ToolboxService` catalog; `AiToolFilter.Filter` applies category/hidden state; the `UniformGrid` column count follows content width at 3, 4, 5 or 6. Right-click pin/hide persists `PinnedAiToolIds`/`HiddenAiToolIds`; pinned tools render in the floating toolbar and launch service tools or the local tool window |
+| Local tools | `FileHashService` (SHA-256/SHA-1/MD5, real stream), `ImageResizeService` (real image, aspect-preserving max side, new PNG/JPG/BMP, refuse overwrite/source), `UnitConverter` (offline tables + C/F/K), `TextCleaner`, `ColorFormats`, `OcrService` (Windows.Media.Ocr via fixed PowerShell script with typed path), `FocusTimerService` shared by the tool window and toolbar |
+| OCR / Circle to Act | The Home **Circle to Act** strip opens the region overlay; the tool window previews the crop and runs OCR. The test generates a real bitmap reading `FPM OCR TEST 123` and asserts the recognized text |
+| Providers | Translate/Translator/Currency/Weather/Image search use browser URLs and report that no provider key is configured; no provider key, response or data is fabricated. QR/barcode is not in the catalog because no decoder package was added |
+| Tests | `AiToolTests` (9): shortcut validation, units/temperature, text cleanup, color formats, real file hash, real image resize/never-overwrite, real Windows OCR, catalog/no QR, real category/hidden filter. Full suite **680 passed, 0 failed** |
+| Gates | solution build **0 warnings / 0 errors** with `-p:NoWarn=NU1900`; XAML lint **290 literals / 11 files** (baseline 351); contrast **OK both themes**; IconGen **113 icons / 213 geometries** unchanged |
+| Not checked | page, local-tool window, region overlay and toolbar were not driven in a running app; no 360/460/640/1280 Light/Dark captures, keyboard traversal, motion smoothness or non-125 % DPI. QR, provider-key DPAPI configuration, global hotkey (V8-21c) and a real text-selection toolbar surface stay open |
