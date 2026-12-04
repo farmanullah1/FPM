@@ -279,7 +279,8 @@ public sealed class HealthOptimizeTests
             CleanupPlan plan,
             bool dryRun,
             bool quarantine = false,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            Action<CleanupItemResult>? onItemFinished = null)
         {
             Plans.Add(plan);
 

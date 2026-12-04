@@ -6,12 +6,13 @@ using PCManager.Core.Models;
 
 namespace PCManager.ViewModels;
 
-/// <summary>Measured post-cleanup report with export and quarantine undo routes.</summary>
+/// <summary>Measured post-cleanup report with export and a real quarantine restore route.</summary>
 public sealed partial class DeepCleanupViewModel
 {
     private CleanupReport? _lastReport;
     private bool _hasReport;
     private bool _isReportVisible;
+    private bool _undoCompleted;
     private string _reportText = string.Empty;
     private string _reportFreedText = "0 B";
     private string _reportSkippedText = "0 skipped";
@@ -34,11 +35,16 @@ public sealed partial class DeepCleanupViewModel
         get => _hasReport;
         private set
         {
-            if (SetProperty(ref _hasReport, value))
+            if (!SetProperty(ref _hasReport, value))
             {
-                ExportReportMarkdownCommand.NotifyCanExecuteChanged();
-                ExportReportCsvCommand.NotifyCanExecuteChanged();
+                return;
             }
+
+            ExportReportMarkdownCommand.NotifyCanExecuteChanged();
+            ExportReportCsvCommand.NotifyCanExecuteChanged();
+            UndoReportCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(CanUndoReport));
+            OnPropertyChanged(nameof(UndoReportText));
         }
     }
 
@@ -54,6 +60,7 @@ public sealed partial class DeepCleanupViewModel
         private set => SetProperty(ref _reportText, value);
     }
 
+    /// <summary>The measured growth of the run's drives, not the sum of removed file lengths.</summary>
     public string ReportFreedText
     {
         get => _reportFreedText;
@@ -72,9 +79,21 @@ public sealed partial class DeepCleanupViewModel
         private set => SetProperty(ref _reportDriveText, value);
     }
 
+    public bool CanUndoReport => HasReport
+        && !_undoCompleted
+        && _lastReport?.QuarantineEntries.Count > 0
+        && _quarantine is not null;
+
+    public string UndoReportText => _lastReport is null || _lastReport.QuarantineEntries.Count == 0
+        ? "Nothing to undo"
+        : _undoCompleted
+            ? "Quarantine restored"
+            : $"Undo quarantine ({_lastReport.QuarantineEntries.Count})";
+
     private void BuildReport(CleanupReport report, string restoreNote)
     {
         _lastReport = report;
+        _undoCompleted = false;
         ReportRows.Clear();
 
         foreach (CleanupItemResult item in report.Items)
@@ -82,7 +101,6 @@ public sealed partial class DeepCleanupViewModel
             ReportRows.Add(new CleanupReportRowViewModel(item));
         }
 
-        long released = report.BytesDeleted + report.BytesQuarantined;
         int skipped = report.Items.Count(item => item.Outcome is CleanupItemOutcome.SkippedProtected
             or CleanupItemOutcome.SkippedLocked
             or CleanupItemOutcome.SkippedElevation
@@ -90,16 +108,26 @@ public sealed partial class DeepCleanupViewModel
             or CleanupItemOutcome.ChangedSinceScan
             or CleanupItemOutcome.Failed);
 
-        ReportFreedText = ByteFormatter.Format(released);
+        // The executor measured each drive twice. Use that growth; the deleted-file total and the
+        // original scan estimate are different numbers and are never substituted for it.
+        ReportFreedText = report.HasMeasuredFreeSpace
+            ? ByteFormatter.Format(report.MeasuredFreedBytes)
+            : $"{ByteFormatter.Format(report.BytesDeleted)} (file total; drive not re-measured)";
         ReportSkippedText = $"{skipped} skipped";
-        ReportDriveText = report.DriveChanges.Count == 0
-            ? "Drive free space was not re-measured."
-            : string.Join(Environment.NewLine, report.DriveChanges);
+        ReportDriveText = report.DriveMeasurements.Count > 0
+            ? string.Join(Environment.NewLine, report.DriveMeasurements.Select(measurement => measurement.Text))
+            : report.DriveChanges.Count == 0
+                ? "Drive free space was not re-measured."
+                : string.Join(Environment.NewLine, report.DriveChanges);
         ReportText = string.IsNullOrWhiteSpace(restoreNote)
             ? report.Summary
             : $"{restoreNote}{Environment.NewLine}{report.Summary}";
 
         HasReport = true;
+        RunStatus = string.Empty;
+        OnPropertyChanged(nameof(CanUndoReport));
+        OnPropertyChanged(nameof(UndoReportText));
+        UndoReportCommand.NotifyCanExecuteChanged();
         IsReviewVisible = false;
         IsReportVisible = true;
     }
@@ -109,16 +137,64 @@ public sealed partial class DeepCleanupViewModel
         IsReportVisible = false;
     }
 
+    /// <summary>
+    /// Restores every file this run moved to quarantine through the existing quarantine service.
+    /// A refused restore (for example an occupied original path) is reported per file and leaves
+    /// the remaining entries available for another try.
+    /// </summary>
     private void UndoReport()
     {
-        if (_storageCenter is null)
+        if (_lastReport is null || _quarantine is null)
         {
-            RunStatus = "Quarantine entries are available in the Storage or Settings Undo view.";
+            RunStatus = "Quarantine restore is not available in this window.";
             return;
         }
 
-        IsReportVisible = false;
-        ShowSection(CleanupWindowSection.Advanced);
+        IReadOnlyList<QuarantineEntry> entries = _lastReport.QuarantineEntries;
+
+        if (entries.Count == 0)
+        {
+            RunStatus = "This cleanup did not move any files to quarantine.";
+            return;
+        }
+
+        int restored = 0;
+        var failures = new List<string>();
+
+        foreach (QuarantineEntry entry in entries)
+        {
+            OperationResult result;
+
+            try
+            {
+                result = _quarantine.Restore(entry.Id);
+            }
+            catch (Exception ex)
+            {
+                result = OperationResult.Fail(ex.Message);
+            }
+
+            if (result.Success)
+            {
+                restored++;
+            }
+            else
+            {
+                failures.Add($"{entry.Name}: {result.Message}");
+            }
+        }
+
+        _undoCompleted = restored == entries.Count;
+
+        RunStatus = _undoCompleted
+            ? $"Restored {restored:N0} quarantined file(s) to their original locations."
+            : $"Restored {restored:N0} of {entries.Count:N0} quarantined file(s). " +
+              $"{failures.Count:N0} could not be restored: {string.Join("; ", failures)}";
+
+        _logger.Info($"Deep cleanup quarantine undo: {RunStatus}");
+        OnPropertyChanged(nameof(CanUndoReport));
+        OnPropertyChanged(nameof(UndoReportText));
+        UndoReportCommand.NotifyCanExecuteChanged();
     }
 
     private void ExportReportMarkdown()

@@ -32,7 +32,10 @@ public sealed class CleanupReportExporter : ICleanupReportExporter
         text.AppendLine($"- Completed: {report.CompletedUtc.ToLocalTime():yyyy-MM-dd HH:mm:ss}");
         text.AppendLine($"- Mode: {(report.DryRun ? "Dry run (nothing deleted)" : "Executed")}");
         text.AppendLine($"- Estimated: {ByteFormatter.Format(report.EstimatedBytes)}");
-        text.AppendLine($"- Space released: {ByteFormatter.Format(report.BytesDeleted)}");
+        text.AppendLine(report.HasMeasuredFreeSpace
+            ? $"- Space released (measured): {ByteFormatter.Format(report.MeasuredFreedBytes)}"
+            : $"- Space released (file total; drive was not re-measured): {ByteFormatter.Format(report.BytesDeleted)}");
+        text.AppendLine($"- File totals removed: {ByteFormatter.Format(report.BytesDeleted)}");
         text.AppendLine($"- Files removed: {report.FilesDeleted:N0}");
         text.AppendLine($"- Moved to quarantine: {ByteFormatter.Format(report.BytesQuarantined)} in {report.FilesQuarantined:N0} file(s)");
         text.AppendLine($"- Files skipped: {report.FilesSkipped:N0}");
@@ -55,15 +58,25 @@ public sealed class CleanupReportExporter : ICleanupReportExporter
                 $"{EscapeMarkdown(item.Message)} |");
         }
 
-        if (report.DriveChanges.Count > 0)
+        if (report.DriveMeasurements.Count > 0 || report.DriveChanges.Count > 0)
         {
             text.AppendLine();
             text.AppendLine("## Drive free space");
             text.AppendLine();
 
-            foreach (string change in report.DriveChanges)
+            if (report.DriveMeasurements.Count > 0)
             {
-                text.AppendLine("- " + change);
+                foreach (CleanupDriveMeasurement measurement in report.DriveMeasurements)
+                {
+                    text.AppendLine("- " + measurement.Text);
+                }
+            }
+            else
+            {
+                foreach (string change in report.DriveChanges)
+                {
+                    text.AppendLine("- " + change);
+                }
             }
         }
 

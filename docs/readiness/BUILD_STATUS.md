@@ -1,16 +1,16 @@
 # Build status and runtime footprint
 
-Owner: Agent. Build/test gates re-verified 2026-12-03 (V8-07); runtime sections keep their measured dates.
+Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-08c); runtime sections keep their measured dates.
 
 ## Build
 
 | Gate | Command | Result |
 |---|---|---|
-| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release -nodeReuse:false` | **616 passed**, 0 failed (2026-12-02) |
-| XAML lint | `tools/lint-xaml.ps1` | 357 literals / 10 files, within baseline (2026-12-02) |
-| Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-02) |
-| Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-02) |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900` | **0 warnings, 0 errors** (NU1900 is the offline vulnerability-feed warning) |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **658 passed**, 0 failed (2026-12-04) |
+| XAML lint | `tools/lint-xaml.ps1` | 321 literals / 11 files, none above the 351 baseline (2026-12-04) |
+| Contrast | `tools/contrast-check.ps1` | all pairs pass in both themes (2026-12-04) |
+| Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date (2026-12-04) |
 
 ## Toolbar-only footprint (W3)
 

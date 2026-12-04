@@ -23,7 +23,8 @@ public sealed class CleanupReportExporterTests
             Assert.Contains("Farmanullah PC Manager cleanup report", text, StringComparison.Ordinal);
             Assert.Contains("plan-1234", text, StringComparison.Ordinal);
             Assert.Contains("PARTIAL", text, StringComparison.Ordinal);
-            Assert.Contains("Space released: 1.5 KB", text, StringComparison.Ordinal);
+            Assert.Contains("Space released (measured): 2 GB", text, StringComparison.Ordinal);
+            Assert.Contains("File totals removed: 1.5 KB", text, StringComparison.Ordinal);
             Assert.Contains("C: 10 GB → 12 GB free", text, StringComparison.Ordinal);
         }
         finally
@@ -68,6 +69,10 @@ public sealed class CleanupReportExporterTests
             FilesSkipped = 1,
             Duration = TimeSpan.FromSeconds(2.5),
             DriveChanges = new[] { "C: 10 GB → 12 GB free (+2 GB)" },
+            DriveMeasurements = new[]
+            {
+                new CleanupDriveMeasurement("C:", 10L * 1024 * 1024 * 1024, 12L * 1024 * 1024 * 1024),
+            },
             Summary = "Deleted 1 of 1 item(s). Space released: 1.5 KB.",
             Items = new[]
             {

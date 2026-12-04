@@ -198,7 +198,11 @@ public sealed partial class DeepCleanupViewModel
                 _logger.Info(restoreNote);
             }
 
-            CleanupReport report = await _executor.ExecuteAsync(plan, dryRun: false, quarantine: UseQuarantine);
+            CleanupReport report = await _executor.ExecuteAsync(
+                plan,
+                dryRun: false,
+                quarantine: UseQuarantine,
+                onItemFinished: OnItemFinished);
             _history.Add(report);
 
             HasResult = true;
@@ -228,6 +232,33 @@ public sealed partial class DeepCleanupViewModel
             IsApplying = false;
             OnPropertyChanged(nameof(CanConfirm));
             OnPropertyChanged(nameof(ConfirmButtonText));
+        }
+    }
+
+    /// <summary>
+    /// §7.3/U8: the executor calls this once per item, so that sheet row can dissolve while the
+    /// rest are still running instead of all rows disappearing at the end.
+    /// </summary>
+    private void OnItemFinished(CleanupItemResult result)
+    {
+        CleanupReviewRowViewModel? row = ReviewRows.FirstOrDefault(candidate => candidate.Item.Number == result.Number);
+
+        if (row is null)
+        {
+            return;
+        }
+
+        void Mark() => row.IsDissolving = true;
+
+        System.Windows.Threading.Dispatcher? dispatcher = System.Windows.Application.Current?.Dispatcher;
+
+        if (dispatcher is null || dispatcher.CheckAccess())
+        {
+            Mark();
+        }
+        else
+        {
+            dispatcher.BeginInvoke(new Action(Mark));
         }
     }
 

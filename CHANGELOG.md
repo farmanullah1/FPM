@@ -23,11 +23,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   unavailable/unverified until an implementation actually verifies them, and per-app startup impact stays
   “Impact not measured”.
 - **Deep cleanup report (V8-08c)**: completed cleanup now leaves a measured report inside the Deep cleanup window instead
-  of only a summary line. The report lists cleaned and skipped rows with outcomes and reasons, the space released,
-  and the executor's re-measured free-space changes for each drive before/after. Markdown and CSV export reuse the
-  existing report exporter and app reports folder; **Undo / quarantine** routes to the existing Advanced Cleanup
-  Center, where quarantine entries keep their restore action. The report remains an exact view of the completed
-  run and does not fabricate a freed total.
+  of only a summary line. The executor reads a drive's free space before and after the run; the report keeps each
+  drive's before/after/delta and uses that re-measured growth as the freed figure, never the scan estimate or the sum
+  of deleted file lengths. Cleaned and skipped rows keep their outcomes and the executor's reasons. Every quarantined
+  entry can be restored from the report through the existing `IQuarantineService`, with a refusal reported per file,
+  and Markdown/CSV export writes the same report to the app reports folder. Sheet rows fade out as their items finish
+  under the shared motion policy. The report remains an exact view of the completed run and does not fabricate a
+  freed total.
 - **Deep cleanup review sheet and Advanced tab (V8-08b)**: the review is now a grouped sheet. Every approved row keeps
   its stable `#`, category, tier, size and the method it will use, and each row can be unticked right there; the plan
   is rebuilt through the same parser the command box uses, so the sheet and a typed command can never approve different

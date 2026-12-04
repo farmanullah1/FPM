@@ -12,5 +12,6 @@ public interface ICleanupExecutor
         CleanupPlan plan,
         bool dryRun,
         bool quarantine = false,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default,
+        Action<CleanupItemResult>? onItemFinished = null);
 }

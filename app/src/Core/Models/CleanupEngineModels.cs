@@ -241,6 +241,16 @@ public sealed class CleanupItemResult
     };
 }
 
+/// <summary>One drive's free space before and after a run, taken from two real measurements.</summary>
+public sealed record CleanupDriveMeasurement(string Drive, long FreeBefore, long FreeAfter)
+{
+    public long Delta => FreeAfter - FreeBefore;
+
+    public string Text =>
+        $"{Drive} {ByteFormatter.Format(FreeBefore)} → {ByteFormatter.Format(FreeAfter)} free " +
+        $"({(Delta >= 0 ? "+" : "-")}{ByteFormatter.Format(Math.Abs(Delta))})";
+}
+
 /// <summary>Measured before/after report.</summary>
 public sealed class CleanupReport
 {
@@ -257,7 +267,15 @@ public sealed class CleanupReport
     public string PlanId { get; init; } = string.Empty;
     public DateTime CompletedUtc { get; init; } = DateTime.UtcNow;
     public IReadOnlyList<string> DriveChanges { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<CleanupDriveMeasurement> DriveMeasurements { get; init; } =
+        Array.Empty<CleanupDriveMeasurement>();
+    public IReadOnlyList<QuarantineEntry> QuarantineEntries { get; init; } = Array.Empty<QuarantineEntry>();
     public required string Summary { get; init; }
+
+    /// <summary>Whatever the two real free-space reads saw grow; never the deleted-file total.</summary>
+    public long MeasuredFreedBytes => DriveMeasurements.Where(change => change.Delta > 0).Sum(change => change.Delta);
+
+    public bool HasMeasuredFreeSpace => DriveMeasurements.Count > 0;
 
     public int DeletedItems => Items.Count(i => i.Outcome is CleanupItemOutcome.Deleted
         or CleanupItemOutcome.PartiallyDeleted

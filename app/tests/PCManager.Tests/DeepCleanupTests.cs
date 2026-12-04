@@ -397,6 +397,214 @@ public sealed class DeepCleanupTests
         Assert.Contains("1 skipped", viewModel.ReportSkippedText);
         Assert.Contains("Browser cache", viewModel.ReportRows[0].Name);
         Assert.True(viewModel.ReportRows[1].IsSkipped);
+        Assert.Contains("Protected path.", viewModel.ReportRows[1].DetailText);
+    }
+
+    [Fact]
+    public async Task The_report_undo_restores_each_quarantined_entry_through_the_service()
+    {
+        QuarantineEntry first = QuarantineEntryFor("first");
+        QuarantineEntry second = QuarantineEntryFor("second");
+        var quarantine = new RecordingQuarantine();
+        var executor = new RecordingExecutor
+        {
+            ResultItems = new[] { QuarantinedResult(100, 2) },
+            QuarantineEntries = new[] { first, second },
+        };
+
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 100)),
+            executor,
+            quarantine: quarantine);
+
+        await viewModel.StartAsync();
+        viewModel.ReviewCommand.Execute(null);
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.True(viewModel.UndoReportCommand.CanExecute(null));
+        Assert.Equal("Undo quarantine (2)", viewModel.UndoReportText);
+
+        viewModel.UndoReportCommand.Execute(null);
+
+        Assert.Equal(new[] { first.Id, second.Id }, quarantine.Restored);
+        Assert.Contains("Restored 2", viewModel.RunStatus);
+        Assert.False(viewModel.UndoReportCommand.CanExecute(null));
+        Assert.Equal("Quarantine restored", viewModel.UndoReportText);
+    }
+
+    [Fact]
+    public async Task The_report_undo_reports_a_refused_restore_and_keeps_the_remaining_entries_available()
+    {
+        QuarantineEntry first = QuarantineEntryFor("first");
+        QuarantineEntry second = QuarantineEntryFor("second");
+        var quarantine = new RecordingQuarantine();
+        quarantine.Refused.Add(second.Id);
+
+        var executor = new RecordingExecutor
+        {
+            ResultItems = new[] { QuarantinedResult(100, 2) },
+            QuarantineEntries = new[] { first, second },
+        };
+
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 100)),
+            executor,
+            quarantine: quarantine);
+
+        await viewModel.StartAsync();
+        viewModel.ReviewCommand.Execute(null);
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+        viewModel.UndoReportCommand.Execute(null);
+
+        Assert.Contains("Restored 1 of 2", viewModel.RunStatus);
+        Assert.Contains("could not be restored", viewModel.RunStatus);
+        Assert.Contains("destination occupied", viewModel.RunStatus);
+        Assert.True(viewModel.UndoReportCommand.CanExecute(null));
+        Assert.Equal("Undo quarantine (2)", viewModel.UndoReportText);
+    }
+
+    [Fact]
+    public async Task The_report_marks_each_sheet_row_dissolving_as_the_executor_finishes_it()
+    {
+        var executor = new RecordingExecutor
+        {
+            ResultItems = new[]
+            {
+                new CleanupItemResult
+                {
+                    Number = 1,
+                    Name = "Row 1",
+                    PathText = "C:\\cache",
+                    BytesDeleted = 100,
+                    FilesDeleted = 1,
+                    Outcome = CleanupItemOutcome.Deleted,
+                    Message = "Removed.",
+                },
+            },
+        };
+
+        DeepCleanupViewModel viewModel = CreateViewModel(
+            Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 100)),
+            executor);
+
+        await viewModel.StartAsync();
+        viewModel.ReviewCommand.Execute(null);
+        await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.Single(executor.Reported);
+        Assert.True(Assert.Single(viewModel.ReviewRows).IsDissolving);
+    }
+
+    [Fact]
+    public async Task Quarantine_undo_restores_the_original_file_through_the_real_quarantine_service()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "fpm-quarantine-" + Guid.NewGuid().ToString("N"));
+        string quarantineRoot = Path.Combine(root, "quarantine");
+        string original = Path.Combine(root, "cache.bin");
+        Directory.CreateDirectory(root);
+        File.WriteAllBytes(original, new byte[8]);
+
+        try
+        {
+            var settings = new DeepCleanupTestsSettings();
+            settings.Current.CleanupCreateRestorePoint = false;
+            settings.Current.CleanupQuarantineByDefault = true;
+
+            var quarantine = new QuarantineService(new TestLogger(), quarantineRoot);
+            var history = new FakeHistory();
+            var executor = new CleanupExecutor(
+                new SafetyGuard(new FakeWhitelist()),
+                new FakeCleanupLog(),
+                new TestLogger(),
+                new FakeRecycleBin(),
+                new FakeElevation(),
+                quarantine,
+                settings);
+
+            CleanupCandidate candidate = Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 8, root);
+            candidate.FileCount = 1;
+
+            DeepCleanupViewModel viewModel = CreateViewModel(
+                Scan(candidate),
+                executor,
+                history: history,
+                settings: settings,
+                quarantine: quarantine);
+
+            await viewModel.StartAsync();
+            viewModel.ReviewCommand.Execute(null);
+            await viewModel.ConfirmCommand.ExecuteAsync(null);
+
+            CleanupReport report = Assert.Single(history.Reports);
+            Assert.Single(report.QuarantineEntries);
+            Assert.False(File.Exists(original));
+            Assert.True(viewModel.UndoReportCommand.CanExecute(null));
+
+            viewModel.UndoReportCommand.Execute(null);
+
+            Assert.True(File.Exists(original));
+            Assert.Empty(quarantine.GetEntries());
+            Assert.Contains("Restored 1", viewModel.RunStatus);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Exporting_the_report_writes_the_measured_report_to_the_reports_folder()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "fpm-report-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+
+        try
+        {
+            var launcher = new FakeLauncher();
+            var exporter = new CleanupReportExporter(new TestLogger(), folder);
+            var executor = new RecordingExecutor
+            {
+                DriveMeasurements = new[] { new CleanupDriveMeasurement("C:", 1_000, 2_536) },
+                ResultItems = new[]
+                {
+                    new CleanupItemResult
+                    {
+                        Number = 1,
+                        Name = "Row 1",
+                        PathText = "C:\\cache",
+                        BytesDeleted = 1_536,
+                        FilesDeleted = 2,
+                        Outcome = CleanupItemOutcome.Deleted,
+                        Message = "Removed.",
+                    },
+                },
+            };
+
+            DeepCleanupViewModel viewModel = CreateViewModel(
+                Scan(Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 1_536)),
+                executor,
+                launcher: launcher,
+                exporter: exporter);
+
+            await viewModel.StartAsync();
+            viewModel.ReviewCommand.Execute(null);
+            await viewModel.ConfirmCommand.ExecuteAsync(null);
+            viewModel.ExportReportMarkdownCommand.Execute(null);
+
+            Assert.Equal("1.5 KB", viewModel.ReportFreedText);
+            Assert.Contains("C:", viewModel.ReportDriveText, StringComparison.Ordinal);
+
+            string path = Assert.Single(Directory.GetFiles(folder, "*.md"));
+            string text = File.ReadAllText(path);
+
+            Assert.Contains("Space released (measured): 1.5 KB", text, StringComparison.Ordinal);
+            Assert.Contains("C:", text, StringComparison.Ordinal);
+            Assert.Contains(folder, launcher.OpenedFolders);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
     }
 
     [Fact]
@@ -499,17 +707,22 @@ public sealed class DeepCleanupTests
         ICleanupExecutor? executor = null,
         FakeHistory? history = null,
         IRestorePointService? restorePoints = null,
-        DeepCleanupTestsSettings? settings = null) =>
+        DeepCleanupTestsSettings? settings = null,
+        IQuarantineService? quarantine = null,
+        ICleanupReportExporter? exporter = null,
+        FakeLauncher? launcher = null) =>
         new(
             new FakeScanner(scan),
             new CleanupCommandParser(),
             executor ?? new RecordingExecutor(),
             history ?? new FakeHistory(),
             new FakeStorage(),
-            new FakeLauncher(),
+            launcher ?? new FakeLauncher(),
             new TestLogger(),
             restorePoints: restorePoints,
-            settings: settings);
+            settings: settings,
+            exporter: exporter,
+            quarantine: quarantine);
 
     private static int CurrentStep(DeepCleanupViewModel viewModel) =>
         viewModel.Steps.ToList().FindIndex(step => step.IsCurrent);
@@ -542,6 +755,55 @@ public sealed class DeepCleanupTests
             Roots = new[] { root ?? Path.Combine(Path.GetTempPath(), ruleId) },
         };
 
+    private static CleanupItemResult QuarantinedResult(long bytes, int files) => new()
+    {
+        Number = 1,
+        Name = "Row 1",
+        PathText = "C:\\cache",
+        BytesQuarantined = bytes,
+        FilesQuarantined = files,
+        Outcome = CleanupItemOutcome.Quarantined,
+        Message = "Moved to quarantine.",
+    };
+
+    private static QuarantineEntry QuarantineEntryFor(string id) => new(
+        id,
+        Path.Combine(Path.GetTempPath(), id + ".bin"),
+        Path.Combine(Path.GetTempPath(), "quarantine", id + ".bin"),
+        new DateTime(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc),
+        string.Empty,
+        100,
+        "windows.temp",
+        "Quarantined by the test.");
+
+    private sealed class RecordingQuarantine : IQuarantineService
+    {
+        public string RootPath => "quarantine";
+
+        public string ManifestPath => "quarantine.json";
+
+        public List<string> Restored { get; } = new();
+
+        public HashSet<string> Refused { get; } = new(StringComparer.Ordinal);
+
+        public IReadOnlyList<QuarantineEntry> GetEntries() => Array.Empty<QuarantineEntry>();
+
+        public IReadOnlyList<QuarantineFileResult> QuarantineFiles(
+            IReadOnlyList<string> filePaths,
+            string ruleId,
+            string reason) => Array.Empty<QuarantineFileResult>();
+
+        public OperationResult Restore(string entryId)
+        {
+            Restored.Add(entryId);
+            return Refused.Contains(entryId)
+                ? OperationResult.Fail("destination occupied")
+                : OperationResult.Ok("restored");
+        }
+
+        public QuarantinePurgeResult Purge(TimeSpan retention, long maximumBytes) => new(0, 0);
+    }
+
     private sealed class FakeScanner : ICleanupScanner
     {
         private readonly CleanupScanResult _result;
@@ -562,16 +824,30 @@ public sealed class DeepCleanupTests
 
         public IReadOnlyList<string> DriveChanges { get; init; } = Array.Empty<string>();
 
+        public IReadOnlyList<CleanupDriveMeasurement> DriveMeasurements { get; init; } =
+            Array.Empty<CleanupDriveMeasurement>();
+
+        public IReadOnlyList<QuarantineEntry> QuarantineEntries { get; init; } = Array.Empty<QuarantineEntry>();
+
         public IReadOnlyList<CleanupItemResult>? ResultItems { get; init; }
+
+        public List<CleanupItemResult> Reported { get; } = new();
 
         public Task<CleanupReport> ExecuteAsync(
             CleanupPlan plan,
             bool dryRun,
             bool quarantine = false,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            Action<CleanupItemResult>? onItemFinished = null)
         {
             Plans.Add(plan);
             Quarantines.Add(quarantine);
+
+            foreach (CleanupItemResult result in ResultItems ?? Array.Empty<CleanupItemResult>())
+            {
+                Reported.Add(result);
+                onItemFinished?.Invoke(result);
+            }
 
             return Task.FromResult(new CleanupReport
             {
@@ -579,6 +855,8 @@ public sealed class DeepCleanupTests
                 EstimatedBytes = plan.TotalBytes,
                 BytesDeleted = plan.TotalBytes,
                 DriveChanges = DriveChanges,
+                DriveMeasurements = DriveMeasurements,
+                QuarantineEntries = QuarantineEntries,
                 Items = ResultItems ?? Array.Empty<CleanupItemResult>(),
                 Summary = Summary ?? $"Cleaned {plan.Items.Count} items, released {plan.TotalText}.",
             });
@@ -716,6 +994,8 @@ public sealed class DeepCleanupTests
 
     private sealed class FakeLauncher : IToolLauncher
     {
+        public List<string> OpenedFolders { get; } = new();
+
         public void Start(string fileName, string? arguments = null)
         {
         }
@@ -724,8 +1004,6 @@ public sealed class DeepCleanupTests
         {
         }
 
-        public void OpenFolder(string path)
-        {
-        }
+        public void OpenFolder(string path) => OpenedFolders.Add(path);
     }
 }

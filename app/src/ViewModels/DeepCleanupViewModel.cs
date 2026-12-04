@@ -27,6 +27,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
     private readonly ICleanupReportExporter? _exporter;
+    private readonly IQuarantineService? _quarantine;
     private readonly StorageViewModel? _storageCenter;
     private readonly IRestorePointService? _restorePoints;
     private readonly ISettingsService? _settings;
@@ -56,7 +57,8 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         StorageViewModel? storageCenter = null,
         IRestorePointService? restorePoints = null,
         ISettingsService? settings = null,
-        ICleanupReportExporter? exporter = null)
+        ICleanupReportExporter? exporter = null,
+        IQuarantineService? quarantine = null)
     {
         _scanner = scanner;
         _parser = parser;
@@ -66,6 +68,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         _launcher = launcher;
         _logger = logger;
         _exporter = exporter;
+        _quarantine = quarantine;
         _storageCenter = storageCenter;
         _restorePoints = restorePoints;
         _settings = settings;
@@ -95,7 +98,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         ExportReportMarkdownCommand = new RelayCommand(ExportReportMarkdown, () => HasReport && _exporter is not null);
         ExportReportCsvCommand = new RelayCommand(ExportReportCsv, () => HasReport && _exporter is not null);
         OpenReportFolderCommand = new RelayCommand(OpenReportFolder, () => _exporter is not null);
-        UndoReportCommand = new RelayCommand(UndoReport, () => HasReport);
+        UndoReportCommand = new RelayCommand(UndoReport, () => CanUndoReport);
         CloseReportCommand = new RelayCommand(CloseReport);
 
         SetStep(0);

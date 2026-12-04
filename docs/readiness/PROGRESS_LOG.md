@@ -1204,20 +1204,21 @@ measure. The p50/p95 budgets and soak test remain owner-runtime and are recorded
 | Gates | clean rebuild, tests, lint, contrast, IconGen | build **0/0**; **579 passed**; lint **357**; contrast OK; **113 icons / 213 geometries** |
 | Not checked | animation smoothness between the sampled frames (a capture cannot record motion), behaviour at non-125 % DPI | not automatable with the still-capture harness |
 
-## 2026-12-03 — V8-08c Deep cleanup report
+## 2026-12-04 — V8-08c cleanup report completed (measured proof)
 
 | Step | Evidence | Result |
 |---|---|---|
-| Report state | `DeepCleanupViewModel.Report.cs` collects the completed `CleanupReport`, released bytes, skipped count and executor `DriveChanges`; per-item rows expose outcome/reason | no UI-calculated or fabricated disk total |
-| Report surface | `DeepCleanupView.xaml` adds a report overlay with cleaned/skipped rows, released/skip cards, before/after drive text and Done/Undo/Markdown/CSV actions | automation names and token-based styles included |
-| Undo route | `UndoReportCommand` opens the existing Cleanup Center in the Deep cleanup window's Advanced tab, which owns quarantine restore and purge actions | no second restore implementation |
-| Export route | report commands reuse `ICleanupReportExporter`; Markdown/CSV remain under the app reports folder | existing exporter tests remain green |
-| Focused test | `DeepCleanupTests.The_report_shows_remeasured_drive_space_skips_and_report_rows` | re-measured drive text, skipped count, report rows and skipped outcome pass |
-| Build/tests/gates | solution build, full test project, XAML lint, contrast and IconGen | 0 warnings / 0 errors; **639 passed, 0 failed**; lint **351**; contrast OK; **113 / 213** icons |
-| Not checked | live report after a destructive cleanup/confirm, report row dissolve animation, 360/460/640/1280 and Light/Dark report captures | no live destructive run was performed; owner-runtime capture and keyboard traversal remain open |
+| Measured free space | `CleanupExecutor` now reads an injectable `IFreeSpaceProbe` before and after the run; `CleanupReport.DriveMeasurements` keeps each drive's before/after/delta and `MeasuredFreedBytes` sums only positive growth | `CleanupReportMeasurementTests` drives the **real** executor over temp files with a deterministic two-read probe: 12,000 B measured free-space growth while only 16 B of files were deleted; a second test proves a free-space drop reports 0 freed instead of the deleted-file total |
+| Report rows and reasons | `CleanupReportRowViewModel` shows outcome plus the executor's per-item message; the report test asserts the protected row's reason | skipped reasons visible, no UI-invented figures |
+| Quarantine Undo | `CleanupReport.QuarantineEntries` collects the entries the real quarantine batch wrote; `UndoReportCommand` calls `IQuarantineService.Restore` for each and reports restored/failed counts | success and refusal tests; a real `QuarantineService` round-trip moves a temp file out and Undo restores it, leaving the manifest empty |
+| Row dissolve | the executor calls `onItemFinished` after each item; `DeepCleanupViewModel` marks that `CleanupReviewRowViewModel.IsDissolving`; the new `Motion.Dissolve` attached property fades the row through the shared motion policy | progress test proves the sheet row is marked as its item finishes; the visual fade itself was not captured |
+| Export | the report commands write the same `CleanupReport` through `ICleanupReportExporter`; Markdown now separates measured freed space from file totals and uses structured drive measurements | `Exporting_the_report...` asserts the real `.md` file, measured line and reports folder |
+| Build/tests/gates | solution build, full test project, XAML lint, contrast and IconGen | build **0 warnings / 0 errors** (offline audit warning NU1900 suppressed with `-p:NoWarn=NU1900`); **658 passed, 0 failed**; lint **321** literals / 11 files (baseline 351); contrast OK in both themes; **113 / 213** icons |
+| Not checked | visual dissolve smoothness, a live destructive Confirm/report capture, 360/460/640/1280 and Light/Dark report captures | still-capture harness cannot record motion; no live destructive run was performed and this remains recorded open |
 
-**V8-08c acceptance:** implemented and unit-tested. Live destructive confirmation and the visual/report
-matrix remain explicitly unverified; V8-09 is next. not automatable with the still-capture harness |
+**V8-08c acceptance:** every behavior the §19 card names now exists, and the re-measurement evidence
+is a real executor test rather than a fake string. `AGENT_STATE.md` stays git-ignored and untracked,
+as it has for every card; the committed records state that. V8-10c is next.
 
 ## 2026-12-03 — V8-09 Startup page
 

@@ -262,6 +262,7 @@ public sealed class CleanupReviewRowViewModel : ObservableObject
 {
     private readonly Action<CleanupReviewRowViewModel> _changed;
     private bool _isSelected = true;
+    private bool _isDissolving;
     private string _methodText;
 
     public CleanupReviewRowViewModel(
@@ -292,6 +293,13 @@ public sealed class CleanupReviewRowViewModel : ObservableObject
     };
 
     public string MethodText => _methodText;
+
+    /// <summary>Set once the executor reports this row finished; the row then fades out (U8).</summary>
+    public bool IsDissolving
+    {
+        get => _isDissolving;
+        set => SetProperty(ref _isDissolving, value);
+    }
 
     public bool IsSelected
     {

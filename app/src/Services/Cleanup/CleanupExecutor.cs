@@ -23,6 +23,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
     private readonly IElevationService _elevation;
     private readonly IQuarantineService _quarantine;
     private readonly ISettingsService _settings;
+    private readonly IFreeSpaceProbe _freeSpace;
 
     public CleanupExecutor(
         ISafetyGuard guard,
@@ -31,7 +32,8 @@ public sealed class CleanupExecutor : ICleanupExecutor
         IRecycleBinService recycleBin,
         IElevationService elevation,
         IQuarantineService quarantine,
-        ISettingsService settings)
+        ISettingsService settings,
+        IFreeSpaceProbe? freeSpace = null)
     {
         _guard = guard;
         _log = log;
@@ -40,19 +42,22 @@ public sealed class CleanupExecutor : ICleanupExecutor
         _elevation = elevation;
         _quarantine = quarantine;
         _settings = settings;
+        _freeSpace = freeSpace ?? new DriveFreeSpaceProbe();
     }
 
     public Task<CleanupReport> ExecuteAsync(
         CleanupPlan plan,
         bool dryRun,
         bool quarantine = false,
-        CancellationToken cancellationToken = default)
-        => Task.Run(() => Execute(plan, dryRun, quarantine, cancellationToken), cancellationToken);
+        CancellationToken cancellationToken = default,
+        Action<CleanupItemResult>? onItemFinished = null)
+        => Task.Run(() => Execute(plan, dryRun, quarantine, onItemFinished, cancellationToken), cancellationToken);
 
     private CleanupReport Execute(
         CleanupPlan plan,
         bool dryRun,
         bool quarantine,
+        Action<CleanupItemResult>? onItemFinished,
         CancellationToken cancellationToken)
     {
         if (DateTime.UtcNow > plan.ExpiresUtc)
@@ -83,11 +88,14 @@ public sealed class CleanupExecutor : ICleanupExecutor
             $"{plan.Items.Count} item(s)\t{ByteFormatter.Format(plan.TotalBytes)}");
 
         var results = new List<CleanupItemResult>();
+        var quarantinedEntries = new List<QuarantineEntry>();
 
         foreach (CleanupPlanItem item in plan.Items)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            results.Add(ExecuteItem(item, dryRun, quarantine, cancellationToken));
+            CleanupItemResult result = ExecuteItem(item, dryRun, quarantine, quarantinedEntries, cancellationToken);
+            results.Add(result);
+            onItemFinished?.Invoke(result);
         }
 
         stopwatch.Stop();
@@ -106,6 +114,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
 
         Dictionary<string, long> freeAfter = CaptureFreeSpace(plan.Items);
         var driveChanges = new List<string>();
+        var driveMeasurements = new List<CleanupDriveMeasurement>();
 
         foreach ((string drive, long before) in freeBefore)
         {
@@ -114,9 +123,9 @@ public sealed class CleanupExecutor : ICleanupExecutor
                 continue;
             }
 
-            long delta = after - before;
-            driveChanges.Add($"{drive} {ByteFormatter.Format(before)} → {ByteFormatter.Format(after)} free " +
-                             $"({(delta >= 0 ? "+" : "-")}{ByteFormatter.Format(Math.Abs(delta))})");
+            var measurement = new CleanupDriveMeasurement(drive, before, after);
+            driveMeasurements.Add(measurement);
+            driveChanges.Add(measurement.Text);
         }
 
         long bytesDeleted = results.Sum(result => result.BytesDeleted);
@@ -191,6 +200,8 @@ public sealed class CleanupExecutor : ICleanupExecutor
             PlanId = plan.PlanId,
             CompletedUtc = DateTime.UtcNow,
             DriveChanges = driveChanges,
+            DriveMeasurements = driveMeasurements,
+            QuarantineEntries = quarantinedEntries,
             Summary = summary
         };
     }
@@ -199,6 +210,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
         CleanupPlanItem item,
         bool dryRun,
         bool quarantine,
+        List<QuarantineEntry> quarantinedEntries,
         CancellationToken cancellationToken)
     {
         if (!dryRun && ExplainStaleness(item, cancellationToken) is { } changed)
@@ -359,6 +371,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
             {
                 if (result.Entry is not null)
                 {
+                    quarantinedEntries.Add(result.Entry);
                     quarantinedBytes += result.Entry.Bytes;
                     quarantinedFiles++;
                     continue;
@@ -689,7 +702,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
         }
     }
 
-    private static Dictionary<string, long> CaptureFreeSpace(IEnumerable<CleanupPlanItem> items)
+    private Dictionary<string, long> CaptureFreeSpace(IEnumerable<CleanupPlanItem> items)
     {
         var result = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 
@@ -702,18 +715,11 @@ public sealed class CleanupExecutor : ICleanupExecutor
                 continue;
             }
 
-            try
-            {
-                var info = new DriveInfo(drive);
+            long? free = _freeSpace.GetAvailableFreeSpace(drive);
 
-                if (info.IsReady)
-                {
-                    result[drive] = info.AvailableFreeSpace;
-                }
-            }
-            catch
+            if (free is long value)
             {
-                // A disconnected drive is simply not reported.
+                result[drive] = value;
             }
         }
 
