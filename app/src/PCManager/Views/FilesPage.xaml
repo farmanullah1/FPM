@@ -117,6 +117,11 @@
                                   SelectedValuePath="Value" DisplayMemberPath="Label"
                                   MinWidth="130" AutomationProperties.Name="Large file type filter"
                                   Margin="{StaticResource Thickness.1}" />
+                        <ComboBox ItemsSource="{Binding LargeSortOptions}"
+                                  SelectedValue="{Binding SelectedLargeSort, Mode=TwoWay}"
+                                  SelectedValuePath="Value" DisplayMemberPath="Label"
+                                  MinWidth="130" AutomationProperties.Name="Large file sort"
+                                  Margin="{StaticResource Thickness.1}" />
                     </WrapPanel>
                     <TextBlock Text="{Binding LargeFilesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
 
@@ -139,7 +144,8 @@
                                                   AutomationProperties.Name="{Binding AutomationName}" />
                                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.1}">
                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding Path}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
                                         </StackPanel>
                                         <Border Grid.Column="2" Style="{StaticResource Chip}" Margin="{StaticResource Thickness.1}" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding CategoryText}" Style="{StaticResource CaptionText}" />
@@ -208,7 +214,7 @@
                                             <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding KeepText}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding KeepPath}" />
                                         </StackPanel>
-                                        <TextBlock Grid.Column="3" Text="{Binding CountText}" Style="{StaticResource CaptionText}"
+                                        <TextBlock Grid.Column="3" Text="{Binding GroupTotalText}" Style="{StaticResource CaptionText}"
                                                    VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
                                         <TextBlock Grid.Column="4" Text="{Binding WasteText}" FontWeight="SemiBold"
                                                    VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />

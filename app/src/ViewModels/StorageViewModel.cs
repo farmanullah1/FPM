@@ -527,8 +527,21 @@ public sealed partial class StorageViewModel : ViewModelBase
     {
         if (_filesPage is not null && _navigation is not null)
         {
+            if (!string.IsNullOrWhiteSpace(SelectedDrive?.Name))
+            {
+                _filesPage.ScanPath = SelectedDrive.Name;
+            }
+
             _filesPage.OpenTab(tab);
             _navigation.Navigate(PageKeys.Files);
+
+            // The Storage page's rows promise a scan; open the shared page on that tab and start
+            // the read-only scan with the drive that was selected here.
+            if (!_filesPage.IsBusy)
+            {
+                _ = _filesPage.ScanActiveTabAsync();
+            }
+
             return;
         }
 

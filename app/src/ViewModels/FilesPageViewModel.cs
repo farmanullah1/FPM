@@ -33,6 +33,7 @@ public sealed partial class FilesPageViewModel : ViewModelBase
     [ObservableProperty] private string _scanPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     [ObservableProperty] private long _largeFileThresholdBytes = 100L * 1024 * 1024;
     [ObservableProperty] private LargeFileCategory _selectedLargeCategory = LargeFileCategory.All;
+    [ObservableProperty] private LargeFileSort _selectedLargeSort = LargeFileSort.Size;
     [ObservableProperty] private DownloadsFilter _selectedDownloadsFilter = DownloadsFilter.All;
     [ObservableProperty] private DuplicateKeepRule _selectedKeepRule = DuplicateKeepRule.Oldest;
     [ObservableProperty] private string _preferredKeepFolder = string.Empty;
@@ -108,6 +109,14 @@ public sealed partial class FilesPageViewModel : ViewModelBase
         new("Extracted archives", DownloadsFilter.ExtractedArchives)
     ];
 
+    public IReadOnlyList<FilesChipOption<LargeFileSort>> LargeSortOptions { get; } =
+    [
+        new("Largest first", LargeFileSort.Size),
+        new("Name", LargeFileSort.Name),
+        new("Newest first", LargeFileSort.Modified),
+        new("Location", LargeFileSort.Location)
+    ];
+
     public IReadOnlyList<FilesChipOption<DuplicateKeepRule>> KeepRuleOptions { get; } =
     [
         new("Keep oldest", DuplicateKeepRule.Oldest),
@@ -163,6 +172,8 @@ public sealed partial class FilesPageViewModel : ViewModelBase
     }
 
     partial void OnSelectedLargeCategoryChanged(LargeFileCategory value) => ApplyLargeFilesFilter();
+
+    partial void OnSelectedLargeSortChanged(LargeFileSort value) => ApplyLargeFilesFilter();
 
     partial void OnSelectedDownloadsFilterChanged(DownloadsFilter value) => ApplyDownloadsFilter();
 

@@ -22,6 +22,15 @@ public enum LargeFileCategory
     Other
 }
 
+/// <summary>Ordering choices for the large-file list (ST-04).</summary>
+public enum LargeFileSort
+{
+    Size,
+    Name,
+    Modified,
+    Location
+}
+
 /// <summary>Age and type filter chips for Downloads (ST-06).</summary>
 public enum DownloadsFilter
 {

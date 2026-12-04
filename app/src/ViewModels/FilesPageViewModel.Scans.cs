@@ -8,6 +8,11 @@ public sealed partial class FilesPageViewModel
 {
     public async Task ScanActiveTabAsync()
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         switch (SelectedTab)
         {
             case FilesTab.Downloads:
@@ -50,8 +55,8 @@ public sealed partial class FilesPageViewModel
                         bool extracted = FilesClassifier.HasExtractedSibling(file, Directory.Exists);
                         LargeFileCategory cat = FilesClassifier.ClassifyLargeFile(file);
                         string detail = extracted
-                            ? $"Modified {info.LastWriteTime:yyyy-MM-dd} · Extracted folder exists (suggestion)"
-                            : $"Modified {info.LastWriteTime:yyyy-MM-dd}";
+                            ? $"Modified {info.LastWriteTime:yyyy-MM-dd HH:mm} · Extracted folder exists (suggestion)"
+                            : $"Modified {info.LastWriteTime:yyyy-MM-dd HH:mm}";
                         items.Add(new SelectableFileItem(
                             info.Name,
                             info.FullName,
@@ -67,7 +72,10 @@ public sealed partial class FilesPageViewModel
                     catch (UnauthorizedAccessException) { }
                 }
 
-                return items.OrderByDescending(i => i.SizeBytes).ToList();
+                return items
+                    .OrderByDescending(i => i.LastWriteUtc)
+                    .ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
             }).ConfigureAwait(true);
 
             _allDownloads.Clear();
@@ -121,13 +129,14 @@ public sealed partial class FilesPageViewModel
             {
                 LargeFileCategory cat = FilesClassifier.ClassifyLargeFile(f.Path);
                 string name = Path.GetFileName(f.Path);
+                string location = Path.GetDirectoryName(f.Path) ?? f.Path;
                 _allLargeFiles.Add(new SelectableFileItem(
                     string.IsNullOrEmpty(name) ? f.Path : name,
                     f.Path,
                     f.Bytes,
-                    DateTime.UtcNow,
+                    f.Modified.ToUniversalTime(),
                     cat,
-                    f.Path,
+                    $"{location} · modified {f.ModifiedText}",
                     FilesClassifier.IsInstaller(f.Path),
                     false,
                     UpdateSelectionSummary));
@@ -216,12 +225,12 @@ public sealed partial class FilesPageViewModel
     private void ApplyLargeFilesFilter()
     {
         VisibleLargeFiles.Clear();
-        foreach (SelectableFileItem item in _allLargeFiles)
+        IEnumerable<SelectableFileItem> matching = _allLargeFiles.Where(item =>
+            SelectedLargeCategory == LargeFileCategory.All || item.Category == SelectedLargeCategory);
+
+        foreach (SelectableFileItem item in FilesPageOrdering.SortLargeFiles(matching, SelectedLargeSort))
         {
-            if (SelectedLargeCategory == LargeFileCategory.All || item.Category == SelectedLargeCategory)
-            {
-                VisibleLargeFiles.Add(item);
-            }
+            VisibleLargeFiles.Add(item);
         }
 
         UpdateSelectionSummary();
@@ -278,6 +287,7 @@ public sealed partial class FilesPageViewModel
         IsBusy = true;
         int moved = 0;
         int skipped = 0;
+        long movedBytes = 0;
 
         try
         {
@@ -290,6 +300,7 @@ public sealed partial class FilesPageViewModel
                         .MoveExtrasToRecycleBinAsync(groupVm.Group, groupVm.KeepPath)
                         .ConfigureAwait(true);
                     moved += result.MovedFiles;
+                    movedBytes += result.MovedBytes;
                     skipped += result.SkippedFiles;
                     if (result.MovedFiles > 0)
                     {
@@ -317,6 +328,7 @@ public sealed partial class FilesPageViewModel
                     if (res.Success)
                     {
                         moved++;
+                        movedBytes += item.SizeBytes;
                         list.Remove(item);
                     }
                     else
@@ -332,8 +344,9 @@ public sealed partial class FilesPageViewModel
 
             IsReviewOpen = false;
             StatusMessage = skipped == 0
-                ? $"Moved {moved} item(s) to the Recycle Bin."
-                : $"Moved {moved} item(s) to the Recycle Bin; {skipped} skipped.";
+                ? $"Moved {moved} item(s) ({ByteFormatter.Format(movedBytes)}) to the Recycle Bin."
+                : $"Moved {moved} item(s) ({ByteFormatter.Format(movedBytes)}) to the Recycle Bin; {skipped} skipped.";
+            _logger.Info($"Files page Recycle: moved {moved} item(s) / {movedBytes} bytes; skipped {skipped}.");
             UpdateSelectionSummary();
         }
         catch (Exception ex)

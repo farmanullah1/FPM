@@ -103,6 +103,30 @@ public sealed class DuplicateRemovalServiceTests
         Assert.Contains(result.Messages, message => message.Contains("locked"));
     }
 
+    [Fact]
+    public async Task A_group_with_one_copy_refuses_to_recycle_the_last_file()
+    {
+        using var workspace = new Workspace();
+        string onlyCopy = workspace.CreateFile("only.txt", "same content");
+        var recycler = new FakeRecycler();
+        var service = workspace.CreateService(recycler);
+        var group = new DuplicateGroup
+        {
+            FileSize = new FileInfo(onlyCopy).Length,
+            Paths = [onlyCopy],
+            KeepPath = onlyCopy
+        };
+
+        DuplicateRemovalResult result =
+            await service.MoveExtrasToRecycleBinAsync(group, onlyCopy);
+
+        Assert.Equal(0, result.MovedFiles);
+        Assert.Equal(0, result.SkippedFiles);
+        Assert.Empty(recycler.Recycled);
+        Assert.True(File.Exists(onlyCopy));
+        Assert.Contains(result.Messages, message => message.Contains("nothing else"));
+    }
+
     private sealed class FakeRecycler : IFileRecycler
     {
         public List<string> Recycled { get; } = new();

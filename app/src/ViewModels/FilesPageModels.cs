@@ -45,9 +45,28 @@ public sealed partial class SelectableFileItem : ObservableObject
     public LargeFileCategory Category { get; }
     public string CategoryText { get; }
     public string DetailText { get; }
+    public string ModifiedText => LastWriteUtc == default
+        ? "Date unavailable"
+        : LastWriteUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+
+    public string LocationText
+    {
+        get
+        {
+            try
+            {
+                return System.IO.Path.GetDirectoryName(Path) ?? Path;
+            }
+            catch
+            {
+                return Path;
+            }
+        }
+    }
+
     public bool IsInstaller { get; }
     public bool IsExtractedArchiveSuggestion { get; }
-    public string AutomationName => $"{Name}, {SizeText}";
+    public string AutomationName => $"{Name}, {SizeText}, {ModifiedText}";
 
     partial void OnIsSelectedChanged(bool value) => _selectionChanged();
 }
@@ -78,6 +97,7 @@ public sealed partial class DuplicateGroupItemViewModel : ObservableObject
     public DuplicateGroup Group { get; }
     public string DisplayName => Group.DisplayName;
     public string CountText => Group.CountText;
+    public string GroupTotalText => $"{Group.CountText} · {Group.SizeText} each";
     public string WasteText => Group.WasteText;
     public long WasteBytes => Group.WasteBytes;
     public int ExtraCount => Math.Max(0, Group.Paths.Count - 1);
@@ -101,4 +121,35 @@ public sealed class FilesChipOption<T>(string label, T value)
     public string Label { get; } = label;
     public T Value { get; } = value;
     public override string ToString() => Label;
+}
+
+/// <summary>
+/// Testable ordering for the Files page. The page and its tests call the same rules, so the
+/// selected sort cannot disagree with the list that was scanned from disk.
+/// </summary>
+public static class FilesPageOrdering
+{
+    public static IReadOnlyList<SelectableFileItem> SortLargeFiles(
+        IEnumerable<SelectableFileItem> items,
+        LargeFileSort sort) => sort switch
+    {
+        LargeFileSort.Name => items
+            .OrderBy(item => item.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(item => item.Path, StringComparer.OrdinalIgnoreCase)
+            .ToList(),
+        LargeFileSort.Modified => items
+            .OrderByDescending(item => item.LastWriteUtc)
+            .ThenBy(item => item.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList(),
+        LargeFileSort.Location => items
+            .OrderBy(item => item.LocationText, StringComparer.OrdinalIgnoreCase)
+            .ThenByDescending(item => item.SizeBytes)
+            .ThenBy(item => item.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList(),
+        _ => items
+            .OrderByDescending(item => item.SizeBytes)
+            .ThenBy(item => item.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(item => item.Path, StringComparer.OrdinalIgnoreCase)
+            .ToList()
+    };
 }
