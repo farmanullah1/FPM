@@ -1300,5 +1300,5 @@ git-ignored/local, as in every card; the committed records carry the evidence. C
 **V8-11 acceptance:** AP-01…AP-04 are implemented on the real registry, Store, startup, signature,
 icon and winget paths; the 9 new tests exercise the production parser/order/signature logic and the
 confirmation gate, and every gate is green. `AGENT_STATE.md` remains git-ignored/local, as in every
-card; the committed records carry the evidence. Code commit `758e4bd`. The usage-tracker dependency
+card; the committed records carry the evidence. Code commits `758e4bd` and `1271df1` (registry icon-index normalization before signature inspection). The usage-tracker dependency
 (last used / Rarely used) is explicitly open for V8-21c, not simulated.

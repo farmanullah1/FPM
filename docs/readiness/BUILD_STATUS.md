@@ -14,7 +14,7 @@ Owner: Agent. Build/test gates re-verified 2026-12-04 (V8-11); runtime sections 
 
 ## Apps v2 (V8-11, measured 2026-12-04)
 
-Code commit `758e4bd`.
+Code commits `758e4bd` and `1271df1` (registry icon-index normalization before signature inspection).
 
 The Apps page is a six-row hub over the live running count and the dedicated Deep uninstall,
 Microsoft Store, Startup and App updates routes. Deep uninstall reads the real Uninstall registry and
