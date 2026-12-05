@@ -181,6 +181,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFocusTimerService, PCManager.Services.Toolbox.FocusTimerService>();
         services.AddSingleton<IProtectionService, ProtectionService>();
         services.AddSingleton<ITroubleshootService, PCManager.Services.Troubleshoot.TroubleshootService>();
+        services.AddSingleton<IUndoTimelineService, PCManager.Services.Restore.UndoTimelineService>();
 
         return services;
     }

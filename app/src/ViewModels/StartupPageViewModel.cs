@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Restore;
 
 namespace PCManager.ViewModels;
 
@@ -13,8 +14,10 @@ public sealed partial class StartupPageViewModel : ViewModelBase
     private readonly ISettingsService _settings;
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
+    private readonly IStartupChangeJournal? _journal;
     private IReadOnlyList<StartupAppViewModel> _all = Array.Empty<StartupAppViewModel>();
     private StartupAppViewModel? _undoApp;
+    private string? _undoRecordId;
     private bool _undoEnabled;
 
     public StartupPageViewModel(
@@ -22,12 +25,14 @@ public sealed partial class StartupPageViewModel : ViewModelBase
         ISettingsService settings,
         IToolLauncher launcher,
         IAppLogger logger,
-        BootTimeViewModel bootTime)
+        BootTimeViewModel bootTime,
+        IStartupChangeJournal? journal = null)
     {
         _processes = processes;
         _settings = settings;
         _launcher = launcher;
         _logger = logger;
+        _journal = journal;
         BootTime = bootTime;
 
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
@@ -169,6 +174,7 @@ public sealed partial class StartupPageViewModel : ViewModelBase
     {
         _undoApp = _all.FirstOrDefault(row => row.Model.Id == app.Id);
         _undoEnabled = previousEnabled;
+        _undoRecordId = _journal?.Record(app.Id, app.Name, previousEnabled, app.IsEnabled).Id;
         ReportToggle($"{app.Name} will {(app.IsEnabled ? "start" : "not start")} with Windows.");
     }
 
@@ -185,10 +191,15 @@ public sealed partial class StartupPageViewModel : ViewModelBase
         {
             app.IsEnabled = _undoEnabled;
             _undoApp.IsEnabled = _undoEnabled;
+            if (_undoRecordId is not null)
+            {
+                _journal?.MarkUndone(_undoRecordId);
+            }
         }
 
         StatusMessage = result.Success ? $"Undid the change to {app.Name}." : result.Message;
         _undoApp = null;
+        _undoRecordId = null;
         HasUndo = false;
         UndoText = string.Empty;
         UndoCommand.NotifyCanExecuteChanged();

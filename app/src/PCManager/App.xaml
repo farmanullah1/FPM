@@ -42,6 +42,9 @@
             <DataTemplate DataType="{x:Type vm:TroubleshootViewModel}">
                 <views:TroubleshootView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:RestoreViewModel}">
+                <views:RestoreView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:ToolboxViewModel}">
                 <views:ToolboxView />
             </DataTemplate>

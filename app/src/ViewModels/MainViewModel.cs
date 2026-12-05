@@ -29,6 +29,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly DeepUninstallViewModel _deepUninstall;
     private readonly AppUpdatesViewModel _appUpdates;
     private readonly TroubleshootViewModel _troubleshoot;
+    private readonly RestoreViewModel _restore;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -46,6 +47,7 @@ public sealed partial class MainViewModel : ObservableObject
         DeepUninstallViewModel deepUninstall,
         AppUpdatesViewModel appUpdates,
         TroubleshootViewModel troubleshoot,
+        RestoreViewModel restore,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -64,6 +66,7 @@ public sealed partial class MainViewModel : ObservableObject
         _deepUninstall = deepUninstall;
         _appUpdates = appUpdates;
         _troubleshoot = troubleshoot;
+        _restore = restore;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -82,6 +85,7 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Startup, "Startup", "Apps that start with Windows", "StartupApps", startup),
             new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
             new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
+            new(PageKeys.Restore, "Restore", "Defaults, undo and recovery", "Restore", restore),
             new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
             new(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat)
         };
@@ -259,6 +263,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Startup", "Navigation", string.Empty, () => SelectPage(PageKeys.Startup)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Files", "Navigation", string.Empty, () => SelectPage(PageKeys.Files)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to App updates", "Navigation", string.Empty, () => SelectPage(PageKeys.AppUpdates)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Restore", "Navigation", string.Empty, () => SelectPage(PageKeys.Restore)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
