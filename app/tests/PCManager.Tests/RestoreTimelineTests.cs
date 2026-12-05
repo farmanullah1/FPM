@@ -49,7 +49,7 @@ public sealed class RestoreTimelineTests
             quarantine,
             new TestLogger());
 
-        OperationResult result = await Task.FromResult(service.Undo("quarantine:q1"));
+        OperationResult result = await service.UndoAsync("quarantine:q1");
 
         Assert.True(result.Success);
         Assert.Equal("q1", quarantine.LastRestoredId);
@@ -74,6 +74,48 @@ public sealed class RestoreTimelineTests
 
         Assert.False(entry.UndoAvailable);
         Assert.Contains("not reversible", entry.Reason, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Active_hosts_block_has_a_real_remove_action()
+    {
+        var hosts = new FakeHosts();
+        var service = new UndoTimelineService(
+            new FakeHistory(),
+            new FakeQuarantine(),
+            new TestLogger(),
+            hosts: hosts);
+
+        UndoEntry entry = Assert.Single(service.Load(), row => row.Type == "Hosts");
+
+        Assert.True(entry.CanAct);
+        OperationResult result = await service.UndoAsync(entry.Id);
+        Assert.True(result.Success);
+        Assert.True(hosts.Removed);
+    }
+
+    [Fact]
+    public async Task Startup_journal_entry_restores_the_previous_enabled_state()
+    {
+        var app = new StartupApp { Id = "run:HKCU:OneDrive", Name = "OneDrive", IsEnabled = false };
+        var startup = new FakeStartup(app);
+        var journal = new FakeJournal(new StartupChangeRecord(
+            "r1", app.Id, app.Name, true, false, DateTime.UtcNow, false));
+        var service = new UndoTimelineService(
+            new FakeHistory(),
+            new FakeQuarantine(),
+            new TestLogger(),
+            startup: startup,
+            startupJournal: journal);
+
+        UndoEntry entry = Assert.Single(service.Load(), row => row.Type == "Startup");
+        Assert.True(entry.CanAct);
+
+        OperationResult result = await service.UndoAsync(entry.Id);
+
+        Assert.True(result.Success);
+        Assert.True(startup.LastEnabled);
+        Assert.Equal("r1", journal.LastUndoneId);
     }
 
     private sealed class FakeHistory : ICleanupHistoryService
@@ -103,5 +145,46 @@ public sealed class RestoreTimelineTests
             return OperationResult.Ok("Restored");
         }
         public QuarantinePurgeResult Purge(TimeSpan retention, long maximumBytes) => new(0, 0);
+    }
+
+    private sealed class FakeHosts : IHostsBlockService
+    {
+        public bool Removed { get; private set; }
+        public HostsBlockState GetState() => new(2, "2 FPM entries");
+        public Task<OperationResult> ApplyAsync(string domainsText, CancellationToken cancellationToken = default) =>
+            Task.FromResult(OperationResult.Ok("Applied"));
+        public Task<OperationResult> RemoveAsync(CancellationToken cancellationToken = default)
+        {
+            Removed = true;
+            return Task.FromResult(OperationResult.Ok("Removed"));
+        }
+    }
+
+    private sealed class FakeStartup : IStartupManager
+    {
+        private readonly StartupApp _app;
+
+        public FakeStartup(StartupApp app) => _app = app;
+
+        public bool LastEnabled { get; private set; }
+        public IReadOnlyList<StartupApp> GetStartupApps() => new[] { _app };
+        public OperationResult SetEnabled(StartupApp app, bool enabled)
+        {
+            LastEnabled = enabled;
+            return OperationResult.Ok("Changed");
+        }
+    }
+
+    private sealed class FakeJournal : IStartupChangeJournal
+    {
+        private readonly StartupChangeRecord _record;
+
+        public FakeJournal(StartupChangeRecord record) => _record = record;
+
+        public string? LastUndoneId { get; private set; }
+        public IReadOnlyList<StartupChangeRecord> Load(int maximum = 20) => new[] { _record };
+        public StartupChangeRecord Record(string appId, string appName, bool enabledBefore, bool enabledAfter) =>
+            _record;
+        public void MarkUndone(string recordId) => LastUndoneId = recordId;
     }
 }

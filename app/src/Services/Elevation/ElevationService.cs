@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Pipes;
+using System.Management;
 using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
@@ -300,4 +301,34 @@ public sealed class RestorePointService : IRestorePointService
 
     public Task<ElevationOutcome> CreateAsync(CancellationToken cancellationToken = default)
         => _elevation.RunAsync(HelperCommand.CreateRestorePoint, cancellationToken: cancellationToken);
+
+    public Task<IReadOnlyList<RestorePointInfo>> ListAsync(CancellationToken cancellationToken = default)
+    {
+        return Task.Run<IReadOnlyList<RestorePointInfo>>(() =>
+        {
+            var points = new List<RestorePointInfo>();
+            using var searcher = new ManagementObjectSearcher(
+                "root/default",
+                "SELECT SequenceNumber, Description, CreationTime FROM SystemRestore");
+
+            foreach (ManagementBaseObject item in searcher.Get())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                using (item)
+                {
+                    uint sequence = Convert.ToUInt32(item["SequenceNumber"] ?? 0);
+                    string description = item["Description"] as string ?? "Restore point";
+                    string creation = item["CreationTime"] as string ?? string.Empty;
+                    DateTime created = string.IsNullOrWhiteSpace(creation)
+                        ? DateTime.MinValue
+                        : ManagementDateTimeConverter.ToDateTime(creation);
+                    points.Add(new RestorePointInfo(sequence, description, created));
+                }
+            }
+
+            return points
+                .OrderByDescending(point => point.CreatedLocal)
+                .ToList();
+        }, cancellationToken);
+    }
 }

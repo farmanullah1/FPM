@@ -1,4 +1,3 @@
-using Microsoft.Win32;
 using PCManager.Core.Models;
 using PCManager.Core.Restore;
 using PCManager.Services.Abstractions;
@@ -11,7 +10,7 @@ namespace PCManager.Services.Restore;
 /// file-association changes, so those rows route to the supported settings page instead of writing
 /// a UserChoice hash that Windows would reject.
 /// </summary>
-public sealed class DefaultSettingsDriftService : IDefaultSettingsDriftService
+public sealed partial class DefaultSettingsDriftService : IDefaultSettingsDriftService
 {
     private const string HttpChoice =
         @"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice";
@@ -102,7 +101,16 @@ public sealed class DefaultSettingsDriftService : IDefaultSettingsDriftService
             string.Empty,
             "Restore proxy"));
 
-        if (TryReadStartupIds(out IReadOnlyList<string> startupIds, out string startupError))
+        if (!baseline.StartupInitialized)
+        {
+            rows.Add(DefaultSettingDrift.Unavailable(
+                "startup",
+                "Startup entries",
+                "Entries added after the accepted baseline.",
+                "The startup baseline was not captured; open Startup once or use Keep current.",
+                "Open Startup"));
+        }
+        else if (TryReadStartupIds(out IReadOnlyList<string> startupIds, out string startupError))
         {
             var newIds = startupIds
                 .Where(id => !baseline.StartupIds.Contains(id, StringComparer.Ordinal))
@@ -153,12 +161,36 @@ public sealed class DefaultSettingsDriftService : IDefaultSettingsDriftService
                 "Open Protection"));
         }
 
-        rows.Add(DefaultSettingDrift.Unavailable(
-            "explorer",
-            "Explorer and taskbar",
-            "Changes FPM made through the Debloat journal.",
-            "No Explorer/taskbar change is recorded in the FPM debloat journal.",
-            "Open Debloat"));
+        IReadOnlyList<DebloatJournalEntry> explorerChanges = ReadExplorerChanges();
+        if (explorerChanges.Count == 0)
+        {
+            rows.Add(DefaultSettingDrift.Unavailable(
+                "explorer",
+                "Explorer and taskbar",
+                "Changes FPM made through the Debloat journal.",
+                "No Explorer/taskbar change is recorded in the FPM debloat journal.",
+                "Open Debloat"));
+        }
+        else
+        {
+            string[] currentIds = explorerChanges
+                .Select(entry => entry.TweakId)
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+            string[] newIds = currentIds
+                .Where(id => !baseline.ExplorerTweakIds.Contains(id, StringComparer.Ordinal))
+                .ToArray();
+            rows.Add(new DefaultSettingDrift(
+                "explorer",
+                "Explorer and taskbar",
+                "Changes FPM made through the Debloat journal.",
+                $"{currentIds.Length} FPM change(s) · {string.Join(", ", explorerChanges.Select(entry => entry.Title).Distinct())}",
+                $"{baseline.ExplorerTweakIds.Count} accepted change(s)",
+                newIds.Length > 0,
+                true,
+                string.Empty,
+                "Open Debloat"));
+        }
 
         int changed = rows.Count(row => row.IsChanged);
         string summary = capturedNow
@@ -209,7 +241,11 @@ public sealed class DefaultSettingsDriftService : IDefaultSettingsDriftService
                 }
                 break;
             case "explorer":
-                return OperationResult.Fail("No Explorer/taskbar change is recorded to accept.");
+                baseline.ExplorerTweakIds = ReadExplorerChanges()
+                    .Select(entry => entry.TweakId)
+                    .Distinct(StringComparer.Ordinal)
+                    .ToList();
+                break;
             default:
                 return OperationResult.Fail("Unknown default-setting row.");
         }
@@ -255,113 +291,4 @@ public sealed class DefaultSettingsDriftService : IDefaultSettingsDriftService
         }
     }
 
-    private DefaultSettingsBaseline Capture()
-    {
-        var baseline = new DefaultSettingsBaseline
-        {
-            BrowserProgId = ReadProgId(HttpChoice),
-            PdfProgId = ReadProgId(PdfChoice),
-            ImageProgId = ReadProgId(ImageChoice),
-            MailProgId = ReadProgId(MailChoice),
-            ProxyEnabled = ReadDword(InternetSettings, "ProxyEnable") != 0,
-            ProxyServer = ReadString(InternetSettings, "ProxyServer"),
-            CapturedUtc = DateTime.UtcNow,
-        };
-
-        if (TryReadStartupIds(out IReadOnlyList<string> ids, out _))
-        {
-            baseline.StartupIds = ids.ToList();
-            baseline.StartupInitialized = true;
-        }
-
-        try
-        {
-            baseline.HostsBlockedDomains = _hosts.GetState().BlockedDomains;
-        }
-        catch (Exception ex)
-        {
-            _logger.Error("Default-settings baseline hosts probe failed.", ex);
-        }
-
-        return baseline;
-    }
-
-    private DefaultSettingDrift AssociationRow(
-        string id,
-        string title,
-        string description,
-        string key,
-        string baseline,
-        string actionText)
-    {
-        string current = ReadProgId(key);
-        return new DefaultSettingDrift(
-            id,
-            title,
-            description,
-            string.IsNullOrWhiteSpace(current) ? "Not configured" : current,
-            string.IsNullOrWhiteSpace(baseline) ? "Not configured" : baseline,
-            !string.Equals(current, baseline, StringComparison.OrdinalIgnoreCase),
-            true,
-            string.Empty,
-            actionText);
-    }
-
-    private bool TryReadStartupIds(out IReadOnlyList<string> ids, out string error)
-    {
-        try
-        {
-            ids = _startup.GetStartupApps()
-                .Select(app => app.Id)
-                .Distinct(StringComparer.Ordinal)
-                .ToArray();
-            error = string.Empty;
-            return true;
-        }
-        catch (Exception ex)
-        {
-            ids = Array.Empty<string>();
-            error = $"Startup entries could not be read: {ex.Message}";
-            return false;
-        }
-    }
-
-    private static string ReadProgId(string keyPath)
-    {
-        try
-        {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(keyPath);
-            return key?.GetValue("ProgId") as string ?? string.Empty;
-        }
-        catch (Exception)
-        {
-            return string.Empty;
-        }
-    }
-
-    private static string ReadString(string keyPath, string valueName)
-    {
-        try
-        {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(keyPath);
-            return key?.GetValue(valueName) as string ?? string.Empty;
-        }
-        catch (Exception)
-        {
-            return string.Empty;
-        }
-    }
-
-    private static int ReadDword(string keyPath, string valueName)
-    {
-        try
-        {
-            using RegistryKey? key = Registry.CurrentUser.OpenSubKey(keyPath);
-            return key?.GetValue(valueName) is int value ? value : 0;
-        }
-        catch (Exception)
-        {
-            return 0;
-        }
-    }
 }

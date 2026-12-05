@@ -35,4 +35,8 @@ public interface IElevationService
 public interface IRestorePointService
 {
     Task<ElevationOutcome> CreateAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Read-only list; a fake that does not provide it reports no rows rather than failing.</summary>
+    Task<IReadOnlyList<RestorePointInfo>> ListAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<RestorePointInfo>>(Array.Empty<RestorePointInfo>());
 }

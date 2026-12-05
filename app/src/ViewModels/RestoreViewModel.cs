@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
 using PCManager.Core.Elevation;
 using PCManager.Core.Models;
 using PCManager.Core.Restore;
@@ -10,28 +12,38 @@ namespace PCManager.ViewModels;
 
 public sealed partial class RestoreViewModel : ViewModelBase
 {
+    private const string SystemRestoreKey = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore";
+
     private readonly IUndoTimelineService _timeline;
+    private readonly IDefaultSettingsDriftService _drift;
     private readonly IRestorePointService _restorePoints;
     private readonly ISettingsService _settings;
     private readonly IToolLauncher _launcher;
     private readonly INavigationService _navigation;
+    private readonly IUserConfirmationService _confirmation;
     private readonly IAppLogger _logger;
+    private DispatcherTimer? _refreshTimer;
     private string _selectedTab = "defaults";
     private string _timelineFilter = "All";
+    private string _timelineDateFilter = "Any time";
 
     public RestoreViewModel(
         IUndoTimelineService timeline,
+        IDefaultSettingsDriftService drift,
         IRestorePointService restorePoints,
         ISettingsService settings,
         IToolLauncher launcher,
         INavigationService navigation,
+        IUserConfirmationService confirmation,
         IAppLogger logger)
     {
         _timeline = timeline;
+        _drift = drift;
         _restorePoints = restorePoints;
         _settings = settings;
         _launcher = launcher;
         _navigation = navigation;
+        _confirmation = confirmation;
         _logger = logger;
 
         SelectTabCommand = new RelayCommand<string>(SelectTab);
@@ -40,8 +52,21 @@ public sealed partial class RestoreViewModel : ViewModelBase
         UndoCommand = new AsyncRelayCommand<UndoEntry>(UndoAsync);
         OpenDebloatCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Debloat));
         OpenSystemProtectionCommand = new RelayCommand(OpenSystemProtection);
-        RestoreSettingCommand = new RelayCommand<RestoreDefaultSettingItem>(RestoreSetting);
+        OpenSystemRestoreCommand = new RelayCommand(OpenSystemRestore);
+        RestoreSettingCommand = new AsyncRelayCommand<RestoreDefaultSettingItem>(RestoreSettingAsync);
         KeepSettingCommand = new RelayCommand<RestoreDefaultSettingItem>(KeepSetting);
+        StartRefreshTimer();
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                _drift.Measure();
+            }
+            catch (Exception ex)
+            {
+                _logger.Error("Startup default-settings check failed.", ex);
+            }
+        });
     }
 
     public ObservableCollection<RestoreDefaultSettingItem> DefaultSettings { get; } = new();
@@ -50,7 +75,13 @@ public sealed partial class RestoreViewModel : ViewModelBase
 
     public ObservableCollection<UndoEntry> VisibleTimeline { get; } = new();
 
-    public IReadOnlyList<string> TimelineFilters { get; } = new[] { "All", "Cleanup", "Debloat", "Android", "Startup", "Hosts", "Restore point" };
+    public ObservableCollection<RestorePointInfo> RestorePoints { get; } = new();
+
+    public IReadOnlyList<string> TimelineFilters { get; } =
+        new[] { "All", "Cleanup", "Debloat", "Android", "Startup", "Hosts", "Restore point" };
+
+    public IReadOnlyList<string> TimelineDateFilters { get; } =
+        new[] { "Any time", "Last 7 days", "Last 30 days" };
 
     public RelayCommand<string> SelectTabCommand { get; }
     public AsyncRelayCommand RefreshCommand { get; }
@@ -58,7 +89,8 @@ public sealed partial class RestoreViewModel : ViewModelBase
     public AsyncRelayCommand<UndoEntry> UndoCommand { get; }
     public RelayCommand OpenDebloatCommand { get; }
     public RelayCommand OpenSystemProtectionCommand { get; }
-    public RelayCommand<RestoreDefaultSettingItem> RestoreSettingCommand { get; }
+    public RelayCommand OpenSystemRestoreCommand { get; }
+    public AsyncRelayCommand<RestoreDefaultSettingItem> RestoreSettingCommand { get; }
     public RelayCommand<RestoreDefaultSettingItem> KeepSettingCommand { get; }
 
     public string SelectedTab
@@ -89,11 +121,35 @@ public sealed partial class RestoreViewModel : ViewModelBase
         }
     }
 
+    public string TimelineDateFilter
+    {
+        get => _timelineDateFilter;
+        set
+        {
+            if (SetProperty(ref _timelineDateFilter, value))
+            {
+                ApplyTimelineFilter();
+            }
+        }
+    }
+
     [ObservableProperty]
     private string _lastRestorePointText = "No restore point created through FPM.";
 
     [ObservableProperty]
     private string _restorePointStatus = "System Protection status is not measured here.";
+
+    [ObservableProperty]
+    private bool _isSystemProtectionOff;
+
+    [ObservableProperty]
+    private string _defaultSettingsSummary = "Reading the accepted baseline…";
+
+    [ObservableProperty]
+    private string _defaultSettingsChangedText = string.Empty;
+
+    [ObservableProperty]
+    private string _defaultSettingsRecommendationText = "Recommend restoring 0 items";
 
     public override Task LoadAsync() => RefreshAsync();
 
@@ -109,6 +165,18 @@ public sealed partial class RestoreViewModel : ViewModelBase
         {
             SelectedTab = tab;
         }
+    }
+
+    private void StartRefreshTimer()
+    {
+        if (_refreshTimer is not null)
+        {
+            return;
+        }
+
+        _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(15) };
+        _refreshTimer.Tick += async (_, _) => await RefreshAsync();
+        _refreshTimer.Start();
     }
 
     private async Task RefreshAsync()
@@ -134,7 +202,13 @@ public sealed partial class RestoreViewModel : ViewModelBase
             {
                 LastRestorePointText = $"Last FPM restore point request: {last.ToLocalTime():yyyy-MM-dd HH:mm}";
             }
+            else
+            {
+                LastRestorePointText = "No restore point created through FPM.";
+            }
 
+            ReadSystemProtection();
+            await LoadRestorePointsAsync();
             StatusMessage = "Restore and recovery data refreshed.";
         }
         catch (Exception ex)
@@ -148,53 +222,73 @@ public sealed partial class RestoreViewModel : ViewModelBase
         }
     }
 
-    private void BuildDefaultSettings()
+    private async Task LoadRestorePointsAsync()
     {
-        DefaultSettings.Clear();
-        HashSet<string> accepted = _settings.Current.RestoredDefaultSettingAcceptedIds
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        RestorePoints.Clear();
+        try
+        {
+            IReadOnlyList<RestorePointInfo> points = await _restorePoints.ListAsync();
+            foreach (RestorePointInfo point in points)
+            {
+                RestorePoints.Add(point);
+            }
 
-        DefaultSettings.Add(new RestoreDefaultSettingItem(
-            "browser",
-            "Default browser",
-            "Open Windows Default apps.",
-            "Open Default apps",
-            accepted.Contains("browser")));
-        DefaultSettings.Add(new RestoreDefaultSettingItem(
-            "startup",
-            "Startup entries",
-            "Review entries that start with Windows.",
-            "Open Startup",
-            accepted.Contains("startup")));
-        DefaultSettings.Add(new RestoreDefaultSettingItem(
-            "notifications",
-            "Notification and pop-up settings",
-            "Open Windows notification settings.",
-            "Open Notifications",
-            accepted.Contains("notifications")));
-        DefaultSettings.Add(new RestoreDefaultSettingItem(
-            "hosts",
-            "Hosts block",
-            "FPM can remove only its marked hosts section.",
-            "Open Protection",
-            accepted.Contains("hosts")));
+            if (points.Count > 0)
+            {
+                LastRestorePointText =
+                    $"Latest Windows restore point: {points[0].CreatedLocal:yyyy-MM-dd HH:mm}";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("Restore-point list could not be read.", ex);
+            RestorePointStatus = IsSystemProtectionOff
+                ? "System Protection is off; open System Protection to view or enable it."
+                : "Windows requires administrator permission to list restore points. " +
+                  "Open System Protection to view them.";
+        }
     }
 
-    private void ApplyTimelineFilter()
+    private void ReadSystemProtection()
     {
-        VisibleTimeline.Clear();
-        foreach (UndoEntry entry in Timeline.Where(entry =>
-                     TimelineFilter == "All" ||
-                     string.Equals(entry.Type, TimelineFilter, StringComparison.OrdinalIgnoreCase)))
+        try
         {
-            VisibleTimeline.Add(entry);
+            using RegistryKey? key = Registry.LocalMachine.OpenSubKey(SystemRestoreKey);
+            if (key?.GetValue("DisableSR") is int disabled && disabled != 0)
+            {
+                IsSystemProtectionOff = true;
+                RestorePointStatus =
+                    "System Protection appears disabled (DisableSR = 1). Open System Protection and " +
+                    "turn it on before relying on restore points.";
+                return;
+            }
+
+            IsSystemProtectionOff = false;
+            RestorePointStatus = key is null
+                ? "System Protection status is not exposed by this Windows install; open System Protection to check it."
+                : "System Protection is enabled according to Windows.";
+        }
+        catch (Exception ex)
+        {
+            IsSystemProtectionOff = false;
+            RestorePointStatus = $"System Protection status could not be read: {ex.Message}";
         }
     }
 
     private async Task CreateRestorePointAsync()
     {
+        if (!_confirmation.Confirm(
+                "Create a restore point?",
+                "Windows will ask for administrator approval. FPM only requests the restore point; " +
+                "Windows creates it."))
+        {
+            RestorePointStatus = "Cancelled before requesting a restore point.";
+            return;
+        }
+
         IsBusy = true;
         RestorePointStatus = "Waiting for administrator approval...";
+        bool created = false;
         try
         {
             ElevationOutcome outcome = await _restorePoints.CreateAsync();
@@ -207,7 +301,7 @@ public sealed partial class RestoreViewModel : ViewModelBase
             {
                 _settings.Current.LastRestorePointUtc = DateTime.UtcNow;
                 _settings.Save();
-                await RefreshAsync();
+                created = true;
             }
         }
         catch (Exception ex)
@@ -219,69 +313,11 @@ public sealed partial class RestoreViewModel : ViewModelBase
         {
             IsBusy = false;
         }
-    }
 
-    private async Task UndoAsync(UndoEntry? entry)
-    {
-        if (entry is null)
+        if (created)
         {
-            return;
+            await RefreshAsync();
         }
-
-        if (!entry.UndoAvailable)
-        {
-            if (entry.Type == "Debloat")
-            {
-                _navigation.Navigate(PageKeys.Debloat);
-            }
-            return;
-        }
-
-        OperationResult result = _timeline.Undo(entry.Id);
-        StatusMessage = result.Message;
-        await RefreshAsync();
-    }
-
-    private void RestoreSetting(RestoreDefaultSettingItem? item)
-    {
-        if (item is null)
-        {
-            return;
-        }
-
-        switch (item.Id)
-        {
-            case "browser":
-                _launcher.OpenUri("ms-settings:defaultapps");
-                break;
-            case "startup":
-                _launcher.OpenUri("ms-settings:startupapps");
-                break;
-            case "notifications":
-                _launcher.OpenUri("ms-settings:notifications");
-                break;
-            case "hosts":
-                _navigation.Navigate(PageKeys.Protection);
-                break;
-        }
-        StatusMessage = $"Opened the Windows setting for {item.Title}.";
-    }
-
-    private void KeepSetting(RestoreDefaultSettingItem? item)
-    {
-        if (item is null)
-        {
-            return;
-        }
-
-        if (!_settings.Current.RestoredDefaultSettingAcceptedIds.Any(id =>
-                string.Equals(id, item.Id, StringComparison.OrdinalIgnoreCase)))
-        {
-            _settings.Current.RestoredDefaultSettingAcceptedIds.Add(item.Id);
-            _settings.Save();
-        }
-        StatusMessage = $"{item.Title} accepted as the current baseline.";
-        BuildDefaultSettings();
     }
 
     private void OpenSystemProtection()
@@ -294,6 +330,19 @@ public sealed partial class RestoreViewModel : ViewModelBase
         catch (Exception ex)
         {
             RestorePointStatus = $"Could not open System Protection: {ex.Message}";
+        }
+    }
+
+    private void OpenSystemRestore()
+    {
+        try
+        {
+            _launcher.Start("rstrui.exe", string.Empty);
+            RestorePointStatus = "Opened System Restore.";
+        }
+        catch (Exception ex)
+        {
+            RestorePointStatus = $"Could not open System Restore: {ex.Message}";
         }
     }
 }

@@ -34,7 +34,11 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
                             <TextBlock Text="These default settings were changed" FontSize="16" FontWeight="SemiBold" />
-                            <TextBlock Text="No changed count is shown until FPM measures a real drift."
+                            <TextBlock Text="{Binding DefaultSettingsRecommendationText}"
+                                       Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding DefaultSettingsSummary}"
+                                       Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding DefaultSettingsChangedText}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="Manual reset" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Section.HeaderMargin}" />
@@ -53,15 +57,30 @@
                                                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
                                                     <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}"
                                                                TextWrapping="Wrap" />
+                                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                                                        <Run Text="Current: " /><Run Text="{Binding CurrentValue}" />
+                                                    </TextBlock>
+                                                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                                                        <Run Text="Baseline: " /><Run Text="{Binding BaselineValue}" />
+                                                    </TextBlock>
+                                                    <TextBlock Text="Changed since the accepted baseline"
+                                                               Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                                               Visibility="{Binding IsChanged, Converter={StaticResource BoolToVisibility}}" />
+                                                    <TextBlock Text="{Binding AvailabilityReason}"
+                                                               Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                                 </StackPanel>
                                                 <Button Grid.Column="1" Content="{Binding ActionText}"
                                                         Style="{StaticResource PillButton}"
+                                                        IsEnabled="{Binding IsAvailable}"
                                                         Command="{Binding DataContext.RestoreSettingCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                        CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}" />
+                                                        CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}"
+                                                        AutomationProperties.Name="{Binding ActionText}" />
                                                 <Button Grid.Column="2" Content="Keep current"
                                                         Style="{StaticResource SecondaryButton}"
+                                                        IsEnabled="{Binding IsAvailable}"
                                                         Command="{Binding DataContext.KeepSettingCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                        CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}" />
+                                                        CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}"
+                                                        AutomationProperties.Name="Keep the current value as the baseline" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -76,7 +95,18 @@
                             <TextBlock Text="Restore points" FontSize="16" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding LastRestorePointText}" Style="{StaticResource CaptionText}" />
                             <TextBlock Text="{Binding RestorePointStatus}" Style="{StaticResource CaptionText}"
-                                       TextWrapping="Wrap" />
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                            <TextBlock Text="System Protection is off. Turn it on in System Protection settings before relying on restore points."
+                                       Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Visibility="{Binding IsSystemProtectionOff, Converter={StaticResource BoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding RestorePoints}" Margin="{StaticResource Thickness.1}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DisplayText}" Style="{StaticResource CaptionText}"
+                                                   TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                             <WrapPanel Margin="{StaticResource Thickness.1}">
                                 <Button Content="Create restore point now" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding CreateRestorePointCommand}"
@@ -86,16 +116,26 @@
                                         Command="{Binding OpenSystemProtectionCommand}"
                                         Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="Open System Protection" />
+                                <Button Content="Open System Restore" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding OpenSystemRestoreCommand}"
+                                        Margin="{StaticResource Thickness.1}"
+                                        AutomationProperties.Name="Open System Restore" />
                             </WrapPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsTimelineTab, Converter={StaticResource BoolToVisibility}}">
+                    <WrapPanel>
                     <ComboBox ItemsSource="{Binding TimelineFilters}"
                               SelectedItem="{Binding TimelineFilter, Mode=TwoWay}"
                               MinWidth="140" AutomationProperties.Name="Restore timeline filter"
                               Margin="{StaticResource Thickness.1}" />
+                    <ComboBox ItemsSource="{Binding TimelineDateFilters}"
+                              SelectedItem="{Binding TimelineDateFilter, Mode=TwoWay}"
+                              MinWidth="140" AutomationProperties.Name="Restore timeline date filter"
+                              Margin="{StaticResource Thickness.1}" />
+                    </WrapPanel>
                     <ItemsControl ItemsSource="{Binding VisibleTimeline}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
@@ -115,7 +155,7 @@
                                         </StackPanel>
                                         <Button Grid.Column="1" Content="{Binding ActionText}"
                                                 Style="{StaticResource PillButton}"
-                                                IsEnabled="{Binding UndoAvailable}"
+                                                IsEnabled="{Binding CanAct}"
                                                 Command="{Binding DataContext.UndoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CommandParameter="{Binding}"
                                                 Margin="{StaticResource Thickness.1}"

@@ -14,6 +14,7 @@ public sealed class DefaultSettingsBaseline
     public string ProxyServer { get; set; } = string.Empty;
     public bool StartupInitialized { get; set; }
     public List<string> StartupIds { get; set; } = new();
+    public List<string> ExplorerTweakIds { get; set; } = new();
     public int HostsBlockedDomains { get; set; }
     public DateTime CapturedUtc { get; set; }
 }

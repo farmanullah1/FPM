@@ -36,6 +36,10 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAppLogger, AppLogger>();
         services.AddSingleton<ISettingsService, SettingsService>();
         services.AddSingleton<ISettingsTransferService, SettingsTransferService>();
+        services.AddSingleton<PCManager.Services.Restore.IStartupChangeJournal,
+            PCManager.Services.Restore.StartupChangeJournal>();
+        services.AddSingleton<IDefaultSettingsDriftService,
+            PCManager.Services.Restore.DefaultSettingsDriftService>();
         services.AddSingleton<IAppStartupService, AppStartupService>();
         services.AddSingleton<IPortableModeService, PCManager.Services.Infrastructure.PortableModeService>();
         services.AddSingleton<IHealthScoreService, PCManager.Services.Diagnostics.HealthScoreService>();

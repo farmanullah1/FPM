@@ -21,6 +21,7 @@ public sealed class HealthCheckService : IHealthCheckService
     private readonly IUnifiedCleanupCoordinator _cleanup;
     private readonly IInstalledAppService _apps;
     private readonly IProcessService _processes;
+    private readonly IDefaultSettingsDriftService _defaults;
     private readonly IAppLogger _logger;
 
     public HealthCheckService(
@@ -32,6 +33,7 @@ public sealed class HealthCheckService : IHealthCheckService
         IUnifiedCleanupCoordinator cleanup,
         IInstalledAppService apps,
         IProcessService processes,
+        IDefaultSettingsDriftService defaults,
         IAppLogger logger)
     {
         _storage = storage;
@@ -42,6 +44,7 @@ public sealed class HealthCheckService : IHealthCheckService
         _cleanup = cleanup;
         _apps = apps;
         _processes = processes;
+        _defaults = defaults;
         _logger = logger;
     }
 
@@ -257,13 +260,27 @@ public sealed class HealthCheckService : IHealthCheckService
         return key?.GetValueNames().Count(name => name != "MRUList") ?? 0;
     }
 
-    private static Task<HealthCheckStageResult> DefaultsAsync(CancellationToken cancellationToken)
+    private Task<HealthCheckStageResult> DefaultsAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        return Task.FromResult(Unavailable(
-            HealthStage.Defaults,
-            "The default-settings drift check is not in this build yet; it arrives with Restore (V8-15)."));
+        try
+        {
+            PCManager.Core.Restore.DefaultSettingsReport report = _defaults.Measure();
+            int available = report.Rows.Count(row => row.IsAvailable);
+            string detail = report.ChangedCount == 0
+                ? $"No default-setting drift across {available} measured row(s)."
+                : $"{report.ChangedCount} default setting(s) differ from the accepted baseline; " +
+                  "open Restore to review them.";
+            return Task.FromResult(Done(HealthStage.Defaults, detail));
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("Health default-settings check failed.", ex);
+            return Task.FromResult(Unavailable(
+                HealthStage.Defaults,
+                $"The default-settings drift check could not run: {ex.Message}"));
+        }
     }
 
     private async Task<HealthCheckStageResult> StartupAsync(CancellationToken cancellationToken)

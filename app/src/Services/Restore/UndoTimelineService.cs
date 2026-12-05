@@ -3,6 +3,7 @@ using PCManager.Core.Debloat;
 using PCManager.Core.Models;
 using PCManager.Core.Restore;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Android;
 
 namespace PCManager.Services.Restore;
 
@@ -46,7 +47,7 @@ public sealed class UndoTimelineService : IUndoTimelineService
     {
         var entries = new List<UndoEntry>();
 
-        foreach (QuarantineEntry item in _quarantine.GetEntries())
+        foreach (QuarantineEntry item in _quarantine.GetEntries().Take(15))
         {
             entries.Add(new UndoEntry(
                 "quarantine:" + item.Id,
@@ -60,7 +61,7 @@ public sealed class UndoTimelineService : IUndoTimelineService
                 true));
         }
 
-        foreach (CleanupHistoryEntry run in _history.GetRecent(20))
+        foreach (CleanupHistoryEntry run in _history.GetRecent(10))
         {
             entries.Add(new UndoEntry(
                 "cleanup:" + run.PlanId,
@@ -73,7 +74,7 @@ public sealed class UndoTimelineService : IUndoTimelineService
                 "The report can be reviewed, but permanent deletions are not reversible."));
         }
 
-        foreach (DebloatRunRecord run in new DebloatJournalStore().LoadAll(20))
+        foreach (DebloatRunRecord run in new DebloatJournalStore().LoadAll(10))
         {
             entries.Add(new UndoEntry(
                 "debloat:" + run.RunId,
@@ -157,7 +158,7 @@ public sealed class UndoTimelineService : IUndoTimelineService
             return;
         }
 
-        foreach (StartupChangeRecord record in _startupJournal.Load(20).Where(record => !record.Undone))
+        foreach (StartupChangeRecord record in _startupJournal.Load(10).Where(record => !record.Undone))
         {
             entries.Add(new UndoEntry(
                 "startup:" + record.Id,
@@ -214,7 +215,7 @@ public sealed class UndoTimelineService : IUndoTimelineService
 
         try
         {
-            foreach (AndroidPackageSnapshot snapshot in _android.ListSnapshots().Take(20))
+            foreach (AndroidPackageSnapshot snapshot in _android.ListSnapshots().Take(5))
             {
                 entries.Add(new UndoEntry(
                     "android:" + snapshot.Id,
