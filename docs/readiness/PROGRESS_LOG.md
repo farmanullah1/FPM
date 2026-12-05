@@ -1342,7 +1342,8 @@ cards. `AGENT_STATE.md` stays git-ignored/local as in every card. Code commit `a
 | Not checked | live toolbar capture, ring-to-Boost click in a toolbar-only process, Light/Dark 360/460/640/1280 matrix, motion and left/right vertical expanded shell | those owner-runtime checks remain open |
 
 **V8-13a acceptance:** the redesigned pill structure and ring-to-Boost binding are implemented and
-unit-tested. Live toolbar and capture evidence remain open; V8-13b continues vertical docking.
+unit-tested. Runtime evidence was added on 2026-12-05 (see the dedicated section below); vertical
+docking continues in V8-13b.
 
 ## 2026-12-04 — V8-13b Vertical edge dock
 
@@ -1426,3 +1427,29 @@ Live elevated execution remains owner-runtime evidence.
 
 **V8-14c acceptance:** the Troubleshoot page and typed runner flow are implemented and unit-tested.
 Live elevated execution and verification remain open.
+
+## 2026-12-05 — V8-13a runtime acceptance and V8-12 accessibility/runtime follow-up
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | clean HEAD build `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **0 warnings / 0 errors**; **693 passed, 0 failed**. First dev launch exposed a real prewarm crash: `System.InvalidOperationException: No view is registered for TroubleshootViewModel.` `MainWindow.GetPageView` had no Troubleshoot case. Added `TroubleshootViewModel => new TroubleshootView()` in `b338771` and relaunched successfully. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **289 literals / 11 files** (baseline not raised); contrast **OK every documented pair in both themes**; **113 icons / 213 geometries up to date** |
+| Pill | `FPM - Toolbar` UIA: `rect=100,375,223,83`, DPI 120; capture `artifacts/v8-13a/final-pill-light.png` and `final-pill-dark.png` | **223×83 px = 178×66 DIP**, grip visible, live ring 30–37 %, stacked ↑/↓ lines, divider and `…`. The Light and Dark images were inspected after the final build. |
+| Drawer | Quick tools invoked; toolbar `rect=100,375,223,289`; captures `final-drawer-light.png`, `final-drawer-dark.png` | Drawer expands to **223×289 px**; Shot, Note, Calc, Task, Links, Open, Edit toolbar, Hide and Focus render. Existing actions remain; no tile was removed. |
+| Home strip | Home selected, content pane scrolled to 55 %, main window placed at 900×760; captures `final-home-strip-light.png`, `final-home-strip-dark.png` | The **Circle to Act** strip is visible with icon, title, shortcut badge and **Capture**; the Health-score section starts below it. The strip was reached through the real Home scroll pane, not a static image. |
+| Circle tool | Home **Capture** invoked; Circle window UIA shows **Capture region**, preview and **Copy text**; captures `final-circle-tool-light.png`, `final-circle-tool-dark.png` | The window opens from the Home strip. Its OCR tab, capture button and copy action are present; the Light and Dark captures were inspected. The first Dark capture showed a white default WPF tab body with unreadable selected tab; `AiToolWindow` now binds `TabControl` colours and supplies a themed `TabItem` header template (`b338771`), and the re-capture is readable in both themes. |
+| Region overlay | **Capture region** invoked; UIA hint `Drag a region to read its text. Esc cancels.`; capture `final-region-overlay-light.png` | The real overlay opened over the frozen screen with its hint and was closed through the window pattern (no synthetic keyboard input). |
+| Accessibility item | `ToolboxView` tool cards expose `AutomationProperties.Name`/`HelpText`; UIA found the Circle tile as a button and the Home **Capture** button by name | The V8-12 accessibility edit is in the verified build; no automation-name fallback/`ToString()` was announced on the cards. |
+| Toolbar-only Boost | final build copied to a temporary portable root; `FPM.exe --portable --toolbar-only --theme light`; UIA windows list had **only** `FPM - Toolbar`; ring invokes `Boost from memory ring`; portable log copied to `artifacts/v8-13a/portable-boost-log.txt` | **Main window absent.** Log: `Toolbar-only mode started (requested on the command line); pid 26884`; at 18:00:35 `Boost (Manual): 108 working sets trimmed, available 21775011840 -> 23112028160 bytes, 1658256 bytes of temp removed.` The ring Boost path is proven in toolbar-only mode. Capture `final-portable-pill-light.png`. |
+| Cleanup | dev/portable processes exited with `--exit`; no `FPM.exe` remained; temporary portable copy/log kept only for evidence | no owner-started toolbar was closed; no process was killed without checking ownership |
+| Not checked | visual/runtime matrix | no 360/460/640/1280 × Light/Dark matrix, keyboard-only traversal, reduced-motion run, non-125 % DPI, vertical dock tuck/slide-out, fullscreen hide or the 3-desktop/2-monitor owner run (V8-13d). No claim is made for those. |
+
+**V8-13a acceptance:** the pill redesign is complete and runtime-verified, not just unit-tested. The
+ring runs Boost with no main window present, the drawer and Home strip are captured from the final
+build, and all gates are green at or below the recorded ceilings. Code commit `26cfde7`; runtime
+fixes `b338771`.
+
+**V8-12 follow-up acceptance:** the accessibility item requested for the tool cards is complete, and
+the Circle tool/Home strip/region overlay were exercised in a running app in both themes. The card's
+remaining open items (QR package, provider-key DPAPI, global hotkey, real selection toolbar) and the
+full responsive/DPI matrix are unchanged and are not claimed.

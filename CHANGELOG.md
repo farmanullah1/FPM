@@ -5,6 +5,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Fixed
+- **Troubleshoot prewarm crash and Dark AI-tool chrome**: `MainWindow` now maps
+  `TroubleshootViewModel` to `TroubleshootView`, so page prewarming no longer throws
+  `No view is registered for TroubleshootViewModel.` The Circle to Act window's tab body and
+  selected header now use theme tokens instead of default WPF chrome, removing the white Dark-mode
+  content pane and unreadable selected tab. Commit `b338771`.
+
 ### Added
 - **Troubleshoot page (V8-14c)**: Protection now opens a dedicated in-app Troubleshoot surface
   with category cards, exact fix preview, confirm, run, verification/status and app-log records.
@@ -32,7 +39,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 - **Toolbar pill redesign (V8-13a)**: the floating toolbar now uses a FPM grip-and-pill layout,
   a live memory ring that opens the existing Boost action, two stacked upload/download metric lines,
   a vertical divider, a `…` quick-tools affordance and live ring/toolbar source tooltip copy. Ring
-  geometry stays in Core and is covered by pure unit tests. Runtime window captures remain owner-checked.
+  geometry stays in Core and is covered by pure unit tests. Runtime-verified 2026-12-05: the pill
+  measured 178×66 DIP, the drawer 178×231 DIP, and a toolbar-only portable process ran Boost from the
+  ring (108 working sets trimmed) with no main window present; Light and Dark captures are recorded.
 - **AI Tools v2 (V8-12)**: the Toolbox is now the **AI Toolbox** with the O11 settings expander, recorded
   Circle to Act shortcut (reserved-chord check, clear and info), text-selection and desktop-toolbar
   toggles, category chips, a responsive 3/4–6-column grid, and right-click pin/hide with restore. The
@@ -43,7 +52,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   Windows OCR engine; the Home strip shows the configured shortcut. Translate, Translator, Currency,
   Weather and Image search use the honest browser fallback; QR/barcode is not shown because no decoder
   package is bundled. Provider-key DPAPI configuration, global hotkey registration and the real
-  text-selection toolbar remain open.
+  text-selection toolbar remain open. Runtime follow-up 2026-12-05: the Home Circle-to-Act strip,
+  Circle tool window and region overlay were captured in Light and Dark; tool cards expose
+  `AutomationProperties.Name`/`HelpText`, and the Dark tab body was fixed.
 - **Apps v2 (V8-11)**: the Apps page is a six-row hub for Process management, Deep uninstall, Microsoft
   Store, Startup apps, Debloat (shown through its feature flag) and App updates. Deep uninstall reads the
   real Uninstall registry, searches and sorts by size, install date or last used, shows the install date
