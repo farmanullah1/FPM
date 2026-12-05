@@ -158,6 +158,9 @@ public sealed class AppSettings
     /// <summary>V8-09: false until the first startup list establishes its baseline.</summary>
     public bool StartupBaselineInitialized { get; set; }
 
+    /// <summary>V8-16: recommendation-only alert threshold for measured AI agent cache bytes.</summary>
+    public long AgentCacheBudgetBytes { get; set; } = 2L * 1024 * 1024 * 1024;
+
     /// <summary>Active application language code ("en" or "ur").</summary>
     public string Language { get; set; } = "en";
 

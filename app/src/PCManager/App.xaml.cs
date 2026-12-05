@@ -213,6 +213,7 @@ public partial class App : Application
         collection.AddSingleton<StartupPageViewModel>();
         collection.AddSingleton<TroubleshootViewModel>();
         collection.AddSingleton<RestoreViewModel>();
+        collection.AddSingleton<AgentsViewModel>();
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();

@@ -1,3 +1,4 @@
+using PCManager.Core.Agents;
 using PCManager.Core.Cleanup;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -86,6 +87,38 @@ public sealed class DeepCleanupTests
         Assert.Equal("1 selected · 2 KB potential recovery", viewModel.SelectionText);
         Assert.Contains("One-Click", viewModel.Modes.Single(mode => mode.IsActive).Label);
         Assert.Equal(1, CurrentStep(viewModel));
+    }
+
+    [Fact]
+    public async Task The_agent_cache_handoff_filters_to_one_rule_and_keeps_the_approval_flow()
+    {
+        DeepCleanupViewModel viewModel = CreateViewModel(Scan(
+            Candidate(1, "AI & IDE cleanup", "ai.cursor", CleanupTier.Safe, 4096),
+            Candidate(2, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)));
+
+        viewModel.OpenFromAgentCache(new AgentCacheCleanupRequest("Cursor", "ai.cursor", "cache"));
+        await viewModel.StartAsync();
+
+        Assert.Single(viewModel.Groups);
+        Assert.Single(viewModel.Groups[0].Rows);
+        Assert.Equal("ai.cursor", viewModel.Groups[0].Rows[0].Candidate.Rule.Id);
+        Assert.Equal(1, viewModel.SelectedCount);
+        Assert.Contains("Filtered to Cursor", viewModel.ScanStateText);
+        Assert.Contains("Agent management", viewModel.AdvancedHint);
+    }
+
+    [Fact]
+    public async Task The_agent_cache_handoff_says_when_no_row_matches_instead_of_inventing_one()
+    {
+        DeepCleanupViewModel viewModel = CreateViewModel(Scan(
+            Candidate(1, "Windows cleanup", "windows.temp", CleanupTier.Safe, 2048)));
+
+        viewModel.OpenFromAgentCache(new AgentCacheCleanupRequest("Cursor", "ai.cursor", "cache"));
+        await viewModel.StartAsync();
+
+        Assert.False(viewModel.HasGroups);
+        Assert.Contains("No measured cache row for Cursor", viewModel.ScanStateText);
+        Assert.Equal(0, viewModel.SelectedCount);
     }
 
     [Fact]

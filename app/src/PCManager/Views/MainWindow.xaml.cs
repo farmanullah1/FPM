@@ -277,6 +277,7 @@ public partial class MainWindow : FpmWindow
             DebloatViewModel => new DebloatView(),
             TroubleshootViewModel => new TroubleshootView(),
             RestoreViewModel => new RestoreView(),
+            AgentsViewModel => new AgentsView(),
             SettingsViewModel => new SettingsView(),
             _ => throw new InvalidOperationException($"No view is registered for {page.GetType().Name}.")
         };

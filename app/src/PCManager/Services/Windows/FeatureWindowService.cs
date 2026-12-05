@@ -1,4 +1,5 @@
 using System.Windows;
+using PCManager.Core.Agents;
 using PCManager.Core.Cleanup;
 using PCManager.Core.Models;
 using PCManager.Core.Windows;
@@ -86,6 +87,13 @@ public sealed class FeatureWindowService : IFeatureWindowService
                 openCleanup.OpenFromHealthCheck(request);
             }
 
+            if (argument is AgentCacheCleanupRequest agentRequest
+                && open.Content is FrameworkElement agentBody
+                && agentBody.DataContext is DeepCleanupViewModel agentCleanup)
+            {
+                agentCleanup.OpenFromAgentCache(agentRequest);
+            }
+
             // V8-08b: a route to the Advanced tab lands on the open window instead of a second one.
             if (argument is Core.Cleanup.CleanupWindowSection section
                 && open.Content is FrameworkElement sectionBody
@@ -148,6 +156,11 @@ public sealed class FeatureWindowService : IFeatureWindowService
             if (argument is HealthCleanupRequest request)
             {
                 cleanup.OpenFromHealthCheck(request);
+            }
+
+            if (argument is AgentCacheCleanupRequest agentRequest)
+            {
+                cleanup.OpenFromAgentCache(agentRequest);
             }
 
             if (argument is Core.Cleanup.CleanupWindowSection section)

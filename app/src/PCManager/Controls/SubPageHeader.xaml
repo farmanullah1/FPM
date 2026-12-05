@@ -19,7 +19,14 @@
                              Margin="{StaticResource Thickness.1}" />
 
             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <WrapPanel>
+                    <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <Border x:Name="BadgeChip" Style="{StaticResource Chip}" Visibility="Collapsed"
+                            Margin="{StaticResource Thickness.2}">
+                        <TextBlock x:Name="BadgeTextBlock" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource App.AccentLabel}" />
+                    </Border>
+                </WrapPanel>
                 <TextBlock x:Name="SubtitleText" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Margin="{StaticResource Thickness.1}" />
             </StackPanel>

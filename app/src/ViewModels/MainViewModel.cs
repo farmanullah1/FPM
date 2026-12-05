@@ -30,6 +30,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly AppUpdatesViewModel _appUpdates;
     private readonly TroubleshootViewModel _troubleshoot;
     private readonly RestoreViewModel _restore;
+    private readonly AgentsViewModel _agents;
     private readonly DebloatViewModel _debloat;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -48,6 +49,7 @@ public sealed partial class MainViewModel : ObservableObject
         AppUpdatesViewModel appUpdates,
         TroubleshootViewModel troubleshoot,
         RestoreViewModel restore,
+        AgentsViewModel agents,
         DebloatViewModel debloat,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -67,6 +69,7 @@ public sealed partial class MainViewModel : ObservableObject
         _appUpdates = appUpdates;
         _troubleshoot = troubleshoot;
         _restore = restore;
+        _agents = agents;
         _debloat = debloat;
         _settingsPage = settingsPage;
         _settings = settings;
@@ -86,6 +89,7 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
             new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
             new(PageKeys.Restore, "Restore", "Defaults, undo and recovery", "Restore", restore),
+            new(PageKeys.Agents, "Agents", "Sandbox, agents and footprint", "Agents", agents),
             new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
             new(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat)
         };
@@ -264,6 +268,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Files", "Navigation", string.Empty, () => SelectPage(PageKeys.Files)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to App updates", "Navigation", string.Empty, () => SelectPage(PageKeys.AppUpdates)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Restore", "Navigation", string.Empty, () => SelectPage(PageKeys.Restore)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Agents", "Navigation", string.Empty, () => SelectPage(PageKeys.Agents)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
@@ -316,6 +321,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open cleanup reports folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.OpenReportsCommand)));
         _allCommands.Add(new CommandPaletteEntry("Open cleanup log folder", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.OpenCleanupLogCommand)));
         _allCommands.Add(new CommandPaletteEntry("Refresh protection status", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RefreshCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Refresh agent footprint", "Action", string.Empty, () => RunOn(PageKeys.Agents, _agents.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Run download speed test", "Action", string.Empty, () => RunOn(PageKeys.Protection, _protection.RunSpeedTestCommand)));
         _allCommands.Add(new CommandPaletteEntry("Relieve selected memory apps", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RelieveSelectedCommand)));
 

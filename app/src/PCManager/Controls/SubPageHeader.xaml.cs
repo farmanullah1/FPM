@@ -14,6 +14,10 @@ public partial class SubPageHeader : UserControl
     public SubPageHeader()
     {
         InitializeComponent();
+        // A header with no declared surface must not offer a Pop-out that opens nothing.
+        PopOutButton.Visibility = string.IsNullOrWhiteSpace(PopOutKey)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
     }
 
     public static readonly DependencyProperty BreadcrumbProperty = Register(nameof(Breadcrumb), string.Empty, OnTextChanged);
@@ -26,6 +30,7 @@ public partial class SubPageHeader : UserControl
     public static readonly DependencyProperty SecondaryTextProperty = Register(nameof(SecondaryText), string.Empty, OnSecondaryChanged);
     public static readonly DependencyProperty SecondaryCommandProperty = Register(nameof(SecondaryCommand), null, OnSecondaryChanged);
     public static readonly DependencyProperty PopOutKeyProperty = Register(nameof(PopOutKey), string.Empty, OnPopOutKeyChanged);
+    public static readonly DependencyProperty BadgeTextProperty = Register(nameof(BadgeText), string.Empty, OnBadgeChanged);
 
     public string Breadcrumb
     {
@@ -87,6 +92,13 @@ public partial class SubPageHeader : UserControl
     {
         get => (string)GetValue(PopOutKeyProperty);
         set => SetValue(PopOutKeyProperty, value);
+    }
+
+    /// <summary>Optional status badge beside the title, e.g. "Preview" for V8-16.</summary>
+    public string BadgeText
+    {
+        get => (string)GetValue(BadgeTextProperty);
+        set => SetValue(BadgeTextProperty, value);
     }
 
     private static DependencyProperty Register(string name, object? defaultValue, PropertyChangedCallback? changed)
@@ -154,6 +166,18 @@ public partial class SubPageHeader : UserControl
         {
             bool hasKey = !string.IsNullOrWhiteSpace(e.NewValue as string);
             header.PopOutButton.Visibility = hasKey ? Visibility.Visible : Visibility.Collapsed;
+        }
+    }
+
+    private static void OnBadgeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is SubPageHeader header)
+        {
+            string text = e.NewValue as string ?? string.Empty;
+            header.BadgeTextBlock.Text = text;
+            header.BadgeChip.Visibility = string.IsNullOrWhiteSpace(text)
+                ? Visibility.Collapsed
+                : Visibility.Visible;
         }
     }
 

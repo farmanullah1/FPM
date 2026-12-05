@@ -130,6 +130,7 @@ internal static class Program
             HelperCommand.RunDism => RunDism(request),
             HelperCommand.RestartService => RestartService(request),
             HelperCommand.ChkdskScan => ChkdskScan(request),
+            HelperCommand.EnableSandboxFeature => EnableSandboxFeature(request),
             HelperCommand.ApplyTweak or HelperCommand.RevertTweak or HelperCommand.DetectTweak
                 => DebloatCommands.Handle(request),
             _ => Failure(request, "Unsupported helper command.")
@@ -229,10 +230,29 @@ internal static class Program
             : Failure(request, $"CHKDSK scan failed: {result.Message}");
     }
 
+    /// <summary>
+    /// Enables the documented Windows Sandbox optional feature with fixed DISM arguments. The
+    /// client cannot supply a feature name, path or command line. DISM's 3010 means the feature
+    /// is enabled but needs a restart; FPM reports that and never restarts Windows itself.
+    /// </summary>
+    private static HelperResponse EnableSandboxFeature(HelperRequest request)
+    {
+        ProcessResult result = RunFixedProcess(
+            "dism.exe",
+            "/Online /Enable-Feature /FeatureName:Containers-DisposableClientVM /All /NoRestart",
+            TimeSpan.FromMinutes(15),
+            allowRebootExit: true);
+
+        return result.Success
+            ? Success(request, 0, 0, 0, "Windows Sandbox was enabled. Restart Windows before using it.")
+            : Failure(request, $"Windows Sandbox could not be enabled: {result.Message}");
+    }
+
     private static ProcessResult RunFixedProcess(
         string fileName,
         string arguments,
-        TimeSpan timeout)
+        TimeSpan timeout,
+        bool allowRebootExit = false)
     {
         using var process = Process.Start(new ProcessStartInfo
         {
@@ -258,7 +278,7 @@ internal static class Program
         }
 
         string detail = string.IsNullOrWhiteSpace(stderr) ? stdout : stderr;
-        return process.ExitCode == 0
+        return process.ExitCode == 0 || (allowRebootExit && process.ExitCode == 3010)
             ? ProcessResult.Ok(detail)
             : ProcessResult.Fail(detail);
     }

@@ -1,4 +1,5 @@
 using System.IO;
+using PCManager.Core.Agents;
 using PCManager.Core.Cleanup;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
@@ -9,6 +10,8 @@ namespace PCManager.ViewModels;
 public sealed partial class DeepCleanupViewModel
 {
     private HealthCleanupRequest? _healthRequest;
+    private AgentCacheCleanupRequest? _agentRequest;
+    private bool _agentFilterEmpty;
     private bool _isFromHealthCheck;
     private int _healthCards;
 
@@ -29,6 +32,25 @@ public sealed partial class DeepCleanupViewModel
         if (HasGroups)
         {
             ApplyHealthTicks(request);
+        }
+    }
+
+    /// <summary>
+    /// V8-16: an agent row hands its measured cache rule to the one existing Deep cleanup window.
+    /// The scan stays read-only and the approved-plan path is unchanged; only the visible rows are
+    /// narrowed to the app that was clicked.
+    /// </summary>
+    public void OpenFromAgentCache(AgentCacheCleanupRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        _agentRequest = request;
+        _healthRequest = null;
+        IsFromHealthCheck = false;
+
+        if (HasGroups)
+        {
+            ApplyAgentFilter(request);
         }
     }
 
@@ -103,7 +125,11 @@ public sealed partial class DeepCleanupViewModel
             _scan = result;
             BuildGroups(result);
 
-            if (_healthRequest is { } request)
+            if (_agentRequest is { } agentRequest)
+            {
+                ApplyAgentFilter(agentRequest);
+            }
+            else if (_healthRequest is { } request)
             {
                 // The handoff is a one-scan selection; a later Scan button uses the presets again.
                 _healthRequest = null;
@@ -130,7 +156,7 @@ public sealed partial class DeepCleanupViewModel
             }
             // After a verified run the refreshed numbers keep the Report step lit, so the summary
             // above the bar and the step header still agree.
-            SetStep(HasResult ? 4 : 1);
+            SetStep(HasResult ? 4 : _agentFilterEmpty ? 0 : 1);
         }
         catch (OperationCanceledException)
         {
@@ -162,6 +188,7 @@ public sealed partial class DeepCleanupViewModel
             Groups.SelectMany(group => group.Rows).Select(row => row.Candidate));
 
         ClearActiveMode();
+        _agentFilterEmpty = false;
         IsFromHealthCheck = true;
 
         foreach (CleanupGroupViewModel group in Groups)
@@ -184,6 +211,47 @@ public sealed partial class DeepCleanupViewModel
         {
             item.IsActive = false;
         }
+    }
+
+    private void ApplyAgentFilter(AgentCacheCleanupRequest request)
+    {
+        List<CleanupCandidate> source = (_scan?.Items ?? Groups
+                .SelectMany(group => group.Rows)
+                .Select(row => row.Candidate))
+            .ToList();
+
+        List<CleanupCandidate> matching = source
+            .Where(row => string.Equals(row.Rule.Id, request.RuleId, StringComparison.OrdinalIgnoreCase)
+                          || string.Equals(row.Application, request.Application, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        foreach (CleanupCandidate row in matching)
+        {
+            row.IsSelected = row.Tier == CleanupTier.Safe && !row.IsRunning && row.Bytes > 0;
+        }
+
+        Groups.Clear();
+
+        foreach (CleanupGroup group in CleanupGroups.Build(matching))
+        {
+            Groups.Add(new CleanupGroupViewModel(group, OnSelectionChanged));
+        }
+
+        ClearActiveMode();
+        _agentFilterEmpty = matching.Count == 0;
+        OnPropertyChanged(nameof(HasGroups));
+        OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(CanReview));
+        EvaluateSelection();
+
+        ScanStateText = matching.Count == 0
+            ? $"No measured cache row for {request.Application} is in the supported cleanup roots. " +
+              "Its data is reported on Agents but left untouched."
+            : $"Filtered to {request.Application}: {matching.Count} measured cache row(s), " +
+              $"{ByteFormatter.Format(matching.Sum(row => row.Bytes))}. Review and confirm in this window.";
+        AdvancedHint = $"Opened from Agent management · {request.Application} cache only. " +
+                       "Other cleanup rows are hidden for this handoff.";
+        SetStep(matching.Count == 0 ? 0 : 1);
     }
 
     private void BuildGroups(CleanupScanResult result)

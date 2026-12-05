@@ -28,7 +28,10 @@ public enum HelperCommand
     RunSfc,
     RunDism,
     RestartService,
-    ChkdskScan
+    ChkdskScan,
+
+    /// <summary>Enable the Windows Sandbox optional feature; fixed DISM arguments, no restart.</summary>
+    EnableSandboxFeature
 }
 
 public sealed class TroubleshootRequest
