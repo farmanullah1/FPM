@@ -13,6 +13,15 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Restore v2 (V8-15)**: the Restore page now measures a persisted default-settings baseline for
+  browser, PDF/image/mail handlers, proxy, startup entries, FPM's hosts block and Debloat-journal
+  Explorer/taskbar changes. It refreshes at startup and every 15 minutes, offers **Restore** or
+  **Keep current** per row, confirms the proxy write, and persists the accepted baseline in settings.
+  The **Undo & recovery** tab combines bounded cleanup/quarantine, Debloat, startup-journal,
+  Android-snapshot, hosts and restore-point entries, with type/date filters and a real undo or an
+  owner-specific route for each row. **Create restore point now** is confirmed; the Windows
+  restore-point list is read-only and reports access-denied honestly when non-elevated. Code
+  `eb4bd0a`; 700 tests, build 0/0, lint 289/11, contrast OK both themes, IconGen 113/213.
 - **Troubleshoot page (V8-14c)**: Protection now opens a dedicated in-app Troubleshoot surface
   with category cards, exact fix preview, confirm, run, verification/status and app-log records.
   Elevated fixes use the closed helper protocol; declined UAC is reported as

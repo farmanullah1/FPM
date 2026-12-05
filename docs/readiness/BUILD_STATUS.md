@@ -136,7 +136,7 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Fact | Verified value |
 |---|---|
 | Runner | `Core/Health/HealthCheckRunner`: canonical stage order, duplicate rejection, per-stage isolation, cancellation → partial report labelled Incomplete |
-| Stages wired | PC information · network diagnostics · unified scan totals · installed apps · measured shell history · startup entries; default settings Unavailable until the V8-15 drift check |
+| Stages wired | PC information · network diagnostics · unified scan totals · installed apps · measured shell history · default-settings drift (V8-15 baseline) · startup entries |
 | Boundary | Core-only runner (test asserts no `PCManager.Services` reference, no `Delete*` method) |
 | Tests | 6 new (`HealthCheckRunnerTests`), **585 total** |
 | Gates | build 0/0 · 585 tests · lint 357 · contrast OK · IconGen 113/213 |
@@ -296,3 +296,17 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 `final-drawer-{light,dark}.png`, `final-home-strip-{light,dark}.png`,
 `final-circle-tool-{light,dark}.png`, `final-region-overlay-light.png`,
 `final-portable-pill-light.png`, `portable-boost-log.txt`.
+
+## V8-15 runtime acceptance (measured 2026-12-05 on HEAD `eb4bd0a`)
+
+| Fact | Verified value |
+|---|---|
+| Code | V8-15 `eb4bd0a`, continuing the preserved checkpoint `2b6e691` |
+| Page | Restore opened from the rail at 1400×1050; title, breadcrumb, both tabs, heading, recommendation, `Manual reset`, rows and restore-point card rendered |
+| Baseline | First live read captured and saved a baseline; subsequent reads showed `No default-setting drift from the accepted baseline.` |
+| Rows | Browser `BraveHTML`, PDF `MSEdgePDF`, image/mail ProgIds, proxy `Direct connection`, 215 startup entries/0 new, hosts 0; Explorer/taskbar disabled with its no-journal reason |
+| Timeline | 19 real quarantine rows with size, date and enabled **Restore**; type and date filters rendered. No Debloat/Android/startup-journal/hosts/restore-point rows existed in this dev profile |
+| Restore points | Non-elevated WMI list returned `Access denied`; the page states an administrator is required and keeps **Open System Protection** / **Open System Restore**. No zero-point claim |
+| Fixed this pass | `MainWindow.GetPageView` now maps `RestoreViewModel`, removing the prewarm `No view is registered` crash |
+| Gates | build **0/0**; **700 passed**; lint **289 / 11**; contrast **OK both themes**; IconGen **113 / 213** |
+| Not checked | creating a restore point (UAC not pressed), the elevated restore-point list, live Android/startup/hosts/restore-point timeline rows, Dark render of this page, keyboard traversal |

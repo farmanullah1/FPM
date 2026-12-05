@@ -178,7 +178,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-14a | Protection rows, inline scan progress, status banner | **DONE 2026-12-04** — full-width reference rows, real Defender/Update attention banner, item-specific Fix routing, quick-scan progress/cancel/history |
 | V8-14b | Helper typed troubleshoot commands | **DONE 2026-12-04** — closed RunSfc/RunDism/RestartService/ChkdskScan protocol, fixed process arguments and allow-list validation; 690 tests |
 | V8-14c | Troubleshoot page | **DONE 2026-12-04** — category cards, exact preview, confirm/run/verify/log flow, closed helper integration and declined-UAC status; 693 tests |
-| V8-15 | Restore v2 | open |
+| V8-15 | Restore v2 | **DONE 2026-12-05** — code `eb4bd0a` (checkpoint `2b6e691`); persisted default-settings baseline with startup + 15-minute checks, current/baseline values and Keep current, confirmed proxy and restore-point writes, combined undo timeline with type/date filters and real/owner-routed actions, startup journal, bounded Android/hosts/restore-point rows; page runtime-verified at 1400×1050 with 700 tests, build 0/0, lint 289/11, contrast OK both, IconGen 113/213. Restore-point list needs admin and says so; creation UAC not pressed |
 | V8-16 | Agents v2 | open |
 | V8-17 | Debloat gate | open |
 | V8-18 | Settings v2 + About | open |
@@ -188,4 +188,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-15 (Restore v2). A partial V8-15 checkpoint is in `stash@{0}`; it is not finished.
+**Next card:** V8-16 (Agents v2).

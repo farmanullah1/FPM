@@ -1454,3 +1454,18 @@ fixes `b338771`.
 the Circle tool/Home strip/region overlay were exercised in a running app in both themes. The card's
 remaining open items (QR package, provider-key DPAPI, global hotkey, real selection toolbar) and the
 full responsive/DPI matrix are unchanged and are not claimed.
+
+## 2026-12-05 — V8-15 Restore v2 acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project | **0 warnings / 0 errors**; **700 passed, 0 failed**. The first live launch exposed the preserved checkpoint's missing `RestoreViewModel` view mapping; `MainWindow.GetPageView` now returns `new RestoreView()` and the relaunch stayed up. |
+| Drift | Restore page selected from the rail at 1400×1050; UIA dump shows the heading, recommendation, `Manual reset`, seven measured rows and current/baseline values | The first read captured and saved a baseline; the next read said `No default-setting drift from the accepted baseline.` Browser/PDF/image/mail, proxy, 215 startup entries and hosts were measured from real values; Explorer/taskbar was disabled with its no-journal reason. |
+| Timeline | `Undo and recovery` tab clicked; UIA dump | 19 real quarantine entries with sizes, dates and enabled **Restore**; both type and date ComboBoxes rendered. This profile had no Debloat/Android/startup-journal/hosts/restore-point entries; those are covered by new unit tests. |
+| Restore points | Restore card read at runtime | Non-elevated WMI returned `Access denied`; the page states an administrator is required and keeps **Open System Protection** / **Open System Restore**. It does not claim zero points. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **289 / 11**; contrast **OK both themes**; **113 icons / 213 geometries**. |
+| Not checked | live UAC/list | Creating a restore point was not pressed (UAC); the elevated restore-point list, live Android/startup/hosts/restore-point rows, Dark page render and keyboard traversal remain unverified. |
+
+**V8-15 acceptance:** the default-settings drift, combined undo timeline, filters and restore-point
+confirmation are implemented and the page was exercised in the built app. Code commit `eb4bd0a`
+continues checkpoint `2b6e691`; all gates are green at the recorded ceilings.
