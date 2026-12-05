@@ -1,3 +1,5 @@
+using Microsoft.Win32;
+using PCManager.Core.Debloat;
 using PCManager.Core.Models;
 using PCManager.Core.Restore;
 using PCManager.Services.Abstractions;
