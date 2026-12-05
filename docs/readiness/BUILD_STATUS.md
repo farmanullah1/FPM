@@ -276,16 +276,17 @@ YES and deleted `%LOCALAPPDATA%\FPM`. `[Code]` now guards it with `not Uninstall
 | Gates | solution build **0 warnings / 0 errors** with `-p:NoWarn=NU1900`; XAML lint **290 literals / 11 files** (baseline 351); contrast **OK both themes**; IconGen **113 icons / 213 geometries** unchanged |
 | Not checked | page, local-tool window, region overlay and toolbar were not driven in a running app; no 360/460/640/1280 Light/Dark captures, keyboard traversal, motion smoothness or non-125 % DPI. QR, provider-key DPAPI configuration, global hotkey (V8-21c) and a real text-selection toolbar surface stay open |
 
-## V8-13a runtime acceptance (measured 2026-12-05)
+## V8-13a runtime acceptance (measured 2026-12-05 on HEAD `a370fe6`)
 
 | Fact | Verified value |
 |---|---|
-| Code | V8-13a `26cfde7`; runtime fixes `b338771` |
+| Code | V8-13a `26cfde7`; runtime fixes `b338771`; gates re-run on HEAD `a370fe6` |
 | Pill | `FPM - Toolbar` at 125 % DPI: **223 × 83 px = 178 × 66 DIP**; grip, live ring (30–37 %), stacked ↑/↓, divider, `…` |
 | Drawer | **223 × 289 px**; Shot, Note, Calc, Task, Links, Open, Edit toolbar, Hide and Focus |
 | Home strip | Circle to Act strip visible at 900 × 760 after scrolling the real Home pane to 55 %; Health score below it |
 | Circle tool | OCR tab with **Capture region**, preview and **Copy text**; Light and Dark captures inspected |
 | Region overlay | Real frozen-screen overlay with the drag/Esc hint; closed through the window pattern |
+| Accessibility | Built-output UIA returned Name + HelpText for every tool card; full dump `artifacts/v8-13a/toolbox-a11y.txt` |
 | Toolbar-only Boost | `--portable --toolbar-only`: only `FPM - Toolbar` existed; ring Boost logged **108 working sets trimmed**, 1,658,256 bytes temp removed |
 | Gates | build **0/0**; **693 passed**; lint **289 / 11**; contrast **OK both themes**; IconGen **113 / 213** |
 | Fixed this pass | startup prewarm crash for `TroubleshootViewModel`; Dark `AiToolWindow` white tab body and unreadable selected tab |
