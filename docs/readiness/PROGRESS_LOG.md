@@ -1469,3 +1469,24 @@ full responsive/DPI matrix are unchanged and are not claimed.
 **V8-15 acceptance:** the default-settings drift, combined undo timeline, filters and restore-point
 confirmation are implemented and the page was exercised in the built app. Code commit `68a2790`
 continues checkpoint `2b6e691`; all gates are green at the recorded ceilings.
+
+## 2026-12-05 — V8-16 Agents v2 acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors**; **712 passed, 0 failed**. The app started on the final tree after the Sandbox service gained its elevation dependency. |
+| Agent page | UIA named the page, title, `Preview` pill and each row; PrintWindow capture `artifacts/v8-16/agents-light-top.png` and `agents-dark-top.png` | The live page measured **3 installed · 2 running · 408.57–409.29 MB in supported caches** across the captures. Rows were Antigravity 2.33.0 (not running, 1.1 MB), Freebuff 0.0.208.0 (6 processes, 212.26–212.82 MB) and VS Code 1.149.0 (12 processes, 195.2–195.44 MB); no startup entry was reported. |
+| Sandbox state | `SandboxPolicy` + UIA on the built app | This PC is **Windows 11 Home (`EditionID=Core`)**. The card says `Not available on Windows Home` and `FPM will not pretend to deploy one`; the create action is disabled and no `.wsb` was written. `Open Windows Features` and `Sandbox folder` remain available. |
+| Helper enable | `HelperCommand.EnableSandboxFeature` fixed DISM arguments, confirmation in the view model and a new unit test | The typed, confirmed path is covered by **712 tests**. No UAC prompt was pressed, so elevated execution remains owner evidence. |
+| Detected agents & IDEs | `IAiToolDiscoveryService` read-only pass over the fixed ten-app catalog | Only installed apps appear; each row has version, running state, supported cache, startup state, a gated **Run in sandbox** and **Clean cache**. No agent config, token or chat was read. |
+| Footprint | UIA dump `artifacts/v8-16/agents-uia.txt`; captures `agents-light-footprint.png`, `agents-dark-top.png` | **0 startup items · 5 folders · 5 listening ports · 1.22 GB**. Folders were Antigravity data 835.93 MB, Freebuff cache 212.67 MB, VS Code cache 195.2 MB, Antigravity cache 1.1 MB and Freebuff data 592.87 KB; paths were redacted to `%USERPROFILE%`. Ports were TCP 55003 (Code PID 3060), 55034 (Code PID 15180) and 61804/62341/62342 (Freebuff PID 7344). |
+| Accessibility | UIA dump `artifacts/v8-16/agents-uia.txt` | The agent DataItems were named `Antigravity`, `Freebuff`, `Visual Studio Code`, and each folder row announced its agent, kind, size and redacted path. No CLR type name was announced. |
+| Cache handoff | **Clean cache** on Freebuff invoked; capture `artifacts/v8-16/deep-cleanup-agent-filter.png` | The existing Deep cleanup window opened with `Filtered to Freebuff: 1 measured cache row(s), 25.95 MB` and row `#9 Freebuff caches · Safe` (230 files, 5 subfolders). Nothing was deleted; the scan and confirmation remain in that window. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **289 literals / 11 files**; contrast **OK every documented pair in both themes**; **113 icons / 213 geometries up to date**. |
+| Not checked | live non-Home sandbox launch, helper UAC, export dialog, 360/460/640/1280 × Light/Dark matrix, keyboard traversal, reduced motion, non-125 % DPI | The Home edition cannot run Windows Sandbox, so creation/launch is not claimed. The helper enable path was not exercised against UAC. |
+| Final-tree recheck | Committed build started again, Agents selected, UIA dump `artifacts/v8-16/agents-uia-final.txt`, capture `agents-light-top.png` | The committed page still rendered **3 installed · 2 running · 409.29 MB** with the same three DataItems and `Not available on Windows Home`. The dev instance was stopped with `--exit`, no owner process was killed, and the tree stayed clean. |
+
+**V8-16 acceptance:** Agents v2 is implemented to §12 and observed on the built app. Code commit
+`0c74d1b`. All gates above are green at the recorded ceilings. The earlier probe with generic
+`PCManager.Core.Agents.*` DataItem names was repaired with container `AutomationProperties.Name`
+setters before the final captures.

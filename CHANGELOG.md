@@ -13,6 +13,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Agent management v2 (V8-16)**: the Agents page is now a working **Agent management · Preview**
+  surface. Its Agent Security Sandbox card reads the real edition and optional-feature state, is
+  honest on Windows Home, and enables the feature only through a confirmed typed helper command
+  that never restarts Windows. The page discovers the fixed Antigravity, Freebuff, Omnirush,
+  Cursor, VS Code, Windsurf, Claude, ChatGPT, Ollama and LM Studio catalog read-only, showing real
+  version, running state, supported cache, startup state and a recommendation-only cache budget.
+  **Clean cache** opens the existing Deep cleanup window filtered to that app, while **Run in
+  sandbox** stays gated on real availability. A redacted Markdown footprint report lists startup
+  items, scheduled tasks, folder sizes and listening ports without reading configs, tokens or
+  chats. Code `0c74d1b`; 712 tests, build 0/0, lint 289/11, contrast OK both themes, IconGen 113/213.
 - **Restore v2 (V8-15)**: the Restore page now measures a persisted default-settings baseline for
   browser, PDF/image/mail handlers, proxy, startup entries, FPM's hosts block and Debloat-journal
   Explorer/taskbar changes. It refreshes at startup and every 15 minutes, offers **Restore** or
