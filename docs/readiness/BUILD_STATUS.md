@@ -297,11 +297,11 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 `final-circle-tool-{light,dark}.png`, `final-region-overlay-light.png`,
 `final-portable-pill-light.png`, `portable-boost-log.txt`.
 
-## V8-15 runtime acceptance (measured 2026-12-05 on HEAD `eb4bd0a`)
+## V8-15 runtime acceptance (measured 2026-12-05 on HEAD `68a2790`)
 
 | Fact | Verified value |
 |---|---|
-| Code | V8-15 `eb4bd0a`, continuing the preserved checkpoint `2b6e691` |
+| Code | V8-15 `68a2790`, continuing the preserved checkpoint `2b6e691` |
 | Page | Restore opened from the rail at 1400×1050; title, breadcrumb, both tabs, heading, recommendation, `Manual reset`, rows and restore-point card rendered |
 | Baseline | First live read captured and saved a baseline; subsequent reads showed `No default-setting drift from the accepted baseline.` |
 | Rows | Browser `BraveHTML`, PDF `MSEdgePDF`, image/mail ProgIds, proxy `Direct connection`, 215 startup entries/0 new, hosts 0; Explorer/taskbar disabled with its no-journal reason |

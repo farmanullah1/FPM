@@ -1467,5 +1467,5 @@ full responsive/DPI matrix are unchanged and are not claimed.
 | Not checked | live UAC/list | Creating a restore point was not pressed (UAC); the elevated restore-point list, live Android/startup/hosts/restore-point rows, Dark page render and keyboard traversal remain unverified. |
 
 **V8-15 acceptance:** the default-settings drift, combined undo timeline, filters and restore-point
-confirmation are implemented and the page was exercised in the built app. Code commit `eb4bd0a`
+confirmation are implemented and the page was exercised in the built app. Code commit `68a2790`
 continues checkpoint `2b6e691`; all gates are green at the recorded ceilings.

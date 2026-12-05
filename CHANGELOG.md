@@ -21,7 +21,7 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   Android-snapshot, hosts and restore-point entries, with type/date filters and a real undo or an
   owner-specific route for each row. **Create restore point now** is confirmed; the Windows
   restore-point list is read-only and reports access-denied honestly when non-elevated. Code
-  `eb4bd0a`; 700 tests, build 0/0, lint 289/11, contrast OK both themes, IconGen 113/213.
+  `68a2790`; 700 tests, build 0/0, lint 289/11, contrast OK both themes, IconGen 113/213.
 - **Troubleshoot page (V8-14c)**: Protection now opens a dedicated in-app Troubleshoot surface
   with category cards, exact fix preview, confirm, run, verification/status and app-log records.
   Elevated fixes use the closed helper protocol; declined UAC is reported as
