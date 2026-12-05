@@ -275,6 +275,7 @@ public partial class MainWindow : FpmWindow
             DiskAnalysisViewModel => new DiskAnalysisView(),
             ToolboxViewModel => new ToolboxView(),
             DebloatViewModel => new DebloatView(),
+            TroubleshootViewModel => new TroubleshootView(),
             SettingsViewModel => new SettingsView(),
             _ => throw new InvalidOperationException($"No view is registered for {page.GetType().Name}.")
         };
