@@ -13,6 +13,24 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Tray, notifications and Feedback (V8-20)**: the tray now has **Pages** and **Windows**
+  submenus generated from a Core catalog: every in-app page (Debloat only while its feature is
+  enabled) and all eleven feature windows, plus Open FPM and Boost now. A `--tray-smoke` audit
+  programmatically invokes every route and logs the page or window it reached. Settings →
+  Notifications groups the three real producers — Boost results, health check results and cleanup
+  results — with per-type switches; quiet mode is applied before a balloon is shown, and a held
+  alert logs the reason. Feedback is a bottom-rail page with problem type, summary, description,
+  optional screenshot, a redacted diagnostic preview, a local Markdown bundle and a pre-filled
+  GitHub issue. Nothing is uploaded, and the issue opens only when the user presses the action.
+  Code `427c2bd`; build 0/0, **780 tests**, lint **265/10**, contrast OK both themes, IconGen
+  113/213. Live at 125 % DPI: the tray smoke reached all 16 visible page routes and all 11 window
+  routes, with Debloat correctly absent while off; Feedback was selected from the palette,
+  rendered in both themes, wrote a bundle whose diagnostic section was non-empty and contained no
+  user name or local path, and its diagnostic preview matched the bundle; a real health check
+  logged a shown alert, then a disabled type and active quiet hours each held it with the correct
+  reason; Notifications rendered its per-type switches and quiet card in both themes. Captures are
+  in `artifacts/v8-20/`. The shell balloon itself was not captured, and a real tray click, the
+  Boost and cleanup producers, the issue button and the 360/460/640/1280 matrix remain unexercised.
 - **Guided tour and contextual help (V8-19)**: the welcome screen now ends in **Show me around**
   or **Skip**. Show me around applies the chosen settings and starts a nine-step coach-mark tour
   across Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Settings → Features
