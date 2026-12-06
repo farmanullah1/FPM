@@ -1490,3 +1490,24 @@ continues checkpoint `2b6e691`; all gates are green at the recorded ceilings.
 `0c74d1b`. All gates above are green at the recorded ceilings. The earlier probe with generic
 `PCManager.Core.Agents.*` DataItem names was repaired with container `AutomationProperties.Name`
 setters before the final captures.
+
+## 2026-12-06 — V8-17 Debloat feature gate acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors**; **715 passed, 0 failed** (3 new gate tests). |
+| Default-off test | `DebloatFeatureGateTests` over `new AppSettings()` | Windows and Android flags, both explainer flags, `IsEnabled` and `IsAnyEnabled` are all false. |
+| CLI refusal | `FPM.exe --debloat` from the built output after an off-state launch | stdout `FPM debloat engine`; stderr `Refused: Windows debloat is turned off in Settings → Features.`; **exit code 3** (`CLI_EXIT:3`). |
+| Off-state UIA | dev app at 1400×820 logical / 125 % DPI; UIA dumps `artifacts/v8-17-off-uia.txt`, `v8-17-off-apps-uia.txt`, `v8-17-off-palette-uia.txt`, `v8-17-final-off-uia.txt` | No Debloat `ListItem` in the rail; Apps hub had **no Debloat row**; the open command palette had **no Debloat entry**. No owner process or setting was changed by the probe. |
+| Features explainer | Settings → Features; UIA toggle on **Windows debloat** then dump `v8-17-explainer-uia.txt` | The checkbox reverted to Off and the inline **Before you turn on Windows debloat** panel appeared with the scope/risk/undo/restore-point text and **Turn on Windows debloat** / **Cancel Windows debloat**. Invoking **Turn on** persisted `WindowsDebloatEnabled=true`, `WindowsDebloatExplainerSeen=true`. |
+| Windows-only state | UIA `v8-17-on-uia.txt`, `v8-17-debloat-tabs-uia.txt`, `v8-17-on-apps-uia.txt` | Rail gained **Debloat**; an Apps hub row and a palette entry appeared. On the Debloat page only **Windows tab** and **Apps tab** were present; **Android tab** was absent. Rail order read `... Storage, Apps, Debloat, Deep uninstall ...`. |
+| Both on | Settings **Android debloat** → explainer → **Turn on**; UIA `v8-17-both-tabs-uia.txt` | **Windows tab**, **Apps tab** and **Android tab** were all present. |
+| Android-only | Windows toggled Off while Android stayed On; UIA `v8-17-android-only-uia.txt` | Only **Android tab** remained; the page opened on Android content and showed the honest `ADB status: NoDevice - No Android device is connected.` state. |
+| Off again | Android toggled Off; UIA `v8-17-off-again-uia.txt`, `v8-17-final-off-uia.txt` | Both status flags read Off; the Debloat rail item disappeared again; dev settings were restored to both off with explainer flags false, and the app was stopped with `--dev --exit` (no `FPM.exe` remained). |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **289 literals / 11 files** (baseline not raised); contrast **OK every documented pair in both themes**; **113 icons / 213 geometries up to date**. |
+| Not checked | live debloat apply/UAC, live Android device action, Light/Dark screenshot matrix, keyboard traversal, non-125 % DPI | The gate only reveals existing pages; no registry, service, app or device action was run. No screenshot claim is made for this card. |
+
+**V8-17 acceptance:** both debloat modules are off and hidden by default, the one-time explainer
+and explicit **Turn on** are live, the CLI and every off-state surface refuse/omit Debloat, and the
+enabled rail/tabs follow the Windows/Android flags. Code commit `bba062e`; all gates above are green
+at the recorded ceilings.

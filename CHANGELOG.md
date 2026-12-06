@@ -13,6 +13,16 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Debloat feature gate (V8-17)**: Windows and Android debloat are now off by default and hidden
+  until enabled in **Settings → Features**. Each has a one-time inline explainer covering scope,
+  risks, undo and restore-point/backup expectations, followed by an explicit **Turn on**. While
+  Windows debloat is off there is no rail item, Apps hub row, palette entry or `Ctrl+7` route, and
+  `FPM.exe --debloat …` refuses with exit code 3 and the documented
+  `Windows debloat is turned off in Settings → Features.` message. Existing journals stay readable
+  from Restore → Undo. When enabled, the rail item sits between Apps and AI Tools and the Debloat
+  page shows only the Windows/Apps or Android tabs that are enabled, opening Android directly when
+  it is the only module on. Code `bba062e`; 715 tests, build 0/0, lint 289/11, contrast OK both
+  themes, IconGen 113/213.
 - **Agent management v2 (V8-16)**: the Agents page is now a working **Agent management · Preview**
   surface. Its Agent Security Sandbox card reads the real edition and optional-feature state, is
   honest on Windows Home, and enables the feature only through a confirmed typed helper command

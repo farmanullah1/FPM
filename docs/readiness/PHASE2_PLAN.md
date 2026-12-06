@@ -180,7 +180,7 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-14c | Troubleshoot page | **DONE 2026-12-04** — category cards, exact preview, confirm/run/verify/log flow, closed helper integration and declined-UAC status; 693 tests |
 | V8-15 | Restore v2 | **DONE 2026-12-05** — code `68a2790` (checkpoint `2b6e691`); persisted default-settings baseline with startup + 15-minute checks, current/baseline values and Keep current, confirmed proxy and restore-point writes, combined undo timeline with type/date filters and real/owner-routed actions, startup journal, bounded Android/hosts/restore-point rows; page runtime-verified at 1400×1050 with 700 tests, build 0/0, lint 289/11, contrast OK both, IconGen 113/213. Restore-point list needs admin and says so; creation UAC not pressed |
 | V8-16 | Agents v2 | **DONE 2026-12-05** — code `0c74d1b`; edition-aware Sandbox card with graded Home/FeatureOff/Available states and a confirmed typed helper enable path, 10-app read-only AI agent/IDE discovery with version, running state, supported cache, startup entry, Run in sandbox and Clean cache → filtered Deep cleanup, recommendation-only cache budget, and a redacted Markdown footprint report of startup items, scheduled tasks, folder sizes and owned listening ports; live page at 1400×820 logical measured 3 installed / 2 running / 408.57–409.29 MB caches and 5 folders / 5 ports / 1.22 GB, UIA-named rows, Light+Dark captures; build 0/0, 712 tests, lint 289/11, contrast OK both, IconGen 113/213. Home sandbox launch and helper UAC remain unexercised |
-| V8-17 | Debloat gate | open |
+| V8-17 | Debloat gate | **DONE 2026-12-06** — code `bba062e`; both modules persist Off by default with a one-time inline explainer and explicit **Turn on**; while Windows is Off the rail item, Apps hub row, palette entries, Ctrl+7 route and `--debloat` CLI are absent/refused (exit 3 with the exact message), while Restore keeps existing journals readable; enabling puts Debloat between Apps and AI Tools and the page shows only enabled Windows/Apps or Android tabs, choosing Android when it is the only module. Live UIA verified off, Windows-only, both, Android-only and off-again states on the built app; build 0/0, 715 tests, lint 289/11, contrast OK both, IconGen 113/213. No live debloat apply/UAC run or Android device action was attempted |
 | V8-18 | Settings v2 + About | open |
 | V8-19 | Guided tour + help | open |
 | V8-20 | Tray/notifications/palette | open |
@@ -188,4 +188,4 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-17 (Debloat gate).
+**Next card:** V8-18 (Settings v2 + About).
