@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core.Health;
+using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.ViewModels;
@@ -17,6 +18,7 @@ public sealed partial class HealthCheckViewModel : ObservableObject
     private readonly IHealthScoreService _scores;
     private readonly ISettingsService _settings;
     private readonly IAppLogger _logger;
+    private readonly ITrayNotificationService? _notifications;
 
     private CancellationTokenSource? _cancellation;
     private bool _isRunning;
@@ -33,12 +35,14 @@ public sealed partial class HealthCheckViewModel : ObservableObject
         IHealthCheckService service,
         IHealthScoreService scores,
         ISettingsService settings,
-        IAppLogger logger)
+        IAppLogger logger,
+        ITrayNotificationService? notifications = null)
     {
         _service = service;
         _scores = scores;
         _settings = settings;
         _logger = logger;
+        _notifications = notifications;
 
         // Each row is a real stage; the description says only what the stage reads.
         Stages = new ObservableCollection<HealthCheckStageItem>(
@@ -294,6 +298,14 @@ public sealed partial class HealthCheckViewModel : ObservableObject
         SubtitleText = report.SummaryText;
         CurrentStageTitle = string.Empty;
         RaiseProgressProperties();
+
+        if (report.Completed && !report.Cancelled)
+        {
+            _notifications?.Notify(
+                NotificationKind.HealthCheck,
+                "Health check complete",
+                $"{TitleText}: {SummaryText}");
+        }
     }
 
     private void MarkStopped(string title, string subtitle)

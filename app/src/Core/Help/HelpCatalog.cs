@@ -138,6 +138,15 @@ public static class HelpCatalog
                     "Every change is planned and reviewed with its typed action and undo data.",
                     "Unsupported or protected items stay disabled with the reason shown.",
                 }),
+            ["feedback"] = new(
+                "Feedback",
+                "A local form, a redacted diagnostic preview and a pre-filled GitHub issue you submit yourself.",
+                new[]
+                {
+                    "The bundle is written under FPM's data folder; the screenshot is copied, never uploaded.",
+                    "The diagnostic preview excludes your name, local paths, settings values, tokens and documents.",
+                    "Open GitHub issue opens a browser page; FPM never posts the issue for you.",
+                }),
             ["settings"] = new(
                 "Settings",
                 "Searchable preference groups, reset actions, Help and the real About page.",

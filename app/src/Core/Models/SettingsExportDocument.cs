@@ -32,6 +32,7 @@ public sealed class SettingsExportDocument
     public bool TextSelectionToolbarEnabled { get; set; }
     public List<string> PinnedAiToolIds { get; set; } = new();
     public List<string> HiddenAiToolIds { get; set; } = new();
+    public NotificationTypeSettings Notifications { get; set; } = new();
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -62,6 +63,7 @@ public sealed class SettingsExportDocument
             TextSelectionToolbarEnabled = settings.TextSelectionToolbarEnabled,
             PinnedAiToolIds = new List<string>(settings.PinnedAiToolIds),
             HiddenAiToolIds = new List<string>(settings.HiddenAiToolIds),
+            Notifications = settings.Notifications.Copy(),
         };
 
     public string Serialize() => JsonSerializer.Serialize(this, JsonOptions);
@@ -163,5 +165,6 @@ public sealed class SettingsExportDocument
         settings.TextSelectionToolbarEnabled = TextSelectionToolbarEnabled;
         settings.PinnedAiToolIds = new List<string>(PinnedAiToolIds);
         settings.HiddenAiToolIds = new List<string>(HiddenAiToolIds);
+        settings.Notifications = (Notifications ?? new NotificationTypeSettings()).Copy();
     }
 }

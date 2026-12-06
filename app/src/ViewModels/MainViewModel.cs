@@ -53,6 +53,7 @@ public sealed partial class MainViewModel : ObservableObject
         RestoreViewModel restore,
         AgentsViewModel agents,
         DebloatViewModel debloat,
+        FeedbackViewModel feedback,
         SettingsViewModel settingsPage,
         NavigationService navigation,
         ISettingsService settings,
@@ -100,10 +101,11 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox)
         };
 
-        // Settings is pinned under the rail separator, so it lives in its own one-item list.
+        // Settings and Feedback are pinned under the rail separator (v8.2 §4/O1).
         SettingsItems = new ObservableCollection<NavigationItem>
         {
-            new(PageKeys.Settings, "Settings", "Preferences and about", "Settings", settingsPage)
+            new(PageKeys.Settings, "Settings", "Preferences and about", "Settings", settingsPage),
+            new(PageKeys.Feedback, "Feedback", "Report a problem", "Feedback", feedback),
         };
 
         // Compact bottom bar order (v8.2 §4): Home · Protection · Storage · Apps · More.
@@ -282,6 +284,7 @@ public sealed partial class MainViewModel : ObservableObject
             _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         }
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Feedback", "Navigation", string.Empty, () => SelectPage(PageKeys.Feedback)));
 
         // §7.6: the same surface, in its own window.
         _allCommands.Add(new CommandPaletteEntry("Open health check window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.HealthCheck)));
@@ -537,6 +540,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>W5/§4: show Home so the toolbar's Boost consent question can be answered.</summary>
     public void ShowHomeForBoostConsent() => SelectPage(PageKeys.Home);
+
+    /// <summary>V8-20: the tray uses the same route resolver as the palette, including Memory.</summary>
+    public void NavigateFromTray(string pageKey) => SelectPage(pageKey);
 
     private void SelectPage(string pageKey)
     {

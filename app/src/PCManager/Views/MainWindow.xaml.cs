@@ -301,6 +301,7 @@ public partial class MainWindow : FpmWindow
             TroubleshootViewModel => new TroubleshootView(),
             RestoreViewModel => new RestoreView(),
             AgentsViewModel => new AgentsView(),
+            FeedbackViewModel => new FeedbackView(),
             SettingsViewModel => new SettingsView(),
             _ => throw new InvalidOperationException($"No view is registered for {page.GetType().Name}.")
         };

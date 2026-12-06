@@ -23,6 +23,9 @@ public static class PageKeys
     public const string Troubleshoot = "troubleshoot";
     public const string Restore = "restore";
     public const string Agents = "agents";
+
+    /// <summary>FB-01: the bottom-rail feedback form.</summary>
+    public const string Feedback = "feedback";
 }
 
 /// <summary>Cross-page navigation, implemented by the shell view model.</summary>

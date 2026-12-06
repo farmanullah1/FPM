@@ -130,6 +130,10 @@ public sealed partial class DeepCleanupViewModel
         UndoReportCommand.NotifyCanExecuteChanged();
         IsReviewVisible = false;
         IsReportVisible = true;
+        _notifications?.Notify(
+            NotificationKind.Cleanup,
+            "Deep cleanup finished",
+            $"{ReportFreedText} reclaimed · {ReportSkippedText}. Open the report for details.");
     }
 
     private void CloseReport()

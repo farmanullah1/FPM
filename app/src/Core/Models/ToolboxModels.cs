@@ -221,6 +221,9 @@ public sealed class AppSettings
     /// <summary>v7 §16.3: quiet hours and the full-screen preference; no Windows state is written.</summary>
     public QuietModeSettings QuietMode { get; set; } = new();
 
+    /// <summary>V8-20 UX-06: per-type switches for the tray alerts FPM actually raises.</summary>
+    public NotificationTypeSettings Notifications { get; set; } = new();
+
     /// <summary>v7 §16.2: first-run onboarding was completed or deliberately skipped.</summary>
     public bool OnboardingCompleted { get; set; } = true;
 

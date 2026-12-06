@@ -246,6 +246,12 @@ public sealed partial class SettingsViewModel
                 QuietHoursStartText = "22:00";
                 QuietHoursEndText = "07:00";
                 ApplyQuietHours();
+                _settings.Current.Notifications.Reset();
+                _settings.Save();
+                foreach (NotificationTypeOption option in NotificationTypes)
+                {
+                    option.Refresh();
+                }
                 break;
 
             case SettingsSections.Privacy:

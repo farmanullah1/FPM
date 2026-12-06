@@ -1,0 +1,144 @@
+<UserControl x:Class="PCManager.Views.FeedbackView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             AutomationProperties.Name="Feedback">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Home › Feedback"
+                                    IconKey="Feedback"
+                                    Title="Feedback"
+                                    Subtitle="Report a problem or suggest an improvement without uploading anything"
+                                    PrimaryText="Create local bundle"
+                                    PrimaryCommand="{Binding CreateBundleCommand}"
+                                    PrimaryAutomationName="Create a local feedback bundle" />
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}"
+                       AutomationProperties.LiveSetting="Polite"
+                       AutomationProperties.Name="Feedback status" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="{StaticResource Thickness.3}">
+            <StackPanel MaxWidth="{StaticResource App.ContentMaxWidth}"
+                        HorizontalAlignment="Stretch">
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}">
+                    <StackPanel>
+                        <TextBlock Text="What happened?" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="FPM writes the form and the diagnostic summary you choose into a local bundle. Nothing leaves this PC until you open an issue and submit it yourself." />
+
+                        <TextBlock Text="Problem type" FontWeight="SemiBold"
+                                   Margin="{StaticResource Thickness.Top.3}" />
+                        <ComboBox ItemsSource="{Binding ProblemTypes}"
+                                  SelectedItem="{Binding SelectedProblemType, Mode=TwoWay}"
+                                  AutomationProperties.Name="Feedback problem type"
+                                  HorizontalAlignment="Stretch" />
+
+                        <TextBlock Text="Summary" FontWeight="SemiBold"
+                                   Margin="{StaticResource Thickness.Top.3}" />
+                        <TextBox Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Feedback summary"
+                                 MaxLength="160" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="One short line, for example: Deep cleanup reported a folder I did not select." />
+
+                        <TextBlock Text="What did you expect, and what happened?" FontWeight="SemiBold"
+                                   Margin="{StaticResource Thickness.Top.3}" />
+                        <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Feedback description"
+                                 AcceptsReturn="True" TextWrapping="Wrap"
+                                 MinHeight="120" VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
+                        Padding="{StaticResource Thickness.4}">
+                    <StackPanel>
+                        <TextBlock Text="Screenshot" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ScreenshotHint}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <Grid Margin="{StaticResource Thickness.Top.2}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding ScreenshotText}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"
+                                       AutomationProperties.Name="Attached screenshot" />
+                            <Button Grid.Column="1" Content="Choose image" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ChooseScreenshotCommand}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    AutomationProperties.Name="Choose a feedback screenshot" />
+                            <Button Grid.Column="2" Content="Clear" Style="{StaticResource PillButton}"
+                                    Command="{Binding ClearScreenshotCommand}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    AutomationProperties.Name="Remove the feedback screenshot" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
+                        Padding="{StaticResource Thickness.4}">
+                    <StackPanel>
+                        <TextBlock Text="Diagnostics" FontSize="16" FontWeight="SemiBold" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}"
+                                  Content="Attach the redacted diagnostic summary"
+                                  IsChecked="{Binding IncludeDiagnostics, Mode=TwoWay}"
+                                  Margin="{StaticResource Thickness.Top.2}"
+                                  AutomationProperties.Name="Attach the redacted diagnostic summary" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="Preview first. This contains FPM's version, commit, channel, runtime and real process counters. It excludes your name, local paths, settings values, tokens and documents." />
+
+                        <Border Style="{StaticResource RowCard}" Margin="{StaticResource Thickness.Top.2}">
+                            <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <TextBlock Text="{Binding DiagnosticPreview}"
+                                           FontFamily="Consolas" FontSize="10.5" TextWrapping="Wrap"
+                                           AutomationProperties.Name="Redacted diagnostic summary preview" />
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
+                        Padding="{StaticResource Thickness.4}">
+                    <StackPanel>
+                        <TextBlock Text="Send it" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding ReportIssueHint}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <WrapPanel Margin="{StaticResource Thickness.Top.2}">
+                            <Button Content="Create local bundle" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CreateBundleCommand}"
+                                    Margin="{StaticResource Thickness.Right.2}"
+                                    AutomationProperties.Name="Create local feedback bundle" />
+                            <Button Content="Open GitHub issue" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding OpenIssueCommand}"
+                                    Margin="{StaticResource Thickness.Right.2}"
+                                    AutomationProperties.Name="Open a pre-filled GitHub issue" />
+                            <Button Content="Open bundle folder" Style="{StaticResource PillButton}"
+                                    Command="{Binding OpenBundleFolderCommand}"
+                                    AutomationProperties.Name="Open the feedback bundle folder" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding BundleText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" FontFamily="Consolas"
+                                   Margin="{StaticResource Thickness.Top.2}"
+                                   AutomationProperties.Name="Feedback bundle path" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Margin="{StaticResource Thickness.Top.2}"
+                                   Text="The issue opens in your browser with a title and body. Review it there, attach the screenshot or bundle only if it is safe to share, then submit. FPM never posts for you." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

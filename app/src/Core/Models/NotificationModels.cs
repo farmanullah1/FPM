@@ -1,0 +1,116 @@
+namespace PCManager.Core.Models;
+
+/// <summary>V8-20 UX-06: the notification groups FPM can actually raise.</summary>
+public enum NotificationKind
+{
+    Boost = 0,
+    HealthCheck = 1,
+    Cleanup = 2,
+}
+
+/// <summary>A user-facing notification type; every row maps to a real producer.</summary>
+public sealed record NotificationTypeDefinition(
+    NotificationKind Kind,
+    string Label,
+    string Description);
+
+/// <summary>The per-type switches shown in Settings → Notifications.</summary>
+public sealed class NotificationTypeSettings
+{
+    public bool BoostEnabled { get; set; } = true;
+
+    public bool HealthCheckEnabled { get; set; } = true;
+
+    public bool CleanupEnabled { get; set; } = true;
+
+    public bool IsEnabled(NotificationKind kind) => kind switch
+    {
+        NotificationKind.Boost => BoostEnabled,
+        NotificationKind.HealthCheck => HealthCheckEnabled,
+        NotificationKind.Cleanup => CleanupEnabled,
+        _ => false,
+    };
+
+    public void SetEnabled(NotificationKind kind, bool enabled)
+    {
+        switch (kind)
+        {
+            case NotificationKind.Boost:
+                BoostEnabled = enabled;
+                break;
+            case NotificationKind.HealthCheck:
+                HealthCheckEnabled = enabled;
+                break;
+            case NotificationKind.Cleanup:
+                CleanupEnabled = enabled;
+                break;
+        }
+    }
+
+    public void Reset()
+    {
+        BoostEnabled = true;
+        HealthCheckEnabled = true;
+        CleanupEnabled = true;
+    }
+
+    public NotificationTypeSettings Copy() => new()
+    {
+        BoostEnabled = BoostEnabled,
+        HealthCheckEnabled = HealthCheckEnabled,
+        CleanupEnabled = CleanupEnabled,
+    };
+}
+
+public static class NotificationCatalog
+{
+    public static IReadOnlyList<NotificationTypeDefinition> All { get; } = new[]
+    {
+        new NotificationTypeDefinition(
+            NotificationKind.Boost,
+            "Boost results",
+            "A tray alert after Boost trims memory. Manual Home and toolbar results stay in the page."),
+        new NotificationTypeDefinition(
+            NotificationKind.HealthCheck,
+            "Health check results",
+            "A tray alert when a completed check has a result to read. Cancelled checks stay silent."),
+        new NotificationTypeDefinition(
+            NotificationKind.Cleanup,
+            "Cleanup results",
+            "A tray alert after a confirmed Deep cleanup finishes, with the measured result."),
+    };
+
+    public static NotificationTypeDefinition Get(NotificationKind kind) =>
+        All.First(definition => definition.Kind == kind);
+}
+
+/// <summary>Why an alert was shown or held, so the caller can log an honest reason.</summary>
+public readonly record struct NotificationDecision(bool ShouldShow, string Reason);
+
+/// <summary>
+/// Pure policy for UX-06: a type switch must be on, and quiet mode must not be holding alerts.
+/// No Windows dependency, so every combination is testable.
+/// </summary>
+public static class NotificationPolicy
+{
+    public static NotificationDecision Decide(
+        NotificationKind kind,
+        NotificationTypeSettings settings,
+        QuietModeEvaluation quiet)
+    {
+        if (!settings.IsEnabled(kind))
+        {
+            return new NotificationDecision(false, "that notification type is turned off");
+        }
+
+        if (quiet.IsQuiet)
+        {
+            string reason = quiet.Trigger == QuietModeTrigger.FullscreenApp
+                ? "a full-screen app or presentation is running"
+                : "quiet hours are active";
+            return new NotificationDecision(false, reason);
+        }
+
+        return new NotificationDecision(true, "shown");
+    }
+}

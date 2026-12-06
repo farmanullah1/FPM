@@ -31,6 +31,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
     private readonly StorageViewModel? _storageCenter;
     private readonly IRestorePointService? _restorePoints;
     private readonly ISettingsService? _settings;
+    private readonly ITrayNotificationService? _notifications;
 
     private CleanupScanResult? _scan;
     private CancellationTokenSource? _scanCancellation;
@@ -58,7 +59,8 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         IRestorePointService? restorePoints = null,
         ISettingsService? settings = null,
         ICleanupReportExporter? exporter = null,
-        IQuarantineService? quarantine = null)
+        IQuarantineService? quarantine = null,
+        ITrayNotificationService? notifications = null)
     {
         _scanner = scanner;
         _parser = parser;
@@ -72,6 +74,7 @@ public sealed partial class DeepCleanupViewModel : ViewModelBase
         _storageCenter = storageCenter;
         _restorePoints = restorePoints;
         _settings = settings;
+        _notifications = notifications;
         InitializeSheetSettings();
 
         foreach (CleanupMode mode in CleanupModes.Selectable)

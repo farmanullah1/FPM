@@ -17,7 +17,9 @@ using PCManager.Services.Windows;
 using MotionKit = PCManager.Motion.Motion;
 using PCManager.Services.Abstractions;
 using PCManager.Services.DependencyInjection;
+using PCManager.Services.Feedback;
 using PCManager.Services.Install;
+using PCManager.Services.Notifications;
 using PCManager.ViewModels;
 using PCManager.Views;
 
@@ -160,6 +162,11 @@ public partial class App : Application
         collection.AddSingleton<IAiToolWindowService>(sp => new AiToolWindowService(
             () => sp.GetRequiredService<AiToolWindowViewModel>()));
         collection.AddSingleton<IUserConfirmationService, MessageBoxConfirmationService>();
+        collection.AddSingleton<IFeedbackBundleService>(_ => new FeedbackBundleService());
+        collection.AddSingleton<IImagePickerService, ImagePickerService>();
+        collection.AddSingleton<PCManager.Services.Notifications.TrayNotificationService>();
+        collection.AddSingleton<ITrayNotificationService>(sp =>
+            sp.GetRequiredService<PCManager.Services.Notifications.TrayNotificationService>());
 
         // §7.6: one feature window per key, opened from the palette, the tray or a page's Pop-out.
         collection.AddSingleton<IFeatureWindowService>(sp => new FeatureWindowService(
@@ -218,6 +225,7 @@ public partial class App : Application
         collection.AddSingleton<TroubleshootViewModel>();
         collection.AddSingleton<RestoreViewModel>();
         collection.AddSingleton<AgentsViewModel>();
+        collection.AddSingleton<FeedbackViewModel>();
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
@@ -357,8 +365,8 @@ public partial class App : Application
         }
     }
 
-    /// <summary>Shows the main window and lands it on the Process page (§7.4, V8-07).</summary>
-    private void OpenProcessPageFromTray()
+    /// <summary>V8-20: every tray page route shows the shell and lands on the named page.</summary>
+    private void OpenPageFromTray(string pageKey)
     {
         RequestShow();
 
@@ -367,11 +375,38 @@ public partial class App : Application
             return;
         }
 
-        NavigationItem? page = shell.Pages.FirstOrDefault(item => item.Key == PageKeys.Process);
+        shell.NavigateFromTray(pageKey);
+    }
 
-        if (page is not null)
+    private void AddTrayPageRoutes(System.Windows.Forms.ToolStripItemCollection items)
+    {
+        ISettingsService? settings = _services?.GetService<ISettingsService>();
+        bool debloatEnabled = settings is not null &&
+            DebloatFeatureGate.IsAnyEnabled(settings.Current);
+
+        foreach (TrayRoute route in TrayRoutes.Pages)
         {
-            shell.NavigateToPageCommand.Execute(page);
+            if (string.Equals(route.Key, PageKeys.Debloat, StringComparison.Ordinal) &&
+                !debloatEnabled)
+            {
+                continue;
+            }
+
+            items.Add(
+                route.Label,
+                IconRasterizer.ToBitmap(route.IconKey, 16),
+                (_, _) => OpenPageFromTray(route.Key));
+        }
+    }
+
+    private static void AddTrayWindowRoutes(System.Windows.Forms.ToolStripItemCollection items)
+    {
+        foreach (TrayRoute route in TrayRoutes.Windows)
+        {
+            items.Add(
+                route.Label,
+                IconRasterizer.ToBitmap(route.IconKey, 16),
+                (_, _) => FeatureWindows.Show(route.Key));
         }
     }
 
@@ -389,27 +424,25 @@ public partial class App : Application
             var menu = new System.Windows.Forms.ContextMenuStrip();
             menu.Items.Add("Open FPM", IconRasterizer.ToBitmap("Logo", 16), (_, _) => RequestShow());
 
-            // §7.6: the tray opens the feature windows whether or not the main window is showing.
-            menu.Items.Add("Health check", IconRasterizer.ToBitmap("HealthCheck", 16),
-                (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthCheck));
-            menu.Items.Add("Deep cleanup", IconRasterizer.ToBitmap("DeepCleanup", 16),
-                (_, _) => FeatureWindows.Show(FeatureSurfaces.DeepCleanup));
-            menu.Items.Add("Health score", IconRasterizer.ToBitmap("HealthCheck", 16),
-                (_, _) => FeatureWindows.Show(FeatureSurfaces.HealthScore));
-            menu.Items.Add("Growth watch", IconRasterizer.ToBitmap("Storage", 16),
-                (_, _) => FeatureWindows.Show(FeatureSurfaces.GrowthWatch));
+            if (!toolbarOnly)
+            {
+                menu.Items.Add("Boost now", IconRasterizer.ToBitmap("Memory", 16),
+                    async (_, _) => await TrayBoostAsync());
 
-            // V8-07: the tray reaches the Process page, not only the pop-out windows.
-            menu.Items.Add("Process page", IconRasterizer.ToBitmap("Process", 16),
-                (_, _) => OpenProcessPageFromTray());
+                var pages = new System.Windows.Forms.ToolStripMenuItem("Pages");
+                AddTrayPageRoutes(pages.DropDownItems);
+                menu.Items.Add(pages);
+            }
+
+            // §7.6: feature windows survive the hidden main window, so they stay on the tray in
+            // both full and toolbar-only runs.
+            var windows = new System.Windows.Forms.ToolStripMenuItem("Windows");
+            AddTrayWindowRoutes(windows.DropDownItems);
+            menu.Items.Add(windows);
 
             if (toolbarOnly)
             {
                 menu.Items.Add("Hide toolbar", IconRasterizer.ToBitmap("Toolbox", 16), (_, _) => HideToolbarFromTray());
-            }
-            else
-            {
-                menu.Items.Add("Boost now", IconRasterizer.ToBitmap("Memory", 16), async (_, _) => await TrayBoostAsync());
             }
 
             menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
@@ -417,6 +450,10 @@ public partial class App : Application
             _trayMenu = menu;
             _tray.ContextMenuStrip = menu;
             _tray.DoubleClick += (_, _) => RequestShow();
+            if (_services?.GetService<PCManager.Services.Notifications.TrayNotificationService>() is { } notifications)
+            {
+                notifications.Attach(_tray);
+            }
             ThemeService.ThemeApplied += UpdateTrayIcon;
         }
         catch (Exception ex)
@@ -805,24 +842,71 @@ public partial class App : Application
     /// </summary>
     private void RunTraySmoke()
     {
-        if (!_traySmoke || _trayMenu is null || MainWindow is null)
+        if (!_traySmoke || _trayMenu is null || MainWindow is not { } window)
         {
             return;
         }
 
         IAppLogger? logger = _services?.GetService<IAppLogger>();
-        MainWindow.Hide();
+        MainViewModel? shell = window.DataContext as MainViewModel;
+        window.Hide();
         logger?.Info("Tray smoke: main window hidden.");
 
-        foreach (string label in new[] { "Health score", "Growth watch" })
-        {
-            System.Windows.Forms.ToolStripItem? item = _trayMenu.Items
-                .OfType<System.Windows.Forms.ToolStripItem>()
-                .FirstOrDefault(candidate => candidate.Text == label);
+        System.Windows.Forms.ToolStripMenuItem? pages = _trayMenu.Items
+            .OfType<System.Windows.Forms.ToolStripMenuItem>()
+            .FirstOrDefault(candidate => candidate.Text == "Pages");
+        System.Windows.Forms.ToolStripMenuItem? windows = _trayMenu.Items
+            .OfType<System.Windows.Forms.ToolStripMenuItem>()
+            .FirstOrDefault(candidate => candidate.Text == "Windows");
 
-            item?.PerformClick();
-            logger?.Info($"Tray smoke: tray item '{label}' clicked ({(item is null ? "missing" : "found")}).");
+        if (pages is null || windows is null || shell is null)
+        {
+            logger?.Info("Tray smoke: Pages, Windows or the shell was not available.");
+            return;
         }
+
+        foreach (TrayRoute route in TrayRoutes.Pages)
+        {
+            System.Windows.Forms.ToolStripItem? item = pages.DropDownItems
+                .OfType<System.Windows.Forms.ToolStripItem>()
+                .FirstOrDefault(candidate => candidate.Text == route.Label);
+
+            if (item is null)
+            {
+                logger?.Info($"Tray smoke: page route '{route.Label}' is absent (feature off or unsupported).");
+                continue;
+            }
+
+            item.PerformClick();
+            string expected = string.Equals(route.Key, PageKeys.Memory, StringComparison.Ordinal)
+                ? PageKeys.Process
+                : route.Key;
+            bool matched = string.Equals(shell.SelectedPage?.Key, expected, StringComparison.Ordinal);
+            logger?.Info(
+                $"Tray smoke: page '{route.Label}' -> {shell.SelectedPage?.Key ?? "none"} " +
+                (matched ? "OK" : "MISMATCH") + ".");
+            window.Hide();
+        }
+
+        foreach (TrayRoute route in TrayRoutes.Windows)
+        {
+            System.Windows.Forms.ToolStripItem? item = windows.DropDownItems
+                .OfType<System.Windows.Forms.ToolStripItem>()
+                .FirstOrDefault(candidate => candidate.Text == route.Label);
+
+            if (item is null)
+            {
+                logger?.Info($"Tray smoke: window route '{route.Label}' is missing.");
+                continue;
+            }
+
+            item.PerformClick();
+            bool open = FeatureWindows.Current?.IsOpen(route.Key) == true;
+            logger?.Info($"Tray smoke: window '{route.Label}' open={open}.");
+            FeatureWindows.Current?.CloseAll();
+        }
+
+        logger?.Info("Tray smoke: route audit complete.");
     }
 
     private void RequestShow()
@@ -1084,18 +1168,10 @@ public partial class App : Application
         try
         {
             var trim = await boost.OptimizeAsync();
-
-            if (_services?.GetService<IQuietModeService>() is { } quiet &&
-                quiet.ShouldSuppressNotification(DateTime.Now))
-            {
-                _services?.GetService<IAppLogger>()?.Info(
-                    "Tray boost notification held by quiet mode.");
-                return;
-            }
-
-            _tray?.ShowBalloonTip(3000, AppInfo.ProductName,
-                $"{trim.WorkingSetsTrimmed} working sets trimmed. Available memory {trim.AvailableDeltaText}.",
-                System.Windows.Forms.ToolTipIcon.Info);
+            _services?.GetService<ITrayNotificationService>()?.Notify(
+                NotificationKind.Boost,
+                "Boost finished",
+                $"{trim.WorkingSetsTrimmed} working sets trimmed. Available memory {trim.AvailableDeltaText}.");
         }
         catch (Exception ex)
         {

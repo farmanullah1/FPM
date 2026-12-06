@@ -9,6 +9,37 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
+                <TextBlock Text="Notification types" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="FPM groups its tray alerts by what produced them. Turn off a group to keep its results in the page only." />
+                <ItemsControl ItemsSource="{Binding NotificationTypes}"
+                              Margin="{StaticResource Thickness.Top.2}">
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Label}" />
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource RowCard}">
+                                <StackPanel>
+                                    <CheckBox Style="{StaticResource ToggleSwitch}"
+                                              Content="{Binding Label}"
+                                              IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                              AutomationProperties.Name="{Binding Label}" />
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}"
+                                               TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}"
+                Margin="{StaticResource Thickness.Top.3}">
+            <StackPanel>
                 <TextBlock Text="Quiet mode" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="Holds FPM notifications during your quiet hours and while a full-screen app or presentation runs. In-app status messages still update." />
@@ -51,7 +82,7 @@
                         Command="{Binding RefreshQuietModeCommand}"
                         AutomationProperties.Name="Refresh quiet mode status" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="FPM does not create a Windows scheduled task yet, so there is no background scan to pause; the cleanup schedule card is a preview. Separate low-disk, scan-complete, memory and cleanup-result alerts do not exist yet." />
+                           Text="FPM raises tray alerts for Boost results, completed health checks and confirmed cleanups. Quiet mode holds every enabled group; the in-app status lines still update. No background scan or Windows scheduled task is running to pause." />
             </StackPanel>
         </Border>
     </StackPanel>
