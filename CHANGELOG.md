@@ -13,6 +13,23 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Settings v2 + About (V8-18)**: Settings is now ten searchable, collapsible groups with a
+  **Reset this section** action: General, Performance, Appearance, Features, Desktop toolbar,
+  Cleanup, Notifications, Privacy & data, Help and About & data. Search matches every control's
+  title and keywords, opens the owning section, restores the previous expansion when cleared and
+  shows an honest no-results state. The page is split into section views so the shell stays 279
+  lines rather than growing past the file-size rule. Added real controls for restore-toolbar-at-
+  sign-in, cleanup quarantine/restore-point defaults, a theme dropdown (System/Light/Dark), the
+  language choice and an edit-toolbar route. The new in-app **About** page reads the assembly
+  version, SDK commit, build date, runtime and channel (Release/Debug/Portable) instead of hard-
+  coded values, with licence, third-party notices, Releases, issue reporting and no-telemetry
+  disclaimer. Code `4d44c3e`; build 0/0, **757 tests**, lint **265/10** (baseline lowered from
+  289/11), contrast OK both themes, IconGen 113/213. Live at 125 % DPI: search
+  `quarantine`, `commit`, `quiet hours`, `restore toolbar at sign-in` and `build date` each showed
+  only the owning section; General collapsed 489 → 60 px and expanded back; **Reset Notifications**
+  restored Off/22:00–07:00; About showed **Version 1.0.0 · Commit 4dc4df2 · build 2026-12-06
+  19:16 · Debug**. Light/Dark captures are in `artifacts/v8-18/`. External-link buttons were not
+  pressed and the full 360/460/640/1280 matrix, keyboard traversal and non-125 % DPI remain open.
 - **Debloat feature gate (V8-17)**: Windows and Android debloat are now off by default and hidden
   until enabled in **Settings → Features**. Each has a one-time inline explainer covering scope,
   risks, undo and restore-point/backup expectations, followed by an explicit **Turn on**. While

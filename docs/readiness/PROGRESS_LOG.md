@@ -1511,3 +1511,20 @@ setters before the final captures.
 and explicit **Turn on** are live, the CLI and every off-state surface refuse/omit Debloat, and the
 enabled rail/tabs follow the Windows/Android flags. Code commit `bba062e`; all gates above are green
 at the recorded ceilings.
+
+## 2026-12-06 — V8-18 Settings v2 + About acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors**; **757 passed, 0 failed** (42 new V8-18 test cases covering the section catalog, search semantics and build identity). |
+| Groups | Settings opened from the rail at 125 % DPI; UIA dump `artifacts/v8-18/` capture `settings-light-final2.png` / `settings-dark-final2.png` | Ten named sections rendered with the custom theme-aware chevron and **Reset this section** buttons. General opened with Start with Windows, Restore toolbar at sign-in, Remember last page, Language and Window and launch; Performance, Appearance, Features, Desktop toolbar, Cleanup, Notifications, Privacy & data, Help and About & data followed. |
+| Search | UIA ValuePattern set on `Search settings`; live terms `quarantine`, `commit`, `quiet hours`, `restore toolbar at sign-in`, `build date` | `quarantine` showed only Cleanup (Quarantine + Protected paths); `commit` only About & data; `quiet hours` only Notifications; `restore toolbar at sign-in` only General; `build date` only About & data. Clearing the field restored the previous expansion state. The catalog tests cover every control keyword, multi-token matching and the no-match path. |
+| Collapse/expand | UIA `ExpandCollapsePattern` on `General settings section` | General collapsed from **489 px to 60 px**, the child controls left the visible tree, and expanding returned the section to **489 px**. |
+| Reset | UIA invoked **Reset Notifications settings**; status read back | `Notifications reset to its defaults.` and the quiet-mode status became `Off. FPM notifications are shown at any time.` Other section reset paths are code-covered but were not each exercised live. |
+| About | UIA invoked **Open About page** then `PrintWindow` `about-light-final.png` / `about-dark-final.png` | The page showed **FPM DEV · Version 1.0.0**, short commit **4dc4df2**, full commit `4dc4df2f2febc056dfe617d554a1bc22147184ac`, runtime `.NET 8.0.34 · X64 · X64`, **GPL-3.0-or-later**, build date **2026-12-06 19:16**, channel **Debug**, project/notices/releases/report links and the local data paths. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **265 literals / 10 files**; baseline re-written down from **289/11**; contrast **OK every documented pair in both themes**; **113 icons / 213 geometries up to date**. |
+| Not checked | external links, every reset path, responsive/DPI/keyboard matrix | No link button was pressed (it would launch the browser); only Notifications reset was exercised live; no 360/460/640/1280 matrix, keyboard-only traversal, reduced-motion run or non-125 % DPI check. No system setting was changed by the page inspection beyond the explicit Notifications reset. |
+
+**V8-18 acceptance:** Settings is searchable and grouped with per-section reset, every existing
+control has a section and keyword, and About reads the real assembly version/commit/build date.
+Code commit `4d44c3e`; all gates above are green at the lowered ratchet.
