@@ -1,0 +1,83 @@
+<UserControl x:Class="PCManager.Controls.Tour.TourOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             KeyboardNavigation.TabNavigation="Cycle"
+             Background="Transparent"
+             PreviewKeyDown="Root_PreviewKeyDown"
+             Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}"
+             AutomationProperties.Name="Guided tour">
+
+    <Grid x:Name="Root">
+        <Canvas x:Name="SpotlightLayer" IsHitTestVisible="False">
+            <Path x:Name="ScrimPath" />
+            <Border x:Name="SpotlightRing"
+                    BorderBrush="{DynamicResource App.Accent}"
+                    BorderThickness="2"
+                    CornerRadius="{StaticResource Radius.Small}"
+                    Visibility="Collapsed" />
+        </Canvas>
+
+        <Canvas>
+            <Border x:Name="TourCard"
+                    Width="320"
+                    Focusable="True"
+                    Background="{DynamicResource App.Card}"
+                    BorderBrush="{DynamicResource App.AccentBorder}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource Radius.Card}"
+                    Padding="{StaticResource Card.PaddingExpanded}"
+                    AutomationProperties.Name="{Binding Current.Title}"
+                    AutomationProperties.HelpText="{Binding Current.Body}">
+                <StackPanel>
+                    <TextBlock Text="{Binding ProgressText}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Foreground="{DynamicResource App.AccentLabel}" />
+                    <TextBlock x:Name="TourTitle"
+                               Text="{Binding Current.Title}"
+                               FontSize="18" FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Thickness.Top.1}"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{Binding Current.Body}"
+                               FontSize="12"
+                               Foreground="{DynamicResource App.Subtle}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource Thickness.Top.2}" />
+
+                    <StackPanel x:Name="DotsPanel"
+                                Orientation="Horizontal"
+                                Margin="{StaticResource Thickness.Top.3}"
+                                AutomationProperties.Name="Tour progress" />
+
+                    <Grid Margin="{StaticResource Thickness.Top.3}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BackButton"
+                                Content="Back"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Back_Click"
+                                IsEnabled="{Binding IsNotFirst}"
+                                AutomationProperties.Name="Previous tour step" />
+                        <Button Grid.Column="2"
+                                Content="Skip"
+                                Style="{StaticResource PillButton}"
+                                Margin="{StaticResource Thickness.Right.2}"
+                                Click="Skip_Click"
+                                AutomationProperties.Name="Skip guided tour" />
+                        <Button x:Name="NextButton"
+                                Grid.Column="3"
+                                Content="{Binding NextLabel}"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="Next_Click"
+                                AutomationProperties.Name="Next tour step" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Canvas>
+    </Grid>
+</UserControl>

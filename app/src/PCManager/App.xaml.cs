@@ -153,6 +153,10 @@ public partial class App : Application
         collection.AddSingleton<IThemeService, ThemeService>();
         collection.AddSingleton<IMotionPolicy, AppMotionPolicy>();
         collection.AddSingleton<IFloatingToolbarHost, FloatingToolbarHost>();
+        collection.AddSingleton<TourLauncher>();
+        collection.AddSingleton<ITourLauncher>(sp => sp.GetRequiredService<TourLauncher>());
+        collection.AddSingleton<TourViewModel>();
+        collection.AddSingleton<HelpSheetViewModel>();
         collection.AddSingleton<IAiToolWindowService>(sp => new AiToolWindowService(
             () => sp.GetRequiredService<AiToolWindowViewModel>()));
         collection.AddSingleton<IUserConfirmationService, MessageBoxConfirmationService>();

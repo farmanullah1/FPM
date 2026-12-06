@@ -29,6 +29,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly ISettingsTransferService _transfer;
     private readonly IQuietModeService _quietMode;
     private readonly IPortableModeService _portable;
+    private readonly ITourLauncher? _tourLauncher;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -47,7 +48,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         UndoCenterViewModel undoCenter,
         IMaintenanceReadinessService? readinessService = null,
         IFloatingToolbarHost? toolbarHost = null,
-        INavigationService? navigation = null)
+        INavigationService? navigation = null,
+        ITourLauncher? tourLauncher = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -64,6 +66,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
+        _tourLauncher = tourLauncher;
 
         OpenDataFolderCommand = new RelayCommand(() => OpenFolder(AppInfo.DataFolder));
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
@@ -80,11 +83,13 @@ public sealed partial class SettingsViewModel : ViewModelBase
         InitializeFeatures();
         InitializeSettingsV2(toolbarHost, navigation);
         InitializeAbout();
+        InitializeHelp();
 
         RefreshWhitelist();
     }
 
     public RelayCommand OpenDataFolderCommand { get; }
+    public RelayCommand ReplayTourCommand { get; private set; } = null!;
     public RelayCommand OpenLogFolderCommand { get; }
     public RelayCommand ResetThresholdCommand { get; }
     public RelayCommand AddWhitelistCommand { get; }
@@ -172,6 +177,12 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     public string StartupBlockedNote => _portable.StartupBlockedReason;
     public string LogFilePath => Path.Combine(AppInfo.LogFolder, $"app-{DateTime.Now:yyyyMMdd}.log");
+
+    /// <summary>V8-19: Windows has no supported pin-to-taskbar API; the card gives the manual step.</summary>
+    public string PinToTaskbarText =>
+        "Windows has no supported API for pinning a running app. Open the Start menu, right-click " +
+        "FPM and choose Pin to taskbar, or right-click its running taskbar icon and choose Pin to taskbar. " +
+        "FPM does not edit the taskbar layout or simulate clicks.";
     public string RunValueText => $@"HKCU\{AppInfo.RunKeyPath} → {AppInfo.RunValueName}";
 
     public bool StartWithWindows

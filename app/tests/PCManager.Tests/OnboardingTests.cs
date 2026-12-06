@@ -33,6 +33,39 @@ public sealed class OnboardingTests
     }
 
     [Fact]
+    public void Show_me_around_applies_choices_and_requests_the_tour()
+    {
+        var settings = new OnboardingSettings();
+        var viewModel = new OnboardingViewModel(
+            settings,
+            new OnboardingTheme(),
+            new OnboardingToolbar(),
+            new FakeLogger());
+
+        viewModel.FinishAndShowTour();
+
+        Assert.True(viewModel.ShowTour);
+        Assert.True(settings.Current.OnboardingCompleted);
+        Assert.Equal(1, settings.SaveCount);
+    }
+
+    [Fact]
+    public void Skip_does_not_request_the_tour_or_apply_draft_choices()
+    {
+        var settings = new OnboardingSettings();
+        var viewModel = new OnboardingViewModel(
+            settings,
+            new OnboardingTheme(),
+            new OnboardingToolbar(),
+            new FakeLogger());
+
+        viewModel.Skip();
+
+        Assert.False(viewModel.ShowTour);
+        Assert.True(settings.Current.OnboardingCompleted);
+    }
+
+    [Fact]
     public void Skip_does_not_apply_draft_choices_but_records_completion()
     {
         var settings = new OnboardingSettings();

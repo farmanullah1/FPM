@@ -6,6 +6,25 @@
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="Tips" Size="24" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Guided tour" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Nine short steps cover Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Features and Ctrl+K. Hidden or compact anchors are skipped." />
+                <Button Content="Take the tour again" Style="{StaticResource SecondaryButton}"
+                        HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
+                        Command="{Binding ReplayTourCommand}"
+                        AutomationProperties.Name="Take the guided tour again" />
+                <TextBlock Text="Pin FPM to taskbar" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.Top.2}" />
+                <TextBlock Text="{Binding PinToTaskbarText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="HealthCheck" Size="24" Margin="{StaticResource Thickness.1}" />
                     <TextBlock Text="Readiness check" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>

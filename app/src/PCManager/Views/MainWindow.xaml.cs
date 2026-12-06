@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -19,7 +19,7 @@ using PCManager.ViewModels;
 namespace PCManager.Views;
 
 /// <summary>
-/// Main Shell Window for FPM (Card D2, §8.4).
+/// Main Shell Window for FPM (Card D2, Â§8.4).
 /// Provides responsive breakpoints (360px - 1440+ px), custom WindowChrome,
 /// snap layout support, and window position persistence.
 /// </summary>
@@ -28,6 +28,11 @@ public partial class MainWindow : FpmWindow
     private readonly MainViewModel _viewModel;
     private readonly ISettingsService _settings;
     private readonly IAppLogger _logger;
+    private readonly TourViewModel _tour;
+    private readonly HelpSheetViewModel _help;
+    private readonly HashSet<string> _unavailableTourAnchors = new(StringComparer.Ordinal);
+    private string _tourStartPageKey = PageKeys.Home;
+    private int _tourDirection = 1;
     private readonly FrameTimingProbe _frameProbe = new();
     private readonly Dictionary<object, FrameworkElement> _pageViews = new();
     private readonly Dictionary<ViewModelBase, double> _scrollOffsets = new();
@@ -43,7 +48,10 @@ public partial class MainWindow : FpmWindow
         MainViewModel viewModel,
         ISettingsService settings,
         IAppLogger logger,
-        BatteryStatusViewModel battery)
+        BatteryStatusViewModel battery,
+        TourViewModel tour,
+        HelpSheetViewModel help,
+        ITourLauncher tourLauncher)
     {
         InitializeComponent();
 
@@ -57,7 +65,18 @@ public partial class MainWindow : FpmWindow
         _viewModel = viewModel;
         _settings = settings;
         _logger = logger;
+        _tour = tour;
+        _help = help;
         DataContext = viewModel;
+
+        TourHost.DataContext = tour;
+        HelpHost.DataContext = help;
+        tour.StepChanged += (_, _) => ShowCurrentTourStep();
+        tour.Closed += (_, _) => FinishTour();
+        TourHost.NextRequested += (_, _) => MoveTour(1);
+        TourHost.BackRequested += (_, _) => MoveTour(-1);
+        TourHost.SkipRequested += (_, _) => _tour.Skip();
+        tourLauncher.Requested += OnTourRequested;
 
         // v8.2 V8-00b: a stable, distinct window title so capture tools can find the dev shell
         // without guessing and never mistake the owner's window for it.
@@ -68,7 +87,11 @@ public partial class MainWindow : FpmWindow
         RestoreWindowBounds();
 
         SourceInitialized += (_, _) => StartDesktopFollower();
-        Closed += (_, _) => _desktopFollower?.Dispose();
+        Closed += (_, _) =>
+        {
+            _desktopFollower?.Dispose();
+            tourLauncher.Requested -= OnTourRequested;
+        };
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
 
@@ -485,6 +508,20 @@ public partial class MainWindow : FpmWindow
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.F1)
+        {
+            OpenPageHelp();
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Key == Key.Escape && _help.IsOpen)
+        {
+            _help.Close();
+            e.Handled = true;
+            return;
+        }
+
         if (Keyboard.Modifiers == ModifierKeys.Alt &&
             e.SystemKey == Key.Left)
         {
@@ -760,7 +797,7 @@ public partial class MainWindow : FpmWindow
 
     private void UpdateLayoutForWidth(double width)
     {
-        // v8.2 §4: one breakpoint table for the rail and the layout; compact swaps the rail for
+        // v8.2 Â§4: one breakpoint table for the rail and the layout; compact swaps the rail for
         // the bottom bar, every other mode keeps the 64 DIP rail (220 when expanded).
         LayoutMode mode = ResponsiveLayout.ModeFor(width);
         RailColumn.Width = new GridLength(ResponsiveLayout.RailWidthFor(mode));

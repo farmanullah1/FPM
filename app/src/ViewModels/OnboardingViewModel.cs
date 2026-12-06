@@ -75,6 +75,16 @@ public sealed class OnboardingViewModel : ObservableObject
         "The schedule is preview-only. It never creates a Windows task, and a scheduled scan never " +
         "approves or executes cleanup.";
 
+    /// <summary>V8-19: true when the user chose Show me around rather than Skip.</summary>
+    public bool ShowTour { get; private set; }
+
+    /// <summary>Applies the draft choices, then asks the shell to start the coach-mark tour.</summary>
+    public void FinishAndShowTour()
+    {
+        ShowTour = true;
+        Finish();
+    }
+
     /// <summary>Applies the chosen settings, marks onboarding complete and saves once.</summary>
     public void Finish()
     {

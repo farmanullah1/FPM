@@ -5,8 +5,8 @@ using PCManager.ViewModels;
 namespace PCManager.Views;
 
 /// <summary>
-/// One-page first-run onboarding. Finish applies the draft choices; Skip and closing the window
-/// only record that onboarding was dismissed, so no setting changes accidentally.
+/// One-page first-run onboarding. Show me around applies the draft choices and then asks the shell
+/// for the coach-mark tour; Skip and closing only record that onboarding was dismissed.
 /// </summary>
 public partial class OnboardingWindow : Window
 {
@@ -20,9 +20,11 @@ public partial class OnboardingWindow : Window
         DataContext = viewModel;
     }
 
-    private void Finish_Click(object sender, RoutedEventArgs e)
+    public bool ShowTour => _viewModel.ShowTour;
+
+    private void Tour_Click(object sender, RoutedEventArgs e)
     {
-        _viewModel.Finish();
+        _viewModel.FinishAndShowTour();
         _completed = true;
         DialogResult = true;
     }

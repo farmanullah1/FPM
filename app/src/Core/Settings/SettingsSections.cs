@@ -59,7 +59,8 @@ public static class SettingsSections
         new Section(
             Help,
             "Help",
-            "help readiness check data folder log folder keyboard shortcuts shortcuts links support"),
+            "help guided tour take the tour again coach marks pin taskbar readiness check data folder log folder " +
+            "keyboard shortcuts shortcuts links support"),
         new Section(
             About,
             "About & data",

@@ -140,13 +140,17 @@ public partial class App
 
             // v7 §16.2: first-run choices are applied only when the user finishes. Existing
             // profiles default to completed, so an upgrade never interrupts them.
-            if (!settings.Current.OnboardingCompleted)
+            bool wasFirstRun = !settings.Current.OnboardingCompleted;
+            bool startTour = false;
+
+            if (wasFirstRun)
             {
                 try
                 {
                     var onboarding = services.GetRequiredService<OnboardingWindow>();
                     onboarding.Owner = window;
                     onboarding.ShowDialog();
+                    startTour = onboarding.ShowTour;
                 }
                 catch (Exception ex)
                 {
@@ -168,6 +172,22 @@ public partial class App
                 logger.Info(splash.WasSkipped
                     ? "Splash dismissed by the user."
                     : $"Splash closed after {clock.ElapsedMilliseconds} ms.");
+            }
+
+            // V8-19: the coach marks start only after the splash and welcome are gone, so every
+            // anchor is laid out in the shell behind them.
+            if (startTour)
+            {
+                // A brand-new profile should not greet the tour with an update sheet; mark the
+                // current release seen and let the tour own the surface.
+                window.ShowWhatsNewIfNeeded(allowSheet: false);
+                _ = Dispatcher.BeginInvoke(new Action(window.StartTour), DispatcherPriority.Loaded);
+            }
+            else
+            {
+                _ = Dispatcher.BeginInvoke(
+                    new Action(() => window.ShowWhatsNewIfNeeded(allowSheet: !wasFirstRun)),
+                    DispatcherPriority.ApplicationIdle);
             }
 
             logger.Info($"{AppInfo.ProductName} started (pid {Environment.ProcessId}).");

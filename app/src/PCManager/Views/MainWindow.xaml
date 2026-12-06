@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PCManager.Views"
         xmlns:controls="clr-namespace:PCManager.Controls"
+        xmlns:tour="clr-namespace:PCManager.Controls.Tour"
         Title="FPM"
         Icon="pack://application:,,,/Assets/fpm.ico"
         Width="460" Height="680"
@@ -33,6 +34,7 @@
         <!-- Adaptive Navigation Item Template -->
         <DataTemplate x:Key="NavigationItemTemplate">
             <Grid ToolTip="{Binding Title}" Margin="2,1"
+                  tour:TourAnchor.Key="{Binding Key}"
                   AutomationProperties.Name="{Binding Title}">
                 <!-- Compact & Standard Rail Layout (< 960 px) -->
                 <StackPanel HorizontalAlignment="Center" Margin="0,4"
@@ -150,6 +152,7 @@
                             ToolTip="Search (Ctrl+K)"
                             Command="{Binding ToggleCommandPaletteCommand}"
                             AutomationProperties.Name="Search"
+                            tour:TourAnchor.Key="search"
                             Margin="10,0,0,0" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <Grid Width="13" Height="13">
@@ -158,6 +161,13 @@
                             <Line X1="8" Y1="8" X2="12.5" Y2="12.5" Stroke="{DynamicResource App.Subtle}" StrokeThickness="1.2" />
                         </Grid>
                     </Button>
+                    <Button x:Name="HelpButton" Style="{StaticResource CaptionButton}"
+                            Content="?" FontSize="12" FontWeight="SemiBold"
+                            ToolTip="Help for this page (F1)"
+                            Click="Help_Click"
+                            AutomationProperties.Name="Help for this page"
+                            Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True" />
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
@@ -414,6 +424,11 @@
                     </StackPanel>
                 </Border>
             </Grid>
+
+            <!-- V8-19: the coach-mark overlay and the contextual/What's New sheet sit above the
+                 palette so neither can be obscured by a page transition. -->
+            <tour:TourOverlay x:Name="TourHost" Grid.RowSpan="2" Panel.ZIndex="60" />
+            <views:HelpSheet x:Name="HelpHost" Grid.RowSpan="2" Panel.ZIndex="61" />
         </Grid>
     </Border>
 </views:FpmWindow>

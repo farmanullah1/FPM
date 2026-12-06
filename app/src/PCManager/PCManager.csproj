@@ -33,6 +33,9 @@
 
   <ItemGroup>
     <Resource Include="Assets\fpm.ico" />
+    <!-- V8-19: the What's New sheet reads the current release notes from this shipped file. -->
+    <Content Include="..\..\..\CHANGELOG.md" Link="CHANGELOG.md"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

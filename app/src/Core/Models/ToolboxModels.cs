@@ -224,6 +224,9 @@ public sealed class AppSettings
     /// <summary>v7 §16.2: first-run onboarding was completed or deliberately skipped.</summary>
     public bool OnboardingCompleted { get; set; } = true;
 
+    /// <summary>V8-19: the build whose What's New sheet was already shown once.</summary>
+    public string LastWhatsNewVersion { get; set; } = string.Empty;
+
     /// <summary>O11: recorded Circle to Act shortcut; registration happens with V8-21c.</summary>
     public string CircleToActShortcut { get; set; } = AiShortcut.Default;
 
