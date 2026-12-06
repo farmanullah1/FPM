@@ -1528,3 +1528,22 @@ at the recorded ceilings.
 **V8-18 acceptance:** Settings is searchable and grouped with per-section reset, every existing
 control has a section and keyword, and About reads the real assembly version/commit/build date.
 Code commit `4d44c3e`; all gates above are green at the lowered ratchet.
+
+## 2026-12-06 — V8-19 Guided tour + contextual help acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors**; **769 passed, 0 failed** (12 new V8-19 cases: nine-step catalog, skip movement, tour state, all 16 page help topics, fallback, changelog parsing/limits and the welcome hand-off). |
+| Welcome | First-run dev profile (`OnboardingCompleted=false`), Light and Dark; UIA `Show me around` invoked; captures `onboarding-light.png`, `onboarding-dark.png` | The existing theme/coexistence/toolbar/schedule/privacy page rendered. Its primary action is now **Show me around** with **Skip** beside it; invoking it applied the draft choices, saved once and handed off to the tour. |
+| Tour steps | UIA `Next tour step` from the first-run tour; log records every resolved anchor; captures `tour-boost-light.png`, `tour-storage-light.png`, `tour-palette-light.png`, `tour-boost-dark.png` | All nine steps were traversed: Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Settings → Features and `Ctrl+K`. Each step opened its page and resolved a live anchor (for example Boost `672×307` at `75,129` and the title-bar search `32×24`); the spotlight, ring, step dots and card tracked it. **Finish** closed the overlay and returned to the starting page (Home for this run). |
+| Replay and help | Settings → Help expanded; UIA `Take the guided tour again`; UIA `Help for this page`; captures `help-light.png`, `help-dark.png` | Replay started step 1 again from the Settings page. The shell **?** opened the contextual **Settings** sheet with its three short points and Close action in both themes. The same card holds the replay action and the honest manual pin-to-taskbar instructions; no unsupported taskbar API is called. |
+| Hidden anchors | Window resized to **450×760** physical (360 DIP compact) and replay invoked; capture `tour-compact-skip-dark.png` | At compact width the five rail anchors are not visible. After the 4th step the tour skipped Storage/Process/AI Tools/Restore/Features and landed on `Ctrl+K` (**step 9 of 9**), proving the missing-anchor path rather than pointing at an off-screen control. |
+| What's New | `LastWhatsNewVersion` set to `0.9.0`, app relaunched; sheet opened once; capture `whatsnew-dark.png` | The sheet read the shipped `CHANGELOG.md` (copied into the build output), showed the current Unreleased **Added** entries with headings/details and saved `1.0.0` as seen. Later launches with `1.0.0` did not show it again. The parser is covered for the Unreleased-only block, multi-line bullets, the six-entry limit, 300-character summary limit, missing file and empty text. |
+| Accessibility | UIA tree for the tour and sheets | The card exposes its title and description, every step has a distinct **Previous/Next/Skip** name, the dots are named progress, and help items expose their heading/text instead of a record type. Focus moves to the card on open; Tab cycles inside the overlay. No screen-reader session was run. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **265 literals / 10 files** (unchanged); contrast **OK every documented pair in both themes**; **113 icons / 213 geometries up to date**. |
+| Not checked | keyboard events, screen reader, full matrix | Esc/arrow key delivery and Tab traversal were not sent through a real keyboard; the code paths are present but unverified. No NVDA/Narrator session, no 360/460/640/1280 matrix, no non-125 % DPI pass and no reduced-motion run were performed. Dev settings were restored from the pre-test backup afterwards. |
+
+**V8-19 acceptance:** the welcome screen hands off to a nine-step, skippable and replayable
+tour; anchors that are hidden are skipped; page help is available from the persistent shell
+header; and What's New reads the shipped changelog once per build. Code commit `987bd3b`; all
+recorded gates are green without moving the XAML ratchet.

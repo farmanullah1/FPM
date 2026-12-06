@@ -13,6 +13,24 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   content pane and unreadable selected tab. Fixed in `b338771`; all gates were re-run on `a370fe6`.
 
 ### Added
+- **Guided tour and contextual help (V8-19)**: the welcome screen now ends in **Show me around**
+  or **Skip**. Show me around applies the chosen settings and starts a nine-step coach-mark tour
+  across Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Settings → Features
+  and `Ctrl+K`. Each step opens its page and highlights a `TourAnchor` target; a target that is not
+  visible — for example the rail in compact mode — is skipped instead of pointing at nothing. The
+  overlay has Back/Next/Skip, step dots, Esc and arrow keys, a focusable card with an automation
+  name and description, and no spotlight animation, so reduced motion is unaffected. The shell
+  **?** button (and F1) opens a short contextual help sheet for the current page. A once-per-build
+  **What's new** sheet reads the shipped `CHANGELOG.md`; Settings → Help can replay the tour and
+  explains the manual taskbar-pin step because Windows has no supported pin API. Code `987bd3b`;
+  build 0/0, **769 tests**, lint **265/10**, contrast OK both themes, IconGen 113/213. Live at
+  125 % DPI: Show me around opened step 1 of 9; Next reached all nine anchors across Home, Storage,
+  Process, Toolbox, Restore and Settings; Finish returned to the starting page; Settings → Help
+  replayed the tour; at 360 DIP compact mode it skipped the five hidden rail steps and reached
+  `Ctrl+K` step 9; the help sheet rendered in both themes, the welcome and tour in both themes, and
+  the Settings Help card with the taskbar-pin copy and the What's New sheet in Dark. Captures are
+  in `artifacts/v8-19/`. Keyboard event delivery, a screen-reader session, the full
+  360/460/640/1280 matrix and non-125 % DPI remain open.
 - **Settings v2 + About (V8-18)**: Settings is now ten searchable, collapsible groups with a
   **Reset this section** action: General, Performance, Appearance, Features, Desktop toolbar,
   Cleanup, Notifications, Privacy & data, Help and About & data. Search matches every control's
