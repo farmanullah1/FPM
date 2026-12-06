@@ -4,535 +4,276 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,10,12,14">
-        <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
-        <StackPanel>
+    <UserControl.Resources>
+        <!-- V8-18: a theme-aware section header. The stock Expander arrow follows system colours,
+             which disappears on the dark palette. -->
+        <Style x:Key="SettingsSectionExpander" TargetType="Expander">
+            <Setter Property="Foreground" Value="{DynamicResource App.Text}" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <StackPanel>
+                            <ToggleButton x:Name="HeaderSite"
+                                          Content="{TemplateBinding Header}"
+                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                          Focusable="True"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          HorizontalContentAlignment="Stretch"
+                                          Cursor="Hand">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent" Padding="{StaticResource Header.Padding}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                                  HorizontalAlignment="Stretch"
+                                                                  VerticalAlignment="Center" />
+                                                <Path x:Name="Arrow" Grid.Column="1"
+                                                      Data="M 0 0 L 5 5 L 10 0"
+                                                      Stroke="{DynamicResource App.Subtle}"
+                                                      StrokeThickness="1.6"
+                                                      StrokeStartLineCap="Round"
+                                                      StrokeEndLineCap="Round"
+                                                      Margin="{StaticResource Thickness.3}"
+                                                      VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Arrow" Property="Data" Value="M 0 5 L 5 0 L 10 5" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource App.Link}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ExpandSite"
+                                              ContentSource="Content"
+                                              Visibility="Collapsed"
+                                              Margin="{StaticResource Section.HeaderMargin}" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
 
-            <Grid Margin="0,0,0,16">
-                <StackPanel Orientation="Horizontal">
-                    <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
-                        <TextBlock Style="{StaticResource CaptionText}"
-                                   Text="Preferences, automation and where this app keeps its files." />
-                    </StackPanel>
+    <Grid>
+        <ScrollViewer x:Name="SettingsScroll"
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="{StaticResource Page.Padding}"
+                      Visibility="{Binding IsAboutOpen, Converter={StaticResource InverseBoolToVisibility}}">
+            <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
+                <StackPanel>
+
+                    <Grid Margin="{StaticResource Card.Margin}">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Search, adjust and reset each group. FPM keeps every change local." />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}" Margin="{StaticResource Card.Margin}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid>
+                                    <TextBox Text="{Binding SettingsSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="Search settings"
+                                             ToolTip="Try Smart Boost, quiet hours, quarantine, debloat, theme or commit."
+                                             VerticalContentAlignment="Center"
+                                             MinHeight="34" />
+                                    <TextBlock Text="Search every setting — Smart Boost, quiet hours, quarantine, commit…"
+                                               Margin="{StaticResource Thickness.3}" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource App.Subtle}"
+                                               IsHitTestVisible="False"
+                                               Visibility="{Binding HasSettingsSearch, Converter={StaticResource InverseBoolToVisibility}}" />
+                                </Grid>
+                                <Button Grid.Column="1" Content="Clear" Style="{StaticResource PillButton}"
+                                        Margin="{StaticResource Thickness.2}"
+                                        Command="{Binding ClearSettingsSearchCommand}"
+                                        AutomationProperties.Name="Clear settings search"
+                                        Visibility="{Binding HasSettingsSearch, Converter={StaticResource BoolToVisibility}}" />
+                            </Grid>
+                            <TextBlock Text="{Binding SettingsSearchSummary}" Style="{StaticResource CaptionText}"
+                                       Margin="{StaticResource Thickness.1}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}" Margin="{StaticResource Card.Margin}"
+                            Visibility="{Binding HasNoSettingsResults, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="No setting matches that search" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="Try a shorter word, or clear the search to see every group." />
+                        </StackPanel>
+                    </Border>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="General settings section"
+                              IsExpanded="{Binding IsGeneralGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsGeneralGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="General" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Startup, launch behaviour and language." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsGeneralView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Performance settings section"
+                              IsExpanded="{Binding IsPerformanceGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsPerformanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Performance" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Smart Boost, temporary files and local usage measurements." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsPerformanceView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Appearance settings section"
+                              IsExpanded="{Binding IsAppearanceGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsAppearanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Appearance" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Theme, motion, window behaviour and sensor units." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsAppearanceView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Features settings section"
+                              IsExpanded="{Binding IsFeaturesGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsFeaturesGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Features" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Optional modules that stay off and hidden until you enable them." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsFeaturesView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Desktop toolbar settings section"
+                              IsExpanded="{Binding IsDesktopToolbarGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsDesktopToolbarGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Desktop toolbar" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="The floating pill and how it follows virtual desktops." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsToolbarView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Cleanup settings section"
+                              IsExpanded="{Binding IsCleanupGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsCleanupGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Cleanup" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Quarantine limits, protected paths and recovery." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsCleanupView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Notifications settings section"
+                              IsExpanded="{Binding IsNotificationsGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsNotificationsGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Notifications" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Quiet hours and full-screen behaviour." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsNotificationsView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Privacy and data settings section"
+                              IsExpanded="{Binding IsPrivacyGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsPrivacyGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Privacy &amp; data" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Diagnostics, settings transfer, local data and confirmed clears." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsPrivacyView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="Help settings section"
+                              IsExpanded="{Binding IsHelpGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsHelpGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Help" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Readiness check, logs, shortcuts and support links." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsHelpView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="About and data settings section"
+                              IsExpanded="{Binding IsAboutGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsAboutGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="About &amp; data" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="Build identity, local paths, licence and third-party notices." />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsAboutGroupView />
+                    </Expander>
+
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                               Margin="{StaticResource Thickness.1}" TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
+        </ScrollViewer>
 
-            <!-- Start with Windows -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Startup" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Start with Windows" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        </StackPanel>
-                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="Registers this app under its own Run value so it never touches Microsoft PC Manager's entry." />
-                        <TextBlock Text="{Binding RunValueText}" Style="{StaticResource CaptionText}"
-                                   FontFamily="Consolas" Margin="0,6,0,0" TextWrapping="Wrap" />
-                    </StackPanel>
-                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="Start with Windows"
-                              VerticalAlignment="Center"
-                              IsEnabled="{Binding IsStartupEditable}"
-                              ToolTip="{Binding StartupBlockedNote}"
-                              IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
-                </Grid>
-            </Border>
-
-            <!-- Remember last page (SH-07) -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <controls:Icon3D Key="Home" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Grid.Column="1" Text="Remember last page" FontSize="17" FontWeight="SemiBold"
-                                       VerticalAlignment="Center" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                        </Grid>
-                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="Reopens the page you were on when FPM closed. Off always starts at Home." />
-                    </StackPanel>
-                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="Remember last page"
-                              VerticalAlignment="Center"
-                              AutomationProperties.Name="Remember last page"
-                              IsChecked="{Binding RememberLastPage, Mode=TwoWay}" />
-                </Grid>
-            </Border>
-
-            <!-- Smart Boost -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <controls:Icon3D Key="SmartBoost" Size="24" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="Smart Boost" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            </StackPanel>
-                            <TextBlock Text="{Binding SmartBoostThresholdText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                        </StackPanel>
-                        <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="Enabled"
-                                  VerticalAlignment="Center"
-                                  IsChecked="{Binding SmartBoostEnabled, Mode=TwoWay}" />
-                    </Grid>
-
-                    <Slider Style="{StaticResource FluentSlider}" Minimum="50" Maximum="95"
-                            TickFrequency="1" IsSnapToTickEnabled="True"
-                            Value="{Binding SmartBoostThreshold, Mode=TwoWay}" Margin="0,16,0,0" MaxWidth="520"
-                            HorizontalAlignment="Left" Width="520" />
-                    <Button Content="Reset to 75%" Style="{StaticResource PillButton}"
-                            HorizontalAlignment="Left" Margin="0,10,0,0" Command="{Binding ResetThresholdCommand}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Boost temporary files (§4) -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Boost" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="Boost temporary files" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        </StackPanel>
-                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="Boost only ever releases Safe-tier files from your own temp folder. Ask each time, release them without asking, or never release them — change this whenever you like." />
-                    </StackPanel>
-                    <ComboBox Grid.Column="1" VerticalAlignment="Center" MinWidth="200"
-                              ItemsSource="{Binding TempConsentOptions}"
-                              SelectedItem="{Binding SelectedTempConsent, Mode=TwoWay}"
-                              AutomationProperties.Name="Boost temporary-file behaviour" />
-                </Grid>
-            </Border>
-
-            <!-- Whitelist -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                <StackPanel>
-                    <Grid>
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <controls:Icon3D Key="Whitelist" Size="24" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="Protected paths" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            </StackPanel>
-                            <TextBlock Text="{Binding WhitelistCountText}" Style="{StaticResource CaptionText}" />
-                        </StackPanel>
-                        <Button Content="Reload" Style="{StaticResource PillButton}"
-                                HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Command="{Binding ReloadWhitelistCommand}" />
-                    </Grid>
-
-                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,6,0,8"
-                               Text="Paths here are excluded from scans and refused by the safety guard. The hard deny-list still applies. Use the full path." />
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBox Text="{Binding WhitelistPathInput, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="For example C:\Projects or D:\Source\vendor" />
-                        <Button Grid.Column="1" Content="Add path" Style="{StaticResource PrimaryButton}"
-                                Margin="8,0,0,0" Command="{Binding AddWhitelistCommand}" />
-                    </Grid>
-
-                    <ListBox ItemsSource="{Binding WhitelistEntries}"
-                             SelectedItem="{Binding SelectedWhitelistEntry, Mode=TwoWay}"
-                             Background="{DynamicResource App.Card}"
-                             BorderBrush="{DynamicResource App.Border}"
-                             Foreground="{DynamicResource App.Text}"
-                             MaxHeight="150" Margin="0,8,0,0" />
-
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Content="Remove selected" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding RemoveWhitelistCommand}" />
-                        <Button Content="Open whitelist folder" Style="{StaticResource SecondaryButton}"
-                                Margin="8,0,0,0" Command="{Binding OpenWhitelistFolderCommand}" />
-                    </StackPanel>
-
-                    <TextBlock Text="{Binding WhitelistFilePath}" Style="{StaticResource CaptionText}"
-                               FontFamily="Consolas" Margin="0,8,0,0" />
-                </StackPanel>
-            </Border>
-
-            <!-- Quarantine -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Quarantine" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Quarantine" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    </StackPanel>
-                    <TextBlock Text="{Binding QuarantinePolicyText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="0,2,0,0" />
-
-                    <TextBlock Text="Retention" Style="{StaticResource SectionTitle}" Margin="0,12,0,4" />
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="3 days" Style="{StaticResource PillButton}" Margin="0,0,6,0"
-                                Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="3" />
-                        <Button Content="7 days" Style="{StaticResource PillButton}" Margin="0,0,6,0"
-                                Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="7" />
-                        <Button Content="30 days" Style="{StaticResource PillButton}"
-                                Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="30" />
-                    </StackPanel>
-
-                    <TextBlock Text="Maximum size (oldest entries are removed first)" Style="{StaticResource SectionTitle}"
-                               Margin="0,12,0,4" />
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="1 GB" Style="{StaticResource PillButton}" Margin="0,0,6,0"
-                                Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="1" />
-                        <Button Content="2 GB" Style="{StaticResource PillButton}" Margin="0,0,6,0"
-                                Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="2" />
-                        <Button Content="5 GB" Style="{StaticResource PillButton}" Margin="0,0,6,0"
-                                Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="5" />
-                        <Button Content="10 GB" Style="{StaticResource PillButton}"
-                                Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="10" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <!-- Undo Center (v7 §16.5): one place for quarantine, protected paths, Recycle Bin and recent runs. -->
-            <views:UndoCenterView DataContext="{Binding UndoCenter}" />
-
-            <!-- V8-17 feature gates: off by default and hidden until the owner enables them. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
-                <StackPanel>
-                    <TextBlock Text="Features" FontSize="17" FontWeight="SemiBold" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Optional debloat modules stay off and hidden until you enable them. The explainer shows what changes, the risks, how undo works and that FPM offers a restore point before applying." />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Windows debloat"
-                              Margin="{StaticResource Thickness.3}"
-                              AutomationProperties.Name="Windows debloat"
-                              IsChecked="{Binding IsWindowsDebloatEnabled, Mode=TwoWay}" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Shows the Debloat nav item between Apps and AI Tools, the Apps hub row and the palette entries. Journals and history stay readable in Restore when off." />
-                    <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
-                            Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
-                            Visibility="{Binding IsWindowsDebloatExplainerOpen, Converter={StaticResource BoolToVisibility}}">
-                        <StackPanel>
-                            <TextBlock Text="Before you turn on Windows debloat" FontWeight="SemiBold" />
-                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="It applies typed registry, service and optional-feature tweaks from the embedded Win11Debloat catalog. Medium and High risk tweaks can change Windows behavior and some need a restart. FPM previews every change, asks once before applying, journals the exact previous values, offers a System Restore point, and can undo the run. App removal is not enabled in this build." />
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                                <Button Content="Turn on" Style="{StaticResource PrimaryButton}"
-                                        Command="{Binding TurnOnWindowsDebloatCommand}"
-                                        AutomationProperties.Name="Turn on Windows debloat" />
-                                <Button Content="Not now" Style="{StaticResource SecondaryButton}"
-                                        Command="{Binding CancelWindowsDebloatCommand}" Margin="{StaticResource Thickness.2}"
-                                        AutomationProperties.Name="Cancel Windows debloat" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Android debloat"
-                              Margin="{StaticResource Thickness.3}"
-                              AutomationProperties.Name="Android debloat"
-                              IsChecked="{Binding IsAndroidDebloatEnabled, Mode=TwoWay}" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Shows the Android tab on the Debloat page. It still requires adb, a connected device and the device safety acknowledgement." />
-                    <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
-                            Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
-                            Visibility="{Binding IsAndroidDebloatExplainerOpen, Converter={StaticResource BoolToVisibility}}">
-                        <StackPanel>
-                            <TextBlock Text="Before you turn on Android debloat" FontWeight="SemiBold" />
-                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="It reads package data from a connected device through adb and can disable user-selected packages. Disabling a package can change device behavior. Protected system packages are never offered, every action needs an explicit selection and confirmation, and FPM exports package state to its local Android backups first so the action can be undone. Phones have no Windows restore point; the device safety acknowledgement is required. FPM does not bundle adb or run any package action from this toggle." />
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                                <Button Content="Turn on" Style="{StaticResource PrimaryButton}"
-                                        Command="{Binding TurnOnAndroidDebloatCommand}"
-                                        AutomationProperties.Name="Turn on Android debloat" />
-                                <Button Content="Not now" Style="{StaticResource SecondaryButton}"
-                                        Command="{Binding CancelAndroidDebloatCommand}" Margin="{StaticResource Thickness.2}"
-                                        AutomationProperties.Name="Cancel Android debloat" />
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-                    <TextBlock Text="{Binding DebloatFeatureStatusText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Appearance -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                <StackPanel>
-                    <DockPanel>
-                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="Dark theme"
-                                  DockPanel.Dock="Right" VerticalAlignment="Center"
-                                  IsChecked="{Binding IsDark, Mode=TwoWay}" />
-                        <StackPanel>
-                            <TextBlock Text="Appearance" FontSize="17" FontWeight="SemiBold" />
-                            <TextBlock Style="{StaticResource CaptionText}">
-                                <Run Text="Current theme: " /><Run Text="{Binding ThemeLabel, Mode=OneWay}" />
-                            </TextBlock>
-                        </StackPanel>
-                    </DockPanel>
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Show splash screen"
-                              Margin="{StaticResource Thickness.3}" IsChecked="{Binding ShowSplash, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Close button keeps FPM in the tray"
-                              Margin="{StaticResource Thickness.2}" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Reduce motion (fades only)"
-                              Margin="{StaticResource Thickness.2}" IsChecked="{Binding ReduceMotion, Mode=TwoWay}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Battery (T1): always shown, including the honest "No battery detected" state. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <StackPanel>
-                    <TextBlock Text="Battery" FontSize="17" FontWeight="SemiBold" />
-                    <controls:BatteryTile DataContext="{Binding Battery}"
-                                          Margin="{StaticResource Thickness.3}" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                        <Run Text="Time: " /><Run Text="{Binding Battery.TimeText, Mode=OneWay}" />
-                        <Run Text=" · Health: " /><Run Text="{Binding Battery.HealthText, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Text="{Binding Battery.SampledText}" Style="{StaticResource CaptionText}"
-                               Margin="{StaticResource Thickness.1}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Temperature (T2): system thermal zone, with the honest unavailable reason. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <StackPanel>
-                    <TextBlock Text="Temperature" FontSize="17" FontWeight="SemiBold" />
-                    <controls:TemperatureTile DataContext="{Binding Temperature}"
-                                              Margin="{StaticResource Thickness.3}" />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Show Fahrenheit (°F)"
-                              Margin="{StaticResource Thickness.2}"
-                              IsChecked="{Binding IsFahrenheit, Mode=TwoWay}" />
-                    <TextBlock Text="{Binding Temperature.SampledText}" Style="{StaticResource CaptionText}"
-                               Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="ACPI thermal zones need administrator rights on many machines. FPM never labels a zone reading as a CPU temperature." />
-                </StackPanel>
-            </Border>
-
-            <!-- Virtual desktops (W2) -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <StackPanel>
-                    <TextBlock Text="Virtual desktops" FontSize="17" FontWeight="SemiBold" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Windows has no documented way to pin a window to every desktop, so FPM follows the desktop you switch to. Pop-ups stay on their owner's desktop." />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Toolbar follows me"
-                              Margin="{StaticResource Thickness.3}"
-                              IsChecked="{Binding ToolbarFollowDesktops, Mode=TwoWay}" />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Main window follows me"
-                              Margin="{StaticResource Thickness.2}"
-                              IsChecked="{Binding MainWindowFollowDesktops, Mode=TwoWay}" />
-                </StackPanel>
-            </Border>
-
-            <!-- Quiet mode (v7 §16.3): quiet hours plus the shell's full-screen state. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
-                <StackPanel>
-                    <TextBlock Text="Quiet mode" FontSize="17" FontWeight="SemiBold" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Holds FPM notifications during your quiet hours and while a full-screen app or presentation runs. In-app status messages still update." />
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Enable quiet mode"
-                              Margin="{StaticResource Thickness.3}"
-                              AutomationProperties.Name="Enable quiet mode"
-                              IsChecked="{Binding IsQuietModeEnabled, Mode=TwoWay}" />
-                    <Grid Margin="{StaticResource Thickness.2}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="From" VerticalAlignment="Center" />
-                        <TextBox Grid.Column="1" Margin="{StaticResource Thickness.2}"
-                                 Text="{Binding QuietHoursStartText, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="24-hour HH:mm, for example 22:00"
-                                 AutomationProperties.Name="Quiet hours start time" />
-                        <TextBlock Grid.Column="2" Text="to" VerticalAlignment="Center"
-                                   Margin="{StaticResource Thickness.1}" />
-                        <TextBox Grid.Column="3" Margin="{StaticResource Thickness.2}"
-                                 Text="{Binding QuietHoursEndText, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="24-hour HH:mm, for example 07:00"
-                                 AutomationProperties.Name="Quiet hours end time" />
-                        <Button Grid.Column="4" Content="Apply" Style="{StaticResource PillButton}"
-                                Command="{Binding ApplyQuietHoursCommand}"
-                                AutomationProperties.Name="Apply quiet hours" />
-                    </Grid>
-                    <CheckBox Style="{StaticResource ToggleSwitch}"
-                              Content="Stay quiet while a full-screen app or presentation runs"
-                              Margin="{StaticResource Thickness.1}"
-                              AutomationProperties.Name="Quiet during full-screen apps"
-                              IsChecked="{Binding IsQuietDuringFullscreen, Mode=TwoWay}" />
-                    <TextBlock Text="{Binding QuietModeStatusText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                    <Button Content="Refresh status" Style="{StaticResource PillButton}"
-                            HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding RefreshQuietModeCommand}"
-                            AutomationProperties.Name="Refresh quiet mode status" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="FPM does not create a Windows scheduled task yet, so there is no background scan to pause; the cleanup schedule card is a preview. Separate low-disk, scan-complete, memory and cleanup-result alerts do not exist yet." />
-                </StackPanel>
-            </Border>
-
-            <!-- Portable settings -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Settings" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Settings file" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    </StackPanel>
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Move non-secret preferences between copies of FPM. Startup registration, protected paths, window positions, adb paths and Android safety acknowledgement are not included." />
-                    <TextBlock Text="{Binding PortableModeText}" FontWeight="SemiBold"
-                               Margin="{StaticResource Thickness.2}" />
-                    <TextBlock Text="{Binding PortableModeDetail}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
-                        <Button Content="Export settings" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding ExportSettingsCommand}"
-                                AutomationProperties.Name="Export settings file" />
-                        <Button Content="Import settings" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.2}"
-                                Command="{Binding ImportSettingsCommand}"
-                                AutomationProperties.Name="Import settings file" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <!-- Diagnostics (v7 §17): FPM's own process only. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
-                <StackPanel>
-                    <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Memory" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="FPM diagnostics" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    </StackPanel>
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Only this app's process is measured. Scan-worker queues and timers are not instrumented yet, so they are not shown." />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}">
-                        <Run Text="CPU: " /><Run Text="{Binding DiagnosticsCpuText, Mode=OneWay}" />
-                        <Run Text=" · Working set: " /><Run Text="{Binding DiagnosticsWorkingSetText, Mode=OneWay}" />
-                        <Run Text=" · Private: " /><Run Text="{Binding DiagnosticsPrivateText, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                        <Run Text="Threads: " /><Run Text="{Binding DiagnosticsThreadsText, Mode=OneWay}" />
-                        <Run Text=" · Handles: " /><Run Text="{Binding DiagnosticsHandlesText, Mode=OneWay}" />
-                        <Run Text=" · Managed heap: " /><Run Text="{Binding DiagnosticsHeapText, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                        <Run Text="Uptime: " /><Run Text="{Binding DiagnosticsUptimeText, Mode=OneWay}" />
-                        <Run Text=" · Collections: " /><Run Text="{Binding DiagnosticsCollectionsText, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Text="{Binding DiagnosticsSampledText}" Style="{StaticResource CaptionText}"
-                               Margin="{StaticResource Thickness.1}" />
-                    <Button Content="Refresh diagnostics" Style="{StaticResource PillButton}"
-                            HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding RefreshDiagnosticsCommand}"
-                            AutomationProperties.Name="Refresh FPM diagnostics" />
-                    <TextBlock Text="{Binding DiagnosticsStatusText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
-
-            <!-- Privacy & data (v8.2 M8, v7 §18): real paths, retention, confirmed clears. -->
-            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
-                <StackPanel>
-                    <TextBlock Text="Privacy &amp; data" FontSize="17" FontWeight="SemiBold" />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="Every path below is read from the running build. Nothing is stored outside these places." />
-                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Margin="{StaticResource Thickness.1}">
-                        <Run Text="{Binding Privacy.ModeText, Mode=OneWay}" FontWeight="SemiBold" />
-                        <Run Text=" — " /><Run Text="{Binding Privacy.ModeReason, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Text="{Binding Privacy.DataRootText}" Style="{StaticResource CaptionText}"
-                               FontFamily="Consolas" TextWrapping="Wrap" />
-                    <ItemsControl ItemsSource="{Binding Privacy.Locations}" Margin="{StaticResource Thickness.1}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource App.Border}"
-                                        Padding="{StaticResource Thickness.2}">
-                                    <StackPanel>
-                                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
-                                            <Run Text="{Binding Location.Label, Mode=OneWay}" />
-                                            <Run Text="  " />
-                                            <Run Text="{Binding SizeText, Mode=OneWay}" Foreground="{DynamicResource App.Subtle}" />
-                                        </TextBlock>
-                                        <TextBlock Text="{Binding Location.Path}" Style="{StaticResource CaptionText}"
-                                                   FontFamily="Consolas" TextWrapping="Wrap" />
-                                        <TextBlock Text="{Binding Location.Retention}" Style="{StaticResource CaptionText}"
-                                                   TextWrapping="Wrap" />
-                                        <TextBlock Text="{Binding Location.Detail}" Style="{StaticResource CaptionText}"
-                                                   TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock Text="{Binding Privacy.NetworkText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{Binding Privacy.NotStoredText}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                    <WrapPanel Margin="{StaticResource Thickness.2}">
-                        <Button Content="Refresh" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.RefreshCommand}"
-                                AutomationProperties.Name="Refresh privacy and data" />
-                        <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.OpenDataFolderCommand}"
-                                AutomationProperties.Name="Open FPM data folder" />
-                        <Button Content="Clear logs" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearLogsCommand}"
-                                AutomationProperties.Name="Clear FPM logs" />
-                        <Button Content="Clear growth snapshots" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearGrowthCommand}"
-                                AutomationProperties.Name="Clear growth snapshots" />
-                        <Button Content="Clear cleanup history" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearHistoryCommand}"
-                                AutomationProperties.Name="Clear cleanup history" />
-                    </WrapPanel>
-                    <TextBlock Text="{Binding Privacy.StatusMessage}" Style="{StaticResource CaptionText}"
-                               TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
-
-            <!-- About -->
-            <Border Style="{StaticResource Card}" Padding="20">
-                                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Logo" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="About" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        </StackPanel>
-                    <TextBlock Text="{Binding ProductName}" FontSize="22" FontWeight="SemiBold"
-                               Foreground="{DynamicResource App.AccentBar}" Margin="{StaticResource Thickness.2}" />
-                    <TextBlock Text="{Binding VersionText}" Style="{StaticResource CaptionText}" />
-
-                    <TextBlock Text="Settings and logs" Style="{StaticResource SectionTitle}"
-                               Margin="{StaticResource Section.HeaderMargin}" />
-                    <TextBlock Text="{Binding DataFolderPath}" Style="{StaticResource CaptionText}" FontFamily="Consolas" />
-                    <TextBlock Text="{Binding LogFilePath}" Style="{StaticResource CaptionText}" FontFamily="Consolas"
-                               Margin="{StaticResource Thickness.1}" />
-
-                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
-                        <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding OpenDataFolderCommand}" />
-                        <Button Content="Open logs" Style="{StaticResource SecondaryButton}"
-                                Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-
-            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
-
-        </StackPanel>
-        </Grid>
-    </ScrollViewer>
+        <views:AboutView Visibility="{Binding IsAboutOpen, Converter={StaticResource BoolToVisibility}}" />
+    </Grid>
 </UserControl>

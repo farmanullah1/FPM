@@ -1,0 +1,128 @@
+<UserControl x:Class="PCManager.Views.SettingsPrivacyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls">
+    <StackPanel>
+        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+                HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
+                Command="{Binding ResetSectionCommand}" CommandParameter="privacy"
+                AutomationProperties.Name="Reset Privacy and data settings" />
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="Memory" Size="24" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="FPM diagnostics" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Only this app's process is measured. Scan-worker queues and timers are not instrumented yet, so they are not shown." />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}">
+                    <Run Text="CPU: " /><Run Text="{Binding DiagnosticsCpuText, Mode=OneWay}" />
+                    <Run Text=" · Working set: " /><Run Text="{Binding DiagnosticsWorkingSetText, Mode=OneWay}" />
+                    <Run Text=" · Private: " /><Run Text="{Binding DiagnosticsPrivateText, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                    <Run Text="Threads: " /><Run Text="{Binding DiagnosticsThreadsText, Mode=OneWay}" />
+                    <Run Text=" · Handles: " /><Run Text="{Binding DiagnosticsHandlesText, Mode=OneWay}" />
+                    <Run Text=" · Managed heap: " /><Run Text="{Binding DiagnosticsHeapText, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                    <Run Text="Uptime: " /><Run Text="{Binding DiagnosticsUptimeText, Mode=OneWay}" />
+                    <Run Text=" · Collections: " /><Run Text="{Binding DiagnosticsCollectionsText, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{Binding DiagnosticsSampledText}" Style="{StaticResource CaptionText}"
+                           Margin="{StaticResource Thickness.1}" />
+                <Button Content="Refresh diagnostics" Style="{StaticResource PillButton}"
+                        HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
+                        Command="{Binding RefreshDiagnosticsCommand}"
+                        AutomationProperties.Name="Refresh FPM diagnostics" />
+                <TextBlock Text="{Binding DiagnosticsStatusText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="Settings" Size="24" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Settings file" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Move non-secret preferences between copies of FPM. Startup registration, protected paths, window positions, adb paths and Android safety acknowledgement are not included." />
+                <TextBlock Text="{Binding PortableModeText}" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.2}" />
+                <TextBlock Text="{Binding PortableModeDetail}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
+                    <Button Content="Export settings" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ExportSettingsCommand}"
+                            AutomationProperties.Name="Export settings file" />
+                    <Button Content="Import settings" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.2}"
+                            Command="{Binding ImportSettingsCommand}"
+                            AutomationProperties.Name="Import settings file" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <TextBlock Text="Privacy &amp; data" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Every path below is read from the running build. Nothing is stored outside these places." />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Margin="{StaticResource Thickness.1}">
+                    <Run Text="{Binding Privacy.ModeText, Mode=OneWay}" FontWeight="SemiBold" />
+                    <Run Text=" — " /><Run Text="{Binding Privacy.ModeReason, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{Binding Privacy.DataRootText}" Style="{StaticResource CaptionText}"
+                           FontFamily="Consolas" TextWrapping="Wrap" />
+                <ItemsControl ItemsSource="{Binding Privacy.Locations}" Margin="{StaticResource Thickness.1}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource App.Border}"
+                                    Padding="{StaticResource Thickness.2}">
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                                        <Run Text="{Binding Location.Label, Mode=OneWay}" />
+                                        <Run Text="  " />
+                                        <Run Text="{Binding SizeText, Mode=OneWay}" Foreground="{DynamicResource App.Subtle}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Location.Path}" Style="{StaticResource CaptionText}"
+                                               FontFamily="Consolas" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Location.Retention}" Style="{StaticResource CaptionText}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Location.Detail}" Style="{StaticResource CaptionText}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding Privacy.NetworkText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                <TextBlock Text="{Binding Privacy.NotStoredText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" />
+                <WrapPanel Margin="{StaticResource Thickness.2}">
+                    <Button Content="Refresh" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.RefreshCommand}"
+                            AutomationProperties.Name="Refresh privacy and data" />
+                    <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.OpenDataFolderCommand}"
+                            AutomationProperties.Name="Open FPM data folder" />
+                    <Button Content="Clear logs" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearLogsCommand}"
+                            AutomationProperties.Name="Clear FPM logs" />
+                    <Button Content="Clear growth snapshots" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearGrowthCommand}"
+                            AutomationProperties.Name="Clear growth snapshots" />
+                    <Button Content="Clear cleanup history" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearHistoryCommand}"
+                            AutomationProperties.Name="Clear cleanup history" />
+                </WrapPanel>
+                <TextBlock Text="{Binding Privacy.StatusMessage}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

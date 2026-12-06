@@ -56,20 +56,43 @@ public static class AppInfo
     /// </summary>
     public static string Version { get; } = ReadVersion();
 
+    /// <summary>
+    /// V8-18: the source commit the SDK wrote into the assembly's informational version
+    /// ("1.0.0+&lt;sha&gt;"). "Unavailable" when a build has no source metadata.
+    /// </summary>
+    public static string Commit { get; } = ReadCommit();
+
+    public static string CommitShort => Commit == "Unavailable"
+        ? Commit
+        : Commit[..Math.Min(7, Commit.Length)];
+
     private static string ReadVersion()
     {
-        System.Reflection.Assembly assembly = typeof(AppInfo).Assembly;
-        string? informational = assembly
-            .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>()?
-            .InformationalVersion;
-
-        string value = informational
-            ?? assembly.GetName().Version?.ToString(3)
-            ?? "0.0.0";
+        string value = ReadInformationalVersion();
 
         // "1.0.0+<commit>" is a build-metadata suffix, not part of the product version.
         int metadata = value.IndexOf('+', StringComparison.Ordinal);
         return metadata >= 0 ? value[..metadata] : value;
+    }
+
+    private static string ReadCommit()
+    {
+        string value = ReadInformationalVersion();
+        int metadata = value.IndexOf('+', StringComparison.Ordinal);
+
+        return metadata >= 0 && metadata + 1 < value.Length
+            ? value[(metadata + 1)..]
+            : "Unavailable";
+    }
+
+    private static string ReadInformationalVersion()
+    {
+        System.Reflection.Assembly assembly = typeof(AppInfo).Assembly;
+        return assembly
+                   .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>()?
+                   .InformationalVersion
+               ?? assembly.GetName().Version?.ToString(3)
+               ?? "0.0.0";
     }
 
     /// <summary>%LOCALAPPDATA%\FPM — settings, logs and caches unless portable mode chose another root.</summary>

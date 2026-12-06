@@ -1,0 +1,58 @@
+<UserControl x:Class="PCManager.Views.SettingsNotificationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+                HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
+                Command="{Binding ResetSectionCommand}" CommandParameter="notifications"
+                AutomationProperties.Name="Reset Notifications settings" />
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
+            <StackPanel>
+                <TextBlock Text="Quiet mode" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Holds FPM notifications during your quiet hours and while a full-screen app or presentation runs. In-app status messages still update." />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Enable quiet mode"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="Enable quiet mode"
+                          IsChecked="{Binding IsQuietModeEnabled, Mode=TwoWay}" />
+                <Grid Margin="{StaticResource Thickness.2}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="From" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Margin="{StaticResource Thickness.2}"
+                             Text="{Binding QuietHoursStartText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="24-hour HH:mm, for example 22:00"
+                             AutomationProperties.Name="Quiet hours start time" />
+                    <TextBlock Grid.Column="2" Text="to" VerticalAlignment="Center"
+                               Margin="{StaticResource Thickness.1}" />
+                    <TextBox Grid.Column="3" Margin="{StaticResource Thickness.2}"
+                             Text="{Binding QuietHoursEndText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="24-hour HH:mm, for example 07:00"
+                             AutomationProperties.Name="Quiet hours end time" />
+                    <Button Grid.Column="4" Content="Apply" Style="{StaticResource PillButton}"
+                            Command="{Binding ApplyQuietHoursCommand}"
+                            AutomationProperties.Name="Apply quiet hours" />
+                </Grid>
+                <CheckBox Style="{StaticResource ToggleSwitch}"
+                          Content="Stay quiet while a full-screen app or presentation runs"
+                          Margin="{StaticResource Thickness.1}"
+                          AutomationProperties.Name="Quiet during full-screen apps"
+                          IsChecked="{Binding IsQuietDuringFullscreen, Mode=TwoWay}" />
+                <TextBlock Text="{Binding QuietModeStatusText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+                <Button Content="Refresh status" Style="{StaticResource PillButton}"
+                        HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
+                        Command="{Binding RefreshQuietModeCommand}"
+                        AutomationProperties.Name="Refresh quiet mode status" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="FPM does not create a Windows scheduled task yet, so there is no background scan to pause; the cleanup schedule card is a preview. Separate low-disk, scan-complete, memory and cleanup-result alerts do not exist yet." />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

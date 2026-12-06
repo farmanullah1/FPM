@@ -1,0 +1,114 @@
+<UserControl x:Class="PCManager.Views.SettingsCleanupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             xmlns:views="clr-namespace:PCManager.Views">
+    <StackPanel>
+        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+                HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
+                Command="{Binding ResetSectionCommand}" CommandParameter="cleanup"
+                AutomationProperties.Name="Reset Cleanup settings" />
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <controls:Icon3D Key="Quarantine" Size="24" Margin="{StaticResource Thickness.1}" />
+                    <TextBlock Text="Quarantine" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Text="{Binding QuarantinePolicyText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+
+                <TextBlock Text="Retention" Style="{StaticResource SectionTitle}" Margin="{StaticResource Section.SubHeaderMargin}" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="3 days" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                            Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="3" />
+                    <Button Content="7 days" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                            Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="7" />
+                    <Button Content="30 days" Style="{StaticResource PillButton}"
+                            Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="30" />
+                </StackPanel>
+
+                <TextBlock Text="Maximum size (oldest entries are removed first)" Style="{StaticResource SectionTitle}"
+                           Margin="{StaticResource Section.SubHeaderMargin}" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="1 GB" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                            Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="1" />
+                    <Button Content="2 GB" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                            Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="2" />
+                    <Button Content="5 GB" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                            Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="5" />
+                    <Button Content="10 GB" Style="{StaticResource PillButton}"
+                            Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="10" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
+            <StackPanel>
+                <TextBlock Text="Cleanup defaults" FontSize="17" FontWeight="SemiBold" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Quarantine instead of delete"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="Quarantine instead of delete"
+                          IsChecked="{Binding CleanupQuarantineByDefault, Mode=TwoWay}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="Selected files move to the local quarantine first, so Undo &amp; recovery can restore them. The confirm sheet still shows the exact plan." />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Create a restore point before cleaning"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="Create a restore point before cleaning"
+                          IsChecked="{Binding CleanupCreateRestorePoint, Mode=TwoWay}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="The helper requests the restore point; if Windows refuses, the report says so and the cleanup still follows the confirmed plan." />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <Grid>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <controls:Icon3D Key="Whitelist" Size="24" Margin="{StaticResource Thickness.1}" />
+                            <TextBlock Text="Protected paths" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding WhitelistCountText}" Style="{StaticResource CaptionText}" />
+                    </StackPanel>
+                    <Button Content="Reload" Style="{StaticResource PillButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Command="{Binding ReloadWhitelistCommand}" />
+                </Grid>
+
+                <TextBlock Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}"
+                           Text="Paths here are excluded from scans and refused by the safety guard. The hard deny-list still applies. Use the full path." />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding WhitelistPathInput, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="For example C:\Projects or D:\Source\vendor" />
+                    <Button Grid.Column="1" Content="Add path" Style="{StaticResource PrimaryButton}"
+                            Margin="{StaticResource Thickness.Start.2}" Command="{Binding AddWhitelistCommand}" />
+                </Grid>
+
+                <ListBox ItemsSource="{Binding WhitelistEntries}"
+                         SelectedItem="{Binding SelectedWhitelistEntry, Mode=TwoWay}"
+                         Background="{DynamicResource App.Card}"
+                         BorderBrush="{DynamicResource App.Border}"
+                         Foreground="{DynamicResource App.Text}"
+                         MaxHeight="150" Margin="{StaticResource Thickness.Top.2}" />
+
+                <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.Top.2}">
+                    <Button Content="Remove selected" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding RemoveWhitelistCommand}" />
+                    <Button Content="Open whitelist folder" Style="{StaticResource SecondaryButton}"
+                            Margin="{StaticResource Thickness.Start.2}" Command="{Binding OpenWhitelistFolderCommand}" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding WhitelistFilePath}" Style="{StaticResource CaptionText}"
+                           FontFamily="Consolas" Margin="{StaticResource Thickness.Top.2}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <views:UndoCenterView DataContext="{Binding UndoCenter}" />
+    </StackPanel>
+</UserControl>

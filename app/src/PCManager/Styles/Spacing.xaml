@@ -21,7 +21,12 @@
     <sys:Double x:Key="Space.10">40</sys:Double>
 
     <!-- Uniform Thickness variants of the same steps -->
+    <Thickness x:Key="Thickness.Top.1">0,4,0,0</Thickness>
     <Thickness x:Key="Thickness.Top.2">0,8,0,0</Thickness>
+    <Thickness x:Key="Thickness.Top.3">0,12,0,0</Thickness>
+    <Thickness x:Key="Thickness.Top.4">0,16,0,0</Thickness>
+    <Thickness x:Key="Thickness.Right.2">0,0,8,0</Thickness>
+    <Thickness x:Key="Thickness.Start.2">8,0,0,0</Thickness>
     <Thickness x:Key="Thickness.1">4</Thickness>
     <Thickness x:Key="Thickness.2">8</Thickness>
     <Thickness x:Key="Thickness.3">12</Thickness>
@@ -46,6 +51,9 @@
     <!-- Sections -->
     <Thickness x:Key="Section.Margin">0,0,0,24</Thickness>
     <Thickness x:Key="Section.HeaderMargin">0,0,0,8</Thickness>
+    <Thickness x:Key="Section.SubHeaderMargin">0,12,0,4</Thickness>
+    <Thickness x:Key="Page.Padding">12,10,12,14</Thickness>
+    <Thickness x:Key="Header.Padding">0,6</Thickness>
 
     <!-- Rows: 48 tall (56 with two lines), padding 12x8 -->
     <Thickness x:Key="Row.Padding">12,8</Thickness>

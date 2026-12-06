@@ -45,7 +45,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
         IAppDiagnosticsService diagnostics,
         PrivacyViewModel privacy,
         UndoCenterViewModel undoCenter,
-        IMaintenanceReadinessService? readinessService = null)
+        IMaintenanceReadinessService? readinessService = null,
+        IFloatingToolbarHost? toolbarHost = null,
+        INavigationService? navigation = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -76,6 +78,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         InitializeSettingsTransfer();
         InitializeQuietMode();
         InitializeFeatures();
+        InitializeSettingsV2(toolbarHost, navigation);
+        InitializeAbout();
 
         RefreshWhitelist();
     }
@@ -156,7 +160,6 @@ public sealed partial class SettingsViewModel : ViewModelBase
     }
 
     public string ProductName => AppInfo.ProductName;
-    public string VersionText => $"Version {AppInfo.Version}";
     public string DataFolderPath => AppInfo.DataFolder;
 
     /// <summary>v7 §19: which root this run writes to, and why it is the portable one or not.</summary>
