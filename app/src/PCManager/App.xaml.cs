@@ -267,7 +267,8 @@ public partial class App : Application
             int exitCode = Task.Run(() => DebloatCli.RunAsync(
                     e.Args,
                     _services.GetRequiredService<PCManager.Services.Debloat.DebloatEngine>(),
-                    _services.GetRequiredService<PCManager.Services.Debloat.IDebloatProfileService>()))
+                    _services.GetRequiredService<PCManager.Services.Debloat.IDebloatProfileService>(),
+                    _services.GetRequiredService<ISettingsService>().Current.WindowsDebloatEnabled))
                 .GetAwaiter()
                 .GetResult();
 

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core.Debloat;
+using PCManager.Services.Abstractions;
 using PCManager.Services.Debloat;
 
 namespace PCManager.ViewModels;
@@ -14,6 +15,7 @@ public sealed partial class DebloatViewModel : ViewModelBase
 {
     private readonly DebloatEngine _engine;
     private readonly AndroidDebloatViewModel _android;
+    private readonly ISettingsService? _settings;
     private readonly List<DebloatTweakRow> _allRows = new();
     private readonly HashSet<string> _appliedIds = new(StringComparer.Ordinal);
     private readonly int _osBuild = Environment.OSVersion.Version.Build;
@@ -26,25 +28,42 @@ public sealed partial class DebloatViewModel : ViewModelBase
     public DebloatViewModel(
         DebloatEngine engine,
         AndroidDebloatViewModel android,
-        IDebloatProfileService? profiles = null)
+        IDebloatProfileService? profiles = null,
+        ISettingsService? settings = null)
     {
         _engine = engine;
         _android = android;
+        _settings = settings;
 
         ShowWindowsCommand = new RelayCommand(() =>
         {
+            if (!IsWindowsTabAvailable)
+            {
+                return;
+            }
+
             IsWindowsTab = true;
             IsAppsTab = false;
             IsAndroidTab = false;
         });
         ShowAppsCommand = new RelayCommand(() =>
         {
+            if (!IsWindowsTabAvailable)
+            {
+                return;
+            }
+
             IsWindowsTab = false;
             IsAppsTab = true;
             IsAndroidTab = false;
         });
         ShowAndroidCommand = new RelayCommand(() =>
         {
+            if (!IsAndroidTabAvailable)
+            {
+                return;
+            }
+
             IsWindowsTab = false;
             IsAppsTab = false;
             IsAndroidTab = true;
@@ -57,6 +76,7 @@ public sealed partial class DebloatViewModel : ViewModelBase
         UndoCommand = new AsyncRelayCommand(UndoAsync, () => !IsBusy && CanUndo);
         DetectCommand = new AsyncRelayCommand(DetectAsync, () => HasSelection && !IsBusy);
         InitializeAdvanced(profiles);
+        ConfigureFeatureTabs();
     }
 
     public ObservableCollection<DebloatCategoryRow> Categories { get; } = new();
@@ -69,6 +89,14 @@ public sealed partial class DebloatViewModel : ViewModelBase
     public ObservableCollection<string> AppFilters { get; } = new() { "All", "Recommended safe", "Optional", "Unsafe" };
 
     public AndroidDebloatViewModel Android => _android;
+
+    [ObservableProperty]
+    private bool _isWindowsTabAvailable = true;
+
+    [ObservableProperty]
+    private bool _isAndroidTabAvailable = true;
+
+    public bool IsDebloatFeatureOff => !IsWindowsTabAvailable && !IsAndroidTabAvailable;
 
     public RelayCommand ShowWindowsCommand { get; }
     public RelayCommand ShowAppsCommand { get; }
@@ -166,6 +194,8 @@ public sealed partial class DebloatViewModel : ViewModelBase
 
     public override Task LoadAsync()
     {
+        ConfigureFeatureTabs();
+
         if (_catalog is not null)
         {
             return Task.CompletedTask;
@@ -215,6 +245,35 @@ public sealed partial class DebloatViewModel : ViewModelBase
 
     partial void OnIsAndroidTabChanged(bool value) =>
         _android.SetVisible(_pageVisible && value);
+
+    private void ConfigureFeatureTabs()
+    {
+        bool windows = _settings?.Current.WindowsDebloatEnabled ?? true;
+        bool android = _settings?.Current.AndroidDebloatEnabled ?? true;
+        IsWindowsTabAvailable = windows;
+        IsAndroidTabAvailable = android;
+
+        if (!windows && android)
+        {
+            IsWindowsTab = false;
+            IsAppsTab = false;
+            IsAndroidTab = true;
+        }
+        else if (windows)
+        {
+            IsWindowsTab = true;
+            IsAppsTab = false;
+            IsAndroidTab = false;
+        }
+        else
+        {
+            IsWindowsTab = false;
+            IsAppsTab = false;
+            IsAndroidTab = false;
+        }
+
+        OnPropertyChanged(nameof(IsDebloatFeatureOff));
+    }
 
     public void SetPageVisible(bool visible)
     {

@@ -209,6 +209,63 @@
             <!-- Undo Center (v7 §16.5): one place for quarantine, protected paths, Recycle Bin and recent runs. -->
             <views:UndoCenterView DataContext="{Binding UndoCenter}" />
 
+            <!-- V8-17 feature gates: off by default and hidden until the owner enables them. -->
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                <StackPanel>
+                    <TextBlock Text="Features" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Optional debloat modules stay off and hidden until you enable them. The explainer shows what changes, the risks, how undo works and that FPM offers a restore point before applying." />
+                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Windows debloat"
+                              Margin="{StaticResource Thickness.3}"
+                              AutomationProperties.Name="Windows debloat"
+                              IsChecked="{Binding IsWindowsDebloatEnabled, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Shows the Debloat nav item between Apps and AI Tools, the Apps hub row and the palette entries. Journals and history stay readable in Restore when off." />
+                    <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                            Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                            Visibility="{Binding IsWindowsDebloatExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="Before you turn on Windows debloat" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="It applies typed registry, service and optional-feature tweaks from the embedded Win11Debloat catalog. Medium and High risk tweaks can change Windows behavior and some need a restart. FPM previews every change, asks once before applying, journals the exact previous values, offers a System Restore point, and can undo the run. App removal is not enabled in this build." />
+                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                                <Button Content="Turn on" Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding TurnOnWindowsDebloatCommand}"
+                                        AutomationProperties.Name="Turn on Windows debloat" />
+                                <Button Content="Not now" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding CancelWindowsDebloatCommand}" Margin="{StaticResource Thickness.2}"
+                                        AutomationProperties.Name="Cancel Windows debloat" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="Android debloat"
+                              Margin="{StaticResource Thickness.3}"
+                              AutomationProperties.Name="Android debloat"
+                              IsChecked="{Binding IsAndroidDebloatEnabled, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="Shows the Android tab on the Debloat page. It still requires adb, a connected device and the device safety acknowledgement." />
+                    <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                            Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                            Visibility="{Binding IsAndroidDebloatExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="Before you turn on Android debloat" FontWeight="SemiBold" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="It reads package data from a connected device through adb and can disable user-selected packages. Disabling a package can change device behavior. Protected system packages are never offered, every action needs an explicit selection and confirmation, and FPM exports package state to its local Android backups first so the action can be undone. Phones have no Windows restore point; the device safety acknowledgement is required. FPM does not bundle adb or run any package action from this toggle." />
+                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                                <Button Content="Turn on" Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding TurnOnAndroidDebloatCommand}"
+                                        AutomationProperties.Name="Turn on Android debloat" />
+                                <Button Content="Not now" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding CancelAndroidDebloatCommand}" Margin="{StaticResource Thickness.2}"
+                                        AutomationProperties.Name="Cancel Android debloat" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding DebloatFeatureStatusText}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+                </StackPanel>
+            </Border>
+
             <!-- Appearance -->
             <Border Style="{StaticResource Card}" Padding="20">
                 <StackPanel>

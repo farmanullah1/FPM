@@ -75,6 +75,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         RunReadinessCheckCommand = new AsyncRelayCommand(RunReadinessCheckAsync, () => !IsBusy && !IsRunningReadinessCheck);
         InitializeSettingsTransfer();
         InitializeQuietMode();
+        InitializeFeatures();
 
         RefreshWhitelist();
     }

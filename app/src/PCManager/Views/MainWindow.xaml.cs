@@ -517,8 +517,15 @@ public partial class MainWindow : FpmWindow
 
             if (key is not null)
             {
-                _viewModel.SelectedPage =
-                    _viewModel.Pages.First(item => item.Key == key);
+                NavigationItem target = _viewModel.Pages.First(item => item.Key == key);
+
+                if (!target.IsVisible)
+                {
+                    e.Handled = true;
+                    return;
+                }
+
+                _viewModel.SelectedPage = target;
                 e.Handled = true;
                 return;
             }

@@ -23,12 +23,24 @@
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Card.Margin}">
                     <Button Content="Windows" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowWindowsCommand}" AutomationProperties.Name="Windows tab" />
+                            Command="{Binding ShowWindowsCommand}" AutomationProperties.Name="Windows tab"
+                            Visibility="{Binding IsWindowsTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                     <Button Content="Apps" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowAppsCommand}" AutomationProperties.Name="Apps tab" />
+                            Command="{Binding ShowAppsCommand}" AutomationProperties.Name="Apps tab"
+                            Visibility="{Binding IsWindowsTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                     <Button Content="Android" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowAndroidCommand}" AutomationProperties.Name="Android tab" />
+                            Command="{Binding ShowAndroidCommand}" AutomationProperties.Name="Android tab"
+                            Visibility="{Binding IsAndroidTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}"
+                        Visibility="{Binding IsDebloatFeatureOff, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Debloat is turned off" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="Turn Windows or Android debloat on in Settings → Features. Existing debloat journals and history stay readable in Restore → Undo." />
+                    </StackPanel>
+                </Border>
 
                 <!-- Windows tab -->
                 <StackPanel Visibility="{Binding IsWindowsTab, Converter={StaticResource BoolToVisibility}}">

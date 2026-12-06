@@ -85,5 +85,9 @@ public sealed partial class SettingsViewModel
         OnPropertyChanged(nameof(QuarantinePolicyText));
         OnPropertyChanged(nameof(IsFahrenheit));
         OnPropertyChanged(nameof(UsageTrackingEnabled));
+        OnPropertyChanged(nameof(IsWindowsDebloatEnabled));
+        OnPropertyChanged(nameof(IsAndroidDebloatEnabled));
+        OnPropertyChanged(nameof(DebloatFeatureStatusText));
+        DebloatFeaturesChanged?.Invoke(this, EventArgs.Empty);
     }
 }

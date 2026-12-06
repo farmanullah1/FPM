@@ -1,5 +1,6 @@
 using System.Text.Json;
 using PCManager.Core.Debloat;
+using PCManager.Core.Models;
 using PCManager.Services.Debloat;
 using Xunit;
 
@@ -286,5 +287,41 @@ public sealed class DebloatRunReportTests
         public void Error(string message, Exception? exception = null)
         {
         }
+    }
+}
+
+public sealed class DebloatFeatureGateTests
+{
+    [Fact]
+    public void Windows_and_Android_debloat_are_off_by_default()
+    {
+        var settings = new AppSettings();
+
+        Assert.False(settings.WindowsDebloatEnabled);
+        Assert.False(settings.AndroidDebloatEnabled);
+        Assert.False(settings.WindowsDebloatExplainerSeen);
+        Assert.False(settings.AndroidDebloatExplainerSeen);
+        Assert.False(DebloatFeatureGate.IsEnabled(settings));
+        Assert.False(DebloatFeatureGate.IsAnyEnabled(settings));
+    }
+
+    [Fact]
+    public void Disabled_cli_refusal_names_settings_and_exits_three()
+    {
+        var settings = new AppSettings();
+
+        Assert.Equal(3, DebloatFeatureGate.DisabledExitCode);
+        Assert.Equal("Windows debloat is turned off in Settings → Features.",
+            DebloatFeatureGate.DisabledMessage);
+        Assert.False(DebloatFeatureGate.IsEnabled(settings));
+    }
+
+    [Fact]
+    public void Android_alone_keeps_the_hidden_route_available()
+    {
+        var settings = new AppSettings { AndroidDebloatEnabled = true };
+
+        Assert.False(DebloatFeatureGate.IsEnabled(settings));
+        Assert.True(DebloatFeatureGate.IsAnyEnabled(settings));
     }
 }

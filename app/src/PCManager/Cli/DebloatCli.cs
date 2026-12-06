@@ -23,10 +23,17 @@ internal static class DebloatCli
     public static async Task<int> RunAsync(
         string[] args,
         DebloatEngine engine,
-        IDebloatProfileService profiles)
+        IDebloatProfileService profiles,
+        bool windowsDebloatEnabled = true)
     {
         TryAttachConsole();
         Console.WriteLine($"{AppInfo.ProductName} debloat engine");
+
+        if (!windowsDebloatEnabled)
+        {
+            Console.Error.WriteLine("Refused: " + DebloatFeatureGate.DisabledMessage);
+            return DebloatFeatureGate.DisabledExitCode;
+        }
 
         DebloatCommandParse parse = DebloatCommandLine.Parse(args);
 
@@ -190,8 +197,11 @@ internal static class DebloatCli
 
         try
         {
-            var stdout = new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true };
+            var encoding = new System.Text.UTF8Encoding(false);
+            var stdout = new StreamWriter(Console.OpenStandardOutput(), encoding) { AutoFlush = true };
             Console.SetOut(stdout);
+            var stderr = new StreamWriter(Console.OpenStandardError(), encoding) { AutoFlush = true };
+            Console.SetError(stderr);
         }
         catch
         {

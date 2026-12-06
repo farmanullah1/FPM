@@ -7,6 +7,9 @@
          stretching edge to edge on a maximized window. -->
     <sys:Double x:Key="App.ContentMaxWidth">1280</sys:Double>
 
+    <!-- Local to this dictionary so the nav item style can bind Visibility at parse time. -->
+    <BooleanToVisibilityConverter x:Key="NavItemVisibility" />
+
     <!-- Gold fill shared by primary buttons; always paired with dark charcoal text. -->
     <LinearGradientBrush x:Key="App.GoldFill" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#FACC15" Offset="0" />
@@ -450,6 +453,8 @@
     <Style x:Key="NavItemStyle" TargetType="ListBoxItem">
         <!-- Without this, screen readers and UI tests announce the item's CLR type name. -->
         <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+        <!-- V8-17: a disabled feature keeps its route but leaves the rail. -->
+        <Setter Property="Visibility" Value="{Binding IsVisible, Converter={StaticResource NavItemVisibility}}" />
         <Setter Property="Padding" Value="1,5" />
         <Setter Property="Margin" Value="0,1" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource GoldFocusVisual}" />

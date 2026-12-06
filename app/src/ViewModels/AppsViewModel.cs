@@ -100,10 +100,15 @@ public sealed partial class AppsViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private string _processSort = "Memory";
 
-    /// <summary>The current build exposes Debloat unconditionally; V8-17 owns the feature gate.</summary>
-    public bool IsDebloatEnabled => true;
+    /// <summary>V8-17: the hub row follows either debloat module's Settings gate.</summary>
+    public bool IsDebloatEnabled =>
+        _settings.Current.WindowsDebloatEnabled || _settings.Current.AndroidDebloatEnabled;
 
-    public override Task LoadAsync() => RefreshAsync();
+    public override Task LoadAsync()
+    {
+        OnPropertyChanged(nameof(IsDebloatEnabled));
+        return RefreshAsync();
+    }
 
     protected override void OnBusyChanged() => RefreshCommand.NotifyCanExecuteChanged();
 

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core;
+using PCManager.Core.Debloat;
 using PCManager.Core.Layout;
 using PCManager.Core.Models;
 using PCManager.Core.Navigation;
@@ -32,6 +33,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly RestoreViewModel _restore;
     private readonly AgentsViewModel _agents;
     private readonly DebloatViewModel _debloat;
+    private readonly NavigationItem _debloatNav;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
 
@@ -74,6 +76,10 @@ public sealed partial class MainViewModel : ObservableObject
         _settingsPage = settingsPage;
         _settings = settings;
 
+        var debloatItem = new NavigationItem(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat);
+        _debloatNav = debloatItem;
+        _debloatNav.IsVisible = DebloatFeatureGate.IsAnyEnabled(settings.Current);
+
         Pages = new ObservableCollection<NavigationItem>
         {
             new(PageKeys.Home, "Home", "Boost and health", "Home", home),
@@ -84,14 +90,14 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.Troubleshoot, "Troubleshoot", "Diagnose and repair", "Shield", troubleshoot),
             new(PageKeys.Storage, "Storage", "Cleanup and disks", "Storage", storage),
             new(PageKeys.Apps, "Apps", "Processes and startup", "Apps", apps),
+            debloatItem,
             new(PageKeys.DeepUninstall, "Deep uninstall", "Uninstall and review leftovers", "DeepUninstall", deepUninstall),
             new(PageKeys.Startup, "Startup", "Apps that start with Windows", "StartupApps", startup),
             new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
             new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
             new(PageKeys.Restore, "Restore", "Defaults, undo and recovery", "Restore", restore),
             new(PageKeys.Agents, "Agents", "Sandbox, agents and footprint", "Agents", agents),
-            new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
-            new(PageKeys.Debloat, "Debloat", "Windows tweaks and apps", "Debloat", debloat)
+            new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox)
         };
 
         // Settings is pinned under the rail separator, so it lives in its own one-item list.
@@ -116,7 +122,7 @@ public sealed partial class MainViewModel : ObservableObject
         string? lastKey = LastPage.Resolve(
             settings.Current.RememberLastPage,
             settings.Current.LastPageKey,
-            Pages.Concat(SettingsItems).Select(p => p.Key));
+            Pages.Where(p => p.IsVisible).Concat(SettingsItems).Select(p => p.Key));
 
         // A session that ended on the old Memory page reopens the Process page (L11).
         if (lastKey is null && string.Equals(settings.Current.LastPageKey, PageKeys.Memory, StringComparison.Ordinal))
@@ -146,6 +152,7 @@ public sealed partial class MainViewModel : ObservableObject
         RefreshCurrentCommand = new AsyncRelayCommand(RefreshCurrentAsync);
 
         BuildCommandPalette();
+        _settingsPage.DebloatFeaturesChanged += (_, _) => ApplyDebloatFeatureVisibility();
     }
 
     public ObservableCollection<NavigationItem> Pages { get; }
@@ -270,7 +277,10 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Restore", "Navigation", string.Empty, () => SelectPage(PageKeys.Restore)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Agents", "Navigation", string.Empty, () => SelectPage(PageKeys.Agents)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Toolbox", "Navigation", "Ctrl+6", () => SelectPage(PageKeys.Toolbox)));
-        _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
+        if (DebloatFeatureGate.IsAnyEnabled(_settings.Current))
+        {
+            _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
+        }
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
 
         // §7.6: the same surface, in its own window.
@@ -312,8 +322,15 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Scan app leftovers", "Action", string.Empty, () => RunOn(PageKeys.DeepUninstall, _deepUninstall.ScanLeftoversCommand)));
         _allCommands.Add(new CommandPaletteEntry("Refresh memory diagnostics", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RefreshCommand)));
         _allCommands.Add(new CommandPaletteEntry("Run readiness check", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.RunReadinessCheckCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Review selected Windows debloat tweaks", "Action", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ReviewCommand)));
-        _allCommands.Add(new CommandPaletteEntry("Open Android package manager", "Navigation", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ShowAndroidCommand)));
+        if (_settings.Current.WindowsDebloatEnabled)
+        {
+            _allCommands.Add(new CommandPaletteEntry("Review selected Windows debloat tweaks", "Action", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ReviewCommand)));
+        }
+
+        if (_settings.Current.AndroidDebloatEnabled)
+        {
+            _allCommands.Add(new CommandPaletteEntry("Open Android package manager", "Navigation", string.Empty, () => RunOn(PageKeys.Debloat, _debloat.ShowAndroidCommand)));
+        }
         _allCommands.Add(new CommandPaletteEntry("Open whitelist folder", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.OpenWhitelistFolderCommand)));
         _allCommands.Add(new CommandPaletteEntry("Export settings", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.ExportSettingsCommand)));
         _allCommands.Add(new CommandPaletteEntry("Import settings", "Action", string.Empty, () => RunOn(PageKeys.Settings, _settingsPage.ImportSettingsCommand)));
@@ -326,6 +343,20 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Relieve selected memory apps", "Action", string.Empty, () => RunOn(PageKeys.Memory, _memory.RelieveSelectedCommand)));
 
         FilterCommands();
+    }
+
+    /// <summary>V8-17: the feature toggles update the rail and palette without a restart.</summary>
+    private void ApplyDebloatFeatureVisibility()
+    {
+        bool enabled = DebloatFeatureGate.IsAnyEnabled(_settings.Current);
+        _debloatNav.IsVisible = enabled;
+
+        if (!enabled && SelectedPage?.Key == PageKeys.Debloat)
+        {
+            SelectPage(PageKeys.Home);
+        }
+
+        BuildCommandPalette();
     }
 
     private static void Invoke(IRelayCommand command)

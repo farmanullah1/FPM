@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace PCManager.ViewModels;
 
 /// <summary>Page identifiers used by <see cref="INavigationService"/>.</summary>
@@ -31,6 +33,7 @@ public interface INavigationService
 
 /// <summary>One entry of the left navigation rail.</summary>
 public sealed class NavigationItem(string key, string title, string subtitle, string icon3DKey, ViewModelBase page)
+    : INotifyPropertyChanged
 {
     public string Key { get; } = key;
     public string Title { get; } = title;
@@ -40,4 +43,24 @@ public sealed class NavigationItem(string key, string title, string subtitle, st
     public string Icon3DKey { get; } = icon3DKey;
 
     public ViewModelBase Page { get; } = page;
+
+    private bool _isVisible = true;
+
+    /// <summary>V8-17: hidden surfaces keep their route but leave the rail and palette.</summary>
+    public bool IsVisible
+    {
+        get => _isVisible;
+        set
+        {
+            if (_isVisible == value)
+            {
+                return;
+            }
+
+            _isVisible = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsVisible)));
+        }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 }

@@ -161,6 +161,18 @@ public sealed class AppSettings
     /// <summary>V8-16: recommendation-only alert threshold for measured AI agent cache bytes.</summary>
     public long AgentCacheBudgetBytes { get; set; } = 2L * 1024 * 1024 * 1024;
 
+    /// <summary>V8-17: Windows debloat is off and hidden until enabled in Settings → Features.</summary>
+    public bool WindowsDebloatEnabled { get; set; }
+
+    /// <summary>V8-17: the one-time Windows debloat explainer was accepted.</summary>
+    public bool WindowsDebloatExplainerSeen { get; set; }
+
+    /// <summary>V8-17: Android debloat is off and hidden until enabled in Settings → Features.</summary>
+    public bool AndroidDebloatEnabled { get; set; }
+
+    /// <summary>V8-17: the one-time Android debloat explainer was accepted.</summary>
+    public bool AndroidDebloatExplainerSeen { get; set; }
+
     /// <summary>Active application language code ("en" or "ur").</summary>
     public string Language { get; set; } = "en";
 
