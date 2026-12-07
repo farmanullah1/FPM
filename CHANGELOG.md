@@ -5,7 +5,26 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Visual/accessibility QA matrix (V8-21)**: every in-app page was captured at 360, 460, 640
+  and 1280 DIP in Light and Dark, and all eleven feature windows in both themes, for **150 real
+  `PrintWindow` captures**. The run also produced **86 UI Automation dumps**, checked at 1280 and
+  360 DIP: 27,781 elements, 26,830 named, 4,725 keyboard-focusable, 441 unnamed focusable and no
+  visible named element with empty bounds. Contrast passes every documented pair in both themes;
+  the lowest text pair is 4.51:1 and the lowest non-text pair 4.29:1. The pass found and fixed
+  real 360 DIP defects: Storage mojibake, collapsing Deep uninstall/Agents cards, clipped custom
+  headers, three-column Toolbox cards, a sticky Files action bar, and long labels running under
+  version/size columns. Code `5a0441d`; build 0/0, **780 tests**, lint **265/10**, contrast OK,
+  IconGen 113/213. Full method, fixed-defect table and open items are in
+  [`docs/dev/UI_QA_v8.md`](docs/dev/UI_QA_v8.md); captures are in git-ignored `artifacts/v8-21/`.
+  DPI 100/150/200, a screen-reader/keyboard-only pass and live U8/U9 motion/scroll evidence remain
+  open (V8-21a–d).
+
 ### Fixed
+- **360 DIP overflow found by V8-21**: page headers now measure their text in a constrained icon
+  column; Deep uninstall rows and the Agents sandbox card reflow instead of collapsing; the
+  Toolbox uses two columns at 360 DIP; Files trims its selection summary and wraps the Recycle
+  action; and Storage no longer renders `Â·`/`â€º` mojibake. Fixed in `5a0441d`.
 - **Troubleshoot prewarm crash and Dark AI-tool chrome**: `MainWindow` now maps
   `TroubleshootViewModel` to `TroubleshootView`, so page prewarming no longer throws
   `No view is registered for TroubleshootViewModel.` The Circle to Act window's tab body and

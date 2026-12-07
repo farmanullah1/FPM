@@ -1567,3 +1567,20 @@ palette reaches the new Feedback page; notification groups map only to real prod
 per-type switches and quiet mode, and log every held reason; Feedback writes a local redacted
 bundle and prepares a pre-filled issue without uploading. Code commit `427c2bd`; all recorded
 gates are green without moving the XAML ratchet.
+
+## 2026-12-07 — V8-21 Visual/accessibility QA matrix acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup/build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors**; **780 passed, 0 failed**. The display remained **120 DPI (125 %)**; no system setting was changed. |
+| Capture matrix | `artifacts/v8-21/qa-matrix.ps1`, run per theme; `PrintWindow` at 360/460/640/1280 DIP | **150 captures**: 16 pages × 4 widths × Light/Dark (128) and 11 feature windows × both themes (22), at 450×800, 575×850, 800×1000 and 1600×1000 physical. Contact sheets: `artifacts/v8-21/sheets/page-*.png`, `windows-light.png`, `windows-dark.png`. Debloat was enabled for the Debloat page and the dev settings were restored afterwards. |
+| UIA | 86 dumps: pages at 1280 and 360, windows at native size | **27,781 elements**, 26,830 named, 4,725 keyboard-focusable, **441 focusable without a name** (174 List, 168 Button, 86 Pane, 8 Edit), **0 visible named empty bounds**. `artifacts/v8-21/accessibility.csv`. No screen-reader or keyboard-only session was run. |
+| Visual defects fixed | 360 DIP review of every page and window; affected pages recaptured after `5a0441d` | Storage `Â·`/`â€º` mojibake corrected. Deep uninstall summary no longer overlaps and its 71-row list is visible (name above size/actions; wrapping buttons). Agents' sandbox card no longer collapses to its illustration. Storage/Apps/Toolbox/Debloat/Settings headers wrap in a constrained icon column; Settings General titles wrap; Toolbox uses 2 columns below 520 px content width; Files trims its summary and wraps its Recycle action; App-update and Deep-uninstall names trim instead of running under the version/size column; Debloat's preset title wraps. |
+| Contrast | `tools/contrast-check.ps1` | Every documented pair passes in both themes. Light body **17.72:1**, Dark body **16.27:1**; lowest text **4.51:1** (`App.AccentLabel` on `App.AccentSoft`, Light); lowest non-text **4.29:1** (`App.AccentBar` on `App.Track`, Light, 3:1 target); all six chart series pass 3:1. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | lint **265 literals / 10 files**, unchanged; contrast **OK both themes**; **113 icons / 213 geometries up to date**. |
+| Not checked | DPI, accessibility session, motion | **DPI 100/150/200 % was not run**: the host is fixed at 120 DPI/125 % and global display scaling is a system-wide owner action. No Narrator/NVDA or keyboard-only traversal was performed; the 441 unnamed focusables are recorded for V8-21b. Live U8 reduced-motion/cleanup dissolve/toast timing and U9 nested-wheel/scroll-retention/back-to-top evidence remain open. No tray click or owner-started toolbar-only window was involved. |
+
+**V8-21 acceptance:** the static visual matrix and UIA/contrast evidence are recorded, the real
+360 DIP defects found by the pass are fixed and recaptured, and the remaining limitations are
+written down rather than claimed. Code commit `5a0441d`; all gates are green without moving the
+XAML ratchet. Full method and open items: `docs/dev/UI_QA_v8.md`.
