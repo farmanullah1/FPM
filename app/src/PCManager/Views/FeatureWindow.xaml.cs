@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -5,8 +6,10 @@ using System.Windows.Media.Animation;
 using System.Windows.Shell;
 using System.Windows.Interop;
 using PCManager.Core.Windows;
+using PCManager.Motion;
 using PCManager.Services;
 using PCManager.Services.Abstractions;
+using PCManager.ViewModels;
 
 namespace PCManager.Views;
 
@@ -22,6 +25,8 @@ public partial class FeatureWindow : FpmWindow
     private DesktopFollowLoop? _desktopFollower;
     private readonly ISettingsService? _settings;
     private readonly IAppLogger? _logger;
+    private readonly FrameTimingProbe _frameProbe = new();
+    private DeepCleanupViewModel? _cleanup;
 
     public FeatureWindow(
         FeatureSurface surface,
@@ -49,6 +54,15 @@ public partial class FeatureWindow : FpmWindow
         BodyHost.Content = surface.OwnChrome
             ? body
             : new FeatureWindowHost { Surface = surface, Body = body };
+
+        // V8-21a: measure the real scan, not just the 140 ms entrance. The probe only runs when
+        // PCMANAGER_FRAME_TRACE=1, and stops as soon as the view model leaves the scanning state.
+        if (_logger is not null && body is FrameworkElement element &&
+            element.DataContext is DeepCleanupViewModel cleanup)
+        {
+            _cleanup = cleanup;
+            cleanup.PropertyChanged += OnCleanupPropertyChanged;
+        }
 
         Loaded += OnLoaded;
         PreviewKeyDown += OnPreviewKeyDown;
@@ -80,8 +94,49 @@ public partial class FeatureWindow : FpmWindow
     {
         _desktopFollower?.Dispose();
         _desktopFollower = null;
+
+        if (_cleanup is not null)
+        {
+            _cleanup.PropertyChanged -= OnCleanupPropertyChanged;
+            _cleanup = null;
+        }
+
+        _frameProbe.Stop();
         SourceInitialized -= OnDesktopSourceInitialized;
         Closed -= OnDesktopClosed;
+    }
+
+    private void OnCleanupPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(DeepCleanupViewModel.IsScanning))
+        {
+            return;
+        }
+
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.BeginInvoke(new Action(UpdateCleanupFrameTrace));
+            return;
+        }
+
+        UpdateCleanupFrameTrace();
+    }
+
+    private void UpdateCleanupFrameTrace()
+    {
+        if (_cleanup is null || _logger is null)
+        {
+            return;
+        }
+
+        if (_cleanup.IsScanning)
+        {
+            _frameProbe.Start("Deep cleanup scan frame trace", _logger.Info);
+        }
+        else
+        {
+            _frameProbe.Stop();
+        }
     }
 
     /// <summary>Esc closes the window when nothing destructive is in flight (the surface owns that guard).</summary>
@@ -104,6 +159,7 @@ public partial class FeatureWindow : FpmWindow
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnLoaded;
+        UpdateCleanupFrameTrace();
 
         if (_reduceMotion)
         {

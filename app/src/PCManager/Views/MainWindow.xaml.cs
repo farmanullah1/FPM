@@ -135,7 +135,10 @@ public partial class MainWindow : FpmWindow
 
         if (e.PropertyName == nameof(MainViewModel.CurrentPage))
         {
-            _frameProbe.Measure(MotionPolicy.PageDuration + TimeSpan.FromMilliseconds(80), _logger.Info);
+            _frameProbe.Measure(
+                MotionPolicy.PageDuration + TimeSpan.FromMilliseconds(80),
+                _logger.Info,
+                "Page transition frame trace");
             AnimatePageChange();
             return;
         }

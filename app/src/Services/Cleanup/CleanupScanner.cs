@@ -92,7 +92,15 @@ public sealed class CleanupScanner : ICleanupScanner
         }
 
         total.Stop();
-        _logger.Info($"Cleanup scan finished: {ordered.Count} row(s) in {total.ElapsedMilliseconds} ms.");
+        long fileCount = ordered.Sum(item => (long)item.FileCount);
+        long byteCount = ordered.Sum(item => item.Bytes);
+        double filesPerSecond = total.Elapsed.TotalSeconds > 0
+            ? fileCount / total.Elapsed.TotalSeconds
+            : 0;
+
+        _logger.Info(
+            $"Cleanup scan finished: {ordered.Count} row(s), {fileCount} file(s), {byteCount} byte(s) " +
+            $"in {total.ElapsedMilliseconds} ms ({filesPerSecond:0} files/s).");
 
         return new CleanupScanResult
         {

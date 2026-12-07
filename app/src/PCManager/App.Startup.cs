@@ -25,6 +25,7 @@ public partial class App
     {
         Microsoft.Extensions.DependencyInjection.ServiceProvider services = _services!;
         IAppLogger logger = services.GetRequiredService<IAppLogger>();
+        DateTime? processStartedUtc = TryProcessStartedUtc();
 
         try
         {
@@ -79,6 +80,13 @@ public partial class App
             window.Show();
             _shellShown = true;
             ShutdownMode = ShutdownMode.OnMainWindowClose;
+
+            if (processStartedUtc is { } started)
+            {
+                logger.Info(
+                    $"Shell shown after {(DateTime.UtcNow - started).TotalMilliseconds:0} ms " +
+                    $"from process start (splash {(wantsSplash ? "on" : "off")}).");
+            }
 
             // W5/§4: a toolbar Boost whose temp-file consent is undecided brings the shell to Home and
             // asks there, so nothing is deleted without an answer and no second consent panel exists.
@@ -270,6 +278,18 @@ public partial class App
 
         _splash = null;
         splash.Close();
+    }
+
+    private static DateTime? TryProcessStartedUtc()
+    {
+        try
+        {
+            return Process.GetCurrentProcess().StartTime.ToUniversalTime();
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private void MigrateLegacyData(IAppLogger logger)
