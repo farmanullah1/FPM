@@ -14,14 +14,18 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
+                <Grid Margin="0,0,20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <controls:Icon3D Key="Storage" Size="44" Margin="{StaticResource Thickness.3}" />
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="Storage" Style="{StaticResource PageTitle}" />
-                        <TextBlock Style="{StaticResource CaptionText}"
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                    Text="Measure first, approve a plan, then clean. Every size comes from a real scan." />
                     </StackPanel>
-                </StackPanel>
+                </Grid>
                 <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
                         VerticalAlignment="Center" Command="{Binding ScanCleanupCommand}">
                     <StackPanel Orientation="Horizontal">
@@ -87,7 +91,7 @@
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
-                                                <Run Text="Health: " /><Run Text="{Binding HealthStatus, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" Â· Status: " /><Run Text="{Binding OperationalStatus, Mode=OneWay}" />
+                                                <Run Text="Health: " /><Run Text="{Binding HealthStatus, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" · Status: " /><Run Text="{Binding OperationalStatus, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -127,7 +131,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="Disk analysis" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        <Button Grid.Column="1" Content="â€º" Style="{StaticResource CaptionButton}"
+                        <Button Grid.Column="1" Content="›" Style="{StaticResource CaptionButton}"
                                 Command="{Binding OpenDiskAnalysisCommand}"
                                 AutomationProperties.Name="Open Disk analysis" />
                     </Grid>
@@ -145,7 +149,7 @@
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
                         <Grid>
                             <TextBlock Text="Downloaded files" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <Button Content="â€º" Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
+                            <Button Content="›" Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
                                     Command="{Binding OpenDownloadsCommand}"
                                     AutomationProperties.Name="Open Downloaded files" />
                         </Grid>
@@ -157,7 +161,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Large files" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <Button Grid.Column="1" Content="100 MB â€º" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="100 MB ›" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenLargeFilesCommand}"
                                     AutomationProperties.Name="Scan for large files" />
                         </Grid>
@@ -172,7 +176,7 @@
                                 <TextBlock Text="Duplicate files" FontWeight="SemiBold" />
                                 <TextBlock Text="{Binding DuplicateSummary}" Style="{StaticResource CaptionText}" />
                             </StackPanel>
-                            <Button Grid.Column="1" Content="Scan â€º" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="Scan ›" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenDuplicatesCommand}"
                                     AutomationProperties.Name="Scan duplicate files" />
                         </Grid>

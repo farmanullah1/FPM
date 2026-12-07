@@ -79,13 +79,15 @@
                 <StackPanel>
 
                     <Grid Margin="{StaticResource Card.Margin}">
-                        <StackPanel Orientation="Horizontal">
-                            <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
-                                <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Search, adjust and reset each group. FPM keeps every change local." />
-                            </StackPanel>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="Search, adjust and reset each group. FPM keeps every change local." />
                         </StackPanel>
                     </Grid>
 
@@ -104,7 +106,7 @@
                                              MinHeight="34" />
                                     <TextBlock Text="Search every setting — Smart Boost, quiet hours, quarantine, commit…"
                                                Margin="{StaticResource Thickness.3}" VerticalAlignment="Center"
-                                               Foreground="{DynamicResource App.Subtle}"
+                                               Foreground="{DynamicResource App.Subtle}" TextTrimming="CharacterEllipsis"
                                                IsHitTestVisible="False"
                                                Visibility="{Binding HasSettingsSearch, Converter={StaticResource InverseBoolToVisibility}}" />
                                 </Grid>

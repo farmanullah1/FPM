@@ -65,7 +65,8 @@
                                                       Margin="{StaticResource Thickness.1}"
                                                       AutomationProperties.Name="Select app update" />
                                             <StackPanel Grid.Column="1">
-                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Text="{Binding Id}" Style="{StaticResource CaptionText}"
                                                            TextTrimming="CharacterEllipsis" />
                                             </StackPanel>

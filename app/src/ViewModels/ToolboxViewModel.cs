@@ -228,7 +228,7 @@ public sealed partial class ToolboxViewModel : ViewModelBase
 
     public void UpdateColumns(double contentWidth)
     {
-        ToolColumns = contentWidth < 760 ? 3 : contentWidth < 980 ? 4 : contentWidth < 1200 ? 5 : 6;
+        ToolColumns = contentWidth < 520 ? 2 : contentWidth < 760 ? 3 : contentWidth < 980 ? 4 : contentWidth < 1200 ? 5 : 6;
     }
 
     private void RefreshLayout()

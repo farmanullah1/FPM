@@ -7,14 +7,18 @@
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
             <StackPanel>
                 <Grid Margin="0,0,0,16">
-                    <StackPanel Orientation="Horizontal">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="AiTools" Size="44" Margin="{StaticResource Thickness.3}" />
-                        <StackPanel VerticalAlignment="Center">
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock Text="AI Toolbox" Style="{StaticResource PageTitle}" />
-                            <TextBlock Style="{StaticResource CaptionText}"
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        Text="Local-first utilities, quick browser fallbacks and the desktop toolbar. Nothing is uploaded." />
                         </StackPanel>
-                    </StackPanel>
+                    </Grid>
                 </Grid>
 
                 <!-- O11: the tools settings expander keeps the toolbar switch and shortcut together. -->

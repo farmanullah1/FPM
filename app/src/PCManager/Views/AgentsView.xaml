@@ -32,11 +32,15 @@
 
                 <Border Style="{StaticResource Card}">
                     <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
                         <Border Width="92" Height="92" VerticalAlignment="Top"
                                 Background="{DynamicResource App.AccentSoft}"
@@ -65,11 +69,12 @@
                         </Border>
 
                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="Agent Security Sandbox" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="Agent Security Sandbox" FontSize="16" FontWeight="SemiBold"
+                                       TextWrapping="Wrap" />
                             <Border Style="{StaticResource Chip}" HorizontalAlignment="Left"
                                     Margin="{StaticResource Thickness.1}">
                                 <TextBlock Text="{Binding Sandbox.StatusText}" FontSize="10"
-                                           FontWeight="SemiBold" />
+                                           FontWeight="SemiBold" TextWrapping="Wrap" />
                             </Border>
                             <TextBlock Text="{Binding Sandbox.Reason}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
@@ -81,8 +86,10 @@
                                        TextWrapping="Wrap" />
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
-                                    Margin="{StaticResource Thickness.2}">
+                        </Grid>
+
+                        <WrapPanel Grid.Row="1" HorizontalAlignment="Right"
+                                   Margin="{StaticResource Thickness.Top.2}">
                             <Button Content="{Binding SandboxActionText}"
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding CreateSandboxCommand}"
@@ -108,7 +115,7 @@
                             <TextBlock Text="Restart Windows after enabling the optional feature."
                                        Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                        </StackPanel>
+                        </WrapPanel>
                     </Grid>
                 </Border>
 

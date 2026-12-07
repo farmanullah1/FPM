@@ -8,16 +8,18 @@
             <StackPanel>
 
                 <Grid Margin="{StaticResource Card.Margin}">
-                    <StackPanel Orientation="Horizontal">
-                        <controls:Icon3D Key="Debloat" Size="44" Margin="{StaticResource Thickness.3}" />
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Windows Debloat" Style="{StaticResource PageTitle}"
-                                       AutomationProperties.Name="Windows Debloat" />
-                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                                <Run Text="{Binding OsText, Mode=OneWay}" />
-                                <Run Text=" · " /><Run Text="{Binding CatalogStatus, Mode=OneWay}" />
-                            </TextBlock>
-                        </StackPanel>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <controls:Icon3D Key="Debloat" Size="44" Margin="{StaticResource Thickness.3}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Windows Debloat" Style="{StaticResource PageTitle}"
+                                   AutomationProperties.Name="Windows Debloat" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
+                            <Run Text="{Binding OsText, Mode=OneWay}" />
+                            <Run Text=" · " /><Run Text="{Binding CatalogStatus, Mode=OneWay}" />
+                        </TextBlock>
                     </StackPanel>
                 </Grid>
 
@@ -92,7 +94,8 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="Preset and restore point" FontSize="17" FontWeight="SemiBold" />
+                                    <TextBlock Text="Preset and restore point" FontSize="17" FontWeight="SemiBold"
+                                               TextWrapping="Wrap" />
                                     <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
                                               DisplayMemberPath="Name" Margin="{StaticResource Thickness.2}"
                                               MinWidth="220" HorizontalAlignment="Left"

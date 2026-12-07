@@ -15,10 +15,15 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Startup" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Start with Windows" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
-                    </StackPanel>
+                        <TextBlock Grid.Column="1" Text="Start with Windows" FontSize="17" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="Registers this app under its own Run value so it never touches Microsoft PC Manager's entry." />
                     <TextBlock Text="{Binding RunValueText}" Style="{StaticResource CaptionText}"
@@ -39,11 +44,15 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Toolbar" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Restore toolbar at sign-in" FontSize="17" FontWeight="SemiBold"
+                        <TextBlock Grid.Column="1" Text="Restore toolbar at sign-in" FontSize="17" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextWrapping="Wrap" />
-                    </StackPanel>
+                    </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="If the desktop toolbar was left running, bring it back at sign-in even when the main window stays closed." />
                 </StackPanel>
@@ -61,11 +70,15 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Home" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Remember last page" FontSize="17" FontWeight="SemiBold"
+                        <TextBlock Grid.Column="1" Text="Remember last page" FontSize="17" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextWrapping="Wrap" />
-                    </StackPanel>
+                    </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="Reopens the page you were on when FPM closed. Off always starts at Home." />
                 </StackPanel>
@@ -87,7 +100,7 @@
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="The interface language. Urdu is right-to-left and applies after the page reloads." />
                 </StackPanel>
-                <ComboBox Grid.Column="1" MinWidth="180" VerticalAlignment="Center"
+                <ComboBox Grid.Column="1" MinWidth="180" MaxWidth="180" VerticalAlignment="Center"
                           SelectedValuePath="Tag"
                           SelectedValue="{Binding Language, Mode=TwoWay}"
                           AutomationProperties.Name="Language">
