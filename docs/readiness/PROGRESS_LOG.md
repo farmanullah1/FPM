@@ -1584,3 +1584,22 @@ gates are green without moving the XAML ratchet.
 360 DIP defects found by the pass are fixed and recaptured, and the remaining limitations are
 written down rather than claimed. Code commit `5a0441d`; all gates are green without moving the
 XAML ratchet. Full method and open items: `docs/dev/UI_QA_v8.md`.
+
+## 2026-12-07 — V8-21a performance measurement acceptance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Build/runtime fix | Release build, clean output, `FPM.exe` launch; `c1c410a` | The helper-copy target had injected a stale self-contained `win-x64` helper publish (`hostfxr.dll`, `coreclr.dll`) beside `FPM.exe`; the apphost then ignored the installed .NET 8 and showed the install dialog. The target now copies only the helper's direct output. The rebuilt Release output has **no hostfxr/coreclr** and starts against the installed **.NET 8.0.34**. |
+| Conditions | HP Laptop 15-ef2xxx, Ryzen 5 5500U (6C/12T), 32 GB, Radeon; Windows 11 Home; **1920×1080 at 40 Hz**, **120 DPI (125 %)**; Release; `--dev --no-splash`; Light | p50/p95 are reported with conditions. **Cold** means process-cold with a warm OS file cache; a reboot/storage-cold run was not performed. |
+| Startup (6 runs) | UIA waits for a visible `FPM DEV`; app log `Shell shown after … from process start` | External **p50 1720.4 ms / p95 1782.2 ms** (cold p50 1768.5 / p95 1782.2; warm p50 1714.9 / p95 1720.4). App-log p50 **1556 ms** / p95 **1629 ms**. Below the **≤ 2.5 s** shell budget; splash was intentionally off. |
+| Idle memory (3 runs each) | 15 s after shell, 10 s after toolbar-only | Full shell private **83.5–94.6 MB** (WS 35.9–169.9 MB; one trimmed sample), handles 891–927, threads 36–37. `--toolbar-only` private **54.9–67.8 MB**, WS 126.9–150.0 MB, handles 776–805, threads 30–32. The **< 50 MB tray target is missed** and is logged, not rounded down. |
+| Deep cleanup scan (5 runs) | Real read-only scan; log now includes files, bytes and files/s | 129,780 files / 3,521,819,357 bytes every run. First data-cold pass **9,706 ms / 13,370 files/s**; warm four **p50 1,378 ms / p95 1,436 ms**, **90,320–94,366 files/s**. |
+| Frame pacing (5 runs) | `PCMANAGER_FRAME_TRACE=1`; probe starts/stops with `IsScanning`; GDI `VREFRESH=40` | p50 **23.0–29.7 ms**, p95 **45.7–67.9 ms**, worst **76.5–127.7 ms**; **10.7–16.9 %** of frames exceeded 1.5 refreshes. The old 16 ms check is not evidenceable on this 40 Hz panel; no 60 fps claim. |
+| One-hour soak | Hidden full shell behind `--cleanup-smoke`; initial Deep cleanup window closed at minute ~5; 60 one-minute samples | **Completed 60 min, no crash/restart.** Baseline → final: WS **249.0 → 241.9 MB**, private **162.2 → 140.2 MB**, handles **910 → 942** (range 898–958, transient), threads **30 → 24**. No unbounded growth; details in `artifacts/v8-21a/soak.csv`. The only recurring error is the known admin-gated Restore-point read every 15 min. |
+| Gates | Debug/Release build, tests, lint, contrast, IconGen | **0 warnings / 0 errors** both configurations; **780 passed / 0 failed**; lint **265/10**; contrast **OK both**; **113 icons / 213 geometries**. |
+| Not checked | 60 Hz/120 Hz, true cold storage, owner splash, real tray click, owner-started toolbar-only | These remain open; no destructive cleanup was run. |
+
+**V8-21a acceptance:** p50/p95 startup, idle, scan and 40 Hz frame results are recorded with
+conditions; the helper-runtime blocker found during the run is fixed; the budget misses
+(idle tray RAM, scan slow frames) are logged; and the 60-minute soak completed with no crash or
+unbounded growth. Code `d10af36`; full method and conditions in `docs/dev/PERFORMANCE_v8.md`.

@@ -6,6 +6,15 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Performance measurement (V8-21a)**: the Release build now logs process-start-to-shell and
+  scan file throughput, and the opt-in frame trace reports p50/p95 and slow frames against the
+  display's real refresh instead of a fixed 16 ms. On this 40 Hz/125 % laptop startup measured
+  **p50 1.72 s / p95 1.78 s**; idle private bytes were **83.5–94.6 MB** for the full shell and
+  **54.9–67.8 MB** for `--toolbar-only`; the real read-only Deep cleanup scan measured
+  **p50 1.38 s / p95 1.44 s warm** (90–94k files/s) after a **9.7 s** cold-data first pass; scan
+  frames measured **p50 23.0–29.7 ms / p95 45.7–67.9 ms** at 40 Hz, with 10.7–16.9 % slow frames.
+  The 1-hour soak and the logged budget misses are in [`docs/dev/PERFORMANCE_v8.md`](docs/dev/PERFORMANCE_v8.md).
+  Code `d10af36`.
 - **Visual/accessibility QA matrix (V8-21)**: every in-app page was captured at 360, 460, 640
   and 1280 DIP in Light and Dark, and all eleven feature windows in both themes, for **150 real
   `PrintWindow` captures**. The run also produced **86 UI Automation dumps**, checked at 1280 and
