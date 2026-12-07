@@ -46,10 +46,13 @@
     <ProjectReference Include="..\Helper\PCManager.Helper.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
-  <!-- Ship the helper next to the UI. It is the only binary with a requireAdministrator manifest. -->
+  <!-- Ship the helper next to the UI. It is the only binary with a requireAdministrator manifest.
+       Copy only the helper's direct output: a stale self-contained publish under win-x64/ must never
+       put hostfxr.dll/coreclr.dll beside FPM.exe, or the apphost will ignore the installed .NET
+       runtime and show the "install or update .NET" dialog. -->
   <Target Name="CopyElevatedHelper" AfterTargets="Build">
     <ItemGroup>
-      <ElevatedHelperFiles Include="..\Helper\bin\$(Configuration)\net8.0-windows\**\*" />
+      <ElevatedHelperFiles Include="..\Helper\bin\$(Configuration)\net8.0-windows\*.*" />
     </ItemGroup>
     <Copy SourceFiles="@(ElevatedHelperFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>

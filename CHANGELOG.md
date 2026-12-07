@@ -21,6 +21,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   open (V8-21a–d).
 
 ### Fixed
+- **Release build showed “You must install or update .NET” despite .NET 8 being installed**: the
+  helper-copy target recursively copied a stale self-contained helper publish (`win-x64/hostfxr.dll`,
+  `coreclr.dll`) into the app root, so `FPM.exe` tried to use the runtime beside itself and ignored
+  the installed runtime. The target now copies only the helper's direct output; the rebuilt Release
+  folder contains no `hostfxr`/`coreclr`, and `FPM.exe` starts normally against the installed
+  .NET 8.0.34 runtime.
 - **360 DIP overflow found by V8-21**: page headers now measure their text in a constrained icon
   column; Deep uninstall rows and the Agents sandbox card reflow instead of collapsing; the
   Toolbox uses two columns at 360 DIP; Files trims its selection summary and wraps the Recycle
