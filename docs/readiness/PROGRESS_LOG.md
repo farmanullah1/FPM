@@ -1603,3 +1603,25 @@ XAML ratchet. Full method and open items: `docs/dev/UI_QA_v8.md`.
 conditions; the helper-runtime blocker found during the run is fixed; the budget misses
 (idle tray RAM, scan slow frames) are logged; and the 60-minute soak completed with no crash or
 unbounded growth. Code `d10af36`; full method and conditions in `docs/dev/PERFORMANCE_v8.md`.
+
+## 2026-12-08 — V8-21b accessibility and neutral localization (partial)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Build/test conditions | Debug and Release `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900`; full test project `--no-build` | **0 warnings / 0 errors** in both configurations; **788 passed, 0 failed**. Display **120 DPI (125 %)**, Windows 11 Home. |
+| Localization resources | `app/src/PCManager/Properties/Strings.resx`; `Strings.ur.resx` | **1,046** neutral entries; **1,038** referenced by XAML. The Urdu override has **8** navigation keys and leaves the rest on the neutral fallback. No machine translation was invented. |
+| XAML localization gate | `tools/lint-i18n.ps1` | **77** XAML files; **1,038** keys resolve; **0** hard-coded user-facing literals. The gate now counts both `{loc:* Key}` markup and `Path=[Ui_*]` bindings. |
+| Resource tests | `LocalizationCompletenessTests` | Every referenced key exists and is non-empty; every `Ui_*` key is referenced; duplicate resource names fail; every Urdu key has a non-empty neutral fallback. |
+| Runtime switching | `LocalizationTests`; `AppLocalization`; `LocalizedText` | English stays LTR/`en-US`; Urdu selects RTL/`ur-PK`; the singleton indexer raises `PropertyChanged` for all localized bindings and registered automation names, so an open page does not need recreating. |
+| Accessible names | `tools/a11y-smoke.ps1`; `AccessibilityNameBehavior` | Home: **152** elements / **38** focusable / **0 unnamed**. Settings: **199** / **69** / **0**. Deep cleanup: **275** / **80** / **0**. |
+| Keyboard-only run | Same harness; foreground PID checked before and after every Tab; abort on escape | **100 Tab presses on each surface (300 total)**; **0** left the FPM window; no foreign control recorded. Distinct names reached: Home **25**, Settings **46**, Deep cleanup **37**. The earlier unguarded run that escaped into another app was discarded. |
+| High contrast | `--dev --high-contrast`; `Styles/Themes/HighContrast.xaml`; real screen captures | Black/white/yellow/cyan palette inspected at Home 460 and 1280, Settings 460 and 1280, and the Deep cleanup window. Cards, rails, borders, toggles, text and the selection bar remain legible. The owner's Windows setting was not changed. |
+| Runtime defects fixed | Reproduced through the built app and UIA | Settings' expander crashed at prewarm because `TemplateBinding` was used for `AutomationProperties.Name`. Localized automation names first used `DynamicResource`, then a custom `Binding`, both rejected by WPF's string property; the final `{loc:Name}` extension returns a string and refreshes registered names. Text values in templates moved to one-way `LocalizedText` bindings because `DynamicResource` was rejected there. Five virtualized cleanup lists, the Home health-factor list, the tip dismiss button and its list container received explicit names. |
+| Gates | `tools/lint-xaml.ps1`, `tools/contrast-check.ps1`, `IconGen --check` | XAML lint **265 literals / 10 files**, unchanged; contrast **OK both themes**; **113 icons / 213 geometries** up to date. |
+| Code commits | Local only; nothing pushed | Localization/accessibility `0f0a98f`, accessible-name migration `c91d3f3` and `2b953a6`, guarded keyboard harness `b527511`, binding migration `bd0b6ae`, resource-test repair `a9699d4`. |
+| Not checked | Narrator speech, Urdu/RTL, other DPI, motion | No real Narrator/NVDA speech session: the evidence is UIA names/help text plus a guarded keyboard run. The owner asked to **skip the language part for now**, so no Urdu RTL mirroring/clipping pass is claimed; the infrastructure and 8-key fallback remain. DPI other than 125 % and live V8-21 motion/scroll evidence remain open. No production cleanup, uninstall or debloat action was run; `--cleanup-smoke` only scanned and displayed its review list. |
+
+**V8-21b status: PARTIAL.** Accessibility metadata, high contrast, the guarded keyboard run, the
+neutral resource migration and the localization gate are green. The card's Narrator smoke and
+per-page Urdu RTL review are not complete, so the card is not marked DONE. Full method and
+limitations: `docs/dev/UI_QA_v8.md`.

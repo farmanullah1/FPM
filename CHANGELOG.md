@@ -6,6 +6,18 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Accessibility and neutral localization (V8-21b, partial)**: every user-facing XAML value now
+  resolves through the neutral resource file, with **1,046** entries and **1,038** referenced by
+  code; `lint-i18n` reports **0** hard-coded literals. Home, Settings and Deep cleanup now each
+  expose **0 unnamed keyboard-focusable controls**, and a guarded 100-Tab run on each surface
+  (**300 total**) never left the FPM window. High contrast uses a black/white/yellow/cyan palette
+  inspected at 460 and 1280 DIP on Home and Settings and in the Deep cleanup window. Runtime
+  language switching refreshes visible text and accessible names without recreating the page. The
+  pass also fixed a real Settings prewarm crash caused by an invalid automation-name template
+  binding and removed WPF-invalid resource expressions from templates. Build 0/0 (Debug and
+  Release), **788 tests**, XAML lint 265/10, contrast OK, IconGen 113/213. Code through `bd0b6ae`,
+  tests `a9699d4`; a real Narrator speech session and the per-page Urdu RTL review remain open
+  (the language part was deferred by the owner). Evidence: [`docs/dev/UI_QA_v8.md`](docs/dev/UI_QA_v8.md).
 - **Performance measurement (V8-21a)**: the Release build now logs process-start-to-shell and
   scan file throughput, and the opt-in frame trace reports p50/p95 and slow frames against the
   display's real refresh instead of a fixed 16 ms. On this 40 Hz/125 % laptop startup measured
