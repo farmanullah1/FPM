@@ -19,7 +19,7 @@
                     <Button Content="{loc:T Ui_0851078464}" Style="{StaticResource PrimaryButton}"
                             HorizontalAlignment="Right" VerticalAlignment="Top"
                             Command="{Binding OpenAboutCommand}"
-                            AutomationProperties.Name="{loc:T Ui_0851078464}" />
+                            AutomationProperties.Name="{loc:Bind Ui_0851078464}" />
                 </Grid>
 
                 <TextBlock Text="{loc:T Ui_e859931bdd}" Style="{StaticResource SectionTitle}"

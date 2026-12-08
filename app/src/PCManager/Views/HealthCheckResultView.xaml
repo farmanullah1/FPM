@@ -4,7 +4,7 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:models="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
-             AutomationProperties.Name="{loc:T Ui_1e28fd0767}">
+             AutomationProperties.Name="{loc:Bind Ui_1e28fd0767}">
 
     <!-- §7.1 result state: verdict, seven measured cards, and the report tab with the score and its
          deductions. V8-06c2 adds the checkbox on action cards and the Optimize now handoff. -->
@@ -128,7 +128,7 @@
                             Content="{loc:T Ui_900ac88fd0}"
                             Command="{Binding ShowReportCommand}"
                             HorizontalAlignment="Center" Margin="{StaticResource Thickness.2}"
-                            AutomationProperties.Name="{loc:T Ui_900ac88fd0}" />
+                            AutomationProperties.Name="{loc:Bind Ui_900ac88fd0}" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>
@@ -150,7 +150,7 @@
                 <Grid Margin="{StaticResource Thickness.1}">
                     <Button Style="{StaticResource PillButton}" Content="&#x2039; Summary"
                             Command="{Binding ShowSummaryCommand}" HorizontalAlignment="Left"
-                            AutomationProperties.Name="{loc:T Ui_cf746e849d}" />
+                            AutomationProperties.Name="{loc:Bind Ui_cf746e849d}" />
                     <TextBlock Text="{loc:T Ui_ee45c30326}" FontSize="13" FontWeight="SemiBold"
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
@@ -193,7 +193,7 @@
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                     <Button Style="{StaticResource SecondaryButton}" Content="{loc:T Ui_a8c58424e1}"
                             Command="{Binding ExportMarkdownCommand}"
-                            AutomationProperties.Name="{loc:T Ui_e08e8627ed}" />
+                            AutomationProperties.Name="{loc:Bind Ui_e08e8627ed}" />
                     <TextBlock Text="{Binding ExportText}" FontSize="9.5"
                                Foreground="{DynamicResource App.Subtle}" VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.2}" TextTrimming="CharacterEllipsis" />

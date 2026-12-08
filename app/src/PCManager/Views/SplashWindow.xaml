@@ -10,7 +10,7 @@
         Topmost="True"
         AllowsTransparency="True"
         Background="Transparent"
-        AutomationProperties.Name="{loc:T Ui_621722a985}"
+        AutomationProperties.Name="{loc:Bind Ui_621722a985}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
 

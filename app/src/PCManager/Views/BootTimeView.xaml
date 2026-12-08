@@ -17,7 +17,7 @@
                 </StackPanel>
                 <Button Grid.Column="1" Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource PillButton}"
                         Command="{Binding RefreshCommand}"
-                        AutomationProperties.Name="{loc:T Ui_2f50fc3df7}" />
+                        AutomationProperties.Name="{loc:Bind Ui_2f50fc3df7}" />
             </Grid>
 
             <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}"

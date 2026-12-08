@@ -52,7 +52,7 @@
                                   SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
                                   DisplayMemberPath="Name"
                                   MinWidth="90"
-                                  AutomationProperties.Name="{loc:T Ui_6acf4a0622}"
+                                  AutomationProperties.Name="{loc:Bind Ui_6acf4a0622}"
                                   ToolTip="{loc:T Ui_05531bcddd}" />
                     </Grid>
                     <ProgressBar Style="{StaticResource ThinProgress}" Height="10" Margin="{StaticResource Thickness.2}"
@@ -133,7 +133,7 @@
                         <TextBlock Text="{loc:T Ui_8ceac6e633}" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <Button Grid.Column="1" Content="›" Style="{StaticResource CaptionButton}"
                                 Command="{Binding OpenDiskAnalysisCommand}"
-                                AutomationProperties.Name="{loc:T Ui_0d128746ef}" />
+                                AutomationProperties.Name="{loc:Bind Ui_0d128746ef}" />
                     </Grid>
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
                         <Grid>
@@ -143,7 +143,7 @@
                             </StackPanel>
                             <Button Content="{loc:T Ui_28cba55d2a}" Style="{StaticResource SecondaryButton}"
                                     HorizontalAlignment="Right" Command="{Binding OpenDeepCleanupCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_9921923ed6}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_9921923ed6}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
@@ -151,7 +151,7 @@
                             <TextBlock Text="{loc:T Ui_a9609fd3eb}" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <Button Content="›" Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
                                     Command="{Binding OpenDownloadsCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_2321747291}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_2321747291}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
@@ -163,7 +163,7 @@
                             <TextBlock Text="{loc:T Ui_73dd2f312b}" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <Button Grid.Column="1" Content="{loc:T Ui_0253605c7c}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenLargeFilesCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_a9ba627fc0}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_a9ba627fc0}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
@@ -178,29 +178,29 @@
                             </StackPanel>
                             <Button Grid.Column="1" Content="{loc:T Ui_136fe7d8a4}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenDuplicatesCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_1a346da6c1}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_1a346da6c1}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}">
                         <Grid>
                             <TextBlock Text="{loc:T Ui_32923c2be2}" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <CheckBox HorizontalAlignment="Right" IsChecked="{Binding StorageSenseEnabled, Mode=TwoWay}"
-                                      AutomationProperties.Name="{loc:T Ui_55e79d3393}" />
+                                      AutomationProperties.Name="{loc:Bind Ui_55e79d3393}" />
                         </Grid>
                     </Border>
 
                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                         <Button Content="{loc:T Ui_cf083bdb08}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding OpenDeepCleanupCommand}"
-                                AutomationProperties.Name="{loc:T Ui_0421ee8b31}"
+                                AutomationProperties.Name="{loc:Bind Ui_0421ee8b31}"
                                 Margin="{StaticResource Thickness.1}" />
                         <Button Content="{loc:T Ui_93777acb37}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding OpenRecycleBinRouteCommand}"
-                                AutomationProperties.Name="{loc:T Ui_6508599f08}"
+                                AutomationProperties.Name="{loc:Bind Ui_6508599f08}"
                                 Margin="{StaticResource Thickness.1}" />
                         <Button Content="{loc:T Ui_5d51ce834b}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding OpenGrowthForecastCommand}"
-                                AutomationProperties.Name="{loc:T Ui_2636e28b97}"
+                                AutomationProperties.Name="{loc:Bind Ui_2636e28b97}"
                                 Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
                     <TextBlock Text="{Binding CleanupScheduleNextRunText}" Style="{StaticResource CaptionText}"
@@ -221,12 +221,12 @@
                     <WrapPanel Margin="{StaticResource Thickness.2}">
                         <Button Style="{StaticResource PrimaryButton}" Margin="{StaticResource Thickness.1}"
                                 Command="{Binding OpenCleanupCenterCommand}"
-                                AutomationProperties.Name="{loc:T Ui_734bead94f}">
+                                AutomationProperties.Name="{loc:Bind Ui_734bead94f}">
                             <TextBlock Text="{loc:T Ui_15042455a3}" />
                         </Button>
                         <Button Style="{StaticResource SecondaryButton}" Margin="{StaticResource Thickness.1}"
                                 Command="{Binding ScanCleanupCommand}"
-                                AutomationProperties.Name="{loc:T Ui_63ecd862f4}">
+                                AutomationProperties.Name="{loc:Bind Ui_63ecd862f4}">
                             <TextBlock Text="{loc:T Ui_cd25158781}" />
                         </Button>
                     </WrapPanel>

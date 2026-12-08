@@ -79,12 +79,12 @@
                                         IsEnabled="{Binding CanOpenFolder}"
                                         Command="{Binding DataContext.OpenFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding OpenTarget}"
-                                        AutomationProperties.Name="{loc:T Ui_f963014162}" />
+                                        AutomationProperties.Name="{loc:Bind Ui_f963014162}" />
                                 <Button Content="{loc:T Ui_9804556fd4}" Style="{StaticResource LinkButton}"
                                         Command="{Binding DataContext.CopyPathCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding OpenTarget}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:T Ui_9804556fd4}" />
+                                        AutomationProperties.Name="{loc:Bind Ui_9804556fd4}" />
                             </StackPanel>
                         </StackPanel>
                     </Grid>

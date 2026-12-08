@@ -1045,4 +1045,5 @@
   <data name="Ui_816c52fd2b" xml:space="preserve"><value>No</value></data>
   <data name="Ui_a126722ec0" xml:space="preserve"><value>Needs attention</value></data>
   <data name="Ui_a3ca412593" xml:space="preserve"><value>Yes (reclaimable packages detected)</value></data>
+  <data name="Ui_section_toggle" xml:space="preserve"><value>Expand or collapse section</value></data>
 </root>

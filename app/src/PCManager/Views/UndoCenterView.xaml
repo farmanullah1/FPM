@@ -17,7 +17,7 @@
                 </StackPanel>
                 <Button Grid.Column="1" Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource PillButton}"
                         Command="{Binding RefreshCommand}"
-                        AutomationProperties.Name="{loc:T Ui_844a4788bb}" />
+                        AutomationProperties.Name="{loc:Bind Ui_844a4788bb}" />
             </Grid>
 
             <TextBlock Text="{Binding RestoreInstructions}" Style="{StaticResource CaptionText}"
@@ -51,7 +51,7 @@
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding Id}"
-                                            AutomationProperties.Name="{loc:T Ui_7e7f2140bb}" />
+                                            AutomationProperties.Name="{loc:Bind Ui_7e7f2140bb}" />
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -82,7 +82,7 @@
             <Button Content="{loc:T Ui_6508599f08}" Style="{StaticResource PillButton}"
                     HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                     Command="{Binding OpenRecycleBinCommand}"
-                    AutomationProperties.Name="{loc:T Ui_487fd47fb7}" />
+                    AutomationProperties.Name="{loc:Bind Ui_487fd47fb7}" />
 
             <TextBlock Text="{Binding HistorySummary}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
@@ -97,7 +97,7 @@
             <Button Content="{loc:T Ui_0c9b4ad3eb}" Style="{StaticResource PillButton}"
                     HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                     Command="{Binding OpenReportsCommand}"
-                    AutomationProperties.Name="{loc:T Ui_5042129ebd}" />
+                    AutomationProperties.Name="{loc:Bind Ui_5042129ebd}" />
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />

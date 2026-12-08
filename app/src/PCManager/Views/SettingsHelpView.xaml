@@ -14,7 +14,7 @@
                 <Button Content="{loc:T Ui_c02544522d}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding ReplayTourCommand}"
-                        AutomationProperties.Name="{loc:T Ui_ece4f094e3}" />
+                        AutomationProperties.Name="{loc:Bind Ui_ece4f094e3}" />
                 <TextBlock Text="{loc:T Ui_420dbb5abc}" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.Top.2}" />
                 <TextBlock Text="{Binding PinToTaskbarText}" Style="{StaticResource CaptionText}"
@@ -32,7 +32,7 @@
                 <Button Content="{loc:T Ui_8ad4815755}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding RunReadinessCheckCommand}"
-                        AutomationProperties.Name="{loc:T Ui_8ad4815755}" />
+                        AutomationProperties.Name="{loc:Bind Ui_8ad4815755}" />
                 <ItemsControl ItemsSource="{Binding ReadinessChecks}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -83,10 +83,10 @@
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                     <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding OpenDataFolderCommand}"
-                            AutomationProperties.Name="{loc:T Ui_704bb44b1c}" />
+                            AutomationProperties.Name="{loc:Bind Ui_704bb44b1c}" />
                     <Button Content="{loc:T Ui_e1fc538f86}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}"
-                            AutomationProperties.Name="{loc:T Ui_997feb6c2e}" />
+                            AutomationProperties.Name="{loc:Bind Ui_997feb6c2e}" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_6c1236823f}" />

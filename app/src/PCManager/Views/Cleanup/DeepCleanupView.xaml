@@ -6,7 +6,7 @@
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:views="clr-namespace:PCManager.Views"
              Background="{DynamicResource App.Background}"
-             AutomationProperties.Name="{loc:T Ui_a28fd8321b}">
+             AutomationProperties.Name="{loc:Bind Ui_a28fd8321b}">
 
     <!-- §7.3 portrait window body: drive chip · mode chooser · Scan, the five-step header, the
          collapsible category groups with live selection, and the sticky approval bar. -->
@@ -136,22 +136,22 @@
                     <Button Style="{StaticResource SecondaryButton}" Content="{loc:T Ui_77dfd2135f}"
                             Command="{Binding CancelScanCommand}"
                             Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}"
-                            Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_b37844ba21}" />
+                            Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_b37844ba21}" />
                     <Button Style="{StaticResource PrimaryButton}" Content="{loc:T Ui_28cba55d2a}"
                             Command="{Binding ScanCommand}"
                             Visibility="{Binding IsNotScanning, Converter={StaticResource BoolToVisibility}}"
-                            Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_754fc5b085}" />
+                            Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_754fc5b085}" />
                 </StackPanel>
 
                 <!-- V8-08b: the Advanced tab hosts the Cleanup Center behind this one window. -->
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}" VerticalAlignment="Center">
                     <Button Content="{loc:T Ui_11c1cbf354}" Style="{StaticResource CleanupTab}"
                             Command="{Binding ShowCleanupCommand}"
-                            AutomationProperties.Name="{loc:T Ui_c11d85bbaf}" />
+                            AutomationProperties.Name="{loc:Bind Ui_c11d85bbaf}" />
                     <Button Content="{loc:T Ui_4d06472695}" Style="{StaticResource AdvancedTab}"
                             Command="{Binding ShowAdvancedCommand}"
                             Margin="{StaticResource Thickness.1}"
-                            AutomationProperties.Name="{loc:T Ui_fbb23244f1}" />
+                            AutomationProperties.Name="{loc:Bind Ui_fbb23244f1}" />
                 </StackPanel>
             </WrapPanel>
         </Grid>
@@ -169,7 +169,7 @@
                            Foreground="{DynamicResource App.AccentLabel}" />
             </Border>
 
-            <ItemsControl ItemsSource="{Binding Modes}" AutomationProperties.Name="{loc:T Ui_1bab6e4a04}">
+            <ItemsControl ItemsSource="{Binding Modes}" AutomationProperties.Name="{loc:Bind Ui_1bab6e4a04}">
                 <ItemsControl.ItemContainerStyle>
                     <Style TargetType="ContentPresenter">
                         <Setter Property="AutomationProperties.Name" Value="{Binding Label}" />
@@ -193,7 +193,7 @@
             </ItemsControl>
 
             <ItemsControl ItemsSource="{Binding Steps}" Margin="{StaticResource Thickness.1}"
-                          AutomationProperties.Name="{loc:T Ui_d7deee649f}">
+                          AutomationProperties.Name="{loc:Bind Ui_d7deee649f}">
                 <ItemsControl.ItemContainerStyle>
                     <Style TargetType="ContentPresenter">
                         <Setter Property="AutomationProperties.Name" Value="{Binding Label}" />
@@ -230,14 +230,14 @@
         <!-- Results: one scroll region for every category. -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      AutomationProperties.Name="{loc:T Ui_baeb0558ca}"
+                      AutomationProperties.Name="{loc:Bind Ui_baeb0558ca}"
                       Visibility="{Binding IsCleanupVisible, Converter={StaticResource BoolToVisibility}}"
                       Padding="{StaticResource Thickness.3}">
             <StackPanel>
                 <TextBlock Text="{Binding ScanStateText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.2}" />
                 <ItemsControl ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource CleanupGroupTemplate}"
-                              AutomationProperties.Name="{loc:T Ui_c48187b78c}">
+                              AutomationProperties.Name="{loc:Bind Ui_c48187b78c}">
                     <ItemsControl.ItemContainerStyle>
                         <Style TargetType="ContentPresenter">
                             <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
@@ -262,7 +262,7 @@
                         Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.1}"
                         Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="{Binding ResultText}" Style="{StaticResource CaptionText}"
-                               AutomationProperties.Name="{loc:T Ui_274f92b504}" />
+                               AutomationProperties.Name="{loc:Bind Ui_274f92b504}" />
                 </Border>
 
                 <TextBlock Text="{Binding SelectionText}" FontWeight="SemiBold" FontSize="11.5"
@@ -276,12 +276,12 @@
                     </Grid.ColumnDefinitions>
                     <TextBox MinWidth="80" Text="{Binding AdvancedCommand, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="{Binding AdvancedHint}"
-                             AutomationProperties.Name="{loc:T Ui_3f47cb62fe}" />
+                             AutomationProperties.Name="{loc:Bind Ui_3f47cb62fe}" />
                     <Button Grid.Column="1" Content="{loc:T Ui_b1b392607d}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding RunAdvancedCommand}"
                             Margin="{StaticResource Thickness.1}"
                             ToolTip="{loc:T Ui_4efd05d5c4}"
-                            AutomationProperties.Name="{loc:T Ui_f5b417860d}" />
+                            AutomationProperties.Name="{loc:Bind Ui_f5b417860d}" />
                     <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
                             Content="{Binding DeleteButtonText}"
                             Command="{Binding ReviewCommand}"
@@ -297,7 +297,7 @@
         <!-- Advanced tab (§7.3): the Cleanup Center itself, unchanged, bound to the Storage page's state. -->
         <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
                 Visibility="{Binding IsAdvancedVisible, Converter={StaticResource BoolToVisibility}}"
-                AutomationProperties.Name="{loc:T Ui_f8ea42e8ff}">
+                AutomationProperties.Name="{loc:Bind Ui_f8ea42e8ff}">
             <views:CleanupCenterView DataContext="{Binding Storage}" />
         </Border>
 
@@ -305,7 +305,7 @@
         <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
                 Padding="{StaticResource Thickness.3}"
                 Visibility="{Binding IsReviewVisible, Converter={StaticResource BoolToVisibility}}"
-                AutomationProperties.Name="{loc:T Ui_e13d713353}">
+                AutomationProperties.Name="{loc:Bind Ui_e13d713353}">
             <!-- Keyboard path on the sheet: Space toggles a focused row's tick, Escape cancels the whole plan. -->
             <Border.InputBindings>
                 <KeyBinding Key="Escape" Command="{Binding BackCommand}" />
@@ -382,16 +382,16 @@
                         <CheckBox Content="{loc:T Ui_71e2139f4f}"
                                   IsChecked="{Binding UseQuarantine, Mode=TwoWay}"
                                   Margin="{StaticResource Thickness.1}"
-                                  AutomationProperties.Name="{loc:T Ui_592dc3d2df}" />
+                                  AutomationProperties.Name="{loc:Bind Ui_592dc3d2df}" />
                         <TextBlock Text="{Binding MethodNote}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                         <CheckBox Content="{loc:T Ui_21c7c75351}"
                                   IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}"
                                   Margin="{StaticResource Thickness.1}"
-                                  AutomationProperties.Name="{loc:T Ui_21c7c75351}" />
+                                  AutomationProperties.Name="{loc:Bind Ui_21c7c75351}" />
                         <TextBlock Text="{Binding RunStatus}" Style="{StaticResource CaptionText}"
                                    Margin="{StaticResource Thickness.1}"
-                                   AutomationProperties.Name="{loc:T Ui_7943bd34a1}" />
+                                   AutomationProperties.Name="{loc:Bind Ui_7943bd34a1}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                     Margin="{StaticResource Thickness.1}">
                             <Button Content="{loc:T Ui_b70ce36711}" Style="{StaticResource SecondaryButton}"
@@ -401,7 +401,7 @@
                                     Content="{Binding ConfirmButtonText}"
                                     Command="{Binding ConfirmCommand}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:T Ui_4a43f9ffcc}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_4a43f9ffcc}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -412,7 +412,7 @@
         <Border Grid.Row="1" Grid.RowSpan="3" Background="{DynamicResource App.Background}"
                 Padding="{StaticResource Thickness.3}"
                 Visibility="{Binding IsReportVisible, Converter={StaticResource BoolToVisibility}}"
-                AutomationProperties.Name="{loc:T Ui_b7484c2f79}">
+                AutomationProperties.Name="{loc:Bind Ui_b7484c2f79}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -426,7 +426,7 @@
                                TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                     <TextBlock Text="{Binding RunStatus}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                               AutomationProperties.Name="{loc:T Ui_07ca2a87be}" />
+                               AutomationProperties.Name="{loc:Bind Ui_07ca2a87be}" />
                     <WrapPanel Margin="{StaticResource Thickness.1}">
                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
                                 Margin="{StaticResource Thickness.1}">
@@ -445,7 +445,7 @@
                     </WrapPanel>
                     <TextBlock Text="{Binding ReportDriveText}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                               AutomationProperties.Name="{loc:T Ui_bb2d0dde45}" />
+                               AutomationProperties.Name="{loc:Bind Ui_bb2d0dde45}" />
                 </StackPanel>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -491,19 +491,19 @@
                         <Button Content="{Binding UndoReportText}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding UndoReportCommand}"
                                 Margin="{StaticResource Thickness.1}"
-                                AutomationProperties.Name="{loc:T Ui_a3de582a7c}" />
+                                AutomationProperties.Name="{loc:Bind Ui_a3de582a7c}" />
                         <Button Content="{loc:T Ui_a8c58424e1}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ExportReportMarkdownCommand}"
                                 Margin="{StaticResource Thickness.1}"
-                                AutomationProperties.Name="{loc:T Ui_f65f686dc1}" />
+                                AutomationProperties.Name="{loc:Bind Ui_f65f686dc1}" />
                         <Button Content="{loc:T Ui_5755f9ac0a}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ExportReportCsvCommand}"
                                 Margin="{StaticResource Thickness.1}"
-                                AutomationProperties.Name="{loc:T Ui_f1fd06a446}" />
+                                AutomationProperties.Name="{loc:Bind Ui_f1fd06a446}" />
                         <Button Content="{loc:T Ui_e9b450d14b}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding CloseReportCommand}"
                                 Margin="{StaticResource Thickness.1}"
-                                AutomationProperties.Name="{loc:T Ui_b434429b61}" />
+                                AutomationProperties.Name="{loc:Bind Ui_b434429b61}" />
                     </WrapPanel>
                 </Border>
             </Grid>

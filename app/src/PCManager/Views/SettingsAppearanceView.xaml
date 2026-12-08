@@ -6,7 +6,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="appearance"
-                AutomationProperties.Name="{loc:T Ui_8335259d66}" />
+                AutomationProperties.Name="{loc:Bind Ui_8335259d66}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
@@ -22,11 +22,11 @@
                     <ComboBox Grid.Column="1" MinWidth="180" VerticalAlignment="Center"
                               ItemsSource="{Binding ThemeOptions}"
                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
-                              AutomationProperties.Name="{loc:T Ui_a797e30923}" />
+                              AutomationProperties.Name="{loc:Bind Ui_a797e30923}" />
                 </Grid>
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_cf30b4a3c6}"
                           Margin="{StaticResource Thickness.3}" IsChecked="{Binding ReduceMotion, Mode=TwoWay}"
-                          AutomationProperties.Name="{loc:T Ui_25a5aef562}" />
+                          AutomationProperties.Name="{loc:Bind Ui_25a5aef562}" />
             </StackPanel>
         </Border>
 
@@ -49,7 +49,7 @@
                 <controls:TemperatureTile DataContext="{Binding Temperature}" Margin="{StaticResource Thickness.3}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_36e01dea2b}"
                           Margin="{StaticResource Thickness.2}"
-                          AutomationProperties.Name="{loc:T Ui_a68d407624}"
+                          AutomationProperties.Name="{loc:Bind Ui_a68d407624}"
                           IsChecked="{Binding IsFahrenheit, Mode=TwoWay}" />
                 <TextBlock Text="{Binding Temperature.SampledText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />

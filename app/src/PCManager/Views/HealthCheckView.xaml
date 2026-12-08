@@ -5,7 +5,7 @@
              xmlns:views="clr-namespace:PCManager.Views"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              Background="{DynamicResource App.Background}"
-             AutomationProperties.Name="{loc:T Ui_6afd56ff07}">
+             AutomationProperties.Name="{loc:Bind Ui_6afd56ff07}">
 
     <!-- §7.1 running state: own icon rail, header with Cancel, a 2 px stage hairline, the
          Level-1 illustration with fixed stage chips, and the seven-row checklist. -->
@@ -248,7 +248,7 @@
 
                 <Button Grid.Row="2" Style="{StaticResource HealthRailButton}"
                         Command="{Binding ToggleRailCommand}"
-                        AutomationProperties.Name="{loc:T Ui_0618ae038a}"
+                        AutomationProperties.Name="{loc:Bind Ui_0618ae038a}"
                         ToolTip="{loc:T Ui_0618ae038a}"
                         Margin="{StaticResource Thickness.1}">
                     <Grid Height="38">
@@ -302,7 +302,7 @@
                             Content="{loc:T Ui_77dfd2135f}"
                             Command="{Binding CancelCommand}"
                             Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
-                            AutomationProperties.Name="{loc:T Ui_c988405ebb}"
+                            AutomationProperties.Name="{loc:Bind Ui_c988405ebb}"
                             MinWidth="76" />
                     <Button Style="{StaticResource PrimaryButton}"
                             Content="{Binding OptimizeText}"
@@ -315,14 +315,14 @@
                             Content="{loc:T Ui_e185048ce3}"
                             Command="{Binding CheckAgainCommand}"
                             Visibility="{Binding HasFinished, Converter={StaticResource BoolToVisibility}}"
-                            AutomationProperties.Name="{loc:T Ui_e185048ce3}"
+                            AutomationProperties.Name="{loc:Bind Ui_e185048ce3}"
                             MinWidth="96" />
                 </StackPanel>
             </Grid>
 
             <ProgressBar Grid.Row="1" Style="{StaticResource HairlineProgress}"
                          Value="{Binding ProgressPercent, Mode=OneWay}"
-                         AutomationProperties.Name="{loc:T Ui_9851d90cbf}" />
+                         AutomationProperties.Name="{loc:Bind Ui_9851d90cbf}" />
 
             <!-- Level-1 fallback illustration: one HealthCheck icon on an accent disc, chips
                  on a fixed ring with connector spokes. No layout animation. -->

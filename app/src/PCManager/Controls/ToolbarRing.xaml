@@ -6,7 +6,7 @@
              Width="44" Height="44">
     <Button Command="{Binding PrimaryBoostCommand}"
             ToolTip="{Binding ToolbarTooltip}"
-            AutomationProperties.Name="{loc:T Ui_1278f528d8}"
+            AutomationProperties.Name="{loc:Bind Ui_1278f528d8}"
             Cursor="Hand"
             FocusVisualStyle="{StaticResource GoldFocusVisual}">
         <Button.Template>

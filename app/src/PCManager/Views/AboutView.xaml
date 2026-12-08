@@ -8,7 +8,7 @@
                 <Button Content="{loc:T Ui_d0fcd2732a}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Card.Margin}"
                         Command="{Binding CloseAboutCommand}"
-                        AutomationProperties.Name="{loc:T Ui_4d913a666a}" />
+                        AutomationProperties.Name="{loc:Bind Ui_4d913a666a}" />
 
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.6}">
                     <StackPanel>
@@ -73,23 +73,23 @@
                             <Button Content="{loc:T Ui_82f46e4f11}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenRepositoryCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_82f46e4f11}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_82f46e4f11}" />
                             <Button Content="{loc:T Ui_fef8e889dc}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenLicenceCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_2f604c4ea2}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_2f604c4ea2}" />
                             <Button Content="{loc:T Ui_a436c20f88}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenThirdPartyNoticesCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_8478bc6ebf}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_8478bc6ebf}" />
                             <Button Content="{loc:T Ui_8fa41d59c2}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenReleasesCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_afdf6661e8}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_afdf6661e8}" />
                             <Button Content="{loc:T Ui_bd7b4f006d}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenIssuesCommand}"
-                                    AutomationProperties.Name="{loc:T Ui_bd7b4f006d}" />
+                                    AutomationProperties.Name="{loc:Bind Ui_bd7b4f006d}" />
                         </WrapPanel>
 
                         <TextBlock Text="{loc:T Ui_08a33285b8}" Style="{StaticResource SectionTitle}"

@@ -4,7 +4,7 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:core="clr-namespace:PCManager.Core.Troubleshoot;assembly=PCManager.Core"
-             AutomationProperties.Name="{loc:T Ui_7a1e17bc92}">
+             AutomationProperties.Name="{loc:Bind Ui_7a1e17bc92}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -25,25 +25,25 @@
             <WrapPanel Margin="{StaticResource Thickness.1}">
                 <Button Content="{loc:T Ui_66c06c11d1}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Internet"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_5c52f4ebb8}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_5c52f4ebb8}" />
                 <Button Content="{loc:T Ui_799d0cb439}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Windows Update"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_b401fa3068}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_b401fa3068}" />
                 <Button Content="{loc:T Ui_6c1d4e5327}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Taskbar"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_8695f04c44}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_8695f04c44}" />
                 <Button Content="{loc:T Ui_c880999562}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="System files"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_cc7ae568e4}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_cc7ae568e4}" />
                 <Button Content="{loc:T Ui_df485c8713}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Audio"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_d02cb78e87}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_d02cb78e87}" />
                 <Button Content="{loc:T Ui_ef99526028}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Disk"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_087ad01fdb}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_087ad01fdb}" />
                 <Button Content="{loc:T Ui_505af56912}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="FPM"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_7c9aad8a10}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_7c9aad8a10}" />
             </WrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"

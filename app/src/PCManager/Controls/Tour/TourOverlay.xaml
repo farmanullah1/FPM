@@ -6,7 +6,7 @@
              Background="Transparent"
              PreviewKeyDown="Root_PreviewKeyDown"
              Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}"
-             AutomationProperties.Name="{loc:T Ui_5a0d3068b7}">
+             AutomationProperties.Name="{loc:Bind Ui_5a0d3068b7}">
 
     <Grid x:Name="Root">
         <Canvas x:Name="SpotlightLayer" IsHitTestVisible="False">
@@ -48,7 +48,7 @@
                     <StackPanel x:Name="DotsPanel"
                                 Orientation="Horizontal"
                                 Margin="{StaticResource Thickness.Top.3}"
-                                AutomationProperties.Name="{loc:T Ui_530f456341}" />
+                                AutomationProperties.Name="{loc:Bind Ui_530f456341}" />
 
                     <Grid Margin="{StaticResource Thickness.Top.3}">
                         <Grid.ColumnDefinitions>
@@ -62,19 +62,19 @@
                                 Style="{StaticResource SecondaryButton}"
                                 Click="Back_Click"
                                 IsEnabled="{Binding IsNotFirst}"
-                                AutomationProperties.Name="{loc:T Ui_ed85e8c8e6}" />
+                                AutomationProperties.Name="{loc:Bind Ui_ed85e8c8e6}" />
                         <Button Grid.Column="2"
                                 Content="{loc:T Ui_3da474537a}"
                                 Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.Right.2}"
                                 Click="Skip_Click"
-                                AutomationProperties.Name="{loc:T Ui_fe7a599071}" />
+                                AutomationProperties.Name="{loc:Bind Ui_fe7a599071}" />
                         <Button x:Name="NextButton"
                                 Grid.Column="3"
                                 Content="{Binding NextLabel}"
                                 Style="{StaticResource PrimaryButton}"
                                 Click="Next_Click"
-                                AutomationProperties.Name="{loc:T Ui_d97ce57fa6}" />
+                                AutomationProperties.Name="{loc:Bind Ui_d97ce57fa6}" />
                     </Grid>
                 </StackPanel>
             </Border>
