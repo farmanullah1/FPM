@@ -329,7 +329,8 @@
                      and can be unticked here; the plan is rebuilt through the parser. -->
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                               Margin="{StaticResource Thickness.1}">
-                    <ItemsControl ItemsSource="{Binding Source={StaticResource ReviewRowsByCategory}}">
+                    <ItemsControl ItemsSource="{Binding Source={StaticResource ReviewRowsByCategory}}"
+                                  AutomationProperties.Name="{loc:Name Ui_review_rows}">
                         <ItemsControl.GroupStyle>
                             <GroupStyle>
                                 <GroupStyle.HeaderTemplate>
@@ -450,7 +451,8 @@
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                               Margin="{StaticResource Thickness.1}">
-                    <ItemsControl ItemsSource="{Binding ReportRows}">
+                    <ItemsControl ItemsSource="{Binding ReportRows}"
+                                  AutomationProperties.Name="{loc:Name Ui_report_rows}">
                         <ItemsControl.ItemContainerStyle>
                             <Style TargetType="ContentPresenter">
                                 <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />

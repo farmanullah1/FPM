@@ -150,6 +150,7 @@
                     </Grid>
 
                     <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource CleanupRowTemplate}"
+                                  AutomationProperties.Name="{loc:Name Ui_cleanup_rows}"
                                   Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}"
                                   Margin="{StaticResource Thickness.1}">
                         <ItemsControl.ItemContainerStyle>

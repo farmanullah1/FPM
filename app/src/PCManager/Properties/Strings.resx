@@ -1046,4 +1046,7 @@
   <data name="Ui_a126722ec0" xml:space="preserve"><value>Needs attention</value></data>
   <data name="Ui_a3ca412593" xml:space="preserve"><value>Yes (reclaimable packages detected)</value></data>
   <data name="Ui_section_toggle" xml:space="preserve"><value>Expand or collapse section</value></data>
+  <data name="Ui_cleanup_rows" xml:space="preserve"><value>Cleanup rows</value></data>
+  <data name="Ui_review_rows" xml:space="preserve"><value>Review rows</value></data>
+  <data name="Ui_report_rows" xml:space="preserve"><value>Report rows</value></data>
 </root>
