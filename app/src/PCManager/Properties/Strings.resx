@@ -335,7 +335,7 @@
   <data name="Ui_552aad1f9d" xml:space="preserve"><value>End task confirmation</value></data>
   <data name="Ui_5584b0f03b" xml:space="preserve"><value>Edit toolbar layout</value></data>
   <data name="Ui_55e79d3393" xml:space="preserve"><value>Storage Sense enabled</value></data>
-  <data name="Ui_5605aaf6cc" xml:space="preserve"><value>The interface language. Urdu is right-to-left and applies after the page reloads.</value></data>
+  <data name="Ui_5605aaf6cc" xml:space="preserve"><value>The interface language. Urdu is right-to-left and applies immediately.</value></data>
   <data name="Ui_563b220772" xml:space="preserve"><value>No setting matches that search</value></data>
   <data name="Ui_569f337957" xml:space="preserve"><value>Edit toolbar in AI Tools</value></data>
   <data name="Ui_56e3badc4e" xml:space="preserve"><value>Refresh</value></data>
@@ -1049,4 +1049,5 @@
   <data name="Ui_cleanup_rows" xml:space="preserve"><value>Cleanup rows</value></data>
   <data name="Ui_review_rows" xml:space="preserve"><value>Review rows</value></data>
   <data name="Ui_report_rows" xml:space="preserve"><value>Report rows</value></data>
+  <data name="Ui_factors_list" xml:space="preserve"><value>Health factors</value></data>
 </root>

@@ -9,20 +9,20 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="Logo" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_64ec72c200}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_64ec72c200], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Text="{Binding ProductName}" FontSize="22" FontWeight="SemiBold"
                                    Foreground="{DynamicResource App.AccentBar}" Margin="{StaticResource Thickness.2}" />
                         <TextBlock Text="{Binding AboutVersionText}" Style="{StaticResource CaptionText}" />
                         <TextBlock Text="{Binding AboutCommitText}" Style="{StaticResource CaptionText}" />
                     </StackPanel>
-                    <Button Content="{loc:T Ui_0851078464}" Style="{StaticResource PrimaryButton}"
+                    <Button Content="{Binding Path=[Ui_0851078464], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                             HorizontalAlignment="Right" VerticalAlignment="Top"
                             Command="{Binding OpenAboutCommand}"
                             AutomationProperties.Name="{loc:Name Ui_0851078464}" />
                 </Grid>
 
-                <TextBlock Text="{loc:T Ui_e859931bdd}" Style="{StaticResource SectionTitle}"
+                <TextBlock Text="{Binding Path=[Ui_e859931bdd], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                            Margin="{StaticResource Section.HeaderMargin}" />
                 <TextBlock Text="{Binding DataFolderPath}" Style="{StaticResource CaptionText}"
                            FontFamily="Consolas" TextWrapping="Wrap" />
@@ -30,9 +30,9 @@
                            FontFamily="Consolas" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
-                    <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{Binding Path=[Ui_b26720e4a0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding OpenDataFolderCommand}" />
-                    <Button Content="{loc:T Ui_e1fc538f86}" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{Binding Path=[Ui_e1fc538f86], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}" />
                 </StackPanel>
             </StackPanel>

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
     <StackPanel>
-        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
+        <Button Content="{Binding Path=[Ui_9671f155f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="general"
                 AutomationProperties.Name="{loc:Name Ui_9a0e8ed4ec}" />
@@ -21,15 +21,15 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Startup" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Grid.Column="1" Text="{loc:T Ui_ee4e7bfb0e}" FontSize="17" FontWeight="SemiBold"
+                        <TextBlock Grid.Column="1" Text="{Binding Path=[Ui_ee4e7bfb0e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                     </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_7c1bccf382}" />
+                               Text="{Binding Path=[Ui_7c1bccf382], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     <TextBlock Text="{Binding RunValueText}" Style="{StaticResource CaptionText}"
                                FontFamily="Consolas" Margin="{StaticResource Thickness.Top.1}" TextWrapping="Wrap" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_ee4e7bfb0e}"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_ee4e7bfb0e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           VerticalAlignment="Center"
                           IsEnabled="{Binding IsStartupEditable}"
                           ToolTip="{Binding StartupBlockedNote}"
@@ -50,13 +50,13 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Toolbar" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Grid.Column="1" Text="{loc:T Ui_4f3faa81ec}" FontSize="17" FontWeight="SemiBold"
+                        <TextBlock Grid.Column="1" Text="{Binding Path=[Ui_4f3faa81ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                     </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_a2b7e411b5}" />
+                               Text="{Binding Path=[Ui_a2b7e411b5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_4f3faa81ec}"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_4f3faa81ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           VerticalAlignment="Center"
                           AutomationProperties.Name="{loc:Name Ui_4f3faa81ec}"
                           IsChecked="{Binding RestoreToolbarAtSignIn, Mode=TwoWay}" />
@@ -76,13 +76,13 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Home" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Grid.Column="1" Text="{loc:T Ui_84362995a4}" FontSize="17" FontWeight="SemiBold"
+                        <TextBlock Grid.Column="1" Text="{Binding Path=[Ui_84362995a4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
                                    VerticalAlignment="Center" TextWrapping="Wrap" />
                     </Grid>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_905ba8e6e8}" />
+                               Text="{Binding Path=[Ui_905ba8e6e8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_84362995a4}"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_84362995a4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           VerticalAlignment="Center"
                           AutomationProperties.Name="{loc:Name Ui_84362995a4}"
                           IsChecked="{Binding RememberLastPage, Mode=TwoWay}" />
@@ -96,27 +96,27 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="{loc:T Ui_89b86ab0e6}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Path=[Ui_89b86ab0e6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_5605aaf6cc}" />
+                               Text="{Binding Path=[Ui_5605aaf6cc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
                 <ComboBox Grid.Column="1" MinWidth="180" MaxWidth="180" VerticalAlignment="Center"
                           SelectedValuePath="Tag"
                           SelectedValue="{Binding Language, Mode=TwoWay}"
                           AutomationProperties.Name="{loc:Name Ui_89b86ab0e6}">
-                    <ComboBoxItem Content="{loc:T Ui_649df08a44}" Tag="en" />
-                    <ComboBoxItem Content="{loc:T Ui_df264a25bf}" Tag="ur" />
+                    <ComboBoxItem Content="{Binding Path=[Ui_649df08a44], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="en" />
+                    <ComboBoxItem Content="{Binding Path=[Ui_df264a25bf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="ur" />
                 </ComboBox>
             </Grid>
         </Border>
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_60b586e873}" FontSize="17" FontWeight="SemiBold" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_d5908f00a9}"
+                <TextBlock Text="{Binding Path=[Ui_60b586e873], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_d5908f00a9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}" IsChecked="{Binding ShowSplash, Mode=TwoWay}"
                           AutomationProperties.Name="{loc:Name Ui_d5908f00a9}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_3df430bf5f}"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_3df430bf5f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.2}" IsChecked="{Binding CloseToTray, Mode=TwoWay}"
                           AutomationProperties.Name="{loc:Name Ui_3df430bf5f}" />
             </StackPanel>

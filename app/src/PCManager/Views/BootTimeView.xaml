@@ -13,9 +13,9 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Startup" Size="22" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{loc:T Ui_b721c3cc1d}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Path=[Ui_b721c3cc1d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource PillButton}"
+                <Button Grid.Column="1" Content="{Binding Path=[Ui_56e3badc4e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         Command="{Binding RefreshCommand}"
                         AutomationProperties.Name="{loc:Name Ui_2f50fc3df7}" />
             </Grid>

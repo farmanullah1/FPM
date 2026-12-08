@@ -101,7 +101,7 @@
                                    Foreground="{DynamicResource App.Subtle}" />
                     </Border>
 
-                    <Button Grid.Column="3" Content="{loc:T Ui_a2bb9d34b8}" Style="{StaticResource OutlineGoldButton}"
+                    <Button Grid.Column="3" Content="{Binding Path=[Ui_a2bb9d34b8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource OutlineGoldButton}"
                             Command="{Binding EndCommand}" Margin="{StaticResource Thickness.2}"
                             VerticalAlignment="Center" MinWidth="64"
                             AutomationProperties.Name="{Binding Name}" />
@@ -121,20 +121,20 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Home › Process"
                                     IconKey="ProcessList"
-                                    Title="{loc:T Ui_12f4c13a6a}"
+                                    Title="{Binding Path=[Ui_12f4c13a6a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="End apps you don't need to free memory"
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}"
                                     PopOutKey="process" />
 
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                <Button Content="{loc:T Ui_d9a36850b7}" Style="{StaticResource AppsTabButton}"
+                <Button Content="{Binding Path=[Ui_d9a36850b7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource AppsTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="apps"
                         Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_f98e6e3fe1}" />
-                <Button Content="{loc:T Ui_64dd60fe1a}" Style="{StaticResource BackgroundTabButton}"
+                <Button Content="{Binding Path=[Ui_64dd60fe1a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource BackgroundTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="background"
                         Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_b8fa0b1084}" />
-                <Button Content="{loc:T Ui_89c8a2851d}" Style="{StaticResource MemoryTabButton}"
+                <Button Content="{Binding Path=[Ui_89c8a2851d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource MemoryTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="memory"
                         Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_28c544426d}" />
             </StackPanel>
@@ -153,7 +153,7 @@
                 <StackPanel Visibility="{Binding IsAppsTab, Converter={StaticResource BoolToVisibility}}">
                     <Grid Margin="{StaticResource Thickness.1}">
                         <TextBlock Text="{Binding Summary}" FontSize="12.5" FontWeight="SemiBold" />
-                        <TextBlock Text="{loc:T Ui_b6bd42e4e7}" Style="{StaticResource CaptionText}"
+                        <TextBlock Text="{Binding Path=[Ui_b6bd42e4e7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
 
@@ -163,7 +163,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="{loc:T Ui_ba1c679bd6}"
+                                 ToolTip="{Binding Path=[Ui_ba1c679bd6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                  AutomationProperties.Name="{loc:Name Ui_ba1c679bd6}" />
                         <ComboBox Grid.Column="1" ItemsSource="{Binding SortOptions}"
                                   SelectedItem="{Binding Sort, Mode=TwoWay}"
@@ -174,7 +174,7 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
                             Margin="{StaticResource Thickness.1}">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_0d37ddee7f}" FontSize="12.5" FontWeight="SemiBold"
+                            <TextBlock Text="{Binding Path=[Ui_0d37ddee7f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="SemiBold"
                                        Margin="{StaticResource Thickness.1}" />
                             <ItemsControl ItemsSource="{Binding EndTheseApps}"
                                           ItemTemplate="{StaticResource ProcessRowTemplate}">
@@ -190,7 +190,7 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
                             Margin="{StaticResource Thickness.1}">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_6f3347fb1c}" FontSize="12.5" FontWeight="SemiBold"
+                            <TextBlock Text="{Binding Path=[Ui_6f3347fb1c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="SemiBold"
                                        Margin="{StaticResource Thickness.1}" />
                             <ItemsControl ItemsSource="{Binding AllApps}"
                                           ItemTemplate="{StaticResource ProcessRowTemplate}">
@@ -211,7 +211,7 @@
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsBackgroundTab, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="{loc:T Ui_0d476664da}"
+                    <TextBlock Text="{Binding Path=[Ui_0d476664da], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Margin="{StaticResource Thickness.2}" />
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
@@ -258,11 +258,11 @@
                 <TextBlock Text="{Binding EndPrompt}" TextWrapping="Wrap" VerticalAlignment="Center"
                            Foreground="{DynamicResource App.Warning.Text}" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button Content="{loc:T Ui_fecf690710}" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{Binding Path=[Ui_fecf690710], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding CancelEndTaskCommand}"
                             Margin="{StaticResource Thickness.1}"
                             AutomationProperties.Name="{loc:Name Ui_7cc21eb2c4}" />
-                    <Button Content="{loc:T Ui_78b2f1c949}" Style="{StaticResource PrimaryButton}"
+                    <Button Content="{Binding Path=[Ui_78b2f1c949], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                             Command="{Binding ConfirmEndTaskCommand}"
                             Margin="{StaticResource Thickness.1}"
                             AutomationProperties.Name="{loc:Name Ui_78b2f1c949}" />

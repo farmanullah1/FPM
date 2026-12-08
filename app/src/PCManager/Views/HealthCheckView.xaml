@@ -249,7 +249,7 @@
                 <Button Grid.Row="2" Style="{StaticResource HealthRailButton}"
                         Command="{Binding ToggleRailCommand}"
                         AutomationProperties.Name="{loc:Name Ui_0618ae038a}"
-                        ToolTip="{loc:T Ui_0618ae038a}"
+                        ToolTip="{Binding Path=[Ui_0618ae038a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         Margin="{StaticResource Thickness.1}">
                     <Grid Height="38">
                         <controls:Icon3D Key="More" Size="18" Tint="Neutral"
@@ -282,7 +282,7 @@
                             CornerRadius="{StaticResource Radius.Pill}"
                             HorizontalAlignment="Right" VerticalAlignment="Bottom"
                             Visibility="{Binding ShowsAttentionBadge, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{loc:T Ui_0ab8318aca}" FontSize="9" FontWeight="Bold"
+                        <TextBlock Text="{Binding Path=[Ui_0ab8318aca], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="9" FontWeight="Bold"
                                    Foreground="{DynamicResource App.Warning.Text}"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -299,7 +299,7 @@
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Style="{StaticResource SecondaryButton}"
-                            Content="{loc:T Ui_77dfd2135f}"
+                            Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding CancelCommand}"
                             Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                             AutomationProperties.Name="{loc:Name Ui_c988405ebb}"
@@ -312,7 +312,7 @@
                             Margin="{StaticResource Thickness.1}"
                             MinWidth="132" />
                     <Button Style="{StaticResource OutlineGoldButton}"
-                            Content="{loc:T Ui_e185048ce3}"
+                            Content="{Binding Path=[Ui_e185048ce3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding CheckAgainCommand}"
                             Visibility="{Binding HasFinished, Converter={StaticResource BoolToVisibility}}"
                             AutomationProperties.Name="{loc:Name Ui_e185048ce3}"
@@ -371,7 +371,7 @@
                     </Grid.RowDefinitions>
 
                     <Grid Margin="{StaticResource Thickness.1}">
-                        <TextBlock Text="{loc:T Ui_2286f75eca}" FontSize="12.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_2286f75eca], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding ProgressText}" FontSize="9.5"
                                    Foreground="{DynamicResource App.Subtle}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center" />

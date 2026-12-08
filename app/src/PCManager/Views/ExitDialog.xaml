@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PCManager.Views"
-        Title="{loc:T Ui_aec4ecb749}"
+        Title="{Binding Path=[Ui_aec4ecb749], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
         Width="440"
         SizeToContent="Height"
         ResizeMode="NoResize"
@@ -14,18 +14,18 @@
         FontFamily="Segoe UI Variable Text, Segoe UI">
 
     <StackPanel Margin="{StaticResource Thickness.5}">
-        <TextBlock Text="{loc:T Ui_346e04f899}" FontSize="17" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Path=[Ui_346e04f899], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.2}"
-                   Text="{loc:T Ui_c98d035e5e}" />
+                   Text="{Binding Path=[Ui_c98d035e5e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
-        <Button Content="{loc:T Ui_416395241e}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
+        <Button Content="{Binding Path=[Ui_416395241e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
                 Click="ExitAll_Click" />
-        <Button Content="{loc:T Ui_3cc7044952}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
+        <Button Content="{Binding Path=[Ui_3cc7044952], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
                 Click="KeepToolbar_Click" />
-        <Button Content="{loc:T Ui_77dfd2135f}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
+        <Button Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
                 Click="Cancel_Click" />
 
-        <CheckBox x:Name="RememberChoice" Content="{loc:T Ui_296e591b7a}" Margin="{StaticResource Thickness.2}"
+        <CheckBox x:Name="RememberChoice" Content="{Binding Path=[Ui_296e591b7a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}"
                   AutomationProperties.Name="{loc:Name Ui_296e591b7a}" />
     </StackPanel>
 </views:FpmWindow>

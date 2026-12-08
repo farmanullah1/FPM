@@ -14,7 +14,7 @@
 
         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
             <TextBlock Text="{Binding WindowTitle}" Style="{StaticResource SectionTitle}" />
-            <TextBlock Text="{loc:T Ui_a7def814cb}"
+            <TextBlock Text="{Binding Path=[Ui_a7def814cb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                        Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}"
                        VerticalAlignment="Center" />
         </StackPanel>
@@ -54,84 +54,84 @@
                     </Setter>
                 </Style>
             </TabControl.Resources>
-            <TabItem Header="{loc:T Ui_309c062106}">
+            <TabItem Header="{Binding Path=[Ui_309c062106], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_dcc3c76bfe}" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{Binding Path=[Ui_dcc3c76bfe], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         <Grid Margin="{StaticResource Thickness.2}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox x:Name="HashDropBox" Text="{Binding HashFilePath, UpdateSourceTrigger=PropertyChanged}"
                                      AllowDrop="True" Drop="HashDropBox_Drop" AutomationProperties.Name="{loc:Name Ui_1214946f7d}" />
-                            <Button Grid.Column="1" Content="{loc:T Ui_2f3b5c55bc}" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{Binding Path=[Ui_2f3b5c55bc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseHashFileCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
                         <TextBox Text="{Binding ExpectedHash, UpdateSourceTrigger=PropertyChanged}"
                                  Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_22e8dd860d}"
-                                 ToolTip="{loc:T Ui_192d14263c}" />
-                        <Button Content="{loc:T Ui_1843d9e100}" Style="{StaticResource PrimaryButton}"
+                                 ToolTip="{Binding Path=[Ui_192d14263c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <Button Content="{Binding Path=[Ui_1843d9e100], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ComputeHashCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding HashStatus}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_45792d6be6}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_45792d6be6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashSha256}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <TextBlock Text="{loc:T Ui_c571b86549}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_c571b86549], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashSha1}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <TextBlock Text="{loc:T Ui_b773bed04a}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_b773bed04a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashMd5}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <Button Content="{loc:T Ui_339c6593f2}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_339c6593f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding CopySha256Command}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_c105d5c51d}">
+            <TabItem Header="{Binding Path=[Ui_c105d5c51d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_d266740d0e}" Style="{StaticResource CaptionText}" />
-                        <TextBlock Text="{loc:T Ui_f5404faf40}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_d266740d0e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{Binding Path=[Ui_f5404faf40], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox Text="{Binding ResizeInputPath}" IsReadOnly="True" />
-                            <Button Grid.Column="1" Content="{loc:T Ui_2f3b5c55bc}" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{Binding Path=[Ui_2f3b5c55bc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeInputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
-                        <TextBlock Text="{loc:T Ui_5a172b570e}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_5a172b570e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox Text="{Binding ResizeOutputPath, UpdateSourceTrigger=PropertyChanged}" />
-                            <Button Grid.Column="1" Content="{loc:T Ui_f313a0b181}" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{Binding Path=[Ui_f313a0b181], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeOutputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
-                        <TextBlock Text="{loc:T Ui_ee76048489}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_ee76048489], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding ResizeMaxSide}" Width="120" HorizontalAlignment="Left" />
-                        <TextBlock Text="{loc:T Ui_a3085827d3}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_a3085827d3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding ResizeQuality}" Width="120" HorizontalAlignment="Left" />
-                        <Button Content="{loc:T Ui_a53f41e1f6}" Style="{StaticResource PrimaryButton}"
+                        <Button Content="{Binding Path=[Ui_a53f41e1f6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ResizeCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding ResizeStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                        <TextBlock Text="{loc:T Ui_21ab9ccc0f}"
+                        <TextBlock Text="{Binding Path=[Ui_21ab9ccc0f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_12748281e0}">
+            <TabItem Header="{Binding Path=[Ui_12748281e0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_a3c686e711}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_a3c686e711], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding UnitCategories}" SelectedItem="{Binding SelectedUnitCategory}"
                                   DisplayMemberPath="Label" />
                         <Grid Margin="{StaticResource Thickness.1}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                            <StackPanel><TextBlock Text="{loc:T Ui_3f66052a10}" Style="{StaticResource CaptionText}" />
+                            <StackPanel><TextBlock Text="{Binding Path=[Ui_3f66052a10], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedFromUnit}" DisplayMemberPath="Label" /></StackPanel>
-                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"><TextBlock Text="{loc:T Ui_8dce170de2}" Style="{StaticResource CaptionText}" />
+                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"><TextBlock Text="{Binding Path=[Ui_8dce170de2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBox Text="{Binding UnitInput, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
-                            <StackPanel Grid.Column="2"><TextBlock Text="{loc:T Ui_ae79ea1e9c}" Style="{StaticResource CaptionText}" />
+                            <StackPanel Grid.Column="2"><TextBlock Text="{Binding Path=[Ui_ae79ea1e9c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedToUnit}" DisplayMemberPath="Label" /></StackPanel>
                         </Grid>
-                        <Button Content="{loc:T Ui_3f15ce7953}" Style="{StaticResource PrimaryButton}" Command="{Binding ConvertUnitCommand}"
+                        <Button Content="{Binding Path=[Ui_3f15ce7953], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding ConvertUnitCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding UnitResult}" Style="{StaticResource SectionTitle}" />
                         <TextBlock Text="{Binding UnitStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
@@ -139,22 +139,22 @@
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_1bd61a2e79}">
+            <TabItem Header="{Binding Path=[Ui_1bd61a2e79], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <Grid Margin="{StaticResource Thickness.2}">
                     <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                     <TextBox Text="{Binding TextInput, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
                              VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_506dbbbb27}" />
                     <WrapPanel Grid.Row="1" Margin="{StaticResource Thickness.1}">
-                        <CheckBox Content="{loc:T Ui_69b8a80b6f}" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
-                        <CheckBox Content="{loc:T Ui_ed19744b91}" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="{Binding Path=[Ui_69b8a80b6f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="{Binding Path=[Ui_ed19744b91], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
                         <ComboBox SelectedValue="{Binding TextCase}" SelectedValuePath="Tag" Width="120" Margin="{StaticResource Thickness.1}">
-                            <ComboBoxItem Content="{loc:T Ui_884fe5740a}" Tag="Keep" />
-                            <ComboBoxItem Content="{loc:T Ui_1bb3da8cec}" Tag="Lower" />
-                            <ComboBoxItem Content="{loc:T Ui_1835ac7a68}" Tag="Upper" />
-                            <ComboBoxItem Content="{loc:T Ui_7b2b69bfe1}" Tag="Title" />
+                            <ComboBoxItem Content="{Binding Path=[Ui_884fe5740a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Keep" />
+                            <ComboBoxItem Content="{Binding Path=[Ui_1bb3da8cec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Lower" />
+                            <ComboBoxItem Content="{Binding Path=[Ui_1835ac7a68], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Upper" />
+                            <ComboBoxItem Content="{Binding Path=[Ui_7b2b69bfe1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Title" />
                         </ComboBox>
-                        <Button Content="{loc:T Ui_fa893d87e1}" Style="{StaticResource PrimaryButton}" Command="{Binding CleanTextCommand}" />
-                        <Button Content="{loc:T Ui_23400cfeca}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyTextCommand}" />
+                        <Button Content="{Binding Path=[Ui_fa893d87e1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding CleanTextCommand}" />
+                        <Button Content="{Binding Path=[Ui_23400cfeca], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyTextCommand}" />
                     </WrapPanel>
                     <TextBox Grid.Row="2" Text="{Binding TextOutput}" IsReadOnly="True" AcceptsReturn="True"
                              VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_04399c2af4}" />
@@ -163,31 +163,31 @@
                 </Grid>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_fe7f55b8bf}">
+            <TabItem Header="{Binding Path=[Ui_fe7f55b8bf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <StackPanel Margin="{StaticResource Thickness.3}">
                     <TextBlock Text="{Binding FocusRemaining}" FontSize="48" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding FocusStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                        <TextBlock Text="{loc:T Ui_092f99ea11}" VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="{Binding Path=[Ui_092f99ea11], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
                         <TextBox Text="{Binding FocusMinutes}" Width="70" />
-                        <Button Content="{loc:T Ui_952f375412}" Style="{StaticResource PrimaryButton}" Command="{Binding StartFocusCommand}"
+                        <Button Content="{Binding Path=[Ui_952f375412], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding StartFocusCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="{loc:T Ui_20746d29e7}" Style="{StaticResource SecondaryButton}" Command="{Binding PauseFocusCommand}"
+                        <Button Content="{Binding Path=[Ui_20746d29e7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding PauseFocusCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="{loc:T Ui_44c57abd88}" Style="{StaticResource SecondaryButton}" Command="{Binding ResetFocusCommand}" />
+                        <Button Content="{Binding Path=[Ui_44c57abd88], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding ResetFocusCommand}" />
                     </StackPanel>
-                    <TextBlock Text="{loc:T Ui_6c1f72d8c1}"
+                    <TextBlock Text="{Binding Path=[Ui_6c1f72d8c1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_fd470836e0}">
+            <TabItem Header="{Binding Path=[Ui_fd470836e0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_a190164008}" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Text="{loc:T Ui_f1c5878857}"
+                        <TextBlock Text="{Binding Path=[Ui_a190164008], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_f1c5878857], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                        <Button Content="{loc:T Ui_d653121468}" Style="{StaticResource PrimaryButton}"
+                        <Button Content="{Binding Path=[Ui_d653121468], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding CaptureOcrCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <Image Source="{Binding CapturedPreview}" MaxHeight="160" Stretch="Uniform"
@@ -195,23 +195,23 @@
                         <TextBlock Text="{Binding OcrStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                         <TextBox Text="{Binding OcrText}" IsReadOnly="True" AcceptsReturn="True" MinHeight="100"
                                  VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_d962880e4b}" />
-                        <Button Content="{loc:T Ui_06a76cc6ee}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyOcrCommand}"
+                        <Button Content="{Binding Path=[Ui_06a76cc6ee], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyOcrCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="{loc:T Ui_1d0c8304ba}">
+            <TabItem Header="{Binding Path=[Ui_1d0c8304ba], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                 <StackPanel Margin="{StaticResource Thickness.3}">
                     <Border Width="120" Height="120" Background="{Binding ColorBrush}"
                             BorderBrush="{DynamicResource App.Border}" BorderThickness="1" HorizontalAlignment="Left" />
-                    <Button Content="{loc:T Ui_d25d06f5b4}" Style="{StaticResource PrimaryButton}" Command="{Binding CaptureColorCommand}"
+                    <Button Content="{Binding Path=[Ui_d25d06f5b4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding CaptureColorCommand}"
                             HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}" />
                     <TextBlock Text="{Binding ColorHex}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{Binding ColorRgb}" Style="{StaticResource CaptionText}" />
                     <TextBlock Text="{Binding ColorHsl}" Style="{StaticResource CaptionText}" />
                     <TextBlock Text="{Binding ColorStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                    <Button Content="{loc:T Ui_65caf266c9}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyColorCommand}"
+                    <Button Content="{Binding Path=[Ui_65caf266c9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyColorCommand}"
                             HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
             </TabItem>

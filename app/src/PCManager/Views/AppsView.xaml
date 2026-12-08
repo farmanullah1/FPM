@@ -55,16 +55,16 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Apps" Size="44" Margin="{StaticResource Thickness.3}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_d9a36850b7}" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_d9a36850b7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PageTitle}" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="{loc:T Ui_8e6b13730f}" />
+                                       Text="{Binding Path=[Ui_8e6b13730f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>
                     <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
                             VerticalAlignment="Center" Command="{Binding RefreshCommand}">
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="Restore" Size="14" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_56e3badc4e}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_56e3badc4e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                 </Grid>
@@ -79,7 +79,7 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="ProcessList" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_b8f71b096a}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_b8f71b096a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
                             <TextBlock Text="{Binding RunningCount, StringFormat={}{0} running}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2" Text="›" FontSize="20" VerticalAlignment="Center" />
@@ -96,8 +96,8 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="DeepUninstall" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_7c8a79ac1b}" FontWeight="SemiBold" FontSize="15" />
-                            <TextBlock Text="{loc:T Ui_0cec44a278}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding Path=[Ui_7c8a79ac1b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_0cec44a278], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2" Text="›" FontSize="20" VerticalAlignment="Center" />
                     </Grid>
@@ -113,10 +113,10 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Store" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_9e774ec782}" FontWeight="SemiBold" FontSize="15" />
-                            <TextBlock Text="{loc:T Ui_a9f301d63e}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding Path=[Ui_9e774ec782], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_a9f301d63e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
-                        <TextBlock Grid.Column="2" Text="{loc:T Ui_6564582d82}" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Path=[Ui_6564582d82], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -130,8 +130,8 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="StartupApps" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_ac7902d70c}" FontWeight="SemiBold" FontSize="15" />
-                            <TextBlock Text="{loc:T Ui_0cc8d55dfb}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding Path=[Ui_ac7902d70c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_0cc8d55dfb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2" Text="›" FontSize="20" VerticalAlignment="Center" />
                     </Grid>
@@ -148,8 +148,8 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Debloat" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_3d4ac5e1d0}" FontWeight="SemiBold" FontSize="15" />
-                            <TextBlock Text="{loc:T Ui_db2dd90e62}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding Path=[Ui_3d4ac5e1d0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_db2dd90e62], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2" Text="›" FontSize="20" VerticalAlignment="Center" />
                     </Grid>
@@ -165,8 +165,8 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="WindowsUpdate" Size="26" Margin="{StaticResource Thickness.2}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_16213f85d7}" FontWeight="SemiBold" FontSize="15" />
-                            <TextBlock Text="{loc:T Ui_953d1cde51}" Style="{StaticResource CaptionText}" />
+                            <TextBlock Text="{Binding Path=[Ui_16213f85d7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" FontSize="15" />
+                            <TextBlock Text="{Binding Path=[Ui_953d1cde51], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2" Text="›" FontSize="20" VerticalAlignment="Center" />
                     </Grid>

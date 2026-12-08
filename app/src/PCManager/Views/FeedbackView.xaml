@@ -13,7 +13,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Home › Feedback"
                                     IconKey="Feedback"
-                                    Title="{loc:T Ui_c8d7677e19}"
+                                    Title="{Binding Path=[Ui_c8d7677e19], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="Report a problem or suggest an improvement without uploading anything"
                                     PrimaryText="Create local bundle"
                                     PrimaryCommand="{Binding CreateBundleCommand}"
@@ -32,26 +32,26 @@
 
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_e9ef659a9f}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_e9ef659a9f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="{loc:T Ui_7f82aec691}" />
+                                   Text="{Binding Path=[Ui_7f82aec691], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
-                        <TextBlock Text="{loc:T Ui_41019ddb7b}" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding Path=[Ui_41019ddb7b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold"
                                    Margin="{StaticResource Thickness.Top.3}" />
                         <ComboBox ItemsSource="{Binding ProblemTypes}"
                                   SelectedItem="{Binding SelectedProblemType, Mode=TwoWay}"
                                   AutomationProperties.Name="{loc:Name Ui_21ead64b55}"
                                   HorizontalAlignment="Stretch" />
 
-                        <TextBlock Text="{loc:T Ui_12b71c3e0f}" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding Path=[Ui_12b71c3e0f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold"
                                    Margin="{StaticResource Thickness.Top.3}" />
                         <TextBox Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}"
                                  AutomationProperties.Name="{loc:Name Ui_d5a204039a}"
                                  MaxLength="160" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="{loc:T Ui_445b41a10f}" />
+                                   Text="{Binding Path=[Ui_445b41a10f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
-                        <TextBlock Text="{loc:T Ui_cc4c937521}" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding Path=[Ui_cc4c937521], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold"
                                    Margin="{StaticResource Thickness.Top.3}" />
                         <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
                                  AutomationProperties.Name="{loc:Name Ui_11d6d4e6fd}"
@@ -63,7 +63,7 @@
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
                         Padding="{StaticResource Thickness.4}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_60c152d92d}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_60c152d92d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding ScreenshotHint}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" />
                         <Grid Margin="{StaticResource Thickness.Top.2}">
@@ -75,11 +75,11 @@
                             <TextBlock Text="{Binding ScreenshotText}" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis"
                                        AutomationProperties.Name="{loc:Name Ui_43e9ee9712}" />
-                            <Button Grid.Column="1" Content="{loc:T Ui_6c406be551}" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{Binding Path=[Ui_6c406be551], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ChooseScreenshotCommand}"
                                     Margin="{StaticResource Thickness.Start.2}"
                                     AutomationProperties.Name="{loc:Name Ui_f700b0df1b}" />
-                            <Button Grid.Column="2" Content="{loc:T Ui_719ea396ad}" Style="{StaticResource PillButton}"
+                            <Button Grid.Column="2" Content="{Binding Path=[Ui_719ea396ad], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                     Command="{Binding ClearScreenshotCommand}"
                                     Margin="{StaticResource Thickness.Start.2}"
                                     AutomationProperties.Name="{loc:Name Ui_5789ff848c}" />
@@ -90,14 +90,14 @@
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
                         Padding="{StaticResource Thickness.4}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_3af2279f9e}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_3af2279f9e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                         <CheckBox Style="{StaticResource ToggleSwitch}"
-                                  Content="{loc:T Ui_45dd653ec0}"
+                                  Content="{Binding Path=[Ui_45dd653ec0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                   IsChecked="{Binding IncludeDiagnostics, Mode=TwoWay}"
                                   Margin="{StaticResource Thickness.Top.2}"
                                   AutomationProperties.Name="{loc:Name Ui_45dd653ec0}" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="{loc:T Ui_e54afb7382}" />
+                                   Text="{Binding Path=[Ui_e54afb7382], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
                         <Border Style="{StaticResource RowCard}" Margin="{StaticResource Thickness.Top.2}">
                             <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto"
@@ -113,19 +113,19 @@
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Top.3}"
                         Padding="{StaticResource Thickness.4}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_c4a3b42095}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_c4a3b42095], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding ReportIssueHint}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" />
                         <WrapPanel Margin="{StaticResource Thickness.Top.2}">
-                            <Button Content="{loc:T Ui_93447c2d23}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_93447c2d23], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CreateBundleCommand}"
                                     Margin="{StaticResource Thickness.Right.2}"
                                     AutomationProperties.Name="{loc:Name Ui_87e4fbaf07}" />
-                            <Button Content="{loc:T Ui_9316cde9bc}" Style="{StaticResource PrimaryButton}"
+                            <Button Content="{Binding Path=[Ui_9316cde9bc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding OpenIssueCommand}"
                                     Margin="{StaticResource Thickness.Right.2}"
                                     AutomationProperties.Name="{loc:Name Ui_16a454a91d}" />
-                            <Button Content="{loc:T Ui_6dd4c63440}" Style="{StaticResource PillButton}"
+                            <Button Content="{Binding Path=[Ui_6dd4c63440], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                     Command="{Binding OpenBundleFolderCommand}"
                                     AutomationProperties.Name="{loc:Name Ui_befdfc819b}" />
                         </WrapPanel>
@@ -135,7 +135,7 @@
                                    AutomationProperties.Name="{loc:Name Ui_93c48ba439}" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                    Margin="{StaticResource Thickness.Top.2}"
-                                   Text="{loc:T Ui_ec5c76094e}" />
+                                   Text="{Binding Path=[Ui_ec5c76094e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

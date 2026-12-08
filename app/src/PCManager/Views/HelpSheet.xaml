@@ -95,14 +95,14 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="{loc:T Ui_bc3bb3216f}"
+                    <TextBlock Text="{Binding Path=[Ui_bc3bb3216f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                FontSize="10"
                                Foreground="{DynamicResource App.Subtle}"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
                                Margin="{StaticResource Thickness.Right.2}" />
                     <Button Grid.Column="1"
-                            Content="{loc:T Ui_bbfa773e5a}"
+                            Content="{Binding Path=[Ui_bbfa773e5a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Style="{StaticResource PrimaryButton}"
                             Click="Close_Click"
                             AutomationProperties.Name="{loc:Name Ui_99f968db27}" />

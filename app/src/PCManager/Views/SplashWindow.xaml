@@ -1,7 +1,7 @@
 ﻿<Window xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SplashWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="{loc:T Ui_505af56912}"
+        Title="{Binding Path=[Ui_505af56912], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
         Width="480" Height="300"
         WindowStyle="None"
         ResizeMode="NoResize"
@@ -83,7 +83,7 @@
                     </Border>
                 </Grid>
 
-                <TextBlock x:Name="AppName" Text="{loc:T Ui_505af56912}"
+                <TextBlock x:Name="AppName" Text="{Binding Path=[Ui_505af56912], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                            FontFamily="Segoe UI Variable Display, Segoe UI"
                            FontSize="30" FontWeight="SemiBold"
                            HorizontalAlignment="Center"
@@ -100,11 +100,11 @@
                 <Border x:Name="WelcomeBadge" Style="{StaticResource Chip}"
                         HorizontalAlignment="Center" Visibility="Collapsed"
                         Margin="{StaticResource Thickness.2}">
-                    <TextBlock Text="{loc:T Ui_ca4f9dcf20}" FontSize="10.5" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding Path=[Ui_ca4f9dcf20], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="10.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource App.AccentLabel}" />
                 </Border>
 
-                <TextBlock x:Name="StatusText" Text="{loc:T Ui_bdc214d985}"
+                <TextBlock x:Name="StatusText" Text="{Binding Path=[Ui_bdc214d985], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                            Style="{StaticResource CaptionText}"
                            HorizontalAlignment="Center" Opacity="0"
                            Margin="{StaticResource Thickness.2}" />

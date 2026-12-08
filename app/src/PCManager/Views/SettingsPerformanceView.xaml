@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
     <StackPanel>
-        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
+        <Button Content="{Binding Path=[Ui_9671f155f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="performance"
                 AutomationProperties.Name="{loc:Name Ui_464f2356ad}" />
@@ -18,11 +18,11 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="SmartBoost" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_9e25af32ef}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_9e25af32ef], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Text="{Binding SmartBoostThresholdText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_df174a3f2f}"
+                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_df174a3f2f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                               VerticalAlignment="Center"
                               AutomationProperties.Name="{loc:Name Ui_9e25af32ef}"
                               IsChecked="{Binding SmartBoostEnabled, Mode=TwoWay}" />
@@ -33,7 +33,7 @@
                         Value="{Binding SmartBoostThreshold, Mode=TwoWay}" Margin="{StaticResource Thickness.Top.4}" MaxWidth="520"
                         HorizontalAlignment="Left" Width="520"
                         AutomationProperties.Name="{loc:Name Ui_f09342570a}" />
-                <Button Content="{loc:T Ui_3a859fa847}" Style="{StaticResource PillButton}"
+                <Button Content="{Binding Path=[Ui_3a859fa847], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.3}" Command="{Binding ResetThresholdCommand}" />
             </StackPanel>
         </Border>
@@ -47,10 +47,10 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Boost" Size="24" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_41f84bf79d}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Path=[Ui_41f84bf79d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                     </StackPanel>
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_baea643848}" />
+                               Text="{Binding Path=[Ui_baea643848], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
                 <ComboBox Grid.Column="1" VerticalAlignment="Center" MinWidth="200"
                           ItemsSource="{Binding TempConsentOptions}"
@@ -66,11 +66,11 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="{loc:T Ui_fdd0736ff8}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Path=[Ui_fdd0736ff8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_9745d409f0}" />
+                               Text="{Binding Path=[Ui_9745d409f0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_697193e254}"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_697193e254], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           VerticalAlignment="Center"
                           AutomationProperties.Name="{loc:Name Ui_fdd0736ff8}"
                           IsChecked="{Binding UsageTrackingEnabled, Mode=TwoWay}" />

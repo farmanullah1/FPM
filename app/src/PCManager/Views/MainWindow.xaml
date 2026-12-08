@@ -4,7 +4,7 @@
         xmlns:views="clr-namespace:PCManager.Views"
         xmlns:controls="clr-namespace:PCManager.Controls"
         xmlns:tour="clr-namespace:PCManager.Controls.Tour"
-        Title="{loc:T Ui_505af56912}"
+        Title="{Binding Path=[Ui_505af56912], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
         Icon="pack://application:,,,/Assets/fpm.ico"
         Width="460" Height="680"
         MinWidth="360" MinHeight="520"
@@ -124,7 +124,7 @@
             <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
                     <Button Style="{StaticResource CaptionButton}"
-                            Content="&#x2190;" ToolTip="{loc:T Ui_c30f9e9ada}"
+                            Content="&#x2190;" ToolTip="{Binding Path=[Ui_c30f9e9ada], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding BackToHomeCommand}"
                             AutomationProperties.Name="{loc:Name Ui_ce7472d6a6}"
                             Visibility="{Binding IsSubPage, Converter={StaticResource BoolToVisibility}}"
@@ -137,19 +137,19 @@
                     <TextBlock Text="{Binding ProductName}"
                                FontSize="11.5" FontWeight="SemiBold"
                                Margin="8,0,0,0" VerticalAlignment="Center" />
-                    <TextBlock Text="{loc:T Ui_2fada46fb6}" FontSize="9" FontWeight="Bold"
+                    <TextBlock Text="{Binding Path=[Ui_2fada46fb6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="9" FontWeight="Bold"
                                Margin="{StaticResource Thickness.2}" VerticalAlignment="Center"
                                Foreground="{DynamicResource App.AccentLabel}"
                                Visibility="{Binding IsDevInstance, Converter={StaticResource BoolToVisibility}}"
                                AutomationProperties.Name="{loc:Name Ui_afe0be7d38}" />
                     <Button Style="{StaticResource CaptionButton}"
-                            Content="&#x2192;" ToolTip="{loc:T Ui_45d9d8ef39}"
+                            Content="&#x2192;" ToolTip="{Binding Path=[Ui_45d9d8ef39], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding GoForwardCommand}"
                             AutomationProperties.Name="{loc:Name Ui_7248fb2a2c}"
                             Margin="{StaticResource Thickness.1}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Button x:Name="SearchButton" Style="{StaticResource CaptionButton}"
-                            ToolTip="{loc:T Ui_c2d320d19f}"
+                            ToolTip="{Binding Path=[Ui_c2d320d19f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding ToggleCommandPaletteCommand}"
                             AutomationProperties.Name="{loc:Name Ui_bce0641417}"
                             tour:TourAnchor.Key="search"
@@ -163,7 +163,7 @@
                     </Button>
                     <Button x:Name="HelpButton" Style="{StaticResource CaptionButton}"
                             Content="?" FontSize="12" FontWeight="SemiBold"
-                            ToolTip="{loc:T Ui_b129ad8677}"
+                            ToolTip="{Binding Path=[Ui_b129ad8677], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Click="Help_Click"
                             AutomationProperties.Name="{loc:Name Ui_49cb420a09}"
                             Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
@@ -173,7 +173,7 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                             VerticalAlignment="Center" Margin="0,0,4,0">
                     <Button x:Name="PinButton" Style="{StaticResource CaptionButton}"
-                            Click="Pin_Click" ToolTip="{loc:T Ui_1c07569168}"
+                            Click="Pin_Click" ToolTip="{Binding Path=[Ui_1c07569168], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             AutomationProperties.Name="{loc:Name Ui_1c07569168}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <Path x:Name="PinIcon" Data="{DynamicResource Icon.Pin}"
@@ -181,19 +181,19 @@
                               Width="12" Height="12" Stretch="Uniform" />
                     </Button>
                     <Button Style="{StaticResource CaptionButton}" Width="46" Height="36"
-                            Click="Minimise_Click" ToolTip="{loc:T Ui_b7b2af605b}"
+                            Click="Minimise_Click" ToolTip="{Binding Path=[Ui_b7b2af605b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             AutomationProperties.Name="{loc:Name Ui_b7b2af605b}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock Text="&#x2013;" FontSize="12" />
                     </Button>
                     <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Width="46" Height="36"
-                            Click="Maximize_Click" ToolTip="{loc:T Ui_63fc877b65}"
+                            Click="Maximize_Click" ToolTip="{Binding Path=[Ui_63fc877b65], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             AutomationProperties.Name="{loc:Name Ui_1855c75e37}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock x:Name="MaximizeIconText" Text="&#x25A2;" FontSize="11" />
                     </Button>
                     <Button Style="{StaticResource CloseCaptionButton}" Width="46" Height="36"
-                            Click="Close_Click" ToolTip="{loc:T Ui_bbfa773e5a}"
+                            Click="Close_Click" ToolTip="{Binding Path=[Ui_bbfa773e5a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             AutomationProperties.Name="{loc:Name Ui_bbfa773e5a}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock Text="&#x2715;" FontSize="9.5" />
@@ -326,14 +326,14 @@
                             </StackPanel>
                         </Button>
                         <Button Grid.Column="4" Style="{StaticResource PillButton}"
-                                Content="{loc:T Ui_4bab2d8fe1}" Command="{Binding ToggleCommandPaletteCommand}"
+                                Content="{Binding Path=[Ui_4bab2d8fe1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Command="{Binding ToggleCommandPaletteCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_1fd2b5b554}"
-                                ToolTip="{loc:T Ui_1cd8ff15a6}" />
+                                ToolTip="{Binding Path=[Ui_1cd8ff15a6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     </Grid>
                 </Border>
                 <Button x:Name="BackToTopButton"
                         Grid.Column="1"
-                        Content="{loc:T Ui_cae0435c41}"
+                        Content="{Binding Path=[Ui_cae0435c41], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         Style="{StaticResource PillButton}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
@@ -397,7 +397,7 @@
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{Binding Shortcut}" Style="{StaticResource CaptionText}"
                                                        VerticalAlignment="Center" Margin="8,0" />
-                                            <Button Grid.Column="2" Content="{loc:T Ui_2e0b45f2a4}" Style="{StaticResource PillButton}"
+                                            <Button Grid.Column="2" Content="{Binding Path=[Ui_2e0b45f2a4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                     VerticalAlignment="Center"
                                                     Command="{Binding DataContext.ExecutePaletteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                     CommandParameter="{Binding}" />
@@ -414,7 +414,7 @@
                             </ListBox.ItemContainerStyle>
                         </ListBox>
 
-                        <TextBlock Text="{loc:T Ui_82654106e4}"
+                        <TextBlock Text="{Binding Path=[Ui_82654106e4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}"
                                    TextAlignment="Center"
                                    Margin="{StaticResource Thickness.2}"

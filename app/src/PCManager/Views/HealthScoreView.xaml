@@ -7,7 +7,7 @@
     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
         <StackPanel>
             <controls:SubPageHeader x:Name="Header" Breadcrumb="Home › Health score"
-                                    IconKey="HealthCheck" Title="{loc:T Ui_01ce760773}"
+                                    IconKey="HealthCheck" Title="{Binding Path=[Ui_01ce760773], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="Every deduction, and what fixes it"
                                     PrimaryText="Refresh" PrimaryCommand="{Binding RefreshCommand}"
                                     PrimaryAutomationName="Refresh health score"
@@ -16,7 +16,7 @@
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                 <TextBlock Text="{Binding ScoreText}" FontSize="34" FontWeight="Bold"
                            VerticalAlignment="Center" />
-                <TextBlock Text="{loc:T Ui_d1e91d1076}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"
+                <TextBlock Text="{Binding Path=[Ui_d1e91d1076], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" VerticalAlignment="Bottom"
                            Margin="{StaticResource Thickness.1}" />
                 <TextBlock Text="{Binding BandWord}" FontSize="15" FontWeight="SemiBold"
                            VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
@@ -25,7 +25,8 @@
             <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" />
 
-            <ItemsControl ItemsSource="{Binding Factors}" Margin="{StaticResource Thickness.2}">
+            <ItemsControl ItemsSource="{Binding Factors}" Margin="{StaticResource Thickness.2}"
+                          AutomationProperties.Name="{loc:Name Ui_factors_list}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource RowCard}">

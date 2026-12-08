@@ -2,16 +2,16 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
+        <Button Content="{Binding Path=[Ui_9671f155f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="notifications"
                 AutomationProperties.Name="{loc:Name Ui_1d6884729f}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_5c0f70f915}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Path=[Ui_5c0f70f915], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_eb22e90735}" />
+                           Text="{Binding Path=[Ui_eb22e90735], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 <ItemsControl ItemsSource="{Binding NotificationTypes}"
                               Margin="{StaticResource Thickness.Top.2}">
                     <ItemsControl.ItemContainerStyle>
@@ -40,10 +40,10 @@
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}"
                 Margin="{StaticResource Thickness.Top.3}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_6b04002a48}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Path=[Ui_6b04002a48], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_dad9949c54}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_ace4a95243}"
+                           Text="{Binding Path=[Ui_dad9949c54], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_ace4a95243], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_ace4a95243}"
                           IsChecked="{Binding IsQuietModeEnabled, Mode=TwoWay}" />
@@ -55,34 +55,34 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="{loc:T Ui_3f66052a10}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Path=[Ui_3f66052a10], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                     <TextBox Grid.Column="1" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursStartText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="{loc:T Ui_266cf75baf}"
+                             ToolTip="{Binding Path=[Ui_266cf75baf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                              AutomationProperties.Name="{loc:Name Ui_286c7d4197}" />
-                    <TextBlock Grid.Column="2" Text="{loc:T Ui_4374aaee24}" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="2" Text="{Binding Path=[Ui_4374aaee24], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.1}" />
                     <TextBox Grid.Column="3" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursEndText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="{loc:T Ui_51d2424c40}"
+                             ToolTip="{Binding Path=[Ui_51d2424c40], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                              AutomationProperties.Name="{loc:Name Ui_5432a95357}" />
-                    <Button Grid.Column="4" Content="{loc:T Ui_cfea419c3b}" Style="{StaticResource PillButton}"
+                    <Button Grid.Column="4" Content="{Binding Path=[Ui_cfea419c3b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                             Command="{Binding ApplyQuietHoursCommand}"
                             AutomationProperties.Name="{loc:Name Ui_c26760795b}" />
                 </Grid>
                 <CheckBox Style="{StaticResource ToggleSwitch}"
-                          Content="{loc:T Ui_c393253e7a}"
+                          Content="{Binding Path=[Ui_c393253e7a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.1}"
                           AutomationProperties.Name="{loc:Name Ui_c4065762b9}"
                           IsChecked="{Binding IsQuietDuringFullscreen, Mode=TwoWay}" />
                 <TextBlock Text="{Binding QuietModeStatusText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_ade15a52e2}" Style="{StaticResource PillButton}"
+                <Button Content="{Binding Path=[Ui_ade15a52e2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                         Command="{Binding RefreshQuietModeCommand}"
                         AutomationProperties.Name="{loc:Name Ui_28640f29e3}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_c71466065f}" />
+                           Text="{Binding Path=[Ui_c71466065f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
             </StackPanel>
         </Border>
     </StackPanel>

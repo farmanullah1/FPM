@@ -14,7 +14,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Agents &amp; tools"
                                     IconKey="Agents"
-                                    Title="{loc:T Ui_5d4677c6c4}"
+                                    Title="{Binding Path=[Ui_5d4677c6c4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     BadgeText="Preview"
                                     Subtitle="Sandbox guidance, measured agents and a read-only footprint report"
                                     PrimaryText="Refresh"
@@ -53,7 +53,7 @@
                                         Background="{DynamicResource Surface.1}"
                                         BorderBrush="{DynamicResource App.Accent}"
                                         BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}">
-                                    <TextBlock Text="{loc:T Ui_356a192b79}" FontSize="17" FontWeight="SemiBold"
+                                    <TextBlock Text="{Binding Path=[Ui_356a192b79], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <Border Width="48" Height="48" HorizontalAlignment="Right"
@@ -61,7 +61,7 @@
                                         Background="{DynamicResource App.Accent}"
                                         BorderBrush="{DynamicResource App.AccentBorder}"
                                         BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}">
-                                    <TextBlock Text="{loc:T Ui_da4b9237ba}" FontSize="17" FontWeight="SemiBold"
+                                    <TextBlock Text="{Binding Path=[Ui_da4b9237ba], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
                                                Foreground="{DynamicResource App.AccentText}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
@@ -69,7 +69,7 @@
                         </Border>
 
                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="{loc:T Ui_8a8655183e}" FontSize="16" FontWeight="SemiBold"
+                            <TextBlock Text="{Binding Path=[Ui_8a8655183e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold"
                                        TextWrapping="Wrap" />
                             <Border Style="{StaticResource Chip}" HorizontalAlignment="Left"
                                     Margin="{StaticResource Thickness.1}">
@@ -95,24 +95,24 @@
                                     Command="{Binding CreateSandboxCommand}"
                                     Margin="{StaticResource Thickness.1}"
                                     AutomationProperties.Name="{loc:Name Ui_c19f328592}" />
-                            <Button Content="{loc:T Ui_31af44341f}"
+                            <Button Content="{Binding Path=[Ui_31af44341f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding EnableSandboxCommand}"
                                     Visibility="{Binding IsFeatureOff, Converter={StaticResource BoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
                                     AutomationProperties.Name="{loc:Name Ui_11da295f53}" />
-                            <Button Content="{loc:T Ui_2fe8897f9e}"
+                            <Button Content="{Binding Path=[Ui_2fe8897f9e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenWindowsFeaturesCommand}"
                                     Visibility="{Binding IsSandboxAvailable, Converter={StaticResource InverseBoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
                                     AutomationProperties.Name="{loc:Name Ui_2d3e3bfb96}" />
-                            <Button Content="{loc:T Ui_f186c8d380}"
+                            <Button Content="{Binding Path=[Ui_f186c8d380], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenSandboxFolderCommand}"
                                     Margin="{StaticResource Thickness.1}"
                                     AutomationProperties.Name="{loc:Name Ui_77ae36ce33}" />
-                            <TextBlock Text="{loc:T Ui_e47b1d3f95}"
+                            <TextBlock Text="{Binding Path=[Ui_e47b1d3f95], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
@@ -121,14 +121,14 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_7d1269af55}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_7d1269af55], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding SummaryText}" FontWeight="SemiBold"
                                    Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_3165cc8051}"
+                        <TextBlock Text="{Binding Path=[Ui_3165cc8051], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
 
                         <WrapPanel Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="{loc:T Ui_54ff4956bd}" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding Path=[Ui_54ff4956bd], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center"
                                        Margin="{StaticResource Thickness.1}" />
                             <ComboBox ItemsSource="{Binding CacheBudgetOptions}"
                                       SelectedItem="{Binding SelectedCacheBudgetGb, Mode=TwoWay}"
@@ -146,10 +146,10 @@
                         <Border Style="{StaticResource RowCard}"
                                 Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_d4d5437dea}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_d4d5437dea], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                                 <TextBlock Text="{Binding EmptyText}" Style="{StaticResource CaptionText}"
                                            TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                                <Button Content="{loc:T Ui_fb0dcef68f}" Style="{StaticResource SecondaryButton}"
+                                <Button Content="{Binding Path=[Ui_fb0dcef68f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding RefreshCommand}" HorizontalAlignment="Left"
                                         Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="{loc:Name Ui_13bb6d161f}" />
@@ -183,7 +183,7 @@
                                                 </TextBlock>
                                                 <TextBlock Text="{Binding RunningText}" Style="{StaticResource CaptionText}" />
                                                 <TextBlock Style="{StaticResource CaptionText}">
-                                                    <Run Text="{loc:T Ui_731765c6bd}" />
+                                                    <Run Text="{Binding Path=[Ui_731765c6bd], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                                                     <Run Text="{Binding CacheText, Mode=OneWay}" />
                                                     <Run Text=" · " />
                                                     <Run Text="{Binding StartupText, Mode=OneWay}" />
@@ -191,13 +191,13 @@
                                             </StackPanel>
                                             <WrapPanel Grid.Column="2" VerticalAlignment="Center"
                                                        Margin="{StaticResource Thickness.1}">
-                                                <Button Content="{loc:T Ui_483c202e08}"
+                                                <Button Content="{Binding Path=[Ui_483c202e08], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                         Style="{StaticResource SecondaryButton}"
                                                         Command="{Binding DataContext.RunInSandboxCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}"
                                                         Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding RunSandboxAutomationName}" />
-                                                <Button Content="{loc:T Ui_4e50c2b76d}"
+                                                <Button Content="{Binding Path=[Ui_4e50c2b76d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                         Style="{StaticResource PillButton}"
                                                         Command="{Binding DataContext.CleanCacheCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}"
@@ -220,13 +220,13 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_6ac3581d1d}" FontSize="16" FontWeight="SemiBold" />
-                                <TextBlock Text="{loc:T Ui_dcc4c88f3e}"
+                                <TextBlock Text="{Binding Path=[Ui_6ac3581d1d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_dcc4c88f3e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                            Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding FootprintSummary}" FontWeight="SemiBold"
                                            Margin="{StaticResource Thickness.1}" />
                             </StackPanel>
-                            <Button Grid.Column="1" Content="{loc:T Ui_609f411d35}"
+                            <Button Grid.Column="1" Content="{Binding Path=[Ui_609f411d35], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ExportFootprintCommand}"
                                     VerticalAlignment="Top"
@@ -234,7 +234,7 @@
                                     AutomationProperties.Name="{loc:Name Ui_3944b5e5f8}" />
                         </Grid>
 
-                        <TextBlock Text="{loc:T Ui_ab9e1754ae}" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{Binding Path=[Ui_ab9e1754ae], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding StartupEntries}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -250,7 +250,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="{loc:T Ui_c71a5e88d6}" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{Binding Path=[Ui_c71a5e88d6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding ScheduledTasks}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -266,7 +266,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="{loc:T Ui_62304a405b}" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{Binding Path=[Ui_62304a405b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding Folders}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -293,7 +293,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="{loc:T Ui_c304af31b6}" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{Binding Path=[Ui_c304af31b6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding Ports}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>

@@ -86,9 +86,9 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_c7f73bb54d}" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_c7f73bb54d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PageTitle}" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="{loc:T Ui_b9b1cbe42c}" />
+                                       Text="{Binding Path=[Ui_b9b1cbe42c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>
 
@@ -102,16 +102,16 @@
                                 <Grid>
                                     <TextBox Text="{Binding SettingsSearchText, UpdateSourceTrigger=PropertyChanged}"
                                              AutomationProperties.Name="{loc:Name Ui_9a6f37a7bf}"
-                                             ToolTip="{loc:T Ui_ad798bd54f}"
+                                             ToolTip="{Binding Path=[Ui_ad798bd54f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                              VerticalContentAlignment="Center"
                                              MinHeight="34" />
-                                    <TextBlock Text="{loc:T Ui_04cb7be502}"
+                                    <TextBlock Text="{Binding Path=[Ui_04cb7be502], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                Margin="{StaticResource Thickness.3}" VerticalAlignment="Center"
                                                Foreground="{DynamicResource App.Subtle}" TextTrimming="CharacterEllipsis"
                                                IsHitTestVisible="False"
                                                Visibility="{Binding HasSettingsSearch, Converter={StaticResource InverseBoolToVisibility}}" />
                                 </Grid>
-                                <Button Grid.Column="1" Content="{loc:T Ui_719ea396ad}" Style="{StaticResource PillButton}"
+                                <Button Grid.Column="1" Content="{Binding Path=[Ui_719ea396ad], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                         Margin="{StaticResource Thickness.2}"
                                         Command="{Binding ClearSettingsSearchCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_c2ba434756}"
@@ -125,9 +125,9 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}" Margin="{StaticResource Card.Margin}"
                             Visibility="{Binding HasNoSettingsResults, Converter={StaticResource BoolToVisibility}}">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_563b220772}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_563b220772], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="{loc:T Ui_bb8dff4311}" />
+                                       Text="{Binding Path=[Ui_bb8dff4311], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
 
@@ -137,9 +137,9 @@
                               Visibility="{Binding IsGeneralGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_9239ee2cda}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_9239ee2cda], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_4264a43546}" />
+                                           Text="{Binding Path=[Ui_4264a43546], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsGeneralView />
@@ -151,9 +151,9 @@
                               Visibility="{Binding IsPerformanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_63c9045599}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_63c9045599], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_4086be2d55}" />
+                                           Text="{Binding Path=[Ui_4086be2d55], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsPerformanceView />
@@ -165,9 +165,9 @@
                               Visibility="{Binding IsAppearanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_41def7a0fe}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_41def7a0fe], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_daff64e543}" />
+                                           Text="{Binding Path=[Ui_daff64e543], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsAppearanceView />
@@ -179,9 +179,9 @@
                               Visibility="{Binding IsFeaturesGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_fc338f87a0}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_fc338f87a0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_4b6ff9daad}" />
+                                           Text="{Binding Path=[Ui_4b6ff9daad], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsFeaturesView />
@@ -193,9 +193,9 @@
                               Visibility="{Binding IsDesktopToolbarGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_d20743dbd3}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_d20743dbd3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_52bf80cdb2}" />
+                                           Text="{Binding Path=[Ui_52bf80cdb2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsToolbarView />
@@ -207,9 +207,9 @@
                               Visibility="{Binding IsCleanupGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_11c1cbf354}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_11c1cbf354], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_0207db328c}" />
+                                           Text="{Binding Path=[Ui_0207db328c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsCleanupView />
@@ -221,9 +221,9 @@
                               Visibility="{Binding IsNotificationsGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_753a22b2eb}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_753a22b2eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_d1cc26a3ce}" />
+                                           Text="{Binding Path=[Ui_d1cc26a3ce], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsNotificationsView />
@@ -235,9 +235,9 @@
                               Visibility="{Binding IsPrivacyGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_bc3458f444}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_bc3458f444], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_de4e77d4bc}" />
+                                           Text="{Binding Path=[Ui_de4e77d4bc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsPrivacyView />
@@ -249,9 +249,9 @@
                               Visibility="{Binding IsHelpGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_c47ae15370}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_c47ae15370], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_fd7a3c9715}" />
+                                           Text="{Binding Path=[Ui_fd7a3c9715], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsHelpView />
@@ -263,9 +263,9 @@
                               Visibility="{Binding IsAboutGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_8a27dca089}" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_8a27dca089], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="{loc:T Ui_510c77ca3d}" />
+                                           Text="{Binding Path=[Ui_510c77ca3d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsAboutGroupView />

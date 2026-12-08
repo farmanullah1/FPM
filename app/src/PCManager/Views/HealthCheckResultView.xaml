@@ -125,7 +125,7 @@
                     </ItemsControl>
 
                     <Button Style="{StaticResource SecondaryButton}"
-                            Content="{loc:T Ui_900ac88fd0}"
+                            Content="{Binding Path=[Ui_900ac88fd0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding ShowReportCommand}"
                             HorizontalAlignment="Center" Margin="{StaticResource Thickness.2}"
                             AutomationProperties.Name="{loc:Name Ui_900ac88fd0}" />
@@ -151,7 +151,7 @@
                     <Button Style="{StaticResource PillButton}" Content="&#x2039; Summary"
                             Command="{Binding ShowSummaryCommand}" HorizontalAlignment="Left"
                             AutomationProperties.Name="{loc:Name Ui_cf746e849d}" />
-                    <TextBlock Text="{loc:T Ui_ee45c30326}" FontSize="13" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding Path=[Ui_ee45c30326], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="13" FontWeight="SemiBold"
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
 
@@ -179,7 +179,7 @@
                     </Grid>
                 </Border>
 
-                <TextBlock Text="{loc:T Ui_757bbae2b3}" FontSize="11.5" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Path=[Ui_757bbae2b3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.2}" />
                 <ItemsControl ItemsSource="{Binding Factors}"
                               ItemTemplate="{StaticResource FactorRowTemplate}">
@@ -191,7 +191,7 @@
                 </ItemsControl>
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                    <Button Style="{StaticResource SecondaryButton}" Content="{loc:T Ui_a8c58424e1}"
+                    <Button Style="{StaticResource SecondaryButton}" Content="{Binding Path=[Ui_a8c58424e1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Command="{Binding ExportMarkdownCommand}"
                             AutomationProperties.Name="{loc:Name Ui_e08e8627ed}" />
                     <TextBlock Text="{Binding ExportText}" FontSize="9.5"
@@ -202,10 +202,10 @@
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
                         Margin="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_5ec06cce6a}" FontSize="11.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_5ec06cce6a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" />
                         <TextBlock FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                                   Text="{loc:T Ui_e814a56265}" />
+                                   Text="{Binding Path=[Ui_e814a56265], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

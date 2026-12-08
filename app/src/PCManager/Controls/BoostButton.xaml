@@ -10,7 +10,7 @@
             HorizontalAlignment="Stretch"
             Command="{Binding Command, RelativeSource={RelativeSource AncestorType=UserControl}}"
             AutomationProperties.Name="{Binding AutomationName, RelativeSource={RelativeSource AncestorType=UserControl}}"
-            ToolTip="{loc:T Ui_b7026f8e51}"
+            ToolTip="{Binding Path=[Ui_b7026f8e51], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
             ClipToBounds="True">
         <Grid x:Name="Face" ClipToBounds="True" MinHeight="18">
             <!-- Gold tide fills left to right from the real state machine. -->

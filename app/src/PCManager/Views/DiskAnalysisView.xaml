@@ -11,18 +11,18 @@
         </Grid.RowDefinitions>
 
         <StackPanel Margin="{StaticResource Thickness.3}">
-            <TextBlock Text="{loc:T Ui_8ceac6e633}" FontSize="18" FontWeight="Bold" />
+            <TextBlock Text="{Binding Path=[Ui_8ceac6e633], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="18" FontWeight="Bold" />
             <WrapPanel Margin="{StaticResource Thickness.1}">
-                <Button Content="{loc:T Ui_ab478f3efc}" Style="{StaticResource SecondaryButton}"
+                <Button Content="{Binding Path=[Ui_ab478f3efc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="map"
                         AutomationProperties.Name="{loc:Name Ui_8cd1c2002f}" Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_a77978745c}" Style="{StaticResource SecondaryButton}"
+                <Button Content="{Binding Path=[Ui_a77978745c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="treemap"
                         AutomationProperties.Name="{loc:Name Ui_fe0ad00c69}" Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_f3b21e049f}" Style="{StaticResource SecondaryButton}"
+                <Button Content="{Binding Path=[Ui_f3b21e049f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="growth"
                         AutomationProperties.Name="{loc:Name Ui_8644ce80fc}" Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_c4d37d62e5}" Style="{StaticResource SecondaryButton}"
+                <Button Content="{Binding Path=[Ui_c4d37d62e5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="health"
                         AutomationProperties.Name="{loc:Name Ui_dcd704647c}" Margin="{StaticResource Thickness.1}" />
             </WrapPanel>
@@ -38,7 +38,7 @@
                 <StackPanel Visibility="{Binding IsTreemapTab, Converter={StaticResource BoolToVisibility}}">
                     <Grid Margin="{StaticResource Thickness.1}">
                         <TextBlock Text="{Binding TreemapStatus}" Style="{StaticResource CaptionText}" />
-                        <Button Content="{loc:T Ui_d4fd0a232e}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_d4fd0a232e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 HorizontalAlignment="Right" Command="{Binding RefreshTreemapCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_937b0c07ec}" />
                     </Grid>
@@ -72,7 +72,7 @@
                 <StackPanel Visibility="{Binding IsHealthTab, Converter={StaticResource BoolToVisibility}}">
                     <Grid Margin="{StaticResource Thickness.1}">
                         <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" />
-                        <Button Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_56e3badc4e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 HorizontalAlignment="Right" Command="{Binding RefreshHealthCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_dc2b869431}" />
                     </Grid>

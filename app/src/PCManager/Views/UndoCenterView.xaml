@@ -13,9 +13,9 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Quarantine" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{loc:T Ui_231d6f4a86}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Path=[Ui_231d6f4a86], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource PillButton}"
+                <Button Grid.Column="1" Content="{Binding Path=[Ui_56e3badc4e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         Command="{Binding RefreshCommand}"
                         AutomationProperties.Name="{loc:Name Ui_844a4788bb}" />
             </Grid>
@@ -47,7 +47,7 @@
                                             VerticalAlignment="Center" Margin="{StaticResource Thickness.1}">
                                     <TextBlock Text="{Binding SizeText}" FontWeight="SemiBold"
                                                VerticalAlignment="Center" />
-                                    <Button Content="{loc:T Ui_3cbe6d6b9a}" Style="{StaticResource PillButton}"
+                                    <Button Content="{Binding Path=[Ui_3cbe6d6b9a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding Id}"
@@ -62,7 +62,7 @@
             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                        Margin="{StaticResource Thickness.1}"
                        Visibility="{Binding HasQuarantineEntries, Converter={StaticResource InverseBoolToVisibility}}"
-                       Text="{loc:T Ui_2800eac163}" />
+                       Text="{Binding Path=[Ui_2800eac163], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
             <TextBlock Text="{Binding ProtectedSummary}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
@@ -79,7 +79,7 @@
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
             <TextBlock Text="{Binding RecycleBinNote}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" />
-            <Button Content="{loc:T Ui_6508599f08}" Style="{StaticResource PillButton}"
+            <Button Content="{Binding Path=[Ui_6508599f08], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                     HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                     Command="{Binding OpenRecycleBinCommand}"
                     AutomationProperties.Name="{loc:Name Ui_487fd47fb7}" />
@@ -94,7 +94,7 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Button Content="{loc:T Ui_0c9b4ad3eb}" Style="{StaticResource PillButton}"
+            <Button Content="{Binding Path=[Ui_0c9b4ad3eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                     HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                     Command="{Binding OpenReportsCommand}"
                     AutomationProperties.Name="{loc:Name Ui_5042129ebd}" />

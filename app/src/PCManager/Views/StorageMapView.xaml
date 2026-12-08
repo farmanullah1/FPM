@@ -13,30 +13,30 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Treemap" Size="22" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{loc:T Ui_ec0f73929b}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Path=[Ui_ec0f73929b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Grid.Column="1"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding ScanCommand}"
-                        ToolTip="{loc:T Ui_7e730657ae}"
+                        ToolTip="{Binding Path=[Ui_7e730657ae], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         AutomationProperties.Name="{loc:Name Ui_2c21b990d5}">
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_8d4df88baf}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Path=[Ui_8d4df88baf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </Grid>
 
             <TextBlock Style="{StaticResource CaptionText}"
                        Margin="{StaticResource Thickness.1}"
-                       Text="{loc:T Ui_83a30f0fa7}" />
+                       Text="{Binding Path=[Ui_83a30f0fa7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
             <Grid Margin="{StaticResource Thickness.1}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button Content="{loc:T Ui_2038bdec92}"
+                <Button Content="{Binding Path=[Ui_2038bdec92], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         Style="{StaticResource PillButton}"
                         Command="{Binding GoUpCommand}"
                         ToolTip="{Binding ParentPath}"
@@ -50,7 +50,7 @@
             </Grid>
 
             <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                     ToolTip="{loc:T Ui_bcd79421ec}"
+                     ToolTip="{Binding Path=[Ui_bcd79421ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                      AutomationProperties.Name="{loc:Name Ui_9af7431fee}" />
 
             <TextBlock Text="{Binding SummaryText}"
@@ -80,7 +80,7 @@
                                         <Run Text="{Binding Category, Mode=OneWay}" />
                                         <Run Text="·" />
                                         <Run Text="{Binding PercentOfDrive, Mode=OneWay}" />
-                                        <Run Text="{loc:T Ui_274ebe1bd3}" />
+                                        <Run Text="{Binding Path=[Ui_274ebe1bd3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                                     </TextBlock>
                                 </StackPanel>
 
@@ -91,13 +91,13 @@
                                     <TextBlock Text="{Binding FormattedSize}"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center" />
-                                    <Button Content="{loc:T Ui_ee529eddf4}"
+                                    <Button Content="{Binding Path=[Ui_ee529eddf4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                             Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.DrillDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"
                                             AutomationProperties.Name="{loc:Name Ui_69ba3efe04}" />
-                                    <Button Content="{loc:T Ui_8b3ee45765}"
+                                    <Button Content="{Binding Path=[Ui_8b3ee45765], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                             Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

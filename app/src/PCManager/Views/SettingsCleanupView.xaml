@@ -4,7 +4,7 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views">
     <StackPanel>
-        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
+        <Button Content="{Binding Path=[Ui_9671f155f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="cleanup"
                 AutomationProperties.Name="{loc:Name Ui_ddd04b2bb1}" />
@@ -13,31 +13,31 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Quarantine" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="{loc:T Ui_7f983c163b}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Path=[Ui_7f983c163b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <TextBlock Text="{Binding QuarantinePolicyText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
 
-                <TextBlock Text="{loc:T Ui_c7199d9e95}" Style="{StaticResource SectionTitle}" Margin="{StaticResource Section.SubHeaderMargin}" />
+                <TextBlock Text="{Binding Path=[Ui_c7199d9e95], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="{StaticResource Section.SubHeaderMargin}" />
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="{loc:T Ui_09ad9df4a1}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                    <Button Content="{Binding Path=[Ui_09ad9df4a1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                             Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="3" />
-                    <Button Content="{loc:T Ui_0a8dd6adce}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                    <Button Content="{Binding Path=[Ui_0a8dd6adce], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                             Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="7" />
-                    <Button Content="{loc:T Ui_7d4278a875}" Style="{StaticResource PillButton}"
+                    <Button Content="{Binding Path=[Ui_7d4278a875], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                             Command="{Binding SetQuarantineRetentionCommand}" CommandParameter="30" />
                 </StackPanel>
 
-                <TextBlock Text="{loc:T Ui_df85df5cfa}" Style="{StaticResource SectionTitle}"
+                <TextBlock Text="{Binding Path=[Ui_df85df5cfa], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                            Margin="{StaticResource Section.SubHeaderMargin}" />
                 <StackPanel Orientation="Horizontal">
-                    <Button Content="{loc:T Ui_33015e637f}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                    <Button Content="{Binding Path=[Ui_33015e637f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                             Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="1" />
-                    <Button Content="{loc:T Ui_d3b403ba96}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                    <Button Content="{Binding Path=[Ui_d3b403ba96], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                             Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="2" />
-                    <Button Content="{loc:T Ui_227edb6ac4}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                    <Button Content="{Binding Path=[Ui_227edb6ac4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                             Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="5" />
-                    <Button Content="{loc:T Ui_ca3389aabc}" Style="{StaticResource PillButton}"
+                    <Button Content="{Binding Path=[Ui_ca3389aabc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                             Command="{Binding SetQuarantineMaxSizeCommand}" CommandParameter="10" />
                 </StackPanel>
             </StackPanel>
@@ -45,19 +45,19 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_29b38a9c47}" FontSize="17" FontWeight="SemiBold" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_cc2a839af6}"
+                <TextBlock Text="{Binding Path=[Ui_29b38a9c47], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_cc2a839af6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_cc2a839af6}"
                           IsChecked="{Binding CleanupQuarantineByDefault, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_1fd20d849a}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_c0c1608289}"
+                           Text="{Binding Path=[Ui_1fd20d849a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_c0c1608289], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_c0c1608289}"
                           IsChecked="{Binding CleanupCreateRestorePoint, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_2df6933170}" />
+                           Text="{Binding Path=[Ui_2df6933170], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
             </StackPanel>
         </Border>
 
@@ -67,17 +67,17 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="Whitelist" Size="24" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_6f318e66a2}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_6f318e66a2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Text="{Binding WhitelistCountText}" Style="{StaticResource CaptionText}" />
                     </StackPanel>
-                    <Button Content="{loc:T Ui_cce7155371}" Style="{StaticResource PillButton}"
+                    <Button Content="{Binding Path=[Ui_cce7155371], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                             HorizontalAlignment="Right" VerticalAlignment="Top"
                             Command="{Binding ReloadWhitelistCommand}" />
                 </Grid>
 
                 <TextBlock Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}"
-                           Text="{loc:T Ui_2126fc9dfa}" />
+                           Text="{Binding Path=[Ui_2126fc9dfa], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -85,8 +85,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBox Text="{Binding WhitelistPathInput, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="{loc:T Ui_20239de79a}" />
-                    <Button Grid.Column="1" Content="{loc:T Ui_31a878577e}" Style="{StaticResource PrimaryButton}"
+                             ToolTip="{Binding Path=[Ui_20239de79a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                    <Button Grid.Column="1" Content="{Binding Path=[Ui_31a878577e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                             Margin="{StaticResource Thickness.Start.2}" Command="{Binding AddWhitelistCommand}" />
                 </Grid>
 
@@ -98,9 +98,9 @@
                          MaxHeight="150" Margin="{StaticResource Thickness.Top.2}" />
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.Top.2}">
-                    <Button Content="{loc:T Ui_f38b8091a8}" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{Binding Path=[Ui_f38b8091a8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding RemoveWhitelistCommand}" />
-                    <Button Content="{loc:T Ui_f516e3d23d}" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{Binding Path=[Ui_f516e3d23d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.Start.2}" Command="{Binding OpenWhitelistFolderCommand}" />
                 </StackPanel>
 

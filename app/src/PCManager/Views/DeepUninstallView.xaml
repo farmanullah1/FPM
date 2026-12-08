@@ -15,7 +15,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Apps › Deep uninstall"
                                     IconKey="DeepUninstall"
-                                    Title="{loc:T Ui_7c8a79ac1b}"
+                                    Title="{Binding Path=[Ui_7c8a79ac1b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="Uninstall, wait for the uninstaller, then review what it left behind."
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}"
@@ -33,12 +33,12 @@
                     <TextBox Text="{Binding AppSearch, UpdateSourceTrigger=PropertyChanged}"
                              MinWidth="220" Margin="{StaticResource Thickness.1}"
                              AutomationProperties.Name="{loc:Name Ui_61d6b0be48}"
-                             ToolTip="{loc:T Ui_3c4b74a457}" />
+                             ToolTip="{Binding Path=[Ui_3c4b74a457], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     <ComboBox ItemsSource="{Binding SortOptions}"
                               SelectedItem="{Binding SelectedSort, Mode=TwoWay}"
                               MinWidth="130" Margin="{StaticResource Thickness.1}"
                               AutomationProperties.Name="{loc:Name Ui_6e37f40647}" />
-                    <CheckBox Content="{loc:T Ui_b65f94f1c7}" IsChecked="{Binding RarelyUsedOnly, Mode=TwoWay}"
+                    <CheckBox Content="{Binding Path=[Ui_b65f94f1c7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsChecked="{Binding RarelyUsedOnly, Mode=TwoWay}"
                               IsEnabled="{Binding HasUsageData}"
                               ToolTip="{Binding UsageHint}"
                               Margin="{StaticResource Thickness.1}"
@@ -54,7 +54,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{loc:T Ui_5f17340b7a}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_5f17340b7a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                             <TextBlock Grid.Column="1" Text="{Binding InstalledSummary}" Style="{StaticResource CaptionText}"
                                        HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
                                        Margin="{StaticResource Thickness.Start.2}" />
@@ -90,15 +90,15 @@
                                                            VerticalAlignment="Center"
                                                            Margin="{StaticResource Thickness.Right.2}" />
                                                 <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
-                                                    <Button Content="{loc:T Ui_dc3decbb93}" Style="{StaticResource PillButton}"
+                                                    <Button Content="{Binding Path=[Ui_dc3decbb93], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                             Command="{Binding OpenDetailsCommand}"
                                                             AutomationProperties.Name="{loc:Name Ui_b8e4dd29c7}"
                                                             Margin="{StaticResource Thickness.1}" />
-                                                    <Button Content="{loc:T Ui_79dfeb52ec}" Style="{StaticResource PillButton}"
+                                                    <Button Content="{Binding Path=[Ui_79dfeb52ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                             Command="{Binding ScanLeftoversCommand}"
                                                             AutomationProperties.Name="{loc:Name Ui_f2ba504749}"
                                                             Margin="{StaticResource Thickness.1}" />
-                                                    <Button Content="{loc:T Ui_a735da1d32}" Style="{StaticResource PillButton}"
+                                                    <Button Content="{Binding Path=[Ui_a735da1d32], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                             Command="{Binding UninstallCommand}"
                                                             AutomationProperties.Name="{loc:Name Ui_645bec4a3d}"
                                                             Margin="{StaticResource Thickness.1}" />
@@ -119,7 +119,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{loc:T Ui_c146aef924}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_c146aef924], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                             <TextBlock Grid.Column="1" Text="{Binding StoreSummary}" Style="{StaticResource CaptionText}"
                                        HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"
                                        Margin="{StaticResource Thickness.Start.2}" />
@@ -140,7 +140,7 @@
                                                 <TextBlock Text="{Binding Subtitle}" Style="{StaticResource CaptionText}"
                                                            TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
-                                            <Button Grid.Column="1" Content="{loc:T Ui_a735da1d32}" Style="{StaticResource PillButton}"
+                                            <Button Grid.Column="1" Content="{Binding Path=[Ui_a735da1d32], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                     Command="{Binding UninstallCommand}"
                                                     AutomationProperties.Name="{loc:Name Ui_170585f0e9}" />
                                         </Grid>
@@ -153,20 +153,20 @@
 
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_08564c0abc}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_08564c0abc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding LeftoverSummary}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                         <WrapPanel Margin="{StaticResource Thickness.1}">
                             <TextBox Text="{Binding LeftoverTargetApp, UpdateSourceTrigger=PropertyChanged}"
                                      MinWidth="180" Margin="{StaticResource Thickness.1}"
                                      AutomationProperties.Name="{loc:Name Ui_881de86fcf}" />
-                            <Button Content="{loc:T Ui_e8a6a724ff}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_e8a6a724ff], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ScanLeftoversCommand}"
                                     Margin="{StaticResource Thickness.1}" />
-                            <Button Content="{loc:T Ui_43d8dd528e}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_43d8dd528e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CleanLeftoversCommand}"
                                     Margin="{StaticResource Thickness.1}" />
-                            <Button Content="{loc:T Ui_06e644aa93}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_06e644aa93], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ExportRegBackupCommand}"
                                     Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
@@ -220,7 +220,7 @@
                                 <TextBlock Text="{Binding DetailsPublisher}" Style="{StaticResource CaptionText}" />
                             </StackPanel>
                         </StackPanel>
-                        <Button Content="{loc:T Ui_bbfa773e5a}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_bbfa773e5a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
                                 Command="{Binding CloseDetailsCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_daa7f19ec9}" />
@@ -240,13 +240,13 @@
                     <TextBlock Text="{Binding DetailsStartup}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
                     <WrapPanel Margin="{StaticResource Thickness.2}">
-                        <Button Content="{loc:T Ui_215c2b0aa8}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_215c2b0aa8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding OpenDetailsFolderCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="{loc:T Ui_d74b6ce330}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_d74b6ce330], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ScanDetailsLeftoversCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="{loc:T Ui_a735da1d32}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_a735da1d32], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding UninstallDetailsCommand}"
                                 Margin="{StaticResource Thickness.1}" />
                     </WrapPanel>

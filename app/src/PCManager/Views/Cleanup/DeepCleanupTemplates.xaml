@@ -75,12 +75,12 @@
                                        HorizontalAlignment="Right" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                                         Margin="{StaticResource Thickness.1}">
-                                <Button Content="{loc:T Ui_cf9b77061f}" Style="{StaticResource LinkButton}"
+                                <Button Content="{Binding Path=[Ui_cf9b77061f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource LinkButton}"
                                         IsEnabled="{Binding CanOpenFolder}"
                                         Command="{Binding DataContext.OpenFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding OpenTarget}"
                                         AutomationProperties.Name="{loc:Name Ui_f963014162}" />
-                                <Button Content="{loc:T Ui_9804556fd4}" Style="{StaticResource LinkButton}"
+                                <Button Content="{Binding Path=[Ui_9804556fd4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource LinkButton}"
                                         Command="{Binding DataContext.CopyPathCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding OpenTarget}"
                                         Margin="{StaticResource Thickness.1}"

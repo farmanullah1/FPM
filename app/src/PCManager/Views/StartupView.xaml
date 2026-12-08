@@ -16,7 +16,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Apps › Startup"
                                     IconKey="StartupApps"
-                                    Title="{loc:T Ui_79ce33706c}"
+                                    Title="{Binding Path=[Ui_79ce33706c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="{Binding HeaderText}"
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}"
@@ -28,12 +28,12 @@
                           MinWidth="120"
                           AutomationProperties.Name="{loc:Name Ui_4d003b74ef}"
                           Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_0413bfe17d}"
+                <Button Content="{Binding Path=[Ui_0413bfe17d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding SetBaselineCommand}"
                         AutomationProperties.Name="{loc:Name Ui_0de9210e6f}"
                         Margin="{StaticResource Thickness.1}" />
-                <Button Content="{loc:T Ui_18940a45d4}"
+                <Button Content="{Binding Path=[Ui_18940a45d4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding OpenSettingsCommand}"
                         AutomationProperties.Name="{loc:Name Ui_18940a45d4}"
@@ -53,7 +53,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                    <Button Grid.Column="1" Content="{loc:T Ui_39fc721248}" Style="{StaticResource PillButton}"
+                    <Button Grid.Column="1" Content="{Binding Path=[Ui_39fc721248], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                             Command="{Binding UndoCommand}" AutomationProperties.Name="{loc:Name Ui_e6a56ff7f4}"
                             Margin="{StaticResource Thickness.1}" />
                 </Grid>

@@ -14,19 +14,19 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="AiTools" Size="44" Margin="{StaticResource Thickness.3}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{loc:T Ui_1ed21207a7}" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_1ed21207a7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PageTitle}" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="{loc:T Ui_2fc0ee0668}" />
+                                       Text="{Binding Path=[Ui_2fc0ee0668], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>
                 </Grid>
 
                 <!-- O11: the tools settings expander keeps the toolbar switch and shortcut together. -->
-                <Expander Header="{loc:T Ui_2378e8adda}" IsExpanded="{Binding IsToolsSettingsOpen, Mode=TwoWay}"
+                <Expander Header="{Binding Path=[Ui_2378e8adda], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsExpanded="{Binding IsToolsSettingsOpen, Mode=TwoWay}"
                           Margin="0,0,0,10" AutomationProperties.Name="{loc:Name Ui_2378e8adda}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_a82a648e93}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_a82a648e93], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -36,8 +36,8 @@
                                 <TextBox x:Name="ShortcutBox" Text="{Binding CircleToActShortcut, Mode=OneWay}"
                                          IsReadOnly="True" PreviewKeyDown="ShortcutBox_PreviewKeyDown"
                                          AutomationProperties.Name="{loc:Name Ui_a82a648e93}" />
-                                <Button Grid.Column="1" Content="{loc:T Ui_042dc4512f}" Style="{StaticResource PillButton}"
-                                        ToolTip="{loc:T Ui_604e3e8385}"
+                                <Button Grid.Column="1" Content="{Binding Path=[Ui_042dc4512f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
+                                        ToolTip="{Binding Path=[Ui_604e3e8385], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                         Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_a9eec0bde0}" />
                                 <Button Grid.Column="2" Content="×" Style="{StaticResource PillButton}"
                                         Command="{Binding ClearShortcutCommand}" Margin="{StaticResource Thickness.1}"
@@ -45,16 +45,16 @@
                             </Grid>
                             <TextBlock Text="{Binding ShortcutStatus}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                            <CheckBox Content="{loc:T Ui_fc5723ceb5}"
+                            <CheckBox Content="{Binding Path=[Ui_fc5723ceb5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                       IsChecked="{Binding TextSelectionToolbarEnabled, Mode=TwoWay}"
                                       Margin="{StaticResource Thickness.2}" />
-                            <CheckBox Content="{loc:T Ui_df562df28c}"
+                            <CheckBox Content="{Binding Path=[Ui_df562df28c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                       IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}"
                                       Margin="{StaticResource Thickness.2}" />
                             <StackPanel Orientation="Horizontal">
-                                <Button Content="{loc:T Ui_89f1dda608}" Style="{StaticResource SecondaryButton}"
+                                <Button Content="{Binding Path=[Ui_89f1dda608], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding OpenToolbarEditorCommand}" />
-                                <Button Content="{loc:T Ui_5ba84f4a04}" Style="{StaticResource SecondaryButton}"
+                                <Button Content="{Binding Path=[Ui_5ba84f4a04], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding RestoreHiddenToolsCommand}" Margin="{StaticResource Thickness.2}" />
                             </StackPanel>
                         </StackPanel>
@@ -75,7 +75,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <TextBlock Text="{loc:T Ui_b390ab308b}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
+                <TextBlock Text="{Binding Path=[Ui_b390ab308b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
                 <ItemsControl ItemsSource="{Binding VisibleTools}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><UniformGrid Columns="{Binding ToolColumns}" /></ItemsPanelTemplate>
@@ -91,10 +91,10 @@
                                     ToolTip="{Binding Description}">
                                 <Button.ContextMenu>
                                     <ContextMenu DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
-                                        <MenuItem Header="{loc:T Ui_97fb585ba1}"
+                                        <MenuItem Header="{Binding Path=[Ui_97fb585ba1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                   Command="{Binding PinToolCommand}"
                                                   CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
-                                        <MenuItem Header="{loc:T Ui_34d8b60fe2}"
+                                        <MenuItem Header="{Binding Path=[Ui_34d8b60fe2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                   Command="{Binding HideToolCommand}"
                                                   CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
                                     </ContextMenu>
@@ -109,20 +109,20 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <Expander Header="{loc:T Ui_d20743dbd3}" IsExpanded="{Binding IsToolbarEditorOpen, Mode=TwoWay}"
+                <Expander Header="{Binding Path=[Ui_d20743dbd3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsExpanded="{Binding IsToolbarEditorOpen, Mode=TwoWay}"
                           Margin="0,10,0,0" AutomationProperties.Name="{loc:Name Ui_66789a8ff4}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_1ea0e78cd6}"
+                            <TextBlock Text="{Binding Path=[Ui_1ea0e78cd6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"
                                     Margin="{StaticResource Row.Margin}"
                                     AutomationProperties.Name="{loc:Name Ui_8e101e2b5b}">
                                 <StackPanel>
-                                    <TextBlock Text="{loc:T Ui_131a90af8e}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Path=[Ui_131a90af8e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding ToolbarPreviewText}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{loc:T Ui_bdcf1d0e25}"
+                                    <TextBlock Text="{Binding Path=[Ui_bdcf1d0e25], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                Style="{StaticResource CaptionText}" />
                                 </StackPanel>
                             </Border>
@@ -145,11 +145,11 @@
                                                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
                                                     <TextBlock Text="{Binding Status}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                                 </StackPanel>
-                                                <Button Grid.Column="3" Content="{loc:T Ui_723737b6f8}" Style="{StaticResource PillButton}"
+                                                <Button Grid.Column="3" Content="{Binding Path=[Ui_723737b6f8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                         Command="{Binding DataContext.MoveLayoutUpCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding Id}" Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding Title, StringFormat='Move {0} up'}" />
-                                                <Button Grid.Column="4" Content="{loc:T Ui_535a8b5879}" Style="{StaticResource PillButton}"
+                                                <Button Grid.Column="4" Content="{Binding Path=[Ui_535a8b5879], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                         Command="{Binding DataContext.MoveLayoutDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding Id}" Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding Title, StringFormat='Move {0} down'}" />
@@ -158,7 +158,7 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Text="{loc:T Ui_08ce3f8682}" Style="{StaticResource SectionTitle}"
+                            <TextBlock Text="{Binding Path=[Ui_08ce3f8682], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Section.HeaderMargin}" />
                             <ItemsControl ItemsSource="{Binding UnavailableMetricItems}">
                                 <ItemsControl.ItemTemplate>
@@ -183,9 +183,9 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                                <Button Content="{loc:T Ui_5179087c02}" Style="{StaticResource SecondaryButton}" Command="{Binding ResetLayoutCommand}" />
-                                <Button Content="{loc:T Ui_85fea11778}" Style="{StaticResource SecondaryButton}" Command="{Binding ExportLayoutCommand}" Margin="{StaticResource Thickness.2}" />
-                                <Button Content="{loc:T Ui_a5a9e735e4}" Style="{StaticResource SecondaryButton}" Command="{Binding ImportLayoutCommand}" />
+                                <Button Content="{Binding Path=[Ui_5179087c02], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding ResetLayoutCommand}" />
+                                <Button Content="{Binding Path=[Ui_85fea11778], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding ExportLayoutCommand}" Margin="{StaticResource Thickness.2}" />
+                                <Button Content="{Binding Path=[Ui_a5a9e735e4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding ImportLayoutCommand}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>

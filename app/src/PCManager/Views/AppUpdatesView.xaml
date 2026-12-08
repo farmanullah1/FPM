@@ -15,7 +15,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Apps › App updates"
                                     IconKey="WindowsUpdate"
-                                    Title="{loc:T Ui_16213f85d7}"
+                                    Title="{Binding Path=[Ui_16213f85d7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Subtitle="winget lists what is upgradable. Nothing changes until you tick apps and confirm."
                                     PrimaryText="Check"
                                     PrimaryCommand="{Binding ScanCommand}"
@@ -36,10 +36,10 @@
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}"
                         Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_2c9c1f7914}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_2c9c1f7914], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding UnavailableMessage}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
-                        <Button Content="{loc:T Ui_042c862e44}" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{Binding Path=[Ui_042c862e44], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding ScanCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
@@ -47,8 +47,8 @@
 
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_fe0a88a642}" FontWeight="SemiBold" />
-                        <TextBlock Text="{loc:T Ui_26c16e159b}"
+                        <TextBlock Text="{Binding Path=[Ui_fe0a88a642], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_26c16e159b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
                         <ItemsControl ItemsSource="{Binding Updates}" Style="{StaticResource CardList}"
                                       Margin="{StaticResource Thickness.2}">
@@ -75,7 +75,7 @@
                                                            HorizontalAlignment="Right" />
                                                 <TextBlock Style="{StaticResource CaptionText}"
                                                            HorizontalAlignment="Right">
-                                                    <Run Text="{loc:T Ui_0b1e95cfd9}" /><Run Text="{Binding InstalledVersion, Mode=OneWay}" />
+                                                    <Run Text="{Binding Path=[Ui_0b1e95cfd9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding InstalledVersion, Mode=OneWay}" />
                                                 </TextBlock>
                                             </StackPanel>
                                         </Grid>
@@ -94,7 +94,7 @@
             <Grid>
                 <TextBlock Text="{Binding SelectionSummary}" Style="{StaticResource CaptionText}"
                            VerticalAlignment="Center" />
-                <Button Content="{loc:T Ui_45f73b8dc9}" Style="{StaticResource PrimaryButton}"
+                <Button Content="{Binding Path=[Ui_45f73b8dc9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                         HorizontalAlignment="Right" Command="{Binding UpdateSelectedCommand}"
                         AutomationProperties.Name="{loc:Name Ui_21d55c734b}" />
             </Grid>

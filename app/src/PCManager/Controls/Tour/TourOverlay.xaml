@@ -58,13 +58,13 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Button x:Name="BackButton"
-                                Content="{loc:T Ui_b52b36b726}"
+                                Content="{Binding Path=[Ui_b52b36b726], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                 Style="{StaticResource SecondaryButton}"
                                 Click="Back_Click"
                                 IsEnabled="{Binding IsNotFirst}"
                                 AutomationProperties.Name="{loc:Name Ui_ed85e8c8e6}" />
                         <Button Grid.Column="2"
-                                Content="{loc:T Ui_3da474537a}"
+                                Content="{Binding Path=[Ui_3da474537a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                 Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.Right.2}"
                                 Click="Skip_Click"

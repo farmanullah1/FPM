@@ -40,7 +40,7 @@
                         Content="{Binding PrimaryText, RelativeSource={RelativeSource AncestorType=UserControl}}"
                         Command="{Binding PrimaryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                         Visibility="Collapsed" Margin="{StaticResource Thickness.1}" />
-                <Button x:Name="PopOutButton" Content="{loc:T Ui_06e688b3da}" Style="{StaticResource PillButton}"
+                <Button x:Name="PopOutButton" Content="{Binding Path=[Ui_06e688b3da], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         AutomationProperties.Name="{loc:Name Ui_600375079d}"
                         Click="PopOut_Click" Margin="{StaticResource Thickness.1}" />
             </StackPanel>

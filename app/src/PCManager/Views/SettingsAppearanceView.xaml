@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
     <StackPanel>
-        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
+        <Button Content="{Binding Path=[Ui_9671f155f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="appearance"
                 AutomationProperties.Name="{loc:Name Ui_8335259d66}" />
@@ -16,7 +16,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="{loc:T Ui_41def7a0fe}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Path=[Ui_41def7a0fe], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding ThemeSummary}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                     <ComboBox Grid.Column="1" MinWidth="180" VerticalAlignment="Center"
@@ -24,7 +24,7 @@
                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
                               AutomationProperties.Name="{loc:Name Ui_a797e30923}" />
                 </Grid>
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_cf30b4a3c6}"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_cf30b4a3c6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}" IsChecked="{Binding ReduceMotion, Mode=TwoWay}"
                           AutomationProperties.Name="{loc:Name Ui_25a5aef562}" />
             </StackPanel>
@@ -32,11 +32,11 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_4a9be042af}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Path=[Ui_4a9be042af], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                 <controls:BatteryTile DataContext="{Binding Battery}" Margin="{StaticResource Thickness.3}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                    <Run Text="{loc:T Ui_179578fe1b}" /><Run Text="{Binding Battery.TimeText, Mode=OneWay}" />
-                    <Run Text="{loc:T Ui_ce09e9283a}" /><Run Text="{Binding Battery.HealthText, Mode=OneWay}" />
+                    <Run Text="{Binding Path=[Ui_179578fe1b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding Battery.TimeText, Mode=OneWay}" />
+                    <Run Text="{Binding Path=[Ui_ce09e9283a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding Battery.HealthText, Mode=OneWay}" />
                 </TextBlock>
                 <TextBlock Text="{Binding Battery.SampledText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />
@@ -45,16 +45,16 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="{loc:T Ui_0a9062a9cb}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Path=[Ui_0a9062a9cb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                 <controls:TemperatureTile DataContext="{Binding Temperature}" Margin="{StaticResource Thickness.3}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_36e01dea2b}"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_36e01dea2b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.2}"
                           AutomationProperties.Name="{loc:Name Ui_a68d407624}"
                           IsChecked="{Binding IsFahrenheit, Mode=TwoWay}" />
                 <TextBlock Text="{Binding Temperature.SampledText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="{loc:T Ui_ab960a83de}" />
+                           Text="{Binding Path=[Ui_ab960a83de], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
             </StackPanel>
         </Border>
     </StackPanel>

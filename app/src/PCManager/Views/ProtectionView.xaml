@@ -15,16 +15,16 @@
                 <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
                     <controls:Icon3D Key="Protection" Size="44" Margin="{StaticResource Thickness.3}" />
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{loc:T Ui_0f8cc4f34d}" Style="{StaticResource PageTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_0f8cc4f34d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PageTitle}" />
                         <TextBlock Style="{StaticResource CaptionText}"
-                                   Text="{loc:T Ui_fa3cc07a44}" />
+                                   Text="{Binding Path=[Ui_fa3cc07a44], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     </StackPanel>
                 </StackPanel>
                 <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
                         VerticalAlignment="Center" Command="{Binding RefreshCommand}">
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Restore" Size="14" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_ade15a52e2}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Path=[Ui_ade15a52e2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </Grid>
@@ -64,7 +64,7 @@
             </Border>
 
             <Grid Margin="0,6,0,0">
-                <TextBlock Text="{loc:T Ui_a05fb8e537}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Path=[Ui_a05fb8e537], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
             </Grid>
 
             <StackPanel Margin="0,0,0,4">
@@ -73,9 +73,9 @@
                         <Grid>
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="VirusScan" Size="22" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="{loc:T Ui_1a80321936}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Path=[Ui_1a80321936], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Button Content="{loc:T Ui_cd25158781}" Style="{StaticResource PillButton}"
+                            <Button Content="{Binding Path=[Ui_cd25158781], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                     HorizontalAlignment="Right" Command="{Binding StartQuickScanCommand}" />
                         </Grid>
                         <TextBlock Text="{Binding DefenderDetail}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
@@ -87,7 +87,7 @@
                             <TextBlock Text="{Binding QuickScanStatus}" Style="{StaticResource CaptionText}" />
                             <TextBlock Text="{Binding QuickScanElapsedText}" Style="{StaticResource CaptionText}"
                                        HorizontalAlignment="Right" />
-                            <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource PillButton}"
+                            <Button Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                     HorizontalAlignment="Right" Command="{Binding CancelQuickScanCommand}"
                                     Margin="0,0,80,0" AutomationProperties.Name="{loc:Name Ui_0cc7d55227}" />
                         </Grid>
@@ -107,30 +107,30 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="WindowsUpdate" Size="22" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_799d0cb439}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_799d0cb439], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Text="{Binding UpdateDetail}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
             </StackPanel>
 
-            <TextBlock Text="{loc:T Ui_b137705c3e}" Style="{StaticResource SectionTitle}" Margin="0,8,0,10" />
+            <TextBlock Text="{Binding Path=[Ui_b137705c3e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="0,8,0,10" />
 
             <UniformGrid Columns="1">
                 <Button Style="{StaticResource ActionCard}" Command="{Binding PopupCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="Popup" Size="26" HorizontalAlignment="Left" Animated="True" />
-                        <TextBlock Text="{loc:T Ui_f512a17e0a}" FontWeight="SemiBold" Margin="0,10,0,2" />
-                        <TextBlock Text="{loc:T Ui_2b69c9a8eb}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Path=[Ui_f512a17e0a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="0,10,0,2" />
+                        <TextBlock Text="{Binding Path=[Ui_2b69c9a8eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Button>
 
                 <Button Style="{StaticResource ActionCard}" Command="{Binding BrowserCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="Browser" Size="26" HorizontalAlignment="Left" Animated="True" />
-                        <TextBlock Text="{loc:T Ui_e02543edd0}" FontWeight="SemiBold" Margin="0,10,0,2" />
+                        <TextBlock Text="{Binding Path=[Ui_e02543edd0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="0,10,0,2" />
                         <TextBlock Style="{StaticResource CaptionText}">
-                            <Run Text="{loc:T Ui_61303a4eb2}" /><Run Text="{Binding BrowserName, Mode=OneWay}" />
+                            <Run Text="{Binding Path=[Ui_61303a4eb2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding BrowserName, Mode=OneWay}" />
                         </TextBlock>
                     </StackPanel>
                 </Button>
@@ -138,24 +138,24 @@
                 <Button Style="{StaticResource ActionCard}" Command="{Binding TaskbarCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="Taskbar" Size="26" HorizontalAlignment="Left" Animated="True" />
-                        <TextBlock Text="{loc:T Ui_43d5132ec1}" FontWeight="SemiBold" Margin="0,10,0,2" />
-                        <TextBlock Text="{loc:T Ui_c8b339eaa3}" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{Binding Path=[Ui_43d5132ec1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="0,10,0,2" />
+                        <TextBlock Text="{Binding Path=[Ui_c8b339eaa3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                     </StackPanel>
                 </Button>
 
                 <Button Style="{StaticResource ActionCard}" Command="{Binding RestoreAppsCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="DefaultApps" Size="26" HorizontalAlignment="Left" Animated="True" />
-                        <TextBlock Text="{loc:T Ui_f718b5d3da}" FontWeight="SemiBold" Margin="0,10,0,2" />
-                        <TextBlock Text="{loc:T Ui_c573af0aad}" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{Binding Path=[Ui_f718b5d3da], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="0,10,0,2" />
+                        <TextBlock Text="{Binding Path=[Ui_c573af0aad], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                     </StackPanel>
                 </Button>
 
                 <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTroubleshootCommand}">
                     <StackPanel>
                         <controls:Icon3D Key="Shield" Size="26" HorizontalAlignment="Left" Animated="True" />
-                        <TextBlock Text="{loc:T Ui_7a1e17bc92}" FontWeight="SemiBold" Margin="{StaticResource Thickness.2}" />
-                        <TextBlock Text="{loc:T Ui_1062f61311}"
+                        <TextBlock Text="{Binding Path=[Ui_7a1e17bc92], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Thickness.2}" />
+                        <TextBlock Text="{Binding Path=[Ui_1062f61311], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                 </Button>
@@ -170,14 +170,14 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_e6b0a948d0}" FontSize="17" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_e6b0a948d0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                       Text="{loc:T Ui_cedabb7f97}" />
+                                       Text="{Binding Path=[Ui_cedabb7f97], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         </StackPanel>
                         <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="0,10,0,0">
-                            <Button Content="{loc:T Ui_4fa877f340}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_4fa877f340], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Margin="0,0,8,0" Command="{Binding ScanPopupsCommand}" />
-                            <Button Content="{loc:T Ui_f512a17e0a}" Style="{StaticResource PillButton}"
+                            <Button Content="{Binding Path=[Ui_f512a17e0a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                     Command="{Binding PopupCommand}" />
                         </WrapPanel>
                     </Grid>
@@ -205,7 +205,7 @@
                                             <TextBlock Grid.Column="1" Text="{Binding SeenLabel}"
                                                        Style="{StaticResource CaptionText}"
                                                        VerticalAlignment="Center" Margin="10,0" />
-                                            <Button Grid.Column="2" Content="{loc:T Ui_3ad0e36982}" VerticalAlignment="Center"
+                                            <Button Grid.Column="2" Content="{Binding Path=[Ui_3ad0e36982], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center"
                                                     Command="{Binding DataContext.TogglePopupAllowCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}">
                                                 <Button.Style>
@@ -238,16 +238,16 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="{loc:T Ui_73948adbb8}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                <Button Grid.Column="1" Content="{loc:T Ui_6b5dcb361f}"
+                                <TextBlock Text="{Binding Path=[Ui_73948adbb8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="{Binding Path=[Ui_6b5dcb361f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                         Style="{StaticResource PillButton}"
-                                        ToolTip="{loc:T Ui_e2d2bb9a67}"
+                                        ToolTip="{Binding Path=[Ui_e2d2bb9a67], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                         Command="{Binding ClearPopupHistoryCommand}" />
                             </Grid>
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,6"
-                                       Text="{loc:T Ui_7c29097ec2}" />
+                                       Text="{Binding Path=[Ui_7c29097ec2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
-                            <TextBlock Text="{loc:T Ui_4f53c9a9c7}"
+                            <TextBlock Text="{Binding Path=[Ui_4f53c9a9c7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}"
                                        Visibility="{Binding HasAllowedPopups, Converter={StaticResource InverseBoolToVisibility}}" />
 
@@ -261,9 +261,9 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{Binding}" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                            <Button Grid.Column="1" Content="{loc:T Ui_0be720759f}"
+                                            <Button Grid.Column="1" Content="{Binding Path=[Ui_0be720759f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                     Style="{StaticResource PillButton}"
-                                                    ToolTip="{loc:T Ui_304efb9fab}"
+                                                    ToolTip="{Binding Path=[Ui_304efb9fab], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                     Command="{Binding DataContext.RevokePopupAllowCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}" />
                                         </Grid>
@@ -275,16 +275,16 @@
 
                     <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="8" Padding="12" Margin="0,8,0,0">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_361c989f49}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_361c989f49], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,2,0,6"
-                                       Text="{loc:T Ui_e973ecb4b3}" />
+                                       Text="{Binding Path=[Ui_e973ecb4b3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             <TextBox Text="{Binding HostsBlockInput, UpdateSourceTrigger=PropertyChanged}"
                                      Height="28" VerticalContentAlignment="Center"
-                                     ToolTip="{loc:T Ui_f14f958752}" />
+                                     ToolTip="{Binding Path=[Ui_f14f958752], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             <WrapPanel Margin="0,6,0,0">
-                                <Button Content="{loc:T Ui_3e40409a4c}" Style="{StaticResource PrimaryButton}"
+                                <Button Content="{Binding Path=[Ui_3e40409a4c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding ApplyHostsBlockCommand}" Margin="0,0,6,4" />
-                                <Button Content="{loc:T Ui_496ad1a72d}" Style="{StaticResource SecondaryButton}"
+                                <Button Content="{Binding Path=[Ui_496ad1a72d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding RemoveHostsBlockCommand}" Margin="0,0,0,4" />
                             </WrapPanel>
                             <TextBlock Text="{Binding HostsBlockStatus}" Style="{StaticResource CaptionText}"
@@ -303,14 +303,14 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,16,0">
-                            <TextBlock Text="{loc:T Ui_e6dd447deb}" FontSize="17" FontWeight="SemiBold" />
-                            <TextBlock Text="{loc:T Ui_d48f06763a}"
+                            <TextBlock Text="{Binding Path=[Ui_e6dd447deb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_d48f06763a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
                         </StackPanel>
                         <WrapPanel Grid.Column="1" VerticalAlignment="Center">
-                            <Button Content="{loc:T Ui_cf94a9b782}" Style="{StaticResource PrimaryButton}"
+                            <Button Content="{Binding Path=[Ui_cf94a9b782], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                     Margin="0,0,8,0" Command="{Binding RunNetworkDiagnosticsCommand}" />
-                            <Button Content="{loc:T Ui_15214212a2}" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{Binding Path=[Ui_15214212a2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding FlushDnsCommand}" />
                         </WrapPanel>
                     </Grid>
@@ -323,8 +323,8 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox Text="{Binding SpeedTestEndpoint, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="{loc:T Ui_d2506bf9a9}" />
-                        <Button Grid.Column="1" Content="{loc:T Ui_9ce2d5721f}" Style="{StaticResource SecondaryButton}"
+                                 ToolTip="{Binding Path=[Ui_d2506bf9a9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <Button Grid.Column="1" Content="{Binding Path=[Ui_9ce2d5721f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Margin="8,0,0,0" Command="{Binding RunSpeedTestCommand}" />
                     </Grid>
                     <TextBlock Text="{Binding SpeedTestResultText}" Style="{StaticResource CaptionText}"
@@ -339,19 +339,19 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="{loc:T Ui_a5dbcc3908}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_a5dbcc3908], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.Name}" FontWeight="SemiBold" Margin="0,1,0,6" />
-                                <TextBlock Text="{loc:T Ui_b94cbd3ce8}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_b94cbd3ce8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.IPv4Address}" FontWeight="SemiBold" Margin="0,1,0,6" />
-                                <TextBlock Text="{loc:T Ui_63debf84bf}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_63debf84bf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.Gateway}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Column="1">
-                                <TextBlock Text="{loc:T Ui_0dda4e7fc0}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_0dda4e7fc0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.LinkSpeed}" FontWeight="SemiBold" Margin="0,1,0,6" />
-                                <TextBlock Text="{loc:T Ui_7b14812e53}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_7b14812e53], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.DnsServers}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,1,0,6" />
-                                <TextBlock Text="{loc:T Ui_d79a7964b8}" Style="{StaticResource CaptionText}" />
+                                <TextBlock Text="{Binding Path=[Ui_d79a7964b8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding ActiveAdapter.Description}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Grid>

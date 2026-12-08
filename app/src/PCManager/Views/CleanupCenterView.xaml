@@ -16,25 +16,25 @@
                     <StackPanel Margin="0,0,0,6">
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D x:Name="CleanupScanIcon" Key="Scan" Size="22" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_b950438f0b}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_b950438f0b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                   Text="{loc:T Ui_9f3ed5bfcf}" />
+                                   Text="{Binding Path=[Ui_9f3ed5bfcf], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         <WrapPanel Margin="0,6,0,0">
                             <Button Style="{StaticResource PrimaryButton}"
                                     Margin="0,0,8,0"
                                     Command="{Binding OpenDeepCleanupCommand}"
-                                    ToolTip="{loc:T Ui_3223885a27}">
+                                    ToolTip="{Binding Path=[Ui_3223885a27], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:Icon3D Key="DeepCleanup" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                                    <TextBlock Text="{loc:T Ui_a28fd8321b}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Path=[Ui_a28fd8321b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ScanCleanupCommand}">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
-                                    <TextBlock Text="{loc:T Ui_cd25158781}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Path=[Ui_cd25158781], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                         </WrapPanel>
@@ -44,7 +44,7 @@
                     <TextBlock Text="{Binding CleanupTotalText}" FontWeight="SemiBold" Margin="0,4,0,0" />
                     <TextBlock Text="{Binding CleanupNotesText}" Style="{StaticResource CaptionText}" Margin="0,4,0,8" />
 
-                    <TextBlock Text="{loc:T Ui_06d54ab7cb}"
+                    <TextBlock Text="{Binding Path=[Ui_06d54ab7cb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                Style="{StaticResource CaptionText}" Margin="0,0,0,4" />
                     <ItemsControl ItemsSource="{Binding CleanupProfiles}" Margin="0,0,0,6">
                         <ItemsControl.ItemsPanel>
@@ -117,16 +117,16 @@
                     <!-- Approval gate -->
                     <Border Background="{DynamicResource App.AccentSoft}" CornerRadius="8" Padding="14" Margin="0,8,0,0">
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_ac1d1eaf7d}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Path=[Ui_ac1d1eaf7d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding ApprovalHint}" Style="{StaticResource CaptionText}" Margin="0,2,0,8" />
 
                                                             <StackPanel>
                                     <TextBox Text="{Binding ApprovalCommand, UpdateSourceTrigger=PropertyChanged}"
-                                             ToolTip="{loc:T Ui_89dc7fd5ee}" />
+                                             ToolTip="{Binding Path=[Ui_89dc7fd5ee], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                                     <WrapPanel Margin="0,6,0,0">
-                                        <Button Content="{loc:T Ui_7a98f8901c}" Style="{StaticResource PrimaryButton}"
+                                        <Button Content="{Binding Path=[Ui_7a98f8901c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding ReviewApprovalCommand}" Margin="0,0,6,4" />
-                                        <Button Content="{loc:T Ui_65c1f10226}" Style="{StaticResource SecondaryButton}"
+                                        <Button Content="{Binding Path=[Ui_65c1f10226], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding ReviewSelectedCommand}" Margin="0,0,0,4" />
                                     </WrapPanel>
                                 </StackPanel>
@@ -135,20 +135,20 @@
 
                             <StackPanel Visibility="{Binding HasPendingPlan, Converter={StaticResource BoolToVisibility}}"
                                         Margin="0,8,0,0">
-                                <CheckBox Content="{loc:T Ui_959fe828e9}"
+                                <CheckBox Content="{Binding Path=[Ui_959fe828e9], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                           IsChecked="{Binding CreateRestorePoint, Mode=TwoWay}" Margin="0,0,0,2" />
-                                <TextBlock Text="{loc:T Ui_b5b5a08db1}"
+                                <TextBlock Text="{Binding Path=[Ui_b5b5a08db1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                            Style="{StaticResource CaptionText}" Margin="0,0,0,8" />
-                                <CheckBox Content="{loc:T Ui_3017fb8df2}"
+                                <CheckBox Content="{Binding Path=[Ui_3017fb8df2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                           IsChecked="{Binding QuarantineEnabled, Mode=TwoWay}" Margin="0,0,0,2" />
                                 <TextBlock Text="{Binding QuarantinePolicyText}"
                                            Style="{StaticResource CaptionText}" Margin="0,0,0,8" />
-                                <CheckBox Content="{loc:T Ui_e51924c169}"
+                                <CheckBox Content="{Binding Path=[Ui_e51924c169], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                           IsChecked="{Binding IsDryRun, Mode=TwoWay}" Margin="0,0,0,8" />
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Content="{loc:T Ui_223d44750f}" Style="{StaticResource PrimaryButton}"
+                                    <Button Content="{Binding Path=[Ui_223d44750f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                             Command="{Binding ExecutePlanCommand}" />
-                                    <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource SecondaryButton}"
+                                    <Button Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                             Command="{Binding CancelPlanCommand}" Margin="8,0,0,0" />
                                 </StackPanel>
                             </StackPanel>
@@ -160,13 +160,13 @@
                             Style="{StaticResource RowCard}" Margin="0,10,0,0">
                         <StackPanel>
                             <StackPanel>
-                                <TextBlock Text="{loc:T Ui_9bdf226ad6}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Path=[Ui_9bdf226ad6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
                                 <WrapPanel Margin="0,4,0,0">
-                                    <Button Content="{loc:T Ui_a8c58424e1}" Style="{StaticResource PillButton}"
+                                    <Button Content="{Binding Path=[Ui_a8c58424e1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                             Command="{Binding ExportMarkdownCommand}" Margin="0,0,6,4" />
-                                    <Button Content="{loc:T Ui_5755f9ac0a}" Style="{StaticResource PillButton}"
+                                    <Button Content="{Binding Path=[Ui_5755f9ac0a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                             Command="{Binding ExportCsvCommand}" Margin="0,0,6,4" />
-                                    <Button Content="{loc:T Ui_c849de5677}" Style="{StaticResource PillButton}"
+                                    <Button Content="{Binding Path=[Ui_c849de5677], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                             Command="{Binding OpenCleanupLogCommand}" Margin="0,0,0,4" />
                                 </WrapPanel>
                             </StackPanel>
@@ -185,9 +185,9 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="History" Size="22" Margin="{StaticResource Thickness.1}" />
-                            <TextBlock Text="{loc:T Ui_2cde17375a}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Path=[Ui_2cde17375a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
-                        <Button Content="{loc:T Ui_0c9b4ad3eb}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_0c9b4ad3eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 HorizontalAlignment="Left" Margin="0,4,0,0" Command="{Binding OpenReportsCommand}" />
                     </StackPanel>
                     <TextBlock Text="{Binding CleanupHistoryText}" Style="{StaticResource CaptionText}"
@@ -200,7 +200,7 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Schedule" Size="22" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="{loc:T Ui_71450e2a37}" FontSize="14" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding Path=[Ui_71450e2a37], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="14" FontWeight="SemiBold"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                     <TextBlock Text="{Binding CleanupScheduleSummary}" Style="{StaticResource CaptionText}"
@@ -214,7 +214,7 @@
                     <TextBlock Text="{Binding CleanupScheduleCategoriesText}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="{loc:T Ui_10970a419e}" />
+                               Text="{Binding Path=[Ui_10970a419e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
 
                     <Grid Margin="{StaticResource Thickness.3}">
                         <Grid.ColumnDefinitions>
@@ -223,23 +223,23 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="{loc:T Ui_68af11f073}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_68af11f073], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                             <ComboBox ItemsSource="{Binding CleanupScheduleCadences}"
                                       SelectedItem="{Binding CleanupScheduleCadence, Mode=TwoWay}"
                                       MinWidth="120" AutomationProperties.Name="{loc:Name Ui_7ef9dd11c7}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="{loc:T Ui_c60e4a83ee}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding Path=[Ui_c60e4a83ee], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                             <TextBox Text="{Binding CleanupScheduleTimeText, UpdateSourceTrigger=PropertyChanged}"
                                      MinWidth="80" AutomationProperties.Name="{loc:Name Ui_4bfd0d9293}" />
                         </StackPanel>
-                        <Button Grid.Column="2" Content="{loc:T Ui_8ff329e989}" Style="{StaticResource PillButton}"
+                        <Button Grid.Column="2" Content="{Binding Path=[Ui_8ff329e989], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 VerticalAlignment="Bottom" Command="{Binding ApplyCleanupScheduleTimeCommand}" />
                     </Grid>
 
                     <StackPanel Margin="{StaticResource Thickness.2}"
                                 Visibility="{Binding IsCleanupScheduleWeekly, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{loc:T Ui_d6f008d211}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_d6f008d211], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding CleanupScheduleWeekDays}"
                                   SelectedItem="{Binding CleanupScheduleWeeklyDay, Mode=TwoWay}"
                                   MinWidth="140" AutomationProperties.Name="{loc:Name Ui_f200401378}" />
@@ -247,29 +247,29 @@
 
                     <StackPanel Margin="{StaticResource Thickness.2}"
                                 Visibility="{Binding IsCleanupScheduleMonthly, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{loc:T Ui_f5dbae0bbe}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding Path=[Ui_f5dbae0bbe], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding CleanupScheduleMonthDays}"
                                   SelectedItem="{Binding CleanupScheduleMonthlyDay, Mode=TwoWay}"
                                   MinWidth="80" AutomationProperties.Name="{loc:Name Ui_bd0b01ccc9}" />
                     </StackPanel>
 
-                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_583a786640}"
+                    <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_583a786640], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                               Margin="{StaticResource Thickness.2}"
                               IsChecked="{Binding CleanupScheduleScanOnly, Mode=TwoWay}"
                               AutomationProperties.Name="{loc:Name Ui_7bb2094f6c}" />
 
                     <WrapPanel Margin="{StaticResource Thickness.2}">
-                        <Button Content="{loc:T Ui_1f2f7d6694}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_1f2f7d6694], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
                                 CommandParameter="1" />
-                        <Button Content="{loc:T Ui_efa2e55406}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_efa2e55406], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.1}" Command="{Binding PauseCleanupScheduleCommand}"
                                 CommandParameter="24" />
-                        <Button Content="{loc:T Ui_b3bd0b5a70}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_b3bd0b5a70], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.1}" Command="{Binding ResumeCleanupScheduleCommand}" />
-                        <Button Content="{loc:T Ui_3b032cd67c}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_3b032cd67c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.1}" Command="{Binding SkipNextCleanupRunCommand}" />
-                        <Button Content="{loc:T Ui_f13ff64c5b}" Style="{StaticResource PillButton}"
+                        <Button Content="{Binding Path=[Ui_f13ff64c5b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                 Margin="{StaticResource Thickness.1}" Command="{Binding RunScheduledScanNowCommand}" />
                     </WrapPanel>
 
