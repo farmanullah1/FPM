@@ -48,8 +48,9 @@ if (-not (Test-Path $scanRoot)) {
 
 $allowList = @(
     'Styles/Themes/Light.xaml',
-    'Styles/Themes/Dark.xaml',
-    'Styles/Spacing.xaml',
+            'Styles/Themes/Dark.xaml',
+        'Styles/Themes/HighContrast.xaml',
+        'Styles/Spacing.xaml',
     'Styles/Icons.xaml'
 )
 

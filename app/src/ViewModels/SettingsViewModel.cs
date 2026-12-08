@@ -30,6 +30,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly IQuietModeService _quietMode;
     private readonly IPortableModeService _portable;
     private readonly ITourLauncher? _tourLauncher;
+    private readonly ILanguageSwitchService? _languageSwitch;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -49,7 +50,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         IMaintenanceReadinessService? readinessService = null,
         IFloatingToolbarHost? toolbarHost = null,
         INavigationService? navigation = null,
-        ITourLauncher? tourLauncher = null)
+        ITourLauncher? tourLauncher = null,
+        ILanguageSwitchService? languageSwitch = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -67,6 +69,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         Temperature = temperature;
         _readinessService = readinessService;
         _tourLauncher = tourLauncher;
+        _languageSwitch = languageSwitch;
 
         OpenDataFolderCommand = new RelayCommand(() => OpenFolder(AppInfo.DataFolder));
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
@@ -525,8 +528,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
             _settings.Current.Language = value;
             _settings.Save();
+            bool rightToLeft = _languageSwitch?.Apply(value) == true;
             OnPropertyChanged();
-            StatusMessage = value == "ur" ? "Language set to Urdu (اردو)." : "Language set to English.";
+            StatusMessage = rightToLeft
+                ? "Language set to Urdu (اردو)."
+                : "Language set to English.";
         }
     }
 

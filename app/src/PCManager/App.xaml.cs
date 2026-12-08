@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Windows;
+using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,12 +57,50 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // V8-21b: top-level windows do not inherit the shell's FlowDirection. Apply the current
+        // language to every window as it loads, including dialogs and feature windows.
+        EventManager.RegisterClassHandler(
+            typeof(Window),
+            FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) =>
+            {
+                if (sender is Window window)
+                {
+                    PCManager.Localization.AppLocalization.ApplyFlowDirection(window);
+                }
+            }));
+
+        // V8-21b: controls created by templates or virtualization get a last-resort name.
+        EventManager.RegisterClassHandler(
+            typeof(FrameworkElement),
+            FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) =>
+            {
+                if (sender is FrameworkElement element)
+                {
+                    PCManager.Accessibility.AccessibilityNameBehavior.Apply(element);
+                }
+            }));
+
+        EventManager.RegisterClassHandler(
+            typeof(System.Windows.Controls.Primitives.Popup),
+            FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) =>
+            {
+                if (sender is FrameworkElement element)
+                {
+                    PCManager.Accessibility.AccessibilityNameBehavior.Apply(element);
+                }
+            }));
+
         // v8.2 V8-00b: --dev gets its own data root, mutex, pipe, AUMID and label. Without the
         // switch every value below is the production one, so nothing changes for the owner.
         DevInstanceOptions devInstance = DevInstanceOptions.Parse(
             e.Args, AppInfo.DefaultDataFolder);
         AppInfo.UseDevIdentity(devInstance.IsDev);
         ThemeService.Override = devInstance.ThemeOverride;
+        ThemeService.HighContrastOverride = devInstance.IsDev && e.Args.Any(argument =>
+            string.Equals(argument, "--high-contrast", StringComparison.OrdinalIgnoreCase));
 
         // Dev diagnostic: prove the tray menu routes without driving the user's mouse.
         _traySmoke = devInstance.IsDev && e.Args.Any(argument =>
@@ -153,6 +192,7 @@ public partial class App : Application
 
         // WPF-only services.
         collection.AddSingleton<IThemeService, ThemeService>();
+        collection.AddSingleton<ILanguageSwitchService, PCManager.Localization.LanguageSwitchService>();
         collection.AddSingleton<IMotionPolicy, AppMotionPolicy>();
         collection.AddSingleton<IFloatingToolbarHost, FloatingToolbarHost>();
         collection.AddSingleton<TourLauncher>();
@@ -1207,7 +1247,12 @@ public partial class App : Application
         }
 
         DispatcherUnhandledException += (_, args) =>
-            _services?.GetService<IAppLogger>()?.Error("Unhandled UI exception.", args.Exception);
+        {
+            string location = args.Exception is XamlParseException parse
+                ? $" at line {parse.LineNumber}, position {parse.LinePosition}"
+                : string.Empty;
+            _services?.GetService<IAppLogger>()?.Error($"Unhandled UI exception{location}.", args.Exception);
+        };
 
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {

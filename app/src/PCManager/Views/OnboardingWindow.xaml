@@ -1,8 +1,8 @@
-<Window x:Class="PCManager.Views.OnboardingWindow"
+﻿<Window xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.OnboardingWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:PCManager.Controls"
-        Title="FPM - Welcome"
+        Title="{loc:T Ui_95bf2f7ab4}"
         Width="600" Height="720"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
@@ -10,7 +10,7 @@
         Background="{DynamicResource App.Background}"
         Foreground="{DynamicResource App.Text}"
         FontFamily="Segoe UI Variable Text, Segoe UI"
-        AutomationProperties.Name="First-run onboarding"
+        AutomationProperties.Name="{loc:T Ui_04c12bb554}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
 
@@ -19,27 +19,27 @@
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Section.HeaderMargin}">
                 <controls:Icon3D Key="Logo" Size="44" Margin="{StaticResource Thickness.3}" />
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Welcome to FPM" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:T Ui_aaab9f9f1e}" FontSize="24" FontWeight="SemiBold" />
                     <TextBlock Style="{StaticResource CaptionText}"
-                               Text="A few choices before you start. You can change them later in Settings." />
+                               Text="{loc:T Ui_b51e2a3b27}" />
                 </StackPanel>
             </StackPanel>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Appearance" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{loc:T Ui_41def7a0fe}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Style="{StaticResource CaptionText}"
-                               Text="Pick the theme you want FPM to use." />
+                               Text="{loc:T Ui_98d4b5c68e}" />
                     <ComboBox ItemsSource="{Binding ThemeOptions}"
                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
                               MinWidth="180" Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="Onboarding theme" />
+                              AutomationProperties.Name="{loc:T Ui_9f7402ec4f}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Works alongside Microsoft PC Manager" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{loc:T Ui_ad83bf3db5}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{Binding CoexistenceText}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" />
                 </StackPanel>
@@ -47,34 +47,34 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Floating toolbar" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{loc:T Ui_a7d02797cf}" Style="{StaticResource SectionTitle}" />
                     <CheckBox Style="{StaticResource ToggleSwitch}"
-                              Content="Show the toolbar on the desktop"
+                              Content="{loc:T Ui_0e29be9058}"
                               IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}"
                               Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="Show floating toolbar" />
+                              AutomationProperties.Name="{loc:T Ui_7a944377b1}" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="The toolbar is always-on-top and can be hidden again from Toolbox or Settings." />
+                               Text="{loc:T Ui_9df3837f81}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Cleanup schedule preview" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{loc:T Ui_71450e2a37}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{Binding ScheduleText}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" />
                     <ComboBox ItemsSource="{Binding ScheduleCadences}"
                               SelectedItem="{Binding ScheduleCadence, Mode=TwoWay}"
                               MinWidth="180" Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="Onboarding cleanup schedule" />
+                              AutomationProperties.Name="{loc:T Ui_780b718bbd}" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="A scheduled run is scan-only: it measures candidates and never approves or deletes files." />
+                               Text="{loc:T Ui_fbadd664b9}" />
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Privacy" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{loc:T Ui_cf01481f62}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{Binding PrivacyText}" Style="{StaticResource CaptionText}"
                                TextWrapping="Wrap" />
                 </StackPanel>
@@ -82,11 +82,11 @@
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                         Margin="{StaticResource Thickness.3}">
-                <Button Content="Skip" Style="{StaticResource SecondaryButton}"
+                <Button Content="{loc:T Ui_3da474537a}" Style="{StaticResource SecondaryButton}"
                         Margin="{StaticResource Thickness.2}" Click="Skip_Click"
-                        AutomationProperties.Name="Skip onboarding" />
-                <Button Content="Show me around" Style="{StaticResource PrimaryButton}"
-                        Click="Tour_Click" AutomationProperties.Name="Show me around" />
+                        AutomationProperties.Name="{loc:T Ui_0e4aaf5695}" />
+                <Button Content="{loc:T Ui_849f3d9b83}" Style="{StaticResource PrimaryButton}"
+                        Click="Tour_Click" AutomationProperties.Name="{loc:T Ui_849f3d9b83}" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

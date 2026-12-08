@@ -1,10 +1,10 @@
-<UserControl x:Class="PCManager.Views.TroubleshootView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.TroubleshootView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:core="clr-namespace:PCManager.Core.Troubleshoot;assembly=PCManager.Core"
-             AutomationProperties.Name="Troubleshoot">
+             AutomationProperties.Name="{loc:T Ui_7a1e17bc92}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -16,34 +16,34 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Protection › Troubleshoot"
                                     IconKey="Shield"
-                                    Title="Troubleshoot"
+                                    Title="{loc:T Ui_7a1e17bc92}"
                                     Subtitle="Explain, preview, confirm, run, verify and log"
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}"
                                     PopOutKey="troubleshoot" />
 
             <WrapPanel Margin="{StaticResource Thickness.1}">
-                <Button Content="Internet" Style="{StaticResource PillButton}"
+                <Button Content="{loc:T Ui_66c06c11d1}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Internet"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Internet troubleshoot fixes" />
-                <Button Content="Windows Update" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_5c52f4ebb8}" />
+                <Button Content="{loc:T Ui_799d0cb439}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Windows Update"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Windows Update troubleshoot fixes" />
-                <Button Content="Taskbar" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_b401fa3068}" />
+                <Button Content="{loc:T Ui_6c1d4e5327}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Taskbar"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Taskbar troubleshoot fixes" />
-                <Button Content="System files" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_8695f04c44}" />
+                <Button Content="{loc:T Ui_c880999562}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="System files"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="System file troubleshoot fixes" />
-                <Button Content="Devices" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_cc7ae568e4}" />
+                <Button Content="{loc:T Ui_df485c8713}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Audio"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Device troubleshoot fixes" />
-                <Button Content="Disk" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_d02cb78e87}" />
+                <Button Content="{loc:T Ui_ef99526028}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="Disk"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Disk troubleshoot fixes" />
-                <Button Content="FPM" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_087ad01fdb}" />
+                <Button Content="{loc:T Ui_505af56912}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectCategoryCommand}" CommandParameter="FPM"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="FPM troubleshoot fixes" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_7c9aad8a10}" />
             </WrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
@@ -90,9 +90,9 @@
                                TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding CancelCommand}" Margin="{StaticResource Thickness.1}" />
-                    <Button Content="Confirm and run" Style="{StaticResource PrimaryButton}"
+                    <Button Content="{loc:T Ui_f8a6552ba8}" Style="{StaticResource PrimaryButton}"
                             Command="{Binding ConfirmCommand}" Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
             </Grid>

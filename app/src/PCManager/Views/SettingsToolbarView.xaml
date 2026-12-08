@@ -1,11 +1,11 @@
-<UserControl x:Class="PCManager.Views.SettingsToolbarView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsToolbarView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="desktop-toolbar"
-                AutomationProperties.Name="Reset Desktop toolbar settings" />
+                AutomationProperties.Name="{loc:T Ui_4bc1ea1b6f}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <Grid>
@@ -14,37 +14,37 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="Show desktop toolbar" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:T Ui_304f2cf611}" FontSize="17" FontWeight="SemiBold" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                               Text="The always-on-top pill with live memory, battery and tools. It stays available after the main window is hidden." />
+                               Text="{loc:T Ui_413df5fb60}" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="Show toolbar"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_b0c2ed4050}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="Show desktop toolbar"
+                          AutomationProperties.Name="{loc:T Ui_304f2cf611}"
                           IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}" />
             </Grid>
         </Border>
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="Virtual desktops" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_ae69cffd88}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="Windows has no documented way to pin a window to every desktop, so FPM follows the desktop you switch to. Pop-ups stay on their owner's desktop." />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Toolbar follows me"
+                           Text="{loc:T Ui_f1a88617e4}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_f3df4bf7b3}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="Toolbar follows virtual desktops"
+                          AutomationProperties.Name="{loc:T Ui_6aff6c5eac}"
                           IsChecked="{Binding ToolbarFollowDesktops, Mode=TwoWay}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Main window follows me"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_db8b2b1566}"
                           Margin="{StaticResource Thickness.2}"
-                          AutomationProperties.Name="Main window follows virtual desktops"
+                          AutomationProperties.Name="{loc:T Ui_05e6a4d695}"
                           IsChecked="{Binding MainWindowFollowDesktops, Mode=TwoWay}" />
-                <Button Content="Edit toolbar in AI Tools" Style="{StaticResource SecondaryButton}"
+                <Button Content="{loc:T Ui_569f337957}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.2}"
                         Command="{Binding OpenToolbarEditorCommand}"
-                        AutomationProperties.Name="Edit toolbar in AI Tools" />
+                        AutomationProperties.Name="{loc:T Ui_569f337957}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Margin="{StaticResource Thickness.Top.1}"
-                           Text="Opens AI Tools, where the Desktop toolbar editor previews the ring and metric lines and keeps the 1 ring + 3 lines limit." />
+                           Text="{loc:T Ui_1da232b7f2}" />
             </StackPanel>
         </Border>
     </StackPanel>

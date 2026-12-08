@@ -4,6 +4,7 @@ using Xunit;
 
 namespace PCManager.Tests;
 
+[Collection("Localization")]
 public sealed class LocalizationTests
 {
     [Fact]
@@ -23,4 +24,25 @@ public sealed class LocalizationTests
         Assert.Equal("ہوم", AppLocalization.Get("Home"));
         Assert.Equal("ترتیبات", AppLocalization.Get("Settings"));
     }
+
+    [Fact]
+    public void Apply_switches_culture_and_rtl_at_runtime()
+    {
+        LocalizedStrings urdu = AppLocalization.Apply("ur");
+
+        Assert.True(urdu.RightToLeft);
+        Assert.Equal("ur", urdu.Language);
+        Assert.Equal("ur-PK", CultureInfo.CurrentCulture.Name);
+        Assert.Equal("ur-PK", CultureInfo.CurrentUICulture.Name);
+
+        LocalizedStrings english = AppLocalization.Apply("en");
+
+        Assert.False(english.RightToLeft);
+        Assert.Equal("en-US", CultureInfo.CurrentUICulture.Name);
+    }
+}
+
+[CollectionDefinition("Localization")]
+public sealed class LocalizationCollection
+{
 }

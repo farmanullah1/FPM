@@ -1,12 +1,12 @@
-<UserControl x:Class="PCManager.Views.SettingsAppearanceView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsAppearanceView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
     <StackPanel>
-        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="appearance"
-                AutomationProperties.Name="Reset Appearance settings" />
+                AutomationProperties.Name="{loc:T Ui_8335259d66}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
@@ -16,27 +16,27 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="Appearance" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:T Ui_41def7a0fe}" FontSize="17" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding ThemeSummary}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                     <ComboBox Grid.Column="1" MinWidth="180" VerticalAlignment="Center"
                               ItemsSource="{Binding ThemeOptions}"
                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
-                              AutomationProperties.Name="Theme" />
+                              AutomationProperties.Name="{loc:T Ui_a797e30923}" />
                 </Grid>
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Reduce motion (fades only)"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_cf30b4a3c6}"
                           Margin="{StaticResource Thickness.3}" IsChecked="{Binding ReduceMotion, Mode=TwoWay}"
-                          AutomationProperties.Name="Reduce motion" />
+                          AutomationProperties.Name="{loc:T Ui_25a5aef562}" />
             </StackPanel>
         </Border>
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="Battery" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_4a9be042af}" FontSize="17" FontWeight="SemiBold" />
                 <controls:BatteryTile DataContext="{Binding Battery}" Margin="{StaticResource Thickness.3}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                    <Run Text="Time: " /><Run Text="{Binding Battery.TimeText, Mode=OneWay}" />
-                    <Run Text=" · Health: " /><Run Text="{Binding Battery.HealthText, Mode=OneWay}" />
+                    <Run Text="{loc:T Ui_179578fe1b}" /><Run Text="{Binding Battery.TimeText, Mode=OneWay}" />
+                    <Run Text="{loc:T Ui_ce09e9283a}" /><Run Text="{Binding Battery.HealthText, Mode=OneWay}" />
                 </TextBlock>
                 <TextBlock Text="{Binding Battery.SampledText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />
@@ -45,16 +45,16 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="Temperature" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_0a9062a9cb}" FontSize="17" FontWeight="SemiBold" />
                 <controls:TemperatureTile DataContext="{Binding Temperature}" Margin="{StaticResource Thickness.3}" />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Show Fahrenheit (°F)"
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_36e01dea2b}"
                           Margin="{StaticResource Thickness.2}"
-                          AutomationProperties.Name="Show Fahrenheit"
+                          AutomationProperties.Name="{loc:T Ui_a68d407624}"
                           IsChecked="{Binding IsFahrenheit, Mode=TwoWay}" />
                 <TextBlock Text="{Binding Temperature.SampledText}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="ACPI thermal zones need administrator rights on many machines. FPM never labels a zone reading as a CPU temperature." />
+                           Text="{loc:T Ui_ab960a83de}" />
             </StackPanel>
         </Border>
     </StackPanel>

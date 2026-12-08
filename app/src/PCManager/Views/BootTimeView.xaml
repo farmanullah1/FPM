@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.BootTimeView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.BootTimeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
@@ -13,11 +13,11 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Startup" Size="22" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Boot time" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:T Ui_b721c3cc1d}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" Content="Refresh" Style="{StaticResource PillButton}"
+                <Button Grid.Column="1" Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource PillButton}"
                         Command="{Binding RefreshCommand}"
-                        AutomationProperties.Name="Refresh boot time" />
+                        AutomationProperties.Name="{loc:T Ui_2f50fc3df7}" />
             </Grid>
 
             <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}"

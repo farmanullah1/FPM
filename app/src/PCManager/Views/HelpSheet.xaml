@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.HelpSheet"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.HelpSheet"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Focusable="True"
@@ -6,7 +6,7 @@
              Background="Transparent"
              PreviewKeyDown="Root_PreviewKeyDown"
              Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}"
-             AutomationProperties.Name="Help sheet">
+             AutomationProperties.Name="{loc:T Ui_332e94391a}">
 
     <Grid>
         <Border x:Name="DimLayer" Background="Transparent" />
@@ -50,7 +50,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Click="Close_Click"
-                            AutomationProperties.Name="Close help" />
+                            AutomationProperties.Name="{loc:T Ui_d3f4e289c2}" />
                 </Grid>
 
                 <ScrollViewer Grid.Row="1"
@@ -95,17 +95,17 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="Esc to close. Settings → Help can replay the guided tour."
+                    <TextBlock Text="{loc:T Ui_bc3bb3216f}"
                                FontSize="10"
                                Foreground="{DynamicResource App.Subtle}"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
                                Margin="{StaticResource Thickness.Right.2}" />
                     <Button Grid.Column="1"
-                            Content="Close"
+                            Content="{loc:T Ui_bbfa773e5a}"
                             Style="{StaticResource PrimaryButton}"
                             Click="Close_Click"
-                            AutomationProperties.Name="Close help sheet" />
+                            AutomationProperties.Name="{loc:T Ui_99f968db27}" />
                 </Grid>
             </Grid>
         </Border>

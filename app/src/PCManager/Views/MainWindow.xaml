@@ -1,10 +1,10 @@
-<views:FpmWindow x:Class="PCManager.Views.MainWindow"
+﻿<views:FpmWindow xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PCManager.Views"
         xmlns:controls="clr-namespace:PCManager.Controls"
         xmlns:tour="clr-namespace:PCManager.Controls.Tour"
-        Title="FPM"
+        Title="{loc:T Ui_505af56912}"
         Icon="pack://application:,,,/Assets/fpm.ico"
         Width="460" Height="680"
         MinWidth="360" MinHeight="520"
@@ -124,34 +124,34 @@
             <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
                     <Button Style="{StaticResource CaptionButton}"
-                            Content="&#x2190;" ToolTip="Back to Home (Alt+Left)"
+                            Content="&#x2190;" ToolTip="{loc:T Ui_c30f9e9ada}"
                             Command="{Binding BackToHomeCommand}"
-                            AutomationProperties.Name="Back to Home"
+                            AutomationProperties.Name="{loc:T Ui_ce7472d6a6}"
                             Visibility="{Binding IsSubPage, Converter={StaticResource BoolToVisibility}}"
                             Margin="{StaticResource Thickness.1}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Image Source="{StaticResource Brand.Emblem}"
                            Width="17" Height="17" Stretch="Uniform"
                            VerticalAlignment="Center"
-                           AutomationProperties.Name="FPM emblem" />
+                           AutomationProperties.Name="{loc:T Ui_f6e5499b10}" />
                     <TextBlock Text="{Binding ProductName}"
                                FontSize="11.5" FontWeight="SemiBold"
                                Margin="8,0,0,0" VerticalAlignment="Center" />
-                    <TextBlock Text="DEV" FontSize="9" FontWeight="Bold"
+                    <TextBlock Text="{loc:T Ui_2fada46fb6}" FontSize="9" FontWeight="Bold"
                                Margin="{StaticResource Thickness.2}" VerticalAlignment="Center"
                                Foreground="{DynamicResource App.AccentLabel}"
                                Visibility="{Binding IsDevInstance, Converter={StaticResource BoolToVisibility}}"
-                               AutomationProperties.Name="Development instance" />
+                               AutomationProperties.Name="{loc:T Ui_afe0be7d38}" />
                     <Button Style="{StaticResource CaptionButton}"
-                            Content="&#x2192;" ToolTip="Forward (Alt+Right)"
+                            Content="&#x2192;" ToolTip="{loc:T Ui_45d9d8ef39}"
                             Command="{Binding GoForwardCommand}"
-                            AutomationProperties.Name="Navigate forward"
+                            AutomationProperties.Name="{loc:T Ui_7248fb2a2c}"
                             Margin="{StaticResource Thickness.1}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Button x:Name="SearchButton" Style="{StaticResource CaptionButton}"
-                            ToolTip="Search (Ctrl+K)"
+                            ToolTip="{loc:T Ui_c2d320d19f}"
                             Command="{Binding ToggleCommandPaletteCommand}"
-                            AutomationProperties.Name="Search"
+                            AutomationProperties.Name="{loc:T Ui_bce0641417}"
                             tour:TourAnchor.Key="search"
                             Margin="10,0,0,0" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True">
@@ -163,9 +163,9 @@
                     </Button>
                     <Button x:Name="HelpButton" Style="{StaticResource CaptionButton}"
                             Content="?" FontSize="12" FontWeight="SemiBold"
-                            ToolTip="Help for this page (F1)"
+                            ToolTip="{loc:T Ui_b129ad8677}"
                             Click="Help_Click"
-                            AutomationProperties.Name="Help for this page"
+                            AutomationProperties.Name="{loc:T Ui_49cb420a09}"
                             Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
                 </StackPanel>
@@ -173,27 +173,28 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                             VerticalAlignment="Center" Margin="0,0,4,0">
                     <Button x:Name="PinButton" Style="{StaticResource CaptionButton}"
-                            Click="Pin_Click" ToolTip="Pin on top"
+                            Click="Pin_Click" ToolTip="{loc:T Ui_1c07569168}"
+                            AutomationProperties.Name="{loc:T Ui_1c07569168}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <Path x:Name="PinIcon" Data="{DynamicResource Icon.Pin}"
                               Fill="{DynamicResource App.Subtle}"
                               Width="12" Height="12" Stretch="Uniform" />
                     </Button>
                     <Button Style="{StaticResource CaptionButton}" Width="46" Height="36"
-                            Click="Minimise_Click" ToolTip="Minimise"
-                            AutomationProperties.Name="Minimise"
+                            Click="Minimise_Click" ToolTip="{loc:T Ui_b7b2af605b}"
+                            AutomationProperties.Name="{loc:T Ui_b7b2af605b}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock Text="&#x2013;" FontSize="12" />
                     </Button>
                     <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Width="46" Height="36"
-                            Click="Maximize_Click" ToolTip="Maximize / Restore"
-                            AutomationProperties.Name="Maximize or restore"
+                            Click="Maximize_Click" ToolTip="{loc:T Ui_63fc877b65}"
+                            AutomationProperties.Name="{loc:T Ui_1855c75e37}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock x:Name="MaximizeIconText" Text="&#x25A2;" FontSize="11" />
                     </Button>
                     <Button Style="{StaticResource CloseCaptionButton}" Width="46" Height="36"
-                            Click="Close_Click" ToolTip="Close"
-                            AutomationProperties.Name="Close"
+                            Click="Close_Click" ToolTip="{loc:T Ui_bbfa773e5a}"
+                            AutomationProperties.Name="{loc:T Ui_bbfa773e5a}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <TextBlock Text="&#x2715;" FontSize="9.5" />
                     </Button>
@@ -236,6 +237,7 @@
                                 <Border Height="1" Background="{DynamicResource App.Border}" Margin="6,5,6,5" />
                                 <ListBox x:Name="SettingsNav"
                                          Style="{StaticResource NavList}"
+                                         AutomationProperties.Name="{loc:T Ui_a49550918b}"
                                          ItemsSource="{Binding SettingsItems}"
                                          ItemTemplate="{StaticResource NavigationItemTemplate}"
                                          SelectedItem="{Binding SelectedPage, Mode=TwoWay}" />
@@ -243,6 +245,7 @@
 
                             <ListBox x:Name="PrimaryNav"
                                      Style="{StaticResource NavList}"
+                                     AutomationProperties.Name="{loc:T Ui_efd197f3fc}"
                                      ItemsSource="{Binding Pages}"
                                      ItemTemplate="{StaticResource NavigationItemTemplate}"
                                      SelectedItem="{Binding SelectedPage, Mode=TwoWay}" />
@@ -323,20 +326,20 @@
                             </StackPanel>
                         </Button>
                         <Button Grid.Column="4" Style="{StaticResource PillButton}"
-                                Content="More" Command="{Binding ToggleCommandPaletteCommand}"
-                                AutomationProperties.Name="More pages"
-                                ToolTip="All pages (Ctrl+K)" />
+                                Content="{loc:T Ui_4bab2d8fe1}" Command="{Binding ToggleCommandPaletteCommand}"
+                                AutomationProperties.Name="{loc:T Ui_1fd2b5b554}"
+                                ToolTip="{loc:T Ui_1cd8ff15a6}" />
                     </Grid>
                 </Border>
                 <Button x:Name="BackToTopButton"
                         Grid.Column="1"
-                        Content="Top"
+                        Content="{loc:T Ui_cae0435c41}"
                         Style="{StaticResource PillButton}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         Margin="{StaticResource Thickness.3}"
                         Visibility="Collapsed"
-                        AutomationProperties.Name="Scroll back to top"
+                        AutomationProperties.Name="{loc:T Ui_1cc7fbd5b2}"
                         Click="BackToTop_Click"
                         Panel.ZIndex="20" />
             </Grid>
@@ -365,7 +368,7 @@
                             <TextBox x:Name="PaletteQuery"
                                      Text="{Binding CommandPaletteQuery, UpdateSourceTrigger=PropertyChanged}"
                                      FontSize="13" Padding="8,6"
-                                     AutomationProperties.Name="Command palette search" />
+                                     AutomationProperties.Name="{loc:T Ui_f7eafec371}" />
                             <Button Grid.Column="1" Content="&#x2715;" Style="{StaticResource PillButton}"
                                     Margin="6,0,0,0" VerticalAlignment="Center"
                                     Command="{Binding CloseCommandPaletteCommand}" />
@@ -377,7 +380,7 @@
                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                                  BorderThickness="0"
                                  Background="Transparent"
-                                 AutomationProperties.Name="Command palette results">
+                                 AutomationProperties.Name="{loc:T Ui_3420c14fcd}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <Border Padding="8,6" Margin="0,2" CornerRadius="4"
@@ -394,7 +397,7 @@
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{Binding Shortcut}" Style="{StaticResource CaptionText}"
                                                        VerticalAlignment="Center" Margin="8,0" />
-                                            <Button Grid.Column="2" Content="Go" Style="{StaticResource PillButton}"
+                                            <Button Grid.Column="2" Content="{loc:T Ui_2e0b45f2a4}" Style="{StaticResource PillButton}"
                                                     VerticalAlignment="Center"
                                                     Command="{Binding DataContext.ExecutePaletteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                     CommandParameter="{Binding}" />
@@ -411,12 +414,12 @@
                             </ListBox.ItemContainerStyle>
                         </ListBox>
 
-                        <TextBlock Text="No command matches this search."
+                        <TextBlock Text="{loc:T Ui_82654106e4}"
                                    Style="{StaticResource CaptionText}"
                                    TextAlignment="Center"
                                    Margin="{StaticResource Thickness.2}"
                                    Visibility="{Binding HasCommandPaletteResults, Converter={StaticResource InverseBoolToVisibility}}"
-                                   AutomationProperties.Name="No command matches this search" />
+                                   AutomationProperties.Name="{loc:T Ui_502f51bcf2}" />
 
                         <TextBlock Text="&#x2191; &#x2193; to move  ·  Enter to run  ·  Esc to close"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"

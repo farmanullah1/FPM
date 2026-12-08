@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.SettingsView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
@@ -16,6 +16,7 @@
                         <StackPanel>
                             <ToggleButton x:Name="HeaderSite"
                                           Content="{TemplateBinding Header}"
+                                          AutomationProperties.LabeledBy="{Binding RelativeSource={RelativeSource AncestorType=Expander}, Path=Header}"
                                           IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                           Focusable="True"
                                           Background="Transparent"
@@ -85,9 +86,9 @@
                         </Grid.ColumnDefinitions>
                         <controls:Icon3D Key="Settings" Size="44" Margin="{StaticResource Thickness.3}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{loc:T Ui_c7f73bb54d}" Style="{StaticResource PageTitle}" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="Search, adjust and reset each group. FPM keeps every change local." />
+                                       Text="{loc:T Ui_b9b1cbe42c}" />
                         </StackPanel>
                     </Grid>
 
@@ -100,20 +101,20 @@
                                 </Grid.ColumnDefinitions>
                                 <Grid>
                                     <TextBox Text="{Binding SettingsSearchText, UpdateSourceTrigger=PropertyChanged}"
-                                             AutomationProperties.Name="Search settings"
-                                             ToolTip="Try Smart Boost, quiet hours, quarantine, debloat, theme or commit."
+                                             AutomationProperties.Name="{loc:T Ui_9a6f37a7bf}"
+                                             ToolTip="{loc:T Ui_ad798bd54f}"
                                              VerticalContentAlignment="Center"
                                              MinHeight="34" />
-                                    <TextBlock Text="Search every setting — Smart Boost, quiet hours, quarantine, commit…"
+                                    <TextBlock Text="{loc:T Ui_04cb7be502}"
                                                Margin="{StaticResource Thickness.3}" VerticalAlignment="Center"
                                                Foreground="{DynamicResource App.Subtle}" TextTrimming="CharacterEllipsis"
                                                IsHitTestVisible="False"
                                                Visibility="{Binding HasSettingsSearch, Converter={StaticResource InverseBoolToVisibility}}" />
                                 </Grid>
-                                <Button Grid.Column="1" Content="Clear" Style="{StaticResource PillButton}"
+                                <Button Grid.Column="1" Content="{loc:T Ui_719ea396ad}" Style="{StaticResource PillButton}"
                                         Margin="{StaticResource Thickness.2}"
                                         Command="{Binding ClearSettingsSearchCommand}"
-                                        AutomationProperties.Name="Clear settings search"
+                                        AutomationProperties.Name="{loc:T Ui_c2ba434756}"
                                         Visibility="{Binding HasSettingsSearch, Converter={StaticResource BoolToVisibility}}" />
                             </Grid>
                             <TextBlock Text="{Binding SettingsSearchSummary}" Style="{StaticResource CaptionText}"
@@ -124,147 +125,147 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}" Margin="{StaticResource Card.Margin}"
                             Visibility="{Binding HasNoSettingsResults, Converter={StaticResource BoolToVisibility}}">
                         <StackPanel>
-                            <TextBlock Text="No setting matches that search" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_563b220772}" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       Text="Try a shorter word, or clear the search to see every group." />
+                                       Text="{loc:T Ui_bb8dff4311}" />
                         </StackPanel>
                     </Border>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="General settings section"
+                              AutomationProperties.Name="{loc:T Ui_73ab8f8cbf}"
                               IsExpanded="{Binding IsGeneralGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsGeneralGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="General" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_9239ee2cda}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Startup, launch behaviour and language." />
+                                           Text="{loc:T Ui_4264a43546}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsGeneralView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Performance settings section"
+                              AutomationProperties.Name="{loc:T Ui_b07d91ee97}"
                               IsExpanded="{Binding IsPerformanceGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsPerformanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Performance" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_63c9045599}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Smart Boost, temporary files and local usage measurements." />
+                                           Text="{loc:T Ui_4086be2d55}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsPerformanceView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Appearance settings section"
+                              AutomationProperties.Name="{loc:T Ui_231f7de16e}"
                               IsExpanded="{Binding IsAppearanceGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsAppearanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Appearance" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_41def7a0fe}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Theme, motion, window behaviour and sensor units." />
+                                           Text="{loc:T Ui_daff64e543}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsAppearanceView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Features settings section"
+                              AutomationProperties.Name="{loc:T Ui_670c247f07}"
                               IsExpanded="{Binding IsFeaturesGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsFeaturesGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Features" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_fc338f87a0}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Optional modules that stay off and hidden until you enable them." />
+                                           Text="{loc:T Ui_4b6ff9daad}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsFeaturesView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Desktop toolbar settings section"
+                              AutomationProperties.Name="{loc:T Ui_1f1fca4a67}"
                               IsExpanded="{Binding IsDesktopToolbarGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsDesktopToolbarGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Desktop toolbar" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_d20743dbd3}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="The floating pill and how it follows virtual desktops." />
+                                           Text="{loc:T Ui_52bf80cdb2}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsToolbarView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Cleanup settings section"
+                              AutomationProperties.Name="{loc:T Ui_48c8050cbb}"
                               IsExpanded="{Binding IsCleanupGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsCleanupGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Cleanup" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_11c1cbf354}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Quarantine limits, protected paths and recovery." />
+                                           Text="{loc:T Ui_0207db328c}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsCleanupView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Notifications settings section"
+                              AutomationProperties.Name="{loc:T Ui_176644dc07}"
                               IsExpanded="{Binding IsNotificationsGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsNotificationsGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Notifications" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_753a22b2eb}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Quiet hours and full-screen behaviour." />
+                                           Text="{loc:T Ui_d1cc26a3ce}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsNotificationsView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Privacy and data settings section"
+                              AutomationProperties.Name="{loc:T Ui_7302bbbee7}"
                               IsExpanded="{Binding IsPrivacyGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsPrivacyGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Privacy &amp; data" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_bc3458f444}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Diagnostics, settings transfer, local data and confirmed clears." />
+                                           Text="{loc:T Ui_de4e77d4bc}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsPrivacyView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="Help settings section"
+                              AutomationProperties.Name="{loc:T Ui_4fa3e622c9}"
                               IsExpanded="{Binding IsHelpGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsHelpGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="Help" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_c47ae15370}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Readiness check, logs, shortcuts and support links." />
+                                           Text="{loc:T Ui_fd7a3c9715}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsHelpView />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="About and data settings section"
+                              AutomationProperties.Name="{loc:T Ui_feb9447024}"
                               IsExpanded="{Binding IsAboutGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsAboutGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
                             <StackPanel>
-                                <TextBlock Text="About &amp; data" FontSize="17" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_8a27dca089}" FontSize="17" FontWeight="SemiBold" />
                                 <TextBlock Style="{StaticResource CaptionText}"
-                                           Text="Build identity, local paths, licence and third-party notices." />
+                                           Text="{loc:T Ui_510c77ca3d}" />
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsAboutGroupView />

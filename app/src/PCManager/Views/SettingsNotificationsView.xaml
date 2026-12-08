@@ -1,17 +1,17 @@
-<UserControl x:Class="PCManager.Views.SettingsNotificationsView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsNotificationsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <Button Content="Reset this section" Style="{StaticResource PillButton}"
+        <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="notifications"
-                AutomationProperties.Name="Reset Notifications settings" />
+                AutomationProperties.Name="{loc:T Ui_1d6884729f}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
-                <TextBlock Text="Notification types" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_5c0f70f915}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="FPM groups its tray alerts by what produced them. Turn off a group to keep its results in the page only." />
+                           Text="{loc:T Ui_eb22e90735}" />
                 <ItemsControl ItemsSource="{Binding NotificationTypes}"
                               Margin="{StaticResource Thickness.Top.2}">
                     <ItemsControl.ItemContainerStyle>
@@ -40,12 +40,12 @@
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}"
                 Margin="{StaticResource Thickness.Top.3}">
             <StackPanel>
-                <TextBlock Text="Quiet mode" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_6b04002a48}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="Holds FPM notifications during your quiet hours and while a full-screen app or presentation runs. In-app status messages still update." />
-                <CheckBox Style="{StaticResource ToggleSwitch}" Content="Enable quiet mode"
+                           Text="{loc:T Ui_dad9949c54}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_ace4a95243}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="Enable quiet mode"
+                          AutomationProperties.Name="{loc:T Ui_ace4a95243}"
                           IsChecked="{Binding IsQuietModeEnabled, Mode=TwoWay}" />
                 <Grid Margin="{StaticResource Thickness.2}">
                     <Grid.ColumnDefinitions>
@@ -55,34 +55,34 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="From" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:T Ui_3f66052a10}" VerticalAlignment="Center" />
                     <TextBox Grid.Column="1" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursStartText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="24-hour HH:mm, for example 22:00"
-                             AutomationProperties.Name="Quiet hours start time" />
-                    <TextBlock Grid.Column="2" Text="to" VerticalAlignment="Center"
+                             ToolTip="{loc:T Ui_266cf75baf}"
+                             AutomationProperties.Name="{loc:T Ui_286c7d4197}" />
+                    <TextBlock Grid.Column="2" Text="{loc:T Ui_4374aaee24}" VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.1}" />
                     <TextBox Grid.Column="3" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursEndText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="24-hour HH:mm, for example 07:00"
-                             AutomationProperties.Name="Quiet hours end time" />
-                    <Button Grid.Column="4" Content="Apply" Style="{StaticResource PillButton}"
+                             ToolTip="{loc:T Ui_51d2424c40}"
+                             AutomationProperties.Name="{loc:T Ui_5432a95357}" />
+                    <Button Grid.Column="4" Content="{loc:T Ui_cfea419c3b}" Style="{StaticResource PillButton}"
                             Command="{Binding ApplyQuietHoursCommand}"
-                            AutomationProperties.Name="Apply quiet hours" />
+                            AutomationProperties.Name="{loc:T Ui_c26760795b}" />
                 </Grid>
                 <CheckBox Style="{StaticResource ToggleSwitch}"
-                          Content="Stay quiet while a full-screen app or presentation runs"
+                          Content="{loc:T Ui_c393253e7a}"
                           Margin="{StaticResource Thickness.1}"
-                          AutomationProperties.Name="Quiet during full-screen apps"
+                          AutomationProperties.Name="{loc:T Ui_c4065762b9}"
                           IsChecked="{Binding IsQuietDuringFullscreen, Mode=TwoWay}" />
                 <TextBlock Text="{Binding QuietModeStatusText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                <Button Content="Refresh status" Style="{StaticResource PillButton}"
+                <Button Content="{loc:T Ui_ade15a52e2}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                         Command="{Binding RefreshQuietModeCommand}"
-                        AutomationProperties.Name="Refresh quiet mode status" />
+                        AutomationProperties.Name="{loc:T Ui_28640f29e3}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="FPM raises tray alerts for Boost results, completed health checks and confirmed cleanups. Quiet mode holds every enabled group; the in-app status lines still update. No background scan or Windows scheduled task is running to pause." />
+                           Text="{loc:T Ui_c71466065f}" />
             </StackPanel>
         </Border>
     </StackPanel>

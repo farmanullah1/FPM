@@ -1,10 +1,10 @@
-<UserControl x:Class="PCManager.Views.HealthCheckResultView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.HealthCheckResultView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
              xmlns:models="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
-             AutomationProperties.Name="Health check result">
+             AutomationProperties.Name="{loc:T Ui_1e28fd0767}">
 
     <!-- §7.1 result state: verdict, seven measured cards, and the report tab with the score and its
          deductions. V8-06c2 adds the checkbox on action cards and the Optimize now handoff. -->
@@ -125,10 +125,10 @@
                     </ItemsControl>
 
                     <Button Style="{StaticResource SecondaryButton}"
-                            Content="View the full report"
+                            Content="{loc:T Ui_900ac88fd0}"
                             Command="{Binding ShowReportCommand}"
                             HorizontalAlignment="Center" Margin="{StaticResource Thickness.2}"
-                            AutomationProperties.Name="View the full report" />
+                            AutomationProperties.Name="{loc:T Ui_900ac88fd0}" />
                 </StackPanel>
             </ScrollViewer>
         </Grid>
@@ -150,8 +150,8 @@
                 <Grid Margin="{StaticResource Thickness.1}">
                     <Button Style="{StaticResource PillButton}" Content="&#x2039; Summary"
                             Command="{Binding ShowSummaryCommand}" HorizontalAlignment="Left"
-                            AutomationProperties.Name="Back to summary" />
-                    <TextBlock Text="Report" FontSize="13" FontWeight="SemiBold"
+                            AutomationProperties.Name="{loc:T Ui_cf746e849d}" />
+                    <TextBlock Text="{loc:T Ui_ee45c30326}" FontSize="13" FontWeight="SemiBold"
                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
 
@@ -179,7 +179,7 @@
                     </Grid>
                 </Border>
 
-                <TextBlock Text="Deductions" FontSize="11.5" FontWeight="SemiBold"
+                <TextBlock Text="{loc:T Ui_757bbae2b3}" FontSize="11.5" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.2}" />
                 <ItemsControl ItemsSource="{Binding Factors}"
                               ItemTemplate="{StaticResource FactorRowTemplate}">
@@ -191,9 +191,9 @@
                 </ItemsControl>
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                    <Button Style="{StaticResource SecondaryButton}" Content="Export Markdown"
+                    <Button Style="{StaticResource SecondaryButton}" Content="{loc:T Ui_a8c58424e1}"
                             Command="{Binding ExportMarkdownCommand}"
-                            AutomationProperties.Name="Export health report" />
+                            AutomationProperties.Name="{loc:T Ui_e08e8627ed}" />
                     <TextBlock Text="{Binding ExportText}" FontSize="9.5"
                                Foreground="{DynamicResource App.Subtle}" VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.2}" TextTrimming="CharacterEllipsis" />
@@ -202,10 +202,10 @@
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
                         Margin="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="How FPM checks your PC" FontSize="11.5" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:T Ui_5ec06cce6a}" FontSize="11.5" FontWeight="SemiBold" />
                         <TextBlock FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                                   Text="Every check is read-only. FPM reads the same sources the pages use, reports each stage separately, and says Unavailable with the reason when a source cannot be read. Cancelling leaves the report explicitly incomplete." />
+                                   Text="{loc:T Ui_e814a56265}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

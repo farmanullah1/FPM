@@ -1,4 +1,4 @@
-<Window x:Class="PCManager.Views.AiToolWindow"
+﻿<Window xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.AiToolWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{Binding WindowTitle}" Width="720" Height="620"
@@ -14,7 +14,7 @@
 
         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
             <TextBlock Text="{Binding WindowTitle}" Style="{StaticResource SectionTitle}" />
-            <TextBlock Text="Local tools run on this PC; no upload is performed."
+            <TextBlock Text="{loc:T Ui_a7def814cb}"
                        Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.2}"
                        VerticalAlignment="Center" />
         </StackPanel>
@@ -54,84 +54,84 @@
                     </Setter>
                 </Style>
             </TabControl.Resources>
-            <TabItem Header="File hash">
+            <TabItem Header="{loc:T Ui_309c062106}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="Pick or drop a file, then verify a downloaded hash." Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{loc:T Ui_dcc3c76bfe}" Style="{StaticResource CaptionText}" />
                         <Grid Margin="{StaticResource Thickness.2}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox x:Name="HashDropBox" Text="{Binding HashFilePath, UpdateSourceTrigger=PropertyChanged}"
-                                     AllowDrop="True" Drop="HashDropBox_Drop" AutomationProperties.Name="File path" />
-                            <Button Grid.Column="1" Content="Browse" Style="{StaticResource SecondaryButton}"
+                                     AllowDrop="True" Drop="HashDropBox_Drop" AutomationProperties.Name="{loc:T Ui_1214946f7d}" />
+                            <Button Grid.Column="1" Content="{loc:T Ui_2f3b5c55bc}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseHashFileCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
                         <TextBox Text="{Binding ExpectedHash, UpdateSourceTrigger=PropertyChanged}"
-                                 Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Expected hash"
-                                 ToolTip="Paste SHA-256, SHA-1 or MD5" />
-                        <Button Content="Calculate hashes" Style="{StaticResource PrimaryButton}"
+                                 Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_22e8dd860d}"
+                                 ToolTip="{loc:T Ui_192d14263c}" />
+                        <Button Content="{loc:T Ui_1843d9e100}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ComputeHashCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding HashStatus}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="SHA-256" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_45792d6be6}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashSha256}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <TextBlock Text="SHA-1" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_c571b86549}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashSha1}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <TextBlock Text="MD5" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_b773bed04a}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding HashMd5}" IsReadOnly="True" TextWrapping="Wrap" />
-                        <Button Content="Copy SHA-256" Style="{StaticResource SecondaryButton}"
+                        <Button Content="{loc:T Ui_339c6593f2}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding CopySha256Command}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Image resize">
+            <TabItem Header="{loc:T Ui_c105d5c51d}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="The source is never overwritten; the new file must not exist." Style="{StaticResource CaptionText}" />
-                        <TextBlock Text="Input image" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_d266740d0e}" Style="{StaticResource CaptionText}" />
+                        <TextBlock Text="{loc:T Ui_f5404faf40}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox Text="{Binding ResizeInputPath}" IsReadOnly="True" />
-                            <Button Grid.Column="1" Content="Browse" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{loc:T Ui_2f3b5c55bc}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeInputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
-                        <TextBlock Text="Output image" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_5a172b570e}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox Text="{Binding ResizeOutputPath, UpdateSourceTrigger=PropertyChanged}" />
-                            <Button Grid.Column="1" Content="Save as" Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1" Content="{loc:T Ui_f313a0b181}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeOutputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
-                        <TextBlock Text="Maximum side (pixels)" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_ee76048489}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding ResizeMaxSide}" Width="120" HorizontalAlignment="Left" />
-                        <TextBlock Text="JPEG quality (10-100)" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_a3085827d3}" Style="{StaticResource SectionTitle}" />
                         <TextBox Text="{Binding ResizeQuality}" Width="120" HorizontalAlignment="Left" />
-                        <Button Content="Resize and save" Style="{StaticResource PrimaryButton}"
+                        <Button Content="{loc:T Ui_a53f41e1f6}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ResizeCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding ResizeStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                        <TextBlock Text="PNG, JPG and BMP are supported. WebP appears only when Windows supplies a codec; this build reports it as unavailable."
+                        <TextBlock Text="{loc:T Ui_21ab9ccc0f}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Units">
+            <TabItem Header="{loc:T Ui_12748281e0}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="Category" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_a3c686e711}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding UnitCategories}" SelectedItem="{Binding SelectedUnitCategory}"
                                   DisplayMemberPath="Label" />
                         <Grid Margin="{StaticResource Thickness.1}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                            <StackPanel><TextBlock Text="From" Style="{StaticResource CaptionText}" />
+                            <StackPanel><TextBlock Text="{loc:T Ui_3f66052a10}" Style="{StaticResource CaptionText}" />
                                 <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedFromUnit}" DisplayMemberPath="Label" /></StackPanel>
-                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"><TextBlock Text="Value" Style="{StaticResource CaptionText}" />
+                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"><TextBlock Text="{loc:T Ui_8dce170de2}" Style="{StaticResource CaptionText}" />
                                 <TextBox Text="{Binding UnitInput, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
-                            <StackPanel Grid.Column="2"><TextBlock Text="To" Style="{StaticResource CaptionText}" />
+                            <StackPanel Grid.Column="2"><TextBlock Text="{loc:T Ui_ae79ea1e9c}" Style="{StaticResource CaptionText}" />
                                 <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedToUnit}" DisplayMemberPath="Label" /></StackPanel>
                         </Grid>
-                        <Button Content="Convert" Style="{StaticResource PrimaryButton}" Command="{Binding ConvertUnitCommand}"
+                        <Button Content="{loc:T Ui_3f15ce7953}" Style="{StaticResource PrimaryButton}" Command="{Binding ConvertUnitCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding UnitResult}" Style="{StaticResource SectionTitle}" />
                         <TextBlock Text="{Binding UnitStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
@@ -139,79 +139,79 @@
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Text cleaner">
+            <TabItem Header="{loc:T Ui_1bd61a2e79}">
                 <Grid Margin="{StaticResource Thickness.2}">
                     <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                     <TextBox Text="{Binding TextInput, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Text to clean" />
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:T Ui_506dbbbb27}" />
                     <WrapPanel Grid.Row="1" Margin="{StaticResource Thickness.1}">
-                        <CheckBox Content="Remove line breaks" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
-                        <CheckBox Content="Collapse extra spaces" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="{loc:T Ui_69b8a80b6f}" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
+                        <CheckBox Content="{loc:T Ui_ed19744b91}" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
                         <ComboBox SelectedValue="{Binding TextCase}" SelectedValuePath="Tag" Width="120" Margin="{StaticResource Thickness.1}">
-                            <ComboBoxItem Content="Keep case" Tag="Keep" />
-                            <ComboBoxItem Content="lower case" Tag="Lower" />
-                            <ComboBoxItem Content="UPPER CASE" Tag="Upper" />
-                            <ComboBoxItem Content="Title Case" Tag="Title" />
+                            <ComboBoxItem Content="{loc:T Ui_884fe5740a}" Tag="Keep" />
+                            <ComboBoxItem Content="{loc:T Ui_1bb3da8cec}" Tag="Lower" />
+                            <ComboBoxItem Content="{loc:T Ui_1835ac7a68}" Tag="Upper" />
+                            <ComboBoxItem Content="{loc:T Ui_7b2b69bfe1}" Tag="Title" />
                         </ComboBox>
-                        <Button Content="Clean" Style="{StaticResource PrimaryButton}" Command="{Binding CleanTextCommand}" />
-                        <Button Content="Copy result" Style="{StaticResource SecondaryButton}" Command="{Binding CopyTextCommand}" />
+                        <Button Content="{loc:T Ui_fa893d87e1}" Style="{StaticResource PrimaryButton}" Command="{Binding CleanTextCommand}" />
+                        <Button Content="{loc:T Ui_23400cfeca}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyTextCommand}" />
                     </WrapPanel>
                     <TextBox Grid.Row="2" Text="{Binding TextOutput}" IsReadOnly="True" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Cleaned text" />
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:T Ui_04399c2af4}" />
                     <TextBlock Grid.Row="2" Text="{Binding TextStatus}" Style="{StaticResource CaptionText}"
                                VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="{StaticResource Thickness.1}" />
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Focus">
+            <TabItem Header="{loc:T Ui_fe7f55b8bf}">
                 <StackPanel Margin="{StaticResource Thickness.3}">
                     <TextBlock Text="{Binding FocusRemaining}" FontSize="48" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding FocusStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                        <TextBlock Text="Minutes" VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Text="{loc:T Ui_092f99ea11}" VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
                         <TextBox Text="{Binding FocusMinutes}" Width="70" />
-                        <Button Content="Start" Style="{StaticResource PrimaryButton}" Command="{Binding StartFocusCommand}"
+                        <Button Content="{loc:T Ui_952f375412}" Style="{StaticResource PrimaryButton}" Command="{Binding StartFocusCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="Pause / resume" Style="{StaticResource SecondaryButton}" Command="{Binding PauseFocusCommand}"
+                        <Button Content="{loc:T Ui_20746d29e7}" Style="{StaticResource SecondaryButton}" Command="{Binding PauseFocusCommand}"
                                 Margin="{StaticResource Thickness.1}" />
-                        <Button Content="Reset" Style="{StaticResource SecondaryButton}" Command="{Binding ResetFocusCommand}" />
+                        <Button Content="{loc:T Ui_44c57abd88}" Style="{StaticResource SecondaryButton}" Command="{Binding ResetFocusCommand}" />
                     </StackPanel>
-                    <TextBlock Text="The timer is shared with the desktop toolbar. Completion stays in-app when quiet mode is active."
+                    <TextBlock Text="{loc:T Ui_6c1f72d8c1}"
                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="OCR">
+            <TabItem Header="{loc:T Ui_fd470836e0}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.2}">
                     <StackPanel>
-                        <TextBlock Text="Circle to Act" Style="{StaticResource SectionTitle}" />
-                        <TextBlock Text="Capture a region, read it with Windows OCR, then copy the text."
+                        <TextBlock Text="{loc:T Ui_a190164008}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{loc:T Ui_f1c5878857}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                        <Button Content="Capture region" Style="{StaticResource PrimaryButton}"
+                        <Button Content="{loc:T Ui_d653121468}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding CaptureOcrCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
                         <Image Source="{Binding CapturedPreview}" MaxHeight="160" Stretch="Uniform"
                                HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding OcrStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                         <TextBox Text="{Binding OcrText}" IsReadOnly="True" AcceptsReturn="True" MinHeight="100"
-                                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Recognized text" />
-                        <Button Content="Copy text" Style="{StaticResource SecondaryButton}" Command="{Binding CopyOcrCommand}"
+                                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:T Ui_d962880e4b}" />
+                        <Button Content="{loc:T Ui_06a76cc6ee}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyOcrCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
-            <TabItem Header="Color">
+            <TabItem Header="{loc:T Ui_1d0c8304ba}">
                 <StackPanel Margin="{StaticResource Thickness.3}">
                     <Border Width="120" Height="120" Background="{Binding ColorBrush}"
                             BorderBrush="{DynamicResource App.Border}" BorderThickness="1" HorizontalAlignment="Left" />
-                    <Button Content="Pick a pixel" Style="{StaticResource PrimaryButton}" Command="{Binding CaptureColorCommand}"
+                    <Button Content="{loc:T Ui_d25d06f5b4}" Style="{StaticResource PrimaryButton}" Command="{Binding CaptureColorCommand}"
                             HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}" />
                     <TextBlock Text="{Binding ColorHex}" Style="{StaticResource SectionTitle}" />
                     <TextBlock Text="{Binding ColorRgb}" Style="{StaticResource CaptionText}" />
                     <TextBlock Text="{Binding ColorHsl}" Style="{StaticResource CaptionText}" />
                     <TextBlock Text="{Binding ColorStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                    <Button Content="Copy HEX" Style="{StaticResource SecondaryButton}" Command="{Binding CopyColorCommand}"
+                    <Button Content="{loc:T Ui_65caf266c9}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyColorCommand}"
                             HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                 </StackPanel>
             </TabItem>

@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Controls.BoostButton"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Controls.BoostButton"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
@@ -10,7 +10,7 @@
             HorizontalAlignment="Stretch"
             Command="{Binding Command, RelativeSource={RelativeSource AncestorType=UserControl}}"
             AutomationProperties.Name="{Binding AutomationName, RelativeSource={RelativeSource AncestorType=UserControl}}"
-            ToolTip="Trim process working sets and release safe temporary files when allowed"
+            ToolTip="{loc:T Ui_b7026f8e51}"
             ClipToBounds="True">
         <Grid x:Name="Face" ClipToBounds="True" MinHeight="18">
             <!-- Gold tide fills left to right from the real state machine. -->

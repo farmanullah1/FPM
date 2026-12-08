@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.HomeView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.HomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -58,7 +58,7 @@
                         <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
                             <Button Style="{StaticResource PillButton}" Command="{Binding OpenTipLinkCommand}"
                                     HorizontalAlignment="Left" Padding="0,2,0,0"
-                                    ToolTip="Open the page this tip describes">
+                                    ToolTip="{loc:T Ui_7f2d600570}">
                                 <TextBlock Text="{Binding TipLinkText}"
                                            FontSize="10.5" FontWeight="SemiBold"
                                            Foreground="{DynamicResource App.Link}" />
@@ -103,19 +103,19 @@
                                 </Ellipse>
                                 <Button Style="{StaticResource CaptionButton}" Content="&#x2039;"
                                         Width="18" Height="18" FontSize="11"
-                                        Command="{Binding PreviousTipCommand}" ToolTip="Previous tip"
-                                        AutomationProperties.Name="Previous tip" />
+                                        Command="{Binding PreviousTipCommand}" ToolTip="{loc:T Ui_d56a1a1f4d}"
+                                        AutomationProperties.Name="{loc:T Ui_d56a1a1f4d}" />
                                 <Button Style="{StaticResource CaptionButton}" Content="&#x203A;"
                                         Width="18" Height="18" FontSize="11"
-                                        Command="{Binding NextTipCommand}" ToolTip="Next tip"
-                                        AutomationProperties.Name="Next tip" />
+                                        Command="{Binding NextTipCommand}" ToolTip="{loc:T Ui_3b752c25f8}"
+                                        AutomationProperties.Name="{loc:T Ui_3b752c25f8}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
 
                     <Button Grid.Column="2" Style="{StaticResource CaptionButton}"
                             Width="18" Height="18" VerticalAlignment="Top"
-                            Command="{Binding DismissTipCommand}" ToolTip="Dismiss tip">
+                            Command="{Binding DismissTipCommand}" ToolTip="{loc:T Ui_c64435e9aa}">
                         <TextBlock Text="&#x2715;" FontSize="8" />
                     </Button>
                 </Grid>
@@ -129,14 +129,14 @@
                     <Grid>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <controls:Icon3D Key="Boost" Size="19" VerticalAlignment="Center" Animated="True" />
-                            <TextBlock Text="PC boost" FontSize="12.5" FontWeight="Bold"
+                            <TextBlock Text="{loc:T Ui_29ed7c899a}" FontSize="12.5" FontWeight="Bold"
                                        Margin="6,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                         <CheckBox Style="{StaticResource ToggleSwitch}"
-                                  Content="Smart boost"
+                                  Content="{loc:T Ui_96930db2bd}"
                                   HorizontalAlignment="Right" VerticalAlignment="Center"
                                   IsChecked="{Binding SmartBoostEnabled, Mode=TwoWay}"
-                                  ToolTip="Trim memory automatically when usage crosses the threshold" />
+                                  ToolTip="{loc:T Ui_37bc2fe627}" />
                     </Grid>
 
                     <TextBlock Text="{Binding BoostStatusText}"
@@ -148,24 +148,24 @@
                             Background="{DynamicResource Surface.2}" BorderBrush="{DynamicResource App.Border}"
                             BorderThickness="1" CornerRadius="{StaticResource Radius.Card}"
                             Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}"
-                            AutomationProperties.Name="Temporary-file consent">
+                            AutomationProperties.Name="{loc:T Ui_e5f29810ab}">
                         <StackPanel>
                             <TextBlock Text="{Binding TempConsentText}" FontSize="11" TextWrapping="Wrap" />
-                            <CheckBox Content="Don't ask again for Safe temp files"
+                            <CheckBox Content="{loc:T Ui_ce637b0efa}"
                                       Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
                                       IsChecked="{Binding RememberTempChoice, Mode=TwoWay}"
-                                      AutomationProperties.Name="Don't ask again for safe temp files" />
+                                      AutomationProperties.Name="{loc:T Ui_3746d99893}" />
                             <StackPanel Orientation="Horizontal">
-                                <Button Content="Release temp files" Style="{StaticResource PrimaryButton}"
+                                <Button Content="{loc:T Ui_f7057556e5}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding AllowTempBoostCommand}"
-                                        AutomationProperties.Name="Release safe temp files" />
-                                <Button Content="Skip this time" Style="{StaticResource PillButton}"
+                                        AutomationProperties.Name="{loc:T Ui_8abab95907}" />
+                                <Button Content="{loc:T Ui_26540b3611}" Style="{StaticResource PillButton}"
                                         Command="{Binding SkipTempBoostCommand}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="Skip temp files this time" />
-                                <Button Content="Not now" Style="{StaticResource PillButton}"
+                                        AutomationProperties.Name="{loc:T Ui_bb47ee2932}" />
+                                <Button Content="{loc:T Ui_e457149073}" Style="{StaticResource PillButton}"
                                         Command="{Binding CancelTempConsentCommand}"
-                                        AutomationProperties.Name="Cancel Boost consent" />
+                                        AutomationProperties.Name="{loc:T Ui_f5d48ddccf}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -195,7 +195,7 @@
                             <StackPanel Grid.Column="1" Margin="7,0,0,0">
                                 <TextBlock Text="{Binding LoadText}" FontSize="19" FontWeight="Bold"
                                            FontFamily="Segoe UI Variable Display, Segoe UI" />
-                                <TextBlock Text="Memory usage" FontSize="9.5"
+                                <TextBlock Text="{loc:T Ui_530f6ddbe6}" FontSize="9.5"
                                            Foreground="{DynamicResource App.Subtle}" />
                                 <ProgressBar Style="{StaticResource ThinProgress}" Height="3"
                                              Margin="0,4,0,0" Value="{Binding LoadPercent}" />
@@ -214,7 +214,7 @@
                                 <TextBlock Text="{Binding TempFilesText}" FontSize="19" FontWeight="Bold"
                                            FontFamily="Segoe UI Variable Display, Segoe UI"
                                            TextTrimming="CharacterEllipsis" />
-                                <TextBlock Text="Temporary files" FontSize="9.5"
+                                <TextBlock Text="{loc:T Ui_8e2754fc91}" FontSize="9.5"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
@@ -237,10 +237,10 @@
                         <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Height="30"
                                 HorizontalAlignment="Stretch"
                                 Command="{Binding CleanEverythingCommand}"
-                                ToolTip="Run unified scan across all supported categories">
+                                ToolTip="{loc:T Ui_b43737afb5}">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <controls:Icon3D Key="Scan" Size="14" VerticalAlignment="Center" />
-                                <TextBlock Text="Clean Everything" FontSize="11" FontWeight="SemiBold"
+                                <TextBlock Text="{loc:T Ui_1880d539fa}" FontSize="11" FontWeight="SemiBold"
                                            Margin="5,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
@@ -268,7 +268,7 @@
                 <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource ActionCard}"
                         tour:TourAnchor.Key="health"
                         Margin="0,0,4,4" MinHeight="76" Command="{Binding OpenHealthCheckCommand}"
-                        ToolTip="Run the seven read-only checks on this PC">
+                        ToolTip="{loc:T Ui_fe95b1217a}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -276,7 +276,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid>
-                            <TextBlock Text="Health check" FontSize="11.5" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_6afd56ff07}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="HealthCheck" Size="20" Animated="True" />
                                 <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
@@ -284,7 +284,7 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Grid.Row="2" Margin="0,6,0,0">
-                            <TextBlock Text="OS, network, space and apps" FontSize="9"
+                            <TextBlock Text="{loc:T Ui_ee948a8308}" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}"
                                        TextTrimming="CharacterEllipsis" />
                             <TextBlock Text="{Binding LastCheckText}" FontSize="10" FontWeight="SemiBold"
@@ -298,7 +298,7 @@
                 <!-- Process -->
                 <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource ActionCard}"
                         Margin="4,0,0,4" MinHeight="76" Command="{Binding OpenProcessesCommand}"
-                        ToolTip="Open Apps: running processes and End Task">
+                        ToolTip="{loc:T Ui_82804a3b61}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -306,7 +306,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid>
-                            <TextBlock Text="Process" FontSize="11.5" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_12f4c13a6a}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="Process" Size="20" Animated="True" />
                                 <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
@@ -317,7 +317,7 @@
                             <!-- V8-07: one live line, "In progress · {n} apps", bound to the running count. -->
                             <TextBlock Text="{Binding ProcessCountText}" FontSize="10" FontWeight="SemiBold"
                                        Foreground="{DynamicResource App.AccentLabel}"
-                                       AutomationProperties.Name="Running apps" />
+                                       AutomationProperties.Name="{loc:T Ui_bd189c9903}" />
                         </StackPanel>
                     </Grid>
                 </Button>
@@ -326,7 +326,7 @@
                 <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource ActionCard}"
                         tour:TourAnchor.Key="deep-cleanup"
                         Margin="0,4,4,0" MinHeight="76" Command="{Binding OpenCleanupCommand}"
-                        ToolTip="Open Storage: Cleanup Center and duplicate files">
+                        ToolTip="{loc:T Ui_38c1559345}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -334,7 +334,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid>
-                            <TextBlock Text="Deep cleanup" FontSize="11.5" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_a28fd8321b}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="DeepCleanup" Size="20" Animated="True" />
                                 <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
@@ -342,7 +342,7 @@
                             </StackPanel>
                         </Grid>
                         <StackPanel Grid.Row="2" Margin="0,6,0,0">
-                            <TextBlock Text="Local Disk (C:)" FontSize="9"
+                            <TextBlock Text="{loc:T Ui_5f9d0fd5b4}" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}" />
                             <TextBlock Text="{Binding DiskUsageText}" FontSize="10" FontWeight="SemiBold"
                                        Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0"
@@ -356,7 +356,7 @@
                 <!-- Startup -->
                 <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ActionCard}"
                         Margin="4,4,0,0" MinHeight="76" Command="{Binding OpenStartupCommand}"
-                        ToolTip="Open Apps: startup programs">
+                        ToolTip="{loc:T Ui_cda216f47c}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -364,14 +364,14 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid>
-                            <TextBlock Text="Startup" FontSize="11.5" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_79ce33706c}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="Startup" Size="20" Animated="True" />
                                 <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
-                        <TextBlock Grid.Row="2" Text="Manage startup apps in system settings"
+                        <TextBlock Grid.Row="2" Text="{loc:T Ui_2f63680e76}"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
                                    TextWrapping="Wrap" Margin="0,6,0,0" />
                     </Grid>
@@ -396,8 +396,8 @@
                                                  Animated="True" />
                             </Border>
                             <StackPanel Margin="9,0,8,0" VerticalAlignment="Center">
-                                <TextBlock Text="One-Click Cleanup" FontSize="12.5" FontWeight="Bold" />
-                                <TextBlock Text="Scan, review and clean supported junk"
+                                <TextBlock Text="{loc:T Ui_cf083bdb08}" FontSize="12.5" FontWeight="Bold" />
+                                <TextBlock Text="{loc:T Ui_fe499b9a04}"
                                            FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
                                            TextWrapping="Wrap" />
                             </StackPanel>
@@ -407,17 +407,17 @@
                                 Style="{StaticResource PrimaryButton}" Height="28"
                                 VerticalAlignment="Center"
                                 Command="{Binding CleanEverythingCommand}"
-                                ToolTip="Open the Cleanup Center to scan and review every supported category">
+                                ToolTip="{loc:T Ui_a6349dd1e5}">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Scan" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="Scan &amp; review" VerticalAlignment="Center" />
+                                <TextBlock Text="{loc:T Ui_a43f83a00f}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </Grid>
 
                     <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
                         <Button Style="{StaticResource PillButton}" Command="{Binding OpenMemoryCommand}"
-                                ToolTip="Open the Memory page">
+                                ToolTip="{loc:T Ui_9961cde4aa}">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Memory" Size="14" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="{Binding MemoryChipText}" FontSize="10" FontWeight="SemiBold"
@@ -426,10 +426,10 @@
                         </Button>
                         <Button Style="{StaticResource PillButton}" Margin="6,0,0,0"
                                 Command="{Binding OpenStorageCommand}"
-                                ToolTip="Open the Storage page">
+                                ToolTip="{loc:T Ui_fa76f7ddf3}">
                             <TextBlock Text="{Binding StorageChipText}" FontSize="10" FontWeight="SemiBold" />
                         </Button>
-                        <TextBlock Text="Nothing is removed without review."
+                        <TextBlock Text="{loc:T Ui_efff82c8eb}"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
                                    VerticalAlignment="Center" Margin="10,0,0,0"
                                    TextTrimming="CharacterEllipsis" />
@@ -457,8 +457,8 @@
                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <StackPanel Margin="9,0,6,0" VerticalAlignment="Center">
-                            <TextBlock Text="Circle to Act" FontSize="12" FontWeight="Bold" />
-                            <TextBlock Text="Drag a region to read its text"
+                            <TextBlock Text="{loc:T Ui_a190164008}" FontSize="12" FontWeight="Bold" />
+                            <TextBlock Text="{loc:T Ui_fe371062ec}"
                                        FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
                                        TextWrapping="Wrap" />
                             <TextBlock Text="{Binding CircleToActShortcut}" FontSize="9"
@@ -472,7 +472,7 @@
                                 ToolTip="{Binding StatusMessage}">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="CircleToAct" Size="14" Margin="{StaticResource Thickness.1}" />
-                                <TextBlock Text="Capture" VerticalAlignment="Center" />
+                                <TextBlock Text="{loc:T Ui_772a4bcb65}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                 </Grid>

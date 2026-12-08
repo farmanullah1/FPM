@@ -1,8 +1,8 @@
-<UserControl x:Class="PCManager.Views.RestoreView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.RestoreView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             AutomationProperties.Name="Restore">
+             AutomationProperties.Name="{loc:T Ui_3cbe6d6b9a}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -13,17 +13,17 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Restore &amp; Undo"
                                     IconKey="Restore"
-                                    Title="Restore"
+                                    Title="{loc:T Ui_3cbe6d6b9a}"
                                     Subtitle="Default settings, undo and recovery"
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}" />
             <WrapPanel Margin="{StaticResource Thickness.1}">
-                <Button Content="Default settings" Style="{StaticResource PillButton}"
+                <Button Content="{loc:T Ui_57afbebd04}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="defaults"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Default settings tab" />
-                <Button Content="Undo &amp; recovery" Style="{StaticResource PillButton}"
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_5ce8f9f040}" />
+                <Button Content="{loc:T Ui_7d81caf95b}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="timeline"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="Undo and recovery tab" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:T Ui_ed9d732845}" />
             </WrapPanel>
         </StackPanel>
 
@@ -33,14 +33,14 @@
                 <StackPanel Visibility="{Binding IsDefaultsTab, Converter={StaticResource BoolToVisibility}}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
-                            <TextBlock Text="These default settings were changed" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_5f171a9bc1}" FontSize="16" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding DefaultSettingsRecommendationText}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding DefaultSettingsSummary}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding DefaultSettingsChangedText}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                            <TextBlock Text="Manual reset" Style="{StaticResource SectionTitle}"
+                            <TextBlock Text="{loc:T Ui_d27d97626c}" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Section.HeaderMargin}" />
                             <ItemsControl ItemsSource="{Binding DefaultSettings}">
                                 <ItemsControl.ItemTemplate>
@@ -58,12 +58,12 @@
                                                     <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}"
                                                                TextWrapping="Wrap" />
                                                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                                                        <Run Text="Current: " /><Run Text="{Binding CurrentValue}" />
+                                                        <Run Text="{loc:T Ui_19889c9071}" /><Run Text="{Binding CurrentValue}" />
                                                     </TextBlock>
                                                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
-                                                        <Run Text="Baseline: " /><Run Text="{Binding BaselineValue}" />
+                                                        <Run Text="{loc:T Ui_aaf2635d28}" /><Run Text="{Binding BaselineValue}" />
                                                     </TextBlock>
-                                                    <TextBlock Text="Changed since the accepted baseline"
+                                                    <TextBlock Text="{loc:T Ui_e448b804ec}"
                                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                                                Visibility="{Binding IsChanged, Converter={StaticResource BoolToVisibility}}" />
                                                     <TextBlock Text="{Binding AvailabilityReason}"
@@ -75,12 +75,12 @@
                                                         Command="{Binding DataContext.RestoreSettingCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding ActionText}" />
-                                                <Button Grid.Column="2" Content="Keep current"
+                                                <Button Grid.Column="2" Content="{loc:T Ui_7869061b72}"
                                                         Style="{StaticResource SecondaryButton}"
                                                         IsEnabled="{Binding IsAvailable}"
                                                         Command="{Binding DataContext.KeepSettingCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}" Margin="{StaticResource Thickness.1}"
-                                                        AutomationProperties.Name="Keep the current value as the baseline" />
+                                                        AutomationProperties.Name="{loc:T Ui_e6a2b844d8}" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -92,11 +92,11 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}"
                             Margin="{StaticResource Thickness.2}">
                         <StackPanel>
-                            <TextBlock Text="Restore points" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="{loc:T Ui_c350e99f09}" FontSize="16" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding LastRestorePointText}" Style="{StaticResource CaptionText}" />
                             <TextBlock Text="{Binding RestorePointStatus}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
-                            <TextBlock Text="System Protection is off. Turn it on in System Protection settings before relying on restore points."
+                            <TextBlock Text="{loc:T Ui_485d910d62}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        Visibility="{Binding IsSystemProtectionOff, Converter={StaticResource BoolToVisibility}}" />
                             <ItemsControl ItemsSource="{Binding RestorePoints}" Margin="{StaticResource Thickness.1}">
@@ -108,18 +108,18 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                             <WrapPanel Margin="{StaticResource Thickness.1}">
-                                <Button Content="Create restore point now" Style="{StaticResource PrimaryButton}"
+                                <Button Content="{loc:T Ui_ffea12edc0}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding CreateRestorePointCommand}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="Create a System Restore point" />
-                                <Button Content="Open System Protection" Style="{StaticResource SecondaryButton}"
+                                        AutomationProperties.Name="{loc:T Ui_f0d83867b5}" />
+                                <Button Content="{loc:T Ui_402471fa1b}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding OpenSystemProtectionCommand}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="Open System Protection" />
-                                <Button Content="Open System Restore" Style="{StaticResource SecondaryButton}"
+                                        AutomationProperties.Name="{loc:T Ui_402471fa1b}" />
+                                <Button Content="{loc:T Ui_9094b27c8c}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding OpenSystemRestoreCommand}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="Open System Restore" />
+                                        AutomationProperties.Name="{loc:T Ui_9094b27c8c}" />
                             </WrapPanel>
                         </StackPanel>
                     </Border>
@@ -129,11 +129,11 @@
                     <WrapPanel>
                     <ComboBox ItemsSource="{Binding TimelineFilters}"
                               SelectedItem="{Binding TimelineFilter, Mode=TwoWay}"
-                              MinWidth="140" AutomationProperties.Name="Restore timeline filter"
+                              MinWidth="140" AutomationProperties.Name="{loc:T Ui_4bb948380d}"
                               Margin="{StaticResource Thickness.1}" />
                     <ComboBox ItemsSource="{Binding TimelineDateFilters}"
                               SelectedItem="{Binding TimelineDateFilter, Mode=TwoWay}"
-                              MinWidth="140" AutomationProperties.Name="Restore timeline date filter"
+                              MinWidth="140" AutomationProperties.Name="{loc:T Ui_a2dff9effe}"
                               Margin="{StaticResource Thickness.1}" />
                     </WrapPanel>
                     <ItemsControl ItemsSource="{Binding VisibleTimeline}">

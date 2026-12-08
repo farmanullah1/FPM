@@ -1,9 +1,9 @@
-<views:FpmWindow x:Class="PCManager.Views.IconGalleryWindow"
+﻿<views:FpmWindow xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.IconGalleryWindow"
         xmlns:views="clr-namespace:PCManager.Views"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:PCManager.Controls"
-        Title="FPM - Icons"
+        Title="{loc:T Ui_82fbbccdeb}"
         Width="1120" Height="820"
         MinWidth="520" MinHeight="420"
         WindowStartupLocation="CenterScreen"
@@ -22,15 +22,15 @@
                 BorderBrush="{DynamicResource App.Border}"
                 BorderThickness="0,0,0,1">
             <StackPanel Margin="{StaticResource Thickness.4}">
-                <TextBlock Text="Icon3D inventory" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_bf812fdfb5}" FontSize="20" FontWeight="SemiBold" />
                 <TextBlock x:Name="Summary"
                            Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap"
                            Margin="{StaticResource Thickness.2}" />
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                    <Button Content="Light" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{loc:T Ui_a36ef8aba2}" Style="{StaticResource SecondaryButton}"
                             Click="Light_Click" Margin="{StaticResource Thickness.2}" />
-                    <Button Content="Dark" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{loc:T Ui_ae1ef01432}" Style="{StaticResource SecondaryButton}"
                             Click="Dark_Click" Margin="{StaticResource Thickness.2}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
@@ -39,7 +39,7 @@
                     <controls:Icon3D Key="Boost" Size="40" Tint="Success" Animated="True" Margin="{StaticResource Thickness.2}" />
                     <controls:Icon3D Key="Boost" Size="40" Tint="Warning" Animated="True" Margin="{StaticResource Thickness.2}" />
                     <controls:Icon3D Key="Boost" Size="40" Tint="Critical" Animated="True" Margin="{StaticResource Thickness.2}" />
-                    <TextBlock Text="Gold · Neutral · Success · Warning · Critical"
+                    <TextBlock Text="{loc:T Ui_900e0d602b}"
                                Style="{StaticResource CaptionText}"
                                VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.2}" />

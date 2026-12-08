@@ -1,14 +1,14 @@
-<UserControl x:Class="PCManager.Views.AboutView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.AboutView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
             <StackPanel>
-                <Button Content="← Back to settings" Style="{StaticResource PillButton}"
+                <Button Content="{loc:T Ui_d0fcd2732a}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Card.Margin}"
                         Command="{Binding CloseAboutCommand}"
-                        AutomationProperties.Name="Back to settings" />
+                        AutomationProperties.Name="{loc:T Ui_4d913a666a}" />
 
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.6}">
                     <StackPanel>
@@ -23,12 +23,12 @@
 
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                    Margin="{StaticResource Thickness.3}"
-                                   Text="FPM is a local-first Windows PC manager: Boost, Health check, review-first cleanup, storage and memory insight, an optional desktop toolbar, Troubleshoot, and opt-in Windows and Android debloat. It is independent of Microsoft PC Manager and never edits its files, registry entries or startup task." />
+                                   Text="{loc:T Ui_bbfedee28e}" />
 
                         <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
                                 Padding="{StaticResource Thickness.3}">
                             <StackPanel>
-                                <TextBlock Text="Build identity" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_ef0389dbea}" FontWeight="SemiBold" />
                                 <Grid Margin="{StaticResource Thickness.1}">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
@@ -42,73 +42,73 @@
                                         <ColumnDefinition Width="110" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="Version" Style="{StaticResource CaptionText}" />
+                                    <TextBlock Text="{loc:T Ui_2da600bf94}" Style="{StaticResource CaptionText}" />
                                     <TextBlock Grid.Column="1" Text="{Binding AboutVersionText}" Style="{StaticResource CaptionText}" />
-                                    <TextBlock Grid.Row="1" Text="Commit" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="1" Text="{loc:T Ui_1a1873ab51}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding AboutCommitFullText}"
                                                Style="{StaticResource CaptionText}" FontFamily="Consolas"
                                                TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
-                                    <TextBlock Grid.Row="2" Text="Runtime" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="2" Text="{loc:T Ui_c4740e4ca2}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AboutRuntimeText}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
-                                    <TextBlock Grid.Row="3" Text="Licence" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="3" Text="{loc:T Ui_fef8e889dc}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding AboutLicenceText}"
                                                Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
-                                    <TextBlock Grid.Row="4" Text="Build date" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="4" Text="{loc:T Ui_de49c0acdc}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding AboutBuildDateText}"
                                                Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
-                                    <TextBlock Grid.Row="5" Text="Channel" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="5" Text="{loc:T Ui_879f0b1bef}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding AboutChannelText}"
                                                Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                 </Grid>
                             </StackPanel>
                         </Border>
 
-                        <TextBlock Text="Project and notices" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_339187a09e}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <TextBlock Text="{Binding AboutRepositoryText}" Style="{StaticResource CaptionText}" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="Win11Debloat is MIT-licensed. Universal Android Debloater is GPL-3.0. The built-in notices list every third-party component and its licence; no Microsoft art, icons or marketing text is included." />
+                                   Text="{loc:T Ui_e9a51d4a8b}" />
                         <WrapPanel Margin="{StaticResource Thickness.2}">
-                            <Button Content="Open project page" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{loc:T Ui_82f46e4f11}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenRepositoryCommand}"
-                                    AutomationProperties.Name="Open project page" />
-                            <Button Content="Licence" Style="{StaticResource SecondaryButton}"
+                                    AutomationProperties.Name="{loc:T Ui_82f46e4f11}" />
+                            <Button Content="{loc:T Ui_fef8e889dc}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenLicenceCommand}"
-                                    AutomationProperties.Name="Open licence" />
-                            <Button Content="Third-party notices" Style="{StaticResource SecondaryButton}"
+                                    AutomationProperties.Name="{loc:T Ui_2f604c4ea2}" />
+                            <Button Content="{loc:T Ui_a436c20f88}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenThirdPartyNoticesCommand}"
-                                    AutomationProperties.Name="Open third-party notices" />
-                            <Button Content="Releases" Style="{StaticResource SecondaryButton}"
+                                    AutomationProperties.Name="{loc:T Ui_8478bc6ebf}" />
+                            <Button Content="{loc:T Ui_8fa41d59c2}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenReleasesCommand}"
-                                    AutomationProperties.Name="Open releases" />
-                            <Button Content="Report an issue" Style="{StaticResource SecondaryButton}"
+                                    AutomationProperties.Name="{loc:T Ui_afdf6661e8}" />
+                            <Button Content="{loc:T Ui_bd7b4f006d}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.1}"
                                     Command="{Binding OpenIssuesCommand}"
-                                    AutomationProperties.Name="Report an issue" />
+                                    AutomationProperties.Name="{loc:T Ui_bd7b4f006d}" />
                         </WrapPanel>
 
-                        <TextBlock Text="Local data" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_08a33285b8}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <TextBlock Text="{Binding DataFolderPath}" Style="{StaticResource CaptionText}"
                                    FontFamily="Consolas" TextWrapping="Wrap" />
                         <TextBlock Text="{Binding LogFilePath}" Style="{StaticResource CaptionText}"
                                    FontFamily="Consolas" TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                            <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenDataFolderCommand}" />
-                            <Button Content="Open logs" Style="{StaticResource SecondaryButton}"
+                            <Button Content="{loc:T Ui_e1fc538f86}" Style="{StaticResource SecondaryButton}"
                                     Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                   Text="FPM has no telemetry. Settings, logs and history stay in the folders above. Nothing is uploaded unless you choose to share a report yourself." />
+                                   Text="{loc:T Ui_62cf78f494}" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                    Margin="{StaticResource Thickness.Top.2}"
-                                   Text="Not affiliated with Microsoft or Google. Use at your own risk. Update checks are user-started: FPM opens the Releases page and never polls in the background." />
+                                   Text="{loc:T Ui_5928626f5d}" />
                     </StackPanel>
                 </Border>
             </StackPanel>

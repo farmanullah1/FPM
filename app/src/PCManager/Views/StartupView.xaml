@@ -1,9 +1,9 @@
-<UserControl x:Class="PCManager.Views.StartupView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.StartupView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views"
-             AutomationProperties.Name="Startup">
+             AutomationProperties.Name="{loc:T Ui_79ce33706c}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -16,7 +16,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Apps › Startup"
                                     IconKey="StartupApps"
-                                    Title="Startup"
+                                    Title="{loc:T Ui_79ce33706c}"
                                     Subtitle="{Binding HeaderText}"
                                     PrimaryText="Refresh"
                                     PrimaryCommand="{Binding RefreshCommand}"
@@ -26,23 +26,23 @@
                 <ComboBox ItemsSource="{Binding Filters}"
                           SelectedItem="{Binding Filter, Mode=TwoWay}"
                           MinWidth="120"
-                          AutomationProperties.Name="Filter startup apps"
+                          AutomationProperties.Name="{loc:T Ui_4d003b74ef}"
                           Margin="{StaticResource Thickness.1}" />
-                <Button Content="Set New baseline"
+                <Button Content="{loc:T Ui_0413bfe17d}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding SetBaselineCommand}"
-                        AutomationProperties.Name="Set startup New baseline"
+                        AutomationProperties.Name="{loc:T Ui_0de9210e6f}"
                         Margin="{StaticResource Thickness.1}" />
-                <Button Content="Open Windows startup settings"
+                <Button Content="{loc:T Ui_18940a45d4}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding OpenSettingsCommand}"
-                        AutomationProperties.Name="Open Windows startup settings"
+                        AutomationProperties.Name="{loc:T Ui_18940a45d4}"
                         Margin="{StaticResource Thickness.1}" />
             </WrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="Startup status" />
+                       AutomationProperties.Name="{loc:T Ui_5c94d1099b}" />
 
             <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
                     Margin="{StaticResource Thickness.1}"
@@ -53,8 +53,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                    <Button Grid.Column="1" Content="Undo" Style="{StaticResource PillButton}"
-                            Command="{Binding UndoCommand}" AutomationProperties.Name="Undo startup change"
+                    <Button Grid.Column="1" Content="{loc:T Ui_39fc721248}" Style="{StaticResource PillButton}"
+                            Command="{Binding UndoCommand}" AutomationProperties.Name="{loc:T Ui_e6a56ff7f4}"
                             Margin="{StaticResource Thickness.1}" />
                 </Grid>
             </Border>

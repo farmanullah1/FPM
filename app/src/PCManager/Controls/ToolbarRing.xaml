@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Controls.ToolbarRing"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Controls.ToolbarRing"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
@@ -6,7 +6,7 @@
              Width="44" Height="44">
     <Button Command="{Binding PrimaryBoostCommand}"
             ToolTip="{Binding ToolbarTooltip}"
-            AutomationProperties.Name="Boost from memory ring"
+            AutomationProperties.Name="{loc:T Ui_1278f528d8}"
             Cursor="Hand"
             FocusVisualStyle="{StaticResource GoldFocusVisual}">
         <Button.Template>

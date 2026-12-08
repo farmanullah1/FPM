@@ -3,6 +3,8 @@ param(
     [string]$OutFile = "",
     [switch]$NoLaunch,
     [string]$ExePath = "",
+    [string]$WindowTitle = "FPM DEV",
+    [string[]]$ExtraArgs = @(),
     [int]$TimeoutSeconds = 60
 )
 
@@ -33,7 +35,7 @@ function Resolve-DevExe {
 }
 
 function Find-DevWindow {
-    param([int]$ProcessId, [int]$TimeoutSeconds)
+    param([int]$ProcessId, [int]$TimeoutSeconds, [string]$Title)
     $root = [System.Windows.Automation.AutomationElement]::RootElement
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
     while ((Get-Date) -lt $deadline) {
@@ -41,7 +43,7 @@ function Find-DevWindow {
             [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $ProcessId)
         $windows = $root.FindAll([System.Windows.Automation.TreeScope]::Children, $condition)
         foreach ($window in $windows) {
-            if ($window.Current.Name -eq "FPM DEV") { return $window }
+            if ($window.Current.Name -eq $Title) { return $window }
         }
         Start-Sleep -Milliseconds 400
     }
@@ -81,14 +83,14 @@ try {
         throw "No FPM DEV window is running and -NoLaunch was given."
     } else {
         $exe = Resolve-DevExe $ExePath
-        $proc = Start-Process -FilePath $exe -ArgumentList "--dev", "--no-splash" -PassThru
+        $proc = Start-Process -FilePath $exe -ArgumentList (@("--dev", "--no-splash") + $ExtraArgs) -PassThru
         $startedHere = $true
         Write-Host "Started dev instance (pid $($proc.Id)) from $exe."
     }
 
-    $window = Find-DevWindow -ProcessId $proc.Id -TimeoutSeconds $TimeoutSeconds
+    $window = Find-DevWindow -ProcessId $proc.Id -TimeoutSeconds $TimeoutSeconds -Title $WindowTitle
     if (-not $window) {
-        throw "The dev window titled 'FPM DEV' did not appear within $TimeoutSeconds s."
+        throw "The dev window titled '$WindowTitle' did not appear within $TimeoutSeconds s."
     }
 
     if ($View) {

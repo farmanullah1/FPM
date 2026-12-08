@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.StorageMapView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.StorageMapView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
@@ -13,34 +13,34 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Treemap" Size="22" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Storage map" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:T Ui_ec0f73929b}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button Grid.Column="1"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding ScanCommand}"
-                        ToolTip="Measure the largest folders under the current path"
-                        AutomationProperties.Name="Measure folder sizes">
+                        ToolTip="{loc:T Ui_7e730657ae}"
+                        AutomationProperties.Name="{loc:T Ui_2c21b990d5}">
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Scan folders" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:T Ui_8d4df88baf}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </Grid>
 
             <TextBlock Style="{StaticResource CaptionText}"
                        Margin="{StaticResource Thickness.1}"
-                       Text="Top folders by measured size. Read-only: nothing here deletes, moves or opens file contents." />
+                       Text="{loc:T Ui_83a30f0fa7}" />
 
             <Grid Margin="{StaticResource Thickness.1}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button Content="Up"
+                <Button Content="{loc:T Ui_2038bdec92}"
                         Style="{StaticResource PillButton}"
                         Command="{Binding GoUpCommand}"
                         ToolTip="{Binding ParentPath}"
-                        AutomationProperties.Name="Go to the parent folder" />
+                        AutomationProperties.Name="{loc:T Ui_443404d2d8}" />
                 <TextBlock Grid.Column="1"
                            Text="{Binding CurrentPath}"
                            Margin="{StaticResource Thickness.2}"
@@ -50,8 +50,8 @@
             </Grid>
 
             <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                     ToolTip="Filter the measured folders by name"
-                     AutomationProperties.Name="Filter storage map folders" />
+                     ToolTip="{loc:T Ui_bcd79421ec}"
+                     AutomationProperties.Name="{loc:T Ui_9af7431fee}" />
 
             <TextBlock Text="{Binding SummaryText}"
                        Style="{StaticResource CaptionText}"
@@ -80,7 +80,7 @@
                                         <Run Text="{Binding Category, Mode=OneWay}" />
                                         <Run Text="·" />
                                         <Run Text="{Binding PercentOfDrive, Mode=OneWay}" />
-                                        <Run Text="% of drive" />
+                                        <Run Text="{loc:T Ui_274ebe1bd3}" />
                                     </TextBlock>
                                 </StackPanel>
 
@@ -91,18 +91,18 @@
                                     <TextBlock Text="{Binding FormattedSize}"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center" />
-                                    <Button Content="Drill in"
+                                    <Button Content="{loc:T Ui_ee529eddf4}"
                                             Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.DrillDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="Drill into this folder" />
-                                    <Button Content="Explorer"
+                                            AutomationProperties.Name="{loc:T Ui_69ba3efe04}" />
+                                    <Button Content="{loc:T Ui_8b3ee45765}"
                                             Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="Open this folder in Explorer" />
+                                            AutomationProperties.Name="{loc:T Ui_b2b37913d8}" />
                                 </StackPanel>
                             </Grid>
                         </Border>

@@ -22,6 +22,7 @@ public sealed class ThemeService : IThemeService
 
     private static readonly Uri LightTheme = new("Styles/Themes/Light.xaml", UriKind.Relative);
     private static readonly Uri DarkTheme = new("Styles/Themes/Dark.xaml", UriKind.Relative);
+    private static readonly Uri HighContrastTheme = new("Styles/Themes/HighContrast.xaml", UriKind.Relative);
 
     private static bool _watchingSystem;
 
@@ -31,6 +32,9 @@ public sealed class ThemeService : IThemeService
     /// </summary>
     public static ThemeOption? Override { get; set; }
 
+    /// <summary>V8-21b dev capture: force the high-contrast palette without changing Windows.</summary>
+    public static bool HighContrastOverride { get; set; }
+
     public ThemeOption Current { get; private set; } = ThemeOption.System;
 
     public void Apply(ThemeOption option)
@@ -38,9 +42,15 @@ public sealed class ThemeService : IThemeService
         option = Override ?? option;
         Current = option;
 
-        bool dark = ThemeResolution.IsDark(option, IsSystemDark());
+        bool highContrast = HighContrastOverride || SystemParameters.HighContrast;
+        bool dark = highContrast
+            ? false
+            : ThemeResolution.IsDark(option, IsSystemDark());
 
-        var dictionary = new ResourceDictionary { Source = dark ? DarkTheme : LightTheme };
+        var dictionary = new ResourceDictionary
+        {
+            Source = highContrast ? HighContrastTheme : dark ? DarkTheme : LightTheme,
+        };
         var merged = Application.Current.Resources.MergedDictionaries;
 
         if (merged.Count == 0)
@@ -56,7 +66,7 @@ public sealed class ThemeService : IThemeService
         Icon3D.NotifyThemeChanged();
 
         // Windows drawing the frame (rounded corners, dark system menu) must follow the app theme.
-        ThemeApplied?.Invoke(dark);
+        ThemeApplied?.Invoke(dark && !highContrast);
     }
 
     /// <summary>
@@ -66,7 +76,8 @@ public sealed class ThemeService : IThemeService
     /// </summary>
     public void RefreshFromSystem()
     {
-        if (!ThemeResolution.FollowsSystem(Current, Override))
+        if (!SystemParameters.HighContrast &&
+            !ThemeResolution.FollowsSystem(Current, Override))
         {
             return;
         }

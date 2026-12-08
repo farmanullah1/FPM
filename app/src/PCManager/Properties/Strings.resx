@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -12,4 +12,1037 @@
   <data name="Toolbox" xml:space="preserve"><value>Toolbox</value></data>
   <data name="Debloat" xml:space="preserve"><value>Debloat</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Ui_003fb8148f" xml:space="preserve"><value>Debloat tweaks</value></data>
+  <data name="Ui_012c947700" xml:space="preserve"><value>Restore Android package snapshot</value></data>
+  <data name="Ui_014bcd654c" xml:space="preserve"><value>Links</value></data>
+  <data name="Ui_01ce760773" xml:space="preserve"><value>Health score</value></data>
+  <data name="Ui_0207db328c" xml:space="preserve"><value>Quarantine limits, protected paths and recovery.</value></data>
+  <data name="Ui_0253605c7c" xml:space="preserve"><value>100 MB ›</value></data>
+  <data name="Ui_0278ee61fe" xml:space="preserve"><value>Search debloat apps</value></data>
+  <data name="Ui_02c0e4a1da" xml:space="preserve"><value>Used</value></data>
+  <data name="Ui_03d61fe9fb" xml:space="preserve"><value>Create restore point first</value></data>
+  <data name="Ui_0413bfe17d" xml:space="preserve"><value>Set New baseline</value></data>
+  <data name="Ui_0421ee8b31" xml:space="preserve"><value>Open One-Click Cleanup</value></data>
+  <data name="Ui_042c862e44" xml:space="preserve"><value>Try again</value></data>
+  <data name="Ui_042dc4512f" xml:space="preserve"><value>i</value></data>
+  <data name="Ui_04399c2af4" xml:space="preserve"><value>Cleaned text</value></data>
+  <data name="Ui_04776eb882" xml:space="preserve"><value>Export Android selection JSON</value></data>
+  <data name="Ui_04c12bb554" xml:space="preserve"><value>First-run onboarding</value></data>
+  <data name="Ui_04cb7be502" xml:space="preserve"><value>Search every setting — Smart Boost, quiet hours, quarantine, commit…</value></data>
+  <data name="Ui_05531bcddd" xml:space="preserve"><value>Choose a measured fixed drive</value></data>
+  <data name="Ui_0597bfa32d" xml:space="preserve"><value>Large files scan path</value></data>
+  <data name="Ui_05e17ccaa6" xml:space="preserve"><value>· Private:</value></data>
+  <data name="Ui_05e6a4d695" xml:space="preserve"><value>Main window follows virtual desktops</value></data>
+  <data name="Ui_0618ae038a" xml:space="preserve"><value>Show section labels</value></data>
+  <data name="Ui_06a76cc6ee" xml:space="preserve"><value>Copy text</value></data>
+  <data name="Ui_06d54ab7cb" xml:space="preserve"><value>Profiles (they only tick rows; approval is still required)</value></data>
+  <data name="Ui_06de585133" xml:space="preserve"><value>Android package list filter</value></data>
+  <data name="Ui_06e644aa93" xml:space="preserve"><value>Back up registry</value></data>
+  <data name="Ui_06e688b3da" xml:space="preserve"><value>Pop out</value></data>
+  <data name="Ui_07ca2a87be" xml:space="preserve"><value>Report undo status</value></data>
+  <data name="Ui_0851078464" xml:space="preserve"><value>Open About page</value></data>
+  <data name="Ui_08564c0abc" xml:space="preserve"><value>Leftover review</value></data>
+  <data name="Ui_087ad01fdb" xml:space="preserve"><value>Disk troubleshoot fixes</value></data>
+  <data name="Ui_08a33285b8" xml:space="preserve"><value>Local data</value></data>
+  <data name="Ui_08ce3f8682" xml:space="preserve"><value>Unavailable metrics</value></data>
+  <data name="Ui_092f99ea11" xml:space="preserve"><value>Minutes</value></data>
+  <data name="Ui_09ad9df4a1" xml:space="preserve"><value>3 days</value></data>
+  <data name="Ui_0a8dd6adce" xml:space="preserve"><value>7 days</value></data>
+  <data name="Ui_0a9062a9cb" xml:space="preserve"><value>Temperature</value></data>
+  <data name="Ui_0ab8318aca" xml:space="preserve"><value>!</value></data>
+  <data name="Ui_0b0fd665bb" xml:space="preserve"><value>Shows the Debloat nav item between Apps and AI Tools, the Apps hub row and the palette entries. Journals and history stay readable in Restore when off.</value></data>
+  <data name="Ui_0b1e95cfd9" xml:space="preserve"><value>from</value></data>
+  <data name="Ui_0b24ded0a6" xml:space="preserve"><value>It applies typed registry, service and optional-feature tweaks from the embedded Win11Debloat catalog. Medium and High risk tweaks can change Windows behavior and some need a restart. FPM previews every change, asks once before applying, journals the exact previous values, offers a System Restore point, and can undo the run. App removal is not enabled in this build.</value></data>
+  <data name="Ui_0bbb45b307" xml:space="preserve"><value>Private committed bytes</value></data>
+  <data name="Ui_0be720759f" xml:space="preserve"><value>Revoke</value></data>
+  <data name="Ui_0c9b4ad3eb" xml:space="preserve"><value>Open reports folder</value></data>
+  <data name="Ui_0cc7d55227" xml:space="preserve"><value>Cancel Windows Defender quick scan</value></data>
+  <data name="Ui_0cc8d55dfb" xml:space="preserve"><value>What launches with Windows, and what can wait.</value></data>
+  <data name="Ui_0cec44a278" xml:space="preserve"><value>Review installed apps, uninstall, then inspect leftovers.</value></data>
+  <data name="Ui_0d0b91a6d5" xml:space="preserve"><value>Select all visible Android packages</value></data>
+  <data name="Ui_0d128746ef" xml:space="preserve"><value>Open Disk analysis</value></data>
+  <data name="Ui_0d37ddee7f" xml:space="preserve"><value>End these apps if needed</value></data>
+  <data name="Ui_0d476664da" xml:space="preserve"><value>Processes running without a window. Ending one closes its background work; save anything it is doing first.</value></data>
+  <data name="Ui_0dda4e7fc0" xml:space="preserve"><value>Link Speed:</value></data>
+  <data name="Ui_0de9210e6f" xml:space="preserve"><value>Set startup New baseline</value></data>
+  <data name="Ui_0e29be9058" xml:space="preserve"><value>Show the toolbar on the desktop</value></data>
+  <data name="Ui_0e4aaf5695" xml:space="preserve"><value>Skip onboarding</value></data>
+  <data name="Ui_0f8cc4f34d" xml:space="preserve"><value>Protection</value></data>
+  <data name="Ui_100148a284" xml:space="preserve"><value>Export FPM JSON</value></data>
+  <data name="Ui_1062f61311" xml:space="preserve"><value>Diagnose network, system files, services and FPM with preview and confirm.</value></data>
+  <data name="Ui_10970a419e" xml:space="preserve"><value>Preview only. FPM does not create or edit a Windows task from this card; a scheduled run is always scan-only and never approves cleanup.</value></data>
+  <data name="Ui_11461ceb4a" xml:space="preserve"><value>Android device</value></data>
+  <data name="Ui_11c1cbf354" xml:space="preserve"><value>Cleanup</value></data>
+  <data name="Ui_11d0328066" xml:space="preserve"><value>Select Safe</value></data>
+  <data name="Ui_11d6d4e6fd" xml:space="preserve"><value>Feedback description</value></data>
+  <data name="Ui_11da295f53" xml:space="preserve"><value>Enable Windows Sandbox with administrator permission</value></data>
+  <data name="Ui_1214946f7d" xml:space="preserve"><value>File path</value></data>
+  <data name="Ui_12748281e0" xml:space="preserve"><value>Units</value></data>
+  <data name="Ui_1278f528d8" xml:space="preserve"><value>Boost from memory ring</value></data>
+  <data name="Ui_12b71c3e0f" xml:space="preserve"><value>Summary</value></data>
+  <data name="Ui_12f4c13a6a" xml:space="preserve"><value>Process</value></data>
+  <data name="Ui_131a90af8e" xml:space="preserve"><value>Live preview</value></data>
+  <data name="Ui_136fe7d8a4" xml:space="preserve"><value>Scan ›</value></data>
+  <data name="Ui_13b7bfcac4" xml:space="preserve"><value>Working…</value></data>
+  <data name="Ui_13bb6d161f" xml:space="preserve"><value>Refresh agent discovery</value></data>
+  <data name="Ui_15042455a3" xml:space="preserve"><value>Open Cleanup Center</value></data>
+  <data name="Ui_1518abf80b" xml:space="preserve"><value>Limits for the selected volume</value></data>
+  <data name="Ui_15214212a2" xml:space="preserve"><value>Flush DNS</value></data>
+  <data name="Ui_16213f85d7" xml:space="preserve"><value>App updates</value></data>
+  <data name="Ui_16a454a91d" xml:space="preserve"><value>Open a pre-filled GitHub issue</value></data>
+  <data name="Ui_170585f0e9" xml:space="preserve"><value>Uninstall Store app</value></data>
+  <data name="Ui_170621ac08" xml:space="preserve"><value>90 days</value></data>
+  <data name="Ui_17327b5332" xml:space="preserve"><value>Threads:</value></data>
+  <data name="Ui_176644dc07" xml:space="preserve"><value>Notifications settings section</value></data>
+  <data name="Ui_179578fe1b" xml:space="preserve"><value>Time:</value></data>
+  <data name="Ui_1835ac7a68" xml:space="preserve"><value>UPPER CASE</value></data>
+  <data name="Ui_1843d9e100" xml:space="preserve"><value>Calculate hashes</value></data>
+  <data name="Ui_1855c75e37" xml:space="preserve"><value>Maximize or restore</value></data>
+  <data name="Ui_1880d539fa" xml:space="preserve"><value>Clean Everything</value></data>
+  <data name="Ui_18940a45d4" xml:space="preserve"><value>Open Windows startup settings</value></data>
+  <data name="Ui_18a1b37ccc" xml:space="preserve"><value>Refresh profiles</value></data>
+  <data name="Ui_18c0bb09b3" xml:space="preserve"><value>Used space budget gigabytes</value></data>
+  <data name="Ui_1928f95c59" xml:space="preserve"><value>Android</value></data>
+  <data name="Ui_192d14263c" xml:space="preserve"><value>Paste SHA-256, SHA-1 or MD5</value></data>
+  <data name="Ui_1965ca22b0" xml:space="preserve"><value>Cancel recycle review</value></data>
+  <data name="Ui_197d62ed7d" xml:space="preserve"><value>Check drift</value></data>
+  <data name="Ui_19889c9071" xml:space="preserve"><value>Current:</value></data>
+  <data name="Ui_19f9c5c737" xml:space="preserve"><value>Turn on Windows debloat</value></data>
+  <data name="Ui_1a1873ab51" xml:space="preserve"><value>Commit</value></data>
+  <data name="Ui_1a346da6c1" xml:space="preserve"><value>Scan duplicate files</value></data>
+  <data name="Ui_1a64d74448" xml:space="preserve"><value>Selected only</value></data>
+  <data name="Ui_1a80321936" xml:space="preserve"><value>Virus &amp; threat protection</value></data>
+  <data name="Ui_1bb3da8cec" xml:space="preserve"><value>lower case</value></data>
+  <data name="Ui_1bd61a2e79" xml:space="preserve"><value>Text cleaner</value></data>
+  <data name="Ui_1c07569168" xml:space="preserve"><value>Pin on top</value></data>
+  <data name="Ui_1cc7fbd5b2" xml:space="preserve"><value>Scroll back to top</value></data>
+  <data name="Ui_1cd8ff15a6" xml:space="preserve"><value>All pages (Ctrl+K)</value></data>
+  <data name="Ui_1d0c8304ba" xml:space="preserve"><value>Color</value></data>
+  <data name="Ui_1d6884729f" xml:space="preserve"><value>Reset Notifications settings</value></data>
+  <data name="Ui_1da232b7f2" xml:space="preserve"><value>Opens AI Tools, where the Desktop toolbar editor previews the ring and metric lines and keeps the 1 ring + 3 lines limit.</value></data>
+  <data name="Ui_1e28fd0767" xml:space="preserve"><value>Health check result</value></data>
+  <data name="Ui_1e2f236a1f" xml:space="preserve"><value>Recycle Bin only — nothing is permanently deleted; at least one copy of every duplicate is always kept.</value></data>
+  <data name="Ui_1e7b7c62b7" xml:space="preserve"><value>Apply selected tweaks</value></data>
+  <data name="Ui_1ea0e78cd6" xml:space="preserve"><value>Choose and reorder the metrics and tools shown by the floating toolbar.</value></data>
+  <data name="Ui_1ed21207a7" xml:space="preserve"><value>AI Toolbox</value></data>
+  <data name="Ui_1f1fca4a67" xml:space="preserve"><value>Desktop toolbar settings section</value></data>
+  <data name="Ui_1f2f7d6694" xml:space="preserve"><value>Pause 1 hour</value></data>
+  <data name="Ui_1f33d7fbd8" xml:space="preserve"><value>Health:</value></data>
+  <data name="Ui_1fd20d849a" xml:space="preserve"><value>Selected files move to the local quarantine first, so Undo &amp; recovery can restore them. The confirm sheet still shows the exact plan.</value></data>
+  <data name="Ui_1fd2b5b554" xml:space="preserve"><value>More pages</value></data>
+  <data name="Ui_20239de79a" xml:space="preserve"><value>For example C:\Projects or D:\Source\vendor</value></data>
+  <data name="Ui_2038bdec92" xml:space="preserve"><value>Up</value></data>
+  <data name="Ui_20746d29e7" xml:space="preserve"><value>Pause / resume</value></data>
+  <data name="Ui_20a40c1d1d" xml:space="preserve"><value>Review package batch</value></data>
+  <data name="Ui_2113f95895" xml:space="preserve"><value>Dock top</value></data>
+  <data name="Ui_2126fc9dfa" xml:space="preserve"><value>Paths here are excluded from scans and refused by the safety guard. The hard deny-list still applies. Use the full path.</value></data>
+  <data name="Ui_215c2b0aa8" xml:space="preserve"><value>Open install folder</value></data>
+  <data name="Ui_216e09c24e" xml:space="preserve"><value>Apply selected</value></data>
+  <data name="Ui_21ab9ccc0f" xml:space="preserve"><value>PNG, JPG and BMP are supported. WebP appears only when Windows supplies a codec; this build reports it as unavailable.</value></data>
+  <data name="Ui_21c7c75351" xml:space="preserve"><value>Create a System Restore point first</value></data>
+  <data name="Ui_21d55c734b" xml:space="preserve"><value>Update selected apps</value></data>
+  <data name="Ui_21ead64b55" xml:space="preserve"><value>Feedback problem type</value></data>
+  <data name="Ui_223d44750f" xml:space="preserve"><value>Confirm and clean</value></data>
+  <data name="Ui_227edb6ac4" xml:space="preserve"><value>5 GB</value></data>
+  <data name="Ui_2286f75eca" xml:space="preserve"><value>The seven checks</value></data>
+  <data name="Ui_22cfaccd6f" xml:space="preserve"><value>Review and apply</value></data>
+  <data name="Ui_22e8dd860d" xml:space="preserve"><value>Expected hash</value></data>
+  <data name="Ui_231d6f4a86" xml:space="preserve"><value>Undo Center</value></data>
+  <data name="Ui_231f7de16e" xml:space="preserve"><value>Appearance settings section</value></data>
+  <data name="Ui_2321747291" xml:space="preserve"><value>Open Downloaded files</value></data>
+  <data name="Ui_23400cfeca" xml:space="preserve"><value>Copy result</value></data>
+  <data name="Ui_2378e8adda" xml:space="preserve"><value>Tools settings</value></data>
+  <data name="Ui_23b78acf88" xml:space="preserve"><value>Apply Android package batch</value></data>
+  <data name="Ui_23eb276aa2" xml:space="preserve"><value>Keep snapshots without a limit</value></data>
+  <data name="Ui_2451f6efcd" xml:space="preserve"><value>Search app catalog</value></data>
+  <data name="Ui_251e3b770d" xml:space="preserve"><value>Start or pause the focus timer</value></data>
+  <data name="Ui_2537f88ac2" xml:space="preserve"><value>Pair</value></data>
+  <data name="Ui_25a5aef562" xml:space="preserve"><value>Reduce motion</value></data>
+  <data name="Ui_25e87704ad" xml:space="preserve"><value>Before you turn on Windows debloat</value></data>
+  <data name="Ui_2636e28b97" xml:space="preserve"><value>Open Growth forecast</value></data>
+  <data name="Ui_26540b3611" xml:space="preserve"><value>Skip this time</value></data>
+  <data name="Ui_26563efc2a" xml:space="preserve"><value>Turn on</value></data>
+  <data name="Ui_266cf75baf" xml:space="preserve"><value>24-hour HH:mm, for example 22:00</value></data>
+  <data name="Ui_26c16e159b" xml:space="preserve"><value>Read-only list from winget upgrade. This page never updates anything on its own.</value></data>
+  <data name="Ui_26d9c28d78" xml:space="preserve"><value>Windows</value></data>
+  <data name="Ui_274ebe1bd3" xml:space="preserve"><value>% of drive</value></data>
+  <data name="Ui_274f92b504" xml:space="preserve"><value>Last cleanup result</value></data>
+  <data name="Ui_275a303f63" xml:space="preserve"><value>Android package batch result</value></data>
+  <data name="Ui_277f9251ab" xml:space="preserve"><value>Snapshots are FPM's own free-space readings, stored in the data folder. Alerts are text only — nothing is deleted or changed from this card.</value></data>
+  <data name="Ui_2800eac163" xml:space="preserve"><value>No quarantined files are waiting to be restored.</value></data>
+  <data name="Ui_28640f29e3" xml:space="preserve"><value>Refresh quiet mode status</value></data>
+  <data name="Ui_286c7d4197" xml:space="preserve"><value>Quiet hours start time</value></data>
+  <data name="Ui_2898f20e42" xml:space="preserve"><value>Undo this run</value></data>
+  <data name="Ui_28c544426d" xml:space="preserve"><value>Memory tab</value></data>
+  <data name="Ui_28cba55d2a" xml:space="preserve"><value>Scan</value></data>
+  <data name="Ui_296e591b7a" xml:space="preserve"><value>Remember my choice</value></data>
+  <data name="Ui_29b38a9c47" xml:space="preserve"><value>Cleanup defaults</value></data>
+  <data name="Ui_29ed7c899a" xml:space="preserve"><value>PC boost</value></data>
+  <data name="Ui_2ac98d1b58" xml:space="preserve"><value>Wireless ADB pairing port</value></data>
+  <data name="Ui_2b3f496830" xml:space="preserve"><value>Ctrl+K opens the command palette. Ctrl+, opens Settings. F5 refreshes the current page. Alt+Left and Alt+Right move through pages.</value></data>
+  <data name="Ui_2b69c9a8eb" xml:space="preserve"><value>Open the Windows notification page for per-app controls.</value></data>
+  <data name="Ui_2c21b990d5" xml:space="preserve"><value>Measure folder sizes</value></data>
+  <data name="Ui_2c924e3088" xml:space="preserve"><value>Note</value></data>
+  <data name="Ui_2c9c1f7914" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Ui_2cde17375a" xml:space="preserve"><value>Cleanup history</value></data>
+  <data name="Ui_2d199dc470" xml:space="preserve"><value>Feedback status</value></data>
+  <data name="Ui_2d3e3bfb96" xml:space="preserve"><value>Open Windows Features to enable Windows Sandbox</value></data>
+  <data name="Ui_2da600bf94" xml:space="preserve"><value>Version</value></data>
+  <data name="Ui_2df439b293" xml:space="preserve"><value>Always on top</value></data>
+  <data name="Ui_2df6933170" xml:space="preserve"><value>The helper requests the restore point; if Windows refuses, the report says so and the cleanup still follows the confirmed plan.</value></data>
+  <data name="Ui_2e0b45f2a4" xml:space="preserve"><value>Go</value></data>
+  <data name="Ui_2f27f3972b" xml:space="preserve"><value>Show thumbnails</value></data>
+  <data name="Ui_2f2df47ac6" xml:space="preserve"><value>Open Notepad</value></data>
+  <data name="Ui_2f3b5c55bc" xml:space="preserve"><value>Browse</value></data>
+  <data name="Ui_2f50fc3df7" xml:space="preserve"><value>Refresh boot time</value></data>
+  <data name="Ui_2f604c4ea2" xml:space="preserve"><value>Open licence</value></data>
+  <data name="Ui_2f63680e76" xml:space="preserve"><value>Manage startup apps in system settings</value></data>
+  <data name="Ui_2fada46fb6" xml:space="preserve"><value>DEV</value></data>
+  <data name="Ui_2fc0ee0668" xml:space="preserve"><value>Local-first utilities, quick browser fallbacks and the desktop toolbar. Nothing is uploaded.</value></data>
+  <data name="Ui_2fe8897f9e" xml:space="preserve"><value>Open Windows Features</value></data>
+  <data name="Ui_3017fb8df2" xml:space="preserve"><value>Move eligible files to quarantine instead of deleting them</value></data>
+  <data name="Ui_304efb9fab" xml:space="preserve"><value>Stop ignoring this app on future scans</value></data>
+  <data name="Ui_304f2cf611" xml:space="preserve"><value>Show desktop toolbar</value></data>
+  <data name="Ui_309c062106" xml:space="preserve"><value>File hash</value></data>
+  <data name="Ui_3142fab7f0" xml:space="preserve"><value>Debloat app filter</value></data>
+  <data name="Ui_3165cc8051" xml:space="preserve"><value>Version, running state, supported cache and startup state come from this PC. Nothing is started, stopped or removed here.</value></data>
+  <data name="Ui_31a878577e" xml:space="preserve"><value>Add path</value></data>
+  <data name="Ui_31af44341f" xml:space="preserve"><value>Enable Windows Sandbox</value></data>
+  <data name="Ui_3223885a27" xml:space="preserve"><value>Open the Deep cleanup window: scan, review, one confirm</value></data>
+  <data name="Ui_32923c2be2" xml:space="preserve"><value>Storage Sense</value></data>
+  <data name="Ui_33015e637f" xml:space="preserve"><value>1 GB</value></data>
+  <data name="Ui_332e94391a" xml:space="preserve"><value>Help sheet</value></data>
+  <data name="Ui_333a96f03c" xml:space="preserve"><value>Minimum free GB</value></data>
+  <data name="Ui_339187a09e" xml:space="preserve"><value>Project and notices</value></data>
+  <data name="Ui_339c6593f2" xml:space="preserve"><value>Copy SHA-256</value></data>
+  <data name="Ui_33a3b6b0d0" xml:space="preserve"><value>· Collections:</value></data>
+  <data name="Ui_3420c14fcd" xml:space="preserve"><value>Command palette results</value></data>
+  <data name="Ui_3456845542" xml:space="preserve"><value>Agents (Preview) is on in this build: the Agents page and its read-only discovery are always available.</value></data>
+  <data name="Ui_346e04f899" xml:space="preserve"><value>Exit FPM?</value></data>
+  <data name="Ui_34ba21340c" xml:space="preserve"><value>· Status:</value></data>
+  <data name="Ui_34d8b60fe2" xml:space="preserve"><value>Hide</value></data>
+  <data name="Ui_35409cf5ad" xml:space="preserve"><value>Volume for limits</value></data>
+  <data name="Ui_356a192b79" xml:space="preserve"><value>1</value></data>
+  <data name="Ui_35bf8ddb98" xml:space="preserve"><value>Selection is turned into an ordered, OS-gated plan. Unsupported or protected tweaks are refused before elevation.</value></data>
+  <data name="Ui_361c989f49" xml:space="preserve"><value>Hosts block (administrator)</value></data>
+  <data name="Ui_362320a8f7" xml:space="preserve"><value>Android device info</value></data>
+  <data name="Ui_36e01dea2b" xml:space="preserve"><value>Show Fahrenheit (°F)</value></data>
+  <data name="Ui_3746d99893" xml:space="preserve"><value>Don't ask again for safe temp files</value></data>
+  <data name="Ui_37bc2fe627" xml:space="preserve"><value>Trim memory automatically when usage crosses the threshold</value></data>
+  <data name="Ui_38077f64df" xml:space="preserve"><value>Lets Windows remove temporary files and empty the recycle bin automatically.</value></data>
+  <data name="Ui_38c1559345" xml:space="preserve"><value>Open Storage: Cleanup Center and duplicate files</value></data>
+  <data name="Ui_3944b5e5f8" xml:space="preserve"><value>Export the redacted agent footprint report</value></data>
+  <data name="Ui_397a25fdd7" xml:space="preserve"><value>System and security processes are protected and cannot be closed.</value></data>
+  <data name="Ui_39fc721248" xml:space="preserve"><value>Undo</value></data>
+  <data name="Ui_3a5bf341d0" xml:space="preserve"><value>Keep snapshots for ninety days</value></data>
+  <data name="Ui_3a859fa847" xml:space="preserve"><value>Reset to 75%</value></data>
+  <data name="Ui_3ad0e36982" xml:space="preserve"><value>Allow</value></data>
+  <data name="Ui_3aee952f0a" xml:space="preserve"><value>Measure first, approve a plan, then clean. Every size comes from a real scan.</value></data>
+  <data name="Ui_3af2279f9e" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="Ui_3b032cd67c" xml:space="preserve"><value>Skip next run</value></data>
+  <data name="Ui_3b752c25f8" xml:space="preserve"><value>Next tip</value></data>
+  <data name="Ui_3c4165e358" xml:space="preserve"><value>Android packages</value></data>
+  <data name="Ui_3c4b3ee19d" xml:space="preserve"><value>Apps status</value></data>
+  <data name="Ui_3c4b74a457" xml:space="preserve"><value>Search name, publisher or install path</value></data>
+  <data name="Ui_3cbe6d6b9a" xml:space="preserve"><value>Restore</value></data>
+  <data name="Ui_3cc7044952" xml:space="preserve"><value>Exit but keep the toolbar</value></data>
+  <data name="Ui_3d4ac5e1d0" xml:space="preserve"><value>Debloat</value></data>
+  <data name="Ui_3da474537a" xml:space="preserve"><value>Skip</value></data>
+  <data name="Ui_3da942ee53" xml:space="preserve"><value>Debloat drift result</value></data>
+  <data name="Ui_3df430bf5f" xml:space="preserve"><value>Close button keeps FPM in the tray</value></data>
+  <data name="Ui_3e3e6fccc7" xml:space="preserve"><value>Open file location</value></data>
+  <data name="Ui_3e40409a4c" xml:space="preserve"><value>Block domains</value></data>
+  <data name="Ui_3f15ce7953" xml:space="preserve"><value>Convert</value></data>
+  <data name="Ui_3f3153b9e1" xml:space="preserve"><value>Accept Android SDK license</value></data>
+  <data name="Ui_3f47cb62fe" xml:space="preserve"><value>Approval command</value></data>
+  <data name="Ui_3f66052a10" xml:space="preserve"><value>From</value></data>
+  <data name="Ui_3feadbf5de" xml:space="preserve"><value>App updates summary</value></data>
+  <data name="Ui_402471fa1b" xml:space="preserve"><value>Open System Protection</value></data>
+  <data name="Ui_402bb377d8" xml:space="preserve"><value>Windows Debloat</value></data>
+  <data name="Ui_4086be2d55" xml:space="preserve"><value>Smart Boost, temporary files and local usage measurements.</value></data>
+  <data name="Ui_41019ddb7b" xml:space="preserve"><value>Problem type</value></data>
+  <data name="Ui_413df5fb60" xml:space="preserve"><value>The always-on-top pill with live memory, battery and tools. It stays available after the main window is hidden.</value></data>
+  <data name="Ui_4140b4902d" xml:space="preserve"><value>Scan, review, then one confirm. Nothing is removed before you approve it.</value></data>
+  <data name="Ui_416395241e" xml:space="preserve"><value>Exit everything</value></data>
+  <data name="Ui_41def7a0fe" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Ui_41f84bf79d" xml:space="preserve"><value>Boost temporary files</value></data>
+  <data name="Ui_420dbb5abc" xml:space="preserve"><value>Pin FPM to taskbar</value></data>
+  <data name="Ui_423601d421" xml:space="preserve"><value>Undo last batch</value></data>
+  <data name="Ui_4264a43546" xml:space="preserve"><value>Startup, launch behaviour and language.</value></data>
+  <data name="Ui_426c685004" xml:space="preserve"><value>Pause snapshot recording</value></data>
+  <data name="Ui_42c2587c15" xml:space="preserve"><value>Connect wireless ADB</value></data>
+  <data name="Ui_4374aaee24" xml:space="preserve"><value>to</value></data>
+  <data name="Ui_439ec797a3" xml:space="preserve"><value>Apply to this account, an offline profile hive, or the Default user hive. The helper loads only a typed profile target and always unloads it.</value></data>
+  <data name="Ui_43d5132ec1" xml:space="preserve"><value>Taskbar repair</value></data>
+  <data name="Ui_43d8dd528e" xml:space="preserve"><value>Clean selected</value></data>
+  <data name="Ui_43e9ee9712" xml:space="preserve"><value>Attached screenshot</value></data>
+  <data name="Ui_443404d2d8" xml:space="preserve"><value>Go to the parent folder</value></data>
+  <data name="Ui_445b41a10f" xml:space="preserve"><value>One short line, for example: Deep cleanup reported a folder I did not select.</value></data>
+  <data name="Ui_44c57abd88" xml:space="preserve"><value>Reset</value></data>
+  <data name="Ui_45792d6be6" xml:space="preserve"><value>SHA-256</value></data>
+  <data name="Ui_45cf4a600f" xml:space="preserve"><value>Show selected Android packages only</value></data>
+  <data name="Ui_45d9d8ef39" xml:space="preserve"><value>Forward (Alt+Right)</value></data>
+  <data name="Ui_45dd653ec0" xml:space="preserve"><value>Attach the redacted diagnostic summary</value></data>
+  <data name="Ui_45f73b8dc9" xml:space="preserve"><value>Update selected</value></data>
+  <data name="Ui_464f2356ad" xml:space="preserve"><value>Reset Performance settings</value></data>
+  <data name="Ui_466fc49274" xml:space="preserve"><value>Keep</value></data>
+  <data name="Ui_4699c8dee2" xml:space="preserve"><value>Space released</value></data>
+  <data name="Ui_469c1c0861" xml:space="preserve"><value>Export .txt</value></data>
+  <data name="Ui_475f23efde" xml:space="preserve"><value>Clear Android package selection</value></data>
+  <data name="Ui_47bb836945" xml:space="preserve"><value>Backups &amp; Disabled Features:</value></data>
+  <data name="Ui_483c202e08" xml:space="preserve"><value>Run in sandbox</value></data>
+  <data name="Ui_485d910d62" xml:space="preserve"><value>System Protection is off. Turn it on in System Protection settings before relying on restore points.</value></data>
+  <data name="Ui_487fd47fb7" xml:space="preserve"><value>Open the Recycle Bin</value></data>
+  <data name="Ui_48c8050cbb" xml:space="preserve"><value>Cleanup settings section</value></data>
+  <data name="Ui_496ad1a72d" xml:space="preserve"><value>Remove block</value></data>
+  <data name="Ui_49cb420a09" xml:space="preserve"><value>Help for this page</value></data>
+  <data name="Ui_4a43f9ffcc" xml:space="preserve"><value>Confirm the cleanup plan</value></data>
+  <data name="Ui_4a489ac1a7" xml:space="preserve"><value>Calc</value></data>
+  <data name="Ui_4a9be042af" xml:space="preserve"><value>Battery</value></data>
+  <data name="Ui_4b15f48240" xml:space="preserve"><value>Cancel Android debloat</value></data>
+  <data name="Ui_4b6ff9daad" xml:space="preserve"><value>Optional modules that stay off and hidden until you enable them.</value></data>
+  <data name="Ui_4bab2d8fe1" xml:space="preserve"><value>More</value></data>
+  <data name="Ui_4bb948380d" xml:space="preserve"><value>Restore timeline filter</value></data>
+  <data name="Ui_4bc1ea1b6f" xml:space="preserve"><value>Reset Desktop toolbar settings</value></data>
+  <data name="Ui_4bfd0d9293" xml:space="preserve"><value>Cleanup schedule time</value></data>
+  <data name="Ui_4d003b74ef" xml:space="preserve"><value>Filter startup apps</value></data>
+  <data name="Ui_4d06472695" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Ui_4d913a666a" xml:space="preserve"><value>Back to settings</value></data>
+  <data name="Ui_4e50c2b76d" xml:space="preserve"><value>Clean cache</value></data>
+  <data name="Ui_4e7bafb866" xml:space="preserve"><value>Clear cleanup history</value></data>
+  <data name="Ui_4efd05d5c4" xml:space="preserve"><value>proceed · only 1, 3 · keep 2</value></data>
+  <data name="Ui_4f3faa81ec" xml:space="preserve"><value>Restore toolbar at sign-in</value></data>
+  <data name="Ui_4f53c9a9c7" xml:space="preserve"><value>No apps are allowed yet.</value></data>
+  <data name="Ui_4fa3e622c9" xml:space="preserve"><value>Help settings section</value></data>
+  <data name="Ui_4fa877f340" xml:space="preserve"><value>Scan open windows</value></data>
+  <data name="Ui_502f51bcf2" xml:space="preserve"><value>No command matches this search</value></data>
+  <data name="Ui_5042129ebd" xml:space="preserve"><value>Open cleanup reports folder</value></data>
+  <data name="Ui_505af56912" xml:space="preserve"><value>FPM</value></data>
+  <data name="Ui_505ee96bf1" xml:space="preserve"><value>Debloat categories</value></data>
+  <data name="Ui_506dbbbb27" xml:space="preserve"><value>Text to clean</value></data>
+  <data name="Ui_510c77ca3d" xml:space="preserve"><value>Build identity, local paths, licence and third-party notices.</value></data>
+  <data name="Ui_5179087c02" xml:space="preserve"><value>Reset layout</value></data>
+  <data name="Ui_51d2424c40" xml:space="preserve"><value>24-hour HH:mm, for example 07:00</value></data>
+  <data name="Ui_52bf80cdb2" xml:space="preserve"><value>The floating pill and how it follows virtual desktops.</value></data>
+  <data name="Ui_530f456341" xml:space="preserve"><value>Tour progress</value></data>
+  <data name="Ui_530f6ddbe6" xml:space="preserve"><value>Memory usage</value></data>
+  <data name="Ui_532ffc7ab0" xml:space="preserve"><value>Clear logs</value></data>
+  <data name="Ui_535a8b5879" xml:space="preserve"><value>▼</value></data>
+  <data name="Ui_53b5158bc7" xml:space="preserve"><value>Clear history</value></data>
+  <data name="Ui_5432a95357" xml:space="preserve"><value>Quiet hours end time</value></data>
+  <data name="Ui_543c9fb3c5" xml:space="preserve"><value>Agent cache budget in gigabytes</value></data>
+  <data name="Ui_54ff4956bd" xml:space="preserve"><value>Cache budget (GB)</value></data>
+  <data name="Ui_552aad1f9d" xml:space="preserve"><value>End task confirmation</value></data>
+  <data name="Ui_5584b0f03b" xml:space="preserve"><value>Edit toolbar layout</value></data>
+  <data name="Ui_55e79d3393" xml:space="preserve"><value>Storage Sense enabled</value></data>
+  <data name="Ui_5605aaf6cc" xml:space="preserve"><value>The interface language. Urdu is right-to-left and applies after the page reloads.</value></data>
+  <data name="Ui_563b220772" xml:space="preserve"><value>No setting matches that search</value></data>
+  <data name="Ui_569f337957" xml:space="preserve"><value>Edit toolbar in AI Tools</value></data>
+  <data name="Ui_56e3badc4e" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Ui_574ec26401" xml:space="preserve"><value>Refresh diagnostics</value></data>
+  <data name="Ui_5755f9ac0a" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Ui_5789ff848c" xml:space="preserve"><value>Remove the feedback screenshot</value></data>
+  <data name="Ui_57afbebd04" xml:space="preserve"><value>Default settings</value></data>
+  <data name="Ui_57c8d5a519" xml:space="preserve"><value>Used budget GB</value></data>
+  <data name="Ui_583a786640" xml:space="preserve"><value>Scan only (never clean automatically)</value></data>
+  <data name="Ui_5928626f5d" xml:space="preserve"><value>Not affiliated with Microsoft or Google. Use at your own risk. Update checks are user-started: FPM opens the Releases page and never polls in the background.</value></data>
+  <data name="Ui_592dc3d2df" xml:space="preserve"><value>Keep a restorable copy</value></data>
+  <data name="Ui_5967cdbec4" xml:space="preserve"><value>Clear FPM logs</value></data>
+  <data name="Ui_5a000ad7bd" xml:space="preserve"><value>Skipped</value></data>
+  <data name="Ui_5a084e9250" xml:space="preserve"><value>Apply Android recommended preset</value></data>
+  <data name="Ui_5a0d3068b7" xml:space="preserve"><value>Guided tour</value></data>
+  <data name="Ui_5a172b570e" xml:space="preserve"><value>Output image</value></data>
+  <data name="Ui_5a33c45999" xml:space="preserve"><value>Use this path</value></data>
+  <data name="Ui_5a72fba894" xml:space="preserve"><value>Windows tab</value></data>
+  <data name="Ui_5ba84f4a04" xml:space="preserve"><value>Restore hidden tools</value></data>
+  <data name="Ui_5baefbbacb" xml:space="preserve"><value>Android tab</value></data>
+  <data name="Ui_5c0f70f915" xml:space="preserve"><value>Notification types</value></data>
+  <data name="Ui_5c3d927f47" xml:space="preserve"><value>Recommended preset</value></data>
+  <data name="Ui_5c52f4ebb8" xml:space="preserve"><value>Internet troubleshoot fixes</value></data>
+  <data name="Ui_5c94d1099b" xml:space="preserve"><value>Startup status</value></data>
+  <data name="Ui_5ce8f9f040" xml:space="preserve"><value>Default settings tab</value></data>
+  <data name="Ui_5d2ef9de0f" xml:space="preserve"><value>Android package safety</value></data>
+  <data name="Ui_5d4677c6c4" xml:space="preserve"><value>Agent management</value></data>
+  <data name="Ui_5d51ce834b" xml:space="preserve"><value>Growth forecast</value></data>
+  <data name="Ui_5dac72fd16" xml:space="preserve"><value>Clear file selection</value></data>
+  <data name="Ui_5e2f930d66" xml:space="preserve"><value>Keep snapshots for thirty days</value></data>
+  <data name="Ui_5ec06cce6a" xml:space="preserve"><value>How FPM checks your PC</value></data>
+  <data name="Ui_5f171a9bc1" xml:space="preserve"><value>These default settings were changed</value></data>
+  <data name="Ui_5f17340b7a" xml:space="preserve"><value>Installed applications</value></data>
+  <data name="Ui_5f4fdb9e75" xml:space="preserve"><value>Uptime:</value></data>
+  <data name="Ui_5f9d0fd5b4" xml:space="preserve"><value>Local Disk (C:)</value></data>
+  <data name="Ui_5fc06691b8" xml:space="preserve"><value>Android debloat</value></data>
+  <data name="Ui_600375079d" xml:space="preserve"><value>Open in its own window</value></data>
+  <data name="Ui_604e3e8385" xml:space="preserve"><value>Press a modifier plus a key. The shortcut is recorded here; global registration is completed with V8-21c.</value></data>
+  <data name="Ui_609f411d35" xml:space="preserve"><value>Export redacted Markdown</value></data>
+  <data name="Ui_60b586e873" xml:space="preserve"><value>Window and launch</value></data>
+  <data name="Ui_60c152d92d" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="Ui_61303a4eb2" xml:space="preserve"><value>Current browser:</value></data>
+  <data name="Ui_61caba8e83" xml:space="preserve"><value>Files status</value></data>
+  <data name="Ui_61d6b0be48" xml:space="preserve"><value>Search installed apps</value></data>
+  <data name="Ui_621722a985" xml:space="preserve"><value>FPM is starting</value></data>
+  <data name="Ui_62304a405b" xml:space="preserve"><value>Folders they write to (sizes only)</value></data>
+  <data name="Ui_62cf78f494" xml:space="preserve"><value>FPM has no telemetry. Settings, logs and history stay in the folders above. Nothing is uploaded unless you choose to share a report yourself.</value></data>
+  <data name="Ui_63477f6b2c" xml:space="preserve"><value>Debloat is turned off</value></data>
+  <data name="Ui_63c9045599" xml:space="preserve"><value>Performance</value></data>
+  <data name="Ui_63debf84bf" xml:space="preserve"><value>Default Gateway:</value></data>
+  <data name="Ui_63ecd862f4" xml:space="preserve"><value>Quick scan the cleanup roots</value></data>
+  <data name="Ui_63fc877b65" xml:space="preserve"><value>Maximize / Restore</value></data>
+  <data name="Ui_645bec4a3d" xml:space="preserve"><value>Uninstall app</value></data>
+  <data name="Ui_649df08a44" xml:space="preserve"><value>English</value></data>
+  <data name="Ui_64dd60fe1a" xml:space="preserve"><value>Background</value></data>
+  <data name="Ui_64ec72c200" xml:space="preserve"><value>About FPM</value></data>
+  <data name="Ui_6508599f08" xml:space="preserve"><value>Open Recycle Bin</value></data>
+  <data name="Ui_6564582d82" xml:space="preserve"><value>↗</value></data>
+  <data name="Ui_65c1f10226" xml:space="preserve"><value>Review ticked rows</value></data>
+  <data name="Ui_65caf266c9" xml:space="preserve"><value>Copy HEX</value></data>
+  <data name="Ui_66789a8ff4" xml:space="preserve"><value>Desktop toolbar editor</value></data>
+  <data name="Ui_66c06c11d1" xml:space="preserve"><value>Internet</value></data>
+  <data name="Ui_670c247f07" xml:space="preserve"><value>Features settings section</value></data>
+  <data name="Ui_6778d891b8" xml:space="preserve"><value>Low-space minimum in GB; 0 disables the forecast</value></data>
+  <data name="Ui_67f50ae53a" xml:space="preserve"><value>Turn on Android debloat</value></data>
+  <data name="Ui_68af11f073" xml:space="preserve"><value>Cadence</value></data>
+  <data name="Ui_697193e254" xml:space="preserve"><value>Usage tracking</value></data>
+  <data name="Ui_69b8a80b6f" xml:space="preserve"><value>Remove line breaks</value></data>
+  <data name="Ui_69ba3efe04" xml:space="preserve"><value>Drill into this folder</value></data>
+  <data name="Ui_6ac3581d1d" xml:space="preserve"><value>Agent footprint report</value></data>
+  <data name="Ui_6acf4a0622" xml:space="preserve"><value>System drive</value></data>
+  <data name="Ui_6aeade66c2" xml:space="preserve"><value>Actual Size:</value></data>
+  <data name="Ui_6afd56ff07" xml:space="preserve"><value>Health check</value></data>
+  <data name="Ui_6aff6c5eac" xml:space="preserve"><value>Toolbar follows virtual desktops</value></data>
+  <data name="Ui_6b04002a48" xml:space="preserve"><value>Quiet mode</value></data>
+  <data name="Ui_6b5dcb361f" xml:space="preserve"><value>Clear sighting history</value></data>
+  <data name="Ui_6b74922e0e" xml:space="preserve"><value>Android removal tier filter</value></data>
+  <data name="Ui_6bde9d8f7e" xml:space="preserve"><value>Preset and restore point</value></data>
+  <data name="Ui_6c1236823f" xml:space="preserve"><value>FPM never uploads logs. Attach them yourself when opening an issue and review them first.</value></data>
+  <data name="Ui_6c1d4e5327" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="Ui_6c1f72d8c1" xml:space="preserve"><value>The timer is shared with the desktop toolbar. Completion stays in-app when quiet mode is active.</value></data>
+  <data name="Ui_6c272d57e9" xml:space="preserve"><value>Reset Features settings</value></data>
+  <data name="Ui_6c406be551" xml:space="preserve"><value>Choose image</value></data>
+  <data name="Ui_6c5a07c0be" xml:space="preserve"><value>Export Android selection text</value></data>
+  <data name="Ui_6ccb60071b" xml:space="preserve"><value>Categories</value></data>
+  <data name="Ui_6ce6c512ea" xml:space="preserve"><value>Files</value></data>
+  <data name="Ui_6d961594a7" xml:space="preserve"><value>Debloat preset</value></data>
+  <data name="Ui_6dd4c63440" xml:space="preserve"><value>Open bundle folder</value></data>
+  <data name="Ui_6de201c1da" xml:space="preserve"><value>Opacity 100%</value></data>
+  <data name="Ui_6e37f40647" xml:space="preserve"><value>Sort installed apps</value></data>
+  <data name="Ui_6e5f09681a" xml:space="preserve"><value>Select app update</value></data>
+  <data name="Ui_6f318e66a2" xml:space="preserve"><value>Protected paths</value></data>
+  <data name="Ui_6f3347fb1c" xml:space="preserve"><value>All apps</value></data>
+  <data name="Ui_6f522a7f0a" xml:space="preserve"><value>Export debloat preset</value></data>
+  <data name="Ui_6fbd0b6ee2" xml:space="preserve"><value>Folders and shortcuts</value></data>
+  <data name="Ui_704bb44b1c" xml:space="preserve"><value>Open data folder from Help</value></data>
+  <data name="Ui_71450e2a37" xml:space="preserve"><value>Cleanup schedule preview</value></data>
+  <data name="Ui_71966279af" xml:space="preserve"><value>Android device health pre-check</value></data>
+  <data name="Ui_719ea396ad" xml:space="preserve"><value>Clear</value></data>
+  <data name="Ui_71e2139f4f" xml:space="preserve"><value>Keep a restorable copy (quarantine)</value></data>
+  <data name="Ui_720ef872ec" xml:space="preserve"><value>Exact protected package confirmation</value></data>
+  <data name="Ui_723737b6f8" xml:space="preserve"><value>▲</value></data>
+  <data name="Ui_7248fb2a2c" xml:space="preserve"><value>Navigate forward</value></data>
+  <data name="Ui_72cd520e1c" xml:space="preserve"><value>Working set (physical RAM used)</value></data>
+  <data name="Ui_7302bbbee7" xml:space="preserve"><value>Privacy and data settings section</value></data>
+  <data name="Ui_731765c6bd" xml:space="preserve"><value>Cache:</value></data>
+  <data name="Ui_734bead94f" xml:space="preserve"><value>Open the Cleanup Center in the Deep cleanup window</value></data>
+  <data name="Ui_73948adbb8" xml:space="preserve"><value>Allowed apps</value></data>
+  <data name="Ui_73ab8f8cbf" xml:space="preserve"><value>General settings section</value></data>
+  <data name="Ui_73dd2f312b" xml:space="preserve"><value>Large files</value></data>
+  <data name="Ui_7511b7b8b8" xml:space="preserve"><value>Cancel Windows debloat</value></data>
+  <data name="Ui_753a22b2eb" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Ui_754fc5b085" xml:space="preserve"><value>Scan for cleanup candidates</value></data>
+  <data name="Ui_757bbae2b3" xml:space="preserve"><value>Deductions</value></data>
+  <data name="Ui_75a0881ac8" xml:space="preserve"><value>Duplicate keep rule</value></data>
+  <data name="Ui_75f527181b" xml:space="preserve"><value>Free</value></data>
+  <data name="Ui_76e8892db8" xml:space="preserve"><value>Invert visible Android package selection</value></data>
+  <data name="Ui_772a4bcb65" xml:space="preserve"><value>Capture</value></data>
+  <data name="Ui_77ae36ce33" xml:space="preserve"><value>Open the sandbox configuration folder</value></data>
+  <data name="Ui_77dfd2135f" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ui_780b718bbd" xml:space="preserve"><value>Onboarding cleanup schedule</value></data>
+  <data name="Ui_7869061b72" xml:space="preserve"><value>Keep current</value></data>
+  <data name="Ui_78b1a724f7" xml:space="preserve"><value>Refresh packages</value></data>
+  <data name="Ui_78b2f1c949" xml:space="preserve"><value>End task</value></data>
+  <data name="Ui_78d0ec1ae7" xml:space="preserve"><value>UAD package list</value></data>
+  <data name="Ui_78ffe5f063" xml:space="preserve"><value>Downloads filter</value></data>
+  <data name="Ui_791faac21f" xml:space="preserve"><value>Offers the selected-text tools after you highlight text. It stays off until you enable it and never monitors the clipboard.</value></data>
+  <data name="Ui_792a4fe938" xml:space="preserve"><value>Windows debloat</value></data>
+  <data name="Ui_7943bd34a1" xml:space="preserve"><value>Cleanup progress</value></data>
+  <data name="Ui_799d0cb439" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="Ui_79ce33706c" xml:space="preserve"><value>Startup</value></data>
+  <data name="Ui_79dfeb52ec" xml:space="preserve"><value>Leftovers</value></data>
+  <data name="Ui_7a1e17bc92" xml:space="preserve"><value>Troubleshoot</value></data>
+  <data name="Ui_7a80685195" xml:space="preserve"><value>A full path to adb.exe, or the folder containing it</value></data>
+  <data name="Ui_7a944377b1" xml:space="preserve"><value>Show floating toolbar</value></data>
+  <data name="Ui_7a98f8901c" xml:space="preserve"><value>Review command</value></data>
+  <data name="Ui_7b02808a40" xml:space="preserve"><value>Download platform-tools</value></data>
+  <data name="Ui_7b14812e53" xml:space="preserve"><value>DNS Servers:</value></data>
+  <data name="Ui_7b2b69bfe1" xml:space="preserve"><value>Title Case</value></data>
+  <data name="Ui_7b6725ea00" xml:space="preserve"><value>It reads package data from a connected device through adb and can disable user-selected packages. Disabling a package can change device behavior. Protected system packages are never offered, every action needs an explicit selection and confirmation, and FPM exports package state to its local Android backups first so the action can be undone. Phones have no Windows restore point; the device safety acknowledgement is required. FPM does not bundle adb or run any package action from this toggle.</value></data>
+  <data name="Ui_7b68eab23c" xml:space="preserve"><value>Large file type filter</value></data>
+  <data name="Ui_7bb0ddf922" xml:space="preserve"><value>Task</value></data>
+  <data name="Ui_7bb2094f6c" xml:space="preserve"><value>Cleanup schedule scan only</value></data>
+  <data name="Ui_7c1bccf382" xml:space="preserve"><value>Registers this app under its own Run value so it never touches Microsoft PC Manager's entry.</value></data>
+  <data name="Ui_7c29097ec2" xml:space="preserve"><value>Allow is permanent until you revoke it here, even while the app is closed. Sightings are counted locally in %LOCALAPPDATA%\FPM\popup-history.json and expire after 30 days.</value></data>
+  <data name="Ui_7c8a79ac1b" xml:space="preserve"><value>Deep uninstall</value></data>
+  <data name="Ui_7c9aad8a10" xml:space="preserve"><value>FPM troubleshoot fixes</value></data>
+  <data name="Ui_7cc21eb2c4" xml:space="preserve"><value>Keep the app running</value></data>
+  <data name="Ui_7cc76ef1d7" xml:space="preserve"><value>Category breakdown: unavailable until measured</value></data>
+  <data name="Ui_7d1269af55" xml:space="preserve"><value>Detected AI agents &amp; IDEs</value></data>
+  <data name="Ui_7d4278a875" xml:space="preserve"><value>30 days</value></data>
+  <data name="Ui_7d81caf95b" xml:space="preserve"><value>Undo &amp; recovery</value></data>
+  <data name="Ui_7e730657ae" xml:space="preserve"><value>Measure the largest folders under the current path</value></data>
+  <data name="Ui_7e7f2140bb" xml:space="preserve"><value>Restore this quarantined file</value></data>
+  <data name="Ui_7ef9dd11c7" xml:space="preserve"><value>Cleanup schedule cadence</value></data>
+  <data name="Ui_7f2d600570" xml:space="preserve"><value>Open the page this tip describes</value></data>
+  <data name="Ui_7f82aec691" xml:space="preserve"><value>FPM writes the form and the diagnostic summary you choose into a local bundle. Nothing leaves this PC until you open an issue and submit it yourself.</value></data>
+  <data name="Ui_7f983c163b" xml:space="preserve"><value>Quarantine</value></data>
+  <data name="Ui_8030f1d16d" xml:space="preserve"><value>Edit toolbar</value></data>
+  <data name="Ui_805c5e464e" xml:space="preserve"><value>TRIM: Enabled</value></data>
+  <data name="Ui_8102ad5f2a" xml:space="preserve"><value>Typed changes only. Current values are captured by the helper immediately before each write and saved to the .reg backup and journal.</value></data>
+  <data name="Ui_81709c9a6f" xml:space="preserve"><value>Minimum free gigabytes</value></data>
+  <data name="Ui_819740f211" xml:space="preserve"><value>Large file sort</value></data>
+  <data name="Ui_81994f375f" xml:space="preserve"><value>Pair wireless ADB</value></data>
+  <data name="Ui_81c4c3f167" xml:space="preserve"><value>CPU:</value></data>
+  <data name="Ui_81e10550b4" xml:space="preserve"><value>Refresh FPM diagnostics</value></data>
+  <data name="Ui_82654106e4" xml:space="preserve"><value>No command matches this search.</value></data>
+  <data name="Ui_82804a3b61" xml:space="preserve"><value>Open Apps: running processes and End Task</value></data>
+  <data name="Ui_82a2c820ee" xml:space="preserve"><value>Reset Privacy and data settings</value></data>
+  <data name="Ui_82f46e4f11" xml:space="preserve"><value>Open project page</value></data>
+  <data name="Ui_82fbbccdeb" xml:space="preserve"><value>FPM - Icons</value></data>
+  <data name="Ui_83187dfaf5" xml:space="preserve"><value>Take full screenshot</value></data>
+  <data name="Ui_8335259d66" xml:space="preserve"><value>Reset Appearance settings</value></data>
+  <data name="Ui_833aae2c8c" xml:space="preserve"><value>User target</value></data>
+  <data name="Ui_83a30f0fa7" xml:space="preserve"><value>Top folders by measured size. Read-only: nothing here deletes, moves or opens file contents.</value></data>
+  <data name="Ui_84362995a4" xml:space="preserve"><value>Remember last page</value></data>
+  <data name="Ui_844a4788bb" xml:space="preserve"><value>Refresh Undo Center</value></data>
+  <data name="Ui_84661f6a90" xml:space="preserve"><value>Rescan</value></data>
+  <data name="Ui_8478bc6ebf" xml:space="preserve"><value>Open third-party notices</value></data>
+  <data name="Ui_849f3d9b83" xml:space="preserve"><value>Show me around</value></data>
+  <data name="Ui_855371af0d" xml:space="preserve"><value>Deep uninstall status</value></data>
+  <data name="Ui_85fea11778" xml:space="preserve"><value>Export layout</value></data>
+  <data name="Ui_863ffa78f3" xml:space="preserve"><value>Import Android package selection</value></data>
+  <data name="Ui_8644ce80fc" xml:space="preserve"><value>Disk analysis Growth tab</value></data>
+  <data name="Ui_865d105e6a" xml:space="preserve"><value>Export growth history</value></data>
+  <data name="Ui_8695f04c44" xml:space="preserve"><value>Taskbar troubleshoot fixes</value></data>
+  <data name="Ui_879f0b1bef" xml:space="preserve"><value>Channel</value></data>
+  <data name="Ui_87e4fbaf07" xml:space="preserve"><value>Create local feedback bundle</value></data>
+  <data name="Ui_881de86fcf" xml:space="preserve"><value>Leftover app name</value></data>
+  <data name="Ui_884fe5740a" xml:space="preserve"><value>Keep case</value></data>
+  <data name="Ui_8882dc697f" xml:space="preserve"><value>Disable instead of uninstall</value></data>
+  <data name="Ui_889a9cca7b" xml:space="preserve"><value>Duplicates</value></data>
+  <data name="Ui_88dd1fa499" xml:space="preserve"><value>Rarely used filter</value></data>
+  <data name="Ui_89b86ab0e6" xml:space="preserve"><value>Language</value></data>
+  <data name="Ui_89c8a2851d" xml:space="preserve"><value>Memory</value></data>
+  <data name="Ui_89dc7fd5ee" xml:space="preserve"><value>proceed | only 1, 2 | keep 1, 2</value></data>
+  <data name="Ui_89e8e29a20" xml:space="preserve"><value>Open Calculator</value></data>
+  <data name="Ui_89f1dda608" xml:space="preserve"><value>Edit toolbar ›</value></data>
+  <data name="Ui_8a27dca089" xml:space="preserve"><value>About &amp; data</value></data>
+  <data name="Ui_8a469dfe69" xml:space="preserve"><value>Device health pre-check</value></data>
+  <data name="Ui_8a6afcf467" xml:space="preserve"><value>Large files tab</value></data>
+  <data name="Ui_8a8655183e" xml:space="preserve"><value>Agent Security Sandbox</value></data>
+  <data name="Ui_8aa80e9dc7" xml:space="preserve"><value>Search tweaks</value></data>
+  <data name="Ui_8abab95907" xml:space="preserve"><value>Release safe temp files</value></data>
+  <data name="Ui_8ad4815755" xml:space="preserve"><value>Run readiness check</value></data>
+  <data name="Ui_8b3ee45765" xml:space="preserve"><value>Explorer</value></data>
+  <data name="Ui_8c1038f35a" xml:space="preserve"><value>Keep snapshots for seven days</value></data>
+  <data name="Ui_8cd1c2002f" xml:space="preserve"><value>Disk analysis Map tab</value></data>
+  <data name="Ui_8ceac6e633" xml:space="preserve"><value>Disk analysis</value></data>
+  <data name="Ui_8cf6ddb624" xml:space="preserve"><value>Windows shows an administrator prompt for the helper. FPM explains it here before it appears; declining changes nothing.</value></data>
+  <data name="Ui_8d4df88baf" xml:space="preserve"><value>Scan folders</value></data>
+  <data name="Ui_8d886c0ba6" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Ui_8dce170de2" xml:space="preserve"><value>Value</value></data>
+  <data name="Ui_8e101e2b5b" xml:space="preserve"><value>Toolbar preview</value></data>
+  <data name="Ui_8e2754fc91" xml:space="preserve"><value>Temporary files</value></data>
+  <data name="Ui_8e6b13730f" xml:space="preserve"><value>Processes, uninstalls, Store apps and updates — one route per task.</value></data>
+  <data name="Ui_8f7e8b8979" xml:space="preserve"><value>Open FPM data folder</value></data>
+  <data name="Ui_8fa41d59c2" xml:space="preserve"><value>Releases</value></data>
+  <data name="Ui_8ff329e989" xml:space="preserve"><value>Apply time</value></data>
+  <data name="Ui_900ac88fd0" xml:space="preserve"><value>View the full report</value></data>
+  <data name="Ui_900e0d602b" xml:space="preserve"><value>Gold · Neutral · Success · Warning · Critical</value></data>
+  <data name="Ui_905ba8e6e8" xml:space="preserve"><value>Reopens the page you were on when FPM closed. Off always starts at Home.</value></data>
+  <data name="Ui_9094b27c8c" xml:space="preserve"><value>Open System Restore</value></data>
+  <data name="Ui_90a15bb5bd" xml:space="preserve"><value>Dock right</value></data>
+  <data name="Ui_90ccd64974" xml:space="preserve"><value>History</value></data>
+  <data name="Ui_9192440a9c" xml:space="preserve"><value>Show local thumbnails</value></data>
+  <data name="Ui_91b7511819" xml:space="preserve"><value>· Managed heap:</value></data>
+  <data name="Ui_9239ee2cda" xml:space="preserve"><value>General</value></data>
+  <data name="Ui_9316cde9bc" xml:space="preserve"><value>Open GitHub issue</value></data>
+  <data name="Ui_931fb08659" xml:space="preserve"><value>Cleanup Recommended:</value></data>
+  <data name="Ui_93447c2d23" xml:space="preserve"><value>Create local bundle</value></data>
+  <data name="Ui_93777acb37" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="Ui_937b0c07ec" xml:space="preserve"><value>Measure treemap folders</value></data>
+  <data name="Ui_93c48ba439" xml:space="preserve"><value>Feedback bundle path</value></data>
+  <data name="Ui_94c456dfd6" xml:space="preserve"><value>I understand the risk</value></data>
+  <data name="Ui_950ccbb3aa" xml:space="preserve"><value>Android devices</value></data>
+  <data name="Ui_952f375412" xml:space="preserve"><value>Start</value></data>
+  <data name="Ui_953d1cde51" xml:space="preserve"><value>Read-only winget check; update only what you tick.</value></data>
+  <data name="Ui_954454f5c3" xml:space="preserve"><value>Refresh ADB</value></data>
+  <data name="Ui_959fe828e9" xml:space="preserve"><value>Create a System Restore point first (administrator approval)</value></data>
+  <data name="Ui_95bf2f7ab4" xml:space="preserve"><value>FPM - Welcome</value></data>
+  <data name="Ui_95cde65ca4" xml:space="preserve"><value>Undock</value></data>
+  <data name="Ui_960c8919ca" xml:space="preserve"><value>Full SHA-256 check. At least one copy is always kept; extras move to the Recycle Bin.</value></data>
+  <data name="Ui_9671f155f2" xml:space="preserve"><value>Reset this section</value></data>
+  <data name="Ui_96930db2bd" xml:space="preserve"><value>Smart boost</value></data>
+  <data name="Ui_9745d409f0" xml:space="preserve"><value>Records how long local apps stay open, only on this PC. It powers the rarely-used suggestions; nothing is uploaded.</value></data>
+  <data name="Ui_975ddc8f48" xml:space="preserve"><value>Component Store Size:</value></data>
+  <data name="Ui_97a987ab9d" xml:space="preserve"><value>Boost temporary-file behaviour</value></data>
+  <data name="Ui_97f17b0df4" xml:space="preserve"><value>Open quick web links</value></data>
+  <data name="Ui_97fb585ba1" xml:space="preserve"><value>Pin to toolbar / unpin</value></data>
+  <data name="Ui_9804556fd4" xml:space="preserve"><value>Copy path</value></data>
+  <data name="Ui_9851d90cbf" xml:space="preserve"><value>Health check progress</value></data>
+  <data name="Ui_9865ebc720" xml:space="preserve"><value>Refresh Android packages</value></data>
+  <data name="Ui_98d4b5c68e" xml:space="preserve"><value>Pick the theme you want FPM to use.</value></data>
+  <data name="Ui_98f37f8351" xml:space="preserve"><value>Restore snapshot</value></data>
+  <data name="Ui_9921923ed6" xml:space="preserve"><value>Open Deep cleanup</value></data>
+  <data name="Ui_9961cde4aa" xml:space="preserve"><value>Open the Memory page</value></data>
+  <data name="Ui_997feb6c2e" xml:space="preserve"><value>Open logs from Help</value></data>
+  <data name="Ui_99f968db27" xml:space="preserve"><value>Close help sheet</value></data>
+  <data name="Ui_9a0e8ed4ec" xml:space="preserve"><value>Reset General settings</value></data>
+  <data name="Ui_9a6f37a7bf" xml:space="preserve"><value>Search settings</value></data>
+  <data name="Ui_9af7431fee" xml:space="preserve"><value>Filter storage map folders</value></data>
+  <data name="Ui_9bc4a68196" xml:space="preserve"><value>Import settings file</value></data>
+  <data name="Ui_9bdb6db64c" xml:space="preserve"><value>Wireless ADB pairing code</value></data>
+  <data name="Ui_9bdf226ad6" xml:space="preserve"><value>Last cleanup report</value></data>
+  <data name="Ui_9beaeca00e" xml:space="preserve"><value>Duplicates tab</value></data>
+  <data name="Ui_9ce2d5721f" xml:space="preserve"><value>Speed test</value></data>
+  <data name="Ui_9d18757370" xml:space="preserve"><value>ADB path override</value></data>
+  <data name="Ui_9d8ade1148" xml:space="preserve"><value>Text selection toolbar</value></data>
+  <data name="Ui_9d93838bb1" xml:space="preserve"><value>Clear growth snapshots</value></data>
+  <data name="Ui_9d94ed3c1b" xml:space="preserve"><value>Use ADB path</value></data>
+  <data name="Ui_9df3837f81" xml:space="preserve"><value>The toolbar is always-on-top and can be hidden again from Toolbox or Settings.</value></data>
+  <data name="Ui_9e092dda4f" xml:space="preserve"><value>Storage</value></data>
+  <data name="Ui_9e25af32ef" xml:space="preserve"><value>Smart Boost</value></data>
+  <data name="Ui_9e774ec782" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="Ui_9f3ed5bfcf" xml:space="preserve"><value>The scan only measures. Tick rows or type an approval command; deletion starts after you confirm.</value></data>
+  <data name="Ui_9f5097163b" xml:space="preserve"><value>&gt; 10 MB</value></data>
+  <data name="Ui_9f6a8a5da4" xml:space="preserve"><value>Reset position</value></data>
+  <data name="Ui_9f7402ec4f" xml:space="preserve"><value>Onboarding theme</value></data>
+  <data name="Ui_9fd012f836" xml:space="preserve"><value>Before you turn on Android debloat</value></data>
+  <data name="Ui_a04343020b" xml:space="preserve"><value>Import settings</value></data>
+  <data name="Ui_a05fb8e537" xml:space="preserve"><value>Security details</value></data>
+  <data name="Ui_a190164008" xml:space="preserve"><value>Circle to Act</value></data>
+  <data name="Ui_a24c99a76c" xml:space="preserve"><value>Real diagnostics, memory pressure metrics, and non-destructive per-application relief.</value></data>
+  <data name="Ui_a24e57109e" xml:space="preserve"><value>Wireless ADB connect port</value></data>
+  <data name="Ui_a28fd8321b" xml:space="preserve"><value>Deep cleanup</value></data>
+  <data name="Ui_a2b7e411b5" xml:space="preserve"><value>If the desktop toolbar was left running, bring it back at sign-in even when the main window stays closed.</value></data>
+  <data name="Ui_a2bb9d34b8" xml:space="preserve"><value>End</value></data>
+  <data name="Ui_a2dff9effe" xml:space="preserve"><value>Restore timeline date filter</value></data>
+  <data name="Ui_a3085827d3" xml:space="preserve"><value>JPEG quality (10-100)</value></data>
+  <data name="Ui_a36ef8aba2" xml:space="preserve"><value>Light</value></data>
+  <data name="Ui_a3c686e711" xml:space="preserve"><value>Category</value></data>
+  <data name="Ui_a3de582a7c" xml:space="preserve"><value>Restore quarantined files</value></data>
+  <data name="Ui_a3e216059c" xml:space="preserve"><value>Android package state filter</value></data>
+  <data name="Ui_a3e4a569ea" xml:space="preserve"><value>Applied</value></data>
+  <data name="Ui_a436c20f88" xml:space="preserve"><value>Third-party notices</value></data>
+  <data name="Ui_a43f83a00f" xml:space="preserve"><value>Scan &amp; review</value></data>
+  <data name="Ui_a4517e6e7e" xml:space="preserve"><value>Official platform-tools download</value></data>
+  <data name="Ui_a53f41e1f6" xml:space="preserve"><value>Resize and save</value></data>
+  <data name="Ui_a582f4d4f7" xml:space="preserve"><value>Check debloat drift</value></data>
+  <data name="Ui_a5a9e735e4" xml:space="preserve"><value>Import layout</value></data>
+  <data name="Ui_a5dbcc3908" xml:space="preserve"><value>Active Adapter:</value></data>
+  <data name="Ui_a5eea0a002" xml:space="preserve"><value>Apply volume limits</value></data>
+  <data name="Ui_a60305c3b5" xml:space="preserve"><value>Nine short steps cover Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Features and Ctrl+K. Hidden or compact anchors are skipped.</value></data>
+  <data name="Ui_a6349dd1e5" xml:space="preserve"><value>Open the Cleanup Center to scan and review every supported category</value></data>
+  <data name="Ui_a68d407624" xml:space="preserve"><value>Show Fahrenheit</value></data>
+  <data name="Ui_a6cfae3070" xml:space="preserve"><value>Dock left</value></data>
+  <data name="Ui_a71c1535f6" xml:space="preserve"><value>Preferred folder when keeping copies in folder</value></data>
+  <data name="Ui_a72e4dd856" xml:space="preserve"><value>Import preset</value></data>
+  <data name="Ui_a735da1d32" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Ui_a7585da342" xml:space="preserve"><value>Disable Android packages instead of uninstall</value></data>
+  <data name="Ui_a77978745c" xml:space="preserve"><value>Treemap</value></data>
+  <data name="Ui_a797e30923" xml:space="preserve"><value>Theme</value></data>
+  <data name="Ui_a7ca4ca898" xml:space="preserve"><value>Detect selected</value></data>
+  <data name="Ui_a7d02797cf" xml:space="preserve"><value>Floating toolbar</value></data>
+  <data name="Ui_a7def814cb" xml:space="preserve"><value>Local tools run on this PC; no upload is performed.</value></data>
+  <data name="Ui_a82a648e93" xml:space="preserve"><value>Circle to Act shortcut</value></data>
+  <data name="Ui_a862c2b21b" xml:space="preserve"><value>Downloads</value></data>
+  <data name="Ui_a8c58424e1" xml:space="preserve"><value>Export Markdown</value></data>
+  <data name="Ui_a9609fd3eb" xml:space="preserve"><value>Downloaded files</value></data>
+  <data name="Ui_a9ba627fc0" xml:space="preserve"><value>Scan for large files</value></data>
+  <data name="Ui_a9eec0bde0" xml:space="preserve"><value>Shortcut help</value></data>
+  <data name="Ui_a9f301d63e" xml:space="preserve"><value>Browse and install apps from the Store.</value></data>
+  <data name="Ui_aaab9f9f1e" xml:space="preserve"><value>Welcome to FPM</value></data>
+  <data name="Ui_aaf2635d28" xml:space="preserve"><value>Baseline:</value></data>
+  <data name="Ui_ab478f3efc" xml:space="preserve"><value>Map</value></data>
+  <data name="Ui_ab48d97e4a" xml:space="preserve"><value>Growth watch</value></data>
+  <data name="Ui_ab960a83de" xml:space="preserve"><value>ACPI thermal zones need administrator rights on many machines. FPM never labels a zone reading as a CPU temperature.</value></data>
+  <data name="Ui_ab9e1754ae" xml:space="preserve"><value>Starts with Windows</value></data>
+  <data name="Ui_abde7a74c8" xml:space="preserve"><value>App icon</value></data>
+  <data name="Ui_ac1d1eaf7d" xml:space="preserve"><value>Approval gate</value></data>
+  <data name="Ui_ac698b848e" xml:space="preserve"><value>RAM</value></data>
+  <data name="Ui_ac7902d70c" xml:space="preserve"><value>Startup apps</value></data>
+  <data name="Ui_ace4a95243" xml:space="preserve"><value>Enable quiet mode</value></data>
+  <data name="Ui_ad798bd54f" xml:space="preserve"><value>Try Smart Boost, quiet hours, quarantine, debloat, theme or commit.</value></data>
+  <data name="Ui_ad83bf3db5" xml:space="preserve"><value>Works alongside Microsoft PC Manager</value></data>
+  <data name="Ui_ad84b1872a" xml:space="preserve"><value>Open action log</value></data>
+  <data name="Ui_ade15a52e2" xml:space="preserve"><value>Refresh status</value></data>
+  <data name="Ui_ae1ef01432" xml:space="preserve"><value>Dark</value></data>
+  <data name="Ui_ae2e7a3f70" xml:space="preserve"><value>Clear growth history</value></data>
+  <data name="Ui_ae69cffd88" xml:space="preserve"><value>Virtual desktops</value></data>
+  <data name="Ui_ae79ea1e9c" xml:space="preserve"><value>To</value></data>
+  <data name="Ui_aeb5f03509" xml:space="preserve"><value>FPM - Toolbar</value></data>
+  <data name="Ui_aec4ecb749" xml:space="preserve"><value>FPM - Exit</value></data>
+  <data name="Ui_aee08f8d52" xml:space="preserve"><value>Storage management</value></data>
+  <data name="Ui_af1cc7ce53" xml:space="preserve"><value>Review debloat changes</value></data>
+  <data name="Ui_af4d00457a" xml:space="preserve"><value>Turn Windows or Android debloat on in Settings → Features. Existing debloat journals and history stay readable in Restore → Undo.</value></data>
+  <data name="Ui_afa8087e2d" xml:space="preserve"><value>Settings file</value></data>
+  <data name="Ui_afdf6661e8" xml:space="preserve"><value>Open releases</value></data>
+  <data name="Ui_afe0be7d38" xml:space="preserve"><value>Development instance</value></data>
+  <data name="Ui_b07d91ee97" xml:space="preserve"><value>Performance settings section</value></data>
+  <data name="Ui_b0a27b325f" xml:space="preserve"><value>· Handles:</value></data>
+  <data name="Ui_b0c2ed4050" xml:space="preserve"><value>Show toolbar</value></data>
+  <data name="Ui_b129ad8677" xml:space="preserve"><value>Help for this page (F1)</value></data>
+  <data name="Ui_b137705c3e" xml:space="preserve"><value>Protection tools</value></data>
+  <data name="Ui_b196b1d007" xml:space="preserve"><value>Readiness check</value></data>
+  <data name="Ui_b1b392607d" xml:space="preserve"><value>Run</value></data>
+  <data name="Ui_b1cbec19a8" xml:space="preserve"><value>Create snapshot</value></data>
+  <data name="Ui_b1dd84fa37" xml:space="preserve"><value>Wireless ADB</value></data>
+  <data name="Ui_b249e75275" xml:space="preserve"><value>Cache &amp; Temp Data:</value></data>
+  <data name="Ui_b26720e4a0" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="Ui_b2b37913d8" xml:space="preserve"><value>Open this folder in Explorer</value></data>
+  <data name="Ui_b2d404d8a5" xml:space="preserve"><value>Private IPv4 addresses only. Pairing code: six digits.</value></data>
+  <data name="Ui_b37844ba21" xml:space="preserve"><value>Cancel scan</value></data>
+  <data name="Ui_b390ab308b" xml:space="preserve"><value>All tools</value></data>
+  <data name="Ui_b3bd0b5a70" xml:space="preserve"><value>Resume</value></data>
+  <data name="Ui_b401fa3068" xml:space="preserve"><value>Windows Update troubleshoot fixes</value></data>
+  <data name="Ui_b434429b61" xml:space="preserve"><value>Close cleanup report</value></data>
+  <data name="Ui_b43737afb5" xml:space="preserve"><value>Run unified scan across all supported categories</value></data>
+  <data name="Ui_b4d6768cd0" xml:space="preserve"><value>Undo debloat run</value></data>
+  <data name="Ui_b51e2a3b27" xml:space="preserve"><value>A few choices before you start. You can change them later in Settings.</value></data>
+  <data name="Ui_b52b36b726" xml:space="preserve"><value>Back</value></data>
+  <data name="Ui_b555fad13e" xml:space="preserve"><value>Android Expert mode</value></data>
+  <data name="Ui_b595039b73" xml:space="preserve"><value>I understand Android package risk</value></data>
+  <data name="Ui_b5b5a08db1" xml:space="preserve"><value>Windows may skip it if a restore point was created in the last 24 hours; the report states what happened. Ignored for dry runs.</value></data>
+  <data name="Ui_b61bed6096" xml:space="preserve"><value>No supported cleanup root has anything in it right now.</value></data>
+  <data name="Ui_b63bd98dba" xml:space="preserve"><value>Refresh privacy and data</value></data>
+  <data name="Ui_b65463cb6a" xml:space="preserve"><value>Connect</value></data>
+  <data name="Ui_b65f94f1c7" xml:space="preserve"><value>Rarely used</value></data>
+  <data name="Ui_b6bd42e4e7" xml:space="preserve"><value>In progress</value></data>
+  <data name="Ui_b7026f8e51" xml:space="preserve"><value>Trim process working sets and release safe temporary files when allowed</value></data>
+  <data name="Ui_b70ce36711" xml:space="preserve"><value>Back to the list</value></data>
+  <data name="Ui_b721c3cc1d" xml:space="preserve"><value>Boot time</value></data>
+  <data name="Ui_b7484c2f79" xml:space="preserve"><value>Deep cleanup report</value></data>
+  <data name="Ui_b773bed04a" xml:space="preserve"><value>MD5</value></data>
+  <data name="Ui_b7b2af605b" xml:space="preserve"><value>Minimise</value></data>
+  <data name="Ui_b7fe1cf671" xml:space="preserve"><value>Move non-secret preferences between copies of FPM. Startup registration, protected paths, window positions, adb paths and Android safety acknowledgement are not included.</value></data>
+  <data name="Ui_b8bef37b71" xml:space="preserve"><value>Unlimited</value></data>
+  <data name="Ui_b8e4dd29c7" xml:space="preserve"><value>App details</value></data>
+  <data name="Ui_b8f71b096a" xml:space="preserve"><value>Process management</value></data>
+  <data name="Ui_b8fa0b1084" xml:space="preserve"><value>Background tab</value></data>
+  <data name="Ui_b92b1eddb4" xml:space="preserve"><value>Open Task Manager</value></data>
+  <data name="Ui_b94cbd3ce8" xml:space="preserve"><value>IPv4 Address:</value></data>
+  <data name="Ui_b950438f0b" xml:space="preserve"><value>Cleanup Center</value></data>
+  <data name="Ui_b9b1cbe42c" xml:space="preserve"><value>Search, adjust and reset each group. FPM keeps every change local.</value></data>
+  <data name="Ui_ba1c679bd6" xml:space="preserve"><value>Search running apps</value></data>
+  <data name="Ui_baea643848" xml:space="preserve"><value>Boost only ever releases Safe-tier files from your own temp folder. Ask each time, release them without asking, or never release them — change this whenever you like.</value></data>
+  <data name="Ui_bb07d50ab3" xml:space="preserve"><value>Opacity 90%</value></data>
+  <data name="Ui_bb2d0dde45" xml:space="preserve"><value>Free space before and after</value></data>
+  <data name="Ui_bb47ee2932" xml:space="preserve"><value>Skip temp files this time</value></data>
+  <data name="Ui_bb8dff4311" xml:space="preserve"><value>Try a shorter word, or clear the search to see every group.</value></data>
+  <data name="Ui_bba5250d5a" xml:space="preserve"><value>Delete quarantined files</value></data>
+  <data name="Ui_bbfa773e5a" xml:space="preserve"><value>Close</value></data>
+  <data name="Ui_bbfedee28e" xml:space="preserve"><value>FPM is a local-first Windows PC manager: Boost, Health check, review-first cleanup, storage and memory insight, an optional desktop toolbar, Troubleshoot, and opt-in Windows and Android debloat. It is independent of Microsoft PC Manager and never edits its files, registry entries or startup task.</value></data>
+  <data name="Ui_bc3458f444" xml:space="preserve"><value>Privacy &amp; data</value></data>
+  <data name="Ui_bc3bb3216f" xml:space="preserve"><value>Esc to close. Settings → Help can replay the guided tour.</value></data>
+  <data name="Ui_bc47ef2381" xml:space="preserve"><value>Create Android package snapshot</value></data>
+  <data name="Ui_bc5a3d00fa" xml:space="preserve"><value>Hide toolbar</value></data>
+  <data name="Ui_bcd79421ec" xml:space="preserve"><value>Filter the measured folders by name</value></data>
+  <data name="Ui_bce0641417" xml:space="preserve"><value>Search</value></data>
+  <data name="Ui_bd0b01ccc9" xml:space="preserve"><value>Cleanup schedule month day</value></data>
+  <data name="Ui_bd189c9903" xml:space="preserve"><value>Running apps</value></data>
+  <data name="Ui_bd7b4f006d" xml:space="preserve"><value>Report an issue</value></data>
+  <data name="Ui_bdc214d985" xml:space="preserve"><value>Loading settings…</value></data>
+  <data name="Ui_bdcf1d0e25" xml:space="preserve"><value>1 ring · up to 3 metric lines</value></data>
+  <data name="Ui_befdfc819b" xml:space="preserve"><value>Open the feedback bundle folder</value></data>
+  <data name="Ui_bf38d34998" xml:space="preserve"><value>FAQ: https://github.com/0x192/universal-android-debloater/wiki</value></data>
+  <data name="Ui_bf6875442f" xml:space="preserve"><value>Preinstalled apps</value></data>
+  <data name="Ui_bf812fdfb5" xml:space="preserve"><value>Icon3D inventory</value></data>
+  <data name="Ui_bfe6177c46" xml:space="preserve"><value>Shot</value></data>
+  <data name="Ui_bffcbfdcee" xml:space="preserve"><value>Close Selected</value></data>
+  <data name="Ui_c02544522d" xml:space="preserve"><value>Take the tour again</value></data>
+  <data name="Ui_c04cafe7dd" xml:space="preserve"><value>Toolbar layout</value></data>
+  <data name="Ui_c0c1608289" xml:space="preserve"><value>Create a restore point before cleaning</value></data>
+  <data name="Ui_c105d5c51d" xml:space="preserve"><value>Image resize</value></data>
+  <data name="Ui_c11d85bbaf" xml:space="preserve"><value>Show the cleanup flow</value></data>
+  <data name="Ui_c146aef924" xml:space="preserve"><value>Store / MSIX packages</value></data>
+  <data name="Ui_c19f328592" xml:space="preserve"><value>Create sandbox and deploy</value></data>
+  <data name="Ui_c26760795b" xml:space="preserve"><value>Apply quiet hours</value></data>
+  <data name="Ui_c2ba434756" xml:space="preserve"><value>Clear settings search</value></data>
+  <data name="Ui_c2d320d19f" xml:space="preserve"><value>Search (Ctrl+K)</value></data>
+  <data name="Ui_c304af31b6" xml:space="preserve"><value>Local listening ports owned by agent processes</value></data>
+  <data name="Ui_c30f9e9ada" xml:space="preserve"><value>Back to Home (Alt+Left)</value></data>
+  <data name="Ui_c350e99f09" xml:space="preserve"><value>Restore points</value></data>
+  <data name="Ui_c360cc563a" xml:space="preserve"><value>Apply batch</value></data>
+  <data name="Ui_c393253e7a" xml:space="preserve"><value>Stay quiet while a full-screen app or presentation runs</value></data>
+  <data name="Ui_c4065762b9" xml:space="preserve"><value>Quiet during full-screen apps</value></data>
+  <data name="Ui_c4164060c0" xml:space="preserve"><value>The rule inspector, approval ledger, history, profiles and schedule now live in the Deep cleanup window's Advanced tab. The scan still only measures; deletion starts after you confirm.</value></data>
+  <data name="Ui_c4740e4ca2" xml:space="preserve"><value>Runtime</value></data>
+  <data name="Ui_c47ae15370" xml:space="preserve"><value>Help</value></data>
+  <data name="Ui_c4a3b42095" xml:space="preserve"><value>Send it</value></data>
+  <data name="Ui_c4ad7e8e67" xml:space="preserve"><value>Quick tools</value></data>
+  <data name="Ui_c4d37d62e5" xml:space="preserve"><value>Drive health</value></data>
+  <data name="Ui_c571b86549" xml:space="preserve"><value>SHA-1</value></data>
+  <data name="Ui_c573af0aad" xml:space="preserve"><value>Reset file and link handlers to your preferred apps.</value></data>
+  <data name="Ui_c5cfdf298e" xml:space="preserve"><value>Debloat modules</value></data>
+  <data name="Ui_c60e4a83ee" xml:space="preserve"><value>Time (HH:mm)</value></data>
+  <data name="Ui_c64435e9aa" xml:space="preserve"><value>Dismiss tip</value></data>
+  <data name="Ui_c71466065f" xml:space="preserve"><value>FPM raises tray alerts for Boost results, completed health checks and confirmed cleanups. Quiet mode holds every enabled group; the in-app status lines still update. No background scan or Windows scheduled task is running to pause.</value></data>
+  <data name="Ui_c7199d9e95" xml:space="preserve"><value>Retention</value></data>
+  <data name="Ui_c71a5e88d6" xml:space="preserve"><value>Scheduled tasks owned by agents</value></data>
+  <data name="Ui_c7f73bb54d" xml:space="preserve"><value>Settings</value></data>
+  <data name="Ui_c849de5677" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="Ui_c84ae9cbbc" xml:space="preserve"><value>Optional debloat modules stay off and hidden until you enable them. The explainer shows what changes, the risks, how undo works and that FPM offers a restore point before applying.</value></data>
+  <data name="Ui_c85c970ebc" xml:space="preserve"><value>Select user applications to close gracefully. Saves unsaved work first.</value></data>
+  <data name="Ui_c880999562" xml:space="preserve"><value>System files</value></data>
+  <data name="Ui_c8b339eaa3" xml:space="preserve"><value>Restart Explorer to rebuild a frozen taskbar.</value></data>
+  <data name="Ui_c8d7677e19" xml:space="preserve"><value>Feedback</value></data>
+  <data name="Ui_c8df89c915" xml:space="preserve"><value>Move selected files to the Recycle Bin</value></data>
+  <data name="Ui_c988405ebb" xml:space="preserve"><value>Cancel health check</value></data>
+  <data name="Ui_c98d035e5e" xml:space="preserve"><value>The floating toolbar can keep running after the main window closes, so Boost and the tools stay one click away.</value></data>
+  <data name="Ui_c999c229e8" xml:space="preserve"><value>&gt; 500 MB</value></data>
+  <data name="Ui_ca3389aabc" xml:space="preserve"><value>10 GB</value></data>
+  <data name="Ui_ca4f9dcf20" xml:space="preserve"><value>Welcome</value></data>
+  <data name="Ui_ca6f1a0544" xml:space="preserve"><value>Export preset</value></data>
+  <data name="Ui_cae0435c41" xml:space="preserve"><value>Top</value></data>
+  <data name="Ui_cba2cf04a9" xml:space="preserve"><value>Open FPM Window</value></data>
+  <data name="Ui_cbb86b162d" xml:space="preserve"><value>Open exports</value></data>
+  <data name="Ui_cc2a839af6" xml:space="preserve"><value>Quarantine instead of delete</value></data>
+  <data name="Ui_cc4c937521" xml:space="preserve"><value>What did you expect, and what happened?</value></data>
+  <data name="Ui_cc7ae568e4" xml:space="preserve"><value>System file troubleshoot fixes</value></data>
+  <data name="Ui_cc8fdf56d5" xml:space="preserve"><value>Check for list updates</value></data>
+  <data name="Ui_cce7155371" xml:space="preserve"><value>Reload</value></data>
+  <data name="Ui_cd25158781" xml:space="preserve"><value>Quick Scan</value></data>
+  <data name="Ui_cda216f47c" xml:space="preserve"><value>Open Apps: startup programs</value></data>
+  <data name="Ui_cdb9bf7813" xml:space="preserve"><value>Review Android package batch</value></data>
+  <data name="Ui_ce09e9283a" xml:space="preserve"><value>· Health:</value></data>
+  <data name="Ui_ce5403df0b" xml:space="preserve"><value>&gt; 50 MB</value></data>
+  <data name="Ui_ce637b0efa" xml:space="preserve"><value>Don't ask again for Safe temp files</value></data>
+  <data name="Ui_ce7472d6a6" xml:space="preserve"><value>Back to Home</value></data>
+  <data name="Ui_cedabb7f97" xml:space="preserve"><value>Lists apps that own visible windows. FPM never closes or blocks another app's window; Windows has no supported generic pop-up blocker. Use the Windows notification page or the hosts block below.</value></data>
+  <data name="Ui_cefc58867a" xml:space="preserve"><value>&gt; 100 MB</value></data>
+  <data name="Ui_cf01481f62" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Ui_cf083bdb08" xml:space="preserve"><value>One-Click Cleanup</value></data>
+  <data name="Ui_cf1bea0885" xml:space="preserve"><value>Detect selected tweaks</value></data>
+  <data name="Ui_cf30b4a3c6" xml:space="preserve"><value>Reduce motion (fades only)</value></data>
+  <data name="Ui_cf746e849d" xml:space="preserve"><value>Back to summary</value></data>
+  <data name="Ui_cf94a9b782" xml:space="preserve"><value>Test Network</value></data>
+  <data name="Ui_cf95c67199" xml:space="preserve"><value>Agent management status</value></data>
+  <data name="Ui_cf9b77061f" xml:space="preserve"><value>Open</value></data>
+  <data name="Ui_cfea419c3b" xml:space="preserve"><value>Apply</value></data>
+  <data name="Ui_d02cb78e87" xml:space="preserve"><value>Device troubleshoot fixes</value></data>
+  <data name="Ui_d0eacff8d8" xml:space="preserve"><value>Clear shortcut</value></data>
+  <data name="Ui_d0fcd2732a" xml:space="preserve"><value>← Back to settings</value></data>
+  <data name="Ui_d174dd6e48" xml:space="preserve"><value>Review changes</value></data>
+  <data name="Ui_d18ef7b173" xml:space="preserve"><value>Export settings</value></data>
+  <data name="Ui_d1cc26a3ce" xml:space="preserve"><value>Quiet hours and full-screen behaviour.</value></data>
+  <data name="Ui_d1e91d1076" xml:space="preserve"><value>/100</value></data>
+  <data name="Ui_d20743dbd3" xml:space="preserve"><value>Desktop toolbar</value></data>
+  <data name="Ui_d2506bf9a9" xml:space="preserve"><value>Absolute http(s) URL that returns bytes for the download test</value></data>
+  <data name="Ui_d25d06f5b4" xml:space="preserve"><value>Pick a pixel</value></data>
+  <data name="Ui_d266740d0e" xml:space="preserve"><value>The source is never overwritten; the new file must not exist.</value></data>
+  <data name="Ui_d27d97626c" xml:space="preserve"><value>Manual reset</value></data>
+  <data name="Ui_d281b06e46" xml:space="preserve"><value>Cleanup report</value></data>
+  <data name="Ui_d2a1965f34" xml:space="preserve"><value>Battery below 30% shows a warning. The final Apply confirmation remains required.</value></data>
+  <data name="Ui_d375e8ee0e" xml:space="preserve"><value>Pressure Level:</value></data>
+  <data name="Ui_d3b403ba96" xml:space="preserve"><value>2 GB</value></data>
+  <data name="Ui_d3f4e289c2" xml:space="preserve"><value>Close help</value></data>
+  <data name="Ui_d472726e09" xml:space="preserve"><value>Analyze WinSxS</value></data>
+  <data name="Ui_d4763a07f3" xml:space="preserve"><value>Debloat user target</value></data>
+  <data name="Ui_d48f06763a" xml:space="preserve"><value>Test connectivity to default gateway, DNS, and public internet endpoints.</value></data>
+  <data name="Ui_d4d5437dea" xml:space="preserve"><value>No supported agents detected</value></data>
+  <data name="Ui_d4fd0a232e" xml:space="preserve"><value>Measure</value></data>
+  <data name="Ui_d56a1a1f4d" xml:space="preserve"><value>Previous tip</value></data>
+  <data name="Ui_d58131daaf" xml:space="preserve"><value>Only this app's process is measured. Scan-worker queues and timers are not instrumented yet, so they are not shown.</value></data>
+  <data name="Ui_d5908f00a9" xml:space="preserve"><value>Show splash screen</value></data>
+  <data name="Ui_d5a204039a" xml:space="preserve"><value>Feedback summary</value></data>
+  <data name="Ui_d653121468" xml:space="preserve"><value>Capture region</value></data>
+  <data name="Ui_d6c7b5e385" xml:space="preserve"><value>Redacted diagnostic summary preview</value></data>
+  <data name="Ui_d6c9338934" xml:space="preserve"><value>Preview and hardware modules</value></data>
+  <data name="Ui_d6f008d211" xml:space="preserve"><value>Day of week</value></data>
+  <data name="Ui_d745dd42cc" xml:space="preserve"><value>Expert mode</value></data>
+  <data name="Ui_d74b6ce330" xml:space="preserve"><value>Scan leftovers</value></data>
+  <data name="Ui_d77401413b" xml:space="preserve"><value>Debloat app catalog</value></data>
+  <data name="Ui_d79a7964b8" xml:space="preserve"><value>Adapter Model:</value></data>
+  <data name="Ui_d804ab4ef0" xml:space="preserve"><value>Dock bottom</value></data>
+  <data name="Ui_d88560ec4c" xml:space="preserve"><value>Select all visible</value></data>
+  <data name="Ui_d91a4b3405" xml:space="preserve"><value>Shows the Android tab on the Debloat page. It still requires adb, a connected device and the device safety acknowledgement.</value></data>
+  <data name="Ui_d962880e4b" xml:space="preserve"><value>Recognized text</value></data>
+  <data name="Ui_d97ce57fa6" xml:space="preserve"><value>Next tour step</value></data>
+  <data name="Ui_d9a36850b7" xml:space="preserve"><value>Apps</value></data>
+  <data name="Ui_d9d8657507" xml:space="preserve"><value>App details sheet</value></data>
+  <data name="Ui_da4b9237ba" xml:space="preserve"><value>2</value></data>
+  <data name="Ui_daa7f19ec9" xml:space="preserve"><value>Close app details</value></data>
+  <data name="Ui_dad9949c54" xml:space="preserve"><value>Holds FPM notifications during your quiet hours and while a full-screen app or presentation runs. In-app status messages still update.</value></data>
+  <data name="Ui_dade9b6b70" xml:space="preserve"><value>Disconnect selected ADB device</value></data>
+  <data name="Ui_daff64e543" xml:space="preserve"><value>Theme, motion, window behaviour and sensor units.</value></data>
+  <data name="Ui_db08259e33" xml:space="preserve"><value>ADB path (optional)</value></data>
+  <data name="Ui_db2dd90e62" xml:space="preserve"><value>Windows tweaks and optional app removal.</value></data>
+  <data name="Ui_db3588a440" xml:space="preserve"><value>Removal is not enabled on this tab: the engine refuses Appx changes until it can capture and journal each package's state. Selected apps are saved in preset files only; nothing is queued for removal.</value></data>
+  <data name="Ui_db531b53cb" xml:space="preserve"><value>Applications &amp; Memory Relief</value></data>
+  <data name="Ui_db8b2b1566" xml:space="preserve"><value>Main window follows me</value></data>
+  <data name="Ui_dc2b869431" xml:space="preserve"><value>Refresh physical drive health</value></data>
+  <data name="Ui_dc3decbb93" xml:space="preserve"><value>Details</value></data>
+  <data name="Ui_dcc3c76bfe" xml:space="preserve"><value>Pick or drop a file, then verify a downloaded hash.</value></data>
+  <data name="Ui_dcc4c88f3e" xml:space="preserve"><value>Read-only: startup entries, scheduled tasks, folder sizes and listening-port ownership.</value></data>
+  <data name="Ui_dcd704647c" xml:space="preserve"><value>Disk analysis Drive health tab</value></data>
+  <data name="Ui_ddd04b2bb1" xml:space="preserve"><value>Reset Cleanup settings</value></data>
+  <data name="Ui_de4617cd6d" xml:space="preserve"><value>Import debloat preset</value></data>
+  <data name="Ui_de49c0acdc" xml:space="preserve"><value>Build date</value></data>
+  <data name="Ui_de4e77d4bc" xml:space="preserve"><value>Diagnostics, settings transfer, local data and confirmed clears.</value></data>
+  <data name="Ui_dec4e83f73" xml:space="preserve"><value>Hide the floating toolbar</value></data>
+  <data name="Ui_df174a3f2f" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Ui_df264a25bf" xml:space="preserve"><value>Urdu (اردو)</value></data>
+  <data name="Ui_df316e17de" xml:space="preserve"><value>…</value></data>
+  <data name="Ui_df485c8713" xml:space="preserve"><value>Devices</value></data>
+  <data name="Ui_df562df28c" xml:space="preserve"><value>Show toolbar on the desktop</value></data>
+  <data name="Ui_df85df5cfa" xml:space="preserve"><value>Maximum size (oldest entries are removed first)</value></data>
+  <data name="Ui_e02543edd0" xml:space="preserve"><value>Default browser protection</value></data>
+  <data name="Ui_e08e8627ed" xml:space="preserve"><value>Export health report</value></data>
+  <data name="Ui_e09a0f5f5d" xml:space="preserve"><value>Folder or drive to scan</value></data>
+  <data name="Ui_e0f017e3a5" xml:space="preserve"><value>Confirm move to Recycle Bin</value></data>
+  <data name="Ui_e13d713353" xml:space="preserve"><value>Review the cleanup plan</value></data>
+  <data name="Ui_e1778b483f" xml:space="preserve"><value>Android package snapshots</value></data>
+  <data name="Ui_e185048ce3" xml:space="preserve"><value>Check again</value></data>
+  <data name="Ui_e19a92ef93" xml:space="preserve"><value>Process status</value></data>
+  <data name="Ui_e1fc538f86" xml:space="preserve"><value>Open logs</value></data>
+  <data name="Ui_e1ffb09fe7" xml:space="preserve"><value>Undo last run</value></data>
+  <data name="Ui_e2c769a99b" xml:space="preserve"><value>Downloads tab</value></data>
+  <data name="Ui_e2d2bb9a67" xml:space="preserve"><value>Delete the local 30-day sighting counts</value></data>
+  <data name="Ui_e2f448916b" xml:space="preserve"><value>Removing system, launcher, telephony or OEM packages can brick or destabilize a phone. Unsafe packages stay blocked unless Expert mode and the exact package id are provided.</value></data>
+  <data name="Ui_e37cba3adc" xml:space="preserve"><value>Wireless ADB host</value></data>
+  <data name="Ui_e38bd6dd8d" xml:space="preserve"><value>FPM diagnostics</value></data>
+  <data name="Ui_e3f5d42bf2" xml:space="preserve"><value>I accept Google's Android SDK License Agreement</value></data>
+  <data name="Ui_e40b5ffec8" xml:space="preserve"><value>Shared with Windows:</value></data>
+  <data name="Ui_e448b804ec" xml:space="preserve"><value>Changed since the accepted baseline</value></data>
+  <data name="Ui_e457149073" xml:space="preserve"><value>Not now</value></data>
+  <data name="Ui_e46b662eae" xml:space="preserve"><value>Move selected to Recycle Bin</value></data>
+  <data name="Ui_e47b1d3f95" xml:space="preserve"><value>Restart Windows after enabling the optional feature.</value></data>
+  <data name="Ui_e51924c169" xml:space="preserve"><value>Dry run (record what would be removed, delete nothing)</value></data>
+  <data name="Ui_e54afb7382" xml:space="preserve"><value>Preview first. This contains FPM's version, commit, channel, runtime and real process counters. It excludes your name, local paths, settings values, tokens and documents.</value></data>
+  <data name="Ui_e552c10cac" xml:space="preserve"><value>Open Android action log</value></data>
+  <data name="Ui_e5f29810ab" xml:space="preserve"><value>Temporary-file consent</value></data>
+  <data name="Ui_e6a2b844d8" xml:space="preserve"><value>Keep the current value as the baseline</value></data>
+  <data name="Ui_e6a56ff7f4" xml:space="preserve"><value>Undo startup change</value></data>
+  <data name="Ui_e6b0a948d0" xml:space="preserve"><value>Pop-up management</value></data>
+  <data name="Ui_e6dd447deb" xml:space="preserve"><value>Network Diagnostics &amp; Latency</value></data>
+  <data name="Ui_e814a56265" xml:space="preserve"><value>Every check is read-only. FPM reads the same sources the pages use, reports each stage separately, and says Unavailable with the reason when a source cannot be read. Cancelling leaves the report explicitly incomplete.</value></data>
+  <data name="Ui_e844690a20" xml:space="preserve"><value>Invert</value></data>
+  <data name="Ui_e859931bdd" xml:space="preserve"><value>Settings and logs</value></data>
+  <data name="Ui_e8a6a724ff" xml:space="preserve"><value>Scan for leftovers</value></data>
+  <data name="Ui_e973ecb4b3" xml:space="preserve"><value>Writes a blocker section between # BEGIN FPM and # END FPM. The elevated helper saves a timestamped hosts backup in %LOCALAPPDATA%\FPM\backups first, and Remove restores the file without that section.</value></data>
+  <data name="Ui_e9a51d4a8b" xml:space="preserve"><value>Win11Debloat is MIT-licensed. Universal Android Debloater is GPL-3.0. The built-in notices list every third-party component and its licence; no Microsoft art, icons or marketing text is included.</value></data>
+  <data name="Ui_e9b450d14b" xml:space="preserve"><value>Done</value></data>
+  <data name="Ui_e9ef659a9f" xml:space="preserve"><value>What happened?</value></data>
+  <data name="Ui_ea0b032253" xml:space="preserve"><value>Import selection</value></data>
+  <data name="Ui_ea65ca8ec1" xml:space="preserve"><value>Duplicate files</value></data>
+  <data name="Ui_eb22e90735" xml:space="preserve"><value>FPM groups its tray alerts by what produced them. Turn off a group to keep its results in the page only.</value></data>
+  <data name="Ui_eb6ecadc6f" xml:space="preserve"><value>Undo Android package batch</value></data>
+  <data name="Ui_eb725d0485" xml:space="preserve"><value>Restore refuses to overwrite: if the original path is occupied it does nothing. The quarantine lives in this app's own data folder and is not a backup.</value></data>
+  <data name="Ui_eb7a9d83fc" xml:space="preserve"><value>Partially rolled back</value></data>
+  <data name="Ui_ec0f73929b" xml:space="preserve"><value>Storage map</value></data>
+  <data name="Ui_ec5c76094e" xml:space="preserve"><value>The issue opens in your browser with a title and body. Review it there, attach the screenshot or bundle only if it is safe to share, then submit. FPM never posts for you.</value></data>
+  <data name="Ui_ece4f094e3" xml:space="preserve"><value>Take the guided tour again</value></data>
+  <data name="Ui_ed19744b91" xml:space="preserve"><value>Collapse extra spaces</value></data>
+  <data name="Ui_ed28e0686e" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Ui_ed676b76c5" xml:space="preserve"><value>Every run is journaled under %LOCALAPPDATA%\FPM\debloat.</value></data>
+  <data name="Ui_ed85e8c8e6" xml:space="preserve"><value>Previous tour step</value></data>
+  <data name="Ui_ed9d732845" xml:space="preserve"><value>Undo and recovery tab</value></data>
+  <data name="Ui_edeccbfc2d" xml:space="preserve"><value>App updates status</value></data>
+  <data name="Ui_ee3bf4c946" xml:space="preserve"><value>Sort running apps</value></data>
+  <data name="Ui_ee45c30326" xml:space="preserve"><value>Report</value></data>
+  <data name="Ui_ee4e7bfb0e" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Ui_ee529eddf4" xml:space="preserve"><value>Drill in</value></data>
+  <data name="Ui_ee76048489" xml:space="preserve"><value>Maximum side (pixels)</value></data>
+  <data name="Ui_ee948a8308" xml:space="preserve"><value>OS, network, space and apps</value></data>
+  <data name="Ui_ef0389dbea" xml:space="preserve"><value>Build identity</value></data>
+  <data name="Ui_ef99526028" xml:space="preserve"><value>Disk</value></data>
+  <data name="Ui_efa2e55406" xml:space="preserve"><value>Pause 1 day</value></data>
+  <data name="Ui_efff82c8eb" xml:space="preserve"><value>Nothing is removed without review.</value></data>
+  <data name="Ui_f09342570a" xml:space="preserve"><value>Smart Boost threshold</value></data>
+  <data name="Ui_f0d83867b5" xml:space="preserve"><value>Create a System Restore point</value></data>
+  <data name="Ui_f0ea9f41cc" xml:space="preserve"><value>Opacity 80%</value></data>
+  <data name="Ui_f0fa69f38b" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Ui_f1149f3662" xml:space="preserve"><value>Windows Component Store (DISM)</value></data>
+  <data name="Ui_f13d5ebe45" xml:space="preserve"><value>System Memory</value></data>
+  <data name="Ui_f13ff64c5b" xml:space="preserve"><value>Run scan now</value></data>
+  <data name="Ui_f14f958752" xml:space="preserve"><value>Comma- or newline-separated domains, e.g. ads.example.com</value></data>
+  <data name="Ui_f15d975867" xml:space="preserve"><value>Hardware sensors stay Off until the owner approves a driver-backed probe (D-043). ACPI zone readings remain available in Appearance without elevation, and FPM never labels one as a CPU temperature.</value></data>
+  <data name="Ui_f186c8d380" xml:space="preserve"><value>Sandbox folder</value></data>
+  <data name="Ui_f1a88617e4" xml:space="preserve"><value>Windows has no documented way to pin a window to every desktop, so FPM follows the desktop you switch to. Pop-ups stay on their owner's desktop.</value></data>
+  <data name="Ui_f1aedc79c8" xml:space="preserve"><value>· Working set:</value></data>
+  <data name="Ui_f1c5878857" xml:space="preserve"><value>Capture a region, read it with Windows OCR, then copy the text.</value></data>
+  <data name="Ui_f1fd06a446" xml:space="preserve"><value>Export cleanup report as CSV</value></data>
+  <data name="Ui_f200401378" xml:space="preserve"><value>Cleanup schedule weekday</value></data>
+  <data name="Ui_f26abb5b1a" xml:space="preserve"><value>Connected devices</value></data>
+  <data name="Ui_f2ba504749" xml:space="preserve"><value>Scan app leftovers</value></data>
+  <data name="Ui_f313a0b181" xml:space="preserve"><value>Save as</value></data>
+  <data name="Ui_f313c702fc" xml:space="preserve"><value>Export settings file</value></data>
+  <data name="Ui_f38b8091a8" xml:space="preserve"><value>Remove selected</value></data>
+  <data name="Ui_f3b21e049f" xml:space="preserve"><value>Growth</value></data>
+  <data name="Ui_f3df4bf7b3" xml:space="preserve"><value>Toolbar follows me</value></data>
+  <data name="Ui_f3e4fadb9e" xml:space="preserve"><value>Export</value></data>
+  <data name="Ui_f4e12ac3ff" xml:space="preserve"><value>Pin expanded</value></data>
+  <data name="Ui_f512a17e0a" xml:space="preserve"><value>Notification settings</value></data>
+  <data name="Ui_f516e3d23d" xml:space="preserve"><value>Open whitelist folder</value></data>
+  <data name="Ui_f5404faf40" xml:space="preserve"><value>Input image</value></data>
+  <data name="Ui_f5454ede23" xml:space="preserve"><value>Attempted before non-Low-risk runs; a disabled or unavailable System Restore is recorded as skipped.</value></data>
+  <data name="Ui_f5b417860d" xml:space="preserve"><value>Run the typed approval command</value></data>
+  <data name="Ui_f5d48ddccf" xml:space="preserve"><value>Cancel Boost consent</value></data>
+  <data name="Ui_f5dbae0bbe" xml:space="preserve"><value>Day of month</value></data>
+  <data name="Ui_f65f686dc1" xml:space="preserve"><value>Export cleanup report as Markdown</value></data>
+  <data name="Ui_f69b8b1802" xml:space="preserve"><value>&gt; 1 GB</value></data>
+  <data name="Ui_f6aec3a2ea" xml:space="preserve"><value>Fix the protection item or refresh status</value></data>
+  <data name="Ui_f6e5499b10" xml:space="preserve"><value>FPM emblem</value></data>
+  <data name="Ui_f700b0df1b" xml:space="preserve"><value>Choose a feedback screenshot</value></data>
+  <data name="Ui_f7057556e5" xml:space="preserve"><value>Release temp files</value></data>
+  <data name="Ui_f718b5d3da" xml:space="preserve"><value>Restore default apps</value></data>
+  <data name="Ui_f7eafec371" xml:space="preserve"><value>Command palette search</value></data>
+  <data name="Ui_f8a6552ba8" xml:space="preserve"><value>Confirm and run</value></data>
+  <data name="Ui_f8b3a6c608" xml:space="preserve"><value>Preferred keep folder</value></data>
+  <data name="Ui_f8ea42e8ff" xml:space="preserve"><value>Advanced cleanup tools</value></data>
+  <data name="Ui_f95db5e477" xml:space="preserve"><value>Memory Care</value></data>
+  <data name="Ui_f963014162" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Ui_f98e6e3fe1" xml:space="preserve"><value>Apps tab</value></data>
+  <data name="Ui_fa3cc07a44" xml:space="preserve"><value>Security status, Windows Update and the tools that keep Windows settings intact.</value></data>
+  <data name="Ui_fa76f7ddf3" xml:space="preserve"><value>Open the Storage page</value></data>
+  <data name="Ui_fa893d87e1" xml:space="preserve"><value>Clean</value></data>
+  <data name="Ui_fafd5fad32" xml:space="preserve"><value>Every path below is read from the running build. Nothing is stored outside these places.</value></data>
+  <data name="Ui_fb0dcef68f" xml:space="preserve"><value>Refresh discovery</value></data>
+  <data name="Ui_fbadd664b9" xml:space="preserve"><value>A scheduled run is scan-only: it measures candidates and never approves or deletes files.</value></data>
+  <data name="Ui_fbb23244f1" xml:space="preserve"><value>Show the Advanced tab</value></data>
+  <data name="Ui_fbe38ad1e1" xml:space="preserve"><value>Android user profile</value></data>
+  <data name="Ui_fc338f87a0" xml:space="preserve"><value>Features</value></data>
+  <data name="Ui_fc5723ceb5" xml:space="preserve"><value>Show the text selection toolbar</value></data>
+  <data name="Ui_fc58c6671d" xml:space="preserve"><value>Enable Storage Sense</value></data>
+  <data name="Ui_fc9d8aa5f1" xml:space="preserve"><value>Read-only analysis of WinSxS to determine whether cleanup is recommended.</value></data>
+  <data name="Ui_fd470836e0" xml:space="preserve"><value>OCR</value></data>
+  <data name="Ui_fd61a5da69" xml:space="preserve"><value>Open growth export folder</value></data>
+  <data name="Ui_fd632df6ff" xml:space="preserve"><value>Used-space budget in GB; 0 turns the budget alert off</value></data>
+  <data name="Ui_fd7a3c9715" xml:space="preserve"><value>Readiness check, logs, shortcuts and support links.</value></data>
+  <data name="Ui_fdc2daef96" xml:space="preserve"><value>Search Android packages</value></data>
+  <data name="Ui_fdd0736ff8" xml:space="preserve"><value>Application usage duration</value></data>
+  <data name="Ui_fe0a88a642" xml:space="preserve"><value>Upgradable packages</value></data>
+  <data name="Ui_fe0ad00c69" xml:space="preserve"><value>Disk analysis Treemap tab</value></data>
+  <data name="Ui_fe371062ec" xml:space="preserve"><value>Drag a region to read its text</value></data>
+  <data name="Ui_fe499b9a04" xml:space="preserve"><value>Scan, review and clean supported junk</value></data>
+  <data name="Ui_fe7a599071" xml:space="preserve"><value>Skip guided tour</value></data>
+  <data name="Ui_fe7f55b8bf" xml:space="preserve"><value>Focus</value></data>
+  <data name="Ui_fe95b1217a" xml:space="preserve"><value>Run the seven read-only checks on this PC</value></data>
+  <data name="Ui_feb9447024" xml:space="preserve"><value>About and data settings section</value></data>
+  <data name="Ui_fecf690710" xml:space="preserve"><value>Keep running</value></data>
+  <data name="Ui_fef8e889dc" xml:space="preserve"><value>Licence</value></data>
+  <data name="Ui_ffea12edc0" xml:space="preserve"><value>Create restore point now</value></data>
+  <data name="Ui_1bab6e4a04" xml:space="preserve"><value>Cleanup modes</value></data>
+  <data name="Ui_a49550918b" xml:space="preserve"><value>Settings navigation</value></data>
+  <data name="Ui_c48187b78c" xml:space="preserve"><value>Cleanup categories</value></data>
+  <data name="Ui_d7deee649f" xml:space="preserve"><value>Cleanup steps</value></data>
+  <data name="Ui_efd197f3fc" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="Ui_baeb0558ca" xml:space="preserve"><value>Cleanup categories list</value></data>
+  <data name="Ui_20c7c5522f" xml:space="preserve"><value>Ready</value></data>
+  <data name="Ui_3f250c083c" xml:space="preserve"><value>Click to revoke this exception</value></data>
+  <data name="Ui_5802ee6367" xml:space="preserve"><value>Ignore this app in future scans</value></data>
+  <data name="Ui_5c243944f0" xml:space="preserve"><value>TRIM: Disabled</value></data>
+  <data name="Ui_5e0b50464b" xml:space="preserve"><value>TRIM: N/A</value></data>
+  <data name="Ui_77c7b4909d" xml:space="preserve"><value>Allowed</value></data>
+  <data name="Ui_816c52fd2b" xml:space="preserve"><value>No</value></data>
+  <data name="Ui_a126722ec0" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="Ui_a3ca412593" xml:space="preserve"><value>Yes (reclaimable packages detected)</value></data>
 </root>

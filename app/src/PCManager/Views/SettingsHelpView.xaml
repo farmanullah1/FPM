@@ -1,4 +1,4 @@
-<UserControl x:Class="PCManager.Views.SettingsHelpView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsHelpView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
@@ -7,15 +7,15 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="Tips" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Guided tour" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:T Ui_5a0d3068b7}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="Nine short steps cover Boost, Health check, Deep cleanup, Storage, Process, AI Tools, Restore, Features and Ctrl+K. Hidden or compact anchors are skipped." />
-                <Button Content="Take the tour again" Style="{StaticResource SecondaryButton}"
+                           Text="{loc:T Ui_a60305c3b5}" />
+                <Button Content="{loc:T Ui_c02544522d}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding ReplayTourCommand}"
-                        AutomationProperties.Name="Take the guided tour again" />
-                <TextBlock Text="Pin FPM to taskbar" FontWeight="SemiBold"
+                        AutomationProperties.Name="{loc:T Ui_ece4f094e3}" />
+                <TextBlock Text="{loc:T Ui_420dbb5abc}" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.Top.2}" />
                 <TextBlock Text="{Binding PinToTaskbarText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" />
@@ -26,13 +26,13 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <controls:Icon3D Key="HealthCheck" Size="24" Margin="{StaticResource Thickness.1}" />
-                    <TextBlock Text="Readiness check" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:T Ui_b196b1d007}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
                 <TextBlock Text="{Binding ReadinessSummary}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                <Button Content="Run readiness check" Style="{StaticResource SecondaryButton}"
+                <Button Content="{loc:T Ui_8ad4815755}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding RunReadinessCheckCommand}"
-                        AutomationProperties.Name="Run readiness check" />
+                        AutomationProperties.Name="{loc:T Ui_8ad4815755}" />
                 <ItemsControl ItemsSource="{Binding ReadinessChecks}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -52,11 +52,11 @@
                                                VerticalAlignment="Center">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="Needs attention" />
+                                                <Setter Property="Text" Value="{loc:Bind Ui_a126722ec0}" />
                                                 <Setter Property="Foreground" Value="{DynamicResource App.Warning}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Passed}" Value="True">
-                                                        <Setter Property="Text" Value="Ready" />
+                                                        <Setter Property="Text" Value="{loc:Bind Ui_20c7c5522f}" />
                                                         <Setter Property="Foreground" Value="{DynamicResource App.Success.Text}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -73,23 +73,23 @@
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
-                <TextBlock Text="Folders and shortcuts" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:T Ui_6fbd0b6ee2}" FontSize="17" FontWeight="SemiBold" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="Ctrl+K opens the command palette. Ctrl+, opens Settings. F5 refreshes the current page. Alt+Left and Alt+Right move through pages." />
+                           Text="{loc:T Ui_2b3f496830}" />
                 <TextBlock Text="{Binding DataFolderPath}" Style="{StaticResource CaptionText}"
                            FontFamily="Consolas" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                 <TextBlock Text="{Binding LogFilePath}" Style="{StaticResource CaptionText}"
                            FontFamily="Consolas" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
-                    <Button Content="Open data folder" Style="{StaticResource SecondaryButton}"
+                    <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding OpenDataFolderCommand}"
-                            AutomationProperties.Name="Open data folder from Help" />
-                    <Button Content="Open logs" Style="{StaticResource SecondaryButton}"
+                            AutomationProperties.Name="{loc:T Ui_704bb44b1c}" />
+                    <Button Content="{loc:T Ui_e1fc538f86}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}"
-                            AutomationProperties.Name="Open logs from Help" />
+                            AutomationProperties.Name="{loc:T Ui_997feb6c2e}" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                           Text="FPM never uploads logs. Attach them yourself when opening an issue and review them first." />
+                           Text="{loc:T Ui_6c1236823f}" />
             </StackPanel>
         </Border>
     </StackPanel>

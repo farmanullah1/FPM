@@ -31,9 +31,20 @@ public partial class App
         {
             ISettingsService settings = services.GetRequiredService<ISettingsService>();
             IThemeService theme = services.GetRequiredService<IThemeService>();
+                
+            // V8-21b: --language lets a dev capture review RTL without editing owner settings.
+            string? languageOverride = null;
+            for (int index = 0; index + 1 < args.Length; index++)
+            {
+                if (AppInfo.IsDevInstance &&
+                    string.Equals(args[index], "--language", StringComparison.OrdinalIgnoreCase))
+                {
+                    languageOverride = args[index + 1];
+                }
+            }
 
             LocalizedStrings localization =
-                AppLocalization.Apply(settings.Current.Language);
+                AppLocalization.Apply(languageOverride ?? settings.Current.Language);
 
             // The splash must already use the user's palette.
             theme.Apply(settings.Current.Theme);

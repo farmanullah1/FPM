@@ -1,8 +1,8 @@
-<UserControl x:Class="PCManager.Views.AgentsView"
+﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.AgentsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             AutomationProperties.Name="Agent management">
+             AutomationProperties.Name="{loc:T Ui_5d4677c6c4}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -14,7 +14,7 @@
             <controls:SubPageHeader x:Name="PageHeader"
                                     Breadcrumb="Agents &amp; tools"
                                     IconKey="Agents"
-                                    Title="Agent management"
+                                    Title="{loc:T Ui_5d4677c6c4}"
                                     BadgeText="Preview"
                                     Subtitle="Sandbox guidance, measured agents and a read-only footprint report"
                                     PrimaryText="Refresh"
@@ -22,7 +22,7 @@
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
                        AutomationProperties.LiveSetting="Polite"
-                       AutomationProperties.Name="Agent management status" />
+                       AutomationProperties.Name="{loc:T Ui_cf95c67199}" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -53,7 +53,7 @@
                                         Background="{DynamicResource Surface.1}"
                                         BorderBrush="{DynamicResource App.Accent}"
                                         BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}">
-                                    <TextBlock Text="1" FontSize="17" FontWeight="SemiBold"
+                                    <TextBlock Text="{loc:T Ui_356a192b79}" FontSize="17" FontWeight="SemiBold"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <Border Width="48" Height="48" HorizontalAlignment="Right"
@@ -61,7 +61,7 @@
                                         Background="{DynamicResource App.Accent}"
                                         BorderBrush="{DynamicResource App.AccentBorder}"
                                         BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}">
-                                    <TextBlock Text="2" FontSize="17" FontWeight="SemiBold"
+                                    <TextBlock Text="{loc:T Ui_da4b9237ba}" FontSize="17" FontWeight="SemiBold"
                                                Foreground="{DynamicResource App.AccentText}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
@@ -69,7 +69,7 @@
                         </Border>
 
                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="Agent Security Sandbox" FontSize="16" FontWeight="SemiBold"
+                            <TextBlock Text="{loc:T Ui_8a8655183e}" FontSize="16" FontWeight="SemiBold"
                                        TextWrapping="Wrap" />
                             <Border Style="{StaticResource Chip}" HorizontalAlignment="Left"
                                     Margin="{StaticResource Thickness.1}">
@@ -94,25 +94,25 @@
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding CreateSandboxCommand}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="Create sandbox and deploy" />
-                            <Button Content="Enable Windows Sandbox"
+                                    AutomationProperties.Name="{loc:T Ui_c19f328592}" />
+                            <Button Content="{loc:T Ui_31af44341f}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding EnableSandboxCommand}"
                                     Visibility="{Binding IsFeatureOff, Converter={StaticResource BoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="Enable Windows Sandbox with administrator permission" />
-                            <Button Content="Open Windows Features"
+                                    AutomationProperties.Name="{loc:T Ui_11da295f53}" />
+                            <Button Content="{loc:T Ui_2fe8897f9e}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenWindowsFeaturesCommand}"
                                     Visibility="{Binding IsSandboxAvailable, Converter={StaticResource InverseBoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="Open Windows Features to enable Windows Sandbox" />
-                            <Button Content="Sandbox folder"
+                                    AutomationProperties.Name="{loc:T Ui_2d3e3bfb96}" />
+                            <Button Content="{loc:T Ui_f186c8d380}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenSandboxFolderCommand}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="Open the sandbox configuration folder" />
-                            <TextBlock Text="Restart Windows after enabling the optional feature."
+                                    AutomationProperties.Name="{loc:T Ui_77ae36ce33}" />
+                            <TextBlock Text="{loc:T Ui_e47b1d3f95}"
                                        Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
@@ -121,19 +121,19 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="Detected AI agents &amp; IDEs" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:T Ui_7d1269af55}" FontSize="16" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding SummaryText}" FontWeight="SemiBold"
                                    Margin="{StaticResource Thickness.1}" />
-                        <TextBlock Text="Version, running state, supported cache and startup state come from this PC. Nothing is started, stopped or removed here."
+                        <TextBlock Text="{loc:T Ui_3165cc8051}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
 
                         <WrapPanel Margin="{StaticResource Thickness.2}">
-                            <TextBlock Text="Cache budget (GB)" VerticalAlignment="Center"
+                            <TextBlock Text="{loc:T Ui_54ff4956bd}" VerticalAlignment="Center"
                                        Margin="{StaticResource Thickness.1}" />
                             <ComboBox ItemsSource="{Binding CacheBudgetOptions}"
                                       SelectedItem="{Binding SelectedCacheBudgetGb, Mode=TwoWay}"
                                       MinWidth="72" Margin="{StaticResource Thickness.1}"
-                                      AutomationProperties.Name="Agent cache budget in gigabytes" />
+                                      AutomationProperties.Name="{loc:T Ui_543c9fb3c5}" />
                             <TextBlock Text="{Binding CacheBudgetText}" Style="{StaticResource CaptionText}"
                                        VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
@@ -146,13 +146,13 @@
                         <Border Style="{StaticResource RowCard}"
                                 Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
                             <StackPanel>
-                                <TextBlock Text="No supported agents detected" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_d4d5437dea}" FontWeight="SemiBold" />
                                 <TextBlock Text="{Binding EmptyText}" Style="{StaticResource CaptionText}"
                                            TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                                <Button Content="Refresh discovery" Style="{StaticResource SecondaryButton}"
+                                <Button Content="{loc:T Ui_fb0dcef68f}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding RefreshCommand}" HorizontalAlignment="Left"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="Refresh agent discovery" />
+                                        AutomationProperties.Name="{loc:T Ui_13bb6d161f}" />
                             </StackPanel>
                         </Border>
 
@@ -183,7 +183,7 @@
                                                 </TextBlock>
                                                 <TextBlock Text="{Binding RunningText}" Style="{StaticResource CaptionText}" />
                                                 <TextBlock Style="{StaticResource CaptionText}">
-                                                    <Run Text="Cache: " />
+                                                    <Run Text="{loc:T Ui_731765c6bd}" />
                                                     <Run Text="{Binding CacheText, Mode=OneWay}" />
                                                     <Run Text=" · " />
                                                     <Run Text="{Binding StartupText, Mode=OneWay}" />
@@ -191,13 +191,13 @@
                                             </StackPanel>
                                             <WrapPanel Grid.Column="2" VerticalAlignment="Center"
                                                        Margin="{StaticResource Thickness.1}">
-                                                <Button Content="Run in sandbox"
+                                                <Button Content="{loc:T Ui_483c202e08}"
                                                         Style="{StaticResource SecondaryButton}"
                                                         Command="{Binding DataContext.RunInSandboxCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}"
                                                         Margin="{StaticResource Thickness.1}"
                                                         AutomationProperties.Name="{Binding RunSandboxAutomationName}" />
-                                                <Button Content="Clean cache"
+                                                <Button Content="{loc:T Ui_4e50c2b76d}"
                                                         Style="{StaticResource PillButton}"
                                                         Command="{Binding DataContext.CleanCacheCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                         CommandParameter="{Binding}"
@@ -220,21 +220,21 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Agent footprint report" FontSize="16" FontWeight="SemiBold" />
-                                <TextBlock Text="Read-only: startup entries, scheduled tasks, folder sizes and listening-port ownership."
+                                <TextBlock Text="{loc:T Ui_6ac3581d1d}" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="{loc:T Ui_dcc4c88f3e}"
                                            Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                 <TextBlock Text="{Binding FootprintSummary}" FontWeight="SemiBold"
                                            Margin="{StaticResource Thickness.1}" />
                             </StackPanel>
-                            <Button Grid.Column="1" Content="Export redacted Markdown"
+                            <Button Grid.Column="1" Content="{loc:T Ui_609f411d35}"
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ExportFootprintCommand}"
                                     VerticalAlignment="Top"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="Export the redacted agent footprint report" />
+                                    AutomationProperties.Name="{loc:T Ui_3944b5e5f8}" />
                         </Grid>
 
-                        <TextBlock Text="Starts with Windows" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_ab9e1754ae}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding StartupEntries}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -250,7 +250,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="Scheduled tasks owned by agents" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_c71a5e88d6}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding ScheduledTasks}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -266,7 +266,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="Folders they write to (sizes only)" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_62304a405b}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding Folders}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
@@ -293,7 +293,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="Local listening ports owned by agent processes" Style="{StaticResource SectionTitle}"
+                        <TextBlock Text="{loc:T Ui_c304af31b6}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
                         <ItemsControl ItemsSource="{Binding Ports}" Style="{StaticResource CardList}">
                             <ItemsControl.ItemContainerStyle>
