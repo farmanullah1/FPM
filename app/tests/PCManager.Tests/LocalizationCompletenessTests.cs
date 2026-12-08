@@ -67,8 +67,15 @@ public sealed class LocalizationCompletenessTests
 
         foreach (string file in XamlFiles())
         {
+            string xaml = File.ReadAllText(file);
             foreach (Match match in Regex.Matches(
-                File.ReadAllText(file), @"\{loc:(?:T|Bind|Name)\s+([A-Za-z0-9_.]+)\}"))
+                xaml, @"\{loc:(?:T|Bind|Name)\s+([A-Za-z0-9_.]+)\}"))
+            {
+                used.Add(match.Groups[1].Value);
+            }
+
+            foreach (Match match in Regex.Matches(
+                xaml, @"Path=\[([A-Za-z0-9_.]+)\]"))
             {
                 used.Add(match.Groups[1].Value);
             }

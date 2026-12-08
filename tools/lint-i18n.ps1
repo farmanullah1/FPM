@@ -1,10 +1,11 @@
 <#
 .SYNOPSIS
-    Fails when XAML has a hard-coded user-facing string or a {loc:T} key is missing.
+    Fails when XAML has a hard-coded user-facing string or a localized key is missing.
 .DESCRIPTION
     V8-21b gate. The neutral Strings.resx is the English baseline; every XAML
     Text/Content/Header/ToolTip/Title/AutomationProperties literal must use
-    {loc:T Key}. Pure glyphs and markup/bindings are allowed.
+    {loc:T Key}, {loc:Name Key} or a LocalizedText indexer binding. Pure glyphs
+    and other markup/bindings are allowed.
 #>
 [CmdletBinding()]
 param(
@@ -47,6 +48,10 @@ foreach ($file in $xamlFiles) {
     }
 
     foreach ($match in [regex]::Matches($text, '\{loc:(?:T|Bind|Name)\s+([A-Za-z0-9_.]+)\}')) {
+        [void]$used.Add($match.Groups[1].Value)
+    }
+
+    foreach ($match in [regex]::Matches($text, 'Path=\[([A-Za-z0-9_.]+)\]')) {
         [void]$used.Add($match.Groups[1].Value)
     }
 }
