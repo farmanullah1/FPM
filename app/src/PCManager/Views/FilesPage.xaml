@@ -4,7 +4,7 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:converters="clr-namespace:PCManager.Converters"
              xmlns:core="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
-             AutomationProperties.Name="{loc:Bind Ui_6ce6c512ea}">
+             AutomationProperties.Name="{loc:Name Ui_6ce6c512ea}">
 
     <UserControl.Resources>
         <converters:LocalThumbnailConverter x:Key="LocalThumbnail" />
@@ -31,18 +31,18 @@
             <WrapPanel Margin="{StaticResource Thickness.1}">
                 <Button Content="{loc:T Ui_a862c2b21b}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.Downloads}"
-                        AutomationProperties.Name="{loc:Bind Ui_e2c769a99b}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_e2c769a99b}" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_73dd2f312b}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.LargeFiles}"
-                        AutomationProperties.Name="{loc:Bind Ui_8a6afcf467}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_8a6afcf467}" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_889a9cca7b}" Style="{StaticResource PillButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="{x:Static core:FilesTab.Duplicates}"
-                        AutomationProperties.Name="{loc:Bind Ui_9beaeca00e}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_9beaeca00e}" Margin="{StaticResource Thickness.1}" />
             </WrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Bind Ui_61caba8e83}" />
+                       AutomationProperties.Name="{loc:Name Ui_61caba8e83}" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -55,7 +55,7 @@
                         <ComboBox ItemsSource="{Binding DownloadsFilterOptions}"
                                   SelectedValue="{Binding SelectedDownloadsFilter, Mode=TwoWay}"
                                   SelectedValuePath="Value" DisplayMemberPath="Label"
-                                  MinWidth="170" AutomationProperties.Name="{loc:Bind Ui_78ffe5f063}"
+                                  MinWidth="170" AutomationProperties.Name="{loc:Name Ui_78ffe5f063}"
                                   Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding DownloadsSummary}" Style="{StaticResource CaptionText}"
                                    VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
@@ -86,7 +86,7 @@
                                         <Button Grid.Column="3" Content="{loc:T Ui_f963014162}" Style="{StaticResource PillButton}"
                                                 Command="{Binding DataContext.OpenFileLocationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding Path}"
-                                                AutomationProperties.Name="{loc:Bind Ui_3e3e6fccc7}" />
+                                                AutomationProperties.Name="{loc:Name Ui_3e3e6fccc7}" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -102,7 +102,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox Text="{Binding ScanPath, UpdateSourceTrigger=PropertyChanged}"
-                                 ToolTip="{loc:T Ui_e09a0f5f5d}" AutomationProperties.Name="{loc:Bind Ui_0597bfa32d}" />
+                                 ToolTip="{loc:T Ui_e09a0f5f5d}" AutomationProperties.Name="{loc:Name Ui_0597bfa32d}" />
                         <TextBlock Grid.Column="1" Text="{Binding LargeThresholdText}" Style="{StaticResource CaptionText}"
                                    VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
                     </Grid>
@@ -115,12 +115,12 @@
                         <ComboBox ItemsSource="{Binding LargeCategoryOptions}"
                                   SelectedValue="{Binding SelectedLargeCategory, Mode=TwoWay}"
                                   SelectedValuePath="Value" DisplayMemberPath="Label"
-                                  MinWidth="130" AutomationProperties.Name="{loc:Bind Ui_7b68eab23c}"
+                                  MinWidth="130" AutomationProperties.Name="{loc:Name Ui_7b68eab23c}"
                                   Margin="{StaticResource Thickness.1}" />
                         <ComboBox ItemsSource="{Binding LargeSortOptions}"
                                   SelectedValue="{Binding SelectedLargeSort, Mode=TwoWay}"
                                   SelectedValuePath="Value" DisplayMemberPath="Label"
-                                  MinWidth="130" AutomationProperties.Name="{loc:Bind Ui_819740f211}"
+                                  MinWidth="130" AutomationProperties.Name="{loc:Name Ui_819740f211}"
                                   Margin="{StaticResource Thickness.1}" />
                     </WrapPanel>
                     <TextBlock Text="{Binding LargeFilesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
@@ -155,7 +155,7 @@
                                         <Button Grid.Column="4" Content="{loc:T Ui_3e3e6fccc7}" Style="{StaticResource PillButton}"
                                                 Command="{Binding DataContext.OpenFileLocationCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding Path}"
-                                                AutomationProperties.Name="{loc:Bind Ui_3e3e6fccc7}" />
+                                                AutomationProperties.Name="{loc:Name Ui_3e3e6fccc7}" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -169,15 +169,15 @@
                         <ComboBox ItemsSource="{Binding KeepRuleOptions}"
                                   SelectedValue="{Binding SelectedKeepRule, Mode=TwoWay}"
                                   SelectedValuePath="Value" DisplayMemberPath="Label"
-                                  MinWidth="140" AutomationProperties.Name="{loc:Bind Ui_75a0881ac8}"
+                                  MinWidth="140" AutomationProperties.Name="{loc:Name Ui_75a0881ac8}"
                                   Margin="{StaticResource Thickness.1}" />
                         <TextBox Text="{Binding PreferredKeepFolder, UpdateSourceTrigger=PropertyChanged}"
                                  MinWidth="180" ToolTip="{loc:T Ui_a71c1535f6}"
-                                 AutomationProperties.Name="{loc:Bind Ui_f8b3a6c608}"
+                                 AutomationProperties.Name="{loc:Name Ui_f8b3a6c608}"
                                  Margin="{StaticResource Thickness.1}" />
                         <CheckBox Content="{loc:T Ui_2f27f3972b}" IsChecked="{Binding ShowThumbnails, Mode=TwoWay}"
                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.2}"
-                                  AutomationProperties.Name="{loc:Bind Ui_9192440a9c}" />
+                                  AutomationProperties.Name="{loc:Name Ui_9192440a9c}" />
                     </WrapPanel>
                     <TextBlock Text="{Binding DuplicatesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
                     <TextBlock Text="{loc:T Ui_960c8919ca}"
@@ -243,11 +243,11 @@
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                             <Button Content="{loc:T Ui_e0f017e3a5}" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding ConfirmRecycleCommand}"
-                                    AutomationProperties.Name="{loc:Bind Ui_e0f017e3a5}"
+                                    AutomationProperties.Name="{loc:Name Ui_e0f017e3a5}"
                                     Margin="{StaticResource Thickness.1}" />
                             <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CancelReviewCommand}"
-                                    AutomationProperties.Name="{loc:Bind Ui_1965ca22b0}"
+                                    AutomationProperties.Name="{loc:Name Ui_1965ca22b0}"
                                     Margin="{StaticResource Thickness.1}" />
                         </StackPanel>
                     </StackPanel>
@@ -269,11 +269,11 @@
                            TextTrimming="CharacterEllipsis" />
                 <Button Grid.Column="1" Content="{loc:T Ui_719ea396ad}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding ClearSelectionCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_5dac72fd16}"
+                        AutomationProperties.Name="{loc:Name Ui_5dac72fd16}"
                         Margin="{StaticResource Thickness.1}" />
                 <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" MaxWidth="160"
                         Command="{Binding ReviewRecycleCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_e46b662eae}"
+                        AutomationProperties.Name="{loc:Name Ui_e46b662eae}"
                         ToolTip="{loc:T Ui_c8df89c915}"
                         Margin="{StaticResource Thickness.1}">
                     <TextBlock Text="{Binding RecycleButtonText}" TextWrapping="Wrap" TextAlignment="Center" />

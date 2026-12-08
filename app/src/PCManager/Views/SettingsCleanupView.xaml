@@ -7,7 +7,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="cleanup"
-                AutomationProperties.Name="{loc:Bind Ui_ddd04b2bb1}" />
+                AutomationProperties.Name="{loc:Name Ui_ddd04b2bb1}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
@@ -48,13 +48,13 @@
                 <TextBlock Text="{loc:T Ui_29b38a9c47}" FontSize="17" FontWeight="SemiBold" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_cc2a839af6}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_cc2a839af6}"
+                          AutomationProperties.Name="{loc:Name Ui_cc2a839af6}"
                           IsChecked="{Binding CleanupQuarantineByDefault, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_1fd20d849a}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_c0c1608289}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_c0c1608289}"
+                          AutomationProperties.Name="{loc:Name Ui_c0c1608289}"
                           IsChecked="{Binding CleanupCreateRestorePoint, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_2df6933170}" />

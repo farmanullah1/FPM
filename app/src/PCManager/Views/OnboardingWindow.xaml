@@ -10,7 +10,7 @@
         Background="{DynamicResource App.Background}"
         Foreground="{DynamicResource App.Text}"
         FontFamily="Segoe UI Variable Text, Segoe UI"
-        AutomationProperties.Name="{loc:Bind Ui_04c12bb554}"
+        AutomationProperties.Name="{loc:Name Ui_04c12bb554}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
 
@@ -33,7 +33,7 @@
                     <ComboBox ItemsSource="{Binding ThemeOptions}"
                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
                               MinWidth="180" Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="{loc:Bind Ui_9f7402ec4f}" />
+                              AutomationProperties.Name="{loc:Name Ui_9f7402ec4f}" />
                 </StackPanel>
             </Border>
 
@@ -52,7 +52,7 @@
                               Content="{loc:T Ui_0e29be9058}"
                               IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}"
                               Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="{loc:Bind Ui_7a944377b1}" />
+                              AutomationProperties.Name="{loc:Name Ui_7a944377b1}" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="{loc:T Ui_9df3837f81}" />
                 </StackPanel>
@@ -66,7 +66,7 @@
                     <ComboBox ItemsSource="{Binding ScheduleCadences}"
                               SelectedItem="{Binding ScheduleCadence, Mode=TwoWay}"
                               MinWidth="180" Margin="{StaticResource Thickness.2}"
-                              AutomationProperties.Name="{loc:Bind Ui_780b718bbd}" />
+                              AutomationProperties.Name="{loc:Name Ui_780b718bbd}" />
                     <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                Text="{loc:T Ui_fbadd664b9}" />
                 </StackPanel>
@@ -84,9 +84,9 @@
                         Margin="{StaticResource Thickness.3}">
                 <Button Content="{loc:T Ui_3da474537a}" Style="{StaticResource SecondaryButton}"
                         Margin="{StaticResource Thickness.2}" Click="Skip_Click"
-                        AutomationProperties.Name="{loc:Bind Ui_0e4aaf5695}" />
+                        AutomationProperties.Name="{loc:Name Ui_0e4aaf5695}" />
                 <Button Content="{loc:T Ui_849f3d9b83}" Style="{StaticResource PrimaryButton}"
-                        Click="Tour_Click" AutomationProperties.Name="{loc:Bind Ui_849f3d9b83}" />
+                        Click="Tour_Click" AutomationProperties.Name="{loc:Name Ui_849f3d9b83}" />
             </StackPanel>
         </StackPanel>
     </ScrollViewer>

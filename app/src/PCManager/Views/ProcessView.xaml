@@ -4,7 +4,7 @@
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views"
              xmlns:vm="clr-namespace:PCManager.ViewModels;assembly=PCManager.ViewModels"
-             AutomationProperties.Name="{loc:Bind Ui_12f4c13a6a}">
+             AutomationProperties.Name="{loc:Name Ui_12f4c13a6a}">
 
     <!-- §7.4 Process page (§M4): in-app page with the back arrow from the shell, a Pop-out, and the
          Apps · Background · Memory tabs. The Memory tab hosts the existing Memory view. -->
@@ -130,18 +130,18 @@
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                 <Button Content="{loc:T Ui_d9a36850b7}" Style="{StaticResource AppsTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="apps"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_f98e6e3fe1}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_f98e6e3fe1}" />
                 <Button Content="{loc:T Ui_64dd60fe1a}" Style="{StaticResource BackgroundTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="background"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_b8fa0b1084}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_b8fa0b1084}" />
                 <Button Content="{loc:T Ui_89c8a2851d}" Style="{StaticResource MemoryTabButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="memory"
-                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_28c544426d}" />
+                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_28c544426d}" />
             </StackPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Bind Ui_e19a92ef93}" />
+                       AutomationProperties.Name="{loc:Name Ui_e19a92ef93}" />
         </StackPanel>
 
         <!-- Apps and Background live in the scroll region; Memory brings its own page. -->
@@ -164,11 +164,11 @@
                         </Grid.ColumnDefinitions>
                         <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="{loc:T Ui_ba1c679bd6}"
-                                 AutomationProperties.Name="{loc:Bind Ui_ba1c679bd6}" />
+                                 AutomationProperties.Name="{loc:Name Ui_ba1c679bd6}" />
                         <ComboBox Grid.Column="1" ItemsSource="{Binding SortOptions}"
                                   SelectedItem="{Binding Sort, Mode=TwoWay}"
                                   MinWidth="108" Margin="{StaticResource Thickness.2}"
-                                  AutomationProperties.Name="{loc:Bind Ui_ee3bf4c946}" />
+                                  AutomationProperties.Name="{loc:Name Ui_ee3bf4c946}" />
                     </Grid>
 
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
@@ -249,7 +249,7 @@
                 BorderBrush="{DynamicResource App.Warning}" BorderThickness="0,1,0,0"
                 Padding="{StaticResource Thickness.2}"
                 Visibility="{Binding NeedsEndTaskConfirm, Converter={StaticResource BoolToVisibility}}"
-                AutomationProperties.Name="{loc:Bind Ui_552aad1f9d}">
+                AutomationProperties.Name="{loc:Name Ui_552aad1f9d}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -261,11 +261,11 @@
                     <Button Content="{loc:T Ui_fecf690710}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding CancelEndTaskCommand}"
                             Margin="{StaticResource Thickness.1}"
-                            AutomationProperties.Name="{loc:Bind Ui_7cc21eb2c4}" />
+                            AutomationProperties.Name="{loc:Name Ui_7cc21eb2c4}" />
                     <Button Content="{loc:T Ui_78b2f1c949}" Style="{StaticResource PrimaryButton}"
                             Command="{Binding ConfirmEndTaskCommand}"
                             Margin="{StaticResource Thickness.1}"
-                            AutomationProperties.Name="{loc:Bind Ui_78b2f1c949}" />
+                            AutomationProperties.Name="{loc:Name Ui_78b2f1c949}" />
                 </StackPanel>
             </Grid>
         </Border>

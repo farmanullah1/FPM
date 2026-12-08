@@ -54,7 +54,7 @@
 
                     <Button Grid.Column="2" Style="{StaticResource PrimaryButton}"
                             VerticalAlignment="Center" Command="{Binding FixBannerCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_f6aec3a2ea}">
+                            AutomationProperties.Name="{loc:Name Ui_f6aec3a2ea}">
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="WindowsUpdate" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
                             <TextBlock Text="{Binding BannerActionText}" VerticalAlignment="Center" />
@@ -89,7 +89,7 @@
                                        HorizontalAlignment="Right" />
                             <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource PillButton}"
                                     HorizontalAlignment="Right" Command="{Binding CancelQuickScanCommand}"
-                                    Margin="0,0,80,0" AutomationProperties.Name="{loc:Bind Ui_0cc7d55227}" />
+                                    Margin="0,0,80,0" AutomationProperties.Name="{loc:Name Ui_0cc7d55227}" />
                         </Grid>
                         <TextBlock Text="{Binding QuickScanStatus}" Style="{StaticResource CaptionText}"
                                    Margin="0,4,0,0" />
@@ -210,11 +210,11 @@
                                                     CommandParameter="{Binding}">
                                                 <Button.Style>
                                                     <Style TargetType="Button" BasedOn="{StaticResource PillButton}">
-                                                        <Setter Property="ToolTip" Value="{loc:Bind Ui_5802ee6367}" />
+                                                        <Setter Property="ToolTip" Value="{loc:Name Ui_5802ee6367}" />
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsAllowed}" Value="True">
-                                                                <Setter Property="Content" Value="{loc:Bind Ui_77c7b4909d}" />
-                                                                <Setter Property="ToolTip" Value="{loc:Bind Ui_3f250c083c}" />
+                                                                <Setter Property="Content" Value="{loc:Name Ui_77c7b4909d}" />
+                                                                <Setter Property="ToolTip" Value="{loc:Name Ui_3f250c083c}" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>

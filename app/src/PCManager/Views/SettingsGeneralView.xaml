@@ -6,7 +6,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="general"
-                AutomationProperties.Name="{loc:Bind Ui_9a0e8ed4ec}" />
+                AutomationProperties.Name="{loc:Name Ui_9a0e8ed4ec}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <Grid>
@@ -58,7 +58,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_4f3faa81ec}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="{loc:Bind Ui_4f3faa81ec}"
+                          AutomationProperties.Name="{loc:Name Ui_4f3faa81ec}"
                           IsChecked="{Binding RestoreToolbarAtSignIn, Mode=TwoWay}" />
             </Grid>
         </Border>
@@ -84,7 +84,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_84362995a4}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="{loc:Bind Ui_84362995a4}"
+                          AutomationProperties.Name="{loc:Name Ui_84362995a4}"
                           IsChecked="{Binding RememberLastPage, Mode=TwoWay}" />
             </Grid>
         </Border>
@@ -103,7 +103,7 @@
                 <ComboBox Grid.Column="1" MinWidth="180" MaxWidth="180" VerticalAlignment="Center"
                           SelectedValuePath="Tag"
                           SelectedValue="{Binding Language, Mode=TwoWay}"
-                          AutomationProperties.Name="{loc:Bind Ui_89b86ab0e6}">
+                          AutomationProperties.Name="{loc:Name Ui_89b86ab0e6}">
                     <ComboBoxItem Content="{loc:T Ui_649df08a44}" Tag="en" />
                     <ComboBoxItem Content="{loc:T Ui_df264a25bf}" Tag="ur" />
                 </ComboBox>
@@ -115,10 +115,10 @@
                 <TextBlock Text="{loc:T Ui_60b586e873}" FontSize="17" FontWeight="SemiBold" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_d5908f00a9}"
                           Margin="{StaticResource Thickness.3}" IsChecked="{Binding ShowSplash, Mode=TwoWay}"
-                          AutomationProperties.Name="{loc:Bind Ui_d5908f00a9}" />
+                          AutomationProperties.Name="{loc:Name Ui_d5908f00a9}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_3df430bf5f}"
                           Margin="{StaticResource Thickness.2}" IsChecked="{Binding CloseToTray, Mode=TwoWay}"
-                          AutomationProperties.Name="{loc:Bind Ui_3df430bf5f}" />
+                          AutomationProperties.Name="{loc:Name Ui_3df430bf5f}" />
             </StackPanel>
         </Border>
     </StackPanel>

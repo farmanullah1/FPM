@@ -84,12 +84,12 @@
 
                     <Button Grid.Column="3" Content="{loc:T Ui_df316e17de}" Style="{StaticResource CaptionButton}"
                             Width="24" Height="24" Command="{Binding ToggleDrawerCommand}"
-                            ToolTip="{loc:T Ui_c4ad7e8e67}" AutomationProperties.Name="{loc:Bind Ui_c4ad7e8e67}" />
+                            ToolTip="{loc:T Ui_c4ad7e8e67}" AutomationProperties.Name="{loc:Name Ui_c4ad7e8e67}" />
 
                     <!-- V8-13c owns pin/close placement in the “…” flyout; keep the names for
                          the existing dock pin behaviour until that card lands. -->
                     <Button x:Name="PinButton" Visibility="Collapsed" Width="0" Height="0"
-                            Click="Pin_Click" AutomationProperties.Name="{loc:Bind Ui_f4e12ac3ff}">
+                            Click="Pin_Click" AutomationProperties.Name="{loc:Name Ui_f4e12ac3ff}">
                         <Path x:Name="PinIcon" />
                     </Button>
                 </Grid>
@@ -212,7 +212,7 @@
                                 Margin="{StaticResource Thickness.1}" />
                         <Button Content="{loc:T Ui_df316e17de}" Style="{StaticResource CaptionButton}"
                                 Width="24" Height="24" Command="{Binding ToggleDrawerCommand}"
-                                ToolTip="{loc:T Ui_c4ad7e8e67}" AutomationProperties.Name="{loc:Bind Ui_c4ad7e8e67}"
+                                ToolTip="{loc:T Ui_c4ad7e8e67}" AutomationProperties.Name="{loc:Name Ui_c4ad7e8e67}"
                                 HorizontalAlignment="Center" />
                     </StackPanel>
                 </Border>

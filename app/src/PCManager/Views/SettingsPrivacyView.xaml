@@ -6,7 +6,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="privacy"
-                AutomationProperties.Name="{loc:Bind Ui_82a2c820ee}" />
+                AutomationProperties.Name="{loc:Name Ui_82a2c820ee}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
@@ -35,7 +35,7 @@
                 <Button Content="{loc:T Ui_574ec26401}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                         Command="{Binding RefreshDiagnosticsCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_81e10550b4}" />
+                        AutomationProperties.Name="{loc:Name Ui_81e10550b4}" />
                 <TextBlock Text="{Binding DiagnosticsStatusText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" />
             </StackPanel>
@@ -56,11 +56,11 @@
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.3}">
                     <Button Content="{loc:T Ui_d18ef7b173}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding ExportSettingsCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_f313c702fc}" />
+                            AutomationProperties.Name="{loc:Name Ui_f313c702fc}" />
                     <Button Content="{loc:T Ui_a04343020b}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.2}"
                             Command="{Binding ImportSettingsCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_9bc4a68196}" />
+                            AutomationProperties.Name="{loc:Name Ui_9bc4a68196}" />
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -106,19 +106,19 @@
                 <WrapPanel Margin="{StaticResource Thickness.2}">
                     <Button Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.RefreshCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_b63bd98dba}" />
+                            AutomationProperties.Name="{loc:Name Ui_b63bd98dba}" />
                     <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.OpenDataFolderCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_8f7e8b8979}" />
+                            AutomationProperties.Name="{loc:Name Ui_8f7e8b8979}" />
                     <Button Content="{loc:T Ui_532ffc7ab0}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearLogsCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_5967cdbec4}" />
+                            AutomationProperties.Name="{loc:Name Ui_5967cdbec4}" />
                     <Button Content="{loc:T Ui_9d93838bb1}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearGrowthCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_9d93838bb1}" />
+                            AutomationProperties.Name="{loc:Name Ui_9d93838bb1}" />
                     <Button Content="{loc:T Ui_4e7bafb866}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.1}" Command="{Binding Privacy.ClearHistoryCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_4e7bafb866}" />
+                            AutomationProperties.Name="{loc:Name Ui_4e7bafb866}" />
                 </WrapPanel>
                 <TextBlock Text="{Binding Privacy.StatusMessage}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" />

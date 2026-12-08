@@ -16,7 +16,7 @@
                         <StackPanel>
                             <ToggleButton x:Name="HeaderSite"
                                           Content="{TemplateBinding Header}"
-                                          AutomationProperties.Name="{loc:Bind Ui_section_toggle}"
+                                          AutomationProperties.Name="{loc:Name Ui_section_toggle}"
                                           IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                           Focusable="True"
                                           Background="Transparent"
@@ -101,7 +101,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Grid>
                                     <TextBox Text="{Binding SettingsSearchText, UpdateSourceTrigger=PropertyChanged}"
-                                             AutomationProperties.Name="{loc:Bind Ui_9a6f37a7bf}"
+                                             AutomationProperties.Name="{loc:Name Ui_9a6f37a7bf}"
                                              ToolTip="{loc:T Ui_ad798bd54f}"
                                              VerticalContentAlignment="Center"
                                              MinHeight="34" />
@@ -114,7 +114,7 @@
                                 <Button Grid.Column="1" Content="{loc:T Ui_719ea396ad}" Style="{StaticResource PillButton}"
                                         Margin="{StaticResource Thickness.2}"
                                         Command="{Binding ClearSettingsSearchCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_c2ba434756}"
+                                        AutomationProperties.Name="{loc:Name Ui_c2ba434756}"
                                         Visibility="{Binding HasSettingsSearch, Converter={StaticResource BoolToVisibility}}" />
                             </Grid>
                             <TextBlock Text="{Binding SettingsSearchSummary}" Style="{StaticResource CaptionText}"
@@ -132,7 +132,7 @@
                     </Border>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_73ab8f8cbf}"
+                              AutomationProperties.Name="{loc:Name Ui_73ab8f8cbf}"
                               IsExpanded="{Binding IsGeneralGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsGeneralGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -146,7 +146,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_b07d91ee97}"
+                              AutomationProperties.Name="{loc:Name Ui_b07d91ee97}"
                               IsExpanded="{Binding IsPerformanceGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsPerformanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -160,7 +160,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_231f7de16e}"
+                              AutomationProperties.Name="{loc:Name Ui_231f7de16e}"
                               IsExpanded="{Binding IsAppearanceGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsAppearanceGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -174,7 +174,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_670c247f07}"
+                              AutomationProperties.Name="{loc:Name Ui_670c247f07}"
                               IsExpanded="{Binding IsFeaturesGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsFeaturesGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -188,7 +188,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_1f1fca4a67}"
+                              AutomationProperties.Name="{loc:Name Ui_1f1fca4a67}"
                               IsExpanded="{Binding IsDesktopToolbarGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsDesktopToolbarGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -202,7 +202,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_48c8050cbb}"
+                              AutomationProperties.Name="{loc:Name Ui_48c8050cbb}"
                               IsExpanded="{Binding IsCleanupGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsCleanupGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -216,7 +216,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_176644dc07}"
+                              AutomationProperties.Name="{loc:Name Ui_176644dc07}"
                               IsExpanded="{Binding IsNotificationsGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsNotificationsGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -230,7 +230,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_7302bbbee7}"
+                              AutomationProperties.Name="{loc:Name Ui_7302bbbee7}"
                               IsExpanded="{Binding IsPrivacyGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsPrivacyGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -244,7 +244,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_4fa3e622c9}"
+                              AutomationProperties.Name="{loc:Name Ui_4fa3e622c9}"
                               IsExpanded="{Binding IsHelpGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsHelpGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -258,7 +258,7 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
-                              AutomationProperties.Name="{loc:Bind Ui_feb9447024}"
+                              AutomationProperties.Name="{loc:Name Ui_feb9447024}"
                               IsExpanded="{Binding IsAboutGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsAboutGroupVisible, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>

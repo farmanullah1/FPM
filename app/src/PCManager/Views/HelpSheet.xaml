@@ -6,7 +6,7 @@
              Background="Transparent"
              PreviewKeyDown="Root_PreviewKeyDown"
              Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}"
-             AutomationProperties.Name="{loc:Bind Ui_332e94391a}">
+             AutomationProperties.Name="{loc:Name Ui_332e94391a}">
 
     <Grid>
         <Border x:Name="DimLayer" Background="Transparent" />
@@ -50,7 +50,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Click="Close_Click"
-                            AutomationProperties.Name="{loc:Bind Ui_d3f4e289c2}" />
+                            AutomationProperties.Name="{loc:Name Ui_d3f4e289c2}" />
                 </Grid>
 
                 <ScrollViewer Grid.Row="1"
@@ -105,7 +105,7 @@
                             Content="{loc:T Ui_bbfa773e5a}"
                             Style="{StaticResource PrimaryButton}"
                             Click="Close_Click"
-                            AutomationProperties.Name="{loc:Bind Ui_99f968db27}" />
+                            AutomationProperties.Name="{loc:Name Ui_99f968db27}" />
                 </Grid>
             </Grid>
         </Border>

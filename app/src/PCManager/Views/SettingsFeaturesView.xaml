@@ -5,7 +5,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="features"
-                AutomationProperties.Name="{loc:Bind Ui_6c272d57e9}" />
+                AutomationProperties.Name="{loc:Name Ui_6c272d57e9}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
@@ -30,7 +30,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_9d8ade1148}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="{loc:Bind Ui_9d8ade1148}"
+                          AutomationProperties.Name="{loc:Name Ui_9d8ade1148}"
                           IsChecked="{Binding TextSelectionToolbarEnabled, Mode=TwoWay}" />
             </Grid>
         </Border>
@@ -42,7 +42,7 @@
                            Text="{loc:T Ui_c84ae9cbbc}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_792a4fe938}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_792a4fe938}"
+                          AutomationProperties.Name="{loc:Name Ui_792a4fe938}"
                           IsChecked="{Binding IsWindowsDebloatEnabled, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_0b0fd665bb}" />
@@ -56,16 +56,16 @@
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                             <Button Content="{loc:T Ui_26563efc2a}" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding TurnOnWindowsDebloatCommand}"
-                                    AutomationProperties.Name="{loc:Bind Ui_19f9c5c737}" />
+                                    AutomationProperties.Name="{loc:Name Ui_19f9c5c737}" />
                             <Button Content="{loc:T Ui_e457149073}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CancelWindowsDebloatCommand}" Margin="{StaticResource Thickness.2}"
-                                    AutomationProperties.Name="{loc:Bind Ui_7511b7b8b8}" />
+                                    AutomationProperties.Name="{loc:Name Ui_7511b7b8b8}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_5fc06691b8}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_5fc06691b8}"
+                          AutomationProperties.Name="{loc:Name Ui_5fc06691b8}"
                           IsChecked="{Binding IsAndroidDebloatEnabled, Mode=TwoWay}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_d91a4b3405}" />
@@ -79,10 +79,10 @@
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                             <Button Content="{loc:T Ui_26563efc2a}" Style="{StaticResource PrimaryButton}"
                                     Command="{Binding TurnOnAndroidDebloatCommand}"
-                                    AutomationProperties.Name="{loc:Bind Ui_67f50ae53a}" />
+                                    AutomationProperties.Name="{loc:Name Ui_67f50ae53a}" />
                             <Button Content="{loc:T Ui_e457149073}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding CancelAndroidDebloatCommand}" Margin="{StaticResource Thickness.2}"
-                                    AutomationProperties.Name="{loc:Bind Ui_4b15f48240}" />
+                                    AutomationProperties.Name="{loc:Name Ui_4b15f48240}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

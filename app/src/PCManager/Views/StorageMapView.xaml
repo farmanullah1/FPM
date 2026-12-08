@@ -19,7 +19,7 @@
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding ScanCommand}"
                         ToolTip="{loc:T Ui_7e730657ae}"
-                        AutomationProperties.Name="{loc:Bind Ui_2c21b990d5}">
+                        AutomationProperties.Name="{loc:Name Ui_2c21b990d5}">
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{loc:T Ui_8d4df88baf}" VerticalAlignment="Center" />
@@ -40,7 +40,7 @@
                         Style="{StaticResource PillButton}"
                         Command="{Binding GoUpCommand}"
                         ToolTip="{Binding ParentPath}"
-                        AutomationProperties.Name="{loc:Bind Ui_443404d2d8}" />
+                        AutomationProperties.Name="{loc:Name Ui_443404d2d8}" />
                 <TextBlock Grid.Column="1"
                            Text="{Binding CurrentPath}"
                            Margin="{StaticResource Thickness.2}"
@@ -51,7 +51,7 @@
 
             <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
                      ToolTip="{loc:T Ui_bcd79421ec}"
-                     AutomationProperties.Name="{loc:Bind Ui_9af7431fee}" />
+                     AutomationProperties.Name="{loc:Name Ui_9af7431fee}" />
 
             <TextBlock Text="{Binding SummaryText}"
                        Style="{StaticResource CaptionText}"
@@ -96,13 +96,13 @@
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.DrillDownCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="{loc:Bind Ui_69ba3efe04}" />
+                                            AutomationProperties.Name="{loc:Name Ui_69ba3efe04}" />
                                     <Button Content="{loc:T Ui_8b3ee45765}"
                                             Style="{StaticResource PillButton}"
                                             Margin="{StaticResource Thickness.1}"
                                             Command="{Binding DataContext.OpenInExplorerCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="{loc:Bind Ui_b2b37913d8}" />
+                                            AutomationProperties.Name="{loc:Name Ui_b2b37913d8}" />
                                 </StackPanel>
                             </Grid>
                         </Border>

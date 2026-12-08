@@ -23,7 +23,7 @@
 
                 <!-- O11: the tools settings expander keeps the toolbar switch and shortcut together. -->
                 <Expander Header="{loc:T Ui_2378e8adda}" IsExpanded="{Binding IsToolsSettingsOpen, Mode=TwoWay}"
-                          Margin="0,0,0,10" AutomationProperties.Name="{loc:Bind Ui_2378e8adda}">
+                          Margin="0,0,0,10" AutomationProperties.Name="{loc:Name Ui_2378e8adda}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
                             <TextBlock Text="{loc:T Ui_a82a648e93}" Style="{StaticResource SectionTitle}" />
@@ -35,13 +35,13 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBox x:Name="ShortcutBox" Text="{Binding CircleToActShortcut, Mode=OneWay}"
                                          IsReadOnly="True" PreviewKeyDown="ShortcutBox_PreviewKeyDown"
-                                         AutomationProperties.Name="{loc:Bind Ui_a82a648e93}" />
+                                         AutomationProperties.Name="{loc:Name Ui_a82a648e93}" />
                                 <Button Grid.Column="1" Content="{loc:T Ui_042dc4512f}" Style="{StaticResource PillButton}"
                                         ToolTip="{loc:T Ui_604e3e8385}"
-                                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_a9eec0bde0}" />
+                                        Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_a9eec0bde0}" />
                                 <Button Grid.Column="2" Content="×" Style="{StaticResource PillButton}"
                                         Command="{Binding ClearShortcutCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_d0eacff8d8}" />
+                                        AutomationProperties.Name="{loc:Name Ui_d0eacff8d8}" />
                             </Grid>
                             <TextBlock Text="{Binding ShortcutStatus}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
@@ -110,14 +110,14 @@
                 </ItemsControl>
 
                 <Expander Header="{loc:T Ui_d20743dbd3}" IsExpanded="{Binding IsToolbarEditorOpen, Mode=TwoWay}"
-                          Margin="0,10,0,0" AutomationProperties.Name="{loc:Bind Ui_66789a8ff4}">
+                          Margin="0,10,0,0" AutomationProperties.Name="{loc:Name Ui_66789a8ff4}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
                         <StackPanel>
                             <TextBlock Text="{loc:T Ui_1ea0e78cd6}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"
                                     Margin="{StaticResource Row.Margin}"
-                                    AutomationProperties.Name="{loc:Bind Ui_8e101e2b5b}">
+                                    AutomationProperties.Name="{loc:Name Ui_8e101e2b5b}">
                                 <StackPanel>
                                     <TextBlock Text="{loc:T Ui_131a90af8e}" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding ToolbarPreviewText}"
@@ -126,7 +126,7 @@
                                                Style="{StaticResource CaptionText}" />
                                 </StackPanel>
                             </Border>
-                            <ItemsControl ItemsSource="{Binding LayoutItems}" AutomationProperties.Name="{loc:Bind Ui_c04cafe7dd}">
+                            <ItemsControl ItemsSource="{Binding LayoutItems}" AutomationProperties.Name="{loc:Name Ui_c04cafe7dd}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}" Margin="{StaticResource Row.Margin}">

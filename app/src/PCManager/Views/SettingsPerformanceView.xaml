@@ -6,7 +6,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="performance"
-                AutomationProperties.Name="{loc:Bind Ui_464f2356ad}" />
+                AutomationProperties.Name="{loc:Name Ui_464f2356ad}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
             <StackPanel>
@@ -24,7 +24,7 @@
                     </StackPanel>
                     <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_df174a3f2f}"
                               VerticalAlignment="Center"
-                              AutomationProperties.Name="{loc:Bind Ui_9e25af32ef}"
+                              AutomationProperties.Name="{loc:Name Ui_9e25af32ef}"
                               IsChecked="{Binding SmartBoostEnabled, Mode=TwoWay}" />
                 </Grid>
 
@@ -32,7 +32,7 @@
                         TickFrequency="1" IsSnapToTickEnabled="True"
                         Value="{Binding SmartBoostThreshold, Mode=TwoWay}" Margin="{StaticResource Thickness.Top.4}" MaxWidth="520"
                         HorizontalAlignment="Left" Width="520"
-                        AutomationProperties.Name="{loc:Bind Ui_f09342570a}" />
+                        AutomationProperties.Name="{loc:Name Ui_f09342570a}" />
                 <Button Content="{loc:T Ui_3a859fa847}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.3}" Command="{Binding ResetThresholdCommand}" />
             </StackPanel>
@@ -55,7 +55,7 @@
                 <ComboBox Grid.Column="1" VerticalAlignment="Center" MinWidth="200"
                           ItemsSource="{Binding TempConsentOptions}"
                           SelectedItem="{Binding SelectedTempConsent, Mode=TwoWay}"
-                          AutomationProperties.Name="{loc:Bind Ui_97a987ab9d}" />
+                          AutomationProperties.Name="{loc:Name Ui_97a987ab9d}" />
             </Grid>
         </Border>
 
@@ -72,7 +72,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_697193e254}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="{loc:Bind Ui_fdd0736ff8}"
+                          AutomationProperties.Name="{loc:Name Ui_fdd0736ff8}"
                           IsChecked="{Binding UsageTrackingEnabled, Mode=TwoWay}" />
             </Grid>
         </Border>

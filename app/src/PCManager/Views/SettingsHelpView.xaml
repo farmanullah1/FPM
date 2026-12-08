@@ -14,7 +14,7 @@
                 <Button Content="{loc:T Ui_c02544522d}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding ReplayTourCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_ece4f094e3}" />
+                        AutomationProperties.Name="{loc:Name Ui_ece4f094e3}" />
                 <TextBlock Text="{loc:T Ui_420dbb5abc}" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.Top.2}" />
                 <TextBlock Text="{Binding PinToTaskbarText}" Style="{StaticResource CaptionText}"
@@ -32,7 +32,7 @@
                 <Button Content="{loc:T Ui_8ad4815755}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding RunReadinessCheckCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_8ad4815755}" />
+                        AutomationProperties.Name="{loc:Name Ui_8ad4815755}" />
                 <ItemsControl ItemsSource="{Binding ReadinessChecks}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -52,11 +52,11 @@
                                                VerticalAlignment="Center">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="{loc:Bind Ui_a126722ec0}" />
+                                                <Setter Property="Text" Value="{loc:Name Ui_a126722ec0}" />
                                                 <Setter Property="Foreground" Value="{DynamicResource App.Warning}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Passed}" Value="True">
-                                                        <Setter Property="Text" Value="{loc:Bind Ui_20c7c5522f}" />
+                                                        <Setter Property="Text" Value="{loc:Name Ui_20c7c5522f}" />
                                                         <Setter Property="Foreground" Value="{DynamicResource App.Success.Text}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -83,10 +83,10 @@
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                     <Button Content="{loc:T Ui_b26720e4a0}" Style="{StaticResource SecondaryButton}"
                             Command="{Binding OpenDataFolderCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_704bb44b1c}" />
+                            AutomationProperties.Name="{loc:Name Ui_704bb44b1c}" />
                     <Button Content="{loc:T Ui_e1fc538f86}" Style="{StaticResource SecondaryButton}"
                             Margin="{StaticResource Thickness.2}" Command="{Binding OpenLogFolderCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_997feb6c2e}" />
+                            AutomationProperties.Name="{loc:Name Ui_997feb6c2e}" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_6c1236823f}" />

@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             AutomationProperties.Name="{loc:Bind Ui_5d4677c6c4}">
+             AutomationProperties.Name="{loc:Name Ui_5d4677c6c4}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -22,7 +22,7 @@
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
                        AutomationProperties.LiveSetting="Polite"
-                       AutomationProperties.Name="{loc:Bind Ui_cf95c67199}" />
+                       AutomationProperties.Name="{loc:Name Ui_cf95c67199}" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -94,24 +94,24 @@
                                     Style="{StaticResource PrimaryButton}"
                                     Command="{Binding CreateSandboxCommand}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:Bind Ui_c19f328592}" />
+                                    AutomationProperties.Name="{loc:Name Ui_c19f328592}" />
                             <Button Content="{loc:T Ui_31af44341f}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding EnableSandboxCommand}"
                                     Visibility="{Binding IsFeatureOff, Converter={StaticResource BoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:Bind Ui_11da295f53}" />
+                                    AutomationProperties.Name="{loc:Name Ui_11da295f53}" />
                             <Button Content="{loc:T Ui_2fe8897f9e}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenWindowsFeaturesCommand}"
                                     Visibility="{Binding IsSandboxAvailable, Converter={StaticResource InverseBoolToVisibility}}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:Bind Ui_2d3e3bfb96}" />
+                                    AutomationProperties.Name="{loc:Name Ui_2d3e3bfb96}" />
                             <Button Content="{loc:T Ui_f186c8d380}"
                                     Style="{StaticResource SecondaryButton}"
                                     Command="{Binding OpenSandboxFolderCommand}"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:Bind Ui_77ae36ce33}" />
+                                    AutomationProperties.Name="{loc:Name Ui_77ae36ce33}" />
                             <TextBlock Text="{loc:T Ui_e47b1d3f95}"
                                        Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
@@ -133,7 +133,7 @@
                             <ComboBox ItemsSource="{Binding CacheBudgetOptions}"
                                       SelectedItem="{Binding SelectedCacheBudgetGb, Mode=TwoWay}"
                                       MinWidth="72" Margin="{StaticResource Thickness.1}"
-                                      AutomationProperties.Name="{loc:Bind Ui_543c9fb3c5}" />
+                                      AutomationProperties.Name="{loc:Name Ui_543c9fb3c5}" />
                             <TextBlock Text="{Binding CacheBudgetText}" Style="{StaticResource CaptionText}"
                                        VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
@@ -152,7 +152,7 @@
                                 <Button Content="{loc:T Ui_fb0dcef68f}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding RefreshCommand}" HorizontalAlignment="Left"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_13bb6d161f}" />
+                                        AutomationProperties.Name="{loc:Name Ui_13bb6d161f}" />
                             </StackPanel>
                         </Border>
 
@@ -231,7 +231,7 @@
                                     Command="{Binding ExportFootprintCommand}"
                                     VerticalAlignment="Top"
                                     Margin="{StaticResource Thickness.1}"
-                                    AutomationProperties.Name="{loc:Bind Ui_3944b5e5f8}" />
+                                    AutomationProperties.Name="{loc:Name Ui_3944b5e5f8}" />
                         </Grid>
 
                         <TextBlock Text="{loc:T Ui_ab9e1754ae}" Style="{StaticResource SectionTitle}"

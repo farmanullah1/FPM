@@ -46,7 +46,7 @@ foreach ($file in $xamlFiles) {
         }
     }
 
-    foreach ($match in [regex]::Matches($text, '\{loc:(?:T|Bind)\s+([A-Za-z0-9_.]+)\}')) {
+    foreach ($match in [regex]::Matches($text, '\{loc:(?:T|Bind|Name)\s+([A-Za-z0-9_.]+)\}')) {
         [void]$used.Add($match.Groups[1].Value)
     }
 }

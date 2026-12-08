@@ -104,11 +104,11 @@
                                 <Button Style="{StaticResource CaptionButton}" Content="&#x2039;"
                                         Width="18" Height="18" FontSize="11"
                                         Command="{Binding PreviousTipCommand}" ToolTip="{loc:T Ui_d56a1a1f4d}"
-                                        AutomationProperties.Name="{loc:Bind Ui_d56a1a1f4d}" />
+                                        AutomationProperties.Name="{loc:Name Ui_d56a1a1f4d}" />
                                 <Button Style="{StaticResource CaptionButton}" Content="&#x203A;"
                                         Width="18" Height="18" FontSize="11"
                                         Command="{Binding NextTipCommand}" ToolTip="{loc:T Ui_3b752c25f8}"
-                                        AutomationProperties.Name="{loc:Bind Ui_3b752c25f8}" />
+                                        AutomationProperties.Name="{loc:Name Ui_3b752c25f8}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
@@ -148,24 +148,24 @@
                             Background="{DynamicResource Surface.2}" BorderBrush="{DynamicResource App.Border}"
                             BorderThickness="1" CornerRadius="{StaticResource Radius.Card}"
                             Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}"
-                            AutomationProperties.Name="{loc:Bind Ui_e5f29810ab}">
+                            AutomationProperties.Name="{loc:Name Ui_e5f29810ab}">
                         <StackPanel>
                             <TextBlock Text="{Binding TempConsentText}" FontSize="11" TextWrapping="Wrap" />
                             <CheckBox Content="{loc:T Ui_ce637b0efa}"
                                       Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
                                       IsChecked="{Binding RememberTempChoice, Mode=TwoWay}"
-                                      AutomationProperties.Name="{loc:Bind Ui_3746d99893}" />
+                                      AutomationProperties.Name="{loc:Name Ui_3746d99893}" />
                             <StackPanel Orientation="Horizontal">
                                 <Button Content="{loc:T Ui_f7057556e5}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding AllowTempBoostCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_8abab95907}" />
+                                        AutomationProperties.Name="{loc:Name Ui_8abab95907}" />
                                 <Button Content="{loc:T Ui_26540b3611}" Style="{StaticResource PillButton}"
                                         Command="{Binding SkipTempBoostCommand}"
                                         Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_bb47ee2932}" />
+                                        AutomationProperties.Name="{loc:Name Ui_bb47ee2932}" />
                                 <Button Content="{loc:T Ui_e457149073}" Style="{StaticResource PillButton}"
                                         Command="{Binding CancelTempConsentCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_f5d48ddccf}" />
+                                        AutomationProperties.Name="{loc:Name Ui_f5d48ddccf}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -317,7 +317,7 @@
                             <!-- V8-07: one live line, "In progress · {n} apps", bound to the running count. -->
                             <TextBlock Text="{Binding ProcessCountText}" FontSize="10" FontWeight="SemiBold"
                                        Foreground="{DynamicResource App.AccentLabel}"
-                                       AutomationProperties.Name="{loc:Bind Ui_bd189c9903}" />
+                                       AutomationProperties.Name="{loc:Name Ui_bd189c9903}" />
                         </StackPanel>
                     </Grid>
                 </Button>

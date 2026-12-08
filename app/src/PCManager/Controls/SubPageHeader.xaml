@@ -41,7 +41,7 @@
                         Command="{Binding PrimaryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                         Visibility="Collapsed" Margin="{StaticResource Thickness.1}" />
                 <Button x:Name="PopOutButton" Content="{loc:T Ui_06e688b3da}" Style="{StaticResource PillButton}"
-                        AutomationProperties.Name="{loc:Bind Ui_600375079d}"
+                        AutomationProperties.Name="{loc:Name Ui_600375079d}"
                         Click="PopOut_Click" Margin="{StaticResource Thickness.1}" />
             </StackPanel>
         </Grid>

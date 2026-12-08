@@ -5,7 +5,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="notifications"
-                AutomationProperties.Name="{loc:Bind Ui_1d6884729f}" />
+                AutomationProperties.Name="{loc:Name Ui_1d6884729f}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <StackPanel>
@@ -45,7 +45,7 @@
                            Text="{loc:T Ui_dad9949c54}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_ace4a95243}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_ace4a95243}"
+                          AutomationProperties.Name="{loc:Name Ui_ace4a95243}"
                           IsChecked="{Binding IsQuietModeEnabled, Mode=TwoWay}" />
                 <Grid Margin="{StaticResource Thickness.2}">
                     <Grid.ColumnDefinitions>
@@ -59,28 +59,28 @@
                     <TextBox Grid.Column="1" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursStartText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="{loc:T Ui_266cf75baf}"
-                             AutomationProperties.Name="{loc:Bind Ui_286c7d4197}" />
+                             AutomationProperties.Name="{loc:Name Ui_286c7d4197}" />
                     <TextBlock Grid.Column="2" Text="{loc:T Ui_4374aaee24}" VerticalAlignment="Center"
                                Margin="{StaticResource Thickness.1}" />
                     <TextBox Grid.Column="3" Margin="{StaticResource Thickness.2}"
                              Text="{Binding QuietHoursEndText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="{loc:T Ui_51d2424c40}"
-                             AutomationProperties.Name="{loc:Bind Ui_5432a95357}" />
+                             AutomationProperties.Name="{loc:Name Ui_5432a95357}" />
                     <Button Grid.Column="4" Content="{loc:T Ui_cfea419c3b}" Style="{StaticResource PillButton}"
                             Command="{Binding ApplyQuietHoursCommand}"
-                            AutomationProperties.Name="{loc:Bind Ui_c26760795b}" />
+                            AutomationProperties.Name="{loc:Name Ui_c26760795b}" />
                 </Grid>
                 <CheckBox Style="{StaticResource ToggleSwitch}"
                           Content="{loc:T Ui_c393253e7a}"
                           Margin="{StaticResource Thickness.1}"
-                          AutomationProperties.Name="{loc:Bind Ui_c4065762b9}"
+                          AutomationProperties.Name="{loc:Name Ui_c4065762b9}"
                           IsChecked="{Binding IsQuietDuringFullscreen, Mode=TwoWay}" />
                 <TextBlock Text="{Binding QuietModeStatusText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_ade15a52e2}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}"
                         Command="{Binding RefreshQuietModeCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_28640f29e3}" />
+                        AutomationProperties.Name="{loc:Name Ui_28640f29e3}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{loc:T Ui_c71466065f}" />
             </StackPanel>

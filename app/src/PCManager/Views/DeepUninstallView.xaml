@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             AutomationProperties.Name="{loc:Bind Ui_7c8a79ac1b}">
+             AutomationProperties.Name="{loc:Name Ui_7c8a79ac1b}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -22,7 +22,7 @@
                                     PopOutKey="deep-uninstall" />
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Bind Ui_855371af0d}" />
+                       AutomationProperties.Name="{loc:Name Ui_855371af0d}" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -32,17 +32,17 @@
                 <WrapPanel Margin="{StaticResource Thickness.1}">
                     <TextBox Text="{Binding AppSearch, UpdateSourceTrigger=PropertyChanged}"
                              MinWidth="220" Margin="{StaticResource Thickness.1}"
-                             AutomationProperties.Name="{loc:Bind Ui_61d6b0be48}"
+                             AutomationProperties.Name="{loc:Name Ui_61d6b0be48}"
                              ToolTip="{loc:T Ui_3c4b74a457}" />
                     <ComboBox ItemsSource="{Binding SortOptions}"
                               SelectedItem="{Binding SelectedSort, Mode=TwoWay}"
                               MinWidth="130" Margin="{StaticResource Thickness.1}"
-                              AutomationProperties.Name="{loc:Bind Ui_6e37f40647}" />
+                              AutomationProperties.Name="{loc:Name Ui_6e37f40647}" />
                     <CheckBox Content="{loc:T Ui_b65f94f1c7}" IsChecked="{Binding RarelyUsedOnly, Mode=TwoWay}"
                               IsEnabled="{Binding HasUsageData}"
                               ToolTip="{Binding UsageHint}"
                               Margin="{StaticResource Thickness.1}"
-                              AutomationProperties.Name="{loc:Bind Ui_88dd1fa499}" />
+                              AutomationProperties.Name="{loc:Name Ui_88dd1fa499}" />
                 </WrapPanel>
                 <TextBlock Text="{Binding UsageHint}" Style="{StaticResource CaptionText}"
                            Margin="{StaticResource Thickness.1}" />
@@ -92,15 +92,15 @@
                                                 <WrapPanel Grid.Column="1" HorizontalAlignment="Right">
                                                     <Button Content="{loc:T Ui_dc3decbb93}" Style="{StaticResource PillButton}"
                                                             Command="{Binding OpenDetailsCommand}"
-                                                            AutomationProperties.Name="{loc:Bind Ui_b8e4dd29c7}"
+                                                            AutomationProperties.Name="{loc:Name Ui_b8e4dd29c7}"
                                                             Margin="{StaticResource Thickness.1}" />
                                                     <Button Content="{loc:T Ui_79dfeb52ec}" Style="{StaticResource PillButton}"
                                                             Command="{Binding ScanLeftoversCommand}"
-                                                            AutomationProperties.Name="{loc:Bind Ui_f2ba504749}"
+                                                            AutomationProperties.Name="{loc:Name Ui_f2ba504749}"
                                                             Margin="{StaticResource Thickness.1}" />
                                                     <Button Content="{loc:T Ui_a735da1d32}" Style="{StaticResource PillButton}"
                                                             Command="{Binding UninstallCommand}"
-                                                            AutomationProperties.Name="{loc:Bind Ui_645bec4a3d}"
+                                                            AutomationProperties.Name="{loc:Name Ui_645bec4a3d}"
                                                             Margin="{StaticResource Thickness.1}" />
                                                 </WrapPanel>
                                             </Grid>
@@ -142,7 +142,7 @@
                                             </StackPanel>
                                             <Button Grid.Column="1" Content="{loc:T Ui_a735da1d32}" Style="{StaticResource PillButton}"
                                                     Command="{Binding UninstallCommand}"
-                                                    AutomationProperties.Name="{loc:Bind Ui_170585f0e9}" />
+                                                    AutomationProperties.Name="{loc:Name Ui_170585f0e9}" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -159,7 +159,7 @@
                         <WrapPanel Margin="{StaticResource Thickness.1}">
                             <TextBox Text="{Binding LeftoverTargetApp, UpdateSourceTrigger=PropertyChanged}"
                                      MinWidth="180" Margin="{StaticResource Thickness.1}"
-                                     AutomationProperties.Name="{loc:Bind Ui_881de86fcf}" />
+                                     AutomationProperties.Name="{loc:Name Ui_881de86fcf}" />
                             <Button Content="{loc:T Ui_e8a6a724ff}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding ScanLeftoversCommand}"
                                     Margin="{StaticResource Thickness.1}" />
@@ -207,14 +207,14 @@
                 BorderBrush="{DynamicResource App.Border}"
                 BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}"
                 Margin="{StaticResource Thickness.3}" Padding="{StaticResource Thickness.3}"
-                AutomationProperties.Name="{loc:Bind Ui_d9d8657507}">
+                AutomationProperties.Name="{loc:Name Ui_d9d8657507}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <Grid>
                         <StackPanel Orientation="Horizontal">
                             <Image Source="{Binding DetailsIcon}" Width="48" Height="48"
                                    Margin="{StaticResource Thickness.2}"
-                                   AutomationProperties.Name="{loc:Bind Ui_abde7a74c8}" />
+                                   AutomationProperties.Name="{loc:Name Ui_abde7a74c8}" />
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock Text="{Binding DetailsName}" FontSize="20" FontWeight="SemiBold" />
                                 <TextBlock Text="{Binding DetailsPublisher}" Style="{StaticResource CaptionText}" />
@@ -223,7 +223,7 @@
                         <Button Content="{loc:T Ui_bbfa773e5a}" Style="{StaticResource PillButton}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
                                 Command="{Binding CloseDetailsCommand}"
-                                AutomationProperties.Name="{loc:Bind Ui_daa7f19ec9}" />
+                                AutomationProperties.Name="{loc:Name Ui_daa7f19ec9}" />
                     </Grid>
                     <TextBlock Text="{Binding DetailsSignature}" Style="{StaticResource CaptionText}"
                                Margin="{StaticResource Thickness.2}" />

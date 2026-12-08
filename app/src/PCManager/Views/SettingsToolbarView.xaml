@@ -5,7 +5,7 @@
         <Button Content="{loc:T Ui_9671f155f2}" Style="{StaticResource PillButton}"
                 HorizontalAlignment="Right" Margin="{StaticResource Row.Margin}"
                 Command="{Binding ResetSectionCommand}" CommandParameter="desktop-toolbar"
-                AutomationProperties.Name="{loc:Bind Ui_4bc1ea1b6f}" />
+                AutomationProperties.Name="{loc:Name Ui_4bc1ea1b6f}" />
 
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <Grid>
@@ -20,7 +20,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_b0c2ed4050}"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="{loc:Bind Ui_304f2cf611}"
+                          AutomationProperties.Name="{loc:Name Ui_304f2cf611}"
                           IsChecked="{Binding ShowFloatingToolbar, Mode=TwoWay}" />
             </Grid>
         </Border>
@@ -32,16 +32,16 @@
                            Text="{loc:T Ui_f1a88617e4}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_f3df4bf7b3}"
                           Margin="{StaticResource Thickness.3}"
-                          AutomationProperties.Name="{loc:Bind Ui_6aff6c5eac}"
+                          AutomationProperties.Name="{loc:Name Ui_6aff6c5eac}"
                           IsChecked="{Binding ToolbarFollowDesktops, Mode=TwoWay}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_db8b2b1566}"
                           Margin="{StaticResource Thickness.2}"
-                          AutomationProperties.Name="{loc:Bind Ui_05e6a4d695}"
+                          AutomationProperties.Name="{loc:Name Ui_05e6a4d695}"
                           IsChecked="{Binding MainWindowFollowDesktops, Mode=TwoWay}" />
                 <Button Content="{loc:T Ui_569f337957}" Style="{StaticResource SecondaryButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.2}"
                         Command="{Binding OpenToolbarEditorCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_569f337957}" />
+                        AutomationProperties.Name="{loc:Name Ui_569f337957}" />
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Margin="{StaticResource Thickness.Top.1}"
                            Text="{loc:T Ui_1da232b7f2}" />

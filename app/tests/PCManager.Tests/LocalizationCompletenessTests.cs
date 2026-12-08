@@ -68,7 +68,7 @@ public sealed class LocalizationCompletenessTests
         foreach (string file in XamlFiles())
         {
             foreach (Match match in Regex.Matches(
-                File.ReadAllText(file), @"\{loc:(?:T|Bind)\s+([A-Za-z0-9_.]+)\}"))
+                File.ReadAllText(file), @"\{loc:(?:T|Bind|Name)\s+([A-Za-z0-9_.]+)\}"))
             {
                 used.Add(match.Groups[1].Value);
             }

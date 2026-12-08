@@ -26,6 +26,6 @@
                 Click="Cancel_Click" />
 
         <CheckBox x:Name="RememberChoice" Content="{loc:T Ui_296e591b7a}" Margin="{StaticResource Thickness.2}"
-                  AutomationProperties.Name="{loc:Bind Ui_296e591b7a}" />
+                  AutomationProperties.Name="{loc:Name Ui_296e591b7a}" />
     </StackPanel>
 </views:FpmWindow>

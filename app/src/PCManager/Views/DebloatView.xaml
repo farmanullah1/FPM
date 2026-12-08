@@ -15,7 +15,7 @@
                     <controls:Icon3D Key="Debloat" Size="44" Margin="{StaticResource Thickness.3}" />
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{loc:T Ui_402bb377d8}" Style="{StaticResource PageTitle}"
-                                   AutomationProperties.Name="{loc:Bind Ui_402bb377d8}" />
+                                   AutomationProperties.Name="{loc:Name Ui_402bb377d8}" />
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap">
                             <Run Text="{Binding OsText, Mode=OneWay}" />
                             <Run Text=" · " /><Run Text="{Binding CatalogStatus, Mode=OneWay}" />
@@ -25,13 +25,13 @@
 
                 <StackPanel Orientation="Horizontal" Margin="{StaticResource Card.Margin}">
                     <Button Content="{loc:T Ui_26d9c28d78}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowWindowsCommand}" AutomationProperties.Name="{loc:Bind Ui_5a72fba894}"
+                            Command="{Binding ShowWindowsCommand}" AutomationProperties.Name="{loc:Name Ui_5a72fba894}"
                             Visibility="{Binding IsWindowsTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                     <Button Content="{loc:T Ui_d9a36850b7}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowAppsCommand}" AutomationProperties.Name="{loc:Bind Ui_f98e6e3fe1}"
+                            Command="{Binding ShowAppsCommand}" AutomationProperties.Name="{loc:Name Ui_f98e6e3fe1}"
                             Visibility="{Binding IsWindowsTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                     <Button Content="{loc:T Ui_1928f95c59}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
-                            Command="{Binding ShowAndroidCommand}" AutomationProperties.Name="{loc:Bind Ui_5baefbbacb}"
+                            Command="{Binding ShowAndroidCommand}" AutomationProperties.Name="{loc:Name Ui_5baefbbacb}"
                             Visibility="{Binding IsAndroidTabAvailable, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
@@ -50,7 +50,7 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}">
                         <StackPanel>
                             <TextBlock Text="{loc:T Ui_833aae2c8c}" FontSize="17" FontWeight="SemiBold"
-                                       AutomationProperties.Name="{loc:Bind Ui_833aae2c8c}" />
+                                       AutomationProperties.Name="{loc:Name Ui_833aae2c8c}" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        Text="{loc:T Ui_439ec797a3}" />
                             <Grid Margin="{StaticResource Thickness.2}">
@@ -61,7 +61,7 @@
                                 <ComboBox ItemsSource="{Binding Targets}"
                                           SelectedItem="{Binding SelectedTarget, Mode=TwoWay}"
                                           DisplayMemberPath="DisplayName"
-                                          AutomationProperties.Name="{loc:Bind Ui_d4763a07f3}" />
+                                          AutomationProperties.Name="{loc:Name Ui_d4763a07f3}" />
                                 <Button Grid.Column="1" Content="{loc:T Ui_18a1b37ccc}" Style="{StaticResource PillButton}"
                                         Margin="{StaticResource Thickness.2}"
                                         Command="{Binding RefreshTargetsCommand}" />
@@ -72,17 +72,17 @@
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                                 <Button Content="{loc:T Ui_ca6f1a0544}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding ExportPresetCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_6f522a7f0a}" />
+                                        AutomationProperties.Name="{loc:Name Ui_6f522a7f0a}" />
                                 <Button Content="{loc:T Ui_a72e4dd856}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding ImportPresetCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_de4617cd6d}" />
+                                        AutomationProperties.Name="{loc:Name Ui_de4617cd6d}" />
                                 <Button Content="{loc:T Ui_197d62ed7d}" Style="{StaticResource PillButton}"
                                         Command="{Binding DriftCheckCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_a582f4d4f7}" />
+                                        AutomationProperties.Name="{loc:Name Ui_a582f4d4f7}" />
                             </StackPanel>
                             <TextBlock Text="{Binding PresetFileText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding DriftText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       AutomationProperties.Name="{loc:Bind Ui_3da942ee53}" />
+                                       AutomationProperties.Name="{loc:Name Ui_3da942ee53}" />
                         </StackPanel>
                     </Border>
 
@@ -99,7 +99,7 @@
                                     <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
                                               DisplayMemberPath="Name" Margin="{StaticResource Thickness.2}"
                                               MinWidth="220" HorizontalAlignment="Left"
-                                              AutomationProperties.Name="{loc:Bind Ui_6d961594a7}" />
+                                              AutomationProperties.Name="{loc:Name Ui_6d961594a7}" />
                                     <TextBlock Text="{Binding SelectedPreset.Description}" Style="{StaticResource CaptionText}"
                                                TextWrapping="Wrap" MaxWidth="420" />
                                 </StackPanel>
@@ -123,7 +123,7 @@
                                                  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
                                                  Background="Transparent" BorderThickness="0"
                                                  MaxHeight="340"
-                                                 AutomationProperties.Name="{loc:Bind Ui_505ee96bf1}">
+                                                 AutomationProperties.Name="{loc:Name Ui_505ee96bf1}">
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <Grid Margin="{StaticResource Thickness.1}">
@@ -140,11 +140,11 @@
                                 <StackPanel Grid.Column="1">
                                     <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                                              ToolTip="{loc:T Ui_8aa80e9dc7}" Margin="{StaticResource Row.Margin}"
-                                             AutomationProperties.Name="{loc:Bind Ui_8aa80e9dc7}" />
+                                             AutomationProperties.Name="{loc:Name Ui_8aa80e9dc7}" />
                                     <ListBox ItemsSource="{Binding Tweaks}" MaxHeight="340"
                                              Background="Transparent" BorderThickness="0"
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                             AutomationProperties.Name="{loc:Bind Ui_003fb8148f}">
+                                             AutomationProperties.Name="{loc:Name Ui_003fb8148f}">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
                                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}"
@@ -193,10 +193,10 @@
                                         Command="{Binding ClearSelectionCommand}" Margin="{StaticResource Thickness.1}" />
                                 <Button Content="{loc:T Ui_d174dd6e48}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding ReviewCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_af1cc7ce53}" />
+                                        AutomationProperties.Name="{loc:Name Ui_af1cc7ce53}" />
                                 <Button Content="{loc:T Ui_a7ca4ca898}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
                                         Command="{Binding DetectCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_cf1bea0885}" />
+                                        AutomationProperties.Name="{loc:Name Ui_cf1bea0885}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -250,7 +250,7 @@
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                                 <Button Content="{loc:T Ui_216e09c24e}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding ApplyCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_1e7b7c62b7}" />
+                                        AutomationProperties.Name="{loc:Name Ui_1e7b7c62b7}" />
                                 <Button Content="{loc:T Ui_77dfd2135f}" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Thickness.2}"
                                         Command="{Binding CloseReviewCommand}" />
                             </StackPanel>
@@ -274,7 +274,7 @@
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                                 <Button Content="{loc:T Ui_2898f20e42}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding UndoCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_b4d6768cd0}" />
+                                        AutomationProperties.Name="{loc:Name Ui_b4d6768cd0}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -329,16 +329,16 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBox Text="{Binding AppSearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         ToolTip="{loc:T Ui_2451f6efcd}" AutomationProperties.Name="{loc:Bind Ui_0278ee61fe}" />
+                                         ToolTip="{loc:T Ui_2451f6efcd}" AutomationProperties.Name="{loc:Name Ui_0278ee61fe}" />
                                 <ComboBox Grid.Column="1" ItemsSource="{Binding AppFilters}"
                                           SelectedItem="{Binding SelectedAppFilter, Mode=TwoWay}"
                                           Margin="{StaticResource Thickness.2}" MinWidth="140"
-                                          AutomationProperties.Name="{loc:Bind Ui_3142fab7f0}" />
+                                          AutomationProperties.Name="{loc:Name Ui_3142fab7f0}" />
                             </Grid>
 
                             <ListBox ItemsSource="{Binding Apps}" MaxHeight="380" Margin="{StaticResource Thickness.2}"
                                      Background="Transparent" BorderThickness="0"
-                                     AutomationProperties.Name="{loc:Bind Ui_d77401413b}">
+                                     AutomationProperties.Name="{loc:Name Ui_d77401413b}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}">
@@ -379,7 +379,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Adb" Size="24" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="{loc:T Ui_11461ceb4a}" FontSize="17" FontWeight="SemiBold"
-                                           AutomationProperties.Name="{loc:Bind Ui_11461ceb4a}" />
+                                           AutomationProperties.Name="{loc:Name Ui_11461ceb4a}" />
                             </StackPanel>
 
                             <TextBlock Text="{Binding Android.AdbStatusText}" FontWeight="SemiBold"
@@ -392,10 +392,10 @@
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                                 <Button Content="{loc:T Ui_954454f5c3}" Style="{StaticResource PillButton}"
                                         Command="{Binding Android.RefreshCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_954454f5c3}" />
+                                        AutomationProperties.Name="{loc:Name Ui_954454f5c3}" />
                                 <Button Content="{loc:T Ui_7b02808a40}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding Android.DownloadCommand}" Margin="{StaticResource Thickness.1}"
-                                        AutomationProperties.Name="{loc:Bind Ui_7b02808a40}" />
+                                        AutomationProperties.Name="{loc:Name Ui_7b02808a40}" />
                             </StackPanel>
 
                             <TextBlock Text="{loc:T Ui_db08259e33}" Style="{StaticResource SectionTitle}"
@@ -407,10 +407,10 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBox Text="{Binding Android.AdbPathOverride, UpdateSourceTrigger=PropertyChanged}"
                                          ToolTip="{loc:T Ui_7a80685195}"
-                                         AutomationProperties.Name="{loc:Bind Ui_9d18757370}" />
+                                         AutomationProperties.Name="{loc:Name Ui_9d18757370}" />
                                 <Button Grid.Column="1" Content="{loc:T Ui_5a33c45999}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding Android.UsePathCommand}" Margin="{StaticResource Thickness.2}"
-                                        AutomationProperties.Name="{loc:Bind Ui_9d94ed3c1b}" />
+                                        AutomationProperties.Name="{loc:Name Ui_9d94ed3c1b}" />
                             </Grid>
 
                             <TextBlock Text="{Binding Android.OnboardingText}" Style="{StaticResource CaptionText}"
@@ -425,7 +425,7 @@
                                     <CheckBox Content="{loc:T Ui_e3f5d42bf2}"
                                               IsChecked="{Binding Android.ConsentGiven, Mode=TwoWay}"
                                               Margin="{StaticResource Thickness.2}"
-                                              AutomationProperties.Name="{loc:Bind Ui_3f3153b9e1}" />
+                                              AutomationProperties.Name="{loc:Name Ui_3f3153b9e1}" />
                                     <TextBlock Text="{Binding Android.LicenseText}" Style="{StaticResource CaptionText}"
                                                TextWrapping="Wrap" />
                                     <TextBlock Text="{Binding Android.LicenseUrl}" Style="{StaticResource CaptionText}"
@@ -439,7 +439,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <controls:Icon3D Key="Apps" Size="24" Margin="{StaticResource Thickness.1}" />
                                         <TextBlock Text="{loc:T Ui_78d0ec1ae7}" FontWeight="SemiBold"
-                                                   AutomationProperties.Name="{loc:Bind Ui_78d0ec1ae7}" />
+                                                   AutomationProperties.Name="{loc:Name Ui_78d0ec1ae7}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Android.PackageList.StatusText}" FontWeight="SemiBold"
                                                TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
@@ -450,7 +450,7 @@
                                     <Button Content="{loc:T Ui_cc8fdf56d5}" Style="{StaticResource PillButton}"
                                             Command="{Binding Android.PackageList.CheckForUpdatesCommand}"
                                             Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
-                                            AutomationProperties.Name="{loc:Bind Ui_cc8fdf56d5}" />
+                                            AutomationProperties.Name="{loc:Name Ui_cc8fdf56d5}" />
                                     <TextBlock Text="{Binding Android.PackageList.ChineseOemNote}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                                Foreground="{DynamicResource App.Warning.Text}" />
@@ -462,10 +462,10 @@
                             <ComboBox ItemsSource="{Binding Android.Devices}"
                                       SelectedItem="{Binding Android.SelectedDevice, Mode=TwoWay}"
                                       DisplayMemberPath="DisplayName"
-                                      AutomationProperties.Name="{loc:Bind Ui_950ccbb3aa}" />
+                                      AutomationProperties.Name="{loc:Name Ui_950ccbb3aa}" />
                             <TextBlock Text="{Binding Android.DeviceInfoText}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.2}"
-                                       AutomationProperties.Name="{loc:Bind Ui_362320a8f7}" />
+                                       AutomationProperties.Name="{loc:Name Ui_362320a8f7}" />
                             <TextBlock Text="{Binding Android.ProfileText}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" />
                             <ItemsControl ItemsSource="{Binding Android.UserRows}" Margin="{StaticResource Thickness.1}">
@@ -485,30 +485,30 @@
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                     <WrapPanel Margin="{StaticResource Thickness.1}">
                                         <TextBox Text="{Binding Android.WirelessHost, UpdateSourceTrigger=PropertyChanged}"
-                                                 Width="180" AutomationProperties.Name="{loc:Bind Ui_e37cba3adc}"
+                                                 Width="180" AutomationProperties.Name="{loc:Name Ui_e37cba3adc}"
                                                  Margin="{StaticResource Thickness.1}" />
                                         <TextBox Text="{Binding Android.PairingPort, UpdateSourceTrigger=PropertyChanged}"
-                                                 Width="90" AutomationProperties.Name="{loc:Bind Ui_2ac98d1b58}"
+                                                 Width="90" AutomationProperties.Name="{loc:Name Ui_2ac98d1b58}"
                                                  Margin="{StaticResource Thickness.1}" />
                                         <TextBox Text="{Binding Android.PairingCode, UpdateSourceTrigger=PropertyChanged}"
-                                                 Width="90" AutomationProperties.Name="{loc:Bind Ui_9bdb6db64c}"
+                                                 Width="90" AutomationProperties.Name="{loc:Name Ui_9bdb6db64c}"
                                                  Margin="{StaticResource Thickness.1}" />
                                         <TextBox Text="{Binding Android.WirelessPort, UpdateSourceTrigger=PropertyChanged}"
-                                                 Width="90" AutomationProperties.Name="{loc:Bind Ui_a24e57109e}"
+                                                 Width="90" AutomationProperties.Name="{loc:Name Ui_a24e57109e}"
                                                  Margin="{StaticResource Thickness.1}" />
                                     </WrapPanel>
                                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                                         <Button Content="{loc:T Ui_2537f88ac2}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PairWirelessCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_81994f375f}"
+                                                AutomationProperties.Name="{loc:Name Ui_81994f375f}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_b65463cb6a}" Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Android.ConnectWirelessCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_42c2587c15}"
+                                                AutomationProperties.Name="{loc:Name Ui_42c2587c15}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_ed28e0686e}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.DisconnectWirelessCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_dade9b6b70}"
+                                                AutomationProperties.Name="{loc:Name Ui_dade9b6b70}"
                                                 Margin="{StaticResource Thickness.1}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Android.WirelessStatusText}"
@@ -522,7 +522,7 @@
                                     <TextBlock Text="{loc:T Ui_8a469dfe69}" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding Android.DeviceHealthText}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                               AutomationProperties.Name="{loc:Bind Ui_71966279af}" />
+                                               AutomationProperties.Name="{loc:Name Ui_71966279af}" />
                                     <TextBlock Text="{loc:T Ui_d2a1965f34}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                 </StackPanel>
@@ -536,7 +536,7 @@
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                     <CheckBox Content="{loc:T Ui_94c456dfd6}"
                                               IsChecked="{Binding Android.PackageManagement.SafetyAcknowledged, Mode=TwoWay}"
-                                              AutomationProperties.Name="{loc:Bind Ui_b595039b73}"
+                                              AutomationProperties.Name="{loc:Name Ui_b595039b73}"
                                               Margin="{StaticResource Thickness.2}" />
                                     <TextBlock Text="{loc:T Ui_bf38d34998}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
@@ -551,12 +551,12 @@
                                 <ComboBox ItemsSource="{Binding Android.PackageManagement.Users}"
                                           SelectedItem="{Binding Android.PackageManagement.SelectedUser, Mode=TwoWay}"
                                           DisplayMemberPath="Name"
-                                          AutomationProperties.Name="{loc:Bind Ui_fbe38ad1e1}"
+                                          AutomationProperties.Name="{loc:Name Ui_fbe38ad1e1}"
                                           Margin="{StaticResource Thickness.1}" />
                                 <Button Grid.Column="1" Content="{loc:T Ui_78b1a724f7}"
                                         Style="{StaticResource PillButton}"
                                         Command="{Binding Android.PackageManagement.RefreshCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_9865ebc720}"
+                                        AutomationProperties.Name="{loc:Name Ui_9865ebc720}"
                                         Margin="{StaticResource Thickness.1}" />
                             </Grid>
 
@@ -565,36 +565,36 @@
                                        Margin="{StaticResource Thickness.1}" />
                             <WrapPanel Margin="{StaticResource Thickness.1}">
                                 <TextBox Text="{Binding Android.PackageManagement.SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                         Width="220" AutomationProperties.Name="{loc:Bind Ui_fdc2daef96}"
+                                         Width="220" AutomationProperties.Name="{loc:Name Ui_fdc2daef96}"
                                          Margin="{StaticResource Thickness.1}" />
                                 <ComboBox ItemsSource="{Binding Android.PackageManagement.ListFilters}"
                                           SelectedItem="{Binding Android.PackageManagement.SelectedList, Mode=TwoWay}"
-                                          Width="120" AutomationProperties.Name="{loc:Bind Ui_06de585133}"
+                                          Width="120" AutomationProperties.Name="{loc:Name Ui_06de585133}"
                                           Margin="{StaticResource Thickness.1}" />
                                 <ComboBox ItemsSource="{Binding Android.PackageManagement.RemovalFilters}"
                                           SelectedItem="{Binding Android.PackageManagement.SelectedRemoval, Mode=TwoWay}"
-                                          Width="120" AutomationProperties.Name="{loc:Bind Ui_6b74922e0e}"
+                                          Width="120" AutomationProperties.Name="{loc:Name Ui_6b74922e0e}"
                                           Margin="{StaticResource Thickness.1}" />
                                 <ComboBox ItemsSource="{Binding Android.PackageManagement.StateFilters}"
                                           SelectedItem="{Binding Android.PackageManagement.SelectedState, Mode=TwoWay}"
-                                          Width="120" AutomationProperties.Name="{loc:Bind Ui_a3e216059c}"
+                                          Width="120" AutomationProperties.Name="{loc:Name Ui_a3e216059c}"
                                           Margin="{StaticResource Thickness.1}" />
                                 <CheckBox Content="{loc:T Ui_1a64d74448}"
                                           IsChecked="{Binding Android.PackageManagement.SelectedOnly, Mode=TwoWay}"
-                                          AutomationProperties.Name="{loc:Bind Ui_45cf4a600f}"
+                                          AutomationProperties.Name="{loc:Name Ui_45cf4a600f}"
                                           Margin="{StaticResource Thickness.1}" />
                             </WrapPanel>
                             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                                 <Button Content="{loc:T Ui_d88560ec4c}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding Android.PackageManagement.SelectAllCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_0d0b91a6d5}" />
+                                        AutomationProperties.Name="{loc:Name Ui_0d0b91a6d5}" />
                                 <Button Content="{loc:T Ui_719ea396ad}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding Android.PackageManagement.ClearCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_475f23efde}"
+                                        AutomationProperties.Name="{loc:Name Ui_475f23efde}"
                                         Margin="{StaticResource Thickness.1}" />
                                 <Button Content="{loc:T Ui_e844690a20}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding Android.PackageManagement.InvertCommand}"
-                                        AutomationProperties.Name="{loc:Bind Ui_76e8892db8}"
+                                        AutomationProperties.Name="{loc:Name Ui_76e8892db8}"
                                         Margin="{StaticResource Thickness.1}" />
                             </StackPanel>
 
@@ -605,7 +605,7 @@
                                      VirtualizingPanel.VirtualizationMode="Recycling"
                                      ScrollViewer.CanContentScroll="True"
                                      Background="Transparent" BorderThickness="0"
-                                     AutomationProperties.Name="{loc:Bind Ui_3c4165e358}">
+                                     AutomationProperties.Name="{loc:Name Ui_3c4165e358}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
@@ -645,46 +645,46 @@
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                     <CheckBox Content="{loc:T Ui_8882dc697f}"
                                               IsChecked="{Binding Android.PackageManagement.DisableInsteadOfUninstall, Mode=TwoWay}"
-                                              AutomationProperties.Name="{loc:Bind Ui_a7585da342}" />
+                                              AutomationProperties.Name="{loc:Name Ui_a7585da342}" />
                                     <CheckBox Content="{loc:T Ui_d745dd42cc}"
                                               IsChecked="{Binding Android.PackageManagement.ExpertMode, Mode=TwoWay}"
-                                              AutomationProperties.Name="{loc:Bind Ui_b555fad13e}" />
+                                              AutomationProperties.Name="{loc:Name Ui_b555fad13e}" />
                                     <TextBox Text="{Binding Android.PackageManagement.ExpertConfirmation, UpdateSourceTrigger=PropertyChanged}"
-                                             AutomationProperties.Name="{loc:Bind Ui_720ef872ec}"
+                                             AutomationProperties.Name="{loc:Name Ui_720ef872ec}"
                                              Margin="{StaticResource Thickness.1}" />
                                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                                         <Button Content="{loc:T Ui_20a40c1d1d}" Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Android.PackageManagement.ReviewCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_cdb9bf7813}" />
+                                                AutomationProperties.Name="{loc:Name Ui_cdb9bf7813}" />
                                         <Button Content="{loc:T Ui_c360cc563a}" Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Android.PackageManagement.ApplyCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_23b78acf88}"
+                                                AutomationProperties.Name="{loc:Name Ui_23b78acf88}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_423601d421}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.UndoCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_eb6ecadc6f}"
+                                                AutomationProperties.Name="{loc:Name Ui_eb6ecadc6f}"
                                                 Margin="{StaticResource Thickness.1}" />
                                     </StackPanel>
                                     <WrapPanel Margin="{StaticResource Thickness.1}">
                                         <Button Content="{loc:T Ui_5c3d927f47}" Style="{StaticResource PillButton}"
                                                 Command="{Binding Android.PackageManagement.RecommendedPresetCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_5a084e9250}"
+                                                AutomationProperties.Name="{loc:Name Ui_5a084e9250}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_469c1c0861}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.ExportTextCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_6c5a07c0be}"
+                                                AutomationProperties.Name="{loc:Name Ui_6c5a07c0be}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_100148a284}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.ExportJsonCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_04776eb882}"
+                                                AutomationProperties.Name="{loc:Name Ui_04776eb882}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_ea0b032253}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.ImportSelectionCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_863ffa78f3}"
+                                                AutomationProperties.Name="{loc:Name Ui_863ffa78f3}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Content="{loc:T Ui_ad84b1872a}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.OpenLogCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_e552c10cac}"
+                                                AutomationProperties.Name="{loc:Name Ui_e552c10cac}"
                                                 Margin="{StaticResource Thickness.1}" />
                                     </WrapPanel>
                                     <Grid Margin="{StaticResource Thickness.1}">
@@ -696,24 +696,24 @@
                                         <ComboBox ItemsSource="{Binding Android.PackageManagement.Snapshots}"
                                                   SelectedItem="{Binding Android.PackageManagement.SelectedSnapshot, Mode=TwoWay}"
                                                   DisplayMemberPath="Id"
-                                                  AutomationProperties.Name="{loc:Bind Ui_e1778b483f}"
+                                                  AutomationProperties.Name="{loc:Name Ui_e1778b483f}"
                                                   Margin="{StaticResource Thickness.1}" />
                                         <Button Grid.Column="1" Content="{loc:T Ui_b1cbec19a8}"
                                                 Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PackageManagement.CreateSnapshotCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_bc47ef2381}"
+                                                AutomationProperties.Name="{loc:Name Ui_bc47ef2381}"
                                                 Margin="{StaticResource Thickness.1}" />
                                         <Button Grid.Column="2" Content="{loc:T Ui_98f37f8351}"
                                                 Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Android.PackageManagement.RestoreSnapshotCommand}"
-                                                AutomationProperties.Name="{loc:Bind Ui_012c947700}"
+                                                AutomationProperties.Name="{loc:Name Ui_012c947700}"
                                                 Margin="{StaticResource Thickness.1}" />
                                     </Grid>
                                 </StackPanel>
                             </Border>
                             <TextBlock Text="{Binding Android.PackageManagement.ResultText}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap"
-                                       AutomationProperties.Name="{loc:Bind Ui_275a303f63}" />
+                                       AutomationProperties.Name="{loc:Name Ui_275a303f63}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

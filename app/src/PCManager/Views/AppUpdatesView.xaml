@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
-             AutomationProperties.Name="{loc:Bind Ui_16213f85d7}">
+             AutomationProperties.Name="{loc:Name Ui_16213f85d7}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -22,7 +22,7 @@
                                     PopOutKey="app-updates" />
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Bind Ui_edeccbfc2d}" />
+                       AutomationProperties.Name="{loc:Name Ui_edeccbfc2d}" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -31,7 +31,7 @@
             <StackPanel>
                 <TextBlock Text="{Binding Summary}" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.2}"
-                           AutomationProperties.Name="{loc:Bind Ui_3feadbf5de}" />
+                           AutomationProperties.Name="{loc:Name Ui_3feadbf5de}" />
 
                 <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.2}"
                         Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVisibility}}">
@@ -63,7 +63,7 @@
                                             </Grid.ColumnDefinitions>
                                             <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                                       Margin="{StaticResource Thickness.1}"
-                                                      AutomationProperties.Name="{loc:Bind Ui_6e5f09681a}" />
+                                                      AutomationProperties.Name="{loc:Name Ui_6e5f09681a}" />
                                             <StackPanel Grid.Column="1">
                                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
                                                            TextTrimming="CharacterEllipsis" />
@@ -96,7 +96,7 @@
                            VerticalAlignment="Center" />
                 <Button Content="{loc:T Ui_45f73b8dc9}" Style="{StaticResource PrimaryButton}"
                         HorizontalAlignment="Right" Command="{Binding UpdateSelectedCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_21d55c734b}" />
+                        AutomationProperties.Name="{loc:Name Ui_21d55c734b}" />
             </Grid>
         </Border>
     </Grid>

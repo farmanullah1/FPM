@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:core="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
-             AutomationProperties.Name="{loc:Bind Ui_b950438f0b}">
+             AutomationProperties.Name="{loc:Name Ui_b950438f0b}">
 
     <!-- §7.3 Advanced tab (V8-08b): the Storage page's Cleanup Center, moved here unchanged so the
          rule inspector, approval ledger, history, profiles, schedule and last report keep one home. -->
@@ -226,12 +226,12 @@
                             <TextBlock Text="{loc:T Ui_68af11f073}" Style="{StaticResource SectionTitle}" />
                             <ComboBox ItemsSource="{Binding CleanupScheduleCadences}"
                                       SelectedItem="{Binding CleanupScheduleCadence, Mode=TwoWay}"
-                                      MinWidth="120" AutomationProperties.Name="{loc:Bind Ui_7ef9dd11c7}" />
+                                      MinWidth="120" AutomationProperties.Name="{loc:Name Ui_7ef9dd11c7}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}">
                             <TextBlock Text="{loc:T Ui_c60e4a83ee}" Style="{StaticResource SectionTitle}" />
                             <TextBox Text="{Binding CleanupScheduleTimeText, UpdateSourceTrigger=PropertyChanged}"
-                                     MinWidth="80" AutomationProperties.Name="{loc:Bind Ui_4bfd0d9293}" />
+                                     MinWidth="80" AutomationProperties.Name="{loc:Name Ui_4bfd0d9293}" />
                         </StackPanel>
                         <Button Grid.Column="2" Content="{loc:T Ui_8ff329e989}" Style="{StaticResource PillButton}"
                                 VerticalAlignment="Bottom" Command="{Binding ApplyCleanupScheduleTimeCommand}" />
@@ -242,7 +242,7 @@
                         <TextBlock Text="{loc:T Ui_d6f008d211}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding CleanupScheduleWeekDays}"
                                   SelectedItem="{Binding CleanupScheduleWeeklyDay, Mode=TwoWay}"
-                                  MinWidth="140" AutomationProperties.Name="{loc:Bind Ui_f200401378}" />
+                                  MinWidth="140" AutomationProperties.Name="{loc:Name Ui_f200401378}" />
                     </StackPanel>
 
                     <StackPanel Margin="{StaticResource Thickness.2}"
@@ -250,13 +250,13 @@
                         <TextBlock Text="{loc:T Ui_f5dbae0bbe}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding CleanupScheduleMonthDays}"
                                   SelectedItem="{Binding CleanupScheduleMonthlyDay, Mode=TwoWay}"
-                                  MinWidth="80" AutomationProperties.Name="{loc:Bind Ui_bd0b01ccc9}" />
+                                  MinWidth="80" AutomationProperties.Name="{loc:Name Ui_bd0b01ccc9}" />
                     </StackPanel>
 
                     <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_583a786640}"
                               Margin="{StaticResource Thickness.2}"
                               IsChecked="{Binding CleanupScheduleScanOnly, Mode=TwoWay}"
-                              AutomationProperties.Name="{loc:Bind Ui_7bb2094f6c}" />
+                              AutomationProperties.Name="{loc:Name Ui_7bb2094f6c}" />
 
                     <WrapPanel Margin="{StaticResource Thickness.2}">
                         <Button Content="{loc:T Ui_1f2f7d6694}" Style="{StaticResource PillButton}"

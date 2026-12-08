@@ -1,5 +1,7 @@
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Data;
 using System.Windows.Markup;
 
@@ -62,14 +64,57 @@ public sealed class BindExtension : MarkupExtension
         };
 }
 
+/// <summary>
+/// AutomationProperties.Name and HelpText are strings, so a DynamicResource or
+/// Binding expression is rejected. This returns the current string and records the
+/// target so a live language switch can update accessible names in place.
+/// </summary>
+[MarkupExtensionReturnType(typeof(string))]
+public sealed class NameExtension : MarkupExtension
+{
+    public NameExtension()
+    {
+    }
+
+    public NameExtension(string key) => Key = key;
+
+    [ConstructorArgument("key")]
+    public string Key { get; set; } = string.Empty;
+
+    public override object ProvideValue(IServiceProvider serviceProvider)
+    {
+        if (serviceProvider.GetService(typeof(IProvideValueTarget)) is IProvideValueTarget target &&
+            target.TargetObject is DependencyObject dependencyObject)
+        {
+            LocalizedText.Current.Register(dependencyObject, Key);
+        }
+
+        return AppLocalization.Get(Key);
+    }
+}
+
 public sealed class LocalizedText : INotifyPropertyChanged
 {
+    private sealed record AutomationEntry(string Key);
+
+    private static readonly ConditionalWeakTable<DependencyObject, AutomationEntry> AutomationNames = new();
+
     public static LocalizedText Current { get; } = new();
 
     public string this[string key] => AppLocalization.Get(key);
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    internal void Refresh() =>
+    internal void Register(DependencyObject target, string key) =>
+        AutomationNames.AddOrUpdate(target, new AutomationEntry(key));
+
+    internal void Refresh()
+    {
+        foreach ((DependencyObject target, AutomationEntry entry) in AutomationNames)
+        {
+            AutomationProperties.SetName(target, AppLocalization.Get(entry.Key));
+        }
+
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
+    }
 }

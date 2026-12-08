@@ -61,12 +61,12 @@
                         <Grid Margin="{StaticResource Thickness.2}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                             <TextBox x:Name="HashDropBox" Text="{Binding HashFilePath, UpdateSourceTrigger=PropertyChanged}"
-                                     AllowDrop="True" Drop="HashDropBox_Drop" AutomationProperties.Name="{loc:Bind Ui_1214946f7d}" />
+                                     AllowDrop="True" Drop="HashDropBox_Drop" AutomationProperties.Name="{loc:Name Ui_1214946f7d}" />
                             <Button Grid.Column="1" Content="{loc:T Ui_2f3b5c55bc}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseHashFileCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
                         <TextBox Text="{Binding ExpectedHash, UpdateSourceTrigger=PropertyChanged}"
-                                 Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Bind Ui_22e8dd860d}"
+                                 Margin="{StaticResource Thickness.1}" AutomationProperties.Name="{loc:Name Ui_22e8dd860d}"
                                  ToolTip="{loc:T Ui_192d14263c}" />
                         <Button Content="{loc:T Ui_1843d9e100}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ComputeHashCommand}" HorizontalAlignment="Left"
@@ -143,7 +143,7 @@
                 <Grid Margin="{StaticResource Thickness.2}">
                     <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                     <TextBox Text="{Binding TextInput, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Bind Ui_506dbbbb27}" />
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_506dbbbb27}" />
                     <WrapPanel Grid.Row="1" Margin="{StaticResource Thickness.1}">
                         <CheckBox Content="{loc:T Ui_69b8a80b6f}" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
                         <CheckBox Content="{loc:T Ui_ed19744b91}" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
@@ -157,7 +157,7 @@
                         <Button Content="{loc:T Ui_23400cfeca}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyTextCommand}" />
                     </WrapPanel>
                     <TextBox Grid.Row="2" Text="{Binding TextOutput}" IsReadOnly="True" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Bind Ui_04399c2af4}" />
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_04399c2af4}" />
                     <TextBlock Grid.Row="2" Text="{Binding TextStatus}" Style="{StaticResource CaptionText}"
                                VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="{StaticResource Thickness.1}" />
                 </Grid>
@@ -194,7 +194,7 @@
                                HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding OcrStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                         <TextBox Text="{Binding OcrText}" IsReadOnly="True" AcceptsReturn="True" MinHeight="100"
-                                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Bind Ui_d962880e4b}" />
+                                 VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Name Ui_d962880e4b}" />
                         <Button Content="{loc:T Ui_06a76cc6ee}" Style="{StaticResource SecondaryButton}" Command="{Binding CopyOcrCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
                     </StackPanel>

@@ -23,25 +23,25 @@
             <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T Ui_426c685004}"
                       Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
                       IsChecked="{Binding IsPaused, Mode=TwoWay}"
-                      AutomationProperties.Name="{loc:Bind Ui_426c685004}" />
+                      AutomationProperties.Name="{loc:Name Ui_426c685004}" />
 
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                 <TextBlock Text="{loc:T Ui_466fc49274}" Style="{StaticResource CaptionText}" VerticalAlignment="Center"
                            Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_0a8dd6adce}" Style="{StaticResource PillButton}"
                         Command="{Binding SetRetentionCommand}" CommandParameter="7"
-                        AutomationProperties.Name="{loc:Bind Ui_8c1038f35a}" />
+                        AutomationProperties.Name="{loc:Name Ui_8c1038f35a}" />
                 <Button Content="{loc:T Ui_7d4278a875}" Style="{StaticResource PillButton}"
                         Margin="{StaticResource Thickness.1}"
                         Command="{Binding SetRetentionCommand}" CommandParameter="30"
-                        AutomationProperties.Name="{loc:Bind Ui_5e2f930d66}" />
+                        AutomationProperties.Name="{loc:Name Ui_5e2f930d66}" />
                 <Button Content="{loc:T Ui_170621ac08}" Style="{StaticResource PillButton}"
                         Margin="{StaticResource Thickness.1}"
                         Command="{Binding SetRetentionCommand}" CommandParameter="90"
-                        AutomationProperties.Name="{loc:Bind Ui_3a5bf341d0}" />
+                        AutomationProperties.Name="{loc:Name Ui_3a5bf341d0}" />
                 <Button Content="{loc:T Ui_b8bef37b71}" Style="{StaticResource PillButton}"
                         Command="{Binding SetRetentionCommand}" CommandParameter="0"
-                        AutomationProperties.Name="{loc:Bind Ui_23eb276aa2}" />
+                        AutomationProperties.Name="{loc:Name Ui_23eb276aa2}" />
             </StackPanel>
 
             <ItemsControl ItemsSource="{Binding Volumes}" Style="{StaticResource CardList}">
@@ -76,36 +76,36 @@
             <ComboBox ItemsSource="{Binding Volumes}" DisplayMemberPath="Name"
                       SelectedItem="{Binding SelectedVolume, Mode=TwoWay}"
                       Margin="{StaticResource Thickness.1}"
-                      AutomationProperties.Name="{loc:Bind Ui_35409cf5ad}" />
+                      AutomationProperties.Name="{loc:Name Ui_35409cf5ad}" />
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                 <TextBlock Text="{loc:T Ui_333a96f03c}" Style="{StaticResource CaptionText}"
                            VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
                 <TextBox Text="{Binding MinimumFreeText, UpdateSourceTrigger=PropertyChanged}"
                          ToolTip="{loc:T Ui_6778d891b8}"
-                         AutomationProperties.Name="{loc:Bind Ui_81709c9a6f}" />
+                         AutomationProperties.Name="{loc:Name Ui_81709c9a6f}" />
                 <TextBlock Text="{loc:T Ui_57c8d5a519}" Style="{StaticResource CaptionText}"
                            VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
                 <TextBox Text="{Binding BudgetUsedText, UpdateSourceTrigger=PropertyChanged}"
                          ToolTip="{loc:T Ui_fd632df6ff}"
-                         AutomationProperties.Name="{loc:Bind Ui_18c0bb09b3}" />
+                         AutomationProperties.Name="{loc:Name Ui_18c0bb09b3}" />
                 <Button Content="{loc:T Ui_cfea419c3b}" Style="{StaticResource PillButton}"
                         Margin="{StaticResource Thickness.1}"
                         Command="{Binding ApplyLimitsCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_a5eea0a002}" />
+                        AutomationProperties.Name="{loc:Name Ui_a5eea0a002}" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
                 <Button Content="{loc:T Ui_53b5158bc7}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding ClearHistoryCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_ae2e7a3f70}" />
+                        AutomationProperties.Name="{loc:Name Ui_ae2e7a3f70}" />
                 <Button Content="{loc:T Ui_f3e4fadb9e}" Style="{StaticResource SecondaryButton}"
                         Margin="{StaticResource Thickness.2}"
                         Command="{Binding ExportCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_865d105e6a}" />
+                        AutomationProperties.Name="{loc:Name Ui_865d105e6a}" />
                 <Button Content="{loc:T Ui_cbb86b162d}" Style="{StaticResource SecondaryButton}"
                         Margin="{StaticResource Thickness.1}"
                         Command="{Binding OpenExportFolderCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_fd61a5da69}" />
+                        AutomationProperties.Name="{loc:Name Ui_fd61a5da69}" />
             </StackPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"

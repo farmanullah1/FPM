@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views"
-             AutomationProperties.Name="{loc:Bind Ui_8ceac6e633}">
+             AutomationProperties.Name="{loc:Name Ui_8ceac6e633}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -15,16 +15,16 @@
             <WrapPanel Margin="{StaticResource Thickness.1}">
                 <Button Content="{loc:T Ui_ab478f3efc}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="map"
-                        AutomationProperties.Name="{loc:Bind Ui_8cd1c2002f}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_8cd1c2002f}" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_a77978745c}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="treemap"
-                        AutomationProperties.Name="{loc:Bind Ui_fe0ad00c69}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_fe0ad00c69}" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_f3b21e049f}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="growth"
-                        AutomationProperties.Name="{loc:Bind Ui_8644ce80fc}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_8644ce80fc}" Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_c4d37d62e5}" Style="{StaticResource SecondaryButton}"
                         Command="{Binding SelectTabCommand}" CommandParameter="health"
-                        AutomationProperties.Name="{loc:Bind Ui_dcd704647c}" Margin="{StaticResource Thickness.1}" />
+                        AutomationProperties.Name="{loc:Name Ui_dcd704647c}" Margin="{StaticResource Thickness.1}" />
             </WrapPanel>
         </StackPanel>
 
@@ -40,7 +40,7 @@
                         <TextBlock Text="{Binding TreemapStatus}" Style="{StaticResource CaptionText}" />
                         <Button Content="{loc:T Ui_d4fd0a232e}" Style="{StaticResource SecondaryButton}"
                                 HorizontalAlignment="Right" Command="{Binding RefreshTreemapCommand}"
-                                AutomationProperties.Name="{loc:Bind Ui_937b0c07ec}" />
+                                AutomationProperties.Name="{loc:Name Ui_937b0c07ec}" />
                     </Grid>
                     <ItemsControl ItemsSource="{Binding TreemapItems}">
                         <ItemsControl.ItemTemplate>
@@ -74,7 +74,7 @@
                         <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" />
                         <Button Content="{loc:T Ui_56e3badc4e}" Style="{StaticResource SecondaryButton}"
                                 HorizontalAlignment="Right" Command="{Binding RefreshHealthCommand}"
-                                AutomationProperties.Name="{loc:Bind Ui_dc2b869431}" />
+                                AutomationProperties.Name="{loc:Name Ui_dc2b869431}" />
                     </Grid>
                     <ItemsControl ItemsSource="{Binding Drives}">
                         <ItemsControl.ItemTemplate>

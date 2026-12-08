@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls"
              xmlns:views="clr-namespace:PCManager.Views"
-             AutomationProperties.Name="{loc:Bind Ui_79ce33706c}">
+             AutomationProperties.Name="{loc:Name Ui_79ce33706c}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -26,23 +26,23 @@
                 <ComboBox ItemsSource="{Binding Filters}"
                           SelectedItem="{Binding Filter, Mode=TwoWay}"
                           MinWidth="120"
-                          AutomationProperties.Name="{loc:Bind Ui_4d003b74ef}"
+                          AutomationProperties.Name="{loc:Name Ui_4d003b74ef}"
                           Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_0413bfe17d}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding SetBaselineCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_0de9210e6f}"
+                        AutomationProperties.Name="{loc:Name Ui_0de9210e6f}"
                         Margin="{StaticResource Thickness.1}" />
                 <Button Content="{loc:T Ui_18940a45d4}"
                         Style="{StaticResource SecondaryButton}"
                         Command="{Binding OpenSettingsCommand}"
-                        AutomationProperties.Name="{loc:Bind Ui_18940a45d4}"
+                        AutomationProperties.Name="{loc:Name Ui_18940a45d4}"
                         Margin="{StaticResource Thickness.1}" />
             </WrapPanel>
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Bind Ui_5c94d1099b}" />
+                       AutomationProperties.Name="{loc:Name Ui_5c94d1099b}" />
 
             <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
                     Margin="{StaticResource Thickness.1}"
@@ -54,7 +54,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextWrapping="Wrap" />
                     <Button Grid.Column="1" Content="{loc:T Ui_39fc721248}" Style="{StaticResource PillButton}"
-                            Command="{Binding UndoCommand}" AutomationProperties.Name="{loc:Bind Ui_e6a56ff7f4}"
+                            Command="{Binding UndoCommand}" AutomationProperties.Name="{loc:Name Ui_e6a56ff7f4}"
                             Margin="{StaticResource Thickness.1}" />
                 </Grid>
             </Border>
