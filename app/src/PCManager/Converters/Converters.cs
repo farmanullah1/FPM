@@ -4,8 +4,19 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using PCManager.Localization;
 
 namespace PCManager.Converters;
+
+/// <summary>V8-21b: display title of a rail item, with the resx fallback for untranslated keys.</summary>
+public sealed class LocalizedTitleConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => value is string key ? AppLocalization.Get(key) : value;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
 
 /// <summary>Maps "healthy" to the success/warning brush (used by the protection banner).</summary>
 public sealed class HealthyToBrushConverter : IValueConverter

@@ -1625,3 +1625,20 @@ unbounded growth. Code `d10af36`; full method and conditions in `docs/dev/PERFOR
 neutral resource migration and the localization gate are green. The card's Narrator smoke and
 per-page Urdu RTL review are not complete, so the card is not marked DONE. Full method and
 limitations: `docs/dev/UI_QA_v8.md`.
+
+## 2026-12-08 — V8-21b code committed and green
+
+| Step | Evidence | Result |
+|---|---|---|
+| Changed files | `git status --porcelain` | 9 modified: `App.xaml`, `App.xaml.cs`, `Converters.cs`, `AppLocalization.cs`, `Controls.xaml`, `MainWindow.xaml`, `MainWindow.xaml.cs`, `MainViewModel.cs`, `NavigationItem.cs` |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900` | **Build succeeded; 0 errors; 6 warnings** (all pre-existing NU1900 package-vulnerability network checks, excluded by baseline) |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **788 passed, 0 failed** |
+| XAML lint | `tools/lint-xaml.ps1` | **265 literals / 10 files**; none above baseline; ratchet not raised |
+| Contrast | `tools/contrast-check.ps1` | **OK both themes**; lowest text 4.51:1 / lowest non-text 4.29:1 |
+| Icons | `dotnet run --project tools/IconGen -- --check` | **113 icons / 213 geometries, up to date** |
+| Commit | `git add` + `git commit` (conventional) | V8-21b RTL/text-direction code committed; `AGENT_STATE.md` and `docs/readiness/PROGRESS_LOG.md` updated; not pushed (owner confirmation required per Q-05) |
+| Not checked | Narrator/NVDA speech, Urdu RTL per-page review, DPI 100/150/200 %, live motion/scroll | Owner-deferred or environment-limited; recorded open, never claimed |
+
+**V8-21b code: DONE.** The card remains PARTIAL overall only for the owner-deferred runtime items
+(Narrator smoke, Urdu RTL per-page review). Next card: V8-21c–d (carried feature sweep +
+security/supply chain/VM matrix).

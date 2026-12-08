@@ -70,6 +70,31 @@ public partial class App : Application
                 }
             }));
 
+        // V8-21b: English copy is the neutral fallback in the Urdu build. RTL layout stays
+        // mirrored, but paragraph direction for the fallback copy must stay LTR so words,
+        // numbers and punctuation are not reordered by bidi.
+        EventManager.RegisterClassHandler(
+            typeof(System.Windows.Controls.TextBlock),
+            FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) =>
+            {
+                if (sender is System.Windows.Controls.TextBlock text)
+                {
+                    PCManager.Localization.AppLocalization.ApplyTextDirection(text);
+                }
+            }));
+
+        EventManager.RegisterClassHandler(
+            typeof(System.Windows.Controls.TextBox),
+            FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((sender, _) =>
+            {
+                if (sender is System.Windows.Controls.TextBox text)
+                {
+                    PCManager.Localization.AppLocalization.ApplyTextDirection(text);
+                }
+            }));
+
         // V8-21b: controls created by templates or virtualization get a last-resort name.
         EventManager.RegisterClassHandler(
             typeof(FrameworkElement),

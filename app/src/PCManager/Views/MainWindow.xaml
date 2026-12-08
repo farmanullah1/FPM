@@ -33,9 +33,9 @@
     <views:FpmWindow.Resources>
         <!-- Adaptive Navigation Item Template -->
         <DataTemplate x:Key="NavigationItemTemplate">
-            <Grid ToolTip="{Binding Title}" Margin="2,1"
+            <Grid ToolTip="{Binding Title, Converter={StaticResource LocalizedTitle}}" Margin="2,1"
                   tour:TourAnchor.Key="{Binding Key}"
-                  AutomationProperties.Name="{Binding Title}">
+                  AutomationProperties.Name="{Binding Title, Converter={StaticResource LocalizedTitle}}">
                 <!-- Compact & Standard Rail Layout (< 960 px) -->
                 <StackPanel HorizontalAlignment="Center" Margin="0,4"
                             Visibility="{Binding DataContext.IsExpandedSidebar, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InverseBoolToVisibility}}">
@@ -46,8 +46,8 @@
                                      RenderTransformOrigin="0.5,0.5"
                                      HorizontalAlignment="Center" />
                     <TextBlock x:Name="NavLabel"
-                               Text="{Binding Title}"
-                               FontSize="11" FontWeight="Medium"
+                               Text="{Binding Title, Converter={StaticResource LocalizedTitle}}"
+                               FontSize="10" FontWeight="Medium"
                                TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="62" LineHeight="13"
                                Foreground="{DynamicResource App.Subtle}"
@@ -70,7 +70,7 @@
                                      VerticalAlignment="Center" HorizontalAlignment="Center" />
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
-                        <TextBlock x:Name="NavTitleExpanded" Text="{Binding Title}"
+                        <TextBlock x:Name="NavTitleExpanded" Text="{Binding Title, Converter={StaticResource LocalizedTitle}}"
                                    FontSize="12" FontWeight="Medium"
                                    Foreground="{DynamicResource App.Text}" />
                         <TextBlock Text="{Binding Subtitle}" FontSize="10"
@@ -288,7 +288,7 @@
                             <StackPanel>
                                 <controls:Icon3D Key="{Binding CompactPages[0].Icon3DKey}" Size="18" Tint="Gold"
                                                  HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding CompactPages[0].Title}" FontSize="10"
+                                <TextBlock Text="{Binding CompactPages[0].Title, Converter={StaticResource LocalizedTitle}}" FontSize="10"
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
@@ -299,7 +299,7 @@
                             <StackPanel>
                                 <controls:Icon3D Key="{Binding CompactPages[1].Icon3DKey}" Size="18" Tint="Gold"
                                                  HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding CompactPages[1].Title}" FontSize="10"
+                                <TextBlock Text="{Binding CompactPages[1].Title, Converter={StaticResource LocalizedTitle}}" FontSize="10"
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
@@ -310,7 +310,7 @@
                             <StackPanel>
                                 <controls:Icon3D Key="{Binding CompactPages[2].Icon3DKey}" Size="18" Tint="Gold"
                                                  HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding CompactPages[2].Title}" FontSize="10"
+                                <TextBlock Text="{Binding CompactPages[2].Title, Converter={StaticResource LocalizedTitle}}" FontSize="10"
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
@@ -321,7 +321,7 @@
                             <StackPanel>
                                 <controls:Icon3D Key="{Binding CompactPages[3].Icon3DKey}" Size="18" Tint="Gold"
                                                  HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding CompactPages[3].Title}" FontSize="10"
+                                <TextBlock Text="{Binding CompactPages[3].Title, Converter={StaticResource LocalizedTitle}}" FontSize="10"
                                            HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>

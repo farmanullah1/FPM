@@ -161,6 +161,15 @@ public sealed partial class MainViewModel : ObservableObject
 
     public ObservableCollection<NavigationItem> SettingsItems { get; }
 
+    /// <summary>V8-21b: refresh the display title of every rail item after a language switch.</summary>
+    public void RefreshNavigationLocalization()
+    {
+        foreach (NavigationItem item in Pages.Concat(SettingsItems))
+        {
+            item.RefreshTitle();
+        }
+    }
+
     public ObservableCollection<CommandPaletteEntry> FilteredCommands { get; } = new();
     private readonly List<CommandPaletteEntry> _allCommands = new();
 

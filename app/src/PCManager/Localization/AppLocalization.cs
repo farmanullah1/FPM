@@ -35,8 +35,16 @@ public static class AppLocalization
         CultureInfo.DefaultThreadCurrentUICulture = culture;
 
         Current = new LocalizedStrings(urdu ? "ur" : "en", urdu);
+        if (Application.Current is { } application)
+        {
+            application.Resources["App.TextAlignment"] = Current.RightToLeft
+                ? TextAlignment.Right
+                : TextAlignment.Left;
+        }
+
         RefreshResources();
         ApplyFlowDirectionToOpenWindows();
+        ApplyTextDirectionToOpenWindows();
         LocalizedText.Current.Refresh();
         LanguageChanged?.Invoke(null, EventArgs.Empty);
         return Current;
@@ -77,6 +85,59 @@ public static class AppLocalization
         window.FlowDirection = Current.RightToLeft
             ? FlowDirection.RightToLeft
             : FlowDirection.LeftToRight;
+
+    /// <summary>
+    /// The neutral resource is English. Keep mirrored RTL layout, but do not let bidi reorder
+    /// English fallback words, numbers and punctuation; Unicode still shapes actual Urdu runs.
+    /// </summary>
+    public static void ApplyTextDirection(FrameworkElement element)
+    {
+        if (!Current.RightToLeft)
+        {
+            return;
+        }
+
+        if (element.FlowDirection != FlowDirection.LeftToRight)
+        {
+            element.FlowDirection = FlowDirection.LeftToRight;
+        }
+
+        // Keep the mirrored card alignment for copy that has no explicit alignment of its own.
+        if (element is System.Windows.Controls.TextBlock text &&
+            text.ReadLocalValue(System.Windows.Controls.TextBlock.TextAlignmentProperty) ==
+                DependencyProperty.UnsetValue)
+        {
+            text.TextAlignment = TextAlignment.Right;
+        }
+    }
+
+    private static void ApplyTextDirectionToOpenWindows()
+    {
+        if (Application.Current is not { } application)
+        {
+            return;
+        }
+
+        foreach (Window window in application.Windows)
+        {
+            ApplyTextDirectionToVisualTree(window);
+        }
+    }
+
+    private static void ApplyTextDirectionToVisualTree(DependencyObject parent)
+    {
+        int count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent);
+        for (int index = 0; index < count; index++)
+        {
+            DependencyObject child = System.Windows.Media.VisualTreeHelper.GetChild(parent, index);
+            if (child is System.Windows.Controls.TextBlock or System.Windows.Controls.TextBox)
+            {
+                ApplyTextDirection((FrameworkElement)child);
+            }
+
+            ApplyTextDirectionToVisualTree(child);
+        }
+    }
 
     private static void ApplyFlowDirectionToOpenWindows()
     {

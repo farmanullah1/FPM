@@ -16,7 +16,11 @@
                 <ResourceDictionary Source="Styles/Controls.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
+            <!-- Mirrored pages right-align fallback copy; code updates this on language changes. -->
+            <TextAlignment x:Key="App.TextAlignment">Left</TextAlignment>
+
             <conv:HealthyToBrushConverter x:Key="HealthyToBrush" />
+            <conv:LocalizedTitleConverter x:Key="LocalizedTitle" />
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
             <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
 

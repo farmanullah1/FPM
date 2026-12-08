@@ -91,9 +91,11 @@ public partial class MainWindow : FpmWindow
         {
             _desktopFollower?.Dispose();
             tourLauncher.Requested -= OnTourRequested;
+            PCManager.Localization.AppLocalization.LanguageChanged -= OnLanguageChanged;
         };
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        PCManager.Localization.AppLocalization.LanguageChanged += OnLanguageChanged;
 
         // T1: the shared sampler runs at 5 s only while at least one surface is visible.
         IsVisibleChanged += (_, _) => battery.SetVisible("main", IsVisible);
@@ -104,9 +106,16 @@ public partial class MainWindow : FpmWindow
         Closing += OnWindowClosing;
     }
 
+    private void OnLanguageChanged(object? sender, EventArgs e) =>
+        _viewModel.RefreshNavigationLocalization();
+
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnLoaded;
+
+        // Startup creates the shell before the selected culture is applied to every template;
+        // force the rail's localized titles once the bindings are live.
+        _viewModel.RefreshNavigationLocalization();
         UpdateLayoutForWidth(ActualWidth);
 
         FrameworkElement initial = GetPageView(_viewModel.CurrentPage);

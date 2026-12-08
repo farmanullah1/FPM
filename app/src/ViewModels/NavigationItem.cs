@@ -45,6 +45,10 @@ public sealed class NavigationItem(string key, string title, string subtitle, st
     /// <summary>Icon3D inventory name, e.g. "Home" or "ProcessList".</summary>
     public string Icon3DKey { get; } = icon3DKey;
 
+    /// <summary>Re-evaluates a display converter after the application language changes.</summary>
+    public void RefreshTitle() =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Title)));
+
     public ViewModelBase Page { get; } = page;
 
     private bool _isVisible = true;

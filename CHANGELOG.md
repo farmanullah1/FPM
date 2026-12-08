@@ -6,6 +6,7 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Urdu/RTL text direction and rail title refresh (V8-21b)**: the neutral English build keeps mirrored RTL layout but leaves fallback words, numbers and punctuation LTR via per-control `FlowDirection`/`TextAlignment`; rail item titles now route through a `LocalizedTitleConverter` so they refresh on a language switch without recreating the page; `App.TextAlignment` tracks the selected culture; template-bound automation names and `TextBlock`s use one-way localized bindings. Accessible names (0 unnamed focusable on Home/Settings/Deep cleanup), high contrast, the guarded 300-Tab keyboard run, 1,046 neutral resources / 1,038 XAML-referenced keys, 0 hard-coded literals all remain green. Build 0/0 (Debug and Release), **788 tests**, XAML lint **265/10**, contrast OK both themes, IconGen **113/213**. A real Narrator speech session and the per-page Urdu RTL review remain open (the owner deferred the language part). Evidence: [`docs/dev/UI_QA_v8.md`](docs/dev/UI_QA_v8.md).
 - **Accessibility and neutral localization (V8-21b, partial)**: every user-facing XAML value now
   resolves through the neutral resource file, with **1,046** entries and **1,038** referenced by
   code; `lint-i18n` reports **0** hard-coded literals. Home, Settings and Deep cleanup now each

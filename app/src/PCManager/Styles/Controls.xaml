@@ -33,16 +33,19 @@
         <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />
         <Setter Property="Foreground" Value="{DynamicResource App.Text}" />
         <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+        <!-- English is the neutral fallback; keep its bidi order when the shell is mirrored. -->
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="TextAlignment" Value="{DynamicResource App.TextAlignment}" />
     </Style>
 
-    <Style x:Key="PageTitle" TargetType="TextBlock">
+    <Style x:Key="PageTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
         <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI" />
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Margin" Value="0,0,0,4" />
     </Style>
 
-    <Style x:Key="SectionTitle" TargetType="TextBlock">
+    <Style x:Key="SectionTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource App.Text}" />
@@ -126,7 +129,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="CaptionText" TargetType="TextBlock">
+    <Style x:Key="CaptionText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
         <Setter Property="FontSize" Value="10.5" />
         <Setter Property="Foreground" Value="{DynamicResource App.Subtle}" />
         <Setter Property="TextWrapping" Value="Wrap" />
@@ -307,7 +310,7 @@
     </Style>
 
     <!-- Card-level heading above a group of cards. -->
-    <Style x:Key="SectionHeader" TargetType="TextBlock">
+    <Style x:Key="SectionHeader" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
         <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="FontWeight" Value="SemiBold" />
