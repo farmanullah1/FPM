@@ -10,6 +10,7 @@ namespace PCManager.Services.Notifications;
 public sealed class TrayNotificationService(
     ISettingsService settings,
     IQuietModeService quiet,
+    INotificationCenterService center,
     IAppLogger logger) : ITrayNotificationService
 {
     private System.Windows.Forms.NotifyIcon? _tray;
@@ -27,6 +28,8 @@ public sealed class TrayNotificationService(
                 $"Notification '{NotificationCatalog.Get(kind).Label}' held: {decision.Reason}.");
             return false;
         }
+
+        center.Add(kind, title, message);
 
         if (_tray is null)
         {

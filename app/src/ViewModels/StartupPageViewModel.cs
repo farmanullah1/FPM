@@ -15,6 +15,7 @@ public sealed partial class StartupPageViewModel : ViewModelBase
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
     private readonly IStartupChangeJournal? _journal;
+    private readonly UndoToastViewModel? _undoToast;
     private IReadOnlyList<StartupAppViewModel> _all = Array.Empty<StartupAppViewModel>();
     private StartupAppViewModel? _undoApp;
     private string? _undoRecordId;
@@ -26,13 +27,15 @@ public sealed partial class StartupPageViewModel : ViewModelBase
         IToolLauncher launcher,
         IAppLogger logger,
         BootTimeViewModel bootTime,
-        IStartupChangeJournal? journal = null)
+        IStartupChangeJournal? journal = null,
+        UndoToastViewModel? undoToast = null)
     {
         _processes = processes;
         _settings = settings;
         _launcher = launcher;
         _logger = logger;
         _journal = journal;
+        _undoToast = undoToast;
         BootTime = bootTime;
 
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
@@ -175,7 +178,9 @@ public sealed partial class StartupPageViewModel : ViewModelBase
         _undoApp = _all.FirstOrDefault(row => row.Model.Id == app.Id);
         _undoEnabled = previousEnabled;
         _undoRecordId = _journal?.Record(app.Id, app.Name, previousEnabled, app.IsEnabled).Id;
-        ReportToggle($"{app.Name} will {(app.IsEnabled ? "start" : "not start")} with Windows.");
+        string message = $"{app.Name} will {(app.IsEnabled ? "start" : "not start")} with Windows.";
+        ReportToggle(message);
+        _undoToast?.Show(message, () => UndoCommand.Execute(null));
     }
 
     private async Task UndoAsync()

@@ -49,6 +49,7 @@ quoted), **FAIL** (with the defect that must be fixed).
 | AR-36 | All-users install and shortcuts | Owner runs `FPM-Setup-<v>.exe /ALLUSERS` from an elevated terminal; check `C:\Program Files\FPM`, HKLM key, Start-menu/desktop shortcuts with the AUMID | **OPEN** — needs an elevated terminal (UAC), which the agent cannot drive |
 | AR-37 | Upgrade from the old `3.23.3.0` build | Install the old setup per-user, change a setting, install 1.0.0 the same way | **OPEN** — the old 380 MB setup is not on this machine; the 1.0.0→1.0.1 upgrade was verified instead |
 | AR-38 | Coexistence with Microsoft PC Manager, Windows 10/11 | Owner runs both apps side by side after an install | **OPEN** — owner-run |
+| AR-39 | Notification centre and 6 s undo toast | Run a real health check and open the title-bar bell; toggle one Startup app and confirm the toast, then press Undo | **PARTIAL 2026-12-09** — a real health check appeared in the bell as **1 named row** `Health check results: Health check complete. Check complete: Checked 7 of 7 stages.` (`artifacts/v8-21c1/notification-center-light.png`, `notification-smoke.csv`). A real OneDrive Startup toggle showed the toast `OneDrive will start with Windows.` with Undo (`undo-toast-light.png`); the toggle was restored to Off. The live Undo button was **not clicked** (unit tests cover the callback), exact 6 s dismissal and centre Escape/outside close were not observed. Evidence: `docs/dev/UI_QA_v8.md` §V8-21c1. |
 
 ## Rules
 

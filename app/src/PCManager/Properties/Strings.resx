@@ -448,6 +448,11 @@
   <data name="Ui_73dd2f312b" xml:space="preserve"><value>Large files</value></data>
   <data name="Ui_7511b7b8b8" xml:space="preserve"><value>Cancel Windows debloat</value></data>
   <data name="Ui_753a22b2eb" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Ui_9f2c4a7b1d" xml:space="preserve"><value>Mark all read</value></data>
+  <data name="Ui_9f2c4a7b1e" xml:space="preserve"><value>Clear notifications</value></data>
+  <data name="Ui_9f2c4a7b1f" xml:space="preserve"><value>No notifications yet</value></data>
+  <data name="Ui_9f2c4a7b20" xml:space="preserve"><value>Close notifications</value></data>
+  <data name="Ui_9f2c4a7b21" xml:space="preserve"><value>Notification history</value></data>
   <data name="Ui_754fc5b085" xml:space="preserve"><value>Scan for cleanup candidates</value></data>
   <data name="Ui_757bbae2b3" xml:space="preserve"><value>Deductions</value></data>
   <data name="Ui_75a0881ac8" xml:space="preserve"><value>Duplicate keep rule</value></data>

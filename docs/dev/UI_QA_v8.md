@@ -271,3 +271,41 @@ Defects found by the captures and fixed:
 3. **Subjective visual taste.** Exact action: the owner reviews the RTL page/window/flyout
    captures and says whether the mirrored composition is acceptable. The captures prove no
    clipping or lost characters; they do not prove taste.
+
+## V8-21c1 notification centre + undo toasts (2026-12-09)
+
+### What changed
+
+- `Core/Models/NotificationCenterModels.cs` defines `NotificationEntry` with kind, title, message,
+  UTC time, read state, `KindLabel`, `TimeText` and a full `AutomationName`.
+- `NotificationCenterService` keeps the newest **50** entries in memory, with unread count,
+  mark-all-read and clear. `TrayNotificationService` records every notification that passes the
+  existing type/quiet-hours policy, before it tries the tray balloon.
+- `NotificationCenterViewModel` exposes the titled flyout, unread badge, empty state and commands.
+  Opening the centre marks all entries read.
+- `UndoToastViewModel` shows one message with **Undo** and close for **6 seconds**. Startup toggles
+  call it from the existing `RecordUndo` path, so the toast uses the same undo command as the
+  inline row action. A new action replaces the previous toast.
+- New neutral keys: **Mark all read**, **Clear notifications**, **No notifications yet**,
+  **Close notifications**, **Notification history**.
+
+### Runtime evidence
+
+| Surface | Evidence | Result |
+|---|---|---|
+| Centre, real health check | `artifacts/v8-21c1/notification-smoke.ps1`, `notification-badge-light.png`, `notification-center-light.png`, `notification-smoke.csv` | A real read-only health check logged `Notification 'Health check results' shown.`; the bell showed an unread **1** badge before opening, then a **1-row** centre with the UIA name `Health check results: Health check complete. Check complete: Checked 7 of 7 stages.` |
+| Undo toast, real Startup toggle | `artifacts/v8-21c1/undo-smoke.ps1`, `undo-toast-light.png` | OneDrive Off → On produced `OneDrive will start with Windows.` in the bottom toast with **Undo** and close. The temporary toggle was restored to **Off** (registry checked); the startup journal entry was marked undone. |
+| Unit coverage | `NotificationCenterTests`, `UndoToastTests` | 6 cases cover newest-first/unread, mark-all-read, clear, read-on-open, undo callback/close, and close-drops-callback. |
+
+### Gates and limits
+
+- Debug and Release build **0 warnings / 0 errors**; **794 tests passed**.
+- XAML lint **263 literals / 10 files** (ratchet reduced, not raised); i18n **77 files / 1,043
+  keys / 0 literals**; contrast **OK both themes**; IconGen **113 icons / 213 geometries**.
+- Guarded a11y: Home **155 elements / 40 focusable / 0 unnamed**, Settings **201 / 71 / 0**,
+  Deep cleanup **275 / 78 / 0**; keyboard stayed inside all three.
+- **Not checked:** the toast **Undo button was not clicked live** (its callback is unit-tested),
+  the exact **6 s** auto-dismiss was not timed, the centre has no observed Escape/outside-click
+  close, history is in-memory so it does not survive a restart, the new flyout/toast were not
+  reviewed in Urdu RTL, and a screen reader was not run to hear a new-notification announcement.
+  These stay open; the card does not claim them.

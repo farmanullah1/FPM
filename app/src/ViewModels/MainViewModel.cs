@@ -57,8 +57,12 @@ public sealed partial class MainViewModel : ObservableObject
         SettingsViewModel settingsPage,
         NavigationService navigation,
         ISettingsService settings,
-        IThemeService themeService)
+        IThemeService themeService,
+        NotificationCenterViewModel notificationCenter,
+        UndoToastViewModel undoToast)
     {
+        NotificationCenter = notificationCenter;
+        UndoToast = undoToast;
         _themeService = themeService;
         _home = home;
         _protection = protection;
@@ -172,6 +176,10 @@ public sealed partial class MainViewModel : ObservableObject
 
     public ObservableCollection<CommandPaletteEntry> FilteredCommands { get; } = new();
     private readonly List<CommandPaletteEntry> _allCommands = new();
+
+    public NotificationCenterViewModel NotificationCenter { get; }
+
+    public UndoToastViewModel UndoToast { get; }
 
     public IRelayCommand ToggleCommandPaletteCommand { get; }
     public IRelayCommand CloseCommandPaletteCommand { get; }

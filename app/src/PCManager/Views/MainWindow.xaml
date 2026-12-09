@@ -169,6 +169,26 @@
                             AutomationProperties.Name="{loc:Name Ui_49cb420a09}"
                             Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
+                    <Button x:Name="NotificationsButton" Style="{StaticResource CaptionButton}"
+                            Command="{Binding NotificationCenter.ToggleCommand}"
+                            ToolTip="{Binding Path=[Ui_753a22b2eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                            AutomationProperties.Name="{loc:Name Ui_753a22b2eb}"
+                            Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid Width="14" Height="14">
+                            <Path Data="M7,1 C4.8,1 3.5,2.6 3.5,4.8 L3.5,7.5 L2,9.5 L12,9.5 L10.5,7.5 L10.5,4.8 C10.5,2.6 9.2,1 7,1 Z M5.5,10.5 A1.5,1.5 0 0 0 8.5,10.5"
+                                  Stroke="{DynamicResource App.Subtle}" StrokeThickness="1.2" Fill="Transparent" />
+                            <Border Width="12" Height="12" CornerRadius="{StaticResource Radius.Small}"
+                                    Background="{DynamicResource App.Accent}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="{StaticResource Badge.Margin}"
+                                    Visibility="{Binding NotificationCenter.HasUnread, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding NotificationCenter.UnreadCount}" FontSize="8" FontWeight="Bold"
+                                           Foreground="{DynamicResource App.AccentText}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </Button>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
@@ -345,6 +365,69 @@
                         Panel.ZIndex="20" />
             </Grid>
 
+            <!-- V8-21c1: notification centre. -->
+            <Grid x:Name="NotificationOverlay" Grid.RowSpan="2" Background="Transparent"
+                  Panel.ZIndex="30"
+                  Visibility="{Binding NotificationCenter.IsOpen, Converter={StaticResource BoolToVisibility}}">
+                <Border Width="360" MaxHeight="440"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="{StaticResource Overlay.PanelMargin}"
+                        Background="{DynamicResource App.CardBackground}"
+                        BorderBrush="{DynamicResource App.Gold}"
+                        BorderThickness="1" CornerRadius="{StaticResource Radius.Card}" Padding="{StaticResource Thickness.4}">
+                    <StackPanel>
+                        <Grid Margin="{StaticResource Section.HeaderMargin}">
+                            <TextBlock Text="{Binding Path=[Ui_753a22b2eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                       FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <Button HorizontalAlignment="Right" Content="&#x2715;" Style="{StaticResource PillButton}"
+                                    Command="{Binding NotificationCenter.CloseCommand}"
+                                    AutomationProperties.Name="{loc:Name Ui_9f2c4a7b20}" />
+                        </Grid>
+                        <ScrollViewer MaxHeight="285" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding NotificationCenter.Entries}"
+                                          AutomationProperties.Name="{loc:Name Ui_9f2c4a7b21}">
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}"
+                                                AutomationProperties.Name="{Binding AutomationName}">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding TimeText}" Style="{StaticResource CaptionText}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <TextBlock Text="{Binding KindLabel}" Style="{StaticResource CaptionText}" />
+                                                <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}"
+                                                           TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <TextBlock Text="{Binding Path=[Ui_9f2c4a7b1f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                   Style="{StaticResource CaptionText}" TextAlignment="Center"
+                                   Margin="{StaticResource Thickness.2}"
+                                   Visibility="{Binding NotificationCenter.IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.Top.2}">
+                            <Button Content="{Binding Path=[Ui_9f2c4a7b1d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                    Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
+                                    Command="{Binding NotificationCenter.MarkAllReadCommand}"
+                                    AutomationProperties.Name="{loc:Name Ui_9f2c4a7b1d}" />
+                            <Button Content="{Binding Path=[Ui_9f2c4a7b1e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                    Style="{StaticResource PillButton}"
+                                    Command="{Binding NotificationCenter.ClearCommand}"
+                                    AutomationProperties.Name="{loc:Name Ui_9f2c4a7b1e}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
             <!-- ======================= Command Palette Overlay ======================= -->
             <Grid x:Name="PaletteOverlay" Grid.RowSpan="2"
                   Background="#99000000"
@@ -399,7 +482,7 @@
                                                 <TextBlock Text="{Binding Category}" Style="{StaticResource CaptionText}" />
                                             </StackPanel>
                                             <TextBlock Grid.Column="1" Text="{Binding Shortcut}" Style="{StaticResource CaptionText}"
-                                                       VerticalAlignment="Center" Margin="8,0" />
+                                                       VerticalAlignment="Center" Margin="{StaticResource Thickness.Start.2}" />
                                             <Button Grid.Column="2" Content="{Binding Path=[Ui_2e0b45f2a4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                     VerticalAlignment="Center"
                                                     Command="{Binding DataContext.ExecutePaletteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -426,7 +509,7 @@
 
                         <TextBlock Text="&#x2191; &#x2193; to move  ·  Enter to run  ·  Esc to close"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
-                                   Margin="2,8,0,0" />
+                                   Margin="{StaticResource Thickness.Top.2}" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -435,6 +518,32 @@
                  palette so neither can be obscured by a page transition. -->
             <tour:TourOverlay x:Name="TourHost" Grid.RowSpan="2" Panel.ZIndex="60" />
             <views:HelpSheet x:Name="HelpHost" Grid.RowSpan="2" Panel.ZIndex="61" />
+
+            <!-- V8-21c1: six-second undo toast for reversible actions. -->
+            <Border x:Name="UndoToast" Grid.RowSpan="2" Panel.ZIndex="70"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    Margin="{StaticResource Overlay.ToastMargin}" Padding="{StaticResource Row.Padding}"
+                    Background="{DynamicResource App.CardBackground}"
+                    BorderBrush="{DynamicResource App.Gold}" BorderThickness="1" CornerRadius="{StaticResource Radius.Card}"
+                    Visibility="{Binding UndoToast.IsOpen, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding UndoToast.Message}" VerticalAlignment="Center"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.Right.2}" />
+                    <Button Grid.Column="1" Content="{Binding Path=[Ui_39fc721248], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding UndoToast.UndoCommand}"
+                            AutomationProperties.Name="{loc:Name Ui_39fc721248}" />
+                    <Button Grid.Column="2" Content="&#x2715;" Style="{StaticResource PillButton}"
+                            Command="{Binding UndoToast.CloseCommand}"
+                            AutomationProperties.Name="{loc:Name Ui_bbfa773e5a}"
+                            Margin="{StaticResource Thickness.Start.2}" />
+                </Grid>
+            </Border>
         </Grid>
     </Border>
 </views:FpmWindow>

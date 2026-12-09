@@ -54,6 +54,9 @@
     <Thickness x:Key="Section.SubHeaderMargin">0,12,0,4</Thickness>
     <Thickness x:Key="Page.Padding">12,10,12,14</Thickness>
     <Thickness x:Key="Header.Padding">0,6</Thickness>
+    <Thickness x:Key="Overlay.PanelMargin">0,48,10,0</Thickness>
+    <Thickness x:Key="Overlay.ToastMargin">12,0,12,18</Thickness>
+    <Thickness x:Key="Badge.Margin">0,-3,-3,0</Thickness>
 
     <!-- Rows: 48 tall (56 with two lines), padding 12x8 -->
     <Thickness x:Key="Row.Padding">12,8</Thickness>

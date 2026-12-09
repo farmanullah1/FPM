@@ -9,6 +9,22 @@ public interface ITrayNotificationService
     bool Notify(NotificationKind kind, string title, string message);
 }
 
+/// <summary>V8-21c1: in-app notification history shown by the title-bar centre.</summary>
+public interface INotificationCenterService
+{
+    IReadOnlyList<NotificationEntry> Entries { get; }
+
+    int UnreadCount { get; }
+
+    event EventHandler? Changed;
+
+    void Add(NotificationKind kind, string title, string message);
+
+    void MarkAllRead();
+
+    void Clear();
+}
+
 /// <summary>FB-01: writes the local feedback bundle; it never uploads anything.</summary>
 public interface IFeedbackBundleService
 {

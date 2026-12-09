@@ -232,6 +232,11 @@ public partial class App : Application
         collection.AddSingleton<PCManager.Services.Notifications.TrayNotificationService>();
         collection.AddSingleton<ITrayNotificationService>(sp =>
             sp.GetRequiredService<PCManager.Services.Notifications.TrayNotificationService>());
+        collection.AddSingleton<PCManager.Services.Notifications.NotificationCenterService>();
+        collection.AddSingleton<INotificationCenterService>(sp =>
+            sp.GetRequiredService<PCManager.Services.Notifications.NotificationCenterService>());
+        collection.AddSingleton<NotificationCenterViewModel>();
+        collection.AddSingleton<UndoToastViewModel>();
 
         // §7.6: one feature window per key, opened from the palette, the tray or a page's Pop-out.
         collection.AddSingleton<IFeatureWindowService>(sp => new FeatureWindowService(
