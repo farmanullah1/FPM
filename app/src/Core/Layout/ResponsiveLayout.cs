@@ -9,7 +9,7 @@ public enum LayoutMode
     /// <summary>440–640: the default window (460×680) lives here.</summary>
     Standard,
 
-    /// <summary>641–959: wider content, same 64 DIP rail.</summary>
+    /// <summary>641–959: wider content, same 68 DIP rail.</summary>
     Mid,
 
     /// <summary>960 and up: 220 DIP sidebar with icon + title + subtitle.</summary>
@@ -31,7 +31,7 @@ public static class ResponsiveLayout
     public const double DefaultHeight = 680;
 
     /// <summary>Icon-over-label rail width; labels wrap to two lines inside it.</summary>
-    public const double RailWidth = 64;
+    public const double RailWidth = 68;
 
     /// <summary>Expanded sidebar width (icon, title and subtitle).</summary>
     public const double ExpandedSidebarWidth = 220;

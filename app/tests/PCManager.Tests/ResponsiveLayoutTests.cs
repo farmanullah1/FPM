@@ -21,8 +21,8 @@ public sealed class ResponsiveLayoutTests
 
     [Theory]
     [InlineData(LayoutMode.Compact, 0)]
-    [InlineData(LayoutMode.Standard, 64)]
-    [InlineData(LayoutMode.Mid, 64)]
+    [InlineData(LayoutMode.Standard, 68)]
+    [InlineData(LayoutMode.Mid, 68)]
     [InlineData(LayoutMode.Expanded, 220)]
     public void Rail_width_follows_the_layout(LayoutMode mode, double expected)
         => Assert.Equal(expected, ResponsiveLayout.RailWidthFor(mode));

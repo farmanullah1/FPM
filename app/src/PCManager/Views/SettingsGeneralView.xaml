@@ -29,8 +29,9 @@
                     <TextBlock Text="{Binding RunValueText}" Style="{StaticResource CaptionText}"
                                FontFamily="Consolas" Margin="{StaticResource Thickness.Top.1}" TextWrapping="Wrap" />
                 </StackPanel>
-                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_ee4e7bfb0e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}"
                           VerticalAlignment="Center"
+                          AutomationProperties.Name="{loc:Name Ui_ee4e7bfb0e}"
                           IsEnabled="{Binding IsStartupEditable}"
                           ToolTip="{Binding StartupBlockedNote}"
                           IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />

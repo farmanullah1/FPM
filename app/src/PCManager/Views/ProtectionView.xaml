@@ -12,14 +12,18 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Margin="0,0,20,0" Orientation="Horizontal">
+                <Grid Margin="0,0,20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <controls:Icon3D Key="Protection" Size="44" Margin="{StaticResource Thickness.3}" />
-                    <StackPanel VerticalAlignment="Center">
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Path=[Ui_0f8cc4f34d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PageTitle}" />
                         <TextBlock Style="{StaticResource CaptionText}"
                                    Text="{Binding Path=[Ui_fa3cc07a44], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                     </StackPanel>
-                </StackPanel>
+                </Grid>
                 <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
                         VerticalAlignment="Center" Command="{Binding RefreshCommand}">
                     <StackPanel Orientation="Horizontal">

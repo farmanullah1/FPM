@@ -18,7 +18,8 @@
         SnapsToDevicePixels="True"
         PreviewKeyDown="Window_PreviewKeyDown"
         PreviewMouseDown="Window_PreviewMouseDown"
-        PreviewMouseWheel="Window_PreviewMouseWheel">
+        PreviewMouseWheel="Window_PreviewMouseWheel"
+        KeyboardNavigation.TabNavigation="Cycle">
 
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="40"
@@ -47,9 +48,9 @@
                                      HorizontalAlignment="Center" />
                     <TextBlock x:Name="NavLabel"
                                Text="{Binding Title, Converter={StaticResource LocalizedTitle}}"
-                               FontSize="10" FontWeight="Medium"
+                               FontSize="9.5" FontWeight="Medium"
                                TextWrapping="Wrap" TextAlignment="Center"
-                               MaxWidth="62" LineHeight="13"
+                               MaxWidth="66" LineHeight="13"
                                Foreground="{DynamicResource App.Subtle}"
                                HorizontalAlignment="Center" Margin="0,2,0,0" />
                 </StackPanel>
@@ -208,7 +209,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="RailColumn" Width="64" />
+                    <ColumnDefinition x:Name="RailColumn" Width="68" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
@@ -370,7 +371,9 @@
                                      FontSize="13" Padding="8,6"
                                      AutomationProperties.Name="{loc:Name Ui_f7eafec371}" />
                             <Button Grid.Column="1" Content="&#x2715;" Style="{StaticResource PillButton}"
+                                    x:Name="PaletteCloseButton"
                                     Margin="6,0,0,0" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{loc:Name Ui_bbfa773e5a}"
                                     Command="{Binding CloseCommandPaletteCommand}" />
                         </Grid>
 

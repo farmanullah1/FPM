@@ -70,15 +70,22 @@ their full value in the row tooltip where the row supplies one.
 
 ## Open items (not claimed as passes)
 
-- **DPI 100 / 150 / 200 % was not run.** The host is fixed at 120 DPI (125 %); changing global
-  display scaling is a system-wide owner action. Only the 125 % matrix above is evidenced.
+- **DPI 100 % and 125 % are evidenced; 150 / 200 % are blocked.** The 100 % run used Windows
+  DPI virtualization (`__COMPAT_LAYER=DPIUNAWARE`, `GetDpiForWindow=96`) and captured all 15 pages
+  at 460 and 1280 DIP (`artifacts/v8-21b/dpi-100/`). The host is fixed at 120 DPI (125 %);
+  changing global display scaling to 150 / 200 % is a system-wide owner action. `WM_DPICHANGED`
+  was tried and did not change `GetDpiForWindow` (requested 144, actual 120), so it is not used as
+  evidence. Exact owner action: set **Settings → System → Display → Scale** to **150 %**, then
+  **200 %**, and run `artifacts/v8-21b/dpi-test.ps1 -Dpi 144` / `-Dpi 192`.
 - **No screen-reader session and no keyboard-only traversal in this V8-21 pass.** The 441
   unnamed focusable elements recorded here were the input to V8-21b; that card now records
   **0 unnamed focusable** controls on Home, Settings and Deep cleanup and a guarded 100-step Tab
   run on each surface. A real Narrator speech session is still not claimed.
-- **U8/U9 motion and scrolling evidence is still open.** Static pages/windows were captured; live
-  reduced-motion transitions, cleanup-row dissolve, toast timing, nested-wheel behaviour, scroll
-  retention and the back-to-top control were not re-run in this card.
+- **U8/U9 live checks:** reduced motion was toggled in Settings and a feature window opened with
+  it on (`artifacts/v8-21b/motion/`); scroll retention and back-to-top were driven through UIA
+  (`artifacts/v8-21b/scroll/scroll-smoke.csv`: 100 % → back-to-top → 0 %, 55 % retained after a
+  page round-trip). Cleanup-row dissolve smoothness, toast timing and nested-wheel behaviour are
+  still not visually proven; a still capture cannot show motion.
 - **U11 dense-row and startup-filter captures** are present as page captures, but no interactive
   filter change or live process/startup mutation was performed.
 - No real tray click, shell balloon capture or owner-started toolbar-only window was involved;
@@ -162,9 +169,11 @@ Windows High Contrast theme-mode certification.
 - `contrast-check`: **OK** for every documented pair in Light and Dark; IconGen **113 icons / 213
   geometries** up to date.
 - **Not checked:** a real Narrator/NVDA speech session (only UIA names/help text and a guarded Tab
-  run), Urdu RTL mirroring/clipping (deferred), DPI values other than the host's 125 %, and live
-  V8-21 motion/scroll evidence. No production cleanup, uninstall or debloat action was performed;
-  `--cleanup-smoke` scanned and showed its normal review list without confirming deletion.
+  run); DPI 150 / 200 % (owner display-scaling action); cleanup-row dissolve smoothness, toast
+  timing and nested-wheel behaviour (still captures cannot prove motion). Urdu RTL pages, 100 %
+  DPI, reduced motion and scroll retention/back-to-top are now evidenced in the addendum below.
+  No production cleanup, uninstall or debloat action was performed; `--cleanup-smoke` scanned and
+  showed its normal review list without confirming deletion.
 
 ## Reproduce
 
@@ -180,3 +189,85 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint-i18n.ps1
 
 The harness starts the dev executable, records the page/window, writes PNG/CSV/UIA output and
 closes only the instance it started with `--dev --exit`.
+
+## V8-21b completion addendum (2026-12-09)
+
+This pass finished the deferred Urdu/RTL review, the 100 % DPI run, the live reduced-motion run
+and the live scroll checks. It did **not** claim a Narrator/NVDA speech session, 150 / 200 % DPI
+or subjective visual taste; those are recorded as blocked below.
+
+### Urdu / RTL
+
+- All 15 visible pages were captured in Urdu at **460 and 1280 DIP**, Light theme, with the RTL
+  `PrintWindow` mirror corrected: `artifacts/v8-21b/rtl-final3/pages/*-light-{460,1280}.png`.
+  Debloat is feature-gated off and was skipped, not hidden as a pass.
+- All 11 feature windows: `artifacts/v8-21b/rtl-windows-clean/windows/*-light.png`.
+- Flyouts: command palette, help sheet and the nine-step tour at both widths, plus the raw
+  (unflipped) floating toolbar: `artifacts/v8-21b/rtl-flyouts/`.
+- Final Settings and Protection captures: `artifacts/v8-21b/rtl-final5/settings-light-{460,1280}.png`
+  and `artifacts/v8-21b/rtl-final4/pages/protection-light-460.png`. Storage at 460/1280 is in
+  `rtl-final3/pages/storage-light-{460,1280}.png`; its compact-width header fix is proven by
+  `artifacts/v8-21b/dpi-100-fix/pages/storage-light-460.png`.
+
+Defects found by the captures and fixed:
+
+1. **Tour spotlight was mirrored twice.** The shell gives logical (mirrored) bounds; the overlay
+   Canvas uses physical left. The spotlight and card were shifted into the nav rail at 460. The
+   overlay now mirrors the rectangle once, and Left/Right arrows follow reading direction.
+2. **Protection subtitle clipped at 460.** The header used a horizontal `StackPanel`, so the
+   caption measured unbounded and ran under the page edge. It is now an icon/star Grid and wraps.
+3. **Compact Storage header clipped.** The drive selector and title shared a row with no star
+   column. The title now has its own star column and wraps at compact width.
+4. **Duplicate “Start with Windows” label.** The toggle repeated the card title. The toggle now
+   carries only an accessible name.
+5. **Rail labels.** The rail is the plan’s **68 DIP** with **9.5 px** labels and a 66 DIP label
+   width; “Protection” fits on one line and “Troubleshoot” wraps without losing characters.
+6. **Storage Rescan and quarantine list had no accessible name.** Both now have localized names.
+
+### DPI
+
+- **100 %:** all 15 pages at 460 and 1280 DIP, `GetDpiForWindow=96`, via Windows DPI
+  virtualization: `artifacts/v8-21b/dpi-100/` (30 captures). The compact Storage title fix was
+  rechecked in `artifacts/v8-21b/dpi-100-fix/`.
+- **125 %:** the existing full matrix and the RTL captures above.
+- **150 / 200 %: BLOCKED.** The host is 120 DPI. `WM_DPICHANGED` was tried and left
+  `GetDpiForWindow` at 120 (requested 144), so it is not evidence. Exact owner action: set
+  **Settings → System → Display → Scale** to **150 %**, run
+  `artifacts/v8-21b/dpi-test.ps1 -Dpi 144`, then set **200 %** and run `-Dpi 192`. A monitor or
+  display-scaling change is a system-wide owner action; the agent must not change it silently.
+
+### Reduced motion and scrolling
+
+- **Reduced motion live:** `artifacts/v8-21b/motion-smoke.ps1` toggled the real **Reduce motion**
+  setting On, opened the Health check window and returned Home; captures are in
+  `artifacts/v8-21b/motion/` and the CSV records `reduce-motion,On`. The setting was restored to
+  Off in `%LOCALAPPDATA%\FPM-dev\settings.json`. This proves the live setting path; a still cannot
+  prove the absence of every animation frame.
+- **Scroll:** `artifacts/v8-21b/scroll/scroll-smoke.csv` records Settings at **100 %**, the
+  **Scroll back to top** button invoked to **0 %**, and **55 %** retained after a Settings →
+  Storage → Settings round-trip. The probe also found and fixed two real defects: the first page
+  never attached the back-to-top handler, and the page lookup picked a nested control viewer
+  instead of the page viewer.
+- **Still not visually proven:** cleanup-row dissolve smoothness, toast timing and nested-wheel
+  behaviour. These need a human watching motion; they are not claimed.
+
+### Accessibility and gates
+
+- Guarded `tools/a11y-smoke.ps1`: Home **154 elements / 39 focusable / 0 unnamed**, Settings
+  **200 / 70 / 0**, Deep cleanup **275 / 78 / 0**; keyboard stayed inside on all three. The smoke
+  now selects Home explicitly instead of accepting the restored last page.
+- The same run found a real **Tab escape** after the last Settings control. `MainWindow` now sets
+  `KeyboardNavigation.TabNavigation="Cycle"`; the rerun stayed inside.
+- Debug and Release build **0 warnings / 0 errors**; **788 tests passed**; XAML lint **265 / 10**;
+  i18n **77 files / 1,038 keys / 0 literals**; contrast **OK both themes**; IconGen **113 / 213**.
+
+### Blocked on a human (not verified)
+
+1. **Narrator/NVDA speech session.** Exact action: turn on Narrator or NVDA, open Home, Settings
+   and Deep cleanup, and confirm each control is announced with its name, role and state. UIA
+   names and the guarded Tab run are not a speech session.
+2. **DPI 150 / 200 %.** Exact action: change Windows display scale to 150 % and 200 % and run the
+   two `dpi-test.ps1` commands above.
+3. **Subjective visual taste.** Exact action: the owner reviews the RTL page/window/flyout
+   captures and says whether the mirrored composition is acceptable. The captures prove no
+   clipping or lost characters; they do not prove taste.

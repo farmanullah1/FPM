@@ -173,7 +173,7 @@ function Run-Surface([string]$Title, [string]$Snapshot, [string]$Keyboard, [stri
 
 $results = @()
 $base = @("--dev", "--no-splash") + $ExtraArgs
-$results += Run-Surface "FPM DEV" "a11y-home.txt" "keyboard-home.csv" $base
+$results += Run-Surface "FPM DEV" "a11y-home.txt" "keyboard-home.csv" $base "Home"
 $results += Run-Surface "FPM DEV" "a11y-settings.txt" "keyboard-settings.csv" $base "Settings"
 $cleanupArgs = @("--dev", "--no-splash", "--cleanup-smoke") + $ExtraArgs
 $results += Run-Surface "FPM - Deep cleanup" "a11y-cleanup.txt" "keyboard-cleanup.csv" $cleanupArgs "" 9000

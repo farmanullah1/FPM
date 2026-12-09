@@ -255,6 +255,21 @@ public partial class App
         try
         {
             ISettingsService settings = services.GetRequiredService<ISettingsService>();
+
+            // A toolbar-only process is a separate entry point; apply the same language override
+            // before the window is created so its FlowDirection and labels are not stuck on English.
+            string? languageOverride = null;
+            string[] commandLine = Environment.GetCommandLineArgs();
+            for (int index = 0; index + 1 < commandLine.Length; index++)
+            {
+                if (AppInfo.IsDevInstance &&
+                    string.Equals(commandLine[index], "--language", StringComparison.OrdinalIgnoreCase))
+                {
+                    languageOverride = commandLine[index + 1];
+                }
+            }
+
+            AppLocalization.Apply(languageOverride ?? settings.Current.Language);
             services.GetRequiredService<IThemeService>().Apply(settings.Current.Theme);
             settings.Current.ShowFloatingToolbar = true;
             settings.Save();

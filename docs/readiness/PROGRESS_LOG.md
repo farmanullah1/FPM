@@ -1642,3 +1642,23 @@ limitations: `docs/dev/UI_QA_v8.md`.
 **V8-21b code: DONE.** The card remains PARTIAL overall only for the owner-deferred runtime items
 (Narrator smoke, Urdu RTL per-page review). Next card: V8-21c–d (carried feature sweep +
 security/supply chain/VM matrix).
+
+## V8-21b deferred remainder — 2026-12-09
+
+| Step | Evidence | Result |
+|---|---|---|
+| Urdu/RTL pages | `artifacts/v8-21b/rtl-final3/pages/*-light-{460,1280}.png` | **15 visible pages** at 460/1280; Debloat hidden and skipped. |
+| Urdu/RTL windows | `artifacts/v8-21b/rtl-windows-clean/windows/*-light.png` | **11 feature windows**. |
+| Urdu/RTL flyouts | `artifacts/v8-21b/rtl-flyouts/` | Palette, help, **tour** at 460/1280; raw toolbar. |
+| RTL fixes | code + captures | Tour spotlight mirrored once; Protection subtitle wraps; compact Storage header wraps; duplicate Start label removed; rail **68 DIP / 9.5 px**; Storage Rescan/quarantine names. |
+| DPI 100 % | `artifacts/v8-21b/dpi-100/` | **30 captures**, `GetDpiForWindow=96` via Windows DPI virtualization. |
+| DPI 125 % | existing matrix + RTL captures | Host 120 DPI. |
+| DPI 150/200 % | `artifacts/v8-21b/dpi-test.ps1` | **BLOCKED** — owner must change Windows display scale; `WM_DPICHANGED` left DPI at 120. |
+| Reduced motion | `artifacts/v8-21b/motion/` + CSV | Real setting toggled On, Health check opened, Home returned; setting restored Off. |
+| Scroll | `artifacts/v8-21b/scroll/scroll-smoke.csv` | 100 % → **Scroll back to top** → 0 %; **55 %** retained after round-trip. |
+| A11y | `tools/a11y-smoke.ps1` | Home **154/39/0**, Settings **200/70/0**, Deep cleanup **275/78/0** unnamed; keyboard inside all three. |
+| Keyboard fix | `MainWindow.xaml` | `KeyboardNavigation.TabNavigation="Cycle"`; the run had found a real Tab escape. |
+| Gates | build/test/lint/contrast/IconGen | Debug+Release **0/0**, **788 tests**, lint **265/10**, i18n **77/1,038/0**, contrast OK, IconGen **113/213**. |
+| Human-blocked | not claimed | Narrator/NVDA speech; DPI 150/200 %; subjective visual taste. |
+
+**V8-21b: DONE for code and automation; PARTIAL overall only for the three human-blocked items.**

@@ -125,6 +125,11 @@ public partial class MainWindow : FpmWindow
 
         await Dispatcher.Yield(DispatcherPriority.Loaded);
         UpdateNavPill(animate: false);
+
+        // The first page never goes through AnimatePageChange, so attach its scroll handler here.
+        // Without this a session restored on a long page has no back-to-top control.
+        AttachBackToTop(FindScrollViewer(initial));
+
         await _viewModel.LoadAsync();
     }
 
@@ -674,16 +679,21 @@ public partial class MainWindow : FpmWindow
             return;
         }
 
-        ScrollViewer? scroll = FindScrollViewer(page);
-        if (scroll is not null &&
-            _scrollOffsets.TryGetValue(viewModel, out double offset))
-        {
-            Dispatcher.BeginInvoke(
-                new Action(() => scroll.ScrollToVerticalOffset(offset)),
-                DispatcherPriority.Loaded);
-        }
+        // The incoming page is often still collapsed here. Wait until it has been arranged, then
+        // find its page viewer; a collapsed view has no measured ScrollViewer extent yet.
+        Dispatcher.BeginInvoke(
+            new Action(() =>
+            {
+                ScrollViewer? scroll = FindScrollViewer(page);
+                if (scroll is not null &&
+                    _scrollOffsets.TryGetValue(viewModel, out double offset))
+                {
+                    scroll.ScrollToVerticalOffset(offset);
+                }
 
-        AttachBackToTop(scroll);
+                AttachBackToTop(scroll);
+            }),
+            DispatcherPriority.Loaded);
     }
 
     private void AttachBackToTop(ScrollViewer? scroll)
@@ -719,24 +729,34 @@ public partial class MainWindow : FpmWindow
         _backToTopScrollViewer?.ScrollToHome();
     }
 
+    /// <summary>
+    /// Finds the page-level viewer, not the first inner viewer a control template happens to
+    /// create (ComboBox and list templates contain their own ScrollViewers). The page viewer is
+    /// the non-templated ScrollViewer with the largest visible area.
+    /// </summary>
     private static ScrollViewer? FindScrollViewer(DependencyObject root)
+    {
+        var candidates = new List<ScrollViewer>();
+        CollectScrollViewers(root, candidates);
+
+        return candidates
+            .Where(viewer => viewer.TemplatedParent is null && viewer.ActualWidth > 0 && viewer.ActualHeight > 0)
+            .OrderByDescending(viewer => viewer.ActualWidth * viewer.ActualHeight)
+            .FirstOrDefault()
+            ?? candidates.FirstOrDefault();
+    }
+
+    private static void CollectScrollViewers(DependencyObject root, List<ScrollViewer> candidates)
     {
         if (root is ScrollViewer direct)
         {
-            return direct;
+            candidates.Add(direct);
         }
 
         for (int index = 0; index < VisualTreeHelper.GetChildrenCount(root); index++)
         {
-            ScrollViewer? found = FindScrollViewer(
-                VisualTreeHelper.GetChild(root, index));
-            if (found is not null)
-            {
-                return found;
-            }
+            CollectScrollViewers(VisualTreeHelper.GetChild(root, index), candidates);
         }
-
-        return null;
     }
 
     private void StartDesktopFollower()

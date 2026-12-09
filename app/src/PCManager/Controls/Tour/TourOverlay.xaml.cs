@@ -102,7 +102,9 @@ public partial class TourOverlay : UserControl
             return;
         }
 
-        Rect hole = rect;
+        // The shell resolves bounds in the window's logical (mirrored) space. Canvas.Left is
+        // physical, so mirror the rectangle before drawing it in an RTL window.
+        Rect hole = ToOverlayCoordinates(rect);
         hole.Inflate(6, 6);
         var cutout = new RectangleGeometry(hole, 8, 8);
         ScrimPath.Data = new CombinedGeometry(GeometryCombineMode.Exclude, full, cutout);
@@ -122,20 +124,26 @@ public partial class TourOverlay : UserControl
 
         double cardHeight = TourCard.ActualHeight > 0 ? TourCard.ActualHeight : TourCard.DesiredSize.Height;
         double cardWidth = TourCard.ActualWidth > 0 ? TourCard.ActualWidth : TourCard.Width;
-        double left = target is null ? (ActualWidth - cardWidth) / 2 : target.Value.Left + (target.Value.Width - cardWidth) / 2;
-        double top = target is null ? 72 : target.Value.Bottom + 14;
+        Rect? placedTarget = target is null ? null : ToOverlayCoordinates(target.Value);
+        double left = placedTarget is null ? (ActualWidth - cardWidth) / 2 : placedTarget.Value.Left + (placedTarget.Value.Width - cardWidth) / 2;
+        double top = placedTarget is null ? 72 : placedTarget.Value.Bottom + 14;
 
         left = Math.Clamp(left, 12, Math.Max(12, ActualWidth - cardWidth - 12));
 
-        if (target is not null && top + cardHeight > ActualHeight - 12)
+        if (placedTarget is not null && top + cardHeight > ActualHeight - 12)
         {
-            top = target.Value.Top - cardHeight - 14;
+            top = placedTarget.Value.Top - cardHeight - 14;
         }
 
         top = Math.Clamp(top, 12, Math.Max(12, ActualHeight - cardHeight - 12));
         Canvas.SetLeft(TourCard, left);
         Canvas.SetTop(TourCard, top);
     }
+
+    private Rect ToOverlayCoordinates(Rect bounds) =>
+        FlowDirection == FlowDirection.RightToLeft
+            ? new Rect(ActualWidth - bounds.Right, bounds.Top, bounds.Width, bounds.Height)
+            : bounds;
 
     private void UpdateDots()
     {
@@ -171,13 +179,29 @@ public partial class TourOverlay : UserControl
 
             case Key.Right:
             case Key.Down:
-                NextRequested?.Invoke(this, EventArgs.Empty);
+                if (FlowDirection == FlowDirection.RightToLeft)
+                {
+                    BackRequested?.Invoke(this, EventArgs.Empty);
+                }
+                else
+                {
+                    NextRequested?.Invoke(this, EventArgs.Empty);
+                }
+
                 e.Handled = true;
                 break;
 
             case Key.Left:
             case Key.Up:
-                BackRequested?.Invoke(this, EventArgs.Empty);
+                if (FlowDirection == FlowDirection.RightToLeft)
+                {
+                    NextRequested?.Invoke(this, EventArgs.Empty);
+                }
+                else
+                {
+                    BackRequested?.Invoke(this, EventArgs.Empty);
+                }
+
                 e.Handled = true;
                 break;
 
