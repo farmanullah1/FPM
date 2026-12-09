@@ -1697,3 +1697,16 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Not checked | limited | Notification-centre Escape/outside close; new flyout/toast Urdu RTL and screen-reader announcement. |
 
 **V8-21c1: fully proven on the live app.** All Startup probes were restored; no mutation remains.
+
+## 2026-12-03 — V8-10c Files page (§M3, ST-04–06)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Core rules | `Core/Models/FilesPageModels.cs`: `FilesClassifier` (large-file category rules, installer/archive detection, extracted-sibling suggestion, duplicate keep-rule selection) | unit-tested |
+| Shared page | `FilesPageViewModel(.Scans.cs)` + `Views/FilesPage.xaml(.cs)` (`PageKeys.Files`, `FeatureSurfaces.Files` Pop-out, `SubPageHeader`, zero XAML literals) | builds 0/0 |
+| Downloads (ST-06) | Age (> 30/90/180 days), installers (`.exe/.msi`), and extracted-archive suggestion filters; multi-select + Open folder | `Downloads_FiltersByAgeInstallerAndExtractedSibling` |
+| Large files (ST-04) | Thresholds (10 MB–1 GB), type chips (Video, Archive, Installer, Disk image, Other), Open file location, live multi-select sum | `LargeFiles_FiltersByCategory_SumsSelection_AndRecyclesNonWhitelistedOnly` |
+| Duplicates (ST-05) | Keep oldest / newest / in-folder rules, opt-in 48 px `LocalThumbnailConverter` (`OnLoad`), `IDuplicateRemovalService` keeps chosen copy | `Duplicates_UsesSelectedKeepRule_AndPassesKeepPathToRemovalService` |
+| Storage redirect | `StorageViewModel` routes `OpenDownloadsCommand` / `OpenLargeFilesCommand` / `OpenDuplicatesCommand` to `FilesPage` tabs; old embedded cards removed from `StorageView.xaml` | lint 350 → 321 |
+| Build/gates | `dotnet build` 0 warnings / 0 errors; `dotnet test` 650 passed, 1 pre-existing HTTP 400 fail (`SpeedTestServiceTests`); `lint-xaml.ps1` 321; `contrast-check.ps1` OK; `IconGen --check` 113/213 | pass (with pre-existing SpeedTest fail noted) |
+| Not checked | live UIA click-through, 360/460/640/1280 and Light/Dark captures, real Recycle Bin shell call | not claimed; unit tests use `IFileRecycler` / `IDuplicateRemovalService` fakes |

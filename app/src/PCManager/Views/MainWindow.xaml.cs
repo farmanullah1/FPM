@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -91,10 +93,12 @@ public partial class MainWindow : FpmWindow
         {
             _desktopFollower?.Dispose();
             tourLauncher.Requested -= OnTourRequested;
+            _viewModel.NotificationCenter.NotificationArrived -= OnNotificationArrived;
             PCManager.Localization.AppLocalization.LanguageChanged -= OnLanguageChanged;
         };
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _viewModel.NotificationCenter.NotificationArrived += OnNotificationArrived;
         PCManager.Localization.AppLocalization.LanguageChanged += OnLanguageChanged;
 
         // T1: the shared sampler runs at 5 s only while at least one surface is visible.
@@ -108,6 +112,43 @@ public partial class MainWindow : FpmWindow
 
     private void OnLanguageChanged(object? sender, EventArgs e) =>
         _viewModel.RefreshNavigationLocalization();
+
+    /// <summary>
+    /// V8-21c1: a newly arriving notification is announced through a real UIA live region. The
+    /// hidden TextBlock stays in the tree while the flyout is closed, so the announcement is
+    /// discoverable without opening the centre or seeing the unread badge.
+    /// </summary>
+    private void OnNotificationArrived(object? sender, string announcement)
+    {
+        if (string.IsNullOrWhiteSpace(announcement))
+        {
+            return;
+        }
+
+        Dispatcher.BeginInvoke(
+            new Action(() => AnnounceNotification(announcement)),
+            DispatcherPriority.Background);
+    }
+
+    private void AnnounceNotification(string announcement)
+    {
+        NotificationLiveRegion.Text = announcement;
+        AutomationProperties.SetName(NotificationLiveRegion, announcement);
+
+        AutomationPeer peer = UIElementAutomationPeer.FromElement(NotificationLiveRegion)
+            ?? new TextBlockAutomationPeer(NotificationLiveRegion);
+
+        peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        peer.RaiseNotificationEvent(
+            AutomationNotificationKind.ActionCompleted,
+            AutomationNotificationProcessing.ImportantMostRecent,
+            announcement,
+            "FPM.Notification");
+
+        _logger.Info(
+            $"Notification announced: {announcement} (live region " +
+            $"{AutomationProperties.GetLiveSetting(NotificationLiveRegion)}).");
+    }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
@@ -415,6 +456,21 @@ public partial class MainWindow : FpmWindow
         PaletteList.ScrollIntoView(PaletteList.Items[0]);
     }
 
+    /// <summary>
+    /// V8-21c1: the overlay covers the shell while the flyout is open. A click on that backdrop,
+    /// or on any control outside the flyout, closes it without marking entries read or saving.
+    /// </summary>
+    private void NotificationOverlay_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (IsInside(e.OriginalSource as DependencyObject, NotificationPanel))
+        {
+            return;
+        }
+
+        _viewModel.NotificationCenter.CloseCommand.Execute(null);
+        e.Handled = true;
+    }
+
     /// <summary>Escape closes the palette; arrows move the highlight; Enter runs the entry.</summary>
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
@@ -422,6 +478,16 @@ public partial class MainWindow : FpmWindow
             !IsInside(e.OriginalSource as DependencyObject, UndoToast))
         {
             _viewModel.UndoToast.CloseCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
+        // V8-21c1: a click outside the notification flyout only closes it. Closing is presentation
+        // state; it does not mark entries read, save settings, write the journal or run Undo.
+        if (_viewModel.NotificationCenter.IsOpen &&
+            !IsInside(e.OriginalSource as DependencyObject, NotificationPanel))
+        {
+            _viewModel.NotificationCenter.CloseCommand.Execute(null);
             e.Handled = true;
             return;
         }
@@ -544,6 +610,13 @@ public partial class MainWindow : FpmWindow
         if (e.Key == Key.Escape && _viewModel.UndoToast.IsOpen)
         {
             _viewModel.UndoToast.CloseCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Key == Key.Escape && _viewModel.NotificationCenter.IsOpen)
+        {
+            _viewModel.NotificationCenter.CloseCommand.Execute(null);
             e.Handled = true;
             return;
         }

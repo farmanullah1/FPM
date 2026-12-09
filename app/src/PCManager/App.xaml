@@ -21,6 +21,7 @@
 
             <conv:HealthyToBrushConverter x:Key="HealthyToBrush" />
             <conv:LocalizedTitleConverter x:Key="LocalizedTitle" />
+            <conv:ToastMessageConverter x:Key="ToastMessage" />
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
             <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
 

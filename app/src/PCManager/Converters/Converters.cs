@@ -18,6 +18,42 @@ public sealed class LocalizedTitleConverter : IValueConverter
         => throw new NotSupportedException();
 }
 
+/// <summary>
+/// V8-21c1: the undo toast is composed in the view model, so the shell localizes its known
+/// startup message at the display boundary. Other fallback copy is returned unchanged.
+/// </summary>
+public sealed class ToastMessageConverter : IValueConverter
+{
+    private const string StartSuffix = " will start with Windows.";
+    private const string NoStartSuffix = " will not start with Windows.";
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (!AppLocalization.Current.RightToLeft || value is not string message)
+        {
+            return value;
+        }
+
+        string language = AppLocalization.Current.Language;
+        if (message.EndsWith(StartSuffix, StringComparison.Ordinal))
+        {
+            return AppLocalization.Get("ToastStart", language)
+                .Replace("{0}", message[..^StartSuffix.Length]);
+        }
+
+        if (message.EndsWith(NoStartSuffix, StringComparison.Ordinal))
+        {
+            return AppLocalization.Get("ToastNoStart", language)
+                .Replace("{0}", message[..^NoStartSuffix.Length]);
+        }
+
+        return value;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
 /// <summary>Maps "healthy" to the success/warning brush (used by the protection banner).</summary>
 public sealed class HealthyToBrushConverter : IValueConverter
 {

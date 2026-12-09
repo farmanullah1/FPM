@@ -368,11 +368,21 @@
                         Panel.ZIndex="20" />
             </Grid>
 
+            <!-- V8-21c1: a real UIA live region for newly arriving notifications. It stays in
+                 the tree while the flyout is closed and is never focusable or hit-testable. -->
+            <TextBlock x:Name="NotificationLiveRegion"
+                       Grid.RowSpan="2"
+                       Width="1" Height="1" Opacity="0"
+                       IsHitTestVisible="False" Focusable="False"
+                       AutomationProperties.AutomationId="NotificationLiveRegion"
+                       AutomationProperties.LiveSetting="Assertive" />
+
             <!-- V8-21c1: notification centre. -->
-            <Grid x:Name="NotificationOverlay" Grid.RowSpan="2" Background="Transparent"
+            <Grid x:Name="NotificationOverlay" Grid.RowSpan="2" Background="#01000000"
                   Panel.ZIndex="30"
+                  PreviewMouseDown="NotificationOverlay_PreviewMouseDown"
                   Visibility="{Binding NotificationCenter.IsOpen, Converter={StaticResource BoolToVisibility}}">
-                <Border Width="360" MaxHeight="440"
+                <Border x:Name="NotificationPanel" Width="360" MaxHeight="440"
                         HorizontalAlignment="Right" VerticalAlignment="Top"
                         Margin="{StaticResource Overlay.PanelMargin}"
                         Background="{DynamicResource App.CardBackground}"
@@ -381,7 +391,8 @@
                     <StackPanel>
                         <Grid Margin="{StaticResource Section.HeaderMargin}">
                             <TextBlock Text="{Binding Path=[Ui_753a22b2eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
-                                       FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                       FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="NotificationTitle" />
                             <Button HorizontalAlignment="Right" Content="&#x2715;" Style="{StaticResource PillButton}"
                                     Command="{Binding NotificationCenter.CloseCommand}"
                                     AutomationProperties.AutomationId="NotificationCloseButton"
@@ -539,8 +550,9 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="{Binding UndoToast.Message}" VerticalAlignment="Center"
-                               TextWrapping="Wrap" Margin="{StaticResource Thickness.Right.2}" />
+                    <TextBlock Text="{Binding UndoToast.Message, Converter={StaticResource ToastMessage}}" VerticalAlignment="Center"
+                               TextWrapping="Wrap" Margin="{StaticResource Thickness.Right.2}"
+                               AutomationProperties.AutomationId="UndoToastMessage" />
                     <Button Grid.Column="1" Content="{Binding Path=[Ui_39fc721248], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Style="{StaticResource PrimaryButton}"
                             Command="{Binding UndoToast.UndoCommand}"

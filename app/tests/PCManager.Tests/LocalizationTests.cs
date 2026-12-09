@@ -1,4 +1,5 @@
 using System.Globalization;
+using PCManager.Converters;
 using PCManager.Localization;
 using Xunit;
 
@@ -39,6 +40,22 @@ public sealed class LocalizationTests
 
         Assert.False(english.RightToLeft);
         Assert.Equal("en-US", CultureInfo.CurrentUICulture.Name);
+    }
+
+    [Fact]
+    public void Toast_converter_uses_the_selected_urdu_resources()
+    {
+        AppLocalization.Apply("ur");
+        var converter = new ToastMessageConverter();
+
+        string? converted = converter.Convert(
+            "OneDrive will start with Windows.", typeof(string), null, CultureInfo.CurrentCulture) as string;
+
+        Assert.NotNull(converted);
+        Assert.Contains("ونڈوز", converted);
+        Assert.DoesNotContain("will start", converted);
+
+        AppLocalization.Apply("en");
     }
 }
 

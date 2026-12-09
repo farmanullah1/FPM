@@ -53,6 +53,16 @@ public static class AppLocalization
     public static string Get(string key) =>
         Resources.GetString(key, CultureInfo.CurrentUICulture) ?? key;
 
+    /// <summary>Resolves a key for a requested language even if the ambient culture changed.</summary>
+    public static string Get(string key, string? language)
+    {
+        bool urdu = string.Equals(language, "ur", StringComparison.OrdinalIgnoreCase);
+        CultureInfo culture = urdu
+            ? CultureInfo.GetCultureInfo("ur-PK")
+            : CultureInfo.GetCultureInfo("en-US");
+        return Resources.GetString(key, culture) ?? key;
+    }
+
     /// <summary>Populates one application resource per neutral resx entry.</summary>
     public static void RefreshResources()
     {
@@ -87,8 +97,8 @@ public static class AppLocalization
             : FlowDirection.LeftToRight;
 
     /// <summary>
-    /// The neutral resource is English. Keep mirrored RTL layout, but do not let bidi reorder
-    /// English fallback words, numbers and punctuation; Unicode still shapes actual Urdu runs.
+    /// Neutral resource copy stays LTR so bidi does not reorder English fallback words, numbers
+    /// and punctuation. Localized Urdu copy keeps the inherited RTL paragraph direction.
     /// </summary>
     public static void ApplyTextDirection(FrameworkElement element)
     {
@@ -97,18 +107,49 @@ public static class AppLocalization
             return;
         }
 
-        if (element.FlowDirection != FlowDirection.LeftToRight)
+        string? text = element switch
         {
-            element.FlowDirection = FlowDirection.LeftToRight;
+            System.Windows.Controls.TextBlock block => block.Text,
+            System.Windows.Controls.TextBox box => box.Text,
+            _ => null,
+        };
+        bool rightToLeft = ContainsRightToLeftScript(text);
+        FlowDirection direction = rightToLeft
+            ? FlowDirection.RightToLeft
+            : FlowDirection.LeftToRight;
+
+        if (element.FlowDirection != direction)
+        {
+            element.FlowDirection = direction;
         }
 
         // Keep the mirrored card alignment for copy that has no explicit alignment of its own.
-        if (element is System.Windows.Controls.TextBlock text &&
-            text.ReadLocalValue(System.Windows.Controls.TextBlock.TextAlignmentProperty) ==
+        if (element is System.Windows.Controls.TextBlock textBlock &&
+            textBlock.ReadLocalValue(System.Windows.Controls.TextBlock.TextAlignmentProperty) ==
                 DependencyProperty.UnsetValue)
         {
-            text.TextAlignment = TextAlignment.Right;
+            textBlock.TextAlignment = TextAlignment.Right;
         }
+    }
+
+    private static bool ContainsRightToLeftScript(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return false;
+        }
+
+        foreach (char character in text)
+        {
+            if (character is >= '\u0590' and <= '\u08FF' or
+                >= '\uFB1D' and <= '\uFDFD' or
+                >= '\uFE70' and <= '\uFEFC')
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void ApplyTextDirectionToOpenWindows()

@@ -18,6 +18,9 @@ public interface INotificationCenterService
 
     event EventHandler? Changed;
 
+    /// <summary>Raised after a newly arriving notification is stored, never for history loaded at startup.</summary>
+    event EventHandler<NotificationEntry>? NotificationAdded;
+
     void Add(NotificationKind kind, string title, string message);
 
     void MarkAllRead();

@@ -12,4 +12,14 @@
   <data name="Toolbox" xml:space="preserve"><value>ٹولبکس</value></data>
   <data name="Debloat" xml:space="preserve"><value>ڈیبلوٹ</value></data>
   <data name="Settings" xml:space="preserve"><value>ترتیبات</value></data>
+  <data name="Ui_753a22b2eb" xml:space="preserve"><value>اطلاعات</value></data>
+  <data name="Ui_9f2c4a7b1d" xml:space="preserve"><value>سب پڑھیں</value></data>
+  <data name="Ui_9f2c4a7b1e" xml:space="preserve"><value>اطلاعات صاف کریں</value></data>
+  <data name="Ui_9f2c4a7b1f" xml:space="preserve"><value>ابھی کوئی اطلاع نہیں</value></data>
+  <data name="Ui_9f2c4a7b20" xml:space="preserve"><value>اطلاعات بند کریں</value></data>
+  <data name="Ui_9f2c4a7b21" xml:space="preserve"><value>اطلاعات کی تاریخ</value></data>
+  <data name="Ui_39fc721248" xml:space="preserve"><value>واپس کریں</value></data>
+  <data name="Ui_bbfa773e5a" xml:space="preserve"><value>بند کریں</value></data>
+  <data name="ToastStart" xml:space="preserve"><value>{0} ونڈوز کے ساتھ شروع ہوگا۔</value></data>
+  <data name="ToastNoStart" xml:space="preserve"><value>{0} ونڈوز کے ساتھ شروع نہیں ہوگا۔</value></data>
 </root>

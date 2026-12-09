@@ -15,6 +15,7 @@ public sealed partial class NotificationCenterViewModel : ObservableObject
     {
         _service = service;
         _service.Changed += (_, _) => Refresh();
+        _service.NotificationAdded += OnNotificationAdded;
         ToggleCommand = new RelayCommand(Toggle);
         CloseCommand = new RelayCommand(() => IsOpen = false);
         MarkAllReadCommand = new RelayCommand(_service.MarkAllRead);
@@ -26,6 +27,12 @@ public sealed partial class NotificationCenterViewModel : ObservableObject
 
     [ObservableProperty]
     private bool _isOpen;
+
+    [ObservableProperty]
+    private string _announcement = string.Empty;
+
+    /// <summary>V8-21c1: the shell raises a live-region announcement for each new entry.</summary>
+    public event EventHandler<string>? NotificationArrived;
 
     public int UnreadCount => Entries.Count(entry => !entry.IsRead);
 
@@ -40,6 +47,12 @@ public sealed partial class NotificationCenterViewModel : ObservableObject
     public IRelayCommand MarkAllReadCommand { get; }
 
     public IRelayCommand ClearCommand { get; }
+
+    private void OnNotificationAdded(object? sender, NotificationEntry entry)
+    {
+        Announcement = entry.AutomationName;
+        NotificationArrived?.Invoke(this, Announcement);
+    }
 
     private void Toggle()
     {

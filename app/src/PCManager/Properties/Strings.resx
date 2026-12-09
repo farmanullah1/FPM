@@ -1055,4 +1055,6 @@
   <data name="Ui_review_rows" xml:space="preserve"><value>Review rows</value></data>
   <data name="Ui_report_rows" xml:space="preserve"><value>Report rows</value></data>
   <data name="Ui_factors_list" xml:space="preserve"><value>Health factors</value></data>
+  <data name="ToastStart" xml:space="preserve"><value>{0} will start with Windows.</value></data>
+  <data name="ToastNoStart" xml:space="preserve"><value>{0} will not start with Windows.</value></data>
 </root>

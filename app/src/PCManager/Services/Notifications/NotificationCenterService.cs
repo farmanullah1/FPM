@@ -34,14 +34,17 @@ public sealed class NotificationCenterService : INotificationCenterService
 
     public event EventHandler? Changed;
 
+    public event EventHandler<NotificationEntry>? NotificationAdded;
+
     public void Add(NotificationKind kind, string title, string message)
     {
-        _entries.Insert(0, new NotificationEntry
+        var entry = new NotificationEntry
         {
             Kind = kind,
             Title = title,
             Message = message,
-        });
+        };
+        _entries.Insert(0, entry);
 
         if (_entries.Count > MaxEntries)
         {
@@ -49,6 +52,7 @@ public sealed class NotificationCenterService : INotificationCenterService
         }
 
         Persist();
+        NotificationAdded?.Invoke(this, entry);
         Changed?.Invoke(this, EventArgs.Empty);
     }
 

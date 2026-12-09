@@ -78,6 +78,26 @@ public sealed class NotificationCenterTests
     }
 
     [Fact]
+    public void Add_raises_one_notification_added_event()
+    {
+        var service = new NotificationCenterService();
+        NotificationEntry? raised = null;
+        int count = 0;
+        service.NotificationAdded += (_, entry) =>
+        {
+            raised = entry;
+            count++;
+        };
+
+        service.Add(NotificationKind.HealthCheck, "Health", "Done");
+
+        Assert.Equal(1, count);
+        Assert.NotNull(raised);
+        Assert.Equal("Health", raised!.Title);
+        Assert.Contains("Health check results", raised.AutomationName);
+    }
+
+    [Fact]
     public void Opening_the_centre_marks_entries_read()
     {
         var service = new NotificationCenterService();
