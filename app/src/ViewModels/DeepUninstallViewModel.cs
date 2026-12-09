@@ -3,6 +3,7 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core.Models;
+using PCManager.Core.Services;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.ViewModels;
@@ -17,6 +18,7 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
     private readonly IInstalledAppService _installedApps;
     private readonly IAppxPackageService _appxPackages;
     private readonly IAppLeftoverScanner? _leftoverScanner;
+    private readonly IAppUsageTracker? _usageTracker;
     private readonly IProcessService _processes;
     private readonly IAppSignatureService _signatures;
     private readonly IUserConfirmationService _confirmation;
@@ -35,7 +37,8 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
         IUserConfirmationService confirmation,
         IToolLauncher launcher,
         IAppLogger logger,
-        IAppLeftoverScanner? leftoverScanner = null)
+        IAppLeftoverScanner? leftoverScanner = null,
+        IAppUsageTracker? usageTracker = null)
     {
         _installedApps = installedApps;
         _appxPackages = appxPackages;
@@ -45,6 +48,7 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
         _launcher = launcher;
         _logger = logger;
         _leftoverScanner = leftoverScanner;
+        _usageTracker = usageTracker;
 
         RefreshCommand = new AsyncRelayCommand(LoadAsync, () => !IsBusy);
         ScanLeftoversCommand = new AsyncRelayCommand(
@@ -104,10 +108,12 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
     [ObservableProperty]
     private bool _isScanningLeftovers;
 
-    /// <summary>No local usage tracker exists yet; the page must not invent recency or a rare chip.</summary>
-    public bool HasUsageData => false;
+    /// <summary>True when a local usage tracker is wired; never invents dates for unobserved apps.</summary>
+    public bool HasUsageData => _usageTracker is not null;
 
-    public string UsageHint => "Rarely used is unavailable until local usage tracking ships.";
+    public string UsageHint => _usageTracker is not null
+        ? $"Local usage tracking observes running apps (started {_usageTracker.TrackingStartedUtc:yyyy-MM-dd}); apps unseen for 30+ days are marked rarely used."
+        : "Rarely used is unavailable until local usage tracking ships.";
 
     partial void OnAppSearchChanged(string value) => ApplyFilter();
 
@@ -146,6 +152,22 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
         try
         {
             _allInstalled = await _installedApps.GetInstalledAppsAsync();
+            if (_usageTracker is not null)
+            {
+                try
+                {
+                    IReadOnlyList<ProcessInfo> running = await _processes.GetProcessesAsync();
+                    _usageTracker.RecordObservedRunning(
+                        _allInstalled,
+                        running.Where(p => !p.IsSystem).Select(p => p.Name),
+                        DateTime.UtcNow);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error("Local app usage observation failed.", ex);
+                }
+            }
+
             ApplyFilter();
         }
         catch (Exception ex)
@@ -200,11 +222,12 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
             filtered = filtered.Where(MatchesSearch);
         }
 
-        // Wiring this filter to a real usage tracker is deliberately deferred; without data,
-        // leaving the switch on would claim every app is rarely used.
+        DateTime utcNow = DateTime.UtcNow;
         if (RarelyUsedOnly)
         {
-            filtered = filtered.Where(_ => false);
+            filtered = _usageTracker is null
+                ? filtered.Where(_ => false)
+                : filtered.Where(app => _usageTracker.IsRarelyUsed(app, utcNow, out _));
         }
 
         InstalledAppSort sort = SelectedSort switch
@@ -216,13 +239,29 @@ public sealed partial class DeepUninstallViewModel : ViewModelBase
         };
 
         VisibleApps.Clear();
-        foreach (InstalledApp app in InstalledAppOrdering.Sort(filtered, sort).Take(200))
+        Func<InstalledApp, DateTime?>? lastUsedLookup = _usageTracker is null
+            ? null
+            : app => _usageTracker.GetLastUsed(app);
+
+        foreach (InstalledApp app in InstalledAppOrdering.Sort(filtered, sort, lastUsedLookup).Take(200))
         {
+            DateTime? lastUsed = _usageTracker?.GetLastUsed(app);
+            bool isRarelyUsed = false;
+            string? reason = null;
+            if (_usageTracker is not null)
+            {
+                isRarelyUsed = _usageTracker.IsRarelyUsed(app, utcNow, out reason);
+            }
+
             VisibleApps.Add(new InstalledAppViewModel(
                 app,
                 UninstallAsync,
                 ScanLeftoversForAppAsync,
-                ShowDetails));
+                ShowDetails,
+                lastUsed,
+                isRarelyUsed,
+                reason,
+                _usageTracker is not null));
         }
 
         InstalledSummary = $"{_allInstalled.Count} installed · showing {VisibleApps.Count}" +

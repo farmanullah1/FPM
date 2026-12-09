@@ -5,16 +5,16 @@
              xmlns:core="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
              xmlns:views="clr-namespace:PCManager.Views">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12,10,12,14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
         <StackPanel>
 
-            <Grid Margin="0,0,0,16">
+            <Grid Margin="{StaticResource Thickness.Bottom.4}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Grid Margin="0,0,20,0">
+                <Grid Margin="{StaticResource Thickness.Right.5}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
@@ -37,7 +37,7 @@
             </Grid>
 
             <!-- V8-10a: Storage management drive card and reference-order rows. -->
-            <Border x:Name="CleanupCenterCard" Style="{StaticResource Card}" Padding="12">
+            <Border x:Name="CleanupCenterCard" Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -71,10 +71,10 @@
                     <TextBlock Text="{Binding DriveSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
 
                     <!-- Physical Drive Hardware Health -->
-                    <ItemsControl ItemsSource="{Binding PhysicalDrives}" Margin="0,10,0,0">
+                    <ItemsControl ItemsSource="{Binding PhysicalDrives}" Margin="{StaticResource Thickness.Top.2_5}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource RowCard}" Padding="10" Margin="0,0,0,6">
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Bottom.1_5}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -83,14 +83,14 @@
                                         <StackPanel>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
-                                                <Border Background="{DynamicResource App.CardBackground}" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
+                                                <Border Background="{DynamicResource App.CardBackground}" CornerRadius="{StaticResource Radius.Tiny}" Padding="{StaticResource Badge.Padding}" Margin="{StaticResource Thickness.Start.2}">
                                                     <TextBlock Text="{Binding MediaType}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource App.Gold}" />
                                                 </Border>
-                                                <Border Background="{DynamicResource App.CardBackground}" CornerRadius="4" Padding="6,2" Margin="6,0,0,0">
+                                                <Border Background="{DynamicResource App.CardBackground}" CornerRadius="{StaticResource Radius.Tiny}" Padding="{StaticResource Badge.Padding}" Margin="{StaticResource Thickness.Start.1_5}">
                                                     <TextBlock Text="{Binding BusType}" FontSize="11" Style="{StaticResource CaptionText}" />
                                                 </Border>
                                             </StackPanel>
-                                            <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
+                                            <TextBlock Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.Half}">
                                                 <Run Text="{Binding Path=[Ui_1f33d7fbd8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding HealthStatus, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="{Binding Path=[Ui_34ba21340c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" /><Run Text="{Binding OperationalStatus, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
@@ -123,7 +123,7 @@
 
             <!-- Reference-order storage routes. Commands stay on the existing measured services. -->
             <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
-                    Margin="0,10,0,0">
+                    Margin="{StaticResource Thickness.Top.2_5}">
                 <StackPanel>
                     <Grid Margin="{StaticResource Thickness.1}">
                         <Grid.ColumnDefinitions>
@@ -235,7 +235,7 @@
                 </StackPanel>
             </Border>
             <!-- Quarantine -->
-            <Border Style="{StaticResource Card}" Padding="12" Margin="0,10,0,0">
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.Top.2_5}">
                 <StackPanel>
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -244,19 +244,19 @@
                         </StackPanel>
                         <TextBlock Text="{Binding QuarantineSummary}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" />
-                        <WrapPanel Margin="0,4,0,0">
+                        <WrapPanel Margin="{StaticResource Thickness.Top.1}">
                             <Button Content="{Binding Path=[Ui_f963014162], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
-                                    Command="{Binding OpenQuarantineFolderCommand}" Margin="0,0,6,4" />
+                                    Command="{Binding OpenQuarantineFolderCommand}" Margin="{StaticResource Chip.Margin}" />
                             <Button Content="{Binding Path=[Ui_bba5250d5a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
-                                    Command="{Binding PurgeQuarantineCommand}" Margin="0,0,0,4" />
+                                    Command="{Binding PurgeQuarantineCommand}" Margin="{StaticResource Thickness.Bottom.1}" />
                         </WrapPanel>
                     </StackPanel>
 
-                    <ItemsControl ItemsSource="{Binding QuarantineEntries}" Margin="0,10,0,0"
+                    <ItemsControl ItemsSource="{Binding QuarantineEntries}" Margin="{StaticResource Thickness.Top.2_5}"
                                   AutomationProperties.Name="{loc:Name Ui_7f983c163b}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Style="{StaticResource RowCard}" Padding="10" Margin="0,0,0,6">
+                                <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Bottom.1_5}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -271,7 +271,7 @@
                                             <TextBlock Text="{Binding DetailText}" Style="{StaticResource CaptionText}" />
                                         </StackPanel>
                                         <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontWeight="SemiBold"
-                                                   VerticalAlignment="Center" Margin="12,0" />
+                                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.Horizontal.3}" />
                                         <Button Grid.Column="2" Content="{Binding Path=[Ui_3cbe6d6b9a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                 VerticalAlignment="Center"
                                                 Command="{Binding DataContext.RestoreQuarantineCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -282,35 +282,35 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,4,0,0" TextWrapping="Wrap"
+                    <TextBlock Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" TextWrapping="Wrap"
                                Text="{Binding Path=[Ui_eb725d0485], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 </StackPanel>
             </Border>
 
             <!-- Component Store (DISM) -->
-            <Border Style="{StaticResource Card}" Padding="12">
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,16,0">
+                        <StackPanel Margin="{StaticResource Thickness.Right.4}">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="Logs" Size="22" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="{Binding Path=[Ui_f1149f3662], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
                             </StackPanel>
                             <TextBlock Text="{Binding Path=[Ui_fc9d8aa5f1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
-                                       Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                                       Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.Half}" />
                         </StackPanel>
                         <Button Grid.Column="1" Content="{Binding Path=[Ui_d472726e09], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 VerticalAlignment="Center" Command="{Binding AnalyzeDismCommand}" />
                     </Grid>
 
-                    <TextBlock Text="{Binding DismStatusText}" Style="{StaticResource CaptionText}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding DismStatusText}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.2}" TextWrapping="Wrap" />
 
                     <Border Visibility="{Binding HasDismResult, Converter={StaticResource BoolToVisibility}}"
-                            Style="{StaticResource RowCard}" Padding="10" Margin="0,8,0,0">
+                            Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Top.2}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -318,17 +318,17 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="{Binding Path=[Ui_975ddc8f48], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <TextBlock Text="{Binding DismResult.ComponentStoreSize}" FontWeight="SemiBold" Margin="0,1,0,6" />
+                                <TextBlock Text="{Binding DismResult.ComponentStoreSize}" FontWeight="SemiBold" Margin="{StaticResource Dism.ValueMargin}" />
                                 <TextBlock Text="{Binding Path=[Ui_6aeade66c2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <TextBlock Text="{Binding DismResult.ActualStoreSize}" FontWeight="SemiBold" Margin="0,1,0,6" />
+                                <TextBlock Text="{Binding DismResult.ActualStoreSize}" FontWeight="SemiBold" Margin="{StaticResource Dism.ValueMargin}" />
                                 <TextBlock Text="{Binding Path=[Ui_e40b5ffec8], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock Text="{Binding DismResult.SharedWithWindows}" FontWeight="SemiBold" />
                             </StackPanel>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="{Binding Path=[Ui_47bb836945], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <TextBlock Text="{Binding DismResult.BackupsAndDisabledFeatures}" FontWeight="SemiBold" Margin="0,1,0,6" />
+                                <TextBlock Text="{Binding DismResult.BackupsAndDisabledFeatures}" FontWeight="SemiBold" Margin="{StaticResource Dism.ValueMargin}" />
                                 <TextBlock Text="{Binding Path=[Ui_b249e75275], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <TextBlock Text="{Binding DismResult.CacheAndTempData}" FontWeight="SemiBold" Margin="0,1,0,6" />
+                                <TextBlock Text="{Binding DismResult.CacheAndTempData}" FontWeight="SemiBold" Margin="{StaticResource Dism.ValueMargin}" />
                                 <TextBlock Text="{Binding Path=[Ui_931fb08659], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                                 <TextBlock FontWeight="SemiBold">
                                     <TextBlock.Style>
@@ -351,7 +351,7 @@
             </Border>
 
             <!-- Storage Sense -->
-            <Border Style="{StaticResource Card}" Padding="12">
+            <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.3}">
                                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="StorageSense" Size="22" Margin="{StaticResource Thickness.1}" />
@@ -360,12 +360,12 @@
                         <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                    Text="{Binding Path=[Ui_38077f64df], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                         <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_fc58c6671d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
-                                  HorizontalAlignment="Left" Margin="0,6,0,0"
+                                  HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.1_5}"
                                   IsChecked="{Binding StorageSenseEnabled, Mode=TwoWay}" />
                     </StackPanel>
             </Border>
 
-            <TextBlock x:Name="StorageStatusText" Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+            <TextBlock x:Name="StorageStatusText" Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
 
         </StackPanel>
         </Grid>

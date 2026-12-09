@@ -26,21 +26,33 @@
     <Thickness x:Key="Thickness.Top.3">0,12,0,0</Thickness>
     <Thickness x:Key="Thickness.Top.4">0,16,0,0</Thickness>
     <Thickness x:Key="Thickness.Top.Half">0,2,0,0</Thickness>
+    <Thickness x:Key="Thickness.Top.1_5">0,6,0,0</Thickness>
+    <Thickness x:Key="Thickness.Top.2_5">0,10,0,0</Thickness>
     <Thickness x:Key="Thickness.Right.1">0,0,4,0</Thickness>
     <Thickness x:Key="Thickness.Right.1_5">0,0,6,0</Thickness>
     <Thickness x:Key="Thickness.Right.2">0,0,8,0</Thickness>
     <Thickness x:Key="Thickness.Right.2_5">0,0,10,0</Thickness>
     <Thickness x:Key="Thickness.Right.4">0,0,16,0</Thickness>
+    <Thickness x:Key="Thickness.Right.5">0,0,20,0</Thickness>
+    <Thickness x:Key="Thickness.Start.0_75">3,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.1_5">6,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Start.1_75">7,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.2">8,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.2_5">10,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.3">12,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Bottom.1">0,0,0,4</Thickness>
     <Thickness x:Key="Thickness.Bottom.1_5">0,0,0,6</Thickness>
     <Thickness x:Key="Thickness.Bottom.2_5">0,0,0,10</Thickness>
     <Thickness x:Key="Thickness.Bottom.4">0,0,0,16</Thickness>
     <Thickness x:Key="Thickness.Horizontal.2">8,0</Thickness>
+    <Thickness x:Key="Thickness.Horizontal.3">12,0</Thickness>
     <Thickness x:Key="Thickness.Vertical.Half">0,2</Thickness>
     <Thickness x:Key="Thickness.Vertical.1">0,4</Thickness>
+    <Thickness x:Key="Thickness.Half">2</Thickness>
+    <Thickness x:Key="Thickness.2_5">10</Thickness>
+    <Thickness x:Key="Chip.Margin">0,0,6,4</Thickness>
+    <Thickness x:Key="Dism.ValueMargin">0,1,0,6</Thickness>
+    <Thickness x:Key="Combo.PopupPadding">8,5</Thickness>
     <Thickness x:Key="Toolbar.Padding">8,4</Thickness>
     <Thickness x:Key="Toolbar.GripMargin">0,0,0,4</Thickness>
     <Thickness x:Key="Rail.ItemMargin">2,1</Thickness>
@@ -111,15 +123,19 @@
     <sys:Double x:Key="Icon.Hero">64</sys:Double>
     <sys:Double x:Key="Icon.HeroLarge">96</sys:Double>
 
-    <!-- Radii: 3 micro / 4 tiny / 6 small / 8 action card / 10 button / 12 utility card / pill -->
+    <!-- Radii: 2 hairline / 3 micro / 4 tiny / 5 compact / 6 small / 8 action card / 9 pill-track / 10 button / 12 utility card / 14 pill-toggle / pill -->
+    <CornerRadius x:Key="Radius.Hairline">2</CornerRadius>
     <CornerRadius x:Key="Radius.Micro">3</CornerRadius>
     <CornerRadius x:Key="Radius.Tiny">4</CornerRadius>
+    <CornerRadius x:Key="Radius.Compact">5</CornerRadius>
     <CornerRadius x:Key="Radius.Small">6</CornerRadius>
     <CornerRadius x:Key="Radius.Card">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Track">9</CornerRadius>
     <CornerRadius x:Key="Radius.Panel">10,0,0,0</CornerRadius>
     <CornerRadius x:Key="Radius.RailDrawer">0,0,0,10</CornerRadius>
     <CornerRadius x:Key="Radius.Button">10</CornerRadius>
     <CornerRadius x:Key="Radius.Hero">12</CornerRadius>
+    <CornerRadius x:Key="Radius.Toggle">14</CornerRadius>
     <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
 
     <!-- Window chrome: 40-44 title bar, 46x36 caption buttons -->

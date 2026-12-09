@@ -10,11 +10,7 @@
     <!-- Local to this dictionary so the nav item style can bind Visibility at parse time. -->
     <BooleanToVisibilityConverter x:Key="NavItemVisibility" />
 
-    <!-- Gold fill shared by primary buttons; always paired with dark charcoal text. -->
-    <LinearGradientBrush x:Key="App.GoldFill" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#FACC15" Offset="0" />
-        <GradientStop Color="#F59E0B" Offset="1" />
-    </LinearGradientBrush>
+    <!-- Gold fill shared by primary buttons lives in each theme dictionary. -->
 
     <Style x:Key="GoldFocusVisual" TargetType="{x:Type Control}">
         <Setter Property="Control.Template">
@@ -329,7 +325,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="6">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{StaticResource Radius.Small}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -346,13 +342,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="6"
+                    <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{StaticResource Radius.Small}"
                             TextElement.Foreground="{TemplateBinding Foreground}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="#DC2626" />
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource App.Critical.Fill}" />
                             <Setter TargetName="Root" Property="TextElement.Foreground" Value="White" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -373,7 +369,7 @@
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Border x:Name="Box"
                                 Width="18" Height="18"
-                                CornerRadius="4"
+                                CornerRadius="{StaticResource Radius.Tiny}"
                                 BorderThickness="1"
                                 BorderBrush="{DynamicResource App.Subtle}"
                                 Background="Transparent"
@@ -387,7 +383,7 @@
                                   Stretch="None"
                                   Visibility="Collapsed" />
                         </Border>
-                        <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                        <ContentPresenter Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center" />
                     </StackPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
@@ -420,7 +416,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6">
+                            CornerRadius="{StaticResource Radius.Small}">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Margin="{TemplateBinding Padding}"
                                       VerticalAlignment="Center" />
@@ -440,9 +436,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
                     <Grid>
-                        <Border x:Name="PART_Track" CornerRadius="3" Background="{DynamicResource App.Border}" />
+                        <Border x:Name="PART_Track" CornerRadius="{StaticResource Radius.Micro}" Background="{DynamicResource App.Border}" />
                         <Border x:Name="PART_Indicator"
-                                CornerRadius="3"
+                                CornerRadius="{StaticResource Radius.Micro}"
                                 HorizontalAlignment="Left"
                                 Background="{TemplateBinding Foreground}" />
                     </Grid>
@@ -467,7 +463,7 @@
                 <ControlTemplate TargetType="ListBoxItem">
                     <Border x:Name="Root"
                             Background="Transparent"
-                            CornerRadius="8"
+                            CornerRadius="{StaticResource Radius.Card}"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter />
                     </Border>
@@ -504,18 +500,18 @@
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Border x:Name="Track"
                                 Width="32" Height="18"
-                                CornerRadius="9"
+                                CornerRadius="{StaticResource Radius.Track}"
                                 Background="{DynamicResource App.Track}"
                                 BorderBrush="{DynamicResource App.Border}"
                                 BorderThickness="1"
                                 VerticalAlignment="Center">
                             <Ellipse x:Name="Knob"
                                      Width="10" Height="10"
-                                     Margin="3,0,0,0"
+                                     Margin="{StaticResource Thickness.Start.0_75}"
                                      HorizontalAlignment="Left"
                                      Fill="{DynamicResource App.Subtle}" />
                         </Border>
-                        <ContentPresenter Margin="7,0,0,0" VerticalAlignment="Center"
+                        <ContentPresenter Margin="{StaticResource Thickness.Start.1_75}" VerticalAlignment="Center"
                                           TextElement.FontSize="10.5" />
                     </StackPanel>
                     <ControlTemplate.Triggers>
@@ -523,7 +519,7 @@
                             <Setter TargetName="Track" Property="Background" Value="{DynamicResource App.Accent}" />
                             <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource App.Accent}" />
                             <Setter TargetName="Knob" Property="Margin" Value="19,0,0,0" />
-                            <Setter TargetName="Knob" Property="Fill" Value="#FFFFFF" />
+                            <Setter TargetName="Knob" Property="Fill" Value="White" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45" />
@@ -550,7 +546,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource App.Border}"
                             BorderThickness="1"
-                            CornerRadius="14"
+                            CornerRadius="{StaticResource Radius.Toggle}"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -576,13 +572,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
                     <Grid VerticalAlignment="Center">
-                        <Border Height="4" CornerRadius="2" Background="{DynamicResource App.Track}" />
+                        <Border Height="4" CornerRadius="{StaticResource Radius.Hairline}" Background="{DynamicResource App.Track}" />
                         <Track x:Name="PART_Track">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="4" CornerRadius="2" Background="{DynamicResource App.Accent}" />
+                                            <Border Height="4" CornerRadius="{StaticResource Radius.Hairline}" Background="{DynamicResource App.Accent}" />
                                         </ControlTemplate>
                                     </RepeatButton.Template>
                                 </RepeatButton>
@@ -633,7 +629,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource App.Border}"
                             BorderThickness="1"
-                            CornerRadius="8"
+                            CornerRadius="{StaticResource Radius.Card}"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
                     </Border>
@@ -669,7 +665,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="5"
+                            CornerRadius="{StaticResource Radius.Compact}"
                             Padding="{TemplateBinding Padding}"
                             TextElement.Foreground="{TemplateBinding Foreground}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -715,8 +711,8 @@
                     <Border Background="{DynamicResource App.Card}"
                             BorderBrush="{DynamicResource App.Border}"
                             BorderThickness="1"
-                            CornerRadius="6"
-                            Padding="8,5"
+                            CornerRadius="{StaticResource Radius.Small}"
+                            Padding="{StaticResource Combo.PopupPadding}"
                             MaxWidth="420">
                         <ContentPresenter TextElement.Foreground="{DynamicResource App.Text}" />
                     </Border>
@@ -736,8 +732,8 @@
                 <ControlTemplate TargetType="Thumb">
                     <Border x:Name="Bar"
                             Background="{DynamicResource App.Subtle}"
-                            CornerRadius="3"
-                            Margin="2,2,2,2"
+                            CornerRadius="{StaticResource Radius.Micro}"
+                            Margin="{StaticResource Thickness.Half}"
                             Opacity="0.55" />
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">

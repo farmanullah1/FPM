@@ -111,5 +111,9 @@
     <!-- Overlay backdrops -->
     <SolidColorBrush x:Key="App.OverlayHitTest" Color="#01000000" />
     <SolidColorBrush x:Key="App.OverlayScrim" Color="#99000000" />
+    <LinearGradientBrush x:Key="App.GoldFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FACC15" Offset="0" />
+        <GradientStop Color="#F59E0B" Offset="1" />
+    </LinearGradientBrush>
 
 </ResourceDictionary>

@@ -92,4 +92,8 @@
 
     <SolidColorBrush x:Key="App.OverlayHitTest" Color="#01000000" />
     <SolidColorBrush x:Key="App.OverlayScrim" Color="#99000000" />
+    <LinearGradientBrush x:Key="App.GoldFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFF00" Offset="0" />
+        <GradientStop Color="#CCCC00" Offset="1" />
+    </LinearGradientBrush>
 </ResourceDictionary>

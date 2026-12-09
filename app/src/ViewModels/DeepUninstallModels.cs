@@ -50,12 +50,24 @@ public sealed class InstalledAppViewModel : ObservableObject
         InstalledApp app,
         Func<InstalledAppViewModel, Task> uninstall,
         Func<InstalledAppViewModel, Task>? scanLeftovers = null,
-        Action<InstalledAppViewModel>? showDetails = null)
+        Action<InstalledAppViewModel>? showDetails = null,
+        DateTime? lastUsedUtc = null,
+        bool isRarelyUsed = false,
+        string? rarelyUsedReason = null,
+        bool hasUsageTracker = false)
     {
         App = app;
         _uninstall = uninstall;
         _scanLeftovers = scanLeftovers;
         _showDetails = showDetails;
+        LastUsedUtc = lastUsedUtc;
+        IsRarelyUsed = isRarelyUsed;
+        RarelyUsedReason = !string.IsNullOrWhiteSpace(rarelyUsedReason)
+            ? rarelyUsedReason
+            : "Local usage tracking is not available in this build.";
+        LastUsedText = lastUsedUtc is not null
+            ? $"Last observed {lastUsedUtc.Value:yyyy-MM-dd}"
+            : (hasUsageTracker ? "Not observed yet" : "Last used unavailable");
         UninstallCommand = new AsyncRelayCommand(() => _uninstall(this));
         ScanLeftoversCommand = new AsyncRelayCommand(() => _scanLeftovers?.Invoke(this) ?? Task.CompletedTask);
         OpenDetailsCommand = new RelayCommand(() => _showDetails?.Invoke(this));
@@ -72,10 +84,10 @@ public sealed class InstalledAppViewModel : ObservableObject
         ? "Install path unavailable"
         : App.InstallLocation;
 
-    /// <summary>No local usage tracker exists in this build; do not invent a last-used date.</summary>
-    public string LastUsedText => "Last used unavailable";
-    public bool IsRarelyUsed => false;
-    public string RarelyUsedReason => "Local usage tracking is not available in this build.";
+    public DateTime? LastUsedUtc { get; }
+    public string LastUsedText { get; }
+    public bool IsRarelyUsed { get; }
+    public string RarelyUsedReason { get; }
 
     public AsyncRelayCommand UninstallCommand { get; }
     public AsyncRelayCommand ScanLeftoversCommand { get; }

@@ -1753,3 +1753,13 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
 | Tests | `KeyboardShortcutsTests` **2 / 2 passed**; full Release suite in sandbox **806 / 811 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | 2/2 new pass |
 | Not checked | Live `Ctrl+/` keypress and palette invocation in a running window | not claimed |
+
+## 2026-12-09 — V8-21c6 Local app usage tracker and XAML lint reduction (§3.2 F8/X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Local usage tracker | `Core/Services/IAppUsageTracker.cs`, `Services/Toolbox/LocalAppUsageTracker.cs` (`app-usage.json`), `Services/DependencyInjection/ServiceCollectionExtensions.cs`, `ViewModels/DeepUninstallModels.cs`, `ViewModels/DeepUninstallViewModel.cs` | unit-tested (`AppUsageTrackerTests`) |
+| XAML lint | `Styles/Themes/Light.xaml`, `Dark.xaml`, `HighContrast.xaml` (`App.GoldFill`), `Styles/Spacing.xaml`, `Styles/Controls.xaml` (24 → 0 literals), `Views/StorageView.xaml` (30 → 0 literals); `tools/xaml-lint-baseline.json` ratcheted 200/5 → **146/3** | `lint-xaml.ps1` pass |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
+| Tests | `AppUsageTrackerTests` **2 / 2 passed**; full Release suite in sandbox **808 / 813 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | 2/2 new pass |
+| Not checked | Live Deep uninstall scan and UIA sort/chip click in a running window | not claimed |

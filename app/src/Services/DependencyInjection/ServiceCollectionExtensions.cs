@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using PCManager.Core.Services;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Agents;
 using PCManager.Services.Apps;
@@ -66,6 +67,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFileRecycler, ShellFileRecycler>();
         services.AddSingleton<IDuplicateRemovalService, DuplicateRemovalService>();
         services.AddSingleton<IInstalledAppService, InstalledAppService>();
+        services.AddSingleton<IAppUsageTracker>(_ => new LocalAppUsageTracker());
         // V8-16: read-only agent/IDE discovery and edition-aware Windows Sandbox generation.
         services.AddSingleton<IAiToolDiscoveryService, AiToolDiscoveryService>();
         services.AddSingleton<ISandboxService, SandboxService>();
