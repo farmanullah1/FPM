@@ -7,7 +7,26 @@ namespace PCManager.Services.Notifications;
 public sealed class NotificationCenterService : INotificationCenterService
 {
     private const int MaxEntries = 50;
-    private readonly List<NotificationEntry> _entries = new();
+    private readonly List<NotificationEntry> _entries;
+    private readonly ISettingsService? _settings;
+
+    public NotificationCenterService(ISettingsService? settings = null)
+    {
+        _settings = settings;
+
+        List<NotificationEntry>? stored = settings?.Current.NotificationHistory;
+        _entries = stored ?? new List<NotificationEntry>();
+        if (settings is not null && stored is null)
+        {
+            settings.Current.NotificationHistory = _entries;
+        }
+
+        if (_entries.Count > MaxEntries)
+        {
+            _entries.RemoveRange(MaxEntries, _entries.Count - MaxEntries);
+            Persist();
+        }
+    }
 
     public IReadOnlyList<NotificationEntry> Entries => _entries;
 
@@ -29,6 +48,7 @@ public sealed class NotificationCenterService : INotificationCenterService
             _entries.RemoveRange(MaxEntries, _entries.Count - MaxEntries);
         }
 
+        Persist();
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
@@ -43,6 +63,7 @@ public sealed class NotificationCenterService : INotificationCenterService
 
         if (changed)
         {
+            Persist();
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -55,6 +76,18 @@ public sealed class NotificationCenterService : INotificationCenterService
         }
 
         _entries.Clear();
+        Persist();
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void Persist()
+    {
+        if (_settings is null)
+        {
+            return;
+        }
+
+        _settings.Current.NotificationHistory = _entries;
+        _settings.Save();
     }
 }

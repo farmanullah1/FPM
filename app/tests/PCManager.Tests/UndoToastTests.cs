@@ -6,6 +6,12 @@ namespace PCManager.Tests;
 public sealed class UndoToastTests
 {
     [Fact]
+    public void Lifetime_is_six_seconds()
+    {
+        Assert.Equal(TimeSpan.FromSeconds(6), UndoToastViewModel.Lifetime);
+    }
+
+    [Fact]
     public void Undo_runs_the_callback_and_closes()
     {
         var toast = new UndoToastViewModel();

@@ -1667,14 +1667,33 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 
 | Step | Evidence | Result |
 |---|---|---|
-| Notification history | `NotificationCenterModels.cs`, `NotificationCenterService.cs` | Newest-first, **50-entry** in-memory history; unread count, mark-all-read and clear. `TrayNotificationService` records each allowed notification before the balloon call. |
+| Notification history | `NotificationCenterModels.cs`, `NotificationCenterService.cs` | Newest-first, **50-entry** history persisted through `AppSettings.NotificationHistory`; unread count, mark-all-read and clear. `TrayNotificationService` records each allowed notification before the balloon call. |
 | Centre UI | `MainWindow.xaml`, `NotificationCenterViewModel` | Title-bar bell with unread badge, 360 DIP flyout, named rows (`Kind: title. message`), time, empty state, **Mark all read**, **Clear notifications**, **Close notifications**. Opening marks entries read. |
 | Undo toast | `UndoToastViewModel`, `StartupPageViewModel` | Bottom **6-second** toast with message, **Undo** and close; Startup toggle now shows it through the existing `RecordUndo`/`UndoCommand` path. One toast at a time; a new action replaces the previous one. |
 | Localization | `Strings.resx` | Added **5** neutral keys: Mark all read, Clear notifications, No notifications yet, Close notifications, Notification history; reused Notifications/Undo/Close. |
 | Tests | `NotificationCenterTests`, `UndoToastTests` | **6** new tests: newest-first/unread, mark-all-read, clear, read-on-open, undo callback/close, close-drops-callback. Total **794**. |
 | Runtime: centre | `artifacts/v8-21c1/notification-smoke.ps1` | Real health check logged `Notification 'Health check results' shown.`; opened bell listed **1 named row** `Health check results: Health check complete. Check complete: Checked 7 of 7 stages.` Capture `notification-center-light.png`; CSV `notification-smoke.csv`. |
-| Runtime: toast | `artifacts/v8-21c1/undo-smoke.ps1` + capture | A real OneDrive startup toggle showed `OneDrive will start with Windows.` in the bottom toast; capture `undo-toast-light.png`. The temporary toggle was restored to **Off** and the journal marked undone. The toast Undo was **not clicked live**; unit tests cover the callback. |
-| Gates | Debug/Release build, tests, lint, contrast, IconGen, a11y | Debug+Release **0 warnings / 0 errors**; **794 passed / 0 failed**; lint **263 literals / 10 files**; i18n **77 files / 1,043 keys / 0 literals**; contrast **OK both themes**; IconGen **113 / 213**. Guarded a11y Home **155/40/0**, Settings **201/71/0**, Deep cleanup **275/78/0**; keyboard inside all three. |
-| Not checked | human/limited | Live toast Undo click, exact 6 s dismissal, Escape/outside close for the centre, persistence across restart (in-memory by design), Urdu/RTL of the new flyout/toast, screen-reader announcement of a new notification. |
+| Runtime: toast | `artifacts/v8-21c1/undo-smoke.ps1` + capture | A real OneDrive startup toggle showed `OneDrive will start with Windows.` in the bottom toast; capture `undo-toast-light.png`. The temporary toggle was restored to **Off** and the journal marked undone. The toast Undo was clicked live in the addendum below. |
+| Gates | Debug/Release build, tests, lint, contrast, IconGen, a11y | Debug+Release **0 warnings / 0 errors**; **797 passed / 0 failed**; lint **263 literals / 10 files**; i18n **77 files / 1,043 keys / 0 literals**; contrast **OK both themes**; IconGen **113 / 213**. Guarded a11y Home **155/40/0**, Settings **201/71/0**, Deep cleanup **275/78/0**; keyboard inside all three. |
+| Not checked | human/limited | Notification-centre Escape/outside close, Urdu/RTL of the new flyout/toast, screen-reader announcement of a new notification. |
 
-**V8-21c1: DONE for code and automation.** The undo toast is visually proven; its button callback is unit-tested, not clicked in the live run.
+**V8-21c1: DONE for code and automation.** The live addendum below clicks Undo, waits for 6 s auto-dismiss, and proves Escape/outside close plus restart persistence.
+
+### V8-21c1 live undo and persistence proof — 2026-12-09
+
+| Step | Evidence | Result |
+|---|---|---|
+| Persistence source | `NotificationCenterService`, `AppSettings.NotificationHistory` | History and read flags are stored in `%LOCALAPPDATA%\FPM-dev\settings.json`; `Add`, `MarkAllRead` and `Clear` save immediately. |
+| Toast close source | `MainWindow.xaml.cs`, `UndoToastViewModel` | Escape and an outside click call `CloseCommand` without `Undo`; the view model logs show/dismiss timestamps in ms. |
+| Live Undo | `artifacts/v8-21c1/live-undo-persistence.ps1` | OneDrive Off → On, then live toast **Undo**: UI and StartupApproved state returned to **Off**, toast closed, latest journal entry `Undone=True`. |
+| Auto-dismiss | Same probe + app log | `Undo toast auto-dismissed ... (elapsed 6000 ms)`; observed visible **6,529 ms**; OneDrive stayed On, proving no undo. Restored with inline Undo. |
+| Escape | Same probe | Real Esc closed the toast; OneDrive stayed On; restored with inline Undo. |
+| Outside click | Same probe | Real title-bar click closed the toast; OneDrive stayed On; restored with inline Undo. |
+| Restart: unread | Same probe | Health-check notification showed badge **1**; badge still visible after restart. |
+| Restart: read | Same probe | Opening the centre marked it read; after restart **no badge** and `rowCount=1`. |
+| Restart: clear | Same probe | **Clear notifications** emptied the flyout; after restart `rowCount=0` and no badge. |
+| Final state | Registry + journal + settings | OneDrive **Off** (`StartupApproved=03`), Run value present, all OneDrive journal entries `Undone=True`, notification history empty, no `FPM.exe`. |
+| Gates | Build/test/lint/contrast/IconGen/a11y | Debug+Release **0/0**, **797 tests**, lint **263/10**, i18n **77/1,043/0**, contrast OK, IconGen **113/213**, a11y **0 unnamed / 0 focus escape**. |
+| Not checked | limited | Notification-centre Escape/outside close; new flyout/toast Urdu RTL and screen-reader announcement. |
+
+**V8-21c1: fully proven on the live app.** All Startup probes were restored; no mutation remains.

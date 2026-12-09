@@ -54,7 +54,8 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextWrapping="Wrap" />
                     <Button Grid.Column="1" Content="{Binding Path=[Ui_39fc721248], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
-                            Command="{Binding UndoCommand}" AutomationProperties.Name="{loc:Name Ui_e6a56ff7f4}"
+                            Command="{Binding UndoCommand}" AutomationProperties.AutomationId="StartupInlineUndo"
+                            AutomationProperties.Name="{loc:Name Ui_e6a56ff7f4}"
                             Margin="{StaticResource Thickness.1}" />
                 </Grid>
             </Border>

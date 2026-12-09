@@ -224,6 +224,9 @@ public sealed class AppSettings
     /// <summary>V8-20 UX-06: per-type switches for the tray alerts FPM actually raises.</summary>
     public NotificationTypeSettings Notifications { get; set; } = new();
 
+    /// <summary>V8-21c1: notification-centre history and read state, newest first.</summary>
+    public List<NotificationEntry> NotificationHistory { get; set; } = new();
+
     /// <summary>v7 §16.2: first-run onboarding was completed or deliberately skipped.</summary>
     public bool OnboardingCompleted { get; set; } = true;
 

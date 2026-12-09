@@ -170,6 +170,7 @@
                             Margin="{StaticResource Thickness.Start.2}" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Button x:Name="NotificationsButton" Style="{StaticResource CaptionButton}"
+                            AutomationProperties.AutomationId="NotificationsButton"
                             Command="{Binding NotificationCenter.ToggleCommand}"
                             ToolTip="{Binding Path=[Ui_753a22b2eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             AutomationProperties.Name="{loc:Name Ui_753a22b2eb}"
@@ -182,9 +183,11 @@
                                     Background="{DynamicResource App.Accent}"
                                     HorizontalAlignment="Right" VerticalAlignment="Top"
                                     Margin="{StaticResource Badge.Margin}"
+                                    AutomationProperties.AutomationId="NotificationUnreadBadge"
                                     Visibility="{Binding NotificationCenter.HasUnread, Converter={StaticResource BoolToVisibility}}">
                                 <TextBlock Text="{Binding NotificationCenter.UnreadCount}" FontSize="8" FontWeight="Bold"
                                            Foreground="{DynamicResource App.AccentText}"
+                                           AutomationProperties.AutomationId="NotificationUnreadCount"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </Grid>
@@ -381,6 +384,7 @@
                                        FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <Button HorizontalAlignment="Right" Content="&#x2715;" Style="{StaticResource PillButton}"
                                     Command="{Binding NotificationCenter.CloseCommand}"
+                                    AutomationProperties.AutomationId="NotificationCloseButton"
                                     AutomationProperties.Name="{loc:Name Ui_9f2c4a7b20}" />
                         </Grid>
                         <ScrollViewer MaxHeight="285" VerticalScrollBarVisibility="Auto">
@@ -418,10 +422,12 @@
                             <Button Content="{Binding Path=[Ui_9f2c4a7b1d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Right.2}"
                                     Command="{Binding NotificationCenter.MarkAllReadCommand}"
+                                    AutomationProperties.AutomationId="NotificationMarkAllReadButton"
                                     AutomationProperties.Name="{loc:Name Ui_9f2c4a7b1d}" />
                             <Button Content="{Binding Path=[Ui_9f2c4a7b1e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                     Style="{StaticResource PillButton}"
                                     Command="{Binding NotificationCenter.ClearCommand}"
+                                    AutomationProperties.AutomationId="NotificationClearButton"
                                     AutomationProperties.Name="{loc:Name Ui_9f2c4a7b1e}" />
                         </StackPanel>
                     </StackPanel>
@@ -521,6 +527,7 @@
 
             <!-- V8-21c1: six-second undo toast for reversible actions. -->
             <Border x:Name="UndoToast" Grid.RowSpan="2" Panel.ZIndex="70"
+                    AutomationProperties.AutomationId="UndoToast"
                     HorizontalAlignment="Center" VerticalAlignment="Bottom"
                     Margin="{StaticResource Overlay.ToastMargin}" Padding="{StaticResource Row.Padding}"
                     Background="{DynamicResource App.CardBackground}"
@@ -537,9 +544,11 @@
                     <Button Grid.Column="1" Content="{Binding Path=[Ui_39fc721248], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                             Style="{StaticResource PrimaryButton}"
                             Command="{Binding UndoToast.UndoCommand}"
+                            AutomationProperties.AutomationId="UndoToastUndoButton"
                             AutomationProperties.Name="{loc:Name Ui_39fc721248}" />
                     <Button Grid.Column="2" Content="&#x2715;" Style="{StaticResource PillButton}"
                             Command="{Binding UndoToast.CloseCommand}"
+                            AutomationProperties.AutomationId="UndoToastCloseButton"
                             AutomationProperties.Name="{loc:Name Ui_bbfa773e5a}"
                             Margin="{StaticResource Thickness.Start.2}" />
                 </Grid>

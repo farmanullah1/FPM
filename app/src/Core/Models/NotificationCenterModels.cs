@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PCManager.Core.Models;
 
 /// <summary>V8-21c1: one notification kept in the in-app centre.</summary>
@@ -15,9 +17,12 @@ public sealed class NotificationEntry
 
     public bool IsRead { get; set; }
 
+    [JsonIgnore]
     public string KindLabel => NotificationCatalog.Get(Kind).Label;
 
+    [JsonIgnore]
     public string TimeText => CreatedUtc.ToLocalTime().ToString("HH:mm");
 
+    [JsonIgnore]
     public string AutomationName => $"{KindLabel}: {Title}. {Message}";
 }

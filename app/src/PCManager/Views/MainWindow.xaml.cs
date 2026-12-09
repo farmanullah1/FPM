@@ -418,6 +418,14 @@ public partial class MainWindow : FpmWindow
     /// <summary>Escape closes the palette; arrows move the highlight; Enter runs the entry.</summary>
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
+        if (_viewModel.UndoToast.IsOpen &&
+            !IsInside(e.OriginalSource as DependencyObject, UndoToast))
+        {
+            _viewModel.UndoToast.CloseCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
         if (e.ChangedButton == MouseButton.XButton1)
         {
             _viewModel.GoBackCommand.Execute(null);
@@ -533,6 +541,13 @@ public partial class MainWindow : FpmWindow
             return;
         }
 
+        if (e.Key == Key.Escape && _viewModel.UndoToast.IsOpen)
+        {
+            _viewModel.UndoToast.CloseCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
         if (e.Key == Key.Escape && _help.IsOpen)
         {
             _help.Close();
@@ -628,6 +643,22 @@ public partial class MainWindow : FpmWindow
                 e.Handled = true;
                 break;
         }
+    }
+
+    private static bool IsInside(DependencyObject? source, DependencyObject ancestor)
+    {
+        for (DependencyObject? current = source; current is not null;
+             current = current is Visual
+                 ? VisualTreeHelper.GetParent(current)
+                 : LogicalTreeHelper.GetParent(current))
+        {
+            if (ReferenceEquals(current, ancestor))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void MoveSelection(int delta)

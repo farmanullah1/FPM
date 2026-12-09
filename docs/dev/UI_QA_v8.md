@@ -278,14 +278,17 @@ Defects found by the captures and fixed:
 
 - `Core/Models/NotificationCenterModels.cs` defines `NotificationEntry` with kind, title, message,
   UTC time, read state, `KindLabel`, `TimeText` and a full `AutomationName`.
-- `NotificationCenterService` keeps the newest **50** entries in memory, with unread count,
-  mark-all-read and clear. `TrayNotificationService` records every notification that passes the
-  existing type/quiet-hours policy, before it tries the tray balloon.
+- `NotificationCenterService` keeps the newest **50** entries in `AppSettings.NotificationHistory`,
+  with unread count, mark-all-read and clear. The list and read flags are saved through the
+  existing settings store, so badges and rows survive a restart. `TrayNotificationService`
+  records every notification that passes the existing type/quiet-hours policy, before it tries
+  the tray balloon.
 - `NotificationCenterViewModel` exposes the titled flyout, unread badge, empty state and commands.
   Opening the centre marks all entries read.
 - `UndoToastViewModel` shows one message with **Undo** and close for **6 seconds**. Startup toggles
   call it from the existing `RecordUndo` path, so the toast uses the same undo command as the
-  inline row action. A new action replaces the previous toast.
+  inline row action. A new action replaces the previous toast. Escape or a click outside the
+  toast closes it without applying Undo.
 - New neutral keys: **Mark all read**, **Clear notifications**, **No notifications yet**,
   **Close notifications**, **Notification history**.
 
@@ -295,17 +298,25 @@ Defects found by the captures and fixed:
 |---|---|---|
 | Centre, real health check | `artifacts/v8-21c1/notification-smoke.ps1`, `notification-badge-light.png`, `notification-center-light.png`, `notification-smoke.csv` | A real read-only health check logged `Notification 'Health check results' shown.`; the bell showed an unread **1** badge before opening, then a **1-row** centre with the UIA name `Health check results: Health check complete. Check complete: Checked 7 of 7 stages.` |
 | Undo toast, real Startup toggle | `artifacts/v8-21c1/undo-smoke.ps1`, `undo-toast-light.png` | OneDrive Off → On produced `OneDrive will start with Windows.` in the bottom toast with **Undo** and close. The temporary toggle was restored to **Off** (registry checked); the startup journal entry was marked undone. |
-| Unit coverage | `NotificationCenterTests`, `UndoToastTests` | 6 cases cover newest-first/unread, mark-all-read, clear, read-on-open, undo callback/close, and close-drops-callback. |
+| Undo clicked live | `live-undo-persistence.ps1`, `toast-before-undo-light.png`, `toast-undone-light.png` | A real OneDrive Off → On toggle exposed the toast; the live **Undo** click set the UI and StartupApproved state back to off, and the latest journal record became `Undone=True`. |
+| Auto-dismiss | Same probe, `toast-auto-dismissed-light.png` | The log records `Undo toast auto-dismissed ... (elapsed 6000 ms)`; the probe saw the toast disappear after **6,529 ms** from first detection, with OneDrive still On (Undo not applied). It was then restored through the inline Undo. |
+| Escape | Same probe, `toast-escape-closed-light.png` | A real **Esc** key closed the toast; OneDrive stayed On, proving Undo was not applied. The inline Undo then restored it. |
+| Outside click | Same probe, `toast-outside-closed-light.png` | A real mouse click on the title bar outside the toast closed it; OneDrive stayed On. The inline Undo then restored it. |
+| Restart: unread | Same probe, `notification-unread-before-restart-light.png` | After a real health check, the unread badge showed **1**; after a full restart it was still visible. |
+| Restart: read | Same probe, `notification-read-before-restart-light.png` | Opening the centre marked the row read; after a restart there was **no badge** and the row was still present (`rowCount=1`). |
+| Restart: clear | Same probe, `notification-clear-after-restart-light.png` | **Clear notifications** emptied the flyout; after a restart it was still empty (`rowCount=0`) with no badge. |
+| Unit coverage | `NotificationCenterTests`, `UndoToastTests` | **9** cases: newest-first/unread, mark-all-read, clear, read-on-open, persisted unread/read, persisted clear, 6-second lifetime, undo callback/close, and close-drops-callback (3 added in this proof). |
 
 ### Gates and limits
 
-- Debug and Release build **0 warnings / 0 errors**; **794 tests passed**.
+- Debug and Release build **0 warnings / 0 errors**; **797 tests passed**.
 - XAML lint **263 literals / 10 files** (ratchet reduced, not raised); i18n **77 files / 1,043
   keys / 0 literals**; contrast **OK both themes**; IconGen **113 icons / 213 geometries**.
 - Guarded a11y: Home **155 elements / 40 focusable / 0 unnamed**, Settings **201 / 71 / 0**,
   Deep cleanup **275 / 78 / 0**; keyboard stayed inside all three.
-- **Not checked:** the toast **Undo button was not clicked live** (its callback is unit-tested),
-  the exact **6 s** auto-dismiss was not timed, the centre has no observed Escape/outside-click
-  close, history is in-memory so it does not survive a restart, the new flyout/toast were not
-  reviewed in Urdu RTL, and a screen reader was not run to hear a new-notification announcement.
-  These stay open; the card does not claim them.
+- Final machine state after the probes: OneDrive is **Off** (`StartupApproved` byte `03`), its
+  original Run value is present, every OneDrive journal entry is marked `Undone=True`,
+  notification history is empty, and no `FPM.exe` remains.
+- **Not checked:** the notification **centre's** Escape/outside-click close was not exercised
+  (the toast close was); the new flyout/toast were not reviewed in Urdu RTL; a screen reader was
+  not run to hear a new-notification announcement. These stay open; the card does not claim them.
