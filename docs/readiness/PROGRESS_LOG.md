@@ -1710,3 +1710,13 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Storage redirect | `StorageViewModel` routes `OpenDownloadsCommand` / `OpenLargeFilesCommand` / `OpenDuplicatesCommand` to `FilesPage` tabs; old embedded cards removed from `StorageView.xaml` | lint 350 → 321 |
 | Build/gates | `dotnet build` 0 warnings / 0 errors; `dotnet test` 650 passed, 1 pre-existing HTTP 400 fail (`SpeedTestServiceTests`); `lint-xaml.ps1` 321; `contrast-check.ps1` OK; `IconGen --check` 113/213 | pass (with pre-existing SpeedTest fail noted) |
 | Not checked | live UIA click-through, 360/460/640/1280 and Light/Dark captures, real Recycle Bin shell call | not claimed; unit tests use `IFileRecycler` / `IDuplicateRemovalService` fakes |
+
+## 2026-12-09 — V8-21c2 Data-viz controls and StateView (§3.2 X6/X7)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Core math | `Core/Controls/DataVizMath.cs`: `AppStateKind` (`Content`/`Loading`/`Empty`/`Error`/`Unavailable`), `NormalizeSparkline`, `ComputeGaugeArc`, `ComputeSegmentWidths` | unit-tested (`DataVizAndStateViewTests`) |
+| Controls | `PCManager/Controls/Sparkline.cs`, `RadialGauge.cs`, `SegmentedBar.cs`, `StateView.xaml(.cs)` | token-only, 0 XAML literals, 0 i18n literals |
+| Build/gates | `dotnet build app/PCManager.sln -c Release -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true` → 0 warnings / 0 errors; `lint-xaml.ps1` → 264 literals (none above baseline); `lint-i18n.ps1` → 78 XAML files / 1,043 keys / 0 literals; `contrast-check.ps1` → OK both themes; `IconGen --check` → 113 / 213 | pass |
+| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release --no-build -nodeReuse:false` → 799 / 802 passed (all 3 `DataVizAndStateViewTests` pass; 3 pre-existing fails: 2 `AiToolTests` `System.Drawing.Common` 11.0.0 `PlatformNotSupportedException` on net8.0 + 1 `SpeedTestServiceTests` HTTP 400) | 799 passed, 3 pre-existing fails |
+| Not checked | Live visual rendering of `Sparkline`/`RadialGauge`/`SegmentedBar`/`StateView` inside a running window, Urdu RTL layout on `StateView` | not claimed; code + Core math + static gates verified |
