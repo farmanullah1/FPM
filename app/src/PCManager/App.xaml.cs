@@ -191,10 +191,13 @@ public partial class App : Application
 
         if (!TryAcquireSingleInstance())
         {
-            // Another FPM owns the mutex (full UI or toolbar-only). Ask it to show itself, then leave;
-            // never start a competing shell or a second toolbar.
+            // Another FPM owns the mutex (full UI or toolbar-only). Ask it to show itself (and
+            // any Jump List surface requested on the command line), then leave.
+            string? requestedSurface = PCManager.Core.Navigation.JumpListCatalog.ResolveStartupSurface(e.Args);
             bool forwarded = SingleInstanceChannel.TrySendShow(
-                SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix), TimeSpan.FromSeconds(3));
+                SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix),
+                TimeSpan.FromSeconds(3),
+                requestedSurface);
             Shutdown(forwarded ? 0 : 1);
             return;
         }
@@ -336,7 +339,7 @@ public partial class App : Application
         // Hand-off channel: a second launch asks this process to show its window.
         _channel = new SingleInstanceChannel(
             SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix));
-        _channel.ShowRequested += OnShowRequested;
+        _channel.ShowSurfaceRequested += OnShowSurfaceRequested;
         _channel.ExitRequested += OnExitRequested;
         _channel.Start();
 
@@ -522,6 +525,8 @@ public partial class App : Application
             _tray.DoubleClick += (_, _) => RequestShow();
             if (_services?.GetService<PCManager.Services.Notifications.TrayNotificationService>() is { } notifications)
             {
+                notifications.BalloonClicked -= OnTrayBalloonClicked;
+                notifications.BalloonClicked += OnTrayBalloonClicked;
                 notifications.Attach(_tray);
             }
             ThemeService.ThemeApplied += UpdateTrayIcon;
@@ -1071,7 +1076,7 @@ public partial class App : Application
     }
 
     /// <summary>Toolbar-only (or a hidden window) asked to open the full UI: hand over and leave.</summary>
-    private void HandOffToFullUi()
+    private void HandOffToFullUi(string? surfaceKey = null)
     {
         _services?.GetService<IAppLogger>()?.Info("Hand-off: starting the full UI and ending toolbar-only mode.");
         ReleaseInstanceResources();
@@ -1080,7 +1085,9 @@ public partial class App : Application
 
         if (!string.IsNullOrWhiteSpace(executable))
         {
-            Process.Start(new ProcessStartInfo(executable, "--no-splash")
+            string? cliFlag = PCManager.Core.Navigation.JumpListCatalog.ResolveCliFlag(surfaceKey);
+            string launchArgs = cliFlag is null ? "--no-splash" : $"--no-splash {cliFlag}";
+            Process.Start(new ProcessStartInfo(executable, launchArgs)
             {
                 UseShellExecute = true,
             });
@@ -1115,7 +1122,31 @@ public partial class App : Application
         }
     }
 
-    private void OnShowRequested()
+    private void OnTrayBalloonClicked(NotificationKind kind)
+    {
+        NotificationBalloonTarget target = NotificationBalloonRoute.Resolve(kind);
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (!string.IsNullOrWhiteSpace(target.FeatureSurfaceKey))
+            {
+                if (_toolbarOnly)
+                {
+                    HandOffToFullUi(target.FeatureSurfaceKey);
+                    return;
+                }
+
+                FeatureWindows.Show(target.FeatureSurfaceKey);
+                return;
+            }
+
+            if (!string.IsNullOrWhiteSpace(target.PageKey))
+            {
+                OpenPageFromTray(target.PageKey);
+            }
+        }));
+    }
+
+    private void OnShowSurfaceRequested(string? surfaceKey)
     {
         _services?.GetService<IAppLogger>()?.Info(
             "Single-instance hand-off received; showing FPM instead of starting a second process.");
@@ -1124,11 +1155,15 @@ public partial class App : Application
         {
             if (_toolbarOnly)
             {
-                HandOffToFullUi();
+                HandOffToFullUi(surfaceKey);
                 return;
             }
 
             ShowMainWindow();
+            if (!string.IsNullOrWhiteSpace(surfaceKey))
+            {
+                FeatureWindows.Show(surfaceKey);
+            }
         }));
     }
 

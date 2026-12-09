@@ -27,6 +27,9 @@
     <Thickness x:Key="Thickness.Top.4">0,16,0,0</Thickness>
     <Thickness x:Key="Thickness.Right.2">0,0,8,0</Thickness>
     <Thickness x:Key="Thickness.Start.2">8,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Horizontal.2">8,0</Thickness>
+    <Thickness x:Key="Toolbar.Padding">8,4</Thickness>
+    <Thickness x:Key="Toolbar.GripMargin">0,0,0,4</Thickness>
     <Thickness x:Key="Thickness.1">4</Thickness>
     <Thickness x:Key="Thickness.2">8</Thickness>
     <Thickness x:Key="Thickness.3">12</Thickness>

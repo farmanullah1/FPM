@@ -1,6 +1,7 @@
 using System.IO;
 using System.Runtime.InteropServices;
 using PCManager.Core;
+using PCManager.Core.Cleanup;
 using PCManager.Core.Elevation;
 using PCManager.Core.Formatting;
 using PCManager.Core.Models;
@@ -49,21 +50,44 @@ internal static class CleanupCli
         bool quarantine = HasFlag(args, "--quarantine");
         bool clean = HasFlag(args, "--clean") || HasFlag(args, "--auto-clean");
         bool autoClean = HasFlag(args, "--auto-clean");
+        bool reportJson = HasFlag(args, "--report-json");
+        bool reportMd = HasFlag(args, "--report-md");
+        bool structuredOutput = reportJson || reportMd;
 
         try
         {
-            Console.WriteLine($"{AppInfo.ProductName} cleanup engine");
-            Console.WriteLine("Phase 1: read-only scan. Nothing is deleted by --scan.");
+            if (!structuredOutput)
+            {
+                Console.WriteLine($"{AppInfo.ProductName} cleanup engine");
+                Console.WriteLine("Phase 1: read-only scan. Nothing is deleted by --scan.");
+            }
 
             CleanupScanResult scan = await scanner.ScanAsync();
-            PrintScan(scan);
 
             if (!clean)
             {
+                if (reportJson)
+                {
+                    Console.WriteLine(CleanupCliFormatter.FormatScanJson(scan));
+                    return 0;
+                }
+
+                if (reportMd)
+                {
+                    Console.WriteLine(CleanupCliFormatter.FormatScanMarkdown(scan));
+                    return 0;
+                }
+
+                PrintScan(scan);
                 Console.WriteLine();
                 Console.WriteLine("Nothing was deleted. To clean, review the numbers and run:");
                 Console.WriteLine($"  {AppInfo.ProductName}.exe --clean --ids 1,2   (add --dry-run, --quarantine or --restore-point)");
                 return 0;
+            }
+
+            if (!structuredOutput)
+            {
+                PrintScan(scan);
             }
 
             string command;
@@ -79,7 +103,7 @@ internal static class CleanupCli
             }
             else
             {
-                Console.WriteLine("--clean needs an explicit --ids list (for example --ids 1,2).");
+                Console.Error.WriteLine("--clean needs an explicit --ids list (for example --ids 1,2).");
                 return 2;
             }
 
@@ -87,24 +111,50 @@ internal static class CleanupCli
 
             if (approval.Plan is null)
             {
-                Console.WriteLine("Refused: " + approval.Message);
+                Console.Error.WriteLine("Refused: " + approval.Message);
                 return 2;
             }
 
-            Console.WriteLine(approval.Message);
+            if (!structuredOutput)
+            {
+                Console.WriteLine(approval.Message);
+            }
 
             if (HasFlag(args, "--restore-point") && !dryRun)
             {
-                Console.WriteLine("Creating a System Restore point...");
+                if (!structuredOutput)
+                {
+                    Console.WriteLine("Creating a System Restore point...");
+                }
+
                 ElevationOutcome restore = await restorePoint.CreateAsync();
-                Console.WriteLine(restore.Success
-                    ? restore.Message
-                    : "Restore point not created: " + restore.Message + " Continuing.");
+                if (!structuredOutput)
+                {
+                    Console.WriteLine(restore.Success
+                        ? restore.Message
+                        : "Restore point not created: " + restore.Message + " Continuing.");
+                }
             }
 
-            Console.WriteLine(dryRun ? "Dry run: no file will be removed." : "Executing the approved plan...");
+            if (!structuredOutput)
+            {
+                Console.WriteLine(dryRun ? "Dry run: no file will be removed." : "Executing the approved plan...");
+            }
 
             CleanupReport report = await executor.ExecuteAsync(approval.Plan, dryRun, quarantine);
+
+            if (reportJson)
+            {
+                Console.WriteLine(CleanupCliFormatter.FormatReportJson(report));
+                return report.Expired ? 2 : 0;
+            }
+
+            if (reportMd)
+            {
+                Console.WriteLine(CleanupCliFormatter.FormatReportMarkdown(report));
+                return report.Expired ? 2 : 0;
+            }
+
             Console.WriteLine(report.Summary);
 
             foreach (CleanupItemResult item in report.Items)

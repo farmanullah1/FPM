@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Security.Principal;
 using System.Text;
+using PCManager.Core.Navigation;
 
 namespace PCManager.Services;
 
@@ -28,6 +29,7 @@ public sealed class SingleInstanceChannel : IDisposable
     public SingleInstanceChannel(string pipeName) => _pipeName = pipeName;
 
     public event Action? ShowRequested;
+    public event Action<string?>? ShowSurfaceRequested;
     public event Action? ExitRequested;
 
     public string PipeName => _pipeName;
@@ -65,7 +67,7 @@ public sealed class SingleInstanceChannel : IDisposable
     }
 
     /// <summary>True when another FPM instance answered and will show itself.</summary>
-    public static bool TrySendShow(string pipeName, TimeSpan timeout)
+    public static bool TrySendShow(string pipeName, TimeSpan timeout, string? surfaceKey = null)
     {
         try
         {
@@ -75,7 +77,7 @@ public sealed class SingleInstanceChannel : IDisposable
             client.Connect((int)Math.Max(100, timeout.TotalMilliseconds));
 
             using var writer = new StreamWriter(client, new UTF8Encoding(false)) { AutoFlush = true };
-            writer.WriteLine(ShowMessage);
+            writer.WriteLine(JumpListCatalog.BuildShowPipeMessage(surfaceKey));
             return true;
         }
         catch (Exception)
@@ -126,9 +128,10 @@ public sealed class SingleInstanceChannel : IDisposable
                 using var reader = new StreamReader(server, Encoding.UTF8);
                 string? message = await reader.ReadLineAsync(token).ConfigureAwait(false);
 
-                if (string.Equals(message, ShowMessage, StringComparison.Ordinal))
+                if (JumpListCatalog.TryParseShowPipeMessage(message, out string? surfaceKey))
                 {
                     ShowRequested?.Invoke();
+                    ShowSurfaceRequested?.Invoke(surfaceKey);
                 }
                 else if (string.Equals(message, ExitMessage, StringComparison.Ordinal))
                 {

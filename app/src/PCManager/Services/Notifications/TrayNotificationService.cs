@@ -14,8 +14,20 @@ public sealed class TrayNotificationService(
     IAppLogger logger) : ITrayNotificationService
 {
     private System.Windows.Forms.NotifyIcon? _tray;
+    private NotificationKind? _lastShownKind;
 
-    public void Attach(System.Windows.Forms.NotifyIcon tray) => _tray = tray;
+    public event Action<NotificationKind>? BalloonClicked;
+
+    public void Attach(System.Windows.Forms.NotifyIcon tray)
+    {
+        if (_tray is not null)
+        {
+            _tray.BalloonTipClicked -= OnBalloonTipClicked;
+        }
+
+        _tray = tray;
+        _tray.BalloonTipClicked += OnBalloonTipClicked;
+    }
 
     public bool Notify(NotificationKind kind, string title, string message)
     {
@@ -37,6 +49,7 @@ public sealed class TrayNotificationService(
             return false;
         }
 
+        _lastShownKind = kind;
         logger.Info($"Notification '{NotificationCatalog.Get(kind).Label}' shown.");
         _tray.ShowBalloonTip(
             3000,
@@ -44,5 +57,13 @@ public sealed class TrayNotificationService(
             message,
             System.Windows.Forms.ToolTipIcon.Info);
         return true;
+    }
+
+    private void OnBalloonTipClicked(object? sender, EventArgs e)
+    {
+        if (_lastShownKind is { } kind)
+        {
+            BalloonClicked?.Invoke(kind);
+        }
     }
 }

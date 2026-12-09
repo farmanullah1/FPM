@@ -134,6 +134,16 @@ public partial class App
                 logger.Info("Floating toolbar restored from settings.");
             }
 
+            if (!AppInfo.IsDevInstance)
+            {
+                Services.AppJumpList.Apply(Environment.ProcessPath);
+            }
+
+            if (Core.Navigation.JumpListCatalog.ResolveStartupSurface(args) is { } startupSurface)
+            {
+                Core.Windows.FeatureWindows.Show(startupSurface);
+            }
+
             // Build the remaining page visuals at idle so later transitions are warm.
             window.PrewarmPages();
 

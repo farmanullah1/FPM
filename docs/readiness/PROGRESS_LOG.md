@@ -1731,3 +1731,15 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --check` **113/213** | pass |
 | Tests | `dotnet test ... -c Release --no-build` → **801 / 804 passed** (2 new `UiDensityAndLintTests` pass; 3 pre-existing fails: 2 `AiToolTests` `PlatformNotSupportedException` + 1 `SpeedTestServiceTests` HTTP 400) | 801 passed, 3 pre-existing fails |
 | Not checked | Live compact-density visual captures and mouse drag-drop gesture in a running window | not claimed |
+
+## 2026-12-09 — V8-21c4 Jump List, notification balloon routing, CLI reports, and XAML lint reduction (§3.2 F12/X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Jump List & routing | `Core/Navigation/JumpListCatalog.cs`, `PCManager/Services/AppJumpList.cs`, `PCManager/App.Startup.cs`, `PCManager/App.xaml.cs`, `PCManager/Services/SingleInstanceChannel.cs` | 4 typed Jump List tasks (`--health-check`, `--deep-cleanup`, `--files`, `--toolbar-only`), allow-listed `SHOW:<surface>` pipe routing; unit-tested |
+| Notification balloon route | `Core/Models/NotificationModels.cs` (`NotificationBalloonRoute`), `PCManager/Services/Notifications/TrayNotificationService.cs`, `PCManager/App.xaml.cs` | Maps `Boost` → `home`, `HealthCheck` → `HealthCheck`, `Cleanup` → `DeepCleanup`; unit-tested |
+| CLI reports | `Core/Cleanup/CleanupCliFormatter.cs`, `PCManager/Cli/CleanupCli.cs` | `--report-json` and `--report-md` for both scan and execute reports; unit-tested |
+| XAML lint | `Styles/Spacing.xaml`, `Views/FloatingToolbarWindow.xaml` (8 → 0 literals); `tools/xaml-lint-baseline.json` ratcheted 254/8 → **246/7** | `lint-xaml.ps1` pass |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
+| Tests | `JumpListAndCliReportTests` **5 / 5 passed**; full Release suite in sandbox **804 / 809 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests: `DeepUninstallTests.Real_registry_apps_sort_by_the_shared_size_and_name_order` `SecurityException`, `AppLeftoverScannerTests.ExportRegBackupAsync_WritesOneFilePerKeyInsteadOfOverwriting` `UnauthorizedAccessException`) | 5/5 new pass |
+| Not checked | Live Windows taskbar Jump List click, live shell balloon click, live `--report-json`/`--report-md` CLI invocation | not claimed |

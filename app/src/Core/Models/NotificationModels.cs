@@ -1,3 +1,5 @@
+using PCManager.Core.Windows;
+
 namespace PCManager.Core.Models;
 
 /// <summary>V8-20 UX-06: the notification groups FPM can actually raise.</summary>
@@ -113,4 +115,18 @@ public static class NotificationPolicy
 
         return new NotificationDecision(true, "shown");
     }
+}
+
+/// <summary>Target shell page or feature window when a user clicks a tray balloon notification.</summary>
+public readonly record struct NotificationBalloonTarget(string? PageKey, string? FeatureSurfaceKey);
+
+/// <summary>Maps each real notification producer to the surface that owns its details.</summary>
+public static class NotificationBalloonRoute
+{
+    public static NotificationBalloonTarget Resolve(NotificationKind kind) => kind switch
+    {
+        NotificationKind.HealthCheck => new(null, FeatureSurfaces.HealthCheck),
+        NotificationKind.Cleanup => new(null, FeatureSurfaces.DeepCleanup),
+        _ => new("home", null),
+    };
 }
