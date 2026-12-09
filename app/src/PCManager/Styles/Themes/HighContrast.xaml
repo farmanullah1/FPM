@@ -89,4 +89,7 @@
     <SolidColorBrush x:Key="Chart.4" Color="#8080FF" />
     <SolidColorBrush x:Key="Chart.5" Color="#FF80FF" />
     <SolidColorBrush x:Key="Chart.6" Color="#FF8080" />
+
+    <SolidColorBrush x:Key="App.OverlayHitTest" Color="#01000000" />
+    <SolidColorBrush x:Key="App.OverlayScrim" Color="#99000000" />
 </ResourceDictionary>

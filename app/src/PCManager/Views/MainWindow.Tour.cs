@@ -198,4 +198,15 @@ public partial class MainWindow
         _help.OpenPage(_viewModel.SelectedPage?.Key);
     }
 
+    private void OpenKeyboardShortcuts()
+    {
+        if (_tour.IsOpen)
+        {
+            return;
+        }
+
+        _viewModel.IsCommandPaletteOpen = false;
+        _help.OpenShortcuts();
+    }
+
 }

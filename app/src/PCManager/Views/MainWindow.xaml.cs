@@ -73,6 +73,7 @@ public partial class MainWindow : FpmWindow
 
         TourHost.DataContext = tour;
         HelpHost.DataContext = help;
+        viewModel.ShortcutsRequested += (_, _) => OpenKeyboardShortcuts();
         tour.StepChanged += (_, _) => ShowCurrentTourStep();
         tour.Closed += (_, _) => FinishTour();
         TourHost.NextRequested += (_, _) => MoveTour(1);
@@ -677,6 +678,13 @@ public partial class MainWindow : FpmWindow
             {
                 _viewModel.SelectedPage =
                     _viewModel.SettingsItems.First();
+                e.Handled = true;
+                return;
+            }
+
+            if (e.Key == Key.OemQuestion || e.Key == Key.Divide)
+            {
+                OpenKeyboardShortcuts();
                 e.Handled = true;
                 return;
             }

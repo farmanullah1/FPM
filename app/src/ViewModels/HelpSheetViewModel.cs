@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCManager.Core;
 using PCManager.Core.Help;
+using PCManager.Core.Navigation;
 
 namespace PCManager.ViewModels;
 
@@ -66,6 +67,22 @@ public sealed partial class HelpSheetViewModel : ObservableObject
         foreach (WhatsNewEntry entry in entries)
         {
             Items.Add(new HelpSheetItem(entry.Title, entry.Details));
+        }
+
+        IsOpen = true;
+    }
+
+    public void OpenShortcuts()
+    {
+        IsWhatsNew = false;
+        Eyebrow = "Shortcuts";
+        Title = "Keyboard shortcuts";
+        Summary = "Global navigation and overlay shortcuts available across the main window.";
+        Items.Clear();
+
+        foreach (KeyboardShortcutSpec shortcut in KeyboardShortcutsCatalog.Items)
+        {
+            Items.Add(new HelpSheetItem(shortcut.Keys, shortcut.Description));
         }
 
         IsOpen = true;

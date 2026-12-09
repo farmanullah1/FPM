@@ -25,11 +25,39 @@
     <Thickness x:Key="Thickness.Top.2">0,8,0,0</Thickness>
     <Thickness x:Key="Thickness.Top.3">0,12,0,0</Thickness>
     <Thickness x:Key="Thickness.Top.4">0,16,0,0</Thickness>
+    <Thickness x:Key="Thickness.Top.Half">0,2,0,0</Thickness>
+    <Thickness x:Key="Thickness.Right.1">0,0,4,0</Thickness>
+    <Thickness x:Key="Thickness.Right.1_5">0,0,6,0</Thickness>
     <Thickness x:Key="Thickness.Right.2">0,0,8,0</Thickness>
+    <Thickness x:Key="Thickness.Right.2_5">0,0,10,0</Thickness>
+    <Thickness x:Key="Thickness.Right.4">0,0,16,0</Thickness>
+    <Thickness x:Key="Thickness.Start.1_5">6,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.2">8,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Start.2_5">10,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Start.3">12,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Bottom.1_5">0,0,0,6</Thickness>
+    <Thickness x:Key="Thickness.Bottom.2_5">0,0,0,10</Thickness>
+    <Thickness x:Key="Thickness.Bottom.4">0,0,0,16</Thickness>
     <Thickness x:Key="Thickness.Horizontal.2">8,0</Thickness>
+    <Thickness x:Key="Thickness.Vertical.Half">0,2</Thickness>
+    <Thickness x:Key="Thickness.Vertical.1">0,4</Thickness>
     <Thickness x:Key="Toolbar.Padding">8,4</Thickness>
     <Thickness x:Key="Toolbar.GripMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="Rail.ItemMargin">2,1</Thickness>
+    <Thickness x:Key="Rail.BadgeMargin">4,3</Thickness>
+    <Thickness x:Key="Rail.DrawerMargin">0,4,0,8</Thickness>
+    <Thickness x:Key="Rail.DividerMargin">6,5,6,5</Thickness>
+    <Thickness x:Key="Overlay.TopOffset">0,48,0,0</Thickness>
+    <Thickness x:Key="Input.Padding">8,6</Thickness>
+    <Thickness x:Key="Badge.Padding">6,2</Thickness>
+    <Thickness x:Key="Badge.MicroPadding">4,1</Thickness>
+    <Thickness x:Key="PillButton.Padding">10,4</Thickness>
+    <Thickness x:Key="ActionButton.Padding">12,5</Thickness>
+    <Thickness x:Key="Row.CompactPadding">10,7</Thickness>
+    <Thickness x:Key="Page.ScrollPadding">14,10,14,16</Thickness>
+    <Thickness x:Key="Card.PaddingMedium">14</Thickness>
+    <Thickness x:Key="Progress.Margin">0,6,0,8</Thickness>
+    <Thickness x:Key="Divider.Margin">0,4,0,10</Thickness>
     <Thickness x:Key="Thickness.1">4</Thickness>
     <Thickness x:Key="Thickness.2">8</Thickness>
     <Thickness x:Key="Thickness.3">12</Thickness>
@@ -83,10 +111,13 @@
     <sys:Double x:Key="Icon.Hero">64</sys:Double>
     <sys:Double x:Key="Icon.HeroLarge">96</sys:Double>
 
-    <!-- Radii: 6 small / 8 action card / 10 button / 12 utility card / pill -->
+    <!-- Radii: 3 micro / 4 tiny / 6 small / 8 action card / 10 button / 12 utility card / pill -->
+    <CornerRadius x:Key="Radius.Micro">3</CornerRadius>
+    <CornerRadius x:Key="Radius.Tiny">4</CornerRadius>
     <CornerRadius x:Key="Radius.Small">6</CornerRadius>
     <CornerRadius x:Key="Radius.Card">8</CornerRadius>
     <CornerRadius x:Key="Radius.Panel">10,0,0,0</CornerRadius>
+    <CornerRadius x:Key="Radius.RailDrawer">0,0,0,10</CornerRadius>
     <CornerRadius x:Key="Radius.Button">10</CornerRadius>
     <CornerRadius x:Key="Radius.Hero">12</CornerRadius>
     <CornerRadius x:Key="Radius.Pill">999</CornerRadius>

@@ -1743,3 +1743,13 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
 | Tests | `JumpListAndCliReportTests` **5 / 5 passed**; full Release suite in sandbox **804 / 809 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests: `DeepUninstallTests.Real_registry_apps_sort_by_the_shared_size_and_name_order` `SecurityException`, `AppLeftoverScannerTests.ExportRegBackupAsync_WritesOneFilePerKeyInsteadOfOverwriting` `UnauthorizedAccessException`) | 5/5 new pass |
 | Not checked | Live Windows taskbar Jump List click, live shell balloon click, live `--report-json`/`--report-md` CLI invocation | not claimed |
+
+## 2026-12-09 — V8-21c5 Keyboard shortcuts overlay and XAML lint reduction (§3.2 X8/X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Shortcuts catalog & sheet | `Core/Navigation/KeyboardShortcutsCatalog.cs`, `ViewModels/HelpSheetViewModel.cs` (`OpenShortcuts`), `ViewModels/MainViewModel.cs` (`ShortcutsRequested` + `"Keyboard shortcuts"` palette entry), `PCManager/Views/MainWindow.Tour.cs`, `PCManager/Views/MainWindow.xaml.cs` (`Ctrl+/`) | unit-tested (`KeyboardShortcutsTests`) |
+| XAML lint | `Styles/Spacing.xaml`, `Styles/Themes/Light.xaml`, `Dark.xaml`, `HighContrast.xaml` (`App.OverlayHitTest`, `App.OverlayScrim`), `Views/MainWindow.xaml` (21 → 0 literals), `Views/MemoryView.xaml` (25 → 0 literals); `tools/xaml-lint-baseline.json` ratcheted 246/7 → **200/5** | `lint-xaml.ps1` pass |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
+| Tests | `KeyboardShortcutsTests` **2 / 2 passed**; full Release suite in sandbox **806 / 811 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | 2/2 new pass |
+| Not checked | Live `Ctrl+/` keypress and palette invocation in a running window | not claimed |
