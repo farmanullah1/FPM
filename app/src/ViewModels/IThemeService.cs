@@ -12,4 +12,7 @@ public interface IThemeService
 
     /// <summary>Applies Light/Dark. Default and System resolve to the Windows app theme.</summary>
     void Apply(ThemeOption option);
+
+    /// <summary>Applies Standard or Compact spacing tokens at runtime.</summary>
+    void ApplyDensity(UiDensity density) { }
 }

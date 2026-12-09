@@ -1,12 +1,10 @@
 ﻿{
-    "Views/MainWindow.xaml":  22,
     "Views/StorageView.xaml":  30,
+    "Styles/Controls.xaml":  24,
     "Views/CleanupCenterView.xaml":  41,
     "Views/HomeView.xaml":  53,
-    "Views/AppsView.xaml":  3,
     "Views/MemoryView.xaml":  25,
-    "Styles/Controls.xaml":  24,
-    "Views/ToolboxView.xaml":  7,
+    "Views/MainWindow.xaml":  21,
     "Views/FloatingToolbarWindow.xaml":  8,
     "Views/ProtectionView.xaml":  52
 }

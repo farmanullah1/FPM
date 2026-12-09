@@ -69,6 +69,22 @@ public sealed class ThemeService : IThemeService
         ThemeApplied?.Invoke(dark && !highContrast);
     }
 
+    public void ApplyDensity(UiDensity density)
+    {
+        if (Application.Current?.Resources is not ResourceDictionary res)
+        {
+            return;
+        }
+
+        bool compact = density == UiDensity.Compact;
+        res["Card.Padding"] = compact ? new Thickness(12) : new Thickness(16);
+        res["Row.Padding"] = compact ? new Thickness(8, 4, 8, 4) : new Thickness(12, 8, 12, 8);
+        res["Row.Margin"] = compact ? new Thickness(0, 0, 0, 4) : new Thickness(0, 0, 0, 8);
+        res["Row.MinHeight"] = compact ? 38.0 : 48.0;
+        res["Row.MinHeightTwoLine"] = compact ? 46.0 : 56.0;
+        res["Page.Margin"] = compact ? new Thickness(16) : new Thickness(24);
+    }
+
     /// <summary>
     /// SH-03 live follow: a system app-mode change re-resolves only when the choice is System, so an
     /// explicit Light/Dark pick is never overridden. Re-applying re-raises <see cref="ThemeApplied"/>,

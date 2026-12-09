@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using PCManager.Motion;
@@ -14,7 +15,37 @@ public partial class StorageView : UserControl
     public StorageView()
     {
         InitializeComponent();
+        AllowDrop = true;
+        DragOver += OnStorageDragOver;
+        Drop += OnStorageDrop;
         DataContextChanged += OnDataContextChanged;
+    }
+
+    private void OnStorageDragOver(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            e.Effects = DragDropEffects.Copy;
+            e.Handled = true;
+        }
+    }
+
+    private void OnStorageDrop(object sender, DragEventArgs e)
+    {
+        if (_viewModel is null || !e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            return;
+        }
+
+        if (e.Data.GetData(DataFormats.FileDrop) is string[] paths)
+        {
+            string? folder = paths.FirstOrDefault(Directory.Exists)
+                ?? paths.Select(Path.GetDirectoryName).FirstOrDefault(d => !string.IsNullOrEmpty(d) && Directory.Exists(d));
+            if (!string.IsNullOrEmpty(folder))
+            {
+                _viewModel.ScanPath = folder;
+            }
+        }
     }
 
     private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)

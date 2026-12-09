@@ -188,6 +188,9 @@ public sealed class AppSettings
     /// <summary>App-level reduce motion: keep fades, drop slides, scales, springs and pulses.</summary>
     public bool ReduceMotion { get; set; }
 
+    /// <summary>V8-21c3: UI spacing density (Standard or Compact).</summary>
+    public UiDensity Density { get; set; } = UiDensity.Standard;
+
     /// <summary>§7.1 result state: when the last finished or cancelled check ended, for the Home card.</summary>
     public DateTime? LastHealthCheckUtc { get; set; }
 
@@ -252,4 +255,10 @@ public enum ThemeOption
     Light = 1,
     Dark = 2,
     System = 3
+}
+
+public enum UiDensity
+{
+    Standard = 0,
+    Compact = 1
 }

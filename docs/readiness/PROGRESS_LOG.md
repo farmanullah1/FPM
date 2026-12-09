@@ -1720,3 +1720,14 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | `dotnet build app/PCManager.sln -c Release -nodeReuse:false -m:1 --no-restore -p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true` → 0 warnings / 0 errors; `lint-xaml.ps1` → 264 literals (none above baseline); `lint-i18n.ps1` → 78 XAML files / 1,043 keys / 0 literals; `contrast-check.ps1` → OK both themes; `IconGen --check` → 113 / 213 | pass |
 | Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release --no-build -nodeReuse:false` → 799 / 802 passed (all 3 `DataVizAndStateViewTests` pass; 3 pre-existing fails: 2 `AiToolTests` `System.Drawing.Common` 11.0.0 `PlatformNotSupportedException` on net8.0 + 1 `SpeedTestServiceTests` HTTP 400) | 799 passed, 3 pre-existing fails |
 | Not checked | Live visual rendering of `Sparkline`/`RadialGauge`/`SegmentedBar`/`StateView` inside a running window, Urdu RTL layout on `StateView` | not claimed; code + Core math + static gates verified |
+
+## 2026-12-09 — V8-21c3 Density, drag-drop, and XAML lint reduction (§3.2 X8/X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Density | `Core/Models/ToolboxModels.cs` (`UiDensity`), `IThemeService.ApplyDensity`, `ThemeService.ApplyDensity` (live `Card.Padding`/`Row.Padding`/`Row.Margin`/`Row.MinHeight`/`Page.Margin` token swap), `SettingsViewModel.CompactDensity`, `MainViewModel` startup + `"Toggle compact density"` palette entry | unit-tested (`UiDensityAndLintTests`) |
+| Drag-drop | `Views/StorageView.xaml.cs` (`AllowDrop = true`, `DragOver`/`Drop` sets `StorageViewModel.ScanPath` from dropped folder) | builds 0/0 |
+| XAML lint | `AppsView.xaml` (3 → 0 literals) and `ToolboxView.xaml` (7 → 0 literals); `tools/xaml-lint-baseline.json` ratcheted 264/10 → **254/8** | `lint-xaml.ps1` pass |
+| Build/gates | Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --check` **113/213** | pass |
+| Tests | `dotnet test ... -c Release --no-build` → **801 / 804 passed** (2 new `UiDensityAndLintTests` pass; 3 pre-existing fails: 2 `AiToolTests` `PlatformNotSupportedException` + 1 `SpeedTestServiceTests` HTTP 400) | 801 passed, 3 pre-existing fails |
+| Not checked | Live compact-density visual captures and mouse drag-drop gesture in a running window | not claimed |

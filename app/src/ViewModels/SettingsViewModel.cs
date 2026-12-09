@@ -407,6 +407,26 @@ public sealed partial class SettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>V8-21c3: Compact spacing density for dense lists and smaller viewports.</summary>
+    public bool CompactDensity
+    {
+        get => _settings.Current.Density == UiDensity.Compact;
+        set
+        {
+            UiDensity next = value ? UiDensity.Compact : UiDensity.Standard;
+            if (_settings.Current.Density == next)
+            {
+                return;
+            }
+
+            _settings.Current.Density = next;
+            _settings.Save();
+            _theme.ApplyDensity(next);
+            OnPropertyChanged();
+            StatusMessage = value ? "Compact density enabled." : "Standard density enabled.";
+        }
+    }
+
     public string QuarantinePolicyText =>
         $"Keeps quarantined files for {_settings.Current.QuarantineRetentionDays} day(s), at most " +
         $"{ByteFormatter.Format(_settings.Current.QuarantineMaxBytes)}. The policy is applied before a " +
