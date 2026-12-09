@@ -1763,3 +1763,13 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
 | Tests | `AppUsageTrackerTests` **2 / 2 passed**; full Release suite in sandbox **808 / 813 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | 2/2 new pass |
 | Not checked | Live Deep uninstall scan and UIA sort/chip click in a running window | not claimed |
+
+## 2026-12-09 — V8-21c7 Deep uninstall context menus and XAML lint reduction (§3.2 X8/X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Context menus | `Views/DeepUninstallView.xaml` (`Border.ContextMenu` on Desktop rows: Details, Scan leftovers, Uninstall; Store/MSIX rows: Uninstall) | builds 0/0, 0 i18n literals |
+| XAML lint | `Styles/Spacing.xaml`, `Views/CleanupCenterView.xaml` (41 → 0 literals), `Views/ProtectionView.xaml` (52 → 0 literals); `tools/xaml-lint-baseline.json` ratcheted 146/3 → **53/1** | `lint-xaml.ps1` pass |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
+| Tests | Full Release suite in sandbox **808 / 813 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | pass |
+| Not checked | Live right-click context menu on Deep uninstall rows in a running window | not claimed |

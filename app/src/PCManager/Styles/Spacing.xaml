@@ -40,18 +40,30 @@
     <Thickness x:Key="Thickness.Start.2">8,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.2_5">10,0,0,0</Thickness>
     <Thickness x:Key="Thickness.Start.3">12,0,0,0</Thickness>
+    <Thickness x:Key="Thickness.Bottom.Half">0,0,0,2</Thickness>
     <Thickness x:Key="Thickness.Bottom.1">0,0,0,4</Thickness>
     <Thickness x:Key="Thickness.Bottom.1_5">0,0,0,6</Thickness>
     <Thickness x:Key="Thickness.Bottom.2_5">0,0,0,10</Thickness>
     <Thickness x:Key="Thickness.Bottom.4">0,0,0,16</Thickness>
+    <Thickness x:Key="Thickness.Right.20">0,0,80,0</Thickness>
     <Thickness x:Key="Thickness.Horizontal.2">8,0</Thickness>
+    <Thickness x:Key="Thickness.Horizontal.2_5">10,0</Thickness>
     <Thickness x:Key="Thickness.Horizontal.3">12,0</Thickness>
+    <Thickness x:Key="Thickness.Horizontal.4">16,0</Thickness>
     <Thickness x:Key="Thickness.Vertical.Half">0,2</Thickness>
     <Thickness x:Key="Thickness.Vertical.1">0,4</Thickness>
     <Thickness x:Key="Thickness.Half">2</Thickness>
     <Thickness x:Key="Thickness.2_5">10</Thickness>
     <Thickness x:Key="Chip.Margin">0,0,6,4</Thickness>
+    <Thickness x:Key="Chip.GridMargin">0,0,6,6</Thickness>
     <Thickness x:Key="Dism.ValueMargin">0,1,0,6</Thickness>
+    <Thickness x:Key="Step.TitleMargin">7,1,0,0</Thickness>
+    <Thickness x:Key="Section.TopTightBottom">0,10,0,2</Thickness>
+    <Thickness x:Key="Section.TopCompactBottom">0,10,0,6</Thickness>
+    <Thickness x:Key="Text.TightBottom">0,2,0,6</Thickness>
+    <Thickness x:Key="Text.CompactBottom">0,2,0,8</Thickness>
+    <Thickness x:Key="Banner.CompactMargin">0,4,0,8</Thickness>
+    <Thickness x:Key="Block.CompactMargin">0,8,0,10</Thickness>
     <Thickness x:Key="Combo.PopupPadding">8,5</Thickness>
     <Thickness x:Key="Toolbar.Padding">8,4</Thickness>
     <Thickness x:Key="Toolbar.GripMargin">0,0,0,4</Thickness>
@@ -136,6 +148,7 @@
     <CornerRadius x:Key="Radius.Button">10</CornerRadius>
     <CornerRadius x:Key="Radius.Hero">12</CornerRadius>
     <CornerRadius x:Key="Radius.Toggle">14</CornerRadius>
+    <CornerRadius x:Key="Radius.IconCircle">22</CornerRadius>
     <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
 
     <!-- Window chrome: 40-44 title bar, 46x36 caption buttons -->

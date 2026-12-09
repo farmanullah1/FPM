@@ -64,6 +64,16 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource RowCard}">
+                                        <Border.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="{Binding Path=[Ui_dc3decbb93], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                          Command="{Binding OpenDetailsCommand}" />
+                                                <MenuItem Header="{Binding Path=[Ui_79dfeb52ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                          Command="{Binding ScanLeftoversCommand}" />
+                                                <MenuItem Header="{Binding Path=[Ui_a735da1d32], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                          Command="{Binding UninstallCommand}" />
+                                            </ContextMenu>
+                                        </Border.ContextMenu>
                                         <Grid>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
@@ -129,6 +139,12 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource RowCard}">
+                                        <Border.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="{Binding Path=[Ui_a735da1d32], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                          Command="{Binding UninstallCommand}" />
+                                            </ContextMenu>
+                                        </Border.ContextMenu>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />

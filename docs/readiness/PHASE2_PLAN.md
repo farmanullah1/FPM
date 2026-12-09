@@ -192,10 +192,11 @@ Owner-runtime checks are recorded open, never as passed.
 | V8-21c3 | Density, drag-drop + XAML lint | **DONE 2026-12-09** — code `4241b75`; `UiDensity` (`Standard`/`Compact`) live token swap + palette toggle, `StorageView` folder drag-drop, `AppsView`/`ToolboxView` lint 0; 801 / 804 passed, lint 254/8 |
 | V8-21c4 | Jump List, balloon routes, CLI reports + XAML lint | **DONE 2026-12-09** — code `7566803`; `JumpListCatalog` + `AppJumpList` + `SHOW:<surface>` pipe routing, `NotificationBalloonRoute`, `CleanupCliFormatter` (`--report-json`/`--report-md`), `FloatingToolbarWindow` lint 0; 5 new tests pass (804 / 809 in sandboxed run), lint 246/7, Debug+Release 0/0 |
 | V8-21c5 | Keyboard shortcuts overlay + XAML lint | **DONE 2026-12-09** — code `9875f68`; `KeyboardShortcutsCatalog` + `HelpSheetViewModel.OpenShortcuts()` wired to `Ctrl+/` and `"Keyboard shortcuts"` palette entry; `MainWindow.xaml` (21 → 0) and `MemoryView.xaml` (25 → 0) lint 0; 2 new tests pass (806 / 811 in sandboxed run), lint 200/5, Debug+Release 0/0 |
-| V8-21c6 | Local app usage tracker + XAML lint | **DONE 2026-12-09** — `IAppUsageTracker` (`LocalAppUsageTracker` in `app-usage.json`) wired into `DeepUninstallViewModel` for `Last used` sort and `Rarely used` filter; `Styles/Controls.xaml` (24 → 0) and `Views/StorageView.xaml` (30 → 0) lint 0; 2 new tests pass (808 / 813 in sandboxed run), lint 146/3, Debug+Release 0/0 |
-| V8-21c7 | Carried sweep remainder (catalog/identity, scheduler/portable/focus, debloat/Android upgrades, toolbar extras, context menus, XAML lint to 0) | open — after V8-21c6 |
+| V8-21c6 | Local app usage tracker + XAML lint | **DONE 2026-12-09** — code `b9e2c6e`; `IAppUsageTracker` (`LocalAppUsageTracker` in `app-usage.json`) wired into `DeepUninstallViewModel` for `Last used` sort and `Rarely used` filter; `Styles/Controls.xaml` (24 → 0) and `Views/StorageView.xaml` (30 → 0) lint 0; 2 new tests pass (808 / 813 in sandboxed run), lint 146/3, Debug+Release 0/0 |
+| V8-21c7 | Deep uninstall context menus + XAML lint | **DONE 2026-12-09** — localized `ContextMenu` on `DeepUninstallView.xaml` rows; `CleanupCenterView.xaml` (41 → 0) and `ProtectionView.xaml` (52 → 0) lint 0; 808 / 813 in sandboxed run, lint 53/1 (`HomeView.xaml` only), Debug+Release 0/0 |
+| V8-21c8 | Carried sweep remainder (`HomeView.xaml` lint to 0 + strict gate, catalog/identity, scheduler/portable/focus, debloat/Android upgrades, toolbar extras) | open — after V8-21c7 |
 | V8-21d | Security + supply chain + VM matrix | open — after V8-21c |
 | V8-22 | README v2 + screenshots + About text | open |
 | V8-23 | Release v1.0.0 | open — owner confirmation required |
 
-**Next card:** V8-21c7. The only V8-21b items left are human-blocked: Narrator/NVDA speech, DPI 150/200 % and subjective visual taste.
+**Next card:** V8-21c8. The only V8-21b items left are human-blocked: Narrator/NVDA speech, DPI 150/200 % and subjective visual taste.
