@@ -9,6 +9,14 @@ public interface ITrayNotificationService
     bool Notify(NotificationKind kind, string title, string message);
 }
 
+/// <summary>V8-21c9c: the background sampler behind the low-battery and high-memory alerts.</summary>
+public interface IResourceAlertMonitor
+{
+    void Start();
+
+    void Stop();
+}
+
 /// <summary>V8-21c1: in-app notification history shown by the title-bar centre.</summary>
 public interface INotificationCenterService
 {

@@ -241,6 +241,9 @@ public partial class App : Application
         collection.AddSingleton<NotificationCenterViewModel>();
         collection.AddSingleton<UndoToastViewModel>();
 
+        // V8-21c9c: low-battery and high-memory tray alerts; the tray applies the switch and quiet mode.
+        collection.AddSingleton<IResourceAlertMonitor, PCManager.Services.Notifications.ResourceAlertMonitor>();
+
         // §7.6: one feature window per key, opened from the palette, the tray or a page's Pop-out.
         collection.AddSingleton<IFeatureWindowService>(sp => new FeatureWindowService(
             sp.GetRequiredService<ISettingsService>(),
@@ -1338,6 +1341,9 @@ public partial class App : Application
 
         // V8-21c9: release the system-wide chord so the next launch can register it again.
         _services?.GetService<IGlobalHotkeyService>()?.Detach();
+
+        // V8-21c9c: stop the resource sampler with the shell.
+        _services?.GetService<IResourceAlertMonitor>()?.Stop();
 
         if (_tray is not null)
         {

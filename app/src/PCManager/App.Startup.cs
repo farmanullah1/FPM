@@ -93,6 +93,9 @@ public partial class App
 
             // V8-21c9: Ctrl+Alt+Shift+H opens Health check even while FPM sits in the tray.
             AttachGlobalHotkey(window);
+
+            // V8-21c9c: sample memory and battery once a minute for the resource alerts.
+            _services?.GetService<IResourceAlertMonitor>()?.Start();
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 
             if (processStartedUtc is { } started)

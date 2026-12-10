@@ -8,6 +8,9 @@ public enum NotificationKind
     Boost = 0,
     HealthCheck = 1,
     Cleanup = 2,
+
+    /// <summary>V8-21c9c: low battery and high memory alerts raised by the monitor.</summary>
+    ResourceAlerts = 3,
 }
 
 /// <summary>A user-facing notification type; every row maps to a real producer.</summary>
@@ -25,11 +28,14 @@ public sealed class NotificationTypeSettings
 
     public bool CleanupEnabled { get; set; } = true;
 
+    public bool ResourceAlertsEnabled { get; set; } = true;
+
     public bool IsEnabled(NotificationKind kind) => kind switch
     {
         NotificationKind.Boost => BoostEnabled,
         NotificationKind.HealthCheck => HealthCheckEnabled,
         NotificationKind.Cleanup => CleanupEnabled,
+        NotificationKind.ResourceAlerts => ResourceAlertsEnabled,
         _ => false,
     };
 
@@ -46,6 +52,9 @@ public sealed class NotificationTypeSettings
             case NotificationKind.Cleanup:
                 CleanupEnabled = enabled;
                 break;
+            case NotificationKind.ResourceAlerts:
+                ResourceAlertsEnabled = enabled;
+                break;
         }
     }
 
@@ -54,6 +63,7 @@ public sealed class NotificationTypeSettings
         BoostEnabled = true;
         HealthCheckEnabled = true;
         CleanupEnabled = true;
+        ResourceAlertsEnabled = true;
     }
 
     public NotificationTypeSettings Copy() => new()
@@ -61,6 +71,7 @@ public sealed class NotificationTypeSettings
         BoostEnabled = BoostEnabled,
         HealthCheckEnabled = HealthCheckEnabled,
         CleanupEnabled = CleanupEnabled,
+        ResourceAlertsEnabled = ResourceAlertsEnabled,
     };
 }
 
@@ -80,6 +91,10 @@ public static class NotificationCatalog
             NotificationKind.Cleanup,
             "Cleanup results",
             "A tray alert after a confirmed Deep cleanup finishes, with the measured result."),
+        new NotificationTypeDefinition(
+            NotificationKind.ResourceAlerts,
+            "Resource alerts",
+            "A tray alert when the battery drops to 20% while unplugged, or memory reaches 90%. At most one of each every 30 minutes."),
     };
 
     public static NotificationTypeDefinition Get(NotificationKind kind) =>

@@ -1808,3 +1808,15 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Tests | `BatteryReportToolTests` **2 / 2 pass** (System-category entry; no-battery desktop says so and opens nothing); full suite **821 / 823** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
 | Runtime | `powercfg /batteryreport /output …` on this PC exits **0** and writes a 58 KB HTML report (file deleted afterwards; no device data kept) | observed |
 | Not checked | Launching the card from the live Toolbox window, and the report opening in the default browser from inside FPM; no screenshot of the new card | not claimed |
+
+## 2026-12-10 — V8-21c9c Resource alerts (§3.2 F11)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Alert rules | `Core/Models/ResourceAlertModels.cs` — low battery at **≤ 20 %** while unplugged, memory at **≥ 90 %**, one of each per **30 min** cooldown, `None` for unknown readings | unit-tested |
+| Monitor | `Services/Notifications/ResourceAlertMonitor.cs` — 60 s timer (first sample after 20 s), reads `ISensorService.Battery` and `IMemoryDiagnosticsService` (a failed memory read is a quiet sample), posts to the UI context, logs whether the tray showed or held the alert; started with the shell and stopped on exit in `App.Startup.cs`/`App.xaml.cs` | builds 0/0 |
+| Notification type | `NotificationKind.ResourceAlerts` + `ResourceAlertsEnabled` (on by default, switch/reset/copy), catalog row **Resource alerts** in Settings → Notifications with the exact thresholds in its description; the tray's existing `NotificationPolicy` supplies the type switch and quiet mode | unit-tested |
+| Build/gates | Debug & Release build **0 warnings / 0 errors**; `lint-xaml.ps1 -Strict` **0 / 0** | pass |
+| Tests | `ResourceAlertTests` **9 / 9 pass**; full suite **830 / 832** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
+| Runtime | `--dev --no-splash`: log `Resource alerts monitor started (60 s cadence)`; no alert raised in 30 s because battery is above 20 % and memory below 90 % | observed |
+| Not checked | A real balloon for either threshold (would need a drained battery or 90 % memory), the Settings row toggled in a live window, and quiet mode holding an alert at runtime | not claimed |
