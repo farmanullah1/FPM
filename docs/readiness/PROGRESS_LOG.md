@@ -1830,3 +1830,15 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Notices refresh | `THIRD_PARTY_NOTICES.md` NuGet table rebuilt from `dotnet list package --include-transitive` (declared + transitive, 23 rows) and the stale 2026-11-27 versions replaced; the scan result is recorded next to the table | updated |
 | Still open | SBOM generator (AR-42), gitleaks history scan (AR-27), helper replay against a live elevated pipe (AR-43), VM matrix and installer matrix (owner), helper pipe security tests | not claimed |
 | Gates | no product code changed; Debug/Release build and the full suite remain green from V8-21c9c (**830 / 832**) and strict XAML lint **0 / 0** | pass |
+
+## 2026-12-10 — V8-22 README v2 and About text
+
+| Step | Evidence | Result |
+|---|---|---|
+| Stale README statements | `README.md` — project structure said `installer/` (the script is `installer.iss` at the root since V8-02); the install section still called the installer "work in progress" and "being verified"; portable mode was described as undocumented behaviour | all three rewritten to match the shipped code and AR-30 (silent install, upgrade and uninstall verified) |
+| Links | every relative target in `README.md` checked on disk: `CONTRIBUTING.md`, `THIRD_PARTY_NOTICES.md`, `LICENSE`, all eight `docs/images/*` captures, the test project and `tools/build-release.ps1` | **0 missing** |
+| Repo URL | `github.com/farmanullah1/FPM` in README badges/clone line, `SettingsViewModel.About.cs` (repo, licence, notices, releases, issues) and `FeedbackCatalog.Repository` | consistent everywhere |
+| About text | `SettingsViewModel.About.cs` — real assembly version, commit, runtime, licence, portable/debug/release channel, data routes | accurate, unchanged |
+| Images | README screenshots are the real captures already in `docs/images/` (Home, Storage, both Debloat tabs, Memory, toolbar, Home Dark); no mockups added | no mocked image |
+| Description/topics | R6 command already prepared on 2026-11-28 and deliberately not applied (external metadata change needs the owner) | deferred, as before |
+| Not checked | README rendered on GitHub (no push); screenshots for the v8.2-only windows (Health check, Deep cleanup) are still the artifact captures, not README images | not claimed |

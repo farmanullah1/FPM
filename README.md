@@ -49,7 +49,7 @@ install, so they are not shown here as real screenshots.
 
 ## Download and install
 
-The installer is R3 work in progress. Release artifacts, when produced:
+Release artifacts, when produced:
 
 - `FPM-Setup-x.y.z.exe` — x64 Inno Setup installer
 - `FPM-portable-x.y.z.zip` — portable build containing `portable.flag`
@@ -60,8 +60,10 @@ FPM-Setup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 FPM-Setup-x.y.z.exe /VERYSILENT /TASKS="desktopicon"
 ```
 
-The installer and uninstall behavior are still being verified. Unsigned local builds may trigger
-SmartScreen. Do not install or run unverified artifacts from a third party.
+The per-user installer has been verified end to end on a clean profile (silent install, upgrade over
+an older build and silent uninstall keep the Run value, settings and shortcuts as documented).
+Artifacts are unsigned unless the owner supplies a certificate, so SmartScreen shows
+**More info → Run anyway**. Do not install or run unverified artifacts from a third party.
 
 ## Safety model
 
@@ -104,7 +106,7 @@ app/src/Helper/     requireAdministrator typed helper
 app/tests/          xUnit safety and behavior tests
 tools/              lint, contrast, icon generation and UI probes
 docs/readiness/     card plan and verified progress
-installer/          Inno Setup script
+installer.iss       Inno Setup script (repo root; built by build-installer.ps1)
 ```
 
 ## Privacy
@@ -130,8 +132,9 @@ license is accepted and the archive and `adb.exe` pass checksum/signature checks
 - **ADB missing:** set an adb path or accept the pinned Google platform-tools download.
 - **No sensor value:** FPM reports `Unavailable` with a reason; no live reading is invented.
 - **UAC prompt:** decline or close it to leave the operation unchanged.
-- **Portable mode:** release packaging includes `portable.flag`; user data and settings still
-  follow the app's documented per-user data folder unless the implementation says otherwise.
+- **Portable mode:** a `portable.flag` beside `FPM.exe` (or `--portable`) puts every write under
+  `.\Data` and leaves the registry and `%LOCALAPPDATA%\FPM` untouched. If that folder is not
+  writable, FPM states why and stays on its per-user data folder instead of switching silently.
 
 ## Contributing
 
