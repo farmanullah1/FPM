@@ -57,6 +57,9 @@ public static class FeatureSurfaces
 
     public const string AppUpdates = "app-updates";
 
+    /// <summary>HM-01: every local tip in one window.</summary>
+    public const string Tips = "tips";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -84,6 +87,13 @@ public static class FeatureSurfaces
             "Health score",
             "Every deduction, and what fixes it",
             "HealthCheck",
+            FeaturePreset.Portrait),
+        // HM-01: the tip card's "more tips" link lands here; FPM's own copy, no external page.
+        new FeatureSurface(
+            Tips,
+            "Tips",
+            "Twelve things worth knowing about this PC",
+            "Tips",
             FeaturePreset.Portrait),
         new FeatureSurface(
             GrowthWatch,

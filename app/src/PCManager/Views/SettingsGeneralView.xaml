@@ -90,6 +90,34 @@
             </Grid>
         </Border>
 
+        <!-- HM-01: the tip card's close button clears this; the toggle brings it back. -->
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:Icon3D Key="Tips" Size="24" Margin="{StaticResource Thickness.1}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Path=[Ui_f53a07ff67], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                   FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                               Text="{Binding Path=[Ui_7ba707c406], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                </StackPanel>
+                <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}"
+                          VerticalAlignment="Center"
+                          AutomationProperties.Name="{loc:Name Ui_f53a07ff67}"
+                          Content="{Binding Path=[Ui_f53a07ff67], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                          IsChecked="{Binding ShowHomeTips, Mode=TwoWay}" />
+            </Grid>
+        </Border>
+
         <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
             <Grid>
                 <Grid.ColumnDefinitions>

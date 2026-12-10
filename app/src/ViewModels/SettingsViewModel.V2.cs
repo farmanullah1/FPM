@@ -114,6 +114,24 @@ public sealed partial class SettingsViewModel
         }
     }
 
+    /// <summary>HM-01: the tip card on Home; its close button clears this, this switch restores it.</summary>
+    public bool ShowHomeTips
+    {
+        get => _settings.Current.ShowHomeTips;
+        set
+        {
+            if (_settings.Current.ShowHomeTips == value)
+            {
+                return;
+            }
+
+            _settings.Current.ShowHomeTips = value;
+            _settings.Save();
+            OnPropertyChanged();
+            StatusMessage = value ? "Tips are shown on Home." : "Tips are hidden on Home.";
+        }
+    }
+
     /// <summary>M9: the one toolbar switch, shared with the AI Tools editor.</summary>
     public bool ShowFloatingToolbar
     {

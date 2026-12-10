@@ -1,0 +1,29 @@
+<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.TipsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls">
+
+    <!-- HM-01: twelve local tips, read from Core.HomeTips; the feature window prints the header. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  AutomationProperties.Name="{loc:Name Ui_tips_scroll}">
+        <ItemsControl ItemsSource="{Binding}" Margin="{StaticResource Thickness.2}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.Bottom.2}"
+                            AutomationProperties.Name="{Binding Title}">
+                        <StackPanel Margin="{StaticResource Thickness.2}">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:Icon3D Key="Tips" Size="21" Tint="Gold"
+                                                 VerticalAlignment="Center" Margin="{StaticResource Thickness.Right.1}" />
+                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding Body}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>

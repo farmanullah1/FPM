@@ -220,6 +220,12 @@ public sealed class FeatureWindowService : IFeatureWindowService
             return troubleshoot;
         }
 
+        // HM-01: the tip window is a plain list over the static catalog, so it needs no view model.
+        if (string.Equals(key, FeatureSurfaces.Tips, StringComparison.Ordinal))
+        {
+            return new TipsView { DataContext = Core.Models.HomeTips.All };
+        }
+
         // The window hosts the same view and view-model instance the page shows (§7.6).
         if (string.Equals(key, FeatureSurfaces.HealthScore, StringComparison.Ordinal))
         {

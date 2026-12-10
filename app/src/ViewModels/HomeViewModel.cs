@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -19,24 +19,8 @@ namespace PCManager.ViewModels;
 /// </summary>
 public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 {
-    private const string TipsUrl =
-        "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec";
-
-    private static readonly HomeTip[] Tips =
-    {
-        new(
-            "Switch between open Windows",
-            "Press Win + Tab to switch open windows or virtual desktops.",
-            "Discover more tips ›"),
-        new(
-            "Scan once, clean once",
-            "One-Click Cleanup reviews every supported category before anything is removed.",
-            "Open Cleanup Center ›"),
-        new(
-            "Trim what starts with Windows",
-            "Review startup apps and turn off what you do not need.",
-            "Open startup apps ›")
-    };
+    // HM-01: the twelve tips live in Core so they can be tested and shown in the Tips window.
+    private static IReadOnlyList<HomeTip> Tips => Core.Models.HomeTips.All;
 
     private readonly IPcBoostService _boost;
     private bool _boostRunning;
@@ -83,6 +67,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         HealthScore = healthScore;
         _logger = logger;
 
+        // HM-01: the close button persists, and Settings can bring the card back.
+        _isTipVisible = settings.Current.ShowHomeTips;
+
         // The command itself must not disable the button during the 2 s result window; the
         // in-flight phase and the guard below own re-entry instead.
         BoostCommand = new AsyncRelayCommand(
@@ -121,7 +108,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         OpenTipLinkCommand = new RelayCommand(OpenTipLink);
         PreviousTipCommand = new RelayCommand(() => MoveTip(-1));
         NextTipCommand = new RelayCommand(() => MoveTip(1));
-        DismissTipCommand = new RelayCommand(() => IsTipVisible = false);
+        DismissTipCommand = new RelayCommand(DismissTip);
         OpenMemoryCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Memory));
         OpenStorageCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
 
@@ -347,37 +334,63 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         }
     }
 
+    /// <summary>
+    /// HM-01: a tip's link stays inside FPM — the Tips window or the surface the tip is about.
+    /// Nothing here opens an external page.
+    /// </summary>
     private void OpenTipLink()
     {
-        if (_tipIndex == 1)
-        {
-            CleanEverythingCommand.Execute(null);
-            StatusMessage = "Opened Deep cleanup.";
-            return;
-        }
+        HomeTip tip = Tips[_tipIndex];
 
-        if (_tipIndex == 2)
+        switch (tip.Action)
         {
-            OpenStartupCommand.Execute(null);
-            StatusMessage = "Opened startup apps.";
-            return;
+            case HomeTipAction.CleanupCenter:
+                CleanEverythingCommand.Execute(null);
+                StatusMessage = "Opened Deep cleanup.";
+                return;
+            case HomeTipAction.Startup:
+                OpenStartupCommand.Execute(null);
+                StatusMessage = "Opened startup apps.";
+                return;
+            case HomeTipAction.HealthCheck:
+                OpenHealthCheckCommand.Execute(null);
+                StatusMessage = "Opened Health check.";
+                return;
+            case HomeTipAction.Storage:
+                OpenStorageCommand.Execute(null);
+                StatusMessage = "Opened Storage.";
+                return;
+            case HomeTipAction.Files:
+                _navigation.Navigate(PageKeys.Files);
+                StatusMessage = "Opened Files.";
+                return;
+            case HomeTipAction.Toolbar:
+                _navigation.Navigate(PageKeys.Settings);
+                StatusMessage = "Opened Settings for the desktop toolbar.";
+                return;
+            case HomeTipAction.Shortcuts:
+                _navigation.Navigate(PageKeys.Settings);
+                StatusMessage = "Opened Settings → Help for the shortcut map.";
+                return;
+            default:
+                Core.Windows.FeatureWindows.Show(Core.Windows.FeatureSurfaces.Tips);
+                StatusMessage = "Opened the tips window.";
+                return;
         }
+    }
 
-        try
-        {
-            _launcher.OpenUri(TipsUrl);
-            StatusMessage = "Opened the Windows keyboard-shortcut tips.";
-        }
-        catch (Exception ex)
-        {
-            StatusMessage = $"Could not open the tips page: {ex.Message}";
-            _logger.Error("Could not open the tips page.", ex);
-        }
+    /// <summary>HM-01: closing the card persists, and Settings → General can bring it back.</summary>
+    private void DismissTip()
+    {
+        IsTipVisible = false;
+        _settings.Current.ShowHomeTips = false;
+        _settings.Save();
+        StatusMessage = "Tips hidden. Settings → General shows them again.";
     }
 
     private void MoveTip(int delta)
     {
-        _tipIndex = (_tipIndex + delta + Tips.Length) % Tips.Length;
+        _tipIndex = (_tipIndex + delta + Tips.Count) % Tips.Count;
         OnPropertyChanged(nameof(TipTitle));
         OnPropertyChanged(nameof(TipBody));
         OnPropertyChanged(nameof(TipLinkText));
@@ -621,5 +634,4 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         _boostCoordinator.Changed -= OnBoostChanged;
     }
 
-    private sealed record HomeTip(string Title, string Body, string LinkText);
 }

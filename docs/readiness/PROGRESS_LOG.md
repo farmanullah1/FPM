@@ -1996,3 +1996,21 @@ the plan's plain build command, and found three more deviations.
 | Cleanup | `FPM.exe --exit` then `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | exit **0**, then uninstall **0**; folder, uninstall key and processes all gone |
 | Wizard art | two capture attempts targeted `MainWindowHandle` of the setup process; both returned 0 and the fallback grabbed an unrelated window (a browser whose title contained "FPM") | **not visually verified** — ISCC's "Successful compile" only proves the BMP paths and format are valid, not how the page looks |
 | Not claimed | anything about the wizard page's appearance, or a click-through of the wizard steps | not claimed |
+
+## 2026-12-10 — HM-01 tips catalog, Tips window, persisted dismiss, Settings toggle
+
+The §8 audit found HM-01 only partly true: Home had **3** hard-coded tips (not 12), the first tip's link
+opened a **support.microsoft.com** page, dismiss was session-only, and there was no Tips window or
+Settings switch.
+
+| Step | Evidence | Result |
+|---|---|---|
+| Catalog | new `Core/Models/HomeTips.cs`: `HomeTip(Title, Body, LinkText, Action)` and **12** entries in FPM's own voice; `HomeTipAction` maps each link to an FPM surface (Tips window, Deep cleanup, Startup, Health check, Storage, Files, Settings for the toolbar, Settings → Help for shortcuts) | 12 tips, no external URL |
+| Home | `HomeViewModel` now reads `HomeTips.All`, cycles all 12, and its link dispatches on `Action`; the old `support.microsoft.com` constant and the nested 3-tip record are gone | no Microsoft page is opened |
+| Dismiss | the card's close button writes `ShowHomeTips = false` through `ISettingsService.Save()`, and the constructor honours the saved value | persists across restarts |
+| Tips window | `FeatureSurfaces.Tips` (`FPM - Tips`, portrait 560×760, icon `Tips`) + `Views/TipsView.xaml` listing the catalog; routed from the tray's window catalog and a new palette entry **Open Tips window** | registered |
+| Settings | Settings → General gains a **Show tips on Home** toggle with a caption; two new neutral keys (`Ui_f53a07ff67`, `Ui_7ba707c406`) plus `Ui_tips_scroll` for the list's automation name | reset-compatible with the General section |
+| Tests | new `HomeTipsTests`: **6 / 6** pass (12 entries, every field filled, unique titles, no `http`/`microsoft.com` text, actions covered, `ShowHomeTips` defaults true); full suite **838 / 838** | pass |
+| Gates | build **0 / 0**, strict XAML lint **0 / 0**, i18n **79 files / 1,049 keys / 0 literals** | pass |
+| Runtime | `--dev --no-splash --tray-smoke`: every page and window route logged OK, including **`Tray smoke: window 'Tips' open=True.`** and `route audit complete`; the dev instance then exited on `--exit` | Tips window constructs and opens |
+| Not checked | The Tips window and the new Settings toggle were not captured in Light/Dark or at 360/460/640, and the toggle was not clicked in a live window (the persisted flag is covered by the unit test and the constructor path) | not claimed |

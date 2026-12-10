@@ -88,6 +88,9 @@ public sealed class AppSettings
     /// <summary>Whether the main window was maximized when last closed.</summary>
     public bool MainWindowMaximized { get; set; }
 
+    /// <summary>HM-01: show the tip card on Home; the card's close button clears this.</summary>
+    public bool ShowHomeTips { get; set; } = true;
+
     /// <summary>SH-07: reopen the page that was open when the app last closed.</summary>
     public bool RememberLastPage { get; set; } = true;
 

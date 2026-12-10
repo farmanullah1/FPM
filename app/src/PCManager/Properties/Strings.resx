@@ -1060,4 +1060,7 @@
   <data name="Ui_2f9c6b8e14" xml:space="preserve"><value>Use Ctrl+Alt+Shift+H</value></data>
   <data name="ToastStart" xml:space="preserve"><value>{0} will start with Windows.</value></data>
   <data name="ToastNoStart" xml:space="preserve"><value>{0} will not start with Windows.</value></data>
+  <data name="Ui_f53a07ff67" xml:space="preserve"><value>Show tips on Home</value></data>
+  <data name="Ui_tips_scroll" xml:space="preserve"><value>Scrollable list of tips</value></data>
+  <data name="Ui_7ba707c406" xml:space="preserve"><value>A rotating tip on Home. Closing the card turns this off; Settings can bring it back.</value></data>
 </root>
