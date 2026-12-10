@@ -1907,3 +1907,15 @@ features. Every named item is already present; nothing was built.
 | Installer | `build-installer.ps1 -Portable` | **exit 0**, ISCC "Successful compile (56.922 sec)", step 6 now reads *SBOM and checksums*: `FPM-Setup-1.0.0.exe` 52,152,198 B, `FPM-portable-1.0.0.zip` 72,750,752 B, `sbom.cdx.json` **24 components**, `SHA256SUMS.txt` covering zip + setup + SBOM (`83afd283…`, `7bc5f5f0…`, `b3544c38…`). AR-46 |
 | Notices | SBOM vs `THIRD_PARTY_NOTICES.md` compared by script: the only differences were `System.Drawing.Common` (noticed 11.0.0 → actual 8.0.7) and the restored transitive `Microsoft.Win32.SystemEvents` 8.0.0, which the table was missing | both corrected; the two lists now match 24 / 24 |
 | Not run | The 3.23.3.0 → 1.0.0 upgrade, `/ALLUSERS`, coexistence with Microsoft PC Manager, signing, and a download-and-install from the Release page (all owner-gated; V8-23). No live launch of the freshly built 1.0.0 setup | not claimed |
+
+## 2026-12-10 — 1.0.0 per-user install round-trip (AR-47)
+
+| Step | Command / observation | Result |
+|---|---|---|
+| Preconditions | `%LOCALAPPDATA%\Programs\FPM` absent and no HKCU `{8A4F2C1E-74B2-4E8F-96E8-9F2B0F1C3A5D}_is1` key; the other `_is1` keys belong to VS Code, Audio Guardian, Antigravity IDE and Inno Setup | nothing to disturb |
+| Install | `FPM-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /LOG=%TEMP%\fpm-setup-v823.log`, waited on the process | **exit 0** |
+| Installed state | `FPM.exe` in `%LOCALAPPDATA%\Programs\FPM`; HKCU uninstall key read back | `FPM` / `1.0.0` / `FPM.exe` |
+| Launch | started `FPM.exe --no-splash`, waited 12 s | 1 process, window title **FPM**, still running |
+| Exit path | second launch with `--exit` (single-instance pipe) | exit **0**, 0 `FPM` processes afterwards |
+| Uninstall | `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, waited 5 s | **exit 0**, install folder **gone**, uninstall key **gone**, no `FPM*` Start-menu shortcut left |
+| Not run | `/ALLUSERS` (AR-36, needs elevation), the 3.23.3.0 → 1.0.0 upgrade (AR-37, old setup not present), coexistence (AR-38), signing (AR-35), download-and-install from the Release page | open, owner-gated |
