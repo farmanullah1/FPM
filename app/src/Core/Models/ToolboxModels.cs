@@ -191,6 +191,9 @@ public sealed class AppSettings
     /// <summary>V8-21c3: UI spacing density (Standard or Compact).</summary>
     public UiDensity Density { get; set; } = UiDensity.Standard;
 
+    /// <summary>V8-21c9: register Ctrl+Alt+Shift+H system-wide to open Health check (on by default).</summary>
+    public bool GlobalHotkeyEnabled { get; set; } = true;
+
     /// <summary>§7.1 result state: when the last finished or cancelled check ended, for the Home card.</summary>
     public DateTime? LastHealthCheckUtc { get; set; }
 

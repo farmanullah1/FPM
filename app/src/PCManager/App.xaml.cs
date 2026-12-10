@@ -257,6 +257,10 @@ public partial class App : Application
             () => sp.GetRequiredService<AppUpdatesViewModel>(),
             () => sp.GetRequiredService<TroubleshootViewModel>()));
 
+        // V8-21c9: One system-wide shortcut (Ctrl+Alt+Shift+H) owned by the shell window.
+        collection.AddSingleton<IGlobalHotkeyService>(sp => new GlobalHotkeyService(
+            sp.GetRequiredService<IAppLogger>()));
+
         // One Boost run shared by Home and the floating toolbar (U7/W5).
         collection.AddSingleton<PCManager.Services.Boost.BoostCoordinator>();
 
@@ -1331,6 +1335,9 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _services?.GetService<IAppLogger>()?.Info($"{AppInfo.ProductName} exiting.");
+
+        // V8-21c9: release the system-wide chord so the next launch can register it again.
+        _services?.GetService<IGlobalHotkeyService>()?.Detach();
 
         if (_tray is not null)
         {

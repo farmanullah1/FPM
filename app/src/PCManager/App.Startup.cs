@@ -90,6 +90,9 @@ public partial class App
             window.Closing += OnMainWindowClosing;
             window.Show();
             _shellShown = true;
+
+            // V8-21c9: Ctrl+Alt+Shift+H opens Health check even while FPM sits in the tray.
+            AttachGlobalHotkey(window);
             ShutdownMode = ShutdownMode.OnMainWindowClose;
 
             if (processStartedUtc is { } started)
@@ -326,6 +329,31 @@ public partial class App
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// V8-21c9: one shared service owns the chord; Settings toggles it live through the same instance.
+    /// </summary>
+    private void AttachGlobalHotkey(Window window)
+    {
+        if (_services?.GetService<IGlobalHotkeyService>() is not { } hotkeys)
+        {
+            return;
+        }
+
+        hotkeys.Invoked += OnGlobalHotkeyInvoked;
+        hotkeys.SetEnabled(_services.GetRequiredService<ISettingsService>().Current.GlobalHotkeyEnabled);
+        hotkeys.Attach(new System.Windows.Interop.WindowInteropHelper(window).Handle);
+    }
+
+    private void OnGlobalHotkeyInvoked(object? sender, EventArgs e)
+    {
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            _services?.GetService<IAppLogger>()?.Info(
+                $"Global hotkey {PCManager.Core.Input.GlobalHotkeys.HealthCheck.Display} opened Health check.");
+            PCManager.Core.Windows.FeatureWindows.Show(PCManager.Core.Windows.FeatureSurfaces.HealthCheck);
+        }));
     }
 
     private void MigrateLegacyData(IAppLogger logger)

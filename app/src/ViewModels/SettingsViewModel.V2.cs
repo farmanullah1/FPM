@@ -231,6 +231,7 @@ public sealed partial class SettingsViewModel
                 ShowFloatingToolbar = false;
                 ToolbarFollowDesktops = true;
                 MainWindowFollowDesktops = false;
+                GlobalHotkeyEnabled = true;
                 break;
 
             case SettingsSections.Cleanup:

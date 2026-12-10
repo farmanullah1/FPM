@@ -1055,6 +1055,9 @@
   <data name="Ui_review_rows" xml:space="preserve"><value>Review rows</value></data>
   <data name="Ui_report_rows" xml:space="preserve"><value>Report rows</value></data>
   <data name="Ui_factors_list" xml:space="preserve"><value>Health factors</value></data>
+  <data name="Ui_5c0a7f31d2" xml:space="preserve"><value>Global shortcut</value></data>
+  <data name="Ui_8d1b4e6a03" xml:space="preserve"><value>Ctrl+Alt+Shift+H opens Health check from any app, even while FPM is sitting in the tray.</value></data>
+  <data name="Ui_2f9c6b8e14" xml:space="preserve"><value>Use Ctrl+Alt+Shift+H</value></data>
   <data name="ToastStart" xml:space="preserve"><value>{0} will start with Windows.</value></data>
   <data name="ToastNoStart" xml:space="preserve"><value>{0} will not start with Windows.</value></data>
 </root>

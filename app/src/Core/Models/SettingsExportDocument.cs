@@ -21,6 +21,7 @@ public sealed class SettingsExportDocument
     public bool ShowSplash { get; set; } = true;
     public bool CloseToTray { get; set; } = true;
     public bool ReduceMotion { get; set; }
+    public bool GlobalHotkeyEnabled { get; set; } = true;
     public bool ToolbarFollowDesktops { get; set; } = true;
     public bool MainWindowFollowDesktops { get; set; }
     public int QuarantineRetentionDays { get; set; } = 7;
@@ -52,6 +53,7 @@ public sealed class SettingsExportDocument
             ShowSplash = settings.ShowSplash,
             CloseToTray = settings.CloseToTray,
             ReduceMotion = settings.ReduceMotion,
+            GlobalHotkeyEnabled = settings.GlobalHotkeyEnabled,
             ToolbarFollowDesktops = settings.ToolbarFollowDesktops,
             MainWindowFollowDesktops = settings.MainWindowFollowDesktops,
             QuarantineRetentionDays = settings.QuarantineRetentionDays,
@@ -152,6 +154,7 @@ public sealed class SettingsExportDocument
         settings.ShowSplash = ShowSplash;
         settings.CloseToTray = CloseToTray;
         settings.ReduceMotion = ReduceMotion;
+        settings.GlobalHotkeyEnabled = GlobalHotkeyEnabled;
         settings.ToolbarFollowDesktops = ToolbarFollowDesktops;
         settings.MainWindowFollowDesktops = MainWindowFollowDesktops;
         settings.QuarantineRetentionDays = QuarantineRetentionDays;

@@ -1784,3 +1784,16 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Tests | Full suite **811 / 813 passed** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
 | Runtime | First attempt used `{StaticResource Space.1}` as a `RowDefinition.Height`; the app died on prewarm with `XamlParseException: '4' is not a valid value for property 'Height'` (WPF does not convert a `Double` token to `GridLength`). Replaced with thickness tokens, rebuilt, relaunched `--dev`: `FPM-dev` log has **0** XAML/parse errors, Home prewarmed, page selected and captured at 575×850 (`artifacts/v8-21c8/home-after-tokens-light.png`); the 2×2 quick-action grid keeps its 4 px gaps and every card/chip renders | observed |
 | Not checked | Dark theme and 360/460/640/1280 captures for this pass re-use the V8-21 matrix; only Light at the default window size was recaptured. Remaining V8-21c carried items (catalog/identity, scheduler/portable/focus, debloat/Android upgrades, toolbar extras) are still open | not claimed |
+
+## 2026-12-10 — V8-21c9a Global hotkey (§3.2 F11)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Chord model | `Core/Input/GlobalHotkey.cs` (`HotkeyChord` with Windows modifier order, honest `0xNN` key names, `GlobalHotkeys.HealthCheck` = Ctrl+Alt+Shift+H) | unit-tested |
+| Registration | `Services/Abstractions/IGlobalHotkeyService.cs` (`HotkeyStatus`, `IGlobalHotkeyService`, `IHotkeyRegistration` seam), `Services/Windows/GlobalHotkeyService.cs` (`RegisterHotKey` on the shell HWND with `MOD_NOREPEAT`, one HOTKEY id, `WM_HOTKEY` hook, honest Unavailable when another app holds the chord) | builds 0/0 |
+| Shell wiring | `App.xaml.cs` (singleton registration), `App.Startup.cs` (`AttachGlobalHotkey` after the shell is shown, `Invoked` → `FeatureWindows.Show(HealthCheck)` on the dispatcher, `Detach` on exit) | builds 0/0 |
+| Settings | `AppSettings.GlobalHotkeyEnabled` (on by default) + `SettingsExportDocument` round-trip + section reset, `ViewModels/SettingsViewModel.Hotkey.cs` (live `SetEnabled`, honest `HotkeyStatusText`), `Views/SettingsToolbarView.xaml` card (Global shortcut / Use Ctrl+Alt+Shift+H / status line) | 0 i18n literals, strict XAML lint pass |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-xaml.ps1 -Strict` **0 literals / 0 files**; `lint-i18n.ps1` **78 files / 1,046 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --check` **113/213** | pass |
+| Tests | `GlobalHotkeyTests` **8 / 8 pass** (chord spelling, modifier order, honest key code, off-until-enabled, single registration, taken chord reported, toggle releases, detach drops the window); full suite **819 / 821** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
+| Runtime | `--dev --no-splash` instance logged `Global hotkey Ctrl+Alt+Shift+H registered for the Health check window`; an injected Ctrl+Alt+Shift+H (keybd_event) logged `Global hotkey Ctrl+Alt+Shift+H opened Health check` and the `FPM - Health check` window became visible | observed |
+| Not checked | Turning the toggle off/on in the live Settings window, a real chord conflict with another app (only unit-tested via the seam), toolbar-only mode (no shell window, so nothing is registered), screenshot of the new Settings card | not claimed |

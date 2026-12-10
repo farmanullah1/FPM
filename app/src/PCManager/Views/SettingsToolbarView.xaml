@@ -47,5 +47,24 @@
                            Text="{Binding Path=[Ui_1da232b7f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
             </StackPanel>
         </Border>
+
+        <!-- V8-21c9: the one system-wide shortcut; the status line never claims a taken chord works. -->
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.5}">
+            <StackPanel>
+                <TextBlock Text="{Binding Path=[Ui_5c0a7f31d2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                           FontSize="17" FontWeight="SemiBold"
+                           AutomationProperties.Name="{loc:Name Ui_5c0a7f31d2}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Ui_8d1b4e6a03], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}"
+                          Content="{Binding Path=[Ui_2f9c6b8e14], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="{loc:Name Ui_2f9c6b8e14}"
+                          IsChecked="{Binding GlobalHotkeyEnabled, Mode=TwoWay}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Margin="{StaticResource Thickness.Top.1}"
+                           Text="{Binding HotkeyStatusText}" />
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>

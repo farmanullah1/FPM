@@ -51,7 +51,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         IFloatingToolbarHost? toolbarHost = null,
         INavigationService? navigation = null,
         ITourLauncher? tourLauncher = null,
-        ILanguageSwitchService? languageSwitch = null)
+        ILanguageSwitchService? languageSwitch = null,
+        IGlobalHotkeyService? hotkeys = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -68,6 +69,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
+        _hotkeys = hotkeys;
         _tourLauncher = tourLauncher;
         _languageSwitch = languageSwitch;
 
