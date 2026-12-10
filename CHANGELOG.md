@@ -5,6 +5,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Docs
+- **Carried sweep audit (V8-21c9d, 2026-12-10)**: the last "still valid" v8_02 rows were checked against the code instead of being re-implemented, and each is already in place — the six-project assembly split; the AUMID identity in `AppInfo`, the installer shortcuts and two tests; every §6.3 surface routed (16 pages / 11 feature windows); the debloat journal, presets and run timeline; and the Android layer (ADB parsing, UAD list loading, backup models, denylist). No product code changed. Still open, unchanged: a live debloat apply, Android device actions, and CPU temperature pending D-043.
+
 ### Security
 - **Software bill of materials (V8-21d, 2026-12-10)**: `tools/generate-sbom.ps1` writes a CycloneDX 1.5 SBOM for the whole solution by reading the restored `obj/project.assets.json` of all six projects, so it lists the packages MSBuild actually resolved — declared and transitive — with each package's `pkg:nuget` purl and SHA-512 content hash. The generator is first-party and pinned: no tool is downloaded, which is what kept AR-42 open. Output is reproducible (sorted components, serial number derived from the component list, no timestamp), the CI build job regenerates and uploads it, and the README lists it among the release artifacts. This run: **23 components** from 6 restored projects, byte-identical on a second run.
 

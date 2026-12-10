@@ -1856,3 +1856,21 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Docs | `README.md` release-artifact list now names `sbom.cdx.json` and its regeneration command; `ACCEPTANCE_RUNS.md` AR-42 → PASS | updated |
 | Not checked | the CI upload step (needs a push), a CycloneDX schema-validator run (no network tool was fetched), and publishing the file on a Release page (V8-23, owner) | not claimed |
 | Gates | no product code changed; this card touches only `tools/`, CI and docs, so the V8-21c9c build/test/lint state stands (**830 / 832**, Debug+Release 0/0, strict XAML lint 0/0) | passes unchanged |
+
+## 2026-12-10 — V8-21c9d carried sweep remainder (audit, no code change)
+
+v8.2 §3.2 names the "still valid" v8_02 rows as *catalog gaps + identity + assembly split*, *F8
+remainder*, *F9 Windows-debloat upgrades (Appx journal, presets, timeline)*, *F10 Android upgrades*.
+The plan carries no further spec text for them, so this card checked the code rather than inventing
+features. Every named item is already present; nothing was built.
+
+| Named item | Where it exists today | Result |
+|---|---|---|
+| Assembly split (F7) | `app/PCManager.sln` — `PCManager.Core`, `.Services`, `.ViewModels`, `PCManager` (shell), `PCManager.Helper`, `PCManager.Tests` | present |
+| Identity flow (F7) | `Core/AppInfo.cs:31` AUMID `FPM.Desktop.8A4F2C1E` (dev: `FPM.Dev.Desktop.8A4F2C1E`), asserted by `FpmV6Tests` and `DevInstanceTests`, and written into `installer.iss` Start-menu and desktop shortcuts | present |
+| Catalog gaps (F7) | every surface in v8.2 §6.3 exists as a page or `FeatureWindow`; V8-20's `--tray-smoke` matched all 16 visible page routes and 11 window routes, and V8-21 captured 16 pages × 4 widths × 2 themes plus all 11 windows | present |
+| Windows-debloat upgrades (F9) | `Core/Debloat/DebloatJournal.cs` (`DebloatJournalEntry`, `DebloatJournalStore`), `DebloatPresets.cs` + `DebloatPresetFile.cs` + `DebloatCatalogValidator.cs`, `DebloatViewModel.Runs.cs` (run history/timeline) | present |
+| Android upgrades (F10) | `Core/Android/` (11 files: `AdbCommandLine`, `AdbParsers`, `AndroidBackupModels`, `PackageDenylist`, `PackageDependencyWarnings`, `UadListCatalogLoader` …) plus `AndroidPackageViewModel.Backup.cs` | present |
+| Jump List / toast actions / CLI report (F12) | `Core/Navigation/JumpListCatalog.cs`, `PCManager/Services/AppJumpList.cs`, `SingleInstanceChannel.cs` `SHOW:<surface>`, `Core/Models/NotificationModels.cs` balloon route, `Core/Cleanup/CleanupCliFormatter.cs` (`--report-json`, `--report-md`) | present (V8-21c4) |
+| Not checked | A live debloat apply and any real Android device action (no UAC run / no phone attached), and CPU temperature, which still waits on D-043 | not claimed |
+| Gates | no product code or XAML changed in this card (`git diff --stat` after the audit lists documentation only), so the V8-21c9c gate state stands: Debug/Release **0 / 0**, **830 / 832** tests, strict XAML lint **0 / 0** | unchanged |
