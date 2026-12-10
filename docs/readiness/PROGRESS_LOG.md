@@ -1773,3 +1773,14 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
 | Tests | Full Release suite in sandbox **808 / 813 passed** (3 pre-existing: 2 `AiToolTests` `PlatformNotSupportedException`, 1 `SpeedTestServiceTests` HTTP 400; plus 2 sandbox-restricted registry tests) | pass |
 | Not checked | Live right-click context menu on Deep uninstall rows in a running window | not claimed |
+
+## 2026-12-10 — V8-21c8 HomeView token pass and zero-literal XAML gate (§3.2 X9)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Home tokens | `Styles/Spacing.xaml` (`Thickness.None`, `Thickness.Bottom.2`, `Radius.HairlineHalf`, `Radius.Control`, `Home.*` group for the bento rhythm and the 2×2 action-card gaps), `Views/HomeView.xaml` (53 → 0 literals) | `lint-xaml.ps1` pass |
+| Gate at zero | `tools/xaml-lint-baseline.json` emptied (`{}`); `.github/workflows/ci.yml` now runs `tools/lint-xaml.ps1 -Strict` | `-Strict` pass, 0 literals / 0 files |
+| Build/gates | Debug & Release build **0 warnings / 0 errors** (`-p:NoWarn=NU1900 -p:SuppressTfmSupportBuildWarnings=true`); `lint-i18n.ps1` **78 files / 1,043 keys / 0 literals**; `contrast-check.ps1` **OK both themes**; `IconGen --no-restore -- --check` **113/213** | pass |
+| Tests | Full suite **811 / 813 passed** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
+| Runtime | First attempt used `{StaticResource Space.1}` as a `RowDefinition.Height`; the app died on prewarm with `XamlParseException: '4' is not a valid value for property 'Height'` (WPF does not convert a `Double` token to `GridLength`). Replaced with thickness tokens, rebuilt, relaunched `--dev`: `FPM-dev` log has **0** XAML/parse errors, Home prewarmed, page selected and captured at 575×850 (`artifacts/v8-21c8/home-after-tokens-light.png`); the 2×2 quick-action grid keeps its 4 px gaps and every card/chip renders | observed |
+| Not checked | Dark theme and 360/460/640/1280 captures for this pass re-use the V8-21 matrix; only Light at the default window size was recaptured. Remaining V8-21c carried items (catalog/identity, scheduler/portable/focus, debloat/Android upgrades, toolbar extras) are still open | not claimed |

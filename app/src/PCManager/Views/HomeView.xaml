@@ -12,7 +12,7 @@
         <!-- §8.4/§8.6 Bento shares the app-wide content cap; Stretch + MaxWidth centres the
              column on wider windows. -->
         <Grid x:Name="HomeLayout" MaxWidth="{StaticResource App.ContentMaxWidth}"
-              HorizontalAlignment="Stretch" Margin="10,9,10,10">
+              HorizontalAlignment="Stretch" Margin="{StaticResource Home.LayoutMargin}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="5*" />
                 <ColumnDefinition Width="10" />
@@ -29,7 +29,7 @@
 
             <!-- ============================ A: contextual tip ============================ -->
             <Border x:Name="TipCard" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                    Style="{StaticResource Card}" Padding="9,10" Margin="0,0,0,8"
+                    Style="{StaticResource Card}" Padding="{StaticResource Home.CardPaddingTight}" Margin="{StaticResource Thickness.Bottom.2}"
                     Visibility="{Binding IsTipVisible, Converter={StaticResource BoolToVisibility}}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -38,7 +38,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Width="36" Height="36" CornerRadius="8"
+                    <Border Width="36" Height="36" CornerRadius="{StaticResource Radius.Card}"
                             Background="{DynamicResource App.AccentSoft}"
                             VerticalAlignment="Center">
                         <Grid>
@@ -46,26 +46,26 @@
                                              HorizontalAlignment="Center" VerticalAlignment="Center"
                                              Animated="True" />
                             <Ellipse Width="6" Height="6" Fill="{DynamicResource App.AccentLabel}"
-                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0" />
+                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="{StaticResource Home.TipBadgeMargin}" />
                         </Grid>
                     </Border>
 
-                    <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="1" Margin="{StaticResource Home.TipBodyMargin}" VerticalAlignment="Center">
                         <TextBlock Text="{Binding TipTitle}" FontSize="12" FontWeight="Bold" />
                         <TextBlock Text="{Binding TipBody}"
                                    FontSize="10.5" Foreground="{DynamicResource App.Subtle}"
-                                   TextWrapping="Wrap" Margin="0,1,0,0" />
-                        <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                                   TextWrapping="Wrap" Margin="{StaticResource Home.TextGap}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Home.TextGap}">
                             <Button Style="{StaticResource PillButton}" Command="{Binding OpenTipLinkCommand}"
-                                    HorizontalAlignment="Left" Padding="0,2,0,0"
+                                    HorizontalAlignment="Left" Padding="{StaticResource Home.TipLinkPadding}"
                                     ToolTip="{Binding Path=[Ui_7f2d600570], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                                 <TextBlock Text="{Binding TipLinkText}"
                                            FontSize="10.5" FontWeight="SemiBold"
                                            Foreground="{DynamicResource App.Link}" />
                             </Button>
 
-                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
-                                <Ellipse Width="5" Height="5" Margin="0,0,3,0">
+                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.Start.2_5}" VerticalAlignment="Center">
+                                <Ellipse Width="5" Height="5" Margin="{StaticResource Home.TipDotMargin}">
                                     <Ellipse.Style>
                                         <Style TargetType="Ellipse">
                                             <Setter Property="Fill" Value="{DynamicResource App.Subtle}" />
@@ -77,7 +77,7 @@
                                         </Style>
                                     </Ellipse.Style>
                                 </Ellipse>
-                                <Ellipse Width="5" Height="5" Margin="0,0,3,0">
+                                <Ellipse Width="5" Height="5" Margin="{StaticResource Home.TipDotMargin}">
                                     <Ellipse.Style>
                                         <Style TargetType="Ellipse">
                                             <Setter Property="Fill" Value="{DynamicResource App.Subtle}" />
@@ -89,7 +89,7 @@
                                         </Style>
                                     </Ellipse.Style>
                                 </Ellipse>
-                                <Ellipse Width="5" Height="5" Margin="0,0,5,0">
+                                <Ellipse Width="5" Height="5" Margin="{StaticResource Home.TipDotMarginLast}">
                                     <Ellipse.Style>
                                         <Style TargetType="Ellipse">
                                             <Setter Property="Fill" Value="{DynamicResource App.Subtle}" />
@@ -125,13 +125,13 @@
             <!-- ============================ B: PC boost hero ============================ -->
             <Border x:Name="BoostCard" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                     tour:TourAnchor.Key="boost"
-                    Style="{StaticResource Card}" Padding="11,12" Margin="0,0,0,8">
+                    Style="{StaticResource Card}" Padding="{StaticResource Home.CardPadding}" Margin="{StaticResource Thickness.Bottom.2}">
                 <StackPanel>
                     <Grid>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <controls:Icon3D Key="Boost" Size="19" VerticalAlignment="Center" Animated="True" />
                             <TextBlock Text="{Binding Path=[Ui_29ed7c899a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="Bold"
-                                       Margin="6,0,0,0" VerticalAlignment="Center" />
+                                       Margin="{StaticResource Thickness.Start.1_5}" VerticalAlignment="Center" />
                         </StackPanel>
                         <CheckBox Style="{StaticResource ToggleSwitch}"
                                   Content="{Binding Path=[Ui_96930db2bd], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
@@ -142,7 +142,7 @@
 
                     <TextBlock Text="{Binding BoostStatusText}"
                                FontSize="10.5" Foreground="{DynamicResource App.Subtle}"
-                               Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                               Margin="{StaticResource Thickness.Top.Half}" TextTrimming="CharacterEllipsis" />
 
                     <!-- §4: inline consent on the first Boost that could release temp files. -->
                     <Border Visibility="{Binding IsTempConsentOpen, Converter={StaticResource BoolToVisibility}}"
@@ -179,27 +179,27 @@
                     <controls:TemperatureTile DataContext="{Binding Temperature}"
                                               Margin="{StaticResource Thickness.2}" />
 
-                    <Grid Margin="0,10,0,10">
+                    <Grid Margin="{StaticResource Home.SectionGap}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <Grid Grid.Column="0" Margin="0,0,10,0">
+                        <Grid Grid.Column="0" Margin="{StaticResource Thickness.Right.2_5}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="3" CornerRadius="1.5"
+                            <Border Width="3" CornerRadius="{StaticResource Radius.HairlineHalf}"
                                     Background="{DynamicResource App.Accent}"
-                                    Margin="0,2,0,9" />
-                            <StackPanel Grid.Column="1" Margin="7,0,0,0">
+                                    Margin="{StaticResource Home.AccentBarMargin}" />
+                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.Start.1_75}">
                                 <TextBlock Text="{Binding LoadText}" FontSize="19" FontWeight="Bold"
                                            FontFamily="Segoe UI Variable Display, Segoe UI" />
                                 <TextBlock Text="{Binding Path=[Ui_530f6ddbe6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="9.5"
                                            Foreground="{DynamicResource App.Subtle}" />
                                 <ProgressBar Style="{StaticResource ThinProgress}" Height="3"
-                                             Margin="0,4,0,0" Value="{Binding LoadPercent}" />
+                                             Margin="{StaticResource Thickness.Top.1}" Value="{Binding LoadPercent}" />
                             </StackPanel>
                         </Grid>
 
@@ -208,10 +208,10 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Border Width="3" CornerRadius="1.5"
+                            <Border Width="3" CornerRadius="{StaticResource Radius.HairlineHalf}"
                                     Background="{DynamicResource App.Accent}"
-                                    Margin="0,2,0,9" />
-                            <StackPanel Grid.Column="1" Margin="7,0,0,0">
+                                    Margin="{StaticResource Home.AccentBarMargin}" />
+                            <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.Start.1_75}">
                                 <TextBlock Text="{Binding TempFilesText}" FontSize="19" FontWeight="Bold"
                                            FontFamily="Segoe UI Variable Display, Segoe UI"
                                            TextTrimming="CharacterEllipsis" />
@@ -221,7 +221,7 @@
                         </Grid>
                     </Grid>
 
-                    <Grid Margin="0,0,0,0">
+                    <Grid Margin="{StaticResource Thickness.None}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="8" />
@@ -242,20 +242,20 @@
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <controls:Icon3D Key="Scan" Size="14" VerticalAlignment="Center" />
                                 <TextBlock Text="{Binding Path=[Ui_1880d539fa], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11" FontWeight="SemiBold"
-                                           Margin="5,0,0,0" VerticalAlignment="Center" />
+                                           Margin="{StaticResource Home.CleanIconMargin}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </Grid>
 
                     <TextBlock Text="{Binding ResultText}" FontSize="9"
                                Foreground="{DynamicResource App.Subtle}"
-                               Margin="0,5,0,0" TextTrimming="CharacterEllipsis"
+                               Margin="{StaticResource Home.ResultMargin}" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding ResultText}" />
                 </StackPanel>
             </Border>
 
             <!-- ============================ C: 2x2 quick actions ============================ -->
-            <Grid x:Name="UtilityGrid" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,8">
+            <Grid x:Name="UtilityGrid" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="{StaticResource Thickness.Bottom.2}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -268,7 +268,7 @@
                 <!-- §7.1: Home → Health check opens the running window. -->
                 <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource ActionCard}"
                         tour:TourAnchor.Key="health"
-                        Margin="0,0,4,4" MinHeight="76" Command="{Binding OpenHealthCheckCommand}"
+                        Margin="{StaticResource Home.ActionGapTopLeft}" MinHeight="76" Command="{Binding OpenHealthCheckCommand}"
                         ToolTip="{Binding Path=[Ui_fe95b1217a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -280,16 +280,16 @@
                             <TextBlock Text="{Binding Path=[Ui_6afd56ff07], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="HealthCheck" Size="20" Animated="True" />
-                                <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
+                                <TextBlock Text="&#x203A;" FontSize="12" Margin="{StaticResource Thickness.Start.0_75}"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
-                        <StackPanel Grid.Row="2" Margin="0,6,0,0">
+                        <StackPanel Grid.Row="2" Margin="{StaticResource Thickness.Top.1_5}">
                             <TextBlock Text="{Binding Path=[Ui_ee948a8308], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}"
                                        TextTrimming="CharacterEllipsis" />
                             <TextBlock Text="{Binding LastCheckText}" FontSize="10" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0"
+                                       Foreground="{DynamicResource App.AccentLabel}" Margin="{StaticResource Home.TextGap}"
                                        TextTrimming="CharacterEllipsis"
                                        ToolTip="{Binding LastCheckText}" />
                         </StackPanel>
@@ -298,7 +298,7 @@
 
                 <!-- Process -->
                 <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource ActionCard}"
-                        Margin="4,0,0,4" MinHeight="76" Command="{Binding OpenProcessesCommand}"
+                        Margin="{StaticResource Home.ActionGapTopRight}" MinHeight="76" Command="{Binding OpenProcessesCommand}"
                         ToolTip="{Binding Path=[Ui_82804a3b61], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -310,11 +310,11 @@
                             <TextBlock Text="{Binding Path=[Ui_12f4c13a6a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="Process" Size="20" Animated="True" />
-                                <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
+                                <TextBlock Text="&#x203A;" FontSize="12" Margin="{StaticResource Thickness.Start.0_75}"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
-                        <StackPanel Grid.Row="2" Margin="0,6,0,0">
+                        <StackPanel Grid.Row="2" Margin="{StaticResource Thickness.Top.1_5}">
                             <!-- V8-07: one live line, "In progress · {n} apps", bound to the running count. -->
                             <TextBlock Text="{Binding ProcessCountText}" FontSize="10" FontWeight="SemiBold"
                                        Foreground="{DynamicResource App.AccentLabel}"
@@ -326,7 +326,7 @@
                 <!-- Deep cleanup -->
                 <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource ActionCard}"
                         tour:TourAnchor.Key="deep-cleanup"
-                        Margin="0,4,4,0" MinHeight="76" Command="{Binding OpenCleanupCommand}"
+                        Margin="{StaticResource Home.ActionGapBottomLeft}" MinHeight="76" Command="{Binding OpenCleanupCommand}"
                         ToolTip="{Binding Path=[Ui_38c1559345], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -338,25 +338,25 @@
                             <TextBlock Text="{Binding Path=[Ui_a28fd8321b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="DeepCleanup" Size="20" Animated="True" />
-                                <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
+                                <TextBlock Text="&#x203A;" FontSize="12" Margin="{StaticResource Thickness.Start.0_75}"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
-                        <StackPanel Grid.Row="2" Margin="0,6,0,0">
+                        <StackPanel Grid.Row="2" Margin="{StaticResource Thickness.Top.1_5}">
                             <TextBlock Text="{Binding Path=[Ui_5f9d0fd5b4], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="9"
                                        Foreground="{DynamicResource App.Subtle}" />
                             <TextBlock Text="{Binding DiskUsageText}" FontSize="10" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource App.AccentLabel}" Margin="0,1,0,0"
+                                       Foreground="{DynamicResource App.AccentLabel}" Margin="{StaticResource Home.TextGap}"
                                        TextTrimming="CharacterEllipsis" />
                             <ProgressBar Style="{StaticResource ThinProgress}" Height="2.5"
-                                         Margin="0,3,0,0" Value="{Binding DiskUsedPercent}" />
+                                         Margin="{StaticResource Home.ProgressMargin}" Value="{Binding DiskUsedPercent}" />
                         </StackPanel>
                     </Grid>
                 </Button>
 
                 <!-- Startup -->
                 <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ActionCard}"
-                        Margin="4,4,0,0" MinHeight="76" Command="{Binding OpenStartupCommand}"
+                        Margin="{StaticResource Home.ActionGapBottomRight}" MinHeight="76" Command="{Binding OpenStartupCommand}"
                         ToolTip="{Binding Path=[Ui_cda216f47c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -368,20 +368,20 @@
                             <TextBlock Text="{Binding Path=[Ui_79ce33706c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <controls:Icon3D Key="Startup" Size="20" Animated="True" />
-                                <TextBlock Text="&#x203A;" FontSize="12" Margin="3,0,0,0"
+                                <TextBlock Text="&#x203A;" FontSize="12" Margin="{StaticResource Thickness.Start.0_75}"
                                            Foreground="{DynamicResource App.Subtle}" />
                             </StackPanel>
                         </Grid>
                         <TextBlock Grid.Row="2" Text="{Binding Path=[Ui_2f63680e76], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
-                                   TextWrapping="Wrap" Margin="0,6,0,0" />
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1_5}" />
                     </Grid>
                 </Button>
             </Grid>
 
             <!-- ==================== D: one-click cleanup + status chips ==================== -->
             <Border x:Name="CleanupCard" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
-                    Style="{StaticResource Card}" Padding="11,12" Margin="0,0,0,8">
+                    Style="{StaticResource Card}" Padding="{StaticResource Home.CardPadding}" Margin="{StaticResource Thickness.Bottom.2}">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -390,13 +390,13 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="30" Height="30" CornerRadius="7"
+                            <Border Width="30" Height="30" CornerRadius="{StaticResource Radius.Control}"
                                     Background="{DynamicResource App.AccentSoft}" VerticalAlignment="Center">
                                 <controls:Icon3D Key="OneClickCleanup" Size="22"
                                                  HorizontalAlignment="Center" VerticalAlignment="Center"
                                                  Animated="True" />
                             </Border>
-                            <StackPanel Margin="9,0,8,0" VerticalAlignment="Center">
+                            <StackPanel Margin="{StaticResource Home.CleanupTextStack}" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding Path=[Ui_cf083bdb08], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="Bold" />
                                 <TextBlock Text="{Binding Path=[Ui_fe499b9a04], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                            FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
@@ -416,7 +416,7 @@
                         </Button>
                     </Grid>
 
-                    <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Home.ChipRowMargin}">
                         <Button Style="{StaticResource PillButton}" Command="{Binding OpenMemoryCommand}"
                                 ToolTip="{Binding Path=[Ui_9961cde4aa], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal">
@@ -425,14 +425,14 @@
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource PillButton}" Margin="6,0,0,0"
+                        <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.Start.1_5}"
                                 Command="{Binding OpenStorageCommand}"
                                 ToolTip="{Binding Path=[Ui_fa76f7ddf3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                             <TextBlock Text="{Binding StorageChipText}" FontSize="10" FontWeight="SemiBold" />
                         </Button>
                         <TextBlock Text="{Binding Path=[Ui_efff82c8eb], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    FontSize="9" Foreground="{DynamicResource App.Subtle}"
-                                   VerticalAlignment="Center" Margin="10,0,0,0"
+                                   VerticalAlignment="Center" Margin="{StaticResource Thickness.Start.2_5}"
                                    TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </StackPanel>
@@ -444,7 +444,7 @@
 
             <!-- ============================ D: compact capture strip ============================ -->
             <Border x:Name="CaptureCard" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
-                    Style="{StaticResource Card}" Padding="9,10" Margin="0">
+                    Style="{StaticResource Card}" Padding="{StaticResource Home.CardPaddingTight}" Margin="{StaticResource Thickness.None}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -452,12 +452,12 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <Border Width="30" Height="30" CornerRadius="6"
+                                                <Border Width="30" Height="30" CornerRadius="{StaticResource Radius.Small}"
                                 Background="{DynamicResource App.AccentSoft}" VerticalAlignment="Center">
                             <controls:Icon3D Key="CircleToAct" Size="20" Tint="Neutral"
                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <StackPanel Margin="9,0,6,0" VerticalAlignment="Center">
+                        <StackPanel Margin="{StaticResource Home.CaptureTextStack}" VerticalAlignment="Center">
                             <TextBlock Text="{Binding Path=[Ui_a190164008], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12" FontWeight="Bold" />
                             <TextBlock Text="{Binding Path=[Ui_fe371062ec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        FontSize="9.5" Foreground="{DynamicResource App.Subtle}"
@@ -482,7 +482,7 @@
             <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
                        Text="{Binding StatusMessage}" FontSize="9"
                        Foreground="{DynamicResource App.Subtle}"
-                       Margin="2,5,2,0" TextTrimming="CharacterEllipsis"
+                       Margin="{StaticResource Home.FooterMargin}" TextTrimming="CharacterEllipsis"
                        ToolTip="{Binding StatusMessage}" />
         </Grid>
     </ScrollViewer>

@@ -54,7 +54,7 @@ jobs:
 
       - name: XAML token lint
         shell: powershell
-        run: .\tools\lint-xaml.ps1
+        run: .\tools\lint-xaml.ps1 -Strict
 
       - name: Contrast check
         shell: powershell

@@ -43,6 +43,7 @@
     <Thickness x:Key="Thickness.Bottom.Half">0,0,0,2</Thickness>
     <Thickness x:Key="Thickness.Bottom.1">0,0,0,4</Thickness>
     <Thickness x:Key="Thickness.Bottom.1_5">0,0,0,6</Thickness>
+    <Thickness x:Key="Thickness.Bottom.2">0,0,0,8</Thickness>
     <Thickness x:Key="Thickness.Bottom.2_5">0,0,0,10</Thickness>
     <Thickness x:Key="Thickness.Bottom.4">0,0,0,16</Thickness>
     <Thickness x:Key="Thickness.Right.20">0,0,80,0</Thickness>
@@ -82,6 +83,7 @@
     <Thickness x:Key="Card.PaddingMedium">14</Thickness>
     <Thickness x:Key="Progress.Margin">0,6,0,8</Thickness>
     <Thickness x:Key="Divider.Margin">0,4,0,10</Thickness>
+    <Thickness x:Key="Thickness.None">0</Thickness>
     <Thickness x:Key="Thickness.1">4</Thickness>
     <Thickness x:Key="Thickness.2">8</Thickness>
     <Thickness x:Key="Thickness.3">12</Thickness>
@@ -136,11 +138,13 @@
     <sys:Double x:Key="Icon.HeroLarge">96</sys:Double>
 
     <!-- Radii: 2 hairline / 3 micro / 4 tiny / 5 compact / 6 small / 8 action card / 9 pill-track / 10 button / 12 utility card / 14 pill-toggle / pill -->
+    <CornerRadius x:Key="Radius.HairlineHalf">1.5</CornerRadius>
     <CornerRadius x:Key="Radius.Hairline">2</CornerRadius>
     <CornerRadius x:Key="Radius.Micro">3</CornerRadius>
     <CornerRadius x:Key="Radius.Tiny">4</CornerRadius>
     <CornerRadius x:Key="Radius.Compact">5</CornerRadius>
     <CornerRadius x:Key="Radius.Small">6</CornerRadius>
+    <CornerRadius x:Key="Radius.Control">7</CornerRadius>
     <CornerRadius x:Key="Radius.Card">8</CornerRadius>
     <CornerRadius x:Key="Radius.Track">9</CornerRadius>
     <CornerRadius x:Key="Radius.Panel">10,0,0,0</CornerRadius>
@@ -159,6 +163,32 @@
     <!-- Focus ring: 2 px accent with 2 px offset -->
     <sys:Double x:Key="Focus.RingThickness">2</sys:Double>
     <sys:Double x:Key="Focus.RingOffset">2</sys:Double>
+
+    <!-- Home bento: the compact card rhythm used by the Home page only. Kept as tokens so the
+         whole surface can be retuned (and passes tools/lint-xaml.ps1) without touching the view. -->
+    <Thickness x:Key="Home.LayoutMargin">10,9,10,10</Thickness>
+    <Thickness x:Key="Home.CardPadding">11,12</Thickness>
+    <Thickness x:Key="Home.CardPaddingTight">9,10</Thickness>
+    <Thickness x:Key="Home.TipBadgeMargin">0,6,6,0</Thickness>
+    <Thickness x:Key="Home.TipBodyMargin">10,0,8,0</Thickness>
+    <Thickness x:Key="Home.TipLinkPadding">0,2,0,0</Thickness>
+    <Thickness x:Key="Home.TipDotMargin">0,0,3,0</Thickness>
+    <Thickness x:Key="Home.TipDotMarginLast">0,0,5,0</Thickness>
+    <Thickness x:Key="Home.TextGap">0,1,0,0</Thickness>
+    <Thickness x:Key="Home.AccentBarMargin">0,2,0,9</Thickness>
+    <Thickness x:Key="Home.SectionGap">0,10,0,10</Thickness>
+    <Thickness x:Key="Home.CleanIconMargin">5,0,0,0</Thickness>
+    <Thickness x:Key="Home.ResultMargin">0,5,0,0</Thickness>
+    <Thickness x:Key="Home.ProgressMargin">0,3,0,0</Thickness>
+    <Thickness x:Key="Home.CleanupTextStack">9,0,8,0</Thickness>
+    <Thickness x:Key="Home.CaptureTextStack">9,0,6,0</Thickness>
+    <Thickness x:Key="Home.ChipRowMargin">0,9,0,0</Thickness>
+    <!-- 4 px gaps around the 2x2 quick-action cards. -->
+    <Thickness x:Key="Home.ActionGapTopLeft">0,0,4,4</Thickness>
+    <Thickness x:Key="Home.ActionGapTopRight">4,0,0,4</Thickness>
+    <Thickness x:Key="Home.ActionGapBottomLeft">0,4,4,0</Thickness>
+    <Thickness x:Key="Home.ActionGapBottomRight">4,4,0,0</Thickness>
+    <Thickness x:Key="Home.FooterMargin">2,5,2,0</Thickness>
 
     <!-- Motion durations shared with PCManager.Core.MotionPolicy (in ms) -->
     <sys:Double x:Key="Motion.PageMs">180</sys:Double>
