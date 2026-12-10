@@ -2014,3 +2014,14 @@ Settings switch.
 | Gates | build **0 / 0**, strict XAML lint **0 / 0**, i18n **79 files / 1,049 keys / 0 literals** | pass |
 | Runtime | `--dev --no-splash --tray-smoke`: every page and window route logged OK, including **`Tray smoke: window 'Tips' open=True.`** and `route audit complete`; the dev instance then exited on `--exit` | Tips window constructs and opens |
 | Not checked | The Tips window and the new Settings toggle were not captured in Light/Dark or at 360/460/640, and the toggle was not clicked in a live window (the persisted flag is covered by the unit test and the constructor path) | not claimed |
+
+### Tips window — Light/Dark captures and a CLI route
+
+| Step | Evidence | Result |
+|---|---|---|
+| Route | `JumpListCatalog` gained a **Tips** task (`--tips --no-splash`), `ResolveStartupSurface(["--tips"])` and `ResolveCliFlag(FeatureSurfaces.Tips)`; `JumpListAndCliReportTests` updated to 5 tasks and the new flag | CLI/Jump-List route exists and is tested |
+| Light capture | `--dev --no-splash --tips`, window `FPM - Tips` 560 DIP (700×950 px at 125 %), saved as `artifacts/tips-light.png` and inspected | header (bulb, **Tips**, "Twelve things worth knowing about this PC"), tip cards with icon, title and two-line body, scrollable; no clipping |
+| Dark capture | `--dev --no-splash --theme Dark --tips`, same size, `artifacts/tips-dark.png` inspected | dark backdrop, dark cards, gold icons, body readable; same layout |
+| Capture technique | the first attempt was 560 px wide and cut the right edge because PowerShell was DPI-virtualised; fixed by calling `SetProcessDpiAwareness(2)` before reading the rect | full 700×950 window captured |
+| Cleanup | `FPM.exe --dev --exit` after each run | 0 FPM processes left |
+| Not checked | The Settings → General **Show tips on Home** toggle was not captured or clicked live, and 360/460/640 widths of the Tips window were not captured separately (it is a 560 DIP window with a minimum size) | not claimed |

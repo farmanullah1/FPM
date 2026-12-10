@@ -13,6 +13,7 @@ public static class JumpListCatalog
         new("Health check", "--health-check --no-splash", "Run a read-only PC health check"),
         new("Deep cleanup", "--deep-cleanup --no-splash", "Open Deep cleanup scan and review"),
         new("Files", "--files --no-splash", "Review Downloads, large files, and duplicates"),
+        new("Tips", "--tips --no-splash", "Read the twelve local tips"),
         new("Desktop toolbar only", "--toolbar-only", "Start only the floating desktop toolbar")
     ];
 
@@ -26,6 +27,8 @@ public static class JumpListCatalog
                 return FeatureSurfaces.DeepCleanup;
             if (string.Equals(arg, "--files", StringComparison.OrdinalIgnoreCase))
                 return FeatureSurfaces.Files;
+            if (string.Equals(arg, "--tips", StringComparison.OrdinalIgnoreCase))
+                return FeatureSurfaces.Tips;
         }
 
         return null;
@@ -39,6 +42,8 @@ public static class JumpListCatalog
             return "--deep-cleanup";
         if (string.Equals(surfaceKey, FeatureSurfaces.Files, StringComparison.Ordinal))
             return "--files";
+        if (string.Equals(surfaceKey, FeatureSurfaces.Tips, StringComparison.Ordinal))
+            return "--tips";
 
         return null;
     }

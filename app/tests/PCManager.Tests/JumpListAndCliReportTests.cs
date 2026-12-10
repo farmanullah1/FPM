@@ -12,20 +12,23 @@ public sealed class JumpListAndCliReportTests
     [Fact]
     public void JumpListCatalog_ExposesTasks_AndResolvesStartupFlags()
     {
-        Assert.Equal(4, JumpListCatalog.Tasks.Count);
+        Assert.Equal(5, JumpListCatalog.Tasks.Count);
         Assert.Contains(JumpListCatalog.Tasks, t => t.Arguments.Contains("--health-check"));
         Assert.Contains(JumpListCatalog.Tasks, t => t.Arguments.Contains("--deep-cleanup"));
         Assert.Contains(JumpListCatalog.Tasks, t => t.Arguments.Contains("--files"));
+        Assert.Contains(JumpListCatalog.Tasks, t => t.Arguments.Contains("--tips"));
         Assert.Contains(JumpListCatalog.Tasks, t => t.Arguments.Contains("--toolbar-only"));
 
         Assert.Equal(FeatureSurfaces.HealthCheck, JumpListCatalog.ResolveStartupSurface(["--health-check"]));
         Assert.Equal(FeatureSurfaces.DeepCleanup, JumpListCatalog.ResolveStartupSurface(["--deep-cleanup"]));
         Assert.Equal(FeatureSurfaces.Files, JumpListCatalog.ResolveStartupSurface(["--files"]));
+        Assert.Equal(FeatureSurfaces.Tips, JumpListCatalog.ResolveStartupSurface(["--tips"]));
         Assert.Null(JumpListCatalog.ResolveStartupSurface(["--no-splash"]));
 
         Assert.Equal("--health-check", JumpListCatalog.ResolveCliFlag(FeatureSurfaces.HealthCheck));
         Assert.Equal("--deep-cleanup", JumpListCatalog.ResolveCliFlag(FeatureSurfaces.DeepCleanup));
         Assert.Equal("--files", JumpListCatalog.ResolveCliFlag(FeatureSurfaces.Files));
+        Assert.Equal("--tips", JumpListCatalog.ResolveCliFlag(FeatureSurfaces.Tips));
         Assert.Null(JumpListCatalog.ResolveCliFlag("unknown"));
     }
 
