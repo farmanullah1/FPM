@@ -1874,3 +1874,10 @@ features. Every named item is already present; nothing was built.
 | Jump List / toast actions / CLI report (F12) | `Core/Navigation/JumpListCatalog.cs`, `PCManager/Services/AppJumpList.cs`, `SingleInstanceChannel.cs` `SHOW:<surface>`, `Core/Models/NotificationModels.cs` balloon route, `Core/Cleanup/CleanupCliFormatter.cs` (`--report-json`, `--report-md`) | present (V8-21c4) |
 | Not checked | A live debloat apply and any real Android device action (no UAC run / no phone attached), and CPU temperature, which still waits on D-043 | not claimed |
 | Gates | no product code or XAML changed in this card (`git diff --stat` after the audit lists documentation only), so the V8-21c9c gate state stands: Debug/Release **0 / 0**, **830 / 832** tests, strict XAML lint **0 / 0** | unchanged |
+
+### V8-21d2 addendum — SBOM in the local release folder
+
+| Step | Evidence | Result |
+|---|---|---|
+| Installer build | `build-installer.ps1` step 6 is now **SBOM and checksums**: it runs `tools/generate-sbom.ps1 -OutputPath installer-output\sbom.cdx.json`, throws on a non-zero exit, then hashes `.exe`, `.zip` and `.json` into `SHA256SUMS.txt`; the header description updated | wired; `Parser::ParseFile` reports **parse OK** |
+| Not checked | A full `build-installer.ps1` run (it re-publishes and recompiles the installer, minutes long) — the checksum ordering is therefore read, not executed; `installer-output\` still holds the V8-02/AR-30 artifacts | not claimed |

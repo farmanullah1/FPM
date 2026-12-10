@@ -6,7 +6,7 @@
 .DESCRIPTION
     One run: clean -> read the version from app\Directory.Build.props -> test -> publish the app and
     the elevated helper self-contained -> drop *.pdb -> compile installer.iss -> optional portable
-    zip -> SHA256SUMS.txt into installer-output\.
+    zip -> CycloneDX SBOM -> SHA256SUMS.txt (setup, zip and SBOM) into installer-output\.
 
     The FPM process is never ended by this script: close FPM first.
 
@@ -151,8 +151,10 @@ if ($Portable) {
     Remove-Item $flag
 }
 
-Write-Host '== 6/6 Checksums'
-$sums = Get-ChildItem $outputDir -File | Where-Object Extension -in '.exe', '.zip' | ForEach-Object {
+Write-Host '== 6/6 SBOM and checksums'
+& (Join-Path $root 'tools\generate-sbom.ps1') -OutputPath (Join-Path $outputDir 'sbom.cdx.json')
+if ($LASTEXITCODE -ne 0) { throw "SBOM generation failed ($LASTEXITCODE)." }
+$sums = Get-ChildItem $outputDir -File | Where-Object Extension -in '.exe', '.zip', '.json' | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
 Set-Content -Path (Join-Path $outputDir 'SHA256SUMS.txt') -Value $sums -Encoding ascii
 Get-ChildItem $outputDir -File | Format-Table Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } } |
