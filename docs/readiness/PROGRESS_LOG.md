@@ -1919,3 +1919,16 @@ features. Every named item is already present; nothing was built.
 | Exit path | second launch with `--exit` (single-instance pipe) | exit **0**, 0 `FPM` processes afterwards |
 | Uninstall | `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, waited 5 s | **exit 0**, install folder **gone**, uninstall key **gone**, no `FPM*` Start-menu shortcut left |
 | Not run | `/ALLUSERS` (AR-36, needs elevation), the 3.23.3.0 → 1.0.0 upgrade (AR-37, old setup not present), coexistence (AR-38), signing (AR-35), download-and-install from the Release page | open, owner-gated |
+
+## 2026-12-10 — upgrade from 3.23.3.0 to 1.0.0 per user (AR-37)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Old build | `publish/installer/FPM-Setup-3.23.3.0.exe` (379,895,612 B) existed in the repo; no FPM install or uninstall key was present beforehand | clean starting point |
+| Install old | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER` | exit **0**; HKCU `{8A4F2C1E-…}_is1` = `FPM` / `3.23.3.0`; `FPM.exe` file version **3.23.3.0** |
+| Change one setting | `%LOCALAPPDATA%\FPM\settings.json` → `LargeFileThresholdBytes` 104857600 → **52428800** (original file copied aside first) | changed |
+| Install 1.0.0 | same silent per-user switches over the old install | exit **0**; exactly **one** `{8A4F2C1E-*}` uninstall entry, now `FPM` / **1.0.0**; `FPM.exe` file version **1.0.0.0** |
+| Setting survival | read back after the upgrade and again after a launch + `--exit` | `LargeFileThresholdBytes` **52428800** and `Theme` **3** both survived |
+| Launch | `FPM.exe --no-splash`, 12 s, then `--exit` | window **FPM**, exit **0**, 0 processes left |
+| Cleanup | `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, then the settings backup copied back | uninstall exit **0**, install folder and uninstall key **gone**, original `settings.json` restored (threshold back to 104857600) |
+| Not checked | The UI itself was not clicked: the setting was changed in the app's real settings store rather than through a Settings control, and no screenshot of the upgraded install was taken | not claimed |
