@@ -1974,3 +1974,16 @@ the plan's plain build command, and found three more deviations.
 | Notices ↔ SBOM | the pin changed the resolved graph to **22** packages and dropped `System.Memory` and `System.Security.Principal.Windows` | `THIRD_PARTY_NOTICES.md` updated; a scripted comparison now reports **22 / 22 match** |
 | Tests after the pins | `dotnet test` on the rebuilt tree | **832 / 832 passed** |
 | Not checked | The rebuilt setup was not installed again after the wizard-art and package changes; the wizard images were inspected as PNG previews, not inside a running setup wizard | not claimed |
+
+### Compliance pass, round 3 — §7–§16 behaviour claims
+
+| Plan line | Check | Result |
+|---|---|---|
+| §7.1 window title | `FeatureSurface.WindowTitle` = `FPM - {Title}`, Health check 940×560 | matches |
+| §7.3 mode chooser | `CleanupModes` ships **Five** selectable modes: One-Click, AI & Developer, Browser & Apps, Windows, Custom, plus the non-selectable **From Health check** handoff | **documented deviation** — M1 lists Quick as a sixth mode, but the catalog's quick profile *is* the Safe set, so One-Click and Quick are the same preset; the code states this in a comment instead of showing two identical buttons |
+| §7.5 Startup link | `StartupPageViewModel` opens `ms-settings:startupapps` | matches |
+| §10 toolbar | `FloatingToolbarWindow` 178×66 pill, 66×178 vertical strip, `Topmost` bound to the saved setting with a menu toggle | matches |
+| §13 debloat gate | `DebloatFeatureGate.DisabledExitCode = 3` and `DebloatCli` returns it while the feature is off | matches |
+| §15 tour | 9 steps, skippable, replayable | matches |
+| §16 troubleshoot | typed closed commands (V8-14b) | matches |
+| Not re-run | §8 item-by-item catalog (each "Before → Now" line was built and evidenced in its own card), §9 AI tools, §11 Restore, §12 Agents, §14 Settings details — evidence stays in those cards rather than being re-measured here | not re-claimed |
