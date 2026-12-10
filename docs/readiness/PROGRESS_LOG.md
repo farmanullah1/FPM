@@ -1960,3 +1960,17 @@ deviations were found and fixed; the rest are verified or listed as open with th
 | §20 owner rows | `/ALLUSERS` (AR-36), coexistence (AR-38), signing (AR-35), Release-page download (V8-23) | open, owner-gated |
 | Gates after the fixes | build **0 / 0**, tests **832 / 832**, strict XAML lint **0 / 0**, contrast **OK both themes** | pass |
 | Not checked | The two re-based windows were not opened on screen after the change (build and tests only), and the rail captures cover Home at three widths, not every page | not claimed |
+
+### Compliance pass, round 2 — installer shape, repo URL, package targets
+
+The first round stopped at §4/§18/§19.3/§20. This round checked §17.4's required installer shape and
+the plan's plain build command, and found three more deviations.
+
+| Plan line | Check | Result |
+|---|---|---|
+| §17.4 `WizardImageFile` / `WizardSmallImageFile` | `installer.iss` had **neither**, and `installer\` held only `InfoBefore.txt` / `InfoAfter.txt` | **fixed** — generated FPM-original wizard art from `docs/images/logo.png` (gold gradient + emblem, no Microsoft asset): `installer\wizard-large.bmp` 164×314 and `installer\wizard-small.bmp` 55×55, wired into `[Setup]`; ISCC then reported **"Successful compile (63.125 sec)"** |
+| §17.4 / §18 repo URL | `installer.iss` `AppUrl` pointed at `github.com/farmanullah1/Farmanullah-PC-Manager`, while `git remote` and every other surface use `github.com/farmanullah1/FPM` | **fixed** — `AppUrl` now matches the real remote, so `AppPublisherURL`, `AppSupportURL` and `AppUpdatesURL` are correct |
+| §0.1 plain build command | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` emitted **9 warnings**: six "`<package>` 11.0.0 doesn't support net8.0-windows" TFM warnings plus transient NU1900 audit warnings | **fixed** — `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog`, `System.CodeDom`, `Microsoft.Extensions.DependencyInjection` and `.Abstractions` pinned to their **8.0.x** lines (the ones that target net8.0); after a forced restore the plain command reports **0 Warning(s) / 0 Error(s)** with no `NoWarn` or `SuppressTfmSupportBuildWarnings` flags |
+| Notices ↔ SBOM | the pin changed the resolved graph to **22** packages and dropped `System.Memory` and `System.Security.Principal.Windows` | `THIRD_PARTY_NOTICES.md` updated; a scripted comparison now reports **22 / 22 match** |
+| Tests after the pins | `dotnet test` on the rebuilt tree | **832 / 832 passed** |
+| Not checked | The rebuilt setup was not installed again after the wizard-art and package changes; the wizard images were inspected as PNG previews, not inside a running setup wizard | not claimed |

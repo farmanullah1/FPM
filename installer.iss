@@ -8,7 +8,7 @@
 #ifndef PublishDir
   #define PublishDir "publish\app"
 #endif
-#define AppUrl "https://github.com/farmanullah1/Farmanullah-PC-Manager"
+#define AppUrl "https://github.com/farmanullah1/FPM"
 
 [Setup]
 AppId={{8A4F2C1E-74B2-4E8F-96E8-9F2B0F1C3A5D}
@@ -33,6 +33,8 @@ SetupIconFile=app\src\PCManager\Assets\fpm.ico
 UninstallDisplayIcon={app}\FPM.exe
 UninstallDisplayName=FPM
 WizardStyle=modern
+WizardImageFile=installer\wizard-large.bmp
+WizardSmallImageFile=installer\wizard-small.bmp
 LicenseFile=LICENSE
 InfoBeforeFile=installer\InfoBefore.txt
 InfoAfterFile=installer\InfoAfter.txt
