@@ -9,6 +9,9 @@ Nothing yet — everything below ships in 1.0.0.
 
 ## [1.0.0] - 2026-12-10
 
+### Fixed
+- **Image resize, OCR and every `System.Drawing` path (2026-12-10)**: `System.Drawing.Common` had been bumped to **11.0.0**, which only ships `net10`/`net11`/`win` assets, so a `net8.0-windows` project silently fell back to the package's `netstandard2.0` stub and threw `PlatformNotSupportedException` — the built app's image resize and Windows OCR could not run, and the two `AiToolTests` that exercised them failed on every build. The reference is pinned to **8.0.7**, the last line with a real `net8.0` asset; the full suite is now **832 / 832** green (previously 830 / 832) and `THIRD_PARTY_NOTICES.md` lists the restored graph, including the new transitive `Microsoft.Win32.SystemEvents` 8.0.0.
+
 ### Release
 - **Release pipeline (V8-23, 2026-12-10)**: `.github/workflows/release.yml` turns a `v*.*.*` tag into a published release — it checks the tag against `app/Directory.Build.props`, installs Inno Setup, runs `build-installer.ps1 -Portable` (build, tests, publish, installer, portable zip, SBOM, checksums), fails if any of the four artifacts is missing, extracts the version's `CHANGELOG.md` section into the release notes with install, hash-verification, SmartScreen and requirements lines, and uploads `FPM-Setup-<v>.exe`, `FPM-portable-<v>.zip`, `SHA256SUMS.txt` and `sbom.cdx.json`. The tag, the push and the published release still need the owner's explicit go-ahead; nothing was pushed.
 

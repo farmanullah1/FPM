@@ -69,12 +69,13 @@ resolved graph is published as a CycloneDX 1.5 SBOM (`sbom.cdx.json`), generated
 | `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.0 | MIT |
 | `System.CodeDom` | 11.0.0 | MIT |
 | `System.Diagnostics.EventLog` | 11.0.0 | MIT |
-| `System.Drawing.Common` | 11.0.0 | MIT |
+| `System.Drawing.Common` | 8.0.7 | MIT |
 | `System.Management` | 11.0.0 | MIT |
 | `System.Memory` | 4.6.3 | MIT |
 | `System.Security.Principal.Windows` | 5.0.0 | MIT |
 | `System.ServiceProcess.ServiceController` | 11.0.0 | MIT |
 | `System.Text.Json` | 8.0.5 | MIT |
+| `Microsoft.Win32.SystemEvents` | 8.0.0 | MIT |
 | `Microsoft.CodeCoverage` | 18.12.0 | MIT |
 | `Microsoft.NET.Test.Sdk` | 18.12.0 | MIT |
 | `Microsoft.TestPlatform.ObjectModel` | 18.12.0 | MIT |

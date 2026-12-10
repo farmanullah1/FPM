@@ -1894,3 +1894,16 @@ features. Every named item is already present; nothing was built.
 | Publishing | `gh release create $TAG --title "FPM <v>" --notes-file release-notes.md --verify-tag` with the four artifacts, `GH_TOKEN` from `secrets.GITHUB_TOKEN`; no third-party actions beyond checkout/setup-dotnet | pinned to the same action majors as `ci.yml` |
 | Not run | No tag, no push and no release: Q-05 keeps that with the owner. The workflow itself has never executed on a runner (it first runs on the owner's tag), so its steps are parsed and reasoned, not observed | not claimed |
 | Still owner-gated | All-users install (`/ALLUSERS`), the 3.23.3.0 → 1.0.0 upgrade, coexistence with Microsoft PC Manager, signing (AR-35), and the download-from-Release-Page install check | open |
+
+## 2026-12-10 — System.Drawing.Common pin, full suite green, 1.0.0 artifacts built
+
+| Step | Evidence | Result |
+|---|---|---|
+| Symptom | `build-installer.ps1 -Portable` exited 1 at its test step: `Failed: 2, Passed: 830` — both `AiToolTests` (`Image_resize_writes_a_new_file_and_never_overwrites`, `Windows_ocr_reads_text_from_a_real_bitmap`) threw `System.PlatformNotSupportedException : System.Drawing.Common is not supported on this platform` at `new Bitmap(...)` | reproduced |
+| Root cause | `~/.nuget/packages/system.drawing.common/11.0.0/lib` contains `MonoAndroid10 … net10.0 net11.0 net462 netstandard2.0 win` — **no `net8.0`**, so a `net8.0-windows` project falls back to the package's `netstandard2.0` stub, which throws. `8.0.7` ships `lib/net8.0`. The bump came in with the dependabot "Bump the microsoft group" commit | identified |
+| Fix | `app/src/Services/PCManager.Services.csproj`: `System.Drawing.Common` 11.0.0 → **8.0.7** with a comment recording why the 9+ lines cannot be used on `net8.0-windows`; `Microsoft.Extensions.DependencyInjection*`, `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog` and `System.CodeDom` stay at 11.0.0 because their `netstandard2.0` assets work (no failure observed) | code change |
+| Build | `dotnet restore` + `dotnet build app/PCManager.sln --no-restore` | **0 warnings / 0 errors** |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build` | **832 / 832 passed, 0 failed** (first fully green run; AR-45) |
+| Installer | `build-installer.ps1 -Portable` | **exit 0**, ISCC "Successful compile (56.922 sec)", step 6 now reads *SBOM and checksums*: `FPM-Setup-1.0.0.exe` 52,152,198 B, `FPM-portable-1.0.0.zip` 72,750,752 B, `sbom.cdx.json` **24 components**, `SHA256SUMS.txt` covering zip + setup + SBOM (`83afd283…`, `7bc5f5f0…`, `b3544c38…`). AR-46 |
+| Notices | SBOM vs `THIRD_PARTY_NOTICES.md` compared by script: the only differences were `System.Drawing.Common` (noticed 11.0.0 → actual 8.0.7) and the restored transitive `Microsoft.Win32.SystemEvents` 8.0.0, which the table was missing | both corrected; the two lists now match 24 / 24 |
+| Not run | The 3.23.3.0 → 1.0.0 upgrade, `/ALLUSERS`, coexistence with Microsoft PC Manager, signing, and a download-and-install from the Release page (all owner-gated; V8-23). No live launch of the freshly built 1.0.0 setup | not claimed |
