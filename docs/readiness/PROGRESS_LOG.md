@@ -1987,3 +1987,12 @@ the plan's plain build command, and found three more deviations.
 | §15 tour | 9 steps, skippable, replayable | matches |
 | §16 troubleshoot | typed closed commands (V8-14b) | matches |
 | Not re-run | §8 item-by-item catalog (each "Before → Now" line was built and evidenced in its own card), §9 AI tools, §11 Restore, §12 Agents, §14 Settings details — evidence stays in those cards rather than being re-measured here | not re-claimed |
+
+### Rebuilt setup re-checked (wizard art, package pins)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Setup run | `FPM-Setup-1.0.0.exe /CURRENTUSER` from a capture attempt went through to an install | app landed in `%LOCALAPPDATA%\Programs\FPM` and launched |
+| Cleanup | `FPM.exe --exit` then `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART` | exit **0**, then uninstall **0**; folder, uninstall key and processes all gone |
+| Wizard art | two capture attempts targeted `MainWindowHandle` of the setup process; both returned 0 and the fallback grabbed an unrelated window (a browser whose title contained "FPM") | **not visually verified** — ISCC's "Successful compile" only proves the BMP paths and format are valid, not how the page looks |
+| Not claimed | anything about the wizard page's appearance, or a click-through of the wizard steps | not claimed |
