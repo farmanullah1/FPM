@@ -54,6 +54,8 @@ Release artifacts, when produced:
 - `FPM-Setup-x.y.z.exe` — x64 Inno Setup installer
 - `FPM-portable-x.y.z.zip` — portable build containing `portable.flag`
 - `SHA256SUMS.txt` — SHA-256 checksums
+- `sbom.cdx.json` — CycloneDX 1.5 SBOM of the resolved NuGet packages; regenerate with
+  `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\generate-sbom.ps1`
 
 ```powershell
 FPM-Setup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART

@@ -53,7 +53,7 @@ quoted), **FAIL** (with the defect that must be fixed).
 
 | AR-40 | Vulnerable-package check | `dotnet list app/PCManager.sln package --vulnerable --include-transitive` | **PASS 2026-12-10** — all six projects (Core, Services, ViewModels, PCManager, Helper, Tests) report *no vulnerable packages given the current sources* against nuget.org |
 | AR-41 | CodeQL analysis of the solution | `.github/workflows/codeql.yml` (csharp, `security-extended`, weekly + push/PR) runs on GitHub after a push | **BLOCKED** — the workflow file is committed, but nothing is pushed, so no analysis run exists yet (see AR-23) |
-| AR-42 | SBOM artefact | Decide the generator and pin its version, then publish the SBOM with the release | **OPEN** — no generator is vendored and the project forbids unpinned tool downloads; `THIRD_PARTY_NOTICES.md` is the current dependency inventory |
+| AR-42 | SBOM artefact | `tools/generate-sbom.ps1` reads the restored `obj/project.assets.json` of all six projects and writes CycloneDX 1.5 (`installer-output/sbom.cdx.json`); CI runs it and uploads the file | **PASS (artefact generated 2026-12-10)** — 23 packages, every component carries its `pkg:nuget/name@version` purl and the package's SHA-512 content hash; two runs over the same restore are byte-identical. No generator download: the script is the pinned generator. Publishing the file on the Release page stays part of V8-23 |
 | AR-43 | gitleaks / helper replay tests | `tools/secret-scan.ps1` history scan; second-request replay against the one-shot helper pipe | **BLOCKED** — gitleaks stays blocked as AR-27; the helper already accepts exactly one request per elevated process and exits, so replay coverage needs a live elevated pipe session the agent cannot drive |
 
 ## Rules

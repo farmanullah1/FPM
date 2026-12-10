@@ -1842,3 +1842,17 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Images | README screenshots are the real captures already in `docs/images/` (Home, Storage, both Debloat tabs, Memory, toolbar, Home Dark); no mockups added | no mocked image |
 | Description/topics | R6 command already prepared on 2026-11-28 and deliberately not applied (external metadata change needs the owner) | deferred, as before |
 | Not checked | README rendered on GitHub (no push); screenshots for the v8.2-only windows (Health check, Deep cleanup) are still the artifact captures, not README images | not claimed |
+
+## 2026-12-10 — V8-21d2 SBOM artefact (AR-42)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Generator | new `tools/generate-sbom.ps1` (first-party, PowerShell 5.1 compatible, no network, no downloaded tool) reads every `app/**/obj/project.assets.json` written by restore and emits CycloneDX 1.5 | pinned generator, AR-42's blocker removed |
+| Output | `installer-output/sbom.cdx.json` — `bomFormat CycloneDX`, `specVersion 1.5`, `metadata.component` = FPM 1.0.0 GPL-3.0-or-later | 23 components from 6 restored projects, matching the 23 rows of `THIRD_PARTY_NOTICES.md` |
+| Component detail | each component: `name`, `version`, `purl pkg:nuget/<name>@<version>`, `hashes[{alg: SHA-512, content}]` taken from the assets `sha512` (base64 → hex) | 23 / 23 components carry a hash; `all have hashes: True` |
+| Reproducibility | generator run twice (default path and `/tmp/sbom2.json`) and compared with `diff` | identical — sorted components, serial number derived from the component list, no timestamp |
+| Encoding | `Set-Content -Encoding utf8` added a BOM that `json.load` rejected; replaced with `UTF8Encoding($false)` | file parses as UTF-8 JSON with no BOM |
+| CI | `.github/workflows/ci.yml` build job gained **Generate SBOM** (`.\tools\generate-sbom.ps1`) and **Upload SBOM** (`actions/upload-artifact@v4`, `if-no-files-found: error`); YAML parsed locally, step order `… Test, Generate SBOM, Upload SBOM` | wired; no run until a push (same as AR-41) |
+| Docs | `README.md` release-artifact list now names `sbom.cdx.json` and its regeneration command; `ACCEPTANCE_RUNS.md` AR-42 → PASS | updated |
+| Not checked | the CI upload step (needs a push), a CycloneDX schema-validator run (no network tool was fetched), and publishing the file on a Release page (V8-23, owner) | not claimed |
+| Gates | no product code changed; this card touches only `tools/`, CI and docs, so the V8-21c9c build/test/lint state stands (**830 / 832**, Debug+Release 0/0, strict XAML lint 0/0) | passes unchanged |
