@@ -48,9 +48,9 @@
                                      HorizontalAlignment="Center" />
                     <TextBlock x:Name="NavLabel"
                                Text="{Binding Title, Converter={StaticResource LocalizedTitle}}"
-                               FontSize="9.5" FontWeight="Medium"
+                               FontSize="11" FontWeight="Medium"
                                TextWrapping="Wrap" TextAlignment="Center"
-                               MaxWidth="66" LineHeight="13"
+                               MaxWidth="60" LineHeight="14"
                                Foreground="{DynamicResource App.Subtle}"
                                HorizontalAlignment="Center" Margin="{StaticResource Thickness.Top.Half}" />
                 </StackPanel>
@@ -232,7 +232,7 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="RailColumn" Width="68" />
+                    <ColumnDefinition x:Name="RailColumn" Width="64" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 

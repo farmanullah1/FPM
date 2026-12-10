@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows;
 using PCManager.ViewModels;
 
@@ -8,7 +8,7 @@ namespace PCManager.Views;
 /// One-page first-run onboarding. Show me around applies the draft choices and then asks the shell
 /// for the coach-mark tour; Skip and closing only record that onboarding was dismissed.
 /// </summary>
-public partial class OnboardingWindow : Window
+public partial class OnboardingWindow : FpmWindow
 {
     private readonly OnboardingViewModel _viewModel;
     private bool _completed;

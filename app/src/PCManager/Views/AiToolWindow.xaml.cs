@@ -1,9 +1,9 @@
-using System.Windows;
+﻿using System.Windows;
 using PCManager.ViewModels;
 
 namespace PCManager.Views;
 
-public partial class AiToolWindow : Window
+public partial class AiToolWindow : FpmWindow
 {
     private readonly AiToolWindowViewModel _viewModel;
 

@@ -9,6 +9,9 @@ Nothing yet — everything below ships in 1.0.0.
 
 ## [1.0.0] - 2026-12-10
 
+### Changed
+- **Plan compliance pass (2026-12-10)**: the rail is now the plan's **64 DIP with an 11 px label** (it had drifted to 68 DIP / 9.5 px), verified with fresh 360/460/640 captures in both themes where every label stays on one line; `AiToolWindow` and `OnboardingWindow` now derive from `FpmWindow`, so every captioned window shares the DWM chrome, theme frame and system menu (L14); and the README was rebuilt to the plan's §18 order — table of contents, grouped Features, hero Light/Dark pair, 3-column gallery, hash verification, all-users/only-me choice, portable and uninstall steps, Quick start, Roadmap, FAQ, Acknowledgements and Disclaimer — with the captures that do not exist listed as missing instead of mocked. Build 0/0, **832 / 832** tests, strict XAML lint 0/0, contrast OK both themes.
+
 ### Fixed
 - **Image resize, OCR and every `System.Drawing` path (2026-12-10)**: `System.Drawing.Common` had been bumped to **11.0.0**, which only ships `net10`/`net11`/`win` assets, so a `net8.0-windows` project silently fell back to the package's `netstandard2.0` stub and threw `PlatformNotSupportedException` — the built app's image resize and Windows OCR could not run, and the two `AiToolTests` that exercised them failed on every build. The reference is pinned to **8.0.7**, the last line with a real `net8.0` asset; the full suite is now **832 / 832** green (previously 830 / 832) and `THIRD_PARTY_NOTICES.md` lists the restored graph, including the new transitive `Microsoft.Win32.SystemEvents` 8.0.0.
 

@@ -1,11 +1,12 @@
-# <p align="center"><img src="docs/images/logo.svg" width="160" alt="FPM emblem"></p>
+<p align="center"><img src="docs/images/logo.svg" width="160" alt="FPM emblem"></p>
 
 # FPM
 
-**A local-first Windows 10/11 PC manager for cleanup, memory, storage, protection and Android/Windows debloat.**
+**A local-first Windows 10/11 PC manager for cleanup, memory, storage, protection and opt-in Windows/Android debloat.**
 
 <p align="left">
   <a href="https://github.com/farmanullah1/FPM/releases"><img alt="Release" src="https://img.shields.io/github/v/release/farmanullah1/FPM"></a>
+  <a href="https://github.com/farmanullah1/FPM/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/farmanullah1/FPM/total"></a>
   <a href="https://github.com/farmanullah1/FPM"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/farmanullah1/FPM/ci.yml?branch=main"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4">
@@ -13,39 +14,93 @@
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
 </p>
 
-## What is FPM
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+    <img src="docs/images/home-light.png" alt="FPM Home at the default 460x680 window, Light theme" width="460">
+  </picture>
+</p>
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Download and install](#download-and-install)
+- [Quick start](#quick-start)
+- [Safety model](#safety-model)
+- [Build from source](#build-from-source)
+- [Project structure](#project-structure)
+- [Contributing](#contributing)
+- [Roadmap](#roadmap)
+- [FAQ and troubleshooting](#faq-and-troubleshooting)
+- [Privacy](#privacy)
+- [Licence](#licence)
+- [Acknowledgements](#acknowledgements)
+- [Disclaimer](#disclaimer)
+
+## Features
 
 FPM is a native C# / WPF application built around a **preview, approval, apply, verify, log and undo** safety model.
 It uses real system measurements and keeps local state under `%LOCALAPPDATA%\FPM`.
 
-- Cleanup and quarantine: storage and cache scans, cleanup profiles, duplicate detection, and measured before/after reports
-- Memory: real physical, available and commit data plus graceful per-app memory relief
-- Protection: Defender status, Windows Update status, network checks, pop-up scanning and hosts-block controls
-- Apps and startup: process, Win32 and Store package views with confirmation before removal
-- Windows debloat: typed, OS-gated catalog actions through the elevated helper with preview and undo
-- Android debloat: signed ADB discovery, private-IP wireless pairing, typed package actions and snapshot/restore
-- Toolbar and sensors: dockable toolbar, battery and thermal readings when the platform exposes them
+**Home and Boost** — one status card per job, a Boost button whose rocket animation stays inside the button, and
+measured memory and temporary-file figures instead of estimates.
 
-FPM is not affiliated with, endorsed by, or supported by Microsoft or Google.
+**Health check** — a separate landscape window that runs seven read-only stages, can be cancelled into an
+*Incomplete* report, and turns its findings into one review before anything is cleaned.
+
+**Deep cleanup and One-Click Cleanup** — a portrait window with a mode chooser (One-Click, Quick, AI & Developer,
+Browser & Apps, Windows, Custom), a numbered review with per-row tiers, a single Confirm, and a report with the real
+before/after free space plus quarantine restore.
+
+**Storage** — drive usage with a segmented breakdown, and a Disk analysis window with Map, Treemap, Growth and
+Drive health tabs.
+
+**Apps and Process** — an Apps hub (Process management, Deep uninstall, Microsoft Store, Startup apps, App updates),
+a Process page with Apps, Background and Memory tabs, and a Deep uninstall page that reads the real uninstall
+registry and reviews leftovers.
+
+**Memory** — physical, available and commit figures, graceful per-app relief, and snapshots.
+
+**Protection and Troubleshoot** — Defender and Windows Update status, network and pop-up checks, plus a Troubleshoot
+page whose fixes run as typed, confirmed helper commands.
+
+**AI Tools and the desktop toolbar** — local tools (file hashing, image resize, unit conversion, text cleanup, colour
+picker, Windows OCR), Circle to Act, and a dockable toolbar with a live memory ring, upload/download rates and an
+editable set of metrics and tools.
+
+**Restore and Undo** — a combined timeline of every FPM change with its real undo path, plus startup, hosts, Android
+and restore-point entries.
+
+**Agents** — read-only discovery of AI agents and IDEs, cache cleanup routed through the normal review, and a redacted
+footprint report.
+
+**Debloat (opt-in)** — Windows debloat is a typed catalog port of Win11Debloat behaviour and Android debloat uses a
+typed UAD package catalog over ADB. Both stay **off and invisible** until enabled in Settings → Features.
+
+**Privacy** — no telemetry, no account, no background polling.
 
 ## Screenshots
 
-Real application captures are stored in [`docs/images/`](docs/images/). Capture files are generated from the running app,
-not drawn mockups.
+Every image below is a real capture of the running app, stored in [`docs/images/`](docs/images/). No mockups.
 
-| Home | Storage |
-|---|---|
-| <img src="docs/images/home-light.png" alt="FPM Home in Light theme" width="520"> | <img src="docs/images/storage-light.png" alt="FPM Storage in Light theme" width="520"> |
+| Home (Light) | Home (Dark) | Storage |
+|---|---|---|
+| <img src="docs/images/home-light.png" alt="FPM Home in Light theme" width="300"> | <img src="docs/images/home-dark.png" alt="FPM Home in Dark theme" width="300"> | <img src="docs/images/storage-light.png" alt="FPM Storage in Light theme" width="300"> |
 
-| Debloat — Windows | Debloat — Android |
-|---|---|
-| <img src="docs/images/debloat-windows-light.png" alt="FPM Windows Debloat in Light theme" width="520"> | <img src="docs/images/debloat-android-light.png" alt="FPM Android Debloat in Light theme" width="520"> |
+| Memory | Toolbar (docked) | Debloat — Windows |
+|---|---|---|
+| <img src="docs/images/memory-light.png" alt="FPM Memory page in Light theme" width="300"> | <img src="docs/images/toolbar-docked.png" alt="FPM desktop toolbar docked to a screen edge" width="300"> | <img src="docs/images/debloat-windows-light.png" alt="FPM Windows Debloat in Light theme" width="300"> |
 
-Additional captures: [`memory-light.png`](docs/images/memory-light.png),
-[`toolbar-docked.png`](docs/images/toolbar-docked.png), and [`home-dark.png`](docs/images/home-dark.png).
+| Debloat — Android | | |
+|---|---|---|
+| <img src="docs/images/debloat-android-light.png" alt="FPM Android Debloat in Light theme" width="300"> | | |
+
+**Not captured yet, so not shown:** the Health check window (running and result), the Deep cleanup review and report,
+the Process page, the Disk analysis window, the floating toolbar, the Settings page and the installer wizard. They are
+listed here as missing rather than replaced with a drawing.
+
 Some platforms or devices intentionally show **Unavailable** instead of a fabricated value.
-The installer wizard and compact/mini mode have not yet been captured in a successful desktop
-install, so they are not shown here as real screenshots.
 
 ## Download and install
 
@@ -57,15 +112,42 @@ Release artifacts, when produced:
 - `sbom.cdx.json` — CycloneDX 1.5 SBOM of the resolved NuGet packages; regenerate with
   `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\generate-sbom.ps1`
 
+1. Download `FPM-Setup-x.y.z.exe` from [Releases](https://github.com/farmanullah1/FPM/releases).
+2. Verify it before running:
+
+   ```powershell
+   Get-FileHash .\FPM-Setup-x.y.z.exe -Algorithm SHA256
+   ```
+
+   The hash must match the line for that file in `SHA256SUMS.txt`.
+3. Run the setup and choose **for all users** (needs elevation, installs to `C:\Program Files\FPM`) or
+   **only for me** (no elevation, installs to `%LOCALAPPDATA%\Programs\FPM`).
+
+Silent and scripted installs:
+
 ```powershell
-FPM-Setup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+FPM-Setup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER
 FPM-Setup-x.y.z.exe /VERYSILENT /TASKS="desktopicon"
 ```
 
-The per-user installer has been verified end to end on a clean profile (silent install, upgrade over
-an older build and silent uninstall keep the Run value, settings and shortcuts as documented).
-Artifacts are unsigned unless the owner supplies a certificate, so SmartScreen shows
-**More info → Run anyway**. Do not install or run unverified artifacts from a third party.
+Portable use: unpack `FPM-portable-x.y.z.zip` anywhere and run `FPM.exe`; the bundled `portable.flag` keeps every
+write under `.\Data` and leaves the registry and `%LOCALAPPDATA%\FPM` untouched.
+
+Uninstall from **Settings → Apps → Installed apps** (or `unins000.exe /VERYSILENT` in the install folder). Settings
+and logs under `%LOCALAPPDATA%\FPM` are kept so a reinstall keeps your choices.
+
+The per-user installer has been verified end to end on a clean profile: silent install, upgrade over the older
+3.23.3.0 build (one entry, settings kept) and silent uninstall all exit 0. Artifacts are unsigned unless the owner
+supplies a certificate, so SmartScreen shows **More info → Run anyway**. Do not install or run unverified artifacts
+from a third party.
+
+## Quick start
+
+1. Open FPM; the first run offers **Show me around** (a nine-step tour) or **Skip**.
+2. Press **Boost** on Home to release safe temporary files; the first run asks once and can remember your choice.
+3. Open **Health check** to run the seven read-only stages, then review what it offers to clean.
+4. Use **Deep cleanup** for a numbered review of everything else, with one Confirm.
+5. Press `Ctrl+K` for the command palette, or `Ctrl+/` for the keyboard shortcuts.
 
 ## Safety model
 
@@ -76,9 +158,9 @@ Artifacts are unsigned unless the owner supplies a certificate, so SmartScreen s
 5. **Verify** re-reads state.
 6. **Log** records the result; snapshots or reinstall guidance support undo.
 
-FPM does not delete Microsoft PC Manager files, protected Windows processes or Android
-denylisted packages silently. Android package removal requires the user to acknowledge the
-warning and Unsafe packages require Expert mode plus exact package confirmation.
+FPM does not delete Microsoft PC Manager files, protected Windows processes or Android denylisted packages silently.
+Android package removal requires the user to acknowledge the warning, and Unsafe packages require Expert mode plus
+exact package confirmation.
 
 ## Build from source
 
@@ -91,10 +173,10 @@ dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReu
 dotnet run --project app/src/PCManager/PCManager.csproj
 ```
 
-Release packaging:
+Release packaging (needs Inno Setup 6; writes setup, portable zip, checksums and the SBOM to `installer-output\`):
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-release.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -Portable
 ```
 
 ## Project structure
@@ -106,48 +188,56 @@ app/src/ViewModels/ page and shell MVVM
 app/src/PCManager/  WPF shell and XAML
 app/src/Helper/     requireAdministrator typed helper
 app/tests/          xUnit safety and behavior tests
-tools/              lint, contrast, icon generation and UI probes
+tools/              lint, contrast, icon generation, SBOM and UI probes
 docs/readiness/     card plan and verified progress
 installer.iss       Inno Setup script (repo root; built by build-installer.ps1)
 ```
 
-## Privacy
+## Contributing
 
-FPM has no telemetry and no account requirement. Settings, logs, snapshots and cleanup evidence
-stay under `%LOCALAPPDATA%\FPM`. Android action logs hash the device serial rather than storing
-the raw serial.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Reports and fixes should preserve the safety rules, include focused tests
+and provide fresh build/test evidence.
 
-## Windows and Android debloat
+## Roadmap
 
-Windows debloat is a typed catalog port of Win11Debloat behavior, not an executed copy of the
-PowerShell script. Every action has detect/apply/revert behavior where the underlying Windows
-state is journalable.
+- Sign the installer and `FPM.exe` once a certificate is available.
+- Publish the first GitHub Release (setup, portable zip, checksums, SBOM) and verify a download-and-install from it.
+- Hardware sensor support for CPU/GPU temperature, which needs an owner decision on the driver.
+- Remaining accessibility evidence: screen-reader speech, 150/200 % display scaling, and a live virtual-desktop run.
 
-Android debloat uses a typed UAD package catalog and ADB command surface. Enable USB debugging
-on the phone, unlock it and accept the USB authorization prompt. FPM can offer the official
-Google platform-tools download, but it never downloads or uses a tool until the Android SDK
-license is accepted and the archive and `adb.exe` pass checksum/signature checks.
-
-## Troubleshooting
+## FAQ and troubleshooting
 
 - **SmartScreen:** verify the SHA-256 checksum and use a signed installer when available.
 - **ADB missing:** set an adb path or accept the pinned Google platform-tools download.
 - **No sensor value:** FPM reports `Unavailable` with a reason; no live reading is invented.
 - **UAC prompt:** decline or close it to leave the operation unchanged.
-- **Portable mode:** a `portable.flag` beside `FPM.exe` (or `--portable`) puts every write under
-  `.\Data` and leaves the registry and `%LOCALAPPDATA%\FPM` untouched. If that folder is not
-  writable, FPM states why and stays on its per-user data folder instead of switching silently.
+- **Portable mode:** a `portable.flag` beside `FPM.exe` (or `--portable`) puts every write under `.\Data` and leaves
+  the registry and `%LOCALAPPDATA%\FPM` untouched. If that folder is not writable, FPM states why and stays on its
+  per-user data folder instead of switching silently.
+- **Debloat is missing from the rail:** it is off by default; enable it in Settings → Features.
 
-## Contributing
+## Privacy
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Reports and fixes should preserve the safety rules,
-include focused tests and provide fresh build/test evidence.
+FPM has no telemetry and no account requirement. Settings, logs, snapshots and cleanup evidence stay under
+`%LOCALAPPDATA%\FPM`. Android action logs hash the device serial rather than storing the raw serial.
 
-## License and attribution
+## Licence
 
-FPM is licensed **GPL-3.0-or-later**. Win11Debloat attribution and the Universal Android
-Debloater GPL reference are documented in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+FPM is licensed **GPL-3.0-or-later**; see [`LICENSE`](LICENSE).
 
-All FPM branding and artwork are original. No Microsoft or Google code, icons or branding are
-redistributed. Windows and Microsoft PC Manager are trademarks of Microsoft Corporation.
-Android is a trademark of Google LLC.
+## Acknowledgements
+
+- [Win11Debloat](https://github.com/Raphire/Win11Debloat) (MIT) — the Windows debloat catalog is a typed port of its
+  behaviour; no script is executed.
+- [Universal Android Debloater](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation)
+  (GPL-3.0) — reference for the Android package catalog.
+- Every third-party component and its licence is listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+All FPM branding and artwork are original. No Microsoft or Google code, icons or branding are redistributed.
+
+## Disclaimer
+
+FPM is not affiliated with, endorsed by, or supported by Microsoft or Google. Windows and Microsoft PC Manager are
+trademarks of Microsoft Corporation; Android is a trademark of Google LLC. Use FPM at your own risk: it changes
+system state only after your explicit confirmation and keeps an undo path, but you remain responsible for the
+changes you approve.

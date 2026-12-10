@@ -1932,3 +1932,31 @@ features. Every named item is already present; nothing was built.
 | Launch | `FPM.exe --no-splash`, 12 s, then `--exit` | window **FPM**, exit **0**, 0 processes left |
 | Cleanup | `unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`, then the settings backup copied back | uninstall exit **0**, install folder and uninstall key **gone**, original `settings.json` restored (threshold back to 104857600) |
 | Not checked | The UI itself was not clicked: the setting was changed in the app's real settings store rather than through a Settings control, and no screenshot of the upgraded install was taken | not claimed |
+
+## 2026-12-10 — v8.2 compliance audit (§4, §18, §19.3, §20)
+
+Read the plan's normative sections and checked each line against the code and the repo. Three real
+deviations were found and fixed; the rest are verified or listed as open with the reason.
+
+| Plan line | Check | Result |
+|---|---|---|
+| §4 main window | `MainWindow.xaml` `Width=460 Height=680 MinWidth=360 MinHeight=520`, Maximize kept | matches |
+| §4 breakpoints | `ResponsiveLayout` 439/440/641/960, compact bottom bar | matches |
+| §4 rail **64 DIP, 11 px label** | code had **68 DIP and a 9.5 px label** (`ResponsiveLayout.RailWidth`, `MainWindow.xaml` `RailColumn` + `NavLabel`) | **fixed** — 64 DIP, 11 px, `MaxWidth` 60, `LineHeight` 14; `ResponsiveLayoutTests` updated; 6 fresh captures at 360/460/640 × Light/Dark (`artifacts/v8-rail/`) show every rail label on one line with no clipping, and 360 still uses the bottom bar |
+| §4 theme default | `SettingsExportDocument.Theme = ThemeOption.System` | matches |
+| §4 debloat visibility | `DebloatFeatureGate`, palette entry and `--debloat` only when enabled (V8-17) | matches |
+| §4 installer | `installer.iss` at root, AppId `{8A4F2C1E-…}` verbatim, `PrivilegesRequired=admin` + overrides, `OutputDir=installer-output`; `git grep "FPM.iss"` → **none** | matches |
+| §4 version | `Directory.Build.props` 1.0.0; no `3.23.3` in any artifact name | matches |
+| §6.3 surfaces | Health check 940×560 and Deep cleanup 560×760 via `FeatureSurface`; Process/Startup/Files/Deep uninstall/App updates/Troubleshoot are pages with Pop-out (7 views carry the button) | matches |
+| §6.5 label policy | resx hits for "Microsoft"/"PC Manager" are the coexistence card, the disclaimer, the notices sentence and "Microsoft Store" (a real Windows feature the plan itself names) | matches |
+| L14 every window derives from `FpmWindow` | `AiToolWindow` and `OnboardingWindow` still derived from `Window` | **fixed** — both now `FpmWindow` (XAML root + code-behind); splash, floating toolbar and region overlay stay borderless on purpose, as `FpmWindow`'s own comment documents |
+| L11 palette routes | palette has Memory, Toolbox, every feature window, Restore (Undo & recovery) and Debloat only when enabled | matches |
+| §18 README structure | README lacked the table of contents, grouped Features, Quick start, Roadmap, FAQ heading, Acknowledgements, Disclaimer, the downloads badge, the hero Light/Dark pair, the 3-column gallery, hash verification, the all-users/only-me choice, portable and uninstall steps | **fixed** — README rewritten to the §18 order; 22 relative links re-checked, 0 missing; captures that do not exist (Health check, Deep cleanup, Process, Disk analysis, floating toolbar, Settings, installer wizard) are listed as missing instead of mocked |
+| §19.3 ignore rules | `git check-ignore` on publish, installer-output, artifacts, reference, the Microsoft installer, `REA_REFERENCE_AUDIT.md`, `AGENT_STATE.md`, `docs/freebuff`, `FPM_Master_Plan_*`, `Data/` → all ignored; `git ls-files` lists none of the forbidden paths | matches |
+| §20 health check | `HealthStage` has exactly 7 stages, cancel → Incomplete (V8-06a) | matches |
+| §20 tour | 9 tour steps, skippable and replayable (V8-19) | matches |
+| §20 installer | `build-installer.ps1 -Portable` exit 0 with setup + portable + checksums + SBOM (AR-46); per-user install/upgrade/uninstall verified (AR-47, AR-37) | matches |
+| §20 gitleaks | binary absent on this machine | **open** (AR-27) |
+| §20 owner rows | `/ALLUSERS` (AR-36), coexistence (AR-38), signing (AR-35), Release-page download (V8-23) | open, owner-gated |
+| Gates after the fixes | build **0 / 0**, tests **832 / 832**, strict XAML lint **0 / 0**, contrast **OK both themes** | pass |
+| Not checked | The two re-based windows were not opened on screen after the change (build and tests only), and the rail captures cover Home at three widths, not every page | not claimed |
