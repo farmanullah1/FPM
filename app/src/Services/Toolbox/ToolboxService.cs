@@ -1,9 +1,11 @@
 using System.Drawing;
 using System.Drawing.Imaging;
+using PCManager.Core;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Infrastructure;
 using PCManager.Services.Interop;
+using PCManager.Services.Sensors;
 
 namespace PCManager.Services.Toolbox;
 
@@ -28,11 +30,13 @@ public sealed class ToolboxService : IToolboxService
 
     private readonly IToolLauncher _launcher;
     private readonly IAppLogger _logger;
+    private readonly IBatteryProbe? _battery;
 
-    public ToolboxService(IToolLauncher launcher, IAppLogger logger)
+    public ToolboxService(IToolLauncher launcher, IAppLogger logger, IBatteryProbe? battery = null)
     {
         _launcher = launcher;
         _logger = logger;
+        _battery = battery;
     }
 
     public event EventHandler? Changed;
@@ -62,6 +66,7 @@ public sealed class ToolboxService : IToolboxService
         new() { Id = "taskmgr", Title = "Task Manager", Description = "Open Windows Task Manager.", Icon3DKey = "ProcessList", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External, Target = "taskmgr.exe" },
         new() { Id = "dns-flush", Title = "DNS / network flush", Description = "Clear the DNS cache and renew the resolver state.", Icon3DKey = "Network", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External },
         new() { Id = "focus-timer", Title = "Focus timer", Description = "Start a Pomodoro timer that respects quiet mode.", Icon3DKey = "ResourceMonitor", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.LocalWindow },
+        new() { Id = "battery-report", Title = "Battery report", Description = "Generate Windows' own battery report and open it.", Icon3DKey = "Battery", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External },
 
         new() { Id = "quick-links", Title = "Quick web links", Description = "Open Bing, GitHub and Microsoft Learn.", Icon3DKey = "QuickLinks", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser },
         new() { Id = "translator", Title = "Translator", Description = "Open a full translator in your browser.", Icon3DKey = "Translate", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://translate.google.com/", RequiresProvider = true },
@@ -102,6 +107,9 @@ public sealed class ToolboxService : IToolboxService
                 case "taskmgr":
                     _launcher.Start("taskmgr.exe");
                     return OperationResult.Ok("Task Manager opened.");
+
+                case "battery-report":
+                    return GenerateBatteryReport();
 
                 case "dns-flush":
                     ProcessResult result = ProcessRunner.Run("ipconfig.exe", "/flushdns", TimeSpan.FromSeconds(20));
@@ -183,6 +191,48 @@ public sealed class ToolboxService : IToolboxService
             _logger.Error($"Tool '{toolId}' failed.", ex);
             return OperationResult.Fail(ex.Message);
         }
+    }
+
+    /// <summary>
+    /// V8-21c9b: Windows' own <c>powercfg /batteryreport</c> writes an HTML report; on a desktop
+    /// with no battery there is nothing to report, so that is said plainly instead of writing an
+    /// empty document and calling it a success.
+    /// </summary>
+    private OperationResult GenerateBatteryReport()
+    {
+        if (_battery is not null && !_battery.Read().HasBattery)
+        {
+            return OperationResult.Fail(
+                "No battery detected, so Windows has no battery data to report on this PC.");
+        }
+
+        string path = Path.Combine(AppInfo.DataFolder, "battery-report.html");
+        try
+        {
+            Directory.CreateDirectory(AppInfo.DataFolder);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("The battery report folder could not be created.", ex);
+            return OperationResult.Fail("The report folder could not be created: " + ex.Message);
+        }
+
+        ProcessResult result = ProcessRunner.Run(
+            "powercfg.exe",
+            new[] { "/batteryreport", "/output", path },
+            TimeSpan.FromSeconds(30));
+        _logger.Info($"Battery report exit code {result.ExitCode}.");
+
+        if (result.ExitCode != 0 || !File.Exists(path))
+        {
+            string detail = result.StandardError.Trim();
+            return OperationResult.Fail(detail.Length > 0
+                ? detail
+                : "Windows did not write a battery report.");
+        }
+
+        _launcher.Start(path);
+        return OperationResult.Ok($"Battery report saved to {path} and opened.");
     }
 
     /// <summary>Game Bar records the foreground window or the whole screen to MP4.</summary>

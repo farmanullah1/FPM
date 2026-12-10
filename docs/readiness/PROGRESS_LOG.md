@@ -1797,3 +1797,14 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Tests | `GlobalHotkeyTests` **8 / 8 pass** (chord spelling, modifier order, honest key code, off-until-enabled, single registration, taken chord reported, toggle releases, detach drops the window); full suite **819 / 821** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
 | Runtime | `--dev --no-splash` instance logged `Global hotkey Ctrl+Alt+Shift+H registered for the Health check window`; an injected Ctrl+Alt+Shift+H (keybd_event) logged `Global hotkey Ctrl+Alt+Shift+H opened Health check` and the `FPM - Health check` window became visible | observed |
 | Not checked | Turning the toggle off/on in the live Settings window, a real chord conflict with another app (only unit-tested via the seam), toolbar-only mode (no shell window, so nothing is registered), screenshot of the new Settings card | not claimed |
+
+## 2026-12-10 — V8-21c9b Battery report tool (§3.2 F11)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Tool entry | `Services/Toolbox/ToolboxService.cs` — System-category **Battery report** entry (Icon3D `Battery`) | listed by `GetTools()` (test) |
+| Real action | `GenerateBatteryReport()` runs Windows' own `powercfg.exe /batteryreport /output <data folder>\battery-report.html` with typed arguments and a 30 s timeout, opens the HTML, and reports the command's stderr when it fails; `IBatteryProbe` (already registered) turns a PC without a battery into **No battery detected** instead of an empty report | unit-tested; command run live |
+| Build/gates | Debug & Release build **0 warnings / 0 errors**; `lint-xaml.ps1 -Strict` **0 / 0**; i18n unchanged (**78 files / 1,046 keys / 0 literals**); contrast **OK both themes**; IconGen **113/213** | pass |
+| Tests | `BatteryReportToolTests` **2 / 2 pass** (System-category entry; no-battery desktop says so and opens nothing); full suite **821 / 823** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
+| Runtime | `powercfg /batteryreport /output …` on this PC exits **0** and writes a 58 KB HTML report (file deleted afterwards; no device data kept) | observed |
+| Not checked | Launching the card from the live Toolbox window, and the report opening in the default browser from inside FPM; no screenshot of the new card | not claimed |
