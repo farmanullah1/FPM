@@ -58,21 +58,36 @@ assets are copied or redistributed. FPM is not affiliated with Microsoft.
 
 ## NuGet dependencies
 
-Resolved by `dotnet list package` on 2026-11-27:
+Resolved by `dotnet list app/PCManager.sln package --include-transitive` on 2026-12-10:
 
 | Package | Version | Licence |
 |---|---|---|
-| `CommunityToolkit.Mvvm` | 8.3.2 | MIT |
-| `Microsoft.Extensions.DependencyInjection` | 8.0.1 | MIT |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | 8.0.2 | MIT |
-| `System.Diagnostics.EventLog` | 8.0.0 | MIT |
-| `System.Drawing.Common` | 8.0.7 | MIT |
-| `System.Management` | 8.0.0 | MIT |
-| `System.ServiceProcess.ServiceController` | 8.0.0 | MIT |
+| `CommunityToolkit.Mvvm` | 8.4.2 | MIT |
+| `Microsoft.Extensions.DependencyInjection` | 11.0.0 | MIT |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.0 | MIT |
+| `System.CodeDom` | 11.0.0 | MIT |
+| `System.Diagnostics.EventLog` | 11.0.0 | MIT |
+| `System.Drawing.Common` | 11.0.0 | MIT |
+| `System.Management` | 11.0.0 | MIT |
+| `System.Memory` | 4.6.3 | MIT |
+| `System.Security.Principal.Windows` | 5.0.0 | MIT |
+| `System.ServiceProcess.ServiceController` | 11.0.0 | MIT |
 | `System.Text.Json` | 8.0.5 | MIT |
-| `Microsoft.NET.Test.Sdk` | 17.11.1 | MIT |
-| `xunit` | 2.9.2 | Apache-2.0 |
-| `xunit.runner.visualstudio` | 2.8.2 | Apache-2.0 |
+| `Microsoft.CodeCoverage` | 18.12.0 | MIT |
+| `Microsoft.NET.Test.Sdk` | 18.12.0 | MIT |
+| `Microsoft.TestPlatform.ObjectModel` | 18.12.0 | MIT |
+| `Microsoft.TestPlatform.TestHost` | 18.12.0 | MIT |
+| `xunit` | 2.9.3 | Apache-2.0 |
+| `xunit.abstractions` | 2.0.3 | Apache-2.0 |
+| `xunit.analyzers` | 1.18.0 | Apache-2.0 |
+| `xunit.assert` | 2.9.3 | Apache-2.0 |
+| `xunit.core` | 2.9.3 | Apache-2.0 |
+| `xunit.extensibility.core` | 2.9.3 | Apache-2.0 |
+| `xunit.extensibility.execution` | 2.9.3 | Apache-2.0 |
+| `xunit.runner.visualstudio` | 4.0.1 | Apache-2.0 |
+
+`dotnet list package --vulnerable --include-transitive` reported **no vulnerable packages** for any
+of the six projects on 2026-12-10 (see `docs/readiness/PROGRESS_LOG.md`, card V8-21d).
 
 Future additions must be recorded here with their licence before merge. Planned, not yet added:
 `LibreHardwareMonitorLib` (MPL-2.0, needs a licence review and attribution when used).

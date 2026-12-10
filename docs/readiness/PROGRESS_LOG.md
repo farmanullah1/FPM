@@ -1820,3 +1820,13 @@ security/supply chain/VM matrix); V8-21c1 is complete below.
 | Tests | `ResourceAlertTests` **9 / 9 pass**; full suite **830 / 832** (2 pre-existing `AiToolTests` `PlatformNotSupportedException`) | pass |
 | Runtime | `--dev --no-splash`: log `Resource alerts monitor started (60 s cadence)`; no alert raised in 30 s because battery is above 20 % and memory below 90 % | observed |
 | Not checked | A real balloon for either threshold (would need a drained battery or 90 % memory), the Settings row toggled in a live window, and quiet mode holding an alert at runtime | not claimed |
+
+## 2026-12-10 — V8-21d Supply chain (partial)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Vulnerable packages | `dotnet list app/PCManager.sln package --vulnerable --include-transitive` against nuget.org | **no vulnerable packages** in all six projects |
+| CodeQL | new `.github/workflows/codeql.yml` — csharp with `security-extended` queries, push/PR + weekly cron, explicit `security-events: write` only on the analyze job | file committed; no run until a push (AR-41) |
+| Notices refresh | `THIRD_PARTY_NOTICES.md` NuGet table rebuilt from `dotnet list package --include-transitive` (declared + transitive, 23 rows) and the stale 2026-11-27 versions replaced; the scan result is recorded next to the table | updated |
+| Still open | SBOM generator (AR-42), gitleaks history scan (AR-27), helper replay against a live elevated pipe (AR-43), VM matrix and installer matrix (owner), helper pipe security tests | not claimed |
+| Gates | no product code changed; Debug/Release build and the full suite remain green from V8-21c9c (**830 / 832**) and strict XAML lint **0 / 0** | pass |
