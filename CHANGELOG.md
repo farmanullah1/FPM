@@ -5,6 +5,13 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+Nothing yet — everything below ships in 1.0.0.
+
+## [1.0.0] - 2026-12-10
+
+### Release
+- **Release pipeline (V8-23, 2026-12-10)**: `.github/workflows/release.yml` turns a `v*.*.*` tag into a published release — it checks the tag against `app/Directory.Build.props`, installs Inno Setup, runs `build-installer.ps1 -Portable` (build, tests, publish, installer, portable zip, SBOM, checksums), fails if any of the four artifacts is missing, extracts the version's `CHANGELOG.md` section into the release notes with install, hash-verification, SmartScreen and requirements lines, and uploads `FPM-Setup-<v>.exe`, `FPM-portable-<v>.zip`, `SHA256SUMS.txt` and `sbom.cdx.json`. The tag, the push and the published release still need the owner's explicit go-ahead; nothing was pushed.
+
 ### Docs
 - **Carried sweep audit (V8-21c9d, 2026-12-10)**: the last "still valid" v8_02 rows were checked against the code instead of being re-implemented, and each is already in place — the six-project assembly split; the AUMID identity in `AppInfo`, the installer shortcuts and two tests; every §6.3 surface routed (16 pages / 11 feature windows); the debloat journal, presets and run timeline; and the Android layer (ADB parsing, UAD list loading, backup models, denylist). No product code changed. Still open, unchanged: a live debloat apply, Android device actions, and CPU temperature pending D-043.
 

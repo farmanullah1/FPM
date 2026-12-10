@@ -1,0 +1,106 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish (for example v1.0.0)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, verify and publish
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Check the tag matches the product version
+        shell: powershell
+        run: |
+          $version = (dotnet msbuild app/Directory.Build.props -getProperty:Version).Trim()
+          $expected = 'v' + $version
+          if ($env:TAG -ne $expected) {
+            throw "Tag '$($env:TAG)' does not match app/Directory.Build.props Version '$version' (expected '$expected')."
+          }
+          Write-Host "Tag $($env:TAG) matches version $version"
+
+      - name: Build, test, package
+        shell: powershell
+        run: .\build-installer.ps1 -Portable
+
+      - name: Check the release folder is complete
+        shell: powershell
+        run: |
+          $required = @(
+            "installer-output\FPM-Setup-$($env:TAG.TrimStart('v')).exe",
+            "installer-output\FPM-portable-$($env:TAG.TrimStart('v')).zip",
+            "installer-output\SHA256SUMS.txt",
+            "installer-output\sbom.cdx.json")
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) { throw "Missing release artifact: $file" }
+            Write-Host ("{0}  {1:N1} MB" -f $file, ((Get-Item $file).Length / 1MB))
+          }
+
+      - name: Extract release notes from the changelog
+        shell: powershell
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($version))\]" | Select-Object -First 1).LineNumber
+          if (-not $start) { throw "CHANGELOG.md has no '## [$version]' section; add it before tagging." }
+          $rest = $lines[$start..($lines.Count - 1)]
+          $end = ($rest | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+          $body = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          $footer = @(
+            '',
+            '### Install',
+            '',
+            '1. Download `FPM-Setup-' + $version + '.exe` below and run it, or use `FPM-portable-' + $version + '.zip` for a portable copy.',
+            '2. Verify the download: `Get-FileHash .\FPM-Setup-' + $version + '.exe -Algorithm SHA256` must match `SHA256SUMS.txt`.',
+            '3. Silent install: `FPM-Setup-' + $version + '.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.',
+            '',
+            'The installer is unsigned, so SmartScreen may show "Windows protected your PC": choose **More info** then **Run anyway**,',
+            'and check the hash first. Windows 10/11 x64 with the .NET 8 desktop runtime (the installer bundles it).',
+            '`sbom.cdx.json` lists the resolved NuGet packages; no telemetry is collected.')
+          Set-Content -Path release-notes.md -Value ($body + $footer) -Encoding utf8
+          Write-Host "Release notes: $((Get-Content release-notes.md).Count) lines"
+
+      - name: Publish the GitHub release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          gh release create $env:TAG --title "FPM $version" --notes-file release-notes.md --verify-tag `
+            "installer-output\FPM-Setup-$version.exe" `
+            "installer-output\FPM-portable-$version.zip" `
+            "installer-output\SHA256SUMS.txt" `
+            "installer-output\sbom.cdx.json"
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)." }

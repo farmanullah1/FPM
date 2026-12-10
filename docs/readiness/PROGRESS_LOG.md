@@ -1881,3 +1881,16 @@ features. Every named item is already present; nothing was built.
 |---|---|---|
 | Installer build | `build-installer.ps1` step 6 is now **SBOM and checksums**: it runs `tools/generate-sbom.ps1 -OutputPath installer-output\sbom.cdx.json`, throws on a non-zero exit, then hashes `.exe`, `.zip` and `.json` into `SHA256SUMS.txt`; the header description updated | wired; `Parser::ParseFile` reports **parse OK** |
 | Not checked | A full `build-installer.ps1` run (it re-publishes and recompiles the installer, minutes long) — the checksum ordering is therefore read, not executed; `installer-output\` still holds the V8-02/AR-30 artifacts | not claimed |
+
+## 2026-12-10 — V8-23 release pipeline (owner-gated publish)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Workflow | new `.github/workflows/release.yml`: triggers on tag `v*.*.*` (plus `workflow_dispatch` with an existing tag), `permissions: contents: read` at the top and `contents: write` only on the release job, `concurrency` without cancel | created; YAML parsed locally, step order `Check out → .NET 8 → Inno Setup → tag check → build → artifact check → notes → gh release create` |
+| Version gate | job runs `dotnet msbuild app/Directory.Build.props -getProperty:Version` (the same call `build-installer.ps1` uses) and throws unless the tag equals `v<Version>` | 1.0.0 ↔ `v1.0.0` |
+| Build | `.\build-installer.ps1 -Portable` on `windows-latest` after `choco install innosetup`; `Find-Iscc` already probes `%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe`, which is where Chocolatey installs it | covered by the existing script |
+| Artifact gate | the workflow fails unless `FPM-Setup-<v>.exe`, `FPM-portable-<v>.zip`, `SHA256SUMS.txt` and `sbom.cdx.json` all exist in `installer-output\`, printing each size | wired |
+| Release notes | extracts the `## [<version>]` section of `CHANGELOG.md` and appends install steps, `Get-FileHash` verification, the unsigned-build SmartScreen note and the Windows 10/11 + bundled runtime requirement | `CHANGELOG.md` now has a `## [1.0.0] - 2026-12-10` section (the previous Unreleased block) and a fresh empty Unreleased heading |
+| Publishing | `gh release create $TAG --title "FPM <v>" --notes-file release-notes.md --verify-tag` with the four artifacts, `GH_TOKEN` from `secrets.GITHUB_TOKEN`; no third-party actions beyond checkout/setup-dotnet | pinned to the same action majors as `ci.yml` |
+| Not run | No tag, no push and no release: Q-05 keeps that with the owner. The workflow itself has never executed on a runner (it first runs on the owner's tag), so its steps are parsed and reasoned, not observed | not claimed |
+| Still owner-gated | All-users install (`/ALLUSERS`), the 3.23.3.0 → 1.0.0 upgrade, coexistence with Microsoft PC Manager, signing (AR-35), and the download-from-Release-Page install check | open |
