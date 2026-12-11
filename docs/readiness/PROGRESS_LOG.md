@@ -2460,3 +2460,25 @@ proves it; nothing is marked passed on inspection alone.
 
 Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Portable` exit 0,
 `sha256sum -c` OK, `repo-audit.py` 0 errors, `ignore-check.py` 0 problems.
+
+### V9-01 — hygiene (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| Audit tools | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/tests/test_audit_tools.py` | **0 errors** (191 pre-existing wording warnings) · **0 problems** · 3/3 |
+| Ignore rules | `git check-ignore -v` on `New Prompts/AGENTS.md`, `farmanullah-readme/README.md`, `rust/target/x`, `app/artifacts/dev/Debug/net8.0` | the two owner folders were listed as `.New Prompts/` and `.farmanullah-readme/`, so with the leading dot **neither rule matched**; corrected to the real paths, `/rust/target/` added for the coming workspace, `/app/artifacts/` added so 17 MB of generated dev-instance output stops appearing as untracked. `git status` after: clean |
+| Provenance | `docs/legal/ASSET_PROVENANCE.md` | font row filled from `FontFamily` in `app/src` (only `Segoe UI Variable Text/Display`, `Segoe UI`, `Consolas`; no font file tracked) and a sounds row from `git ls-files` (no `*.wav`/`*.mp3`/`*.ogg`). The `author-logo.png` row claimed a file that **did not exist** on disk |
+| Logo (owner choice) | resized the owner's `farmanullah-readme/assets/logo.png` (2688×1512, 4.6 MB) to **320×180 PNG, 35 KB**, no crop, and wrote both demanded paths | `app/src/PCManager/Assets/Brand/author-logo.png` and `docs/branding/author-logo.png`; the provenance row now records the source, the resize and the date |
+| Fresh clone | `git clone --branch net10 . artifacts/clone-check` (HEAD `606e1f8`) → `dotnet restore` → documented build + test commands | build **0 warnings / 0 errors** and **856 / 856** tests from a clean checkout. The very first build of that clone reported 1 warning that did not reproduce on the rebuild and whose text was not captured — recorded as unproven rather than explained away |
+| Not checked | no `gitleaks` run (absent, AR-27); the owner folders stay untracked (ignored, not added) | stated |
+
+### V9-03 — licence gates (PARTIAL, 2026-12-11)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| UAD licence text | `grep -n "later version" reference/universal-android-debloater/LICENSE` → **4 hits**; `Cargo.toml` → `license = "GPL-3.0"` | the previously committed check claimed **0 hits** — wrong. All four hits are the GPL's own §5 note and the "How to Apply" appendix (line 640), i.e. boilerplate, not a grant. Corrected with the real output; reading stays **GPL-3.0-only** |
+| Data scope | `python` comparison of `reference/…/resources/assets/uad_lists.json` and the embedded copy | **2,400 entries, 0.81 MB, JSON-equal** — provenance of the shipped data is now exact (upstream `11f27c6`, `uad_gui` 0.5.1) |
+| Owner decision | answered in this session (2026-12-11) | **ask upstream, keep the data gated meanwhile**: nothing removed; Android debloat stays off by default, hidden until enabled and experimental; no new UAD-derived datum while the question is open. Written into `docs/legal/UAD_LICENCE_CHECK.md` |
+| Attribution | new `app/src/Core/Assets/android/UAD_NOTICE.txt`; `THIRD_PARTY_NOTICES.md` UAD block rewritten | names the upstream repo, commit, file, entry count, the GPL-3.0-only reading and the open question; the old text wrongly called the licences "compatible" and pointed at `universal-android-debloater-next-generation` |
+| Open finding | `grep -rn uad_lists app/src` | `Services/Android/PackageListProvider.cs` fetches `uad_lists.json` from `raw.githubusercontent.com` — a network path **outside the L26 allow-list**. Recorded as an open defect; not changed in this card |
+| Not checked | the upstream answer; any change to the Android module | stated |

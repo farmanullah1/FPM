@@ -213,3 +213,19 @@ Owner-runtime checks are recorded open, never as passed.
 **Next card:** V8-23 remains the only open card, and only its owner-gated half is left — it is now one owner decision away (pipeline committed, artifacts built green, 832 / 832 tests green) — commit the tree, then `git tag v1.0.0 && git push origin main --tags` once the owner confirms; `release.yml` does the rest and the download-and-install check closes the card. Every other V8 card is closed, and what remains outside V8-23 needs the owner (installer/VM matrix, signing, D-043 CPU temperature) or a live environment (elevated helper replay, Android device, live debloat apply). V8-22 closed 2026-12-10 (README accuracy, links, URL consistency, About text; GitHub description/topics remain deferred to the owner). V8-21d2 closed the SBOM row (AR-42) with a repo-local generator; AR-27 (gitleaks locally), AR-41 (CodeQL run), AR-43 (elevated helper replay) and the VM matrix stay open. The only V8-21b items left are human-blocked: Narrator/NVDA speech, DPI 150/200 % and subjective visual taste.
 
 | HM-07 | Coexistence notice for Microsoft PC Manager | **DONE 2026-12-10** — `CoexistenceMatch` + `ICoexistenceProbe`/`CoexistenceProbe` (Uninstall keys in three hives, then process list; failure ⇒ hidden), dismissible Home card with persisted `CoexistenceNoticeDismissed`, three resx keys, `CoexistenceMatchTests` 18 cases, suite **856 / 856**, build 0/0, strict lint 0/0, i18n 79 / 1,052 / 0. Live: Home at 460 DIP unchanged and the card correctly absent (Microsoft PC Manager is not installed here), so the visible state is not evidenced on this PC. |
+
+## V9 wave (plan: `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, git-ignored)
+
+| Wave | Cards | Status |
+|---|---|---|
+| V9-A Foundation | V9-00a, V9-00, V9-49, V9-49b | **V9-00a DONE** (`dd2a572`), **V9-00 DONE** (`4f148aa`), **V9-49 DONE** (`f1ae628`, branch `net10`); **V9-49b blocked** — there is no first-party Rust to organize, and an empty workspace is invalid (`cargo test`: "the workspace has no members"), so it starts with the first crate in V9-81 |
+| V9-B Hygiene | V9-01, 01b, 02, 03 | **V9-01 DONE 2026-12-11** — audit tools + both gates at 0, ignore rules corrected to their real paths, provenance and recovery docs filled, owner logo placed at 320×180 in both demanded locations, and a fresh `net10` clone builds 0/0 with **856 / 856** tests. **V9-01b owner-gated** (history rewrite; the agent never pushes). **V9-02 / V9-03 PARTIAL** — `.gitleaks.toml` and the CI secret-scan job are in place but gitleaks is absent on this PC (AR-27), and the UAD reading is **GPL-3.0-only**: the owner decided on 2026-12-11 to ask upstream and keep the data gated (off by default, experimental, no new data), with the open network-fetch question in `docs/legal/UAD_LICENCE_CHECK.md` |
+| V9-C Rules and safety | V9-04, 05, 73, 74, 76 | not started |
+| V9-D v1.0.0 | V9-26, 27 | not started (owner tags) |
+| V9-E Downloads | V9-80 … 85 | not started |
+| later waves | see `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §5 | not planned in detail |
+
+**Current position:** `net10` branch, three commits ahead of `main`'s v9 work and **not merged**
+(owner decides). Gates: build 0/0, 856/856, strict XAML lint 0/0, i18n 79/1,053/0, contrast OK both
+themes, IconGen 113/213, repo-audit 0 errors, ignore-check 0 problems, installer exit 0 with
+`sha256sum -c` OK on all three artifacts.

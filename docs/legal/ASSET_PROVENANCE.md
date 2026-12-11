@@ -14,11 +14,19 @@ generator on 2026-12-11 (card V9-00); nothing is from memory.
 | `docs/images/debloat-{windows,android}-light.png` | debloat page screens | **FPM's own screens** | © owner | no | 2026-12-11 |
 | `app/screenshots/{Home,Protection,Storage,Apps,Settings,Toolbox,FloatingToolbar}.png` | older README screens | **FPM's own screens** | © owner | no | 2026-12-11 |
 | `installer/wizard-large.bmp`, `installer/wizard-small.bmp` | Inno Setup wizard art | **original**, composed from `docs/images/logo.png` (gold gradient + emblem) | © owner, GPL-3.0-or-later | no | 2026-12-11 (created in the v8 compliance round) |
-| `app/src/PCManager/Assets/Brand/author-logo.png` | author logo (FA emblem) | original, owner-made | © owner, all rights reserved | no | 2026-12-11 |
+| `app/src/PCManager/Assets/Brand/author-logo.png`, `docs/branding/author-logo.png` | author badge (owner's FA logo) | owner-made original, resized to **320×180 PNG (35 KB)** from the owner's `farmanullah-readme/assets/logo.png` (2688×1512); no cropping, no retouching | © owner, all rights reserved | no | 2026-12-11 — both files created and opened at that size in this pass (step 4 of card V9-01) |
 
 No Microsoft icon, screenshot, font, sound or artwork is present in the repo or the shipped app; the
 only Microsoft strings are identifiers in the safety lists (`Core/AppInfo.cs`, `Core/Models/
 AppxPackage.cs`, `Core/Processes/CoexistenceMatch.cs`) and the notices that say they are not copied.
+
+## Fonts and sounds (card V9-01)
+
+- **Fonts:** `FontFamily` in `app/src` names only Windows system fonts — `Segoe UI Variable Text`,
+  `Segoe UI Variable Display` with `Segoe UI` fallback, and `Consolas` for monospaced values — and
+  bundles **no** font file (`git ls-files` matches no `*.ttf`/`*.otf`/`*.woff2`). Nothing to list.
+- **Sounds:** `git ls-files` matches **no** `*.wav`/`*.mp3`/`*.ogg`; FPM plays only Windows system sounds.
+  Re-confirm when Audio Guard lands (V9-10…12).
 
 ## Rows still to be created
 

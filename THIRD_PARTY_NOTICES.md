@@ -38,12 +38,18 @@ Source: <https://github.com/Raphire/Win11Debloat>
 
 ### Universal Android Debloater (UAD)
 
-FPM ports UAD's package lists and debloat behaviour to native C#. UAD is licensed
-**GPL-3.0**; FPM's GPL-3.0-or-later licence is compatible. UAD's source and licence text are
-available at <https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation>.
+FPM ports UAD's package lists and debloat behaviour to native C#. The shipped data is
+`app/src/Core/Assets/android/uad_lists.json` — **2,400 entries, 0.81 MB**, taken from the reference
+checkout at commit `11f27c6` (`uad_gui` 0.5.1, <https://github.com/0x192/universal-android-debloater>).
 
-When the ported list lands (`Assets/android/uad_lists.json`), keep the upstream copyright notice
-in the file header and record the exact upstream commit here.
+UAD declares the bare SPDX identifier `license = "GPL-3.0"` and grants no "or later", so the honest
+reading is **GPL-3.0-only** — which cannot simply be relicensed under FPM's GPL-3.0-or-later. This is
+an **open licensing question** (card V9-03): the owner is asking the UAD maintainers, and meanwhile the
+Android debloat module stays **off by default, hidden until enabled and experimental**, with no new
+UAD-derived data added. See `docs/legal/UAD_LICENCE_CHECK.md` for the exact evidence and the decision. The upstream
+attribution now ships beside the data in `app/src/Core/Assets/android/UAD_NOTICE.txt`; the reference
+file and the embedded copy were compared on 2026-12-11 and are JSON-equal (2,400 entries). Record any
+new upstream commit before changing the data.
 
 ### Android platform-tools
 
