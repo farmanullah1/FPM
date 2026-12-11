@@ -1063,4 +1063,7 @@
   <data name="Ui_f53a07ff67" xml:space="preserve"><value>Show tips on Home</value></data>
   <data name="Ui_tips_scroll" xml:space="preserve"><value>Scrollable list of tips</value></data>
   <data name="Ui_7ba707c406" xml:space="preserve"><value>A rotating tip on Home. Closing the card turns this off; Settings can bring it back.</value></data>
+  <data name="Ui_0ce4f81747" xml:space="preserve"><value>Microsoft PC Manager is also on this PC</value></data>
+  <data name="Ui_339c22ee94" xml:space="preserve"><value>Two cleaners doing the same work can fight over the same temporary files. FPM leaves its files, services and settings alone - pick one as your main cleaner.</value></data>
+  <data name="Ui_7442654455" xml:space="preserve"><value>Dismiss the Microsoft PC Manager notice</value></data>
 </root>

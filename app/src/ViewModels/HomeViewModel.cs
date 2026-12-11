@@ -33,6 +33,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     private readonly IToolLauncher _launcher;
     private readonly IAiToolWindowService _aiTools;
     private readonly IAppLogger _logger;
+    private readonly ICoexistenceProbe _coexistence;
     private readonly DispatcherTimer _timer;
 
     private DateTime _lastSmartBoost = DateTime.MinValue;
@@ -51,6 +52,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         BatteryStatusViewModel battery,
         TemperatureStatusViewModel temperature,
         HealthScoreViewModel healthScore,
+        ICoexistenceProbe coexistence,
         IAppLogger logger)
     {
         _boost = boost;
@@ -65,10 +67,18 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         Battery = battery;
         Temperature = temperature;
         HealthScore = healthScore;
+        _coexistence = coexistence;
         _logger = logger;
 
         // HM-01: the close button persists, and Settings can bring the card back.
         _isTipVisible = settings.Current.ShowHomeTips;
+
+        // HM-07: only worth asking when the user has not dismissed the notice already.
+        DismissCoexistenceCommand = new RelayCommand(DismissCoexistence);
+        if (!settings.Current.CoexistenceNoticeDismissed)
+        {
+            _ = CheckCoexistenceAsync();
+        }
 
         // The command itself must not disable the button during the 2 s result window; the
         // in-flight phase and the guard below own re-entry instead.
@@ -162,11 +172,18 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     public RelayCommand PreviousTipCommand { get; }
     public RelayCommand NextTipCommand { get; }
     public RelayCommand DismissTipCommand { get; }
+
+    /// <summary>HM-07: hides the Microsoft PC Manager notice and remembers the choice.</summary>
+    public RelayCommand DismissCoexistenceCommand { get; }
     public RelayCommand OpenMemoryCommand { get; }
     public RelayCommand OpenStorageCommand { get; }
 
     [ObservableProperty]
     private bool _isTipVisible = true;
+
+    /// <summary>HM-07: Microsoft PC Manager is on this PC and the notice was not dismissed.</summary>
+    [ObservableProperty]
+    private bool _isCoexistenceVisible;
 
     [ObservableProperty]
     private string _boostStatusText = "0 KB of temporary files released so far.";
@@ -377,6 +394,30 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
                 StatusMessage = "Opened the tips window.";
                 return;
         }
+    }
+
+    /// <summary>
+    /// HM-07: shows the notice only when the probe positively finds Microsoft PC Manager. A failed
+    /// or slow read leaves it hidden — the card never guesses.
+    /// </summary>
+    private async Task CheckCoexistenceAsync()
+    {
+        try
+        {
+            IsCoexistenceVisible = await _coexistence.IsMicrosoftPcManagerPresentAsync().ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            IsCoexistenceVisible = false;
+            _logger.Info($"Coexistence probe failed: {ex.Message}");
+        }
+    }
+
+    private void DismissCoexistence()
+    {
+        IsCoexistenceVisible = false;
+        _settings.Current.CoexistenceNoticeDismissed = true;
+        _settings.Save();
     }
 
     /// <summary>HM-01: closing the card persists, and Settings → General can bring it back.</summary>

@@ -25,6 +25,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <!-- ============================ A: contextual tip ============================ -->
@@ -122,8 +123,44 @@
                 </Grid>
             </Border>
 
+            <!-- ==================== HM-07: Microsoft PC Manager coexistence ==================== -->
+            <!-- Only shown when the probe finds it installed or running; read-only, never cleaned. -->
+            <Border x:Name="CoexistenceCard" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                    Style="{StaticResource Card}" Padding="{StaticResource Home.CardPaddingTight}" Margin="{StaticResource Thickness.Bottom.2}"
+                    Visibility="{Binding IsCoexistenceVisible, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Width="36" Height="36" CornerRadius="{StaticResource Radius.Card}"
+                            Background="{DynamicResource App.AccentSoft}"
+                            VerticalAlignment="Center">
+                        <controls:Icon3D Key="Shield" Size="21"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="{StaticResource Home.TipBodyMargin}" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Path=[Ui_0ce4f81747], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                   FontSize="12" FontWeight="Bold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Path=[Ui_339c22ee94], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                   FontSize="10.5" Foreground="{DynamicResource App.Subtle}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Home.TextGap}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Style="{StaticResource IconButton}" VerticalAlignment="Top"
+                            Command="{Binding DismissCoexistenceCommand}"
+                            AutomationProperties.Name="{Binding Path=[Ui_7442654455], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                            ToolTip="{Binding Path=[Ui_7442654455], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
+                        <TextBlock Text="&#x2715;" FontSize="8" />
+                    </Button>
+                </Grid>
+            </Border>
+
             <!-- ============================ B: PC boost hero ============================ -->
-            <Border x:Name="BoostCard" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+            <Border x:Name="BoostCard" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
                     tour:TourAnchor.Key="boost"
                     Style="{StaticResource Card}" Padding="{StaticResource Home.CardPadding}" Margin="{StaticResource Thickness.Bottom.2}">
                 <StackPanel>
@@ -255,7 +292,7 @@
             </Border>
 
             <!-- ============================ C: 2x2 quick actions ============================ -->
-            <Grid x:Name="UtilityGrid" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="{StaticResource Thickness.Bottom.2}">
+            <Grid x:Name="UtilityGrid" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="{StaticResource Thickness.Bottom.2}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -380,7 +417,7 @@
             </Grid>
 
             <!-- ==================== D: one-click cleanup + status chips ==================== -->
-            <Border x:Name="CleanupCard" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+            <Border x:Name="CleanupCard" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
                     Style="{StaticResource Card}" Padding="{StaticResource Home.CardPadding}" Margin="{StaticResource Thickness.Bottom.2}">
                 <StackPanel>
                     <Grid>
@@ -439,11 +476,11 @@
             </Border>
 
             <!-- ==================== E: health score (v7 §9) ==================== -->
-            <views:HealthScoreView Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
+            <views:HealthScoreView Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3"
                                    DataContext="{Binding HealthScore}" Margin="{StaticResource Thickness.2}" />
 
             <!-- ============================ D: compact capture strip ============================ -->
-            <Border x:Name="CaptureCard" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
+            <Border x:Name="CaptureCard" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
                     Style="{StaticResource Card}" Padding="{StaticResource Home.CardPaddingTight}" Margin="{StaticResource Thickness.None}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -479,7 +516,7 @@
                 </Grid>
             </Border>
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
+            <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3"
                        Text="{Binding StatusMessage}" FontSize="9"
                        Foreground="{DynamicResource App.Subtle}"
                        Margin="{StaticResource Home.FooterMargin}" TextTrimming="CharacterEllipsis"

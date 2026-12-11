@@ -2039,3 +2039,17 @@ Settings switch.
 | Gates | suite **838 / 838**, build 0/0, strict XAML lint 0/0, i18n 79 files / 1,049 keys / 0 literals, contrast OK both themes | green |
 
 Remaining limitation: the `Troubleshoot` rail label wraps mid-word at 64 DIP; shortening the label or widening the rail are the only cures, both visible deviations from v8.2 §4 so neither was taken unasked.
+
+### HM-07 — Microsoft PC Manager coexistence notice
+
+| Step | Evidence | Result |
+|---|---|---|
+| Detection | `Core/Processes/CoexistenceMatch` recognises the `MSPCManager` Uninstall key, an Uninstall `DisplayName` containing both "Microsoft" and "PC Manager", and the four shipped process names (`MSPCManager`, `MSPCManagerService`, `MSPCManagerCore`, `MPCMDRUN`) | identification only, no action |
+| Probe | `ICoexistenceProbe` / `Services/Protection/CoexistenceProbe` read HKLM 64-bit, HKLM 32-bit and HKCU Uninstall roots, then the process list; a security, access or IO failure returns **false**, so the card never appears on a guess | read-only |
+| Card | `HomeView` gained a row-1 notice (shield icon, title, one-line explanation, dismiss ✕) bound to `IsCoexistenceVisible`; `HomeViewModel.DismissCoexistence` hides it and persists `CoexistenceNoticeDismissed` | rows shifted 1→2…5→6, layout verified below |
+| Text | three new resx keys (`Ui_0ce4f81747`, `Ui_339c22ee94`, `Ui_7442654455`), 1,052 keys total | i18n lint green |
+| Tests | `CoexistenceMatchTests` 18 cases (display names, key names, process names incl. `.exe` and lower case, nulls); suite **838 → 856 / 856** | green |
+| Live | `FPM DEV` Home at 460 DIP, `artifacts/hm07/home-light-460.png` inspected: tip, boost, 2×2 grid, one-click and capture rows all in place and the notice is **absent** because Microsoft PC Manager is not installed here (`DisplayName -like '*PC Manager*'` returns nothing) | hidden-when-absent proven; shown-when-present not provable on this PC |
+| Gates | build 0/0, strict XAML lint 0/0, i18n 79 files / 1,052 keys / 0 literals, contrast OK both themes | green |
+
+Not checked: the notice was never seen in a visible state, because Microsoft PC Manager is not installed on this machine and installing it is out of scope.

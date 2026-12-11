@@ -74,6 +74,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IAppxPackageService, AppxPackageService>();
         services.AddSingleton<IAppUpdateService, WingetAppUpdateService>();
         services.AddSingleton<IAppSignatureService, AppSignatureService>();
+        services.AddSingleton<ICoexistenceProbe, CoexistenceProbe>();
         services.AddSingleton<ISystemRepairService, SystemRepairService>();
         services.AddSingleton<IDefenderStatusService, DefenderStatusService>();
         services.AddSingleton<IWindowsUpdateStatusService, WindowsUpdateStatusService>();

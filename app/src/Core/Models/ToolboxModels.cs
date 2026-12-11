@@ -91,6 +91,9 @@ public sealed class AppSettings
     /// <summary>HM-01: show the tip card on Home; the card's close button clears this.</summary>
     public bool ShowHomeTips { get; set; } = true;
 
+    /// <summary>HM-07: the Home notice about Microsoft PC Manager was dismissed for good.</summary>
+    public bool CoexistenceNoticeDismissed { get; set; }
+
     /// <summary>SH-07: reopen the page that was open when the app last closed.</summary>
     public bool RememberLastPage { get; set; } = true;
 
