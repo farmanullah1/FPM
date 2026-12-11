@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <ApplicationIcon>Assets\fpm.ico</ApplicationIcon>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
@@ -52,14 +52,14 @@
        runtime and show the "install or update .NET" dialog. -->
   <Target Name="CopyElevatedHelper" AfterTargets="Build">
     <ItemGroup>
-      <ElevatedHelperFiles Include="..\Helper\bin\$(Configuration)\net8.0-windows\*.*" />
+      <ElevatedHelperFiles Include="..\Helper\bin\$(Configuration)\$(TargetFramework)\*.*" />
     </ItemGroup>
     <Copy SourceFiles="@(ElevatedHelperFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
 
   <ItemGroup>
-    <!-- Matches the net8.0-windows target; 11.0.0 warns that it is untested here. -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <!-- Version verified with "dotnet list package" outdated reporting on 2026-12-11 (card V9-49). -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Interop;
 
 namespace PCManager.Services.Apps;
 
@@ -26,9 +27,14 @@ public sealed class AppSignatureService : IAppSignatureService
 
         try
         {
-            using X509Certificate certificate = X509Certificate.CreateFromSignedFile(path);
-            using var certificate2 = new X509Certificate2(certificate);
-            string publisher = certificate2.GetNameInfo(X509NameType.SimpleName, forIssuer: false);
+            using X509Certificate2? certificate = AuthenticodeSigner.TryRead(path);
+
+            if (certificate is null)
+            {
+                return "Unsigned";
+            }
+
+            string publisher = certificate.GetNameInfo(X509NameType.SimpleName, forIssuer: false);
 
             return string.IsNullOrWhiteSpace(publisher)
                 ? "Signed (publisher name unavailable)"

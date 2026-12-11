@@ -2394,3 +2394,25 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 | Written | `docs/readiness/V9_REMOTE_CHECK.md` | verdict + exact refs |
 | Not checked | GitHub code-search for the file name (API scope), and whether any fork exists — both stated in the report | not claimed |
 | Never | no push, no tag, no rewrite in this card | obeyed |
+
+### V9-49 — retarget to .NET 10 LTS (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| SDK | `dotnet --list-sdks` → `8.0.428`, `10.0.405` | pinned **10.0.405** in the root and `app/global.json` (`rollForward: latestFeature`) |
+| Branch | `git branch --show-current` → `net10` | work stays off `main`; the `net8` rollback is the current `main` head `4f148aa` until v1.0.0 is tagged |
+| Targets | 6 projects: Core `net10.0`; Services, ViewModels, PCManager, Helper, Tests `net10.0-windows` | all build |
+| Redundant reference | `dotnet restore` → `NU1510` for `System.Text.Json` in Core and ViewModels | explicit references removed (shared framework on .NET 10); package left the graph |
+| Packages | `dotnet list app/PCManager.sln package --outdated` (2026-12-11) | `Microsoft.Extensions.DependencyInjection(.Abstractions)`, `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog`, `System.Drawing.Common` → **11.0.1**; `Microsoft.NET.Test.Sdk` **18.13.0**; `xunit.runner.visualstudio` **4.0.2**. The former 8.0.x pins existed only because net8 had no net10 asset |
+| Breaking change 1 | `PCManager.csproj` `CopyElevatedHelper` globbed `..\Helper\bin\$(Configuration)\net8.0-windows\*.*` | **would have shipped no `FPM.Helper.exe`**; now `$(TargetFramework)`; `FPM.Helper.exe`/`.dll`/`.deps.json` verified in `bin\Debug\net10.0-windows` |
+| Breaking change 2 | `SYSLIB0057` on `X509Certificate.CreateFromSignedFile` in `AppSignatureService` and `AdbSignatureVerifier` | no replacement exists in `X509CertificateLoader` (it loads plain certificate files only), so the signer is now read through `CryptQueryObject`/`CryptMsgGetParam`/`CertFindCertificateInStore` in `Services/Interop/NativeMethods.cs` + `AuthenticodeSigner.cs`, and the certificate DER is loaded with `X509CertificateLoader.LoadCertificate`. **No suppression added.** A first attempt with `LoadCertificateFromFile` returned `Unsigned` for a really signed binary and `DeepUninstallTests` caught it — the test now passes against a real signed binary |
+| Breaking change 3 | `CA2022` in `N1ServicesTests` (unchecked `ReadAsync`) | byte count captured and the zero-read case returns early |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** (Debug and Release) |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build` | **856 / 856 passed**, 0 failed, 0 skipped |
+| Gates | `lint-xaml.ps1 -Strict`; `contrast-check.ps1`; `lint-i18n.ps1`; `IconGen -- --check`; `repo-audit.py`; `ignore-check.py` | **0 literals / 0 files**; contrast **OK both themes**; **79 files / 1,053 keys / 0 literals**; **113 icons / 213 geometries**; **0 errors** (191 pre-existing wording warnings); **0 problems** |
+| SBOM | `tools/generate-sbom.ps1` | **21 components** from 6 restored projects (one fewer than the 22 of the net8 graph: `System.Text.Json` left, everything else moved to 11.0.1/18.13.0) |
+| Installer | `build-installer.ps1 -Portable` | exit **0**; `FPM-Setup-1.0.0.exe` **52.3 MB**, `FPM-portable-1.0.0.zip` **73.4 MB**, ISCC "Successful compile (71.485 sec)", `SHA256SUMS.txt` + `sbom.cdx.json` written |
+| Docs/CI | `AGENTS.md`, `app/README.md`, `THIRD_PARTY_NOTICES.md`, `ci.yml`/`codeql.yml`/`release.yml` | .NET 10 + `dotnet-version: 10.0.x`, net10 output path, package table and SBOM note updated |
+| Startup / memory | `artifacts/measure-startup.ps1`, self-contained ReadyToRun publish of both trees, 3 runs each, `MainWindowHandle` polled every 20 ms, memory read 5 s after the window appears | **.NET 8**: 1402 / 1474 / 3144 ms cold start, working set **167.9–183.9 MB**, private **84.6–98.6 MB**. **.NET 10**: 1824 / 1924 / 2014 ms, working set **166.1–186.4 MB**, private **84.8–102.2 MB**. Steady-state memory is unchanged; the first run of each tree is cold-file-cache noise, so the ranges overlap and no speedup or regression is claimed |
+| Live | published `FPM.exe` opened its main window and `FPM.exe --exit` returned with **0** processes left | app starts on the .NET 10 runtime |
+| Not checked | a clean-VM install/uninstall of the rebuilt setup (owner-gated, no VM here); any CI run (nothing pushed); the four gates' output inside GitHub Actions; a long interactive session for WPF behaviour changes beyond startup; non-125 % DPI and screen-reader runs on .NET 10; Inno's per-user install of **this** build |

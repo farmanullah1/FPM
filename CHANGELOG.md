@@ -5,7 +5,12 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
-Nothing yet — everything below ships in 1.0.0.
+### Changed
+- **Retargeted to .NET 10 LTS (V9-49, 2026-12-11)**: .NET 8 left support on 2026-11-10, so all six projects now target `net10.0` / `net10.0-windows` and both `global.json` files pin SDK **10.0.405**. Packages were moved to the versions `dotnet list package --outdated` reported (the `Microsoft.Extensions.*`, `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog` and `System.Drawing.Common` 8.0.x pins existed only for the net8 build), and the explicit `System.Text.Json` references were removed because it is part of the shared framework. CI, the release workflow and CodeQL pin `dotnet-version: 10.0.x`. Gates on .NET 10: build **0/0**, **856 / 856** tests, strict XAML lint 0 literals, contrast OK both themes, i18n 79 files / 1,053 keys / 0 literals, IconGen 113 / 213, repo audit 0 errors; installer exit 0 (setup 52.3 MB, portable 73.4 MB, 21-component SBOM).
+
+### Fixed
+- **Elevated helper would have vanished from the .NET 10 build**: `PCManager.csproj` copied the helper from a hard-coded `net8.0-windows` folder, so the app would have shipped without `FPM.Helper.exe` and every elevated cleanup action would have failed. The glob now uses `$(TargetFramework)`.
+- **Signature reading rewritten for current .NET (V9-49)**: `X509Certificate.CreateFromSignedFile` is obsolete and `X509CertificateLoader` cannot read Authenticode content, so `AppSignatureService` and the ADB signature verifier now read the signer through `CryptQueryObject` (`Services/Interop/NativeMethods.cs`, `AuthenticodeSigner.cs`) and load the certificate DER with `X509CertificateLoader`. No warning suppression was added; the test that reads a real signed Windows binary passes.
 
 ## [1.0.0] - 2026-12-10
 

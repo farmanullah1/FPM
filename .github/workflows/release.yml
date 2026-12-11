@@ -33,10 +33,10 @@ jobs:
           ref: ${{ env.TAG }}
           fetch-depth: 0
 
-      - name: Set up .NET 8
+      - name: Set up .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
@@ -87,7 +87,7 @@ jobs:
             '3. Silent install: `FPM-Setup-' + $version + '.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.',
             '',
             'The installer is unsigned, so SmartScreen may show "Windows protected your PC": choose **More info** then **Run anyway**,',
-            'and check the hash first. Windows 10/11 x64 with the .NET 8 desktop runtime (the installer bundles it).',
+            'and check the hash first. Windows 10/11 x64 with the .NET 10 desktop runtime (the installer bundles it).',
             '`sbom.cdx.json` lists the resolved NuGet packages; no telemetry is collected.')
           Set-Content -Path release-notes.md -Value ($body + $footer) -Encoding utf8
           Write-Host "Release notes: $((Get-Content release-notes.md).Count) lines"

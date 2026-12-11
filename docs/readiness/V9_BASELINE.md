@@ -61,7 +61,7 @@ new code, not a merge of existing crates.
 
 | Item | Why unknown | How it will be settled |
 |---|---|---|
-| Whether the installed .NET 10 SDK builds this solution unchanged | only measured that SDK **10.0.405** is present alongside 8.0.428 | card V9-49 |
+| ~~Whether the installed .NET 10 SDK builds this solution unchanged~~ | **settled by V9-49 (2026-12-11):** SDK 10.0.405 builds all six projects at 0/0 with 856/856 tests. It did **not** build unchanged — see the V9-49 entry in `PROGRESS_LOG.md` for the helper-copy path, the `System.Text.Json` reference and the two signature readers that had to change | card V9-49 |
 | Installer behaviour under .NET 10 on a clean VM | no VM available on this Windows Home PC | card V9-49 (owner VM) |
 | Elevated helper pipe ACL and replay protection (AR-43) | not inspected in code yet | card V9-73 |
 | `gh` code-search for the installer file name | API scope not confirmed | owner/GitHub support during V9-01b |
