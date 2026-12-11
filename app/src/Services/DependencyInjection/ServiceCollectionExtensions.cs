@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using Microsoft.Extensions.DependencyInjection;
 using PCManager.Core.Services;
 using PCManager.Services.Abstractions;
@@ -11,6 +12,7 @@ using PCManager.Services.Infrastructure;
 using PCManager.Services.Memory;
 using PCManager.Services.Processes;
 using PCManager.Services.Protection;
+using PCManager.Services.Rules;
 using PCManager.Services.Settings;
 using PCManager.Services.Startup;
 using PCManager.Services.Storage;
@@ -83,6 +85,14 @@ public static class ServiceCollectionExtensions
 
         // --- Two-phase cleanup engine (Phase 1 read-only, Phase 2 approved) ---
         services.AddSingleton<IWhitelistService, WhitelistService>();
+
+        // --- Rules (V9-04 engine, V9-05 page) ---
+        services.AddSingleton<IRuleCatalogService>(provider => new RuleCatalogService(
+            provider.GetRequiredService<IAppLogger>()));
+        services.AddSingleton<IRuleFactSnapshotService>(provider => new RuleFactSnapshotService(
+            provider.GetRequiredService<IPcBoostService>(),
+            provider.GetRequiredService<IStartupManager>(),
+            provider.GetRequiredService<PCManager.Services.Sensors.IBatteryProbe>()));
         services.AddSingleton<ISafetyGuard, SafetyGuard>();
         services.AddSingleton<ICleanupRuleCatalog, CleanupRuleCatalog>();
         // The coordinator takes the concrete scanner and executor so one instance serves both the

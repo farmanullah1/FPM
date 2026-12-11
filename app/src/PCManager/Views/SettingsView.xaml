@@ -202,6 +202,21 @@
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="{loc:Name Rules_SectionName}"
+                              IsExpanded="{Binding IsRulesGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsRulesGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock FontSize="17" FontWeight="SemiBold"
+                                           Text="{Binding Path=[Rules_Title], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="{Binding Path=[Rules_Subtitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsRulesView DataContext="{Binding Rules}" />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
                               AutomationProperties.Name="{loc:Name Ui_48c8050cbb}"
                               IsExpanded="{Binding IsCleanupGroupExpanded, Mode=TwoWay}"
                               Visibility="{Binding IsCleanupGroupVisible, Converter={StaticResource BoolToVisibility}}">

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Drawing;
 using System.Drawing.Imaging;
 using PCManager.Core;
@@ -45,7 +46,7 @@ public sealed class ToolboxService : IToolboxService
 
     public IReadOnlyList<ToolboxTool> GetTools() => new List<ToolboxTool>
     {
-        new() { Id = "circle-to-act", Title = "Circle to Act", Description = "Capture a region, read its text and copy the result.", Icon3DKey = "CircleToAct", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.CircleToAct },
+        new() { Id = "circle-to-act", Title = "Capture & Act", Description = "Capture a region, read its text and copy the result.", Icon3DKey = "CircleToAct", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.CircleToAct },
         new() { Id = "screenshot", Title = "Screenshot", Description = "Capture every screen and save a PNG.", Icon3DKey = "Screenshot", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.Screenshot },
         new() { Id = "screenshot-folder", Title = "Screenshot folder", Description = "Open the folder where FPM saves screenshots.", Icon3DKey = "Screenshot", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.OpenFolder },
         new() { Id = "color-picker", Title = "Color picker", Description = "Pick a pixel and copy HEX, RGB or HSL.", Icon3DKey = "ImageSearch", Category = AiToolCategory.Capture, LaunchKind = AiToolLaunchKind.LocalWindow },
@@ -68,7 +69,7 @@ public sealed class ToolboxService : IToolboxService
         new() { Id = "focus-timer", Title = "Focus timer", Description = "Start a Pomodoro timer that respects quiet mode.", Icon3DKey = "ResourceMonitor", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.LocalWindow },
         new() { Id = "battery-report", Title = "Battery report", Description = "Generate Windows' own battery report and open it.", Icon3DKey = "Battery", Category = AiToolCategory.System, LaunchKind = AiToolLaunchKind.External },
 
-        new() { Id = "quick-links", Title = "Quick web links", Description = "Open Bing, GitHub and Microsoft Learn.", Icon3DKey = "QuickLinks", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser },
+        new() { Id = "quick-links", Title = "Quick web links", Description = "Open your saved web destinations.", Icon3DKey = "QuickLinks", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser },
         new() { Id = "translator", Title = "Translator", Description = "Open a full translator in your browser.", Icon3DKey = "Translate", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://translate.google.com/", RequiresProvider = true },
         new() { Id = "currency", Title = "Currency converter", Description = "Open a currency converter in your browser.", Icon3DKey = "Currency", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/search?q=currency+converter", RequiresProvider = true },
         new() { Id = "weather", Title = "Weather", Description = "Open the weather forecast in your browser.", Icon3DKey = "Weather", Category = AiToolCategory.Web, LaunchKind = AiToolLaunchKind.Browser, Target = "https://www.bing.com/weather", RequiresProvider = true },

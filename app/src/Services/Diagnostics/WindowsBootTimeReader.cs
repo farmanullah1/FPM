@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Diagnostics.Eventing.Reader;
 using System.Xml.Linq;
 using PCManager.Core.Models;

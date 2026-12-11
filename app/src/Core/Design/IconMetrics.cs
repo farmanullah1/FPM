@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Design;
 
 /// <summary>Detail level an Icon3D draws, chosen from its rendered size (plan U2).</summary>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -35,7 +36,11 @@ public sealed class SpeedTestServiceTests
             using NetworkStream stream = client.GetStream();
 
             var request = new byte[4096];
-            await stream.ReadAsync(request);
+            int read = await stream.ReadAsync(request);
+            if (read == 0)
+            {
+                return;
+            }
 
             byte[] body = new byte[8 * 1024 * 1024];
             string headers =

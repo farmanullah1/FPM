@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -309,6 +310,7 @@ public partial class App : Application
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
+        collection.AddSingleton<RulesViewModel>();
         collection.AddSingleton<SettingsViewModel>();
 
         collection.AddSingleton<MainViewModel>();

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
@@ -13,15 +13,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- 8.0.x is the line that supports net8.0-windows; 11.0.0 only ships net10/net11 and
-         warns on every build that it is untested here. -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
-    <PackageReference Include="System.Management" Version="8.0.0" />
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
-    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.0" />
-    <!-- 8.0.7 is the last line that ships a net8.0 asset; 9.0+ only carry net10/net11/win,
-         so a net8.0-windows project would fall back to the throwing netstandard2.0 build. -->
-    <PackageReference Include="System.Drawing.Common" Version="8.0.7" />
+    <!-- Versions verified with "dotnet list package" outdated reporting on 2026-12-11 (card V9-49).
+         The former 8.0.x pins existed only because net8.0-windows had no net10 asset to bind to. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <PackageReference Include="System.Management" Version="11.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="11.0.1" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

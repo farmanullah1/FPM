@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Agents;
 
 namespace PCManager.Services.Abstractions;

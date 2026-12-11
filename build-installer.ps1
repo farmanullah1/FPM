@@ -156,7 +156,10 @@ Write-Host '== 6/6 SBOM and checksums'
 if ($LASTEXITCODE -ne 0) { throw "SBOM generation failed ($LASTEXITCODE)." }
 $sums = Get-ChildItem $outputDir -File | Where-Object Extension -in '.exe', '.zip', '.json' | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
-Set-Content -Path (Join-Path $outputDir 'SHA256SUMS.txt') -Value $sums -Encoding ascii
+# LF endings on purpose: `sha256sum -c` on WSL/Linux rejects a CRLF checksum file, and
+# Set-Content writes CRLF on Windows PowerShell.
+$sumsPath = Join-Path $outputDir 'SHA256SUMS.txt'
+[System.IO.File]::WriteAllText($sumsPath, (($sums -join "`n") + "`n"), (New-Object System.Text.ASCIIEncoding))
 Get-ChildItem $outputDir -File | Format-Table Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } } |
     Out-String | Write-Host
 Write-Host "OK: $setup"

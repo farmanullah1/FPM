@@ -11,6 +11,7 @@
 /publish/
 /app/publish/
 /artifacts/
+/app/artifacts/
 /installer-output/
 *.binlog
 *.trx
@@ -91,9 +92,12 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 .antigravity/
 .freebuff/
 .gemini/
+/New Prompts/
+/farmanullah-readme/
 .omnirush/
 .codebuff/
 /investigation.cany/
+/rust/target/
 /capture/
 /inbox/
 /craft.json

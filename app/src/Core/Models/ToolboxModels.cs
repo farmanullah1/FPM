@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Restore;
 
 namespace PCManager.Core.Models;
@@ -48,6 +49,12 @@ public sealed class DefaultBrowserSetting
 /// <summary>Persistent, user-editable application settings.</summary>
 public sealed class AppSettings
 {
+    /// <summary>
+    /// Shape of the settings file (card V9-74). A file written before v9 has no field and is read as
+    /// version 1; a file from a newer FPM is never rewritten.
+    /// </summary>
+    public int SchemaVersion { get; set; } = Persistence.SchemaMigrations.CurrentVersion;
+
     public ThemeOption Theme { get; set; } = ThemeOption.System;
     public bool AutoRefreshProcessList { get; set; } = true;
     public long LargeFileThresholdBytes { get; set; } = 100L * 1024 * 1024;
@@ -245,7 +252,7 @@ public sealed class AppSettings
     /// <summary>V8-19: the build whose What's New sheet was already shown once.</summary>
     public string LastWhatsNewVersion { get; set; } = string.Empty;
 
-    /// <summary>O11: recorded Circle to Act shortcut; registration happens with V8-21c.</summary>
+    /// <summary>O11: recorded Capture & Act shortcut; registration happens with V8-21c.</summary>
     public string CircleToActShortcut { get; set; } = AiShortcut.Default;
 
     /// <summary>O11: the text-selection toolbar is off until the user asks for it.</summary>

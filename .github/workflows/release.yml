@@ -8,6 +8,10 @@ on:
       tag:
         description: Existing tag to publish (for example v1.0.0)
         required: true
+      draft:
+        description: Create the release as a draft (dry run; nothing is published)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,20 +27,27 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+      # Needed by the provenance attestation; nothing else in this job uses them.
+      id-token: write
+      attestations: write
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      DRAFT: ${{ inputs.draft }}
 
     steps:
+      # Every action is pinned to a full commit SHA: a tag can be moved by whoever owns the
+      # action's repository, and this job holds write access to the release.
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.TAG }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up .NET 8
-        uses: actions/setup-dotnet@v6
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
 
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
@@ -87,10 +98,17 @@ jobs:
             '3. Silent install: `FPM-Setup-' + $version + '.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.',
             '',
             'The installer is unsigned, so SmartScreen may show "Windows protected your PC": choose **More info** then **Run anyway**,',
-            'and check the hash first. Windows 10/11 x64 with the .NET 8 desktop runtime (the installer bundles it).',
+            'and check the hash first. Windows 10/11 x64 with the .NET 10 desktop runtime (the installer bundles it).',
             '`sbom.cdx.json` lists the resolved NuGet packages; no telemetry is collected.')
           Set-Content -Path release-notes.md -Value ($body + $footer) -Encoding utf8
           Write-Host "Release notes: $((Get-Content release-notes.md).Count) lines"
+
+      - name: Attest the build provenance
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: |
+            installer-output\FPM-Setup-*.exe
+            installer-output\FPM-portable-*.zip
 
       - name: Publish the GitHub release
         shell: powershell
@@ -98,9 +116,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $version = $env:TAG.TrimStart('v')
-          gh release create $env:TAG --title "FPM $version" --notes-file release-notes.md --verify-tag `
-            "installer-output\FPM-Setup-$version.exe" `
-            "installer-output\FPM-portable-$version.zip" `
-            "installer-output\SHA256SUMS.txt" `
-            "installer-output\sbom.cdx.json"
+          $arguments = @(
+            'release', 'create', $env:TAG,
+            '--title', "FPM $version",
+            '--notes-file', 'release-notes.md',
+            '--verify-tag',
+            "installer-output\FPM-Setup-$version.exe",
+            "installer-output\FPM-portable-$version.zip",
+            "installer-output\SHA256SUMS.txt",
+            "installer-output\sbom.cdx.json")
+          if ($env:DRAFT -eq 'true') {
+            $arguments += '--draft'
+            Write-Host 'Dry run: the release is created as a draft and is not published.'
+          }
+          gh @arguments
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)." }

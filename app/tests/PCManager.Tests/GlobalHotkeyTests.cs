@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Input;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Windows;

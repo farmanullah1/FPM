@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -325,7 +326,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Boost memory now", "Action", string.Empty, () => Invoke(_home.BoostCommand)));
         _allCommands.Add(new CommandPaletteEntry("Toggle compact density", "Action", string.Empty, () => _settingsPage.CompactDensity = !_settingsPage.CompactDensity));
         _allCommands.Add(new CommandPaletteEntry("Keyboard shortcuts", "Action", "Ctrl+/", () => ShortcutsRequested?.Invoke(this, EventArgs.Empty)));
-        _allCommands.Add(new CommandPaletteEntry("Circle to Act", "Action", string.Empty, () => Invoke(_home.CaptureCommand)));
+        _allCommands.Add(new CommandPaletteEntry("Capture & Act", "Action", string.Empty, () => Invoke(_home.CaptureCommand)));
         _allCommands.Add(new CommandPaletteEntry("One-Click Cleanup scan", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.ScanCleanupCommand)));
         _allCommands.Add(new CommandPaletteEntry("Analyze Component Store (DISM)", "Action", string.Empty, () => RunOn(PageKeys.Storage, _storage.AnalyzeDismCommand)));
         _allCommands.Add(new CommandPaletteEntry("Scan Downloads folder", "Action", string.Empty, () =>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using Microsoft.Win32;
 using PCManager.Core.Debloat;
 using PCManager.Core.Models;

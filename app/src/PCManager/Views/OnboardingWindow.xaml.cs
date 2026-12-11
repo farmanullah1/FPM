@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
+using System.ComponentModel;
 using System.Windows;
 using PCManager.ViewModels;
 

@@ -3,7 +3,8 @@
 
 Checks tracked files only (git ls-files): oversized files, binaries, forbidden paths,
 agent-only files, secret-looking content (path + pattern name printed, NEVER the value),
-Microsoft-marketing wording, PowerShell files with non-ASCII text but no UTF-8 BOM.
+Microsoft-marketing wording, PowerShell files with non-ASCII text but no UTF-8 BOM,
+and C# files without an SPDX licence header (reported as one aggregate warning).
 Allow-list: tools/repo-audit.allow.json  {"paths": ["glob", ...], "binary_ok": ["glob", ...]}
 Usage: python tools/repo-audit.py [--root PATH]
 """
@@ -48,7 +49,7 @@ def main():
         root = sys.argv[sys.argv.index("--root") + 1]
     allow = load_allow(root)
     files = [f for f in git(root, "ls-files", "-z").decode("utf-8", "replace").split("\0") if f]
-    errors, warns = [], []
+    errors, warns, missing_spdx = [], [], []
     for f in files:
         full = os.path.join(root, f)
         if not os.path.isfile(full):
@@ -77,11 +78,18 @@ def main():
                     errors.append(f"secret-pattern[{name}]: {f}")
             if ext == ".ps1" and any(ord(c) > 127 for c in text) and not raw.startswith(b"\xef\xbb\xbf"):
                 errors.append(f"ps1-nonascii-without-BOM: {f}")
+            generated = f.endswith((".g.cs", ".Designer.cs"))
+            if ext == ".cs" and not generated and "SPDX-License-Identifier" not in "\n".join(text.splitlines()[:3]):
+                missing_spdx.append(f)
             if ext in {".md", ".xaml", ".resx", ".cs", ".txt"}:
                 for line in text.splitlines():
                     if MS_WORDS.search(line) and not MS_OK.search(line):
                         warns.append(f"microsoft-wording-review: {f}")
                         break
+    if missing_spdx:
+        warns.append(
+            f"spdx-header-missing: {len(missing_spdx)} .cs files, e.g. {sorted(missing_spdx)[0]}"
+        )
     for w in sorted(set(warns)):
         print("WARN ", w)
     for e in sorted(set(errors)):

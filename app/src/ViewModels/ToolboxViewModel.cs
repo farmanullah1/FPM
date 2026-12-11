@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
@@ -317,7 +318,7 @@ public sealed partial class ToolboxViewModel : ViewModelBase
     private void ClearShortcut()
     {
         CircleToActShortcut = string.Empty;
-        ShortcutStatus = "Shortcut cleared. Circle to Act still works from its tile and the Home strip.";
+        ShortcutStatus = "Shortcut cleared. Capture & Act still works from its tile and the Home strip.";
     }
 
     private async Task ExportLayoutAsync()

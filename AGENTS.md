@@ -1,6 +1,6 @@
 # FPM — agent instructions
 
-FPM is a WPF Windows PC manager (`app/PCManager.sln`), on .NET 8 today and **moving to .NET 10 LTS** (card V9-49; .NET 8 support ended 2026-11-10), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
+FPM is a WPF Windows PC manager (`app/PCManager.sln`) on **.NET 10 LTS** (retargeted in card V9-49; .NET 8 support ended 2026-11-10, and the `net8` branch is the rollback until v1.0.0 is tagged), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
 coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here

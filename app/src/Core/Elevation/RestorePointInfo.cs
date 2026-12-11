@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Elevation;
 
 /// <summary>One read-only System Restore point returned by Windows.</summary>

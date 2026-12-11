@@ -17,7 +17,16 @@ gh repo edit farmanullah1/FPM --description "FPM — a free, open-source, privac
 - [ ] Code security: private vulnerability reporting on
 - [ ] Branches: protect `main` (require PR + status checks); do not allow force-push **after** the history rewrite is done
 - [ ] Actions: allow only actions you trust; require approval for first-time contributors
-- [ ] General: enable Discussions (optional); upload the social-preview image (1280×640, FPM's own art)
+- [ ] General: enable Discussions (optional); upload `docs/images/social-preview.png` as the social preview (1280×640, composed from FPM's own emblem by `tools/make-social-preview.ps1`)
+
+## Release dry run (card V9-26)
+
+1. Set `Version` in `app/Directory.Build.props` to `0.0.0-test` on a scratch branch and tag it `v0.0.0-test`.
+2. Run **Actions → Release → Run workflow**, tag `v0.0.0-test`, **draft: true**. The job builds, verifies the
+   artifacts, attests provenance and creates a **draft** release; nothing is published.
+3. Check the draft has `FPM-Setup-0.0.0-test.exe`, `FPM-portable-0.0.0-test.zip`, `SHA256SUMS.txt`,
+   `sbom.cdx.json` and a provenance attestation, and that `sha256sum -c SHA256SUMS.txt` passes on the downloads.
+4. Delete the draft and the tag when done. The agent never tags, publishes or changes these settings.
 - [ ] Releases: first release is a **draft**; verify assets and checksums before publishing
 
 ## Release checklist

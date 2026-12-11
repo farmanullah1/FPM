@@ -22,4 +22,12 @@
   <data name="Ui_bbfa773e5a" xml:space="preserve"><value>بند کریں</value></data>
   <data name="ToastStart" xml:space="preserve"><value>{0} ونڈوز کے ساتھ شروع ہوگا۔</value></data>
   <data name="ToastNoStart" xml:space="preserve"><value>{0} ونڈوز کے ساتھ شروع نہیں ہوگا۔</value></data>
+  <data name="Rules_Title" xml:space="preserve"><value>اصول</value></data>
+  <data name="Rules_Subtitle" xml:space="preserve"><value>وہ حدیں جو اس کمپیوٹر پر نظر رکھتی ہیں اور وجہ بتاتی ہیں</value></data>
+  <data name="Rules_SectionName" xml:space="preserve"><value>اصول کا حصہ</value></data>
+  <data name="Rules_Intro" xml:space="preserve"><value>ہر اصول ایک پیمائش دیکھتا ہے اور صرف اُس وقت بولتا ہے جب وہ کافی دیر تک قائم رہے۔ اصول صرف تجویز دے سکتا ہے، خود کوئی کارروائی نہیں کر سکتا۔</value></data>
+  <data name="Rules_TestNow" xml:space="preserve"><value>ابھی جانچیں</value></data>
+  <data name="Rules_Reset" xml:space="preserve"><value>اصل حالت پر واپس</value></data>
+  <data name="Rules_Enabled" xml:space="preserve"><value>فعال</value></data>
+  <data name="Rules_Threshold" xml:space="preserve"><value>حد</value></data>
 </root>

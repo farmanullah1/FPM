@@ -1,4 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Security.Cryptography.X509Certificates;
+using PCManager.Services.Interop;
 
 namespace PCManager.Services.Android;
 
@@ -19,8 +21,12 @@ public sealed class AuthenticodeAdbSignatureVerifier : IAdbSignatureVerifier
     {
         try
         {
-            using X509Certificate certificate = X509Certificate.CreateFromSignedFile(executablePath);
-            using var signer = new X509Certificate2(certificate);
+            using X509Certificate2? signer = AuthenticodeSigner.TryRead(executablePath);
+
+            if (signer is null)
+            {
+                return false;
+            }
 
             if (!signer.Subject.Contains(GoogleSubject, StringComparison.OrdinalIgnoreCase))
             {

@@ -2394,3 +2394,190 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 | Written | `docs/readiness/V9_REMOTE_CHECK.md` | verdict + exact refs |
 | Not checked | GitHub code-search for the file name (API scope), and whether any fork exists — both stated in the report | not claimed |
 | Never | no push, no tag, no rewrite in this card | obeyed |
+
+### V9-49 — retarget to .NET 10 LTS (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| SDK | `dotnet --list-sdks` → `8.0.428`, `10.0.405` | pinned **10.0.405** in the root and `app/global.json` (`rollForward: latestFeature`) |
+| Branch | `git branch --show-current` → `net10` | work stays off `main`; the `net8` rollback is the current `main` head `4f148aa` until v1.0.0 is tagged |
+| Targets | 6 projects: Core `net10.0`; Services, ViewModels, PCManager, Helper, Tests `net10.0-windows` | all build |
+| Redundant reference | `dotnet restore` → `NU1510` for `System.Text.Json` in Core and ViewModels | explicit references removed (shared framework on .NET 10); package left the graph |
+| Packages | `dotnet list app/PCManager.sln package --outdated` (2026-12-11) | `Microsoft.Extensions.DependencyInjection(.Abstractions)`, `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog`, `System.Drawing.Common` → **11.0.1**; `Microsoft.NET.Test.Sdk` **18.13.0**; `xunit.runner.visualstudio` **4.0.2**. The former 8.0.x pins existed only because net8 had no net10 asset |
+| Breaking change 1 | `PCManager.csproj` `CopyElevatedHelper` globbed `..\Helper\bin\$(Configuration)\net8.0-windows\*.*` | **would have shipped no `FPM.Helper.exe`**; now `$(TargetFramework)`; `FPM.Helper.exe`/`.dll`/`.deps.json` verified in `bin\Debug\net10.0-windows` |
+| Breaking change 2 | `SYSLIB0057` on `X509Certificate.CreateFromSignedFile` in `AppSignatureService` and `AdbSignatureVerifier` | no replacement exists in `X509CertificateLoader` (it loads plain certificate files only), so the signer is now read through `CryptQueryObject`/`CryptMsgGetParam`/`CertFindCertificateInStore` in `Services/Interop/NativeMethods.cs` + `AuthenticodeSigner.cs`, and the certificate DER is loaded with `X509CertificateLoader.LoadCertificate`. **No suppression added.** A first attempt with `LoadCertificateFromFile` returned `Unsigned` for a really signed binary and `DeepUninstallTests` caught it — the test now passes against a real signed binary |
+| Breaking change 3 | `CA2022` in `N1ServicesTests` (unchecked `ReadAsync`) | byte count captured and the zero-read case returns early |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** (Debug and Release) |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build` | **856 / 856 passed**, 0 failed, 0 skipped |
+| Gates | `lint-xaml.ps1 -Strict`; `contrast-check.ps1`; `lint-i18n.ps1`; `IconGen -- --check`; `repo-audit.py`; `ignore-check.py` | **0 literals / 0 files**; contrast **OK both themes**; **79 files / 1,053 keys / 0 literals**; **113 icons / 213 geometries**; **0 errors** (191 pre-existing wording warnings); **0 problems** |
+| SBOM | `tools/generate-sbom.ps1` | **21 components** from 6 restored projects (one fewer than the 22 of the net8 graph: `System.Text.Json` left, everything else moved to 11.0.1/18.13.0) |
+| Installer | `build-installer.ps1 -Portable` | exit **0**; `FPM-Setup-1.0.0.exe` **52.3 MB**, `FPM-portable-1.0.0.zip` **73.4 MB**, ISCC "Successful compile (71.485 sec)", `SHA256SUMS.txt` + `sbom.cdx.json` written |
+| Docs/CI | `AGENTS.md`, `app/README.md`, `THIRD_PARTY_NOTICES.md`, `ci.yml`/`codeql.yml`/`release.yml` | .NET 10 + `dotnet-version: 10.0.x`, net10 output path, package table and SBOM note updated |
+| Startup / memory | `artifacts/measure-startup.ps1`, self-contained ReadyToRun publish of both trees, 3 runs each, `MainWindowHandle` polled every 20 ms, memory read 5 s after the window appears | **.NET 8**: 1402 / 1474 / 3144 ms cold start, working set **167.9–183.9 MB**, private **84.6–98.6 MB**. **.NET 10**: 1824 / 1924 / 2014 ms, working set **166.1–186.4 MB**, private **84.8–102.2 MB**. Steady-state memory is unchanged; the first run of each tree is cold-file-cache noise, so the ranges overlap and no speedup or regression is claimed |
+| Live | published `FPM.exe` opened its main window and `FPM.exe --exit` returned with **0** processes left | app starts on the .NET 10 runtime |
+| Not checked | a clean-VM install/uninstall of the rebuilt setup (owner-gated, no VM here); any CI run (nothing pushed); the four gates' output inside GitHub Actions; a long interactive session for WPF behaviour changes beyond startup; non-125 % DPI and screen-reader runs on .NET 10; Inno's per-user install of **this** build |
+
+### v8.2 §20 acceptance checklist — execution audit (2026-12-11)
+
+The v8.2 card list was already closed except the owner-gated release (V8-23), so this pass executed §20
+line by line against the tree instead of re-running cards. Each line below cites the evidence that
+proves it; nothing is marked passed on inspection alone.
+
+| §20 line | Status | Evidence |
+|---|---|---|
+| 460×680 default, System theme live, rail labels never clip | pass | `MainWindow.xaml:9` `Width="460" Height="680"`; V8-03a/03b captures and `ThemeResolutionTests`; rail label fix `b514edb` |
+| Pages follow §6.2 in gold, no Microsoft art/sentences/icons | pass (as last captured) | V8-21 150 captures × Light/Dark; V8-22 README; `repo-audit.py` 0 errors today (the 191 warnings are wording reviews) |
+| §6.3 surfaces: Health check / Deep cleanup windows, Process / Startup in-app with back arrow + Pop-out | pass | `FeatureWindowService` ctor wires `DeepCleanupViewModel` and `HealthCheckViewModel` through `FeatureWindow`; `MainViewModel.IsSubPage` drives the in-app back arrow |
+| Boost rocket stays inside the button; reduced-motion variants | pass | V8-05 `BoostVisualPolicy`/state tests |
+| Health check 7 stages, Cancel → Incomplete, Optimize → review → Confirm | pass | V8-06a/b/c runner tests (order, cancel, Unavailable) and the delete-free runner test |
+| Every merge M1–M9 keeps a chooser and an old route | pass | V8-04/10b/10c + `--tray-smoke` audit (16 pages / 11 windows) |
+| Toolbar pill + vertical dock + "…" flyout, edit live | pass | V8-13a/b/c (docked, layout migration, editor) |
+| Troubleshoot typed, confirmed, logged, refusal-tested | pass | V8-14b/c `HelperCommandValidationTests` + page flow |
+| Restore lists every FPM change with its undo path | pass | V8-15 (baseline, drift, startup journal, timeline filters) |
+| Debloat invisible and CLI-refused until enabled | pass | `Core/Debloat/DebloatFeatureGate.IsEnabled` reads `WindowsDebloatEnabled` (default off); V8-17 `--debloat` exits 3 when off |
+| Guided tour skippable and replayable; per-page help | pass | V8-19 (`987bd3b`) |
+| Settings searchable with per-section reset; About real | pass | V8-18 (`4d44c3e`) |
+| `build-installer.ps1`: setup + portable + checksums from a clean tree; version everywhere; `installer.iss` only | pass, re-run today | fresh `-Portable` run exit 0: setup **52.4 MB**, portable **73.4 MB**, SBOM 21 components; `sha256sum -c` **OK ×3**; version from `app/Directory.Build.props` (1.0.0); `git grep "FPM.iss"` matches only prose, no path |
+| Per-user silent install/upgrade/uninstall | pass (2026-12-10) | V8-02 / AR-37 / AR-47 round-trips; **not repeated today** |
+| All-users install | **open** | needs elevation; owner |
+| README real screenshots, install steps, safety model, credits, disclaimer | pass | V8-22; 18 relative links re-checked today, **0 missing** |
+| Repo description/topics and the published Release | **open** | external GitHub changes; owner confirmation only |
+| Every §3.1 carried requirement verified | pass except listed open rows | open: D-043 CPU temperature, live debloat apply, Android device actions |
+| `.gitignore` audit; `git ls-files` free of forbidden items; gitleaks clean | partly | today `git ls-files` matches **no** forbidden path and no tracked file exceeds 1 MB; **gitleaks is absent on this PC (AR-27)**, so "gitleaks clean" is not re-claimed — the last real scan (R4, 78 commits) was clean |
+| Dev-instance isolation exists and captures used it | pass | V8-00b, used by V8-21's 150 captures |
+| §3.2 "still valid" rows done or listed open | pass | `ACCEPTANCE_RUNS.md` ledger |
+
+**Two real defects found and fixed by this pass**
+
+1. `SHA256SUMS.txt` was written with `Set-Content`, i.e. CRLF, so `sha256sum -c` failed on WSL/Linux
+   (`'FPM-Setup-1.0.0.exe\r': No such file`) while the hashes themselves were correct. The build now
+   writes the file with LF through `[IO.File]::WriteAllText`, and the rebuilt output verifies:
+   `FPM-portable-1.0.0.zip: OK`, `FPM-Setup-1.0.0.exe: OK`, `sbom.cdx.json: OK`.
+2. `BoostCoordinatorTests.CompletedResultReturnsToIdleAfterSettlement` slept a fixed 400 ms for a 120 ms
+   settle timer and failed once during `build-installer.ps1` (1 failed / 855 passed) while passing
+   3/3 alone and twice in the full suite. It now waits for the phase to settle with a 5 s bound and
+   asserts the same thing, so a real regression still fails while thread-pool load no longer does.
+
+Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Portable` exit 0,
+`sha256sum -c` OK, `repo-audit.py` 0 errors, `ignore-check.py` 0 problems.
+
+### V9-01 — hygiene (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| Audit tools | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/tests/test_audit_tools.py` | **0 errors** (191 pre-existing wording warnings) · **0 problems** · 3/3 |
+| Ignore rules | `git check-ignore -v` on `New Prompts/AGENTS.md`, `farmanullah-readme/README.md`, `rust/target/x`, `app/artifacts/dev/Debug/net8.0` | the two owner folders were listed as `.New Prompts/` and `.farmanullah-readme/`, so with the leading dot **neither rule matched**; corrected to the real paths, `/rust/target/` added for the coming workspace, `/app/artifacts/` added so 17 MB of generated dev-instance output stops appearing as untracked. `git status` after: clean |
+| Provenance | `docs/legal/ASSET_PROVENANCE.md` | font row filled from `FontFamily` in `app/src` (only `Segoe UI Variable Text/Display`, `Segoe UI`, `Consolas`; no font file tracked) and a sounds row from `git ls-files` (no `*.wav`/`*.mp3`/`*.ogg`). The `author-logo.png` row claimed a file that **did not exist** on disk |
+| Logo (owner choice) | resized the owner's `farmanullah-readme/assets/logo.png` (2688×1512, 4.6 MB) to **320×180 PNG, 35 KB**, no crop, and wrote both demanded paths | `app/src/PCManager/Assets/Brand/author-logo.png` and `docs/branding/author-logo.png`; the provenance row now records the source, the resize and the date |
+| Fresh clone | `git clone --branch net10 . artifacts/clone-check` (HEAD `606e1f8`) → `dotnet restore` → documented build + test commands | build **0 warnings / 0 errors** and **856 / 856** tests from a clean checkout. The very first build of that clone reported 1 warning that did not reproduce on the rebuild and whose text was not captured — recorded as unproven rather than explained away |
+| Not checked | no `gitleaks` run (absent, AR-27); the owner folders stay untracked (ignored, not added) | stated |
+
+### V9-03 — licence gates (PARTIAL, 2026-12-11)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| UAD licence text | `grep -n "later version" reference/universal-android-debloater/LICENSE` → **4 hits**; `Cargo.toml` → `license = "GPL-3.0"` | the previously committed check claimed **0 hits** — wrong. All four hits are the GPL's own §5 note and the "How to Apply" appendix (line 640), i.e. boilerplate, not a grant. Corrected with the real output; reading stays **GPL-3.0-only** |
+| Data scope | `python` comparison of `reference/…/resources/assets/uad_lists.json` and the embedded copy | **2,400 entries, 0.81 MB, JSON-equal** — provenance of the shipped data is now exact (upstream `11f27c6`, `uad_gui` 0.5.1) |
+| Owner decision | answered in this session (2026-12-11) | **ask upstream, keep the data gated meanwhile**: nothing removed; Android debloat stays off by default, hidden until enabled and experimental; no new UAD-derived datum while the question is open. Written into `docs/legal/UAD_LICENCE_CHECK.md` |
+| Attribution | new `app/src/Core/Assets/android/UAD_NOTICE.txt`; `THIRD_PARTY_NOTICES.md` UAD block rewritten | names the upstream repo, commit, file, entry count, the GPL-3.0-only reading and the open question; the old text wrongly called the licences "compatible" and pointed at `universal-android-debloater-next-generation` |
+| Open finding | `grep -rn uad_lists app/src` | `Services/Android/PackageListProvider.cs` fetches `uad_lists.json` from `raw.githubusercontent.com` — a network path **outside the L26 allow-list**. Recorded as an open defect; not changed in this card |
+| Not checked | the upstream answer; any change to the Android module | stated |
+
+### V9-02 — Microsoft-material and label audit (2026-12-11)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| Search | `grep -ri "circle to act"`, `grep -rin "copilot\|bing\|edge quick\|windows 11 is"` over `app/src`, docs, README (build output and git-ignored plan/prompt files excluded) | **no "Copilot", no "Edge Quick Links", no "Windows 11 is"** anywhere in the product. "Bing" appears only as three tool **destinations** (`bing.com/translator`, a currency search, weather, images) and twice as the substring inside `probing` — no branded label |
+| Rename | `Circle to Act` → **`Capture & Act`** in `ToolboxService` (tool title), `AiToolWindowViewModel` (window title), `HomeViewModel` (strip comment + status line), `MainViewModel` (palette entry), `ToolboxViewModel` (shortcut-cleared line), `Strings.resx` (`Ui_a190164008`, `Ui_a82a648e93` → `Capture &amp; Act`, `Capture &amp; Act shortcut`), the Settings search keywords, two Core doc comments, `README.md` and `docs/dev/POPUP_SPECS.md` | 16 replacements in 11 files; `grep -ri "circle to act"` over the product and docs now returns **nothing**. Internal identifiers (`CircleToAct` settings property, `LaunchKind.CircleToAct`, tool id `circle-to-act`, Icon3D key) are unchanged on purpose so existing `settings.json` files keep working |
+| Brand list | Toolbox "Quick web links" description said "Open Bing, GitHub and Microsoft Learn." | now "Open your saved web destinations." — the URLs stay as data; no third-party brand is named in FPM's voice |
+| i18n | `lint-i18n.ps1` | **79 XAML files; 1,053 keys resolve; 0 hard-coded literals**. The Urdu file carries no `Circle to Act` key, so nothing to translate; neutral fallback still applies |
+| Gates | build; tests; strict XAML lint; contrast; IconGen; repo-audit; ignore-check | **0/0**, **856 / 856**, **0 literals**, OK both themes, 113/213, **0 errors** (193 warnings), 0 problems |
+| Wording triage | `repo-audit.py` warning classes | of 193 warnings, **36 are `image-needs-provenance-row`** (pre-existing: the tool wants `tools/repo-audit.allow.json`, which does not exist, so every tracked image warns) and **157 are `microsoft-wording-review`**. Every one of those is a legitimate component name FPM must reference — `Microsoft Store`, `Microsoft Defender`, `Microsoft PC Manager` (coexistence detection), `Microsoft Learn` (a link), `Microsoft Extensions`-style package names (already allow-listed in part) — **plus zero marketing sentences**. No row was silenced by editing the audit tool |
+| Not checked | no live window was captured with the new label (Home strip, AI Toolbox tile, palette row, Settings shortcut card); Narrator reading of "Capture & Act"; the rename is verified by build, tests, i18n and search only | stated |
+
+### V9-04 — rule engine core (2026-12-11, branch `net10`)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Model | `app/src/Core/Rules/`: `FactValue` (typed number/text/flag), `RuleModels` (`RuleScope`, `RuleSeverity`, `RuleOperator`, `RuleSuggestedAction`, `RuleCondition`, `RuleExpression`, `Rule`, `RuleOutcome` + statuses) | rules are pure data; no producer lives in this layer |
+| Facts | `RuleFactCatalog` — **8** fact names, each naming the real producer: `PcBoostService.GetMemorySnapshot` (`ram.used.pct`, `ram.available.gb`), `StorageService` + `DriveInfo` (`disk.system.free.pct`), `StartupManager` (`startup.enabled.count`), `ProcessService` (`proc.path.in_temp_or_appdata`), `AppSignatureService.Inspect` (`proc.signature.valid`), `WindowsBatteryProbe` (`battery.pct`, `battery.charging`) | a rule naming anything else is **rejected**, so a typo cannot silently disable it |
+| Evaluators | `RuleConditionMatcher` (pure; `>`, `>=`, `<`, `<=`, `==`, `!=`; hysteresis only widens a latch, never a limit) and `RuleEngine` (per-condition latches, continuous-hold window `forSeconds`, `cooldownSeconds`, `Reset`) | no I/O in either type: the caller supplies one fact snapshot, so tests decide everything with synthetic facts and the same inputs always decide the same way |
+| Loader | `RuleFileLoader` mirrors `rules.schema.json`: `schemaVersion` 1, closed property sets, id/fact patterns, scope/severity/operator/action enums, `explain` ≥ 10 chars, duplicate ids, ordering operators refused on non-numeric facts | every listed rejection is a `RuleFileException` with the reason |
+| Overrides | `RuleOverrides.Apply` — enable/disable, `forSeconds`, `cooldownSeconds`, per-fact thresholds | a bad entry (unknown id, wrong type, unknown fact, broken JSON) is **ignored and named in a warning list**, never silently dropped |
+| Starter file | `Assets/rules/starter.rules.json` kept unchanged; a test parses it, asserts **5** rules and that every fact it uses is in the catalog, then evaluates all five against a synthetic snapshot | all five reach `Fired`/`Holding` — none `Unavailable` or `NotMatched`, so the shipped file is honest about what FPM measures |
+| Tests | `app/tests/PCManager.Tests/RuleEngineTests.cs` — **11** facts: starter parse+evaluate, unknown fact, text ordering, unknown property, hold window, cooldown, hysteresis band, `any` + missing fact, disabled rule, override threshold, bad override warnings | suite **867 / 867** (856 + 11) |
+| Gates | build; `repo-audit.py`; `ignore-check.py`; `lint-i18n.ps1` | **0/0**, **0 errors** (193 warnings), **0 problems**, 79 files / 1,053 keys / 0 literals |
+| L17 | `RuleOutcome` carries `Rule`, status, reason and evidence only; `SuggestedAction` is advice and `ActsAutomatically` defaults false | no rule can widen a SafetyGuard limit |
+| Not checked | no runtime consumer: the Rules page (V9-05) is not built, `starter.rules.json` is still not loaded at startup, and no Home/Health/Process surface reads an outcome yet. No UI, so no Light/Dark or 360–1280 evidence exists for this card | stated |
+
+### V9-73 — elevated helper threat model (2026-12-11)
+
+| Topic | Verified finding | Proof |
+|---|---|---|
+| Pipe ACL | protected DACL `D:P(A;;FA;;;<userSID>)S:(ML;;NW;;;ME)`, one server instance, `PipeOptions.CurrentUserOnly` deliberately unused (documented why) | `Helper/PipeEndpoint.cs` read in full; no automated proof (needs a second account / live elevated run) |
+| Caller identity | **not implemented** — the ACL is the only control, and FPM is unsigned in v1.x so a signature check could not separate it from a same-user program | code read |
+| Replay (AR-43) | **no nonce, no sequence**; one-shot helper, so a recorded request needs a fresh UAC launch, but a same-user process can win the connection race and submit a typed command | **kept OPEN with this reason**; the fix needs client-image check plus nonce |
+| Command set / allow-lists | closed `HelperCommand` switch with a refusing default; fixed cleanup roots, service/volume/mode allow-lists, fixed exe + args | `ElevatedHelperTests` (3 existing tests) |
+| Domain input | moved `IsValidDomain` out of the helper into `Core/HostsDomainValidator` (same rules, now testable, plus `MaxDomainsPerRequest`) and wired `Helper/Program.cs` to it | **new `HelperThreatModelTests`**: 5 accepted, **19 refused** shapes (paths, `..`, wildcard, scheme, port, IP literal, spaces, tabs, backslash, long labels) + null/oversize + the 100 cap |
+| Limits / lifetime / logging / failure | 8 192-byte request cap read byte-wise, 60 s connect timeout, 3–30 min command timeouts, one request per launch; log carries no secrets but uses the legacy `FarmanullahPCManager` folder; a crash can leave a partially applied cleanup without an undo entry | documented as open items |
+| Document | `docs/dev/HELPER_THREAT_MODEL.md` filled for **every** heading, with open items listed | — |
+| Gates | build; tests; repo-audit; ignore-check | **0/0**, **893 / 893** (26 new), 0 errors, 0 problems |
+| Not checked | no live elevated launch: the pipe ACL and the 8 192-byte reader still have no automated proof; no new helper command was added (per the card) | stated |
+
+### V9-74 — schema versioning and migrations (2026-12-11) — **DONE**
+
+| Item | State | Proof |
+|---|---|---|
+| `Core/Persistence/SchemaMigrations` | **done**: `ReadVersion` (absent field = 0 = pre-versioning, unreadable JSON = −1), `TryUpgrade` (copies `<file>.v<from>.bak` first; on a throwing upgrade writes the original bytes back and returns false) | `SchemaMigrationTests` (7 version cases, success backup, failure restore) |
+| `settings.json` | **done**: `AppSettings.SchemaVersion`, load path refuses a newer schema without touching the file, migrates 0 → 1 after a backup, exposes `LoadNotice` for the Settings page, corrupt file → defaults + notice | `A_legacy_settings_file_is_read_and_stamped_with_the_current_version`, `A_settings_file_from_a_newer_fpm_is_never_rewritten`, `A_corrupt_settings_file_falls_back_to_defaults_and_says_so` |
+| Journals, quarantine index, rules overrides | **done**: `Core/Persistence/VersionedList` reads a 1.0 bare array as version 0 and writes `{schemaVersion, entries}`; cleanup history and the startup journal refuse to write when the existing file is unreadable or newer; the quarantine manifest throws instead of overwriting; debloat run records carry `schemaVersion` and newer ones are skipped and counted (`SkippedNewerRecords`); rule overrides from a newer FPM are ignored with a warning | `JournalSchemaTests` (10 tests: legacy array, envelope, newer, malformed, per-store read/write/refusal) |
+| Whitelist, growth watch, toolbox layout, popup history, usage store | **out of the card's list** — these are preferences and caches, not user data; they keep their current shape | stated |
+| Gates | build **0/0**, tests **918 / 918** (25 new across both halves), repo-audit 0 errors, ignore-check 0 problems | — |
+| Not checked | no real 1.0 profile was upgraded on disk (every fixture is synthetic); the Settings page does not yet display `LoadNotice` (that is V9-05) | stated |
+
+### V9-76 — governance and SPDX headers (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| Governance files | present and reviewed: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `.github/CODEOWNERS`, `dependabot.yml`, `pull_request_template.md`, `ISSUE_TEMPLATE/{config,bug_report,feature_request,cleaner_false_positive,debloat_tweak}.yml`, `docs/GITHUB_SETTINGS.md` (owner checklist, nothing applied by the agent) | `ls` + read |
+| Duplicate forms | `bug.yml` and `feature.yml` were pre-v9 leftovers with the same names as the supplied forms; their extra fields (install method, confirmations, safety flow, alternatives) were **merged into** `bug_report.yml` / `feature_request.yml`, then the two stale files were removed | `git rm`; template folder now has exactly 5 files |
+| SPDX headers | `// SPDX-License-Identifier: GPL-3.0-or-later` on **587** tracked `.cs` files (13 already had it); the one tracked generated file (`Icons3D.g.cs`) is skipped by design | script output `added 587 already 13 generated-skipped 1` |
+| Header gate | `tools/repo-audit.py` now reports `spdx-header-missing` (aggregate warning, skips `.g.cs`/`.Designer.cs`); after the sweep the warning is gone | `files checked: 824 errors: 0 warnings: 194` |
+| Gates | build **0/0**, tests **905 / 905** after the header sweep | — |
+| Not checked | the header check is a **warning**, not an error, so a future file without a header will not fail the audit yet; no GitHub setting was changed (owner-only) | stated |
+
+### V9-05 — Settings → Rules page (2026-12-11) — **DONE**
+
+| Item | State | Proof |
+|---|---|---|
+| Overrides file | **done**: `Core/Rules/RuleOverridesFile` reads and writes `%LOCALAPPDATA%\FPM\rules\overrides.json` in the exact shape `RuleOverrides.Apply` consumes (`{schemaVersion, rules:[{id, enabled, forSeconds, cooldownSeconds, thresholds}]}`); a newer file is reported and not used | `RuleCatalogServiceTests.The_file_round_trips_without_losing_entries`, `A_newer_override_file_is_reported_and_not_used` |
+| Catalog service | **done**: `Services/Rules/RuleCatalogService` loads the shipped file from the **embedded** resource (`PCManager.Core.Assets.rules.starter.rules.json`, linked from `app/src/PCManager/Assets/rules/`), applies the overrides, saves them and re-applies, and resets by deleting the file | `The_shipped_rules_load_from_the_embedded_file`, `An_override_round_trips_through_the_file_and_is_applied`, `A_threshold_override_changes_the_condition_and_survives_a_reload` |
+| Fact snapshot | **done**: `RuleFactSnapshot` (pure aggregation, 8 tests) + `RuleFactSnapshotService` over the existing memory, system-drive, startup, battery and process measurements; the two process facts use a real `WinVerifyTrust` check (`AuthenticodeVerifier`), so "signed" is not guessed | `RuleFactSnapshotTests` (8) |
+| Page | **done**: Settings → Rules section, ordered by scope with each row naming its scope and severity, an Enabled toggle, an editable threshold for single-number rules, `Test now` (one measurement pass, per-rule status + evidence, and the facts that were **not** measured), and `Reset to shipped values` | `RulesViewModelTests` (4: toggle persists, reset restores, invalid threshold refused, test reports measured/unmeasured); screenshot `docs/images/rules-light-1280.png` |
+| Wiring | `SettingsSections` entry + search words, section expander, DI registrations, `RulesViewModel` on `SettingsViewModel` | build + the capture below |
+| Gates | build **0/0**, tests **935 / 935** (12 new), lint-xaml 0 literals, lint-i18n 80 files / 1061 keys / 0 literals, contrast-check OK, repo-audit 0 errors, ignore-check 0 problems | — |
+| Screenshot | `docs/images/rules-light-1280.png` — Light, 1280, dev instance, captured with `tools/capture-rules.ps1`; it shows the section header, the intro, both buttons and the first rule cards with their scope, condition, threshold box and toggle | opened and checked in this pass |
+| Not checked | Dark and 360/460/640 widths were **not** captured for this section; `Test now` was not clicked in the live app (the view-model test covers the same path with a stub snapshot); the embedded rule resource was not verified inside the installer output | stated |
+
+### V9-26 — release pipeline dry run (2026-12-11) — **pipeline hardened; dry run owner-gated**
+
+| Item | State | Proof |
+|---|---|---|
+| Actions pinned by SHA | **done**: `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), `actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73` (v6.1.0), `actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a` (v3.0.0) — each SHA read from the action's own release/commit page today, not from memory | `release.yml`; `python -c "yaml.safe_load(...)"` parses it (1 job, 9 steps) |
+| Permissions | **done**: job keeps `contents: write` and adds only `id-token: write` + `attestations: write` for the attestation; checkout now sets `persist-credentials: false` | same file |
+| Provenance attestation | **added** for the setup exe and the portable zip (the card lists it as a release asset) | step `Attest the build provenance` |
+| Draft dry run | **added** a `draft` workflow input (default false) so the dry run creates a **draft** release instead of publishing; the run itself needs the owner to tag `v0.0.0-test` | `docs/GITHUB_SETTINGS.md` § Release dry run |
+| README | **done**: new **Unsigned installer** subsection — why there is no signature, the exact `Get-FileHash` / `sha256sum -c` steps, what to do when the hash does not match, and what SmartScreen shows | `README.md` |
+| Gates | YAML parses; README link check **37 links, 0 missing** | — |
+| Not checked | **the dry run was not executed** — it needs a tag and a draft release, both owner-only; `ci.yml` and `codeql.yml` still reference `@v7`/`@v6`/`@v4`/`@v3` tags (follow-up, not this card); no signing step exists, by design | stated |
+
+### V9-27 — repo health and GitHub presentation (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| README | already the full rewrite from the v9 package (265 lines, real screenshots only); the stale `.NET 8` badge is now `.NET 10` | `README.md` head |
+| Links | **37 links checked, 0 missing** (relative paths resolved on disk) | script output |
+| Social preview | **done**: `docs/images/social-preview.png`, 1280×640, composed from FPM's own emblem and text by `tools/make-social-preview.ps1` (no stock or generated art) | opened and checked in this pass |
+| `gh repo edit` command | already prepared in `docs/GITHUB_SETTINGS.md`; the owner runs it | — |
+| Gates | repo-audit 0 errors; ignore-check 0 problems | — |
+| Not checked | the README was not rendered on GitHub (no push); the social preview is not uploaded (owner action); no Dark-theme README image was added | stated |
