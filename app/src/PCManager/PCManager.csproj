@@ -59,7 +59,7 @@
 
   <ItemGroup>
     <!-- Matches the net8.0-windows target; 11.0.0 warns that it is untested here. -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
   </ItemGroup>
 
 </Project>
