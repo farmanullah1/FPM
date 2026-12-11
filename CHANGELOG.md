@@ -5,6 +5,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Downloads licence and IPC groundwork (V9-80, 2026-12-11)**: `docs/legal/MDM_LICENCE_CHECK.md` records that Mister Download Manager is GPL-3.0-or-later (workspace field, all 20 crates inherit it), which crates FPM would vendor and which it will not (the egui app and every icon set, the `craft-libs` git dependencies, the CLI and MCP crates). `docs/legal/DOWNLOADS_TOOLS.md` decides that FPM **bundles no ffmpeg, yt-dlp or gallery-dl** and uses the user's copies, with the licence facts behind that choice. `docs/dev/DOWNLOADS_IPC.md` is the sidecar contract: a same-user named pipe, token handshake, 1 MiB line cap, closed command and error lists, 500 ms progress coalescing and a versioned state file. Nothing was copied or built.
+
 ### Changed
 - **Release pipeline hardened (V9-26, 2026-12-11)**: every action in `release.yml` is pinned to a full commit SHA (checkout v7.0.1, setup-dotnet v6.1.0, attest-build-provenance v3.0.0), the job asks only for `contents: write` plus the two permissions the attestation needs, checkout no longer persists credentials, and the setup exe and portable zip get a build-provenance attestation. A new `draft` input lets the owner run the whole pipeline into a **draft** release without publishing. The README gained an **Unsigned installer** section with the exact hash checks and what SmartScreen shows.
 - **GitHub presentation (V9-27, 2026-12-11)**: the `.NET 8` badge is now `.NET 10`, all 37 README links resolve, and `docs/images/social-preview.png` (1280×640) is composed from FPM's own emblem by `tools/make-social-preview.ps1` for the owner to upload.

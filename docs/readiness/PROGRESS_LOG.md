@@ -2581,3 +2581,16 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | `gh repo edit` command | already prepared in `docs/GITHUB_SETTINGS.md`; the owner runs it | — |
 | Gates | repo-audit 0 errors; ignore-check 0 problems | — |
 | Not checked | the README was not rendered on GitHub (no push); the social preview is not uploaded (owner action); no Dark-theme README image was added | stated |
+
+### V9-80 — MDM licence and architecture audit (2026-12-11) — **DONE (nothing copied)**
+
+| Item | Finding | Proof |
+|---|---|---|
+| Licence | **GPL-3.0-or-later**, compatible with FPM. `LICENSE` is the plain GPL-3 text; `Cargo.toml` `[workspace.package] license = "GPL-3.0-or-later"`; **all 20** `crates/*/Cargo.toml` use `license.workspace = true` | read crate by crate; recorded in `docs/legal/MDM_LICENCE_CHECK.md` |
+| Toolchain | edition 2024, `rust-version = "1.98"`; this PC has cargo/rustc **1.100.0**, so the vendored crates will build here | `cargo --version`, `rustc --version` |
+| Crates to vendor | `mdm-engine`, `mdm-torrent`, `mdm-tools`, `mdm-ipc` (adapted); `mdm-nmhost` later | table in the licence check |
+| Not reused | the egui app and **all** its assets (Lucide/Tango/Silk/Fluent/Adwaita/Breeze icons, browser logos, flags, app icon), `craft-libs` git deps, `mdm-cli`, `mdm-mcp`, and the adblock/debrid/geo/extract/aria2/remote/cnl/crash/version/android/filedialog crates | same table, with the reason per row |
+| ffmpeg | MDM's own recipe read: Windows build **LGPL 2.1+** (no `--enable-gpl`, Schannel TLS), Android **LGPL 3+** (OpenSSL 3). **FPM bundles nothing**: it uses the user's yt-dlp / ffmpeg / gallery-dl and reports a missing tool as "Unavailable" | `docs/legal/DOWNLOADS_TOOLS.md` |
+| IPC contract | written: named pipe with the helper's protected DACL, `ipc.json` discovery + token, one JSON line per message, **1 MiB** cap, `hello`/`init`/`ready` handshake, closed command and error lists, 500 ms progress coalescing, 60 s idle exit, versioned `state.json` | `docs/dev/DOWNLOADS_IPC.md` |
+| Gates | repo-audit 0 errors; ignore-check 0 problems; no code, no dependency and no binary added | — |
+| Not checked | the crates were **not** built or `cargo tree`-ed (that is V9-81, and it needs the vendoring first); MDM's optional engine features and their dependencies were not audited; no MDM binary was run and nothing was downloaded | stated |

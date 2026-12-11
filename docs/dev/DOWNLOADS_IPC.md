@@ -1,0 +1,95 @@
+# Downloads sidecar — IPC contract (card V9-80)
+
+The contract between `FPM.exe` (C#) and the Rust download engine (`fpm-downloads.exe`). Written
+before any code exists so both sides can be built against it. Nothing here is implemented yet.
+
+## Transport
+
+- **Named pipe**, not a TCP port: `\\.\pipe\fpm-downloads-<sid-hash>`, one server instance.
+- The pipe's DACL is the same shape the elevated helper uses (`Helper/PipeEndpoint.cs`): a protected
+  DACL granting full control to the signed-in user's SID only, plus a Medium no-write-up label. No
+  network listener exists, so Windows never shows a firewall prompt and nothing is reachable from
+  another machine.
+- The sidecar writes `%LOCALAPPDATA%\FPM\downloads\ipc.json` — `{ "pipe": "...", "token": "...",
+  "pid": 1234, "protocol": 1 }` — with an ACL that admits only the current user, and deletes it on
+  exit. The file is the discovery mechanism; the token is the second factor.
+
+## Framing
+
+- One UTF-8 JSON object per line (`\n`), no pretty printing.
+- **Maximum message: 1 MiB.** A longer line is refused and the connection closed; the sidecar never
+  buffers an unbounded line.
+- Unknown properties are ignored; unknown `type` values are answered with `error/unknown-type`
+  rather than closing the pipe.
+
+## Handshake
+
+1. Sidecar → client: `{"type":"hello","protocol":1,"version":"0.1.0"}`
+2. Client → sidecar: `{"type":"init","protocol":1,"token":"<token from ipc.json>"}`
+3. Sidecar → client: `{"type":"ready","protocol":1}`
+
+Rules: a wrong token, a protocol mismatch, or no `init` within **5 s** ends the connection. A
+protocol mismatch is reported to the user as "FPM and its download engine are different versions —
+update FPM", never retried silently. The sidecar exits with code **3** on a protocol mismatch.
+
+## Commands (client → sidecar)
+
+| `type` | Fields | Answer |
+|---|---|---|
+| `add` | `url`, `dir`, `name?`, `checksum?`, `kind` (`http`/`torrent`/`video`/`gallery`), `connections?` | `added` with `id` |
+| `pause` / `resume` / `cancel` | `id` | `state` with the new state |
+| `list` | — | `items` with every known download |
+| `limits` | `maxConnections?`, `maxBytesPerSecond?` | `limits` |
+| `shutdown` | — | `bye`, then the process exits 0 |
+
+`dir` must be an absolute path the client already validated; the sidecar re-checks that it exists and
+is writable, and refuses otherwise. `checksum` is `sha256:<hex>` or a bare hex value.
+
+## Events (sidecar → client)
+
+| `type` | Fields |
+|---|---|
+| `progress` | `id`, `received`, `total?`, `bytesPerSecond`, `connections`, `state` |
+| `completed` | `id`, `path`, `bytes`, `sha256` |
+| `failed` | `id`, `code`, `message` |
+| `state` | `id`, `state` (`queued`/`running`/`paused`/`done`/`failed`/`cancelled`) |
+| `error` | `code`, `message` (a command that could not be accepted) |
+
+Progress is coalesced: at most **one event per download per 500 ms**, plus one on every state change.
+`total` is absent when the server does not send a length — the UI shows "size unknown", never 0 %.
+
+## Error codes (closed list)
+
+`bad-json`, `unknown-type`, `unauthorized`, `protocol`, `bad-path`, `bad-url`, `bad-checksum`,
+`duplicate`, `not-found`, `disk-full`, `network`, `cancelled`, `internal`.
+
+## Lifetime and timeouts
+
+- Started on demand by the client, one instance per user; a second launch exits 0 immediately.
+- Idle with no active download for **60 s** → exits 0 (the client restarts it on the next `add`).
+- Command acknowledgement within **10 s**; a download that produces no progress for **5 min** is
+  marked `failed/network` with the last error text.
+- On `shutdown`, the sidecar finishes writing its state file, answers `bye`, and exits 0.
+
+## State on disk
+
+`%LOCALAPPDATA%\FPM\downloads\state.json` — the queue, per-download progress and the resume data,
+written atomically (temp file + move) and versioned with `schemaVersion` like every other FPM store
+(card V9-74). A file from a newer FPM is never overwritten.
+
+## Security rules
+
+1. The sidecar never listens on the network and never accepts a connection from another user.
+2. The token is compared in constant time; a wrong token is not retried and is logged without the
+   value.
+3. URLs are validated by the client (scheme allow-list: `http`, `https`, `magnet`) and re-checked by
+   the sidecar; `file:` and `ftp:` are refused.
+4. The sidecar writes only inside the chosen download folder and its own data folder.
+5. No telemetry, no analytics, no remote logging — the same law that governs the rest of FPM (L26).
+
+## Open questions
+
+- Whether the sidecar should also expose a loopback HTTP endpoint for the browser extension (MDM
+  does); not in V9-E.
+- Whether resume data should be per-download files instead of one `state.json`; decided when the
+  engine crate is vendored (V9-81).
