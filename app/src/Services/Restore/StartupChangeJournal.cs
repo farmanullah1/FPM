@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Text.Json;
 using PCManager.Core;
+using PCManager.Core.Persistence;
 using PCManager.Core.Restore;
 using PCManager.Services.Abstractions;
 
@@ -24,6 +25,9 @@ public sealed class StartupChangeJournal : IStartupChangeJournal
 
     private readonly IAppLogger _logger;
     private readonly object _gate = new();
+
+    /// <summary>Set when the file exists but cannot be used, so a later write never clobbers it.</summary>
+    private bool _blocked;
 
     public StartupChangeJournal(IAppLogger logger, string? journalFilePath = null)
     {
@@ -57,6 +61,13 @@ public sealed class StartupChangeJournal : IStartupChangeJournal
             try
             {
                 var entries = Read();
+
+                if (_blocked)
+                {
+                    _logger.Error("The startup change was not journaled because the existing file could not be read.");
+                    return record;
+                }
+
                 entries.Insert(0, record);
                 Write(entries.Take(MaximumEntries));
             }
@@ -76,6 +87,13 @@ public sealed class StartupChangeJournal : IStartupChangeJournal
             try
             {
                 var entries = Read();
+
+                if (_blocked)
+                {
+                    _logger.Error("The startup change was not marked undone because the journal could not be read.");
+                    return;
+                }
+
                 int index = entries.FindIndex(entry =>
                     string.Equals(entry.Id, recordId, StringComparison.Ordinal));
                 if (index >= 0)
@@ -101,12 +119,24 @@ public sealed class StartupChangeJournal : IStartupChangeJournal
             }
 
             string json = File.ReadAllText(JournalFilePath);
-            return JsonSerializer.Deserialize<List<StartupChangeRecord>>(json, JsonOptions) ??
-                   new List<StartupChangeRecord>();
+            VersionedList.ReadResult<StartupChangeRecord> result =
+                VersionedList.Read<StartupChangeRecord>(json, JsonOptions);
+
+            if (result.Ok)
+            {
+                return result.Entries;
+            }
+
+            _blocked = true;
+            _logger.Error(result.Problem == "newer"
+                ? "The startup change journal was written by a newer FPM; it is left untouched and not shown."
+                : "The startup change journal could not be read; it is left untouched and not shown.");
+            return new List<StartupChangeRecord>();
         }
         catch (Exception ex)
         {
-            _logger.Error("Could not read the startup change journal; starting a new list.", ex);
+            _blocked = true;
+            _logger.Error("Could not read the startup change journal; it is left untouched and not shown.", ex);
             return new List<StartupChangeRecord>();
         }
     }
@@ -120,7 +150,7 @@ public sealed class StartupChangeJournal : IStartupChangeJournal
         }
 
         string temporary = JournalFilePath + ".tmp";
-        File.WriteAllText(temporary, JsonSerializer.Serialize(entries, JsonOptions));
+        File.WriteAllText(temporary, VersionedList.Write(entries, JsonOptions));
         File.Move(temporary, JournalFilePath, overwrite: true);
     }
 }

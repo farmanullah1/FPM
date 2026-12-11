@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using PCManager.Core;
 using PCManager.Core.Models;
+using PCManager.Core.Persistence;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Cleanup;
@@ -461,10 +462,17 @@ public sealed class QuarantineService : IQuarantineService
                 throw new JsonException("The manifest is empty.");
             }
 
-            List<QuarantineEntry>? entries =
-                JsonSerializer.Deserialize<List<QuarantineEntry>>(json, JsonOptions);
+            VersionedList.ReadResult<QuarantineEntry> result =
+                VersionedList.Read<QuarantineEntry>(json, JsonOptions);
 
-            return (entries ?? new List<QuarantineEntry>())
+            if (!result.Ok)
+            {
+                throw new JsonException(result.Problem == "newer"
+                    ? "The manifest was written by a newer FPM."
+                    : "The manifest has an unknown shape.");
+            }
+
+            return result.Entries
                 .Where(entry => entry is not null && !string.IsNullOrWhiteSpace(entry.Id))
                 .ToList();
         }
@@ -490,7 +498,7 @@ public sealed class QuarantineService : IQuarantineService
         string temporary = ManifestPath + ".tmp";
         File.WriteAllText(
             temporary,
-            JsonSerializer.Serialize(entries, JsonOptions),
+            VersionedList.Write(entries, JsonOptions),
             new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         File.Move(temporary, ManifestPath, overwrite: true);
     }

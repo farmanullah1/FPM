@@ -41,6 +41,15 @@ public static class RuleOverrides
         {
             JsonElement root = document.RootElement;
 
+            int version = Persistence.SchemaMigrations.ReadVersion(overridesJson);
+
+            if (version > Persistence.SchemaMigrations.CurrentVersion)
+            {
+                messages.Add(
+                    $"Overrides ignored: the file was written by a newer FPM (schema {version}).");
+                return shipped;
+            }
+
             if (root.ValueKind != JsonValueKind.Object ||
                 !root.TryGetProperty("rules", out JsonElement entries) ||
                 entries.ValueKind != JsonValueKind.Array)

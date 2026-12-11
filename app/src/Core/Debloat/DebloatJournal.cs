@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using PCManager.Core.Persistence;
 
 namespace PCManager.Core.Debloat;
 
@@ -18,6 +19,10 @@ public sealed class DebloatJournalEntry
 /// <summary>One apply run. Saved after every tweak so a crash leaves a truthful record.</summary>
 public sealed class DebloatRunRecord
 {
+    /// <summary>Shape of this record (card V9-74); a record from a newer FPM is not shown.</summary>
+    [JsonPropertyName("schemaVersion")]
+    public int SchemaVersion { get; set; } = SchemaMigrations.CurrentVersion;
+
     public string RunId { get; set; } = string.Empty;
     public DateTime StartedAtUtc { get; set; }
     public DateTime? FinishedAtUtc { get; set; }
@@ -51,6 +56,9 @@ public sealed class DebloatJournalStore
 
     public string Directory { get; }
 
+    /// <summary>Records skipped because a newer FPM wrote them; the page says so instead of hiding it.</summary>
+    public int SkippedNewerRecords { get; private set; }
+
     public void Save(DebloatRunRecord record)
     {
         System.IO.Directory.CreateDirectory(Directory);
@@ -67,6 +75,7 @@ public sealed class DebloatJournalStore
         }
 
         var records = new List<DebloatRunRecord>();
+        SkippedNewerRecords = 0;
 
         foreach (string path in System.IO.Directory.EnumerateFiles(Directory, "*.json")
                      .OrderByDescending(File.GetLastWriteTimeUtc)
@@ -76,6 +85,12 @@ public sealed class DebloatJournalStore
             {
                 if (JsonSerializer.Deserialize<DebloatRunRecord>(File.ReadAllText(path), Options) is { } record)
                 {
+                    if (record.SchemaVersion > SchemaMigrations.CurrentVersion)
+                    {
+                        SkippedNewerRecords++;
+                        continue;
+                    }
+
                     records.Add(record);
                 }
             }

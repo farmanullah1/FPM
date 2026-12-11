@@ -2,6 +2,7 @@
 using System.Text.Json;
 using PCManager.Core;
 using PCManager.Core.Models;
+using PCManager.Core.Persistence;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Cleanup;
@@ -21,6 +22,9 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
 
     private readonly IAppLogger _logger;
     private readonly object _gate = new();
+
+    /// <summary>Set when the file exists but cannot be used, so a later write never clobbers it.</summary>
+    private bool _blocked;
 
     public CleanupHistoryService(IAppLogger logger, string? historyFilePath = null)
     {
@@ -64,6 +68,13 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
             try
             {
                 var entries = Read();
+
+                if (_blocked)
+                {
+                    _logger.Error("Cleanup history was not written because the existing file could not be read.");
+                    return;
+                }
+
                 entries.Insert(0, new CleanupHistoryEntry(
                     report.CompletedUtc,
                     report.PlanId,
@@ -84,7 +95,7 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
                 string temporary = HistoryFilePath + ".tmp";
                 File.WriteAllText(
                     temporary,
-                    JsonSerializer.Serialize(entries.Take(MaximumEntries), JsonOptions));
+                    VersionedList.Write(entries.Take(MaximumEntries), JsonOptions));
                 File.Move(temporary, HistoryFilePath, overwrite: true);
             }
             catch (Exception ex)
@@ -104,12 +115,24 @@ public sealed class CleanupHistoryService : ICleanupHistoryService
             }
 
             string json = File.ReadAllText(HistoryFilePath);
-            return JsonSerializer.Deserialize<List<CleanupHistoryEntry>>(json, JsonOptions) ??
-                   new List<CleanupHistoryEntry>();
+            VersionedList.ReadResult<CleanupHistoryEntry> result =
+                VersionedList.Read<CleanupHistoryEntry>(json, JsonOptions);
+
+            if (result.Ok)
+            {
+                return result.Entries;
+            }
+
+            _blocked = true;
+            _logger.Error(result.Problem == "newer"
+                ? "Cleanup history was written by a newer FPM; it is left untouched and not shown."
+                : "Cleanup history could not be read; it is left untouched and not shown.");
+            return new List<CleanupHistoryEntry>();
         }
         catch (Exception ex)
         {
-            _logger.Error("Could not read cleanup history; starting a new list.", ex);
+            _blocked = true;
+            _logger.Error("Could not read cleanup history; it is left untouched and not shown.", ex);
             return new List<CleanupHistoryEntry>();
         }
     }

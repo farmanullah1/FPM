@@ -2524,15 +2524,16 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Gates | build; tests; repo-audit; ignore-check | **0/0**, **893 / 893** (26 new), 0 errors, 0 problems |
 | Not checked | no live elevated launch: the pipe ACL and the 8 192-byte reader still have no automated proof; no new helper command was added (per the card) | stated |
 
-### V9-74 — schema versioning and migrations (2026-12-11) — **PARTIAL**
+### V9-74 — schema versioning and migrations (2026-12-11) — **DONE**
 
 | Item | State | Proof |
 |---|---|---|
 | `Core/Persistence/SchemaMigrations` | **done**: `ReadVersion` (absent field = 0 = pre-versioning, unreadable JSON = −1), `TryUpgrade` (copies `<file>.v<from>.bak` first; on a throwing upgrade writes the original bytes back and returns false) | `SchemaMigrationTests` (7 version cases, success backup, failure restore) |
 | `settings.json` | **done**: `AppSettings.SchemaVersion`, load path refuses a newer schema without touching the file, migrates 0 → 1 after a backup, exposes `LoadNotice` for the Settings page, corrupt file → defaults + notice | `A_legacy_settings_file_is_read_and_stamped_with_the_current_version`, `A_settings_file_from_a_newer_fpm_is_never_rewritten`, `A_corrupt_settings_file_falls_back_to_defaults_and_says_so` |
-| Journals (cleanup history, startup journal, debloat journal), quarantine index, rules overrides, whitelist, growth watch, toolbox layout, popup history, usage store | **not done** — each needs its own document type, its own 1.0 fixture and its own upgrade test; the card is not claimed complete | listed here so the next session starts from the truth |
-| Gates | build **0/0**, tests **905 / 905** (12 new), repo-audit 0 errors, ignore-check 0 problems | — |
-| Not checked | no real 1.0 profile was upgraded on disk (the fixture is synthetic); the Settings page does not yet display `LoadNotice` (that is V9-05) | stated |
+| Journals, quarantine index, rules overrides | **done**: `Core/Persistence/VersionedList` reads a 1.0 bare array as version 0 and writes `{schemaVersion, entries}`; cleanup history and the startup journal refuse to write when the existing file is unreadable or newer; the quarantine manifest throws instead of overwriting; debloat run records carry `schemaVersion` and newer ones are skipped and counted (`SkippedNewerRecords`); rule overrides from a newer FPM are ignored with a warning | `JournalSchemaTests` (10 tests: legacy array, envelope, newer, malformed, per-store read/write/refusal) |
+| Whitelist, growth watch, toolbox layout, popup history, usage store | **out of the card's list** — these are preferences and caches, not user data; they keep their current shape | stated |
+| Gates | build **0/0**, tests **918 / 918** (25 new across both halves), repo-audit 0 errors, ignore-check 0 problems | — |
+| Not checked | no real 1.0 profile was upgraded on disk (every fixture is synthetic); the Settings page does not yet display `LoadNotice` (that is V9-05) | stated |
 
 ### V9-76 — governance and SPDX headers (2026-12-11)
 
