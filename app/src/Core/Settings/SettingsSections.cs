@@ -9,6 +9,7 @@ public static class SettingsSections
 {
     public const string General = "general";
     public const string Performance = "performance";
+    public const string Rules = "rules";
     public const string Appearance = "appearance";
     public const string Features = "features";
     public const string DesktopToolbar = "desktop-toolbar";
@@ -30,6 +31,11 @@ public static class SettingsSections
             "Performance",
             "smart boost memory threshold automatic trim temporary files temp consent ask safe only never " +
             "application usage duration usage tracking performance"),
+        new Section(
+            Rules,
+            "Rules",
+            "rules thresholds alerts memory disk startup battery process signature enable disable test now reset " +
+            "why did this fire condition fact"),
         new Section(
             Appearance,
             "Appearance",

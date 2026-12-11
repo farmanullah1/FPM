@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -1067,4 +1067,12 @@
   <data name="Ui_339c22ee94" xml:space="preserve"><value>Two cleaners doing the same work can fight over the same temporary files. FPM leaves its files, services and settings alone - pick one as your main cleaner.</value></data>
   <data name="Ui_7442654455" xml:space="preserve"><value>Dismiss the Microsoft PC Manager notice</value></data>
   <data name="Ui_0d31dd1a2f" xml:space="preserve"><value>Set Smart boost</value></data>
+  <data name="Rules_Title" xml:space="preserve"><value>Rules</value></data>
+  <data name="Rules_Subtitle" xml:space="preserve"><value>Thresholds that watch this PC and explain themselves</value></data>
+  <data name="Rules_SectionName" xml:space="preserve"><value>Rules section</value></data>
+  <data name="Rules_Intro" xml:space="preserve"><value>Each rule watches one measurement and speaks only when it holds long enough. A rule can suggest an action; it can never perform one on its own.</value></data>
+  <data name="Rules_TestNow" xml:space="preserve"><value>Test now</value></data>
+  <data name="Rules_Reset" xml:space="preserve"><value>Reset to shipped values</value></data>
+  <data name="Rules_Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Rules_Threshold" xml:space="preserve"><value>Threshold</value></data>
 </root>

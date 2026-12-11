@@ -2546,12 +2546,15 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Gates | build **0/0**, tests **905 / 905** after the header sweep | — |
 | Not checked | the header check is a **warning**, not an error, so a future file without a header will not fail the audit yet; no GitHub setting was changed (owner-only) | stated |
 
-### V9-05 — Settings → Rules page (2026-12-11) — **PARTIAL (data layer only)**
+### V9-05 — Settings → Rules page (2026-12-11) — **DONE**
 
 | Item | State | Proof |
 |---|---|---|
 | Overrides file | **done**: `Core/Rules/RuleOverridesFile` reads and writes `%LOCALAPPDATA%\FPM\rules\overrides.json` in the exact shape `RuleOverrides.Apply` consumes (`{schemaVersion, rules:[{id, enabled, forSeconds, cooldownSeconds, thresholds}]}`); a newer file is reported and not used | `RuleCatalogServiceTests.The_file_round_trips_without_losing_entries`, `A_newer_override_file_is_reported_and_not_used` |
 | Catalog service | **done**: `Services/Rules/RuleCatalogService` loads the shipped file from the **embedded** resource (`PCManager.Core.Assets.rules.starter.rules.json`, linked from `app/src/PCManager/Assets/rules/`), applies the overrides, saves them and re-applies, and resets by deleting the file | `The_shipped_rules_load_from_the_embedded_file`, `An_override_round_trips_through_the_file_and_is_applied`, `A_threshold_override_changes_the_condition_and_survives_a_reload` |
-| Page (list by scope, toggle, threshold editor, "Why did this fire?", "Test now", reset) | **not built** — "Test now" and "Why did this fire?" need a fact snapshot, and no service in the tree produces the rule facts yet (`RuleFactCatalog` only names them). Building the page now would ship a button that can only say "no measurements", which the no-stubs rule forbids | reason recorded here |
-| Gates | build **0/0**, tests **923 / 923** (5 new), repo-audit 0 errors, ignore-check 0 problems | — |
-| Not checked | no screenshot (the page does not exist yet); the embedded resource was not verified inside the installer output | stated |
+| Fact snapshot | **done**: `RuleFactSnapshot` (pure aggregation, 8 tests) + `RuleFactSnapshotService` over the existing memory, system-drive, startup, battery and process measurements; the two process facts use a real `WinVerifyTrust` check (`AuthenticodeVerifier`), so "signed" is not guessed | `RuleFactSnapshotTests` (8) |
+| Page | **done**: Settings → Rules section, ordered by scope with each row naming its scope and severity, an Enabled toggle, an editable threshold for single-number rules, `Test now` (one measurement pass, per-rule status + evidence, and the facts that were **not** measured), and `Reset to shipped values` | `RulesViewModelTests` (4: toggle persists, reset restores, invalid threshold refused, test reports measured/unmeasured); screenshot `docs/images/rules-light-1280.png` |
+| Wiring | `SettingsSections` entry + search words, section expander, DI registrations, `RulesViewModel` on `SettingsViewModel` | build + the capture below |
+| Gates | build **0/0**, tests **935 / 935** (12 new), lint-xaml 0 literals, lint-i18n 80 files / 1061 keys / 0 literals, contrast-check OK, repo-audit 0 errors, ignore-check 0 problems | — |
+| Screenshot | `docs/images/rules-light-1280.png` — Light, 1280, dev instance, captured with `tools/capture-rules.ps1`; it shows the section header, the intro, both buttons and the first rule cards with their scope, condition, threshold box and toggle | opened and checked in this pass |
+| Not checked | Dark and 360/460/640 widths were **not** captured for this section; `Test now` was not clicked in the live app (the view-model test covers the same path with a stub snapshot); the embedded rule resource was not verified inside the installer output | stated |

@@ -11,6 +11,7 @@ public sealed partial class SettingsViewModel
     private bool _searchExpansionSaved;
     private bool _generalExpandedBeforeSearch;
     private bool _performanceExpandedBeforeSearch;
+    private bool _rulesExpandedBeforeSearch;
     private bool _appearanceExpandedBeforeSearch;
     private bool _featuresExpandedBeforeSearch;
     private bool _toolbarExpandedBeforeSearch;
@@ -30,6 +31,9 @@ public sealed partial class SettingsViewModel
 
     [ObservableProperty]
     private bool _isPerformanceGroupExpanded = true;
+
+    [ObservableProperty]
+    private bool _isRulesGroupExpanded = true;
 
     [ObservableProperty]
     private bool _isAppearanceGroupExpanded = true;
@@ -57,6 +61,7 @@ public sealed partial class SettingsViewModel
 
     public bool IsGeneralGroupVisible => IsGroupVisible(SettingsSections.General);
     public bool IsPerformanceGroupVisible => IsGroupVisible(SettingsSections.Performance);
+    public bool IsRulesGroupVisible => IsGroupVisible(SettingsSections.Rules);
     public bool IsAppearanceGroupVisible => IsGroupVisible(SettingsSections.Appearance);
     public bool IsFeaturesGroupVisible => IsGroupVisible(SettingsSections.Features);
     public bool IsDesktopToolbarGroupVisible => IsGroupVisible(SettingsSections.DesktopToolbar);
@@ -110,6 +115,7 @@ public sealed partial class SettingsViewModel
         OnPropertyChanged(nameof(SettingsSearchSummary));
         OnPropertyChanged(nameof(IsGeneralGroupVisible));
         OnPropertyChanged(nameof(IsPerformanceGroupVisible));
+        OnPropertyChanged(nameof(IsRulesGroupVisible));
         OnPropertyChanged(nameof(IsAppearanceGroupVisible));
         OnPropertyChanged(nameof(IsFeaturesGroupVisible));
         OnPropertyChanged(nameof(IsDesktopToolbarGroupVisible));
@@ -132,6 +138,7 @@ public sealed partial class SettingsViewModel
         _searchExpansionSaved = true;
         _generalExpandedBeforeSearch = IsGeneralGroupExpanded;
         _performanceExpandedBeforeSearch = IsPerformanceGroupExpanded;
+        _rulesExpandedBeforeSearch = IsRulesGroupExpanded;
         _appearanceExpandedBeforeSearch = IsAppearanceGroupExpanded;
         _featuresExpandedBeforeSearch = IsFeaturesGroupExpanded;
         _toolbarExpandedBeforeSearch = IsDesktopToolbarGroupExpanded;
@@ -152,6 +159,7 @@ public sealed partial class SettingsViewModel
         _searchExpansionSaved = false;
         IsGeneralGroupExpanded = _generalExpandedBeforeSearch;
         IsPerformanceGroupExpanded = _performanceExpandedBeforeSearch;
+        IsRulesGroupExpanded = _rulesExpandedBeforeSearch;
         IsAppearanceGroupExpanded = _appearanceExpandedBeforeSearch;
         IsFeaturesGroupExpanded = _featuresExpandedBeforeSearch;
         IsDesktopToolbarGroupExpanded = _toolbarExpandedBeforeSearch;
@@ -166,6 +174,7 @@ public sealed partial class SettingsViewModel
     {
         IsGeneralGroupExpanded |= IsGeneralGroupVisible;
         IsPerformanceGroupExpanded |= IsPerformanceGroupVisible;
+        IsRulesGroupExpanded |= IsRulesGroupVisible;
         IsAppearanceGroupExpanded |= IsAppearanceGroupVisible;
         IsFeaturesGroupExpanded |= IsFeaturesGroupVisible;
         IsDesktopToolbarGroupExpanded |= IsDesktopToolbarGroupVisible;

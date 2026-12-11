@@ -28,6 +28,11 @@ public partial class SettingsToolbarView : UserControl
     public SettingsToolbarView() => InitializeComponent();
 }
 
+public partial class SettingsRulesView : UserControl
+{
+    public SettingsRulesView() => InitializeComponent();
+}
+
 public partial class SettingsCleanupView : UserControl
 {
     public SettingsCleanupView() => InitializeComponent();

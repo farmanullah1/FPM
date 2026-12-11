@@ -11,6 +11,9 @@ public interface IRuleCatalogService
 {
     RuleDocument Document { get; }
 
+    /// <summary>The shipped file before overrides; the page's "reset to default" baseline.</summary>
+    RuleDocument Shipped { get; }
+
     /// <summary>Why an override was ignored, if one was; empty when the file was clean.</summary>
     IReadOnlyList<string> Warnings { get; }
 

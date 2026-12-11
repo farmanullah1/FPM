@@ -310,6 +310,7 @@ public partial class App : Application
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
+        collection.AddSingleton<RulesViewModel>();
         collection.AddSingleton<SettingsViewModel>();
 
         collection.AddSingleton<MainViewModel>();

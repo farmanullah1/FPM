@@ -26,6 +26,9 @@ public sealed class RuleCatalogService : IRuleCatalogService
 
     public RuleDocument Document { get; private set; } = new(1, Array.Empty<Rule>());
 
+    /// <summary>What the shipped file says, before any override — the Rules page's reset baseline.</summary>
+    public RuleDocument Shipped { get; private set; } = new(1, Array.Empty<Rule>());
+
     public IReadOnlyList<string> Warnings { get; private set; } = Array.Empty<string>();
 
     public string OverridesPath { get; }
@@ -36,6 +39,7 @@ public sealed class RuleCatalogService : IRuleCatalogService
         {
             string shipped = ReadShipped();
             RuleDocument parsed = RuleFileLoader.Parse(shipped);
+            Shipped = parsed;
             string? overrides = File.Exists(OverridesPath)
                 ? File.ReadAllText(OverridesPath)
                 : null;

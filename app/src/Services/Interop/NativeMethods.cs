@@ -297,4 +297,44 @@ internal static class NativeMethods
     internal const uint CMSG_SIGNER_INFO_PARAM = 6;
     internal const uint CERT_FIND_SUBJECT_CERT = 0x000B0000;
     internal const uint FPM_ASN_ENCODING = 0x00010001; // X509_ASN_ENCODING | PKCS_7_ASN_ENCODING
+
+    // --- WinVerifyTrust (card V9-05: is a running executable's signature trusted?) ---
+
+    [DllImport("wintrust.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    internal static extern int WinVerifyTrust(IntPtr hwnd, ref Guid actionId, ref WINTRUST_DATA data);
+
+    internal static readonly IntPtr INVALID_HANDLE_VALUE = new(-1);
+
+    internal const uint WTD_UI_NONE = 2;
+    internal const uint WTD_REVOKE_NONE = 0;
+    internal const uint WTD_CHOICE_FILE = 1;
+    internal const uint WTD_STATEACTION_VERIFY = 1;
+    internal const uint WTD_STATEACTION_CLOSE = 2;
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    internal struct WINTRUST_FILE_INFO
+    {
+        public uint cbStruct;
+        public string pcwszFilePath;
+        public IntPtr hFile;
+        public IntPtr pgKnownSubject;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct WINTRUST_DATA
+    {
+        public uint cbStruct;
+        public IntPtr pPolicyCallbackData;
+        public IntPtr pSIPClientData;
+        public uint dwUIChoice;
+        public uint fdwRevocationChecks;
+        public uint dwUnionChoice;
+        public IntPtr pFile;
+        public uint dwStateAction;
+        public IntPtr hWVTStateData;
+        public IntPtr pwszURLReference;
+        public uint dwProvFlags;
+        public uint dwUIContext;
+        public IntPtr pSignatureSettings;
+    }
 }

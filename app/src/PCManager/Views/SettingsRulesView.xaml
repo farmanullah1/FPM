@@ -1,0 +1,64 @@
+<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsRulesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Rules_Intro], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding WarningText}"
+                           Visibility="{Binding HasWarning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding SummaryText}" />
+                <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                    <Button Style="{StaticResource PillButton}"
+                            Content="{Binding Path=[Rules_TestNow], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                            Command="{Binding TestAllCommand}"
+                            AutomationProperties.Name="{loc:Name Rules_TestNow}" />
+                    <Button Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
+                            Content="{Binding Path=[Rules_Reset], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                            Command="{Binding ResetCommand}"
+                            AutomationProperties.Name="{loc:Name Rules_Reset}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding TestStatusText}" />
+            </StackPanel>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Rules}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}"
+                            Margin="{StaticResource Row.Margin}">
+                        <StackPanel>
+                            <CheckBox IsChecked="{Binding Enabled, Mode=TwoWay}"
+                                      Content="{Binding Path=[Rules_Enabled], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                      AutomationProperties.Name="{loc:Name Rules_Enabled}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="{Binding ScopeAndSeverity}" />
+                            <TextBlock FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                                       Text="{Binding Id}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="{Binding ConditionText}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="{Binding Explain}" />
+                            <StackPanel Orientation="Horizontal"
+                                        Visibility="{Binding HasThreshold, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Style="{StaticResource CaptionText}" VerticalAlignment="Center"
+                                           Text="{Binding Path=[Rules_Threshold], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                                <TextBox MinWidth="80" Margin="{StaticResource Thickness.1}"
+                                         Text="{Binding ThresholdText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                         AutomationProperties.Name="{loc:Name Rules_Threshold}" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="{Binding ThresholdError}" />
+                            <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Text="{Binding ResultText}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
