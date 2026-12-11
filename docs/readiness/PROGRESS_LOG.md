@@ -2509,3 +2509,17 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Gates | build; `repo-audit.py`; `ignore-check.py`; `lint-i18n.ps1` | **0/0**, **0 errors** (193 warnings), **0 problems**, 79 files / 1,053 keys / 0 literals |
 | L17 | `RuleOutcome` carries `Rule`, status, reason and evidence only; `SuggestedAction` is advice and `ActsAutomatically` defaults false | no rule can widen a SafetyGuard limit |
 | Not checked | no runtime consumer: the Rules page (V9-05) is not built, `starter.rules.json` is still not loaded at startup, and no Home/Health/Process surface reads an outcome yet. No UI, so no Light/Dark or 360–1280 evidence exists for this card | stated |
+
+### V9-73 — elevated helper threat model (2026-12-11)
+
+| Topic | Verified finding | Proof |
+|---|---|---|
+| Pipe ACL | protected DACL `D:P(A;;FA;;;<userSID>)S:(ML;;NW;;;ME)`, one server instance, `PipeOptions.CurrentUserOnly` deliberately unused (documented why) | `Helper/PipeEndpoint.cs` read in full; no automated proof (needs a second account / live elevated run) |
+| Caller identity | **not implemented** — the ACL is the only control, and FPM is unsigned in v1.x so a signature check could not separate it from a same-user program | code read |
+| Replay (AR-43) | **no nonce, no sequence**; one-shot helper, so a recorded request needs a fresh UAC launch, but a same-user process can win the connection race and submit a typed command | **kept OPEN with this reason**; the fix needs client-image check plus nonce |
+| Command set / allow-lists | closed `HelperCommand` switch with a refusing default; fixed cleanup roots, service/volume/mode allow-lists, fixed exe + args | `ElevatedHelperTests` (3 existing tests) |
+| Domain input | moved `IsValidDomain` out of the helper into `Core/HostsDomainValidator` (same rules, now testable, plus `MaxDomainsPerRequest`) and wired `Helper/Program.cs` to it | **new `HelperThreatModelTests`**: 5 accepted, **19 refused** shapes (paths, `..`, wildcard, scheme, port, IP literal, spaces, tabs, backslash, long labels) + null/oversize + the 100 cap |
+| Limits / lifetime / logging / failure | 8 192-byte request cap read byte-wise, 60 s connect timeout, 3–30 min command timeouts, one request per launch; log carries no secrets but uses the legacy `FarmanullahPCManager` folder; a crash can leave a partially applied cleanup without an undo entry | documented as open items |
+| Document | `docs/dev/HELPER_THREAT_MODEL.md` filled for **every** heading, with open items listed | — |
+| Gates | build; tests; repo-audit; ignore-check | **0/0**, **893 / 893** (26 new), 0 errors, 0 problems |
+| Not checked | no live elevated launch: the pipe ACL and the 8 192-byte reader still have no automated proof; no new helper command was added (per the card) | stated |

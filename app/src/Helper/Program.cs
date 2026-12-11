@@ -521,7 +521,7 @@ internal static class Program
         "etc",
         "hosts");
 
-    private const int MaxHostsDomains = 100;
+    private const int MaxHostsDomains = HostsDomainValidator.MaxDomainsPerRequest;
 
     /// <summary>
     /// Replaces the marker-delimited FPM block in the hosts file, or removes it when no domains
@@ -547,7 +547,7 @@ internal static class Program
                 return Failure(request, $"At most {MaxHostsDomains} domains can be blocked at once.");
             }
 
-            string? invalid = domains.FirstOrDefault(domain => !IsValidDomain(domain));
+            string? invalid = domains.FirstOrDefault(domain => !HostsDomainValidator.IsValid(domain));
 
             if (invalid is not null)
             {
@@ -641,36 +641,6 @@ internal static class Program
             // Retention is housekeeping; it must never fail the backup that just succeeded.
             Log($"Could not prune hosts backups: {ex.Message}");
         }
-    }
-
-    private static bool IsValidDomain(string domain)
-    {
-        if (domain.Length is < 4 or > 253 || !domain.Contains('.', StringComparison.Ordinal))
-        {
-            return false;
-        }
-
-        string[] labels = domain.Split('.');
-
-        if (labels.Length < 2 || labels[^1].Length < 2)
-        {
-            return false;
-        }
-
-        foreach (string label in labels)
-        {
-            if (label.Length is 0 or > 63 || label[0] == '-' || label[^1] == '-')
-            {
-                return false;
-            }
-
-            if (label.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-'))
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     private static void TryStopService(string name, List<ServiceController> stopped)
