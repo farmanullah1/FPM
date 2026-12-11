@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <!-- 8.0.x supports net8.0-windows; 11.0.0 warns that it is untested on this target. -->
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
   </ItemGroup>
 
 </Project>
