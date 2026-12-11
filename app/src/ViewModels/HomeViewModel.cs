@@ -34,6 +34,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     private readonly IAiToolWindowService _aiTools;
     private readonly IAppLogger _logger;
     private readonly ICoexistenceProbe _coexistence;
+    private readonly SettingsViewModel _settingsViewModel;
     private readonly DispatcherTimer _timer;
 
     private DateTime _lastSmartBoost = DateTime.MinValue;
@@ -53,6 +54,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         TemperatureStatusViewModel temperature,
         HealthScoreViewModel healthScore,
         ICoexistenceProbe coexistence,
+        SettingsViewModel settingsViewModel,
         IAppLogger logger)
     {
         _boost = boost;
@@ -68,6 +70,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         Temperature = temperature;
         HealthScore = healthScore;
         _coexistence = coexistence;
+        _settingsViewModel = settingsViewModel;
         _logger = logger;
 
         // HM-01: the close button persists, and Settings can bring the card back.
@@ -119,6 +122,12 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
         PreviousTipCommand = new RelayCommand(() => MoveTip(-1));
         NextTipCommand = new RelayCommand(() => MoveTip(1));
         DismissTipCommand = new RelayCommand(DismissTip);
+        // HM-02: the link opens Settings with Performance expanded, not a second copy of the switch.
+        OpenSmartBoostSettingsCommand = new RelayCommand(() =>
+        {
+            _settingsViewModel.IsPerformanceGroupExpanded = true;
+            _navigation.Navigate(PageKeys.Settings);
+        });
         OpenMemoryCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Memory));
         OpenStorageCommand = new RelayCommand(() => _navigation.Navigate(PageKeys.Storage));
 
@@ -175,6 +184,9 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
 
     /// <summary>HM-07: hides the Microsoft PC Manager notice and remembers the choice.</summary>
     public RelayCommand DismissCoexistenceCommand { get; }
+
+    /// <summary>HM-02: "Set Smart boost" opens Settings → Performance with the group open.</summary>
+    public RelayCommand OpenSmartBoostSettingsCommand { get; }
     public RelayCommand OpenMemoryCommand { get; }
     public RelayCommand OpenStorageCommand { get; }
 

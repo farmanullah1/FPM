@@ -1066,4 +1066,5 @@
   <data name="Ui_0ce4f81747" xml:space="preserve"><value>Microsoft PC Manager is also on this PC</value></data>
   <data name="Ui_339c22ee94" xml:space="preserve"><value>Two cleaners doing the same work can fight over the same temporary files. FPM leaves its files, services and settings alone - pick one as your main cleaner.</value></data>
   <data name="Ui_7442654455" xml:space="preserve"><value>Dismiss the Microsoft PC Manager notice</value></data>
+  <data name="Ui_0d31dd1a2f" xml:space="preserve"><value>Set Smart boost</value></data>
 </root>

@@ -2053,3 +2053,13 @@ Remaining limitation: the `Troubleshoot` rail label wraps mid-word at 64 DIP; sh
 | Gates | build 0/0, strict XAML lint 0/0, i18n 79 files / 1,052 keys / 0 literals, contrast OK both themes | green |
 
 Not checked: the notice was never seen in a visible state, because Microsoft PC Manager is not installed on this machine and installing it is out of scope.
+
+### HM-02 — "Set Smart boost" now opens Settings → Performance
+
+| Step | Evidence | Result |
+|---|---|---|
+| Gap | the boost card had the inline Smart boost switch but no route to the threshold it implies; v8.2 §8.2 asks for "Set Smart boost" opening Settings → Performance anchored | link added |
+| Code | `HomeViewModel.OpenSmartBoostSettingsCommand` sets `SettingsViewModel.IsPerformanceGroupExpanded = true` (the singleton Settings page) and navigates to Settings; new resx key `Ui_0d31dd1a2f` | one click, one page |
+| Capture | `artifacts/hm02/home-light-460.png` at 460 DIP, inspected: gold "Set Smart boost" link sits under the boost status line, above the metric columns; nothing else moved | renders correctly |
+| Gates | build 0/0, suite **856 / 856**, strict XAML lint 0/0, i18n 79 files / 1,053 keys / 0 literals | green |
+| Not checked | the link was not clicked live, so the expanded Performance group is not evidenced in a capture | not claimed |

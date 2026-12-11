@@ -181,6 +181,16 @@
                                FontSize="10.5" Foreground="{DynamicResource App.Subtle}"
                                Margin="{StaticResource Thickness.Top.Half}" TextTrimming="CharacterEllipsis" />
 
+                    <!-- HM-02: the reference's "Set Smart boost" opens Settings → Performance. -->
+                    <Button Style="{StaticResource PillButton}" HorizontalAlignment="Left"
+                            Margin="{StaticResource Thickness.Top.Half}"
+                            Padding="{StaticResource Home.TipLinkPadding}"
+                            Command="{Binding OpenSmartBoostSettingsCommand}"
+                            AutomationProperties.Name="{Binding Path=[Ui_0d31dd1a2f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
+                        <TextBlock Text="{Binding Path=[Ui_0d31dd1a2f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                   FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource App.Link}" />
+                    </Button>
+
                     <!-- §4: inline consent on the first Boost that could release temp files. -->
                     <Border Visibility="{Binding IsTempConsentOpen, Converter={StaticResource BoolToVisibility}}"
                             Background="{DynamicResource Surface.2}" BorderBrush="{DynamicResource App.Border}"
