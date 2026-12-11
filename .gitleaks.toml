@@ -1,0 +1,11 @@
+title = "FPM gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Paths that never hold real secrets"
+paths = [
+  '''^reference/''',
+  '''^docs/images/''',
+]

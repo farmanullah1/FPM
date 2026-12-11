@@ -1,4 +1,4 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 .SYNOPSIS
     Builds FPM, publishes it, and compiles the Inno Setup installer (v8.2 §17.3).

@@ -1,0 +1,22 @@
+name: Debloat tweak problem
+description: A Windows or Android debloat tweak behaved badly or is mislabelled
+labels: ["debloat"]
+body:
+  - type: input
+    id: tweak
+    attributes:
+      label: Tweak id or name
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Windows build (or Android version and device model)
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and did Undo restore the previous state?
+    validations:
+      required: true

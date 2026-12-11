@@ -1,14 +1,14 @@
 # FPM — agent instructions
 
-FPM is a WPF/.NET 8 Windows PC manager (`app/PCManager.sln`). This file is the entry point for any
+FPM is a WPF Windows PC manager (`app/PCManager.sln`), on .NET 8 today and **moving to .NET 10 LTS** (card V9-49; .NET 8 support ended 2026-11-10), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
 coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
 
-1. `FPM_Master_Plan_v8.2.md` (repo root, git-ignored) §0–§5 — the current plan and prompt pack. Pick the first V8 card in §19
-   that `AGENT_STATE.md` does not mark DONE and read only that card plus the sections it links.
-   Precedence: **v8.2** → `FPM_Master_Plan_v8.1.md` (superseded, history only) → `docs/freebuff/FPM_FreeBuff_v8_0*.md` (only where v8.2 §3.2 says *still valid*) → `docs/freebuff/FPM_FreeBuff_0*.md` →
-   `FPM_Master_Plan_v7.md` → v6.
+1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (git-ignored) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
+   Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, git-ignored).
+   First card now: **V9-00a** (remote history check). The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent never pushes.
+   Precedence: **v9** → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
 2. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
    session; never invent paths/APIs/versions; 0 warnings/0 errors; commit after each green card).
 3. `docs/readiness/README.md` — scope, success criteria, phase gates, definition of done.
@@ -20,16 +20,17 @@ coding agent. Read it first, then only the documents the current card needs.
 `fpm-safety-contract.md` (any cleanup, debloat, ADB or helper change). They are repo files because
 the account skill library is full; read them directly.
 
-Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `FPM_Master_Plan_v8.2.md` §0.2.
+Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.
 Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_*.md`); they are git-ignored.
 
 ## Non-negotiables
 
 - Installer: `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 [-Portable]` → `installer-output\`.
-  The Inno script is **`installer.iss` at the repo root** (V8-02 moved it out of `installer/`); its AppId never changes.
+  The Inno script is **`installer.iss` at the repo root** (not `installer/FPM.iss`); its AppId never changes.
 - Build: `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 warnings, 0 errors**.
 - Tests: `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false`.
-- Gates: `tools/lint-xaml.ps1` (ratchet, never raised), `tools/contrast-check.ps1`, `IconGen --check`.
+- Gates: `tools/lint-xaml.ps1` (ratchet, never raised), `tools/contrast-check.ps1`, `IconGen --check`, `python tools/repo-audit.py`, `python tools/ignore-check.py`; Rust (once present): `cargo fmt --check`, `clippy -D warnings`, `test`, `deny check`, `audit` in `rust/`.
+- Network: only the Downloads engine, manual update actions and the loopback AI helper may use the network (`docs/legal/NETWORK_ALLOWLIST.md`, law L26). No telemetry, ever. Development and CI never download real videos or torrents.
 - Stop `FPM.exe` before building (DLL locks); never kill the IDE BuildHost.
 - No stubs, `TODO`, fake/sample data; unavailable data says “Unavailable” and why.
 - Files under 400 lines; tokens only; Light **and** Dark; 360/460/640/1280; reduced motion; keyboard and
@@ -57,8 +58,10 @@ Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `F
 ## Reference material (read-only, never committed or built)
 
 - `reference/win11debloat` — Win11Debloat source (MIT); port data to typed C# tweaks.
-- `reference/universal-android-debloater` — UAD source/lists (GPL-3.0); port to C# package logic.
+- `reference/universal-android-debloater` — UAD source/lists (GPL-3.0). **Licence gate first (card V9-03):** if the text is "GPL-3.0-only" do not port UAD-derived data; if "or later" port with attribution.
+- `reference/Audio Guardian Python` — the owner's own audio-mute app (read-only; ported into Audio Guard under card V9-10…12). Quote the path: it contains spaces. The Rust Audio Guardian is not in `reference/`.
 - Never execute their scripts; never bundle Google platform-tools; never copy Microsoft assets.
+- `reference/misterdownloadmanager` — Mister Download Manager (Rust, GPL-3.0-or-later); vendor chosen crates into `rust/` with headers and `UPSTREAM.md`; never run its binaries or download real videos/torrents during development; tests use its loopback lab server only.
 - `reference/rea-rea-agents-6.10.1` — REA tooling; use only as its own README documents, in a disposable VM (this PC is
   Windows Home: no Windows Sandbox), for observing the reference app. Its output (`REA_REFERENCE_AUDIT.md`, `/rea/`) is
   never committed.

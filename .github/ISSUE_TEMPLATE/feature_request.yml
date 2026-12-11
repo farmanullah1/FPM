@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like FPM to do?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Does it delete or change anything? How should it be reviewed and undone?

@@ -1,26 +1,42 @@
+# FPM .gitignore — v9 (run `python tools/ignore-check.py` before committing)
+# Principle: ignore build output, secrets, local data, agent-only files and references.
+# Never ignore source, tests, tools, docs, installer.iss, build-installer.ps1 or .github/.
+# IMPORTANT: on Windows git runs with core.ignorecase=true, so an UNANCHORED pattern such as "capture/"
+# or "packages/" also hides a SOURCE folder named "Capture" or "Packages". Folder-name patterns are therefore anchored.
+
 # Build output
 [Bb]in/
 [Oo]bj/
-app/out/
-publish/
-artifacts/
-installer-output/
+/app/out/
+/publish/
+/app/publish/
+/artifacts/
+/installer-output/
 *.binlog
 *.trx
 TestResults/
-coverage/
+/coverage/
+*.pdb
+*.dmp
+*.etl
+/rust/target/
+*.rs.bk
+node_modules/
 
 # IDE
 .vs/
 .vscode/
+.idea/
 *.user
 *.suo
+*.rsuser
 
-# Packages and release artifacts
-packages/
+# Packages and release artifacts (installers go to GitHub Releases, never into git)
+/packages/
+/app/packages/
 *.nupkg
 *.snupkg
-installer/Output/
+/installer/Output/
 *.msi
 *.msix
 *.msixbundle
@@ -36,7 +52,10 @@ installer/Output/
 *.snk
 *.key
 *.pem
+*.token
 secrets.json
+gitleaks-report*.json
+gitleaks-report*.sarif
 
 # Runtime data (FPM writes these under %LOCALAPPDATA%\FPM; never commit a copy)
 *.log
@@ -50,8 +69,8 @@ android_actions.log
 /backups/
 /quarantine/
 
-# Read-only references
-reference/
+# Read-only references (owner-supplied; never committed, never built)
+/reference/
 platform-tools/
 
 # Agent and planning files (root-only, so tracked docs with the same name stay visible)
@@ -65,7 +84,7 @@ FPM_Master_Prompt*.md
 FPM_FreeBuff_*.md
 Farmanullah_PC_Manager_Master_Prompt*.md
 *_Master_Prompt*.md
-docs/freebuff/
+/docs/freebuff/
 .claude/
 .cursor/
 .windsurf/
@@ -74,21 +93,28 @@ docs/freebuff/
 .gemini/
 .omnirush/
 .codebuff/
-investigation.cany/
-capture/
-inbox/
-craft.json
-feed.json
-transcript.json
-usage.json
-installer_types.txt
+/investigation.cany/
+/capture/
+/inbox/
+/craft.json
+/feed.json
+/transcript.json
+/usage.json
+/installer_types.txt
 
-# Local installers
+# Local installers (the installer belongs on the GitHub Release page)
 *.exe
+
+# Editor and merge leftovers
+*.orig
+*.rej
+*.bak
 
 # OS noise
 .DS_Store
 Thumbs.db
+Desktop.ini
+*:Zone.Identifier
 
 # Owner-supplied reference images: never commit
 /Screenshots/

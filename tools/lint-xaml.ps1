@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Fails when XAML uses spacing or colour literals instead of design tokens.
 

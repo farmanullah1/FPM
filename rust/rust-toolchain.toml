@@ -1,0 +1,4 @@
+# Pin the exact version after reading the upstream project's Cargo.toml / CI (card V9-49b). Do not guess a version number.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

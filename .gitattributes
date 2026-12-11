@@ -1,14 +1,12 @@
-# Line endings for FPM (Windows / WPF).
+# Line endings for FPM (Windows / WPF). v9 proposal: your file plus the additions marked [+].
 #
 # The object database always stores LF; the working tree is CRLF so Visual
 # Studio, the WPF tooling and Notepad all behave normally on Windows.
-# Declaring this here means it no longer depends on each clone's
-# core.autocrlf setting, and Git stops reporting LF/CRLF conversions.
 
 * text=auto eol=crlf
 
 # Source, project and script files: CRLF in the working tree.
-*.cs         text eol=crlf
+*.cs         text eol=crlf diff=csharp
 *.xaml       text eol=crlf
 *.axaml      text eol=crlf
 *.csproj     text eol=crlf
@@ -25,13 +23,16 @@
 *.bat        text eol=crlf
 *.json       text eol=crlf
 *.xml        text eol=crlf
-*.md         text eol=crlf
+*.md         text eol=crlf diff=markdown
 *.txt        text eol=crlf
 *.yml        text eol=crlf
 *.yaml       text eol=crlf
-*.gitignore  text eol=crlf
+*.iss        text eol=crlf
 .gitignore   text eol=crlf
 .gitattributes text eol=crlf
+
+# [+] Vector art is text; keep LF so diffs stay clean.
+*.svg        text eol=lf
 
 # Shell scripts stay LF so they keep working in Git Bash and WSL.
 *.sh         text eol=lf
@@ -59,3 +60,16 @@
 *.zip          binary
 *.pfx          binary
 *.snk          binary
+# [+] more binaries
+*.7z           binary
+*.pdf          binary
+*.nupkg        binary
+*.snupkg       binary
+*.wav          binary
+*.mp3          binary
+*.mp4          binary
+*.db           binary
+*.dat          binary
+
+# [+] GitHub language stats: do not let docs count as code.
+docs/**        linguist-documentation

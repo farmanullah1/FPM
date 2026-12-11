@@ -1,0 +1,21 @@
+name: Cleaner false positive
+description: FPM flagged something it should not have (or missed something safe)
+labels: ["cleaner", "false-positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id and confidence shown in the evidence drawer
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What was flagged and why it is wrong (describe, do not paste personal file names)
+    validations:
+      required: true
+  - type: dropdown
+    id: restored
+    attributes:
+      label: Did you restore it from quarantine?
+      options: ["Yes", "No", "Not applicable"]

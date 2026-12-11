@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Checks the documented foreground/background pairs in both themes.
 

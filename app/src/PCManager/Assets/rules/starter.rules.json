@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "memory.high-sustained",
+      "scope": "memory",
+      "severity": "warning",
+      "enabled": true,
+      "forSeconds": 300,
+      "cooldownSeconds": 3600,
+      "when": { "all": [ { "fact": "ram.used.pct", "op": ">=", "value": 85, "hysteresis": 5 } ] },
+      "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "storage.system-drive-low",
+      "scope": "storage",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 86400,
+      "when": { "all": [ { "fact": "disk.system.free.pct", "op": "<=", "value": 10, "hysteresis": 2 } ] },
+      "explain": "The system drive has 10% or less free space.",
+      "suggestedAction": "review-plan"
+    },
+    {
+      "id": "startup.many-enabled",
+      "scope": "startup",
+      "severity": "info",
+      "enabled": true,
+      "cooldownSeconds": 604800,
+      "when": { "all": [ { "fact": "startup.enabled.count", "op": ">=", "value": 15 } ] },
+      "explain": "15 or more programs start with Windows, which can slow sign-in.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "process.runs-from-temp",
+      "scope": "process",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 3600,
+      "when": { "all": [ { "fact": "proc.path.in_temp_or_appdata", "op": "==", "value": true }, { "fact": "proc.signature.valid", "op": "==", "value": false } ] },
+      "explain": "An unsigned program is running from a temporary or app-data folder.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "battery.low-unplugged",
+      "scope": "toolbar",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "battery.pct", "op": "<=", "value": 20, "hysteresis": 3 }, { "fact": "battery.charging", "op": "==", "value": false } ] },
+      "explain": "Battery is at or below 20% and the PC is not charging.",
+      "suggestedAction": "none"
+    }
+  ]
+}

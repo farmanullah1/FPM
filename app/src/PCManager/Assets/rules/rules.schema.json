@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FPM rule file",
+  "type": "object",
+  "required": ["schemaVersion", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "type": "object",
+      "required": ["fact", "op", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "fact": { "type": "string", "pattern": "^[a-z][a-z0-9_.]*$" },
+        "op": { "enum": [">", ">=", "<", "<=", "==", "!="] },
+        "value": { "type": ["number", "string", "boolean"] },
+        "hysteresis": { "type": "number", "minimum": 0 }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "scope", "severity", "enabled", "when", "explain"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" },
+        "scope": { "enum": ["home", "health", "process", "storage", "startup", "memory", "cleaner", "audio", "debloat", "toolbar", "downloads", "documents"] },
+        "severity": { "enum": ["info", "warning", "critical"] },
+        "enabled": { "type": "boolean" },
+        "forSeconds": { "type": "integer", "minimum": 0 },
+        "cooldownSeconds": { "type": "integer", "minimum": 0 },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } },
+            "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } }
+          }
+        },
+        "explain": { "type": "string", "minLength": 10 },
+        "suggestedAction": { "enum": ["none", "open-page", "review-plan", "end-process", "disable-startup", "boost"] },
+        "actsAutomatically": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}
