@@ -2523,3 +2523,24 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Document | `docs/dev/HELPER_THREAT_MODEL.md` filled for **every** heading, with open items listed | — |
 | Gates | build; tests; repo-audit; ignore-check | **0/0**, **893 / 893** (26 new), 0 errors, 0 problems |
 | Not checked | no live elevated launch: the pipe ACL and the 8 192-byte reader still have no automated proof; no new helper command was added (per the card) | stated |
+
+### V9-74 — schema versioning and migrations (2026-12-11) — **PARTIAL**
+
+| Item | State | Proof |
+|---|---|---|
+| `Core/Persistence/SchemaMigrations` | **done**: `ReadVersion` (absent field = 0 = pre-versioning, unreadable JSON = −1), `TryUpgrade` (copies `<file>.v<from>.bak` first; on a throwing upgrade writes the original bytes back and returns false) | `SchemaMigrationTests` (7 version cases, success backup, failure restore) |
+| `settings.json` | **done**: `AppSettings.SchemaVersion`, load path refuses a newer schema without touching the file, migrates 0 → 1 after a backup, exposes `LoadNotice` for the Settings page, corrupt file → defaults + notice | `A_legacy_settings_file_is_read_and_stamped_with_the_current_version`, `A_settings_file_from_a_newer_fpm_is_never_rewritten`, `A_corrupt_settings_file_falls_back_to_defaults_and_says_so` |
+| Journals (cleanup history, startup journal, debloat journal), quarantine index, rules overrides, whitelist, growth watch, toolbox layout, popup history, usage store | **not done** — each needs its own document type, its own 1.0 fixture and its own upgrade test; the card is not claimed complete | listed here so the next session starts from the truth |
+| Gates | build **0/0**, tests **905 / 905** (12 new), repo-audit 0 errors, ignore-check 0 problems | — |
+| Not checked | no real 1.0 profile was upgraded on disk (the fixture is synthetic); the Settings page does not yet display `LoadNotice` (that is V9-05) | stated |
+
+### V9-76 — governance and SPDX headers (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| Governance files | present and reviewed: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `.github/CODEOWNERS`, `dependabot.yml`, `pull_request_template.md`, `ISSUE_TEMPLATE/{config,bug_report,feature_request,cleaner_false_positive,debloat_tweak}.yml`, `docs/GITHUB_SETTINGS.md` (owner checklist, nothing applied by the agent) | `ls` + read |
+| Duplicate forms | `bug.yml` and `feature.yml` were pre-v9 leftovers with the same names as the supplied forms; their extra fields (install method, confirmations, safety flow, alternatives) were **merged into** `bug_report.yml` / `feature_request.yml`, then the two stale files were removed | `git rm`; template folder now has exactly 5 files |
+| SPDX headers | `// SPDX-License-Identifier: GPL-3.0-or-later` on **587** tracked `.cs` files (13 already had it); the one tracked generated file (`Icons3D.g.cs`) is skipped by design | script output `added 587 already 13 generated-skipped 1` |
+| Header gate | `tools/repo-audit.py` now reports `spdx-header-missing` (aggregate warning, skips `.g.cs`/`.Designer.cs`); after the sweep the warning is gone | `files checked: 824 errors: 0 warnings: 194` |
+| Gates | build **0/0**, tests **905 / 905** after the header sweep | — |
+| Not checked | the header check is a **warning**, not an error, so a future file without a header will not fail the audit yet; no GitHub setting was changed (owner-only) | stated |
