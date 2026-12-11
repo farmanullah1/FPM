@@ -2025,3 +2025,17 @@ Settings switch.
 | Capture technique | the first attempt was 560 px wide and cut the right edge because PowerShell was DPI-virtualised; fixed by calling `SetProcessDpiAwareness(2)` before reading the rect | full 700×950 window captured |
 | Cleanup | `FPM.exe --dev --exit` after each run | 0 FPM processes left |
 | Not checked | The Settings → General **Show tips on Home** toggle was not captured or clicked live, and 360/460/640 widths of the Tips window were not captured separately (it is a 560 DIP window with a minimum size) | not claimed |
+
+### Rail label clipping and the live Settings toggle
+
+| Step | Evidence | Result |
+|---|---|---|
+| Found | the 64 DIP rail capture at a 640 DIP window showed `Protectio n`, `Troublesh oot` and a cut `Storage`, i.e. mid-word breaks | regression against v8.2 §4 "labels never clip" |
+| Cause | `NavList` let a vertical scrollbar appear when the page list overflowed; an Auto bar takes ~17 DIP from the 64 DIP rail, so the label had ~47 DIP and WPF broke the word | style, not the label itself |
+| Fix | `ScrollViewer.VerticalScrollBarVisibility="Hidden"` on `NavList`, `NavItemStyle` padding `1,5` → `0,5`, template margin `Rail.ItemMargin` → `Thickness.None`; label `MaxWidth` 60 → 64 | full 64 DIP available |
+| Re-capture | `FPM DEV` at 640 × 800 DIP, `artifacts/rail-fixed2.png` inspected | `Protection`, `Storage`, `Startup`, `Restore`, `Settings`, `Feedback` on one line; `Troubleshoot` still breaks after `Troubleshoo` because a 12-letter word does not fit 64 DIP at 11 px — the item keeps its tooltip |
+| Toggle, live | palette `Ctrl+K` → "settings", Settings page opened; `Show tips on Home` card found in General with the switch on and the "turning the card off" caption | card renders in General (Light) |
+| Toggle, clicked | switch clicked with a real mouse event: `settings.json` `ShowHomeTips` **True → False → True** across two clicks; `artifacts/settings-tips-off.png` shows only that switch off | persistence and two-way binding verified live |
+| Gates | suite **838 / 838**, build 0/0, strict XAML lint 0/0, i18n 79 files / 1,049 keys / 0 literals, contrast OK both themes | green |
+
+Remaining limitation: the `Troubleshoot` rail label wraps mid-word at 64 DIP; shortening the label or widening the rail are the only cures, both visible deviations from v8.2 §4 so neither was taken unasked.

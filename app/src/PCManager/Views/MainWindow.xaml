@@ -34,7 +34,7 @@
     <views:FpmWindow.Resources>
         <!-- Adaptive Navigation Item Template -->
         <DataTemplate x:Key="NavigationItemTemplate">
-            <Grid ToolTip="{Binding Title, Converter={StaticResource LocalizedTitle}}" Margin="{StaticResource Rail.ItemMargin}"
+            <Grid ToolTip="{Binding Title, Converter={StaticResource LocalizedTitle}}" Margin="{StaticResource Thickness.None}"
                   tour:TourAnchor.Key="{Binding Key}"
                   AutomationProperties.Name="{Binding Title, Converter={StaticResource LocalizedTitle}}">
                 <!-- Compact & Standard Rail Layout (< 960 px) -->
@@ -50,7 +50,7 @@
                                Text="{Binding Title, Converter={StaticResource LocalizedTitle}}"
                                FontSize="11" FontWeight="Medium"
                                TextWrapping="Wrap" TextAlignment="Center"
-                               MaxWidth="60" LineHeight="14"
+                               MaxWidth="64" LineHeight="14"
                                Foreground="{DynamicResource App.Subtle}"
                                HorizontalAlignment="Center" Margin="{StaticResource Thickness.Top.Half}" />
                 </StackPanel>

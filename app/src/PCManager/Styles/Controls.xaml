@@ -454,7 +454,9 @@
         <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
         <!-- V8-17: a disabled feature keeps its route but leaves the rail. -->
         <Setter Property="Visibility" Value="{Binding IsVisible, Converter={StaticResource NavItemVisibility}}" />
-        <Setter Property="Padding" Value="1,5" />
+        <!-- V8.2 §4: 64 DIP rail with 11 px labels; no horizontal padding so "Protection"
+             and "Troubleshoot" stay on one line instead of breaking mid-word. -->
+        <Setter Property="Padding" Value="0,5" />
         <Setter Property="Margin" Value="0,1" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource GoldFocusVisual}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -486,6 +488,10 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource NavItemStyle}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <!-- V8.2 §4: an Auto vertical bar steals ~17 DIP from the 64 DIP rail and forces
+             "Protection"/"Troubleshoot" to break mid-word, so the bar is hidden and the
+             rail still scrolls by wheel when a page list is long. -->
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden" />
     </Style>
 
     <!-- ============================ Fluent toggle switch ============================ -->
