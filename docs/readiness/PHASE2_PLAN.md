@@ -225,7 +225,8 @@ Owner-runtime checks are recorded open, never as passed.
 | V9-E Downloads | V9-80 … 85 | not started |
 | later waves | see `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §5 | not planned in detail |
 
-**Current position:** `net10` branch, three commits ahead of `main`'s v9 work and **not merged**
-(owner decides). Gates: build 0/0, 856/856, strict XAML lint 0/0, i18n 79/1,053/0, contrast OK both
-themes, IconGen 113/213, repo-audit 0 errors, ignore-check 0 problems, installer exit 0 with
-`sha256sum -c` OK on all three artifacts.
+**Current position (2026-12-11, end of V9-D):** `net10` branch, **not merged** (owner decides).
+Gates: build **0/0**, tests **935 / 935**, XAML lint 0 literals, i18n 80 files / 1,061 keys / 0
+literals, contrast OK both themes, repo-audit 0 errors (195 warnings, 2 of them the new images
+awaiting an allow-list entry), ignore-check 0 problems. **Next wave: V9-E Downloads (V9-80…85)** —
+Rust sidecar, not started; V9-49b unblocks with its first crate.
