@@ -2416,3 +2416,47 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 | Startup / memory | `artifacts/measure-startup.ps1`, self-contained ReadyToRun publish of both trees, 3 runs each, `MainWindowHandle` polled every 20 ms, memory read 5 s after the window appears | **.NET 8**: 1402 / 1474 / 3144 ms cold start, working set **167.9–183.9 MB**, private **84.6–98.6 MB**. **.NET 10**: 1824 / 1924 / 2014 ms, working set **166.1–186.4 MB**, private **84.8–102.2 MB**. Steady-state memory is unchanged; the first run of each tree is cold-file-cache noise, so the ranges overlap and no speedup or regression is claimed |
 | Live | published `FPM.exe` opened its main window and `FPM.exe --exit` returned with **0** processes left | app starts on the .NET 10 runtime |
 | Not checked | a clean-VM install/uninstall of the rebuilt setup (owner-gated, no VM here); any CI run (nothing pushed); the four gates' output inside GitHub Actions; a long interactive session for WPF behaviour changes beyond startup; non-125 % DPI and screen-reader runs on .NET 10; Inno's per-user install of **this** build |
+
+### v8.2 §20 acceptance checklist — execution audit (2026-12-11)
+
+The v8.2 card list was already closed except the owner-gated release (V8-23), so this pass executed §20
+line by line against the tree instead of re-running cards. Each line below cites the evidence that
+proves it; nothing is marked passed on inspection alone.
+
+| §20 line | Status | Evidence |
+|---|---|---|
+| 460×680 default, System theme live, rail labels never clip | pass | `MainWindow.xaml:9` `Width="460" Height="680"`; V8-03a/03b captures and `ThemeResolutionTests`; rail label fix `b514edb` |
+| Pages follow §6.2 in gold, no Microsoft art/sentences/icons | pass (as last captured) | V8-21 150 captures × Light/Dark; V8-22 README; `repo-audit.py` 0 errors today (the 191 warnings are wording reviews) |
+| §6.3 surfaces: Health check / Deep cleanup windows, Process / Startup in-app with back arrow + Pop-out | pass | `FeatureWindowService` ctor wires `DeepCleanupViewModel` and `HealthCheckViewModel` through `FeatureWindow`; `MainViewModel.IsSubPage` drives the in-app back arrow |
+| Boost rocket stays inside the button; reduced-motion variants | pass | V8-05 `BoostVisualPolicy`/state tests |
+| Health check 7 stages, Cancel → Incomplete, Optimize → review → Confirm | pass | V8-06a/b/c runner tests (order, cancel, Unavailable) and the delete-free runner test |
+| Every merge M1–M9 keeps a chooser and an old route | pass | V8-04/10b/10c + `--tray-smoke` audit (16 pages / 11 windows) |
+| Toolbar pill + vertical dock + "…" flyout, edit live | pass | V8-13a/b/c (docked, layout migration, editor) |
+| Troubleshoot typed, confirmed, logged, refusal-tested | pass | V8-14b/c `HelperCommandValidationTests` + page flow |
+| Restore lists every FPM change with its undo path | pass | V8-15 (baseline, drift, startup journal, timeline filters) |
+| Debloat invisible and CLI-refused until enabled | pass | `Core/Debloat/DebloatFeatureGate.IsEnabled` reads `WindowsDebloatEnabled` (default off); V8-17 `--debloat` exits 3 when off |
+| Guided tour skippable and replayable; per-page help | pass | V8-19 (`987bd3b`) |
+| Settings searchable with per-section reset; About real | pass | V8-18 (`4d44c3e`) |
+| `build-installer.ps1`: setup + portable + checksums from a clean tree; version everywhere; `installer.iss` only | pass, re-run today | fresh `-Portable` run exit 0: setup **52.4 MB**, portable **73.4 MB**, SBOM 21 components; `sha256sum -c` **OK ×3**; version from `app/Directory.Build.props` (1.0.0); `git grep "FPM.iss"` matches only prose, no path |
+| Per-user silent install/upgrade/uninstall | pass (2026-12-10) | V8-02 / AR-37 / AR-47 round-trips; **not repeated today** |
+| All-users install | **open** | needs elevation; owner |
+| README real screenshots, install steps, safety model, credits, disclaimer | pass | V8-22; 18 relative links re-checked today, **0 missing** |
+| Repo description/topics and the published Release | **open** | external GitHub changes; owner confirmation only |
+| Every §3.1 carried requirement verified | pass except listed open rows | open: D-043 CPU temperature, live debloat apply, Android device actions |
+| `.gitignore` audit; `git ls-files` free of forbidden items; gitleaks clean | partly | today `git ls-files` matches **no** forbidden path and no tracked file exceeds 1 MB; **gitleaks is absent on this PC (AR-27)**, so "gitleaks clean" is not re-claimed — the last real scan (R4, 78 commits) was clean |
+| Dev-instance isolation exists and captures used it | pass | V8-00b, used by V8-21's 150 captures |
+| §3.2 "still valid" rows done or listed open | pass | `ACCEPTANCE_RUNS.md` ledger |
+
+**Two real defects found and fixed by this pass**
+
+1. `SHA256SUMS.txt` was written with `Set-Content`, i.e. CRLF, so `sha256sum -c` failed on WSL/Linux
+   (`'FPM-Setup-1.0.0.exe\r': No such file`) while the hashes themselves were correct. The build now
+   writes the file with LF through `[IO.File]::WriteAllText`, and the rebuilt output verifies:
+   `FPM-portable-1.0.0.zip: OK`, `FPM-Setup-1.0.0.exe: OK`, `sbom.cdx.json: OK`.
+2. `BoostCoordinatorTests.CompletedResultReturnsToIdleAfterSettlement` slept a fixed 400 ms for a 120 ms
+   settle timer and failed once during `build-installer.ps1` (1 failed / 855 passed) while passing
+   3/3 alone and twice in the full suite. It now waits for the phase to settle with a 5 s bound and
+   asserts the same thing, so a real regression still fails while thread-pool load no longer does.
+
+Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Portable` exit 0,
+`sha256sum -c` OK, `repo-audit.py` 0 errors, `ignore-check.py` 0 problems.

@@ -180,7 +180,14 @@ public sealed class BoostCoordinatorTests
         await coordinator.RunAsync(BoostTrigger.Automatic);
         Assert.Equal(BoostPhase.Completed, coordinator.Phase);
 
-        await Task.Delay(TimeSpan.FromMilliseconds(400));
+        // Wait for the settlement instead of assuming the 120 ms timer runs on schedule: a fixed
+        // sleep failed under a loaded machine (the full suite moving thread-pool work around).
+        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(5);
+        while (coordinator.Phase != BoostPhase.Idle && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(25);
+        }
+
         Assert.Equal(BoostPhase.Idle, coordinator.Phase);
     }
 }
