@@ -2545,3 +2545,13 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Header gate | `tools/repo-audit.py` now reports `spdx-header-missing` (aggregate warning, skips `.g.cs`/`.Designer.cs`); after the sweep the warning is gone | `files checked: 824 errors: 0 warnings: 194` |
 | Gates | build **0/0**, tests **905 / 905** after the header sweep | — |
 | Not checked | the header check is a **warning**, not an error, so a future file without a header will not fail the audit yet; no GitHub setting was changed (owner-only) | stated |
+
+### V9-05 — Settings → Rules page (2026-12-11) — **PARTIAL (data layer only)**
+
+| Item | State | Proof |
+|---|---|---|
+| Overrides file | **done**: `Core/Rules/RuleOverridesFile` reads and writes `%LOCALAPPDATA%\FPM\rules\overrides.json` in the exact shape `RuleOverrides.Apply` consumes (`{schemaVersion, rules:[{id, enabled, forSeconds, cooldownSeconds, thresholds}]}`); a newer file is reported and not used | `RuleCatalogServiceTests.The_file_round_trips_without_losing_entries`, `A_newer_override_file_is_reported_and_not_used` |
+| Catalog service | **done**: `Services/Rules/RuleCatalogService` loads the shipped file from the **embedded** resource (`PCManager.Core.Assets.rules.starter.rules.json`, linked from `app/src/PCManager/Assets/rules/`), applies the overrides, saves them and re-applies, and resets by deleting the file | `The_shipped_rules_load_from_the_embedded_file`, `An_override_round_trips_through_the_file_and_is_applied`, `A_threshold_override_changes_the_condition_and_survives_a_reload` |
+| Page (list by scope, toggle, threshold editor, "Why did this fire?", "Test now", reset) | **not built** — "Test now" and "Why did this fire?" need a fact snapshot, and no service in the tree produces the rule facts yet (`RuleFactCatalog` only names them). Building the page now would ship a button that can only say "no measurements", which the no-stubs rule forbids | reason recorded here |
+| Gates | build **0/0**, tests **923 / 923** (5 new), repo-audit 0 errors, ignore-check 0 problems | — |
+| Not checked | no screenshot (the page does not exist yet); the embedded resource was not verified inside the installer output | stated |
