@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Help;
 
 /// <summary>Short contextual help for one in-app page. No remote content and no fake claims.</summary>

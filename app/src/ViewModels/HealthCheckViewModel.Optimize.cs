@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using CommunityToolkit.Mvvm.Input;
 using PCManager.Core.Cleanup;
 using PCManager.Core.Health;

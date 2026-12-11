@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Formatting;
 
 /// <summary>Human readable byte formatting shared by services and view models.</summary>

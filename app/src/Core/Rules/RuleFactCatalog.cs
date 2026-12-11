@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Rules;
 
 /// <summary>One fact the engine accepts, with the real code that produces it.</summary>

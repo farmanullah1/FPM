@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Rules;
 
 /// <summary>Where a rule speaks. Mirrors the <c>scope</c> enum in <c>rules.schema.json</c>.</summary>

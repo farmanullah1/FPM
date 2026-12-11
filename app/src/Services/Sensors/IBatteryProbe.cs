@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Services.Sensors;
 
 /// <summary>Raw battery data from Windows. Nullable fields mean "Windows did not report it".</summary>

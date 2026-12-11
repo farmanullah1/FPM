@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>O11 category chips used by the AI Tools grid.</summary>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Controls;
 
 /// <summary>Unified presentation state for <c>StateView</c> (X7).</summary>

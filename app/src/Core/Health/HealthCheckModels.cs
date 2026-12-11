@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Health;
 
 /// <summary>The seven checks §7.1 runs, in the order the window shows them.</summary>

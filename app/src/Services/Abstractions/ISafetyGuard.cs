@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Services.Abstractions;
 
 /// <summary>Why a path was refused, or that it is allowed.</summary>

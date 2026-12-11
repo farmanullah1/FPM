@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Navigation;
 
 /// <summary>One global keyboard shortcut entry displayed in the shortcuts overlay.</summary>
