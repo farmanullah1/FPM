@@ -12,6 +12,7 @@ generator on 2026-12-11 (card V9-00); nothing is from memory.
 | `docs/images/logo.png`, `banner.png` | README logo and banner | **original** (emblem art), drawn by the owner | © owner, GPL-3.0-or-later | no | 2026-12-11 |
 | `docs/images/{home,memory,storage}-{light,dark}.png`, `toolbar-docked.png` | UI screenshots | **FPM's own screens** (`tools/capture-matrix.ps1`, `capture-readme-screenshots.ps1`) | © owner | no | 2026-12-11 — captured from this build |
 | `docs/images/debloat-{windows,android}-light.png` | debloat page screens | **FPM's own screens** | © owner | no | 2026-12-11 |
+| `docs/images/social-preview.png` | GitHub social preview, 1280×640 | **original**, composed from `docs/images/logo.png` and text by `tools/make-social-preview.ps1` | © owner, GPL-3.0-or-later | no | 2026-12-11 — generated and opened in this pass |
 | `docs/images/rules-light-1280.png` | Settings → Rules section (card V9-05) | **FPM's own screen**, captured from this build with `tools/capture-rules.ps1` (dev instance, Light, 1280) | © owner | no | 2026-12-11 — captured and opened in this pass |
 | `app/screenshots/{Home,Protection,Storage,Apps,Settings,Toolbox,FloatingToolbar}.png` | older README screens | **FPM's own screens** | © owner | no | 2026-12-11 |
 | `installer/wizard-large.bmp`, `installer/wizard-small.bmp` | Inno Setup wizard art | **original**, composed from `docs/images/logo.png` (gold gradient + emblem) | © owner, GPL-3.0-or-later | no | 2026-12-11 (created in the v8 compliance round) |

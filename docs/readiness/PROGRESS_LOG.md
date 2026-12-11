@@ -2558,3 +2558,26 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Gates | build **0/0**, tests **935 / 935** (12 new), lint-xaml 0 literals, lint-i18n 80 files / 1061 keys / 0 literals, contrast-check OK, repo-audit 0 errors, ignore-check 0 problems | — |
 | Screenshot | `docs/images/rules-light-1280.png` — Light, 1280, dev instance, captured with `tools/capture-rules.ps1`; it shows the section header, the intro, both buttons and the first rule cards with their scope, condition, threshold box and toggle | opened and checked in this pass |
 | Not checked | Dark and 360/460/640 widths were **not** captured for this section; `Test now` was not clicked in the live app (the view-model test covers the same path with a stub snapshot); the embedded rule resource was not verified inside the installer output | stated |
+
+### V9-26 — release pipeline dry run (2026-12-11) — **pipeline hardened; dry run owner-gated**
+
+| Item | State | Proof |
+|---|---|---|
+| Actions pinned by SHA | **done**: `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), `actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73` (v6.1.0), `actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a` (v3.0.0) — each SHA read from the action's own release/commit page today, not from memory | `release.yml`; `python -c "yaml.safe_load(...)"` parses it (1 job, 9 steps) |
+| Permissions | **done**: job keeps `contents: write` and adds only `id-token: write` + `attestations: write` for the attestation; checkout now sets `persist-credentials: false` | same file |
+| Provenance attestation | **added** for the setup exe and the portable zip (the card lists it as a release asset) | step `Attest the build provenance` |
+| Draft dry run | **added** a `draft` workflow input (default false) so the dry run creates a **draft** release instead of publishing; the run itself needs the owner to tag `v0.0.0-test` | `docs/GITHUB_SETTINGS.md` § Release dry run |
+| README | **done**: new **Unsigned installer** subsection — why there is no signature, the exact `Get-FileHash` / `sha256sum -c` steps, what to do when the hash does not match, and what SmartScreen shows | `README.md` |
+| Gates | YAML parses; README link check **37 links, 0 missing** | — |
+| Not checked | **the dry run was not executed** — it needs a tag and a draft release, both owner-only; `ci.yml` and `codeql.yml` still reference `@v7`/`@v6`/`@v4`/`@v3` tags (follow-up, not this card); no signing step exists, by design | stated |
+
+### V9-27 — repo health and GitHub presentation (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| README | already the full rewrite from the v9 package (265 lines, real screenshots only); the stale `.NET 8` badge is now `.NET 10` | `README.md` head |
+| Links | **37 links checked, 0 missing** (relative paths resolved on disk) | script output |
+| Social preview | **done**: `docs/images/social-preview.png`, 1280×640, composed from FPM's own emblem and text by `tools/make-social-preview.ps1` (no stock or generated art) | opened and checked in this pass |
+| `gh repo edit` command | already prepared in `docs/GITHUB_SETTINGS.md`; the owner runs it | — |
+| Gates | repo-audit 0 errors; ignore-check 0 problems | — |
+| Not checked | the README was not rendered on GitHub (no push); the social preview is not uploaded (owner action); no Dark-theme README image was added | stated |

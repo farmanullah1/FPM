@@ -10,7 +10,7 @@
   <a href="https://github.com/farmanullah1/FPM"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/farmanullah1/FPM/ci.yml?branch=main"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4">
-  <img alt=".NET" src="https://img.shields.io/badge/.NET-8-512BD4">
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10-512BD4">
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
 </p>
 
@@ -137,9 +137,31 @@ Uninstall from **Settings → Apps → Installed apps** (or `unins000.exe /VERYS
 and logs under `%LOCALAPPDATA%\FPM` are kept so a reinstall keeps your choices.
 
 The per-user installer has been verified end to end on a clean profile: silent install, upgrade over the older
-3.23.3.0 build (one entry, settings kept) and silent uninstall all exit 0. Artifacts are unsigned unless the owner
-supplies a certificate, so SmartScreen shows **More info → Run anyway**. Do not install or run unverified artifacts
-from a third party.
+3.23.3.0 build (one entry, settings kept) and silent uninstall all exit 0.
+
+### Unsigned installer
+
+FPM's releases are **not code-signed**: a certificate costs money every year and this project does not have one, so
+Windows cannot tell you who built the file. That is exactly why every release ships `SHA256SUMS.txt` — the hash is
+the proof, and it is the only one you should trust.
+
+1. Download the setup **and** `SHA256SUMS.txt` from the same release page.
+2. Compare them:
+
+   ```powershell
+   Get-FileHash .\FPM-Setup-x.y.z.exe -Algorithm SHA256
+   ```
+
+   The `Hash` value must equal the line for that file in `SHA256SUMS.txt`. On Linux or macOS:
+   `sha256sum -c SHA256SUMS.txt`.
+3. If the hash does **not** match, delete the file and download it again; if it still does not match, do not run it
+   and open an issue.
+4. On first run Windows SmartScreen may show **"Windows protected your PC"** because the publisher is unknown.
+   Choose **More info**, check that the file name and hash are the ones from the release, then **Run anyway**.
+
+What signing would change: SmartScreen would show the publisher's name and the warning would disappear after
+reputation builds. Until then, the checksum is the guarantee, and a mirror that does not publish one should not be
+used. Never run an FPM build from a third party that you cannot verify this way.
 
 ## Quick start
 
