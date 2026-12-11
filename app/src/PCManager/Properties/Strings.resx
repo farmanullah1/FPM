@@ -623,7 +623,7 @@
   <data name="Ui_9fd012f836" xml:space="preserve"><value>Before you turn on Android debloat</value></data>
   <data name="Ui_a04343020b" xml:space="preserve"><value>Import settings</value></data>
   <data name="Ui_a05fb8e537" xml:space="preserve"><value>Security details</value></data>
-  <data name="Ui_a190164008" xml:space="preserve"><value>Circle to Act</value></data>
+  <data name="Ui_a190164008" xml:space="preserve"><value>Capture &amp; Act</value></data>
   <data name="Ui_a24c99a76c" xml:space="preserve"><value>Real diagnostics, memory pressure metrics, and non-destructive per-application relief.</value></data>
   <data name="Ui_a24e57109e" xml:space="preserve"><value>Wireless ADB connect port</value></data>
   <data name="Ui_a28fd8321b" xml:space="preserve"><value>Deep cleanup</value></data>
@@ -657,7 +657,7 @@
   <data name="Ui_a7ca4ca898" xml:space="preserve"><value>Detect selected</value></data>
   <data name="Ui_a7d02797cf" xml:space="preserve"><value>Floating toolbar</value></data>
   <data name="Ui_a7def814cb" xml:space="preserve"><value>Local tools run on this PC; no upload is performed.</value></data>
-  <data name="Ui_a82a648e93" xml:space="preserve"><value>Circle to Act shortcut</value></data>
+  <data name="Ui_a82a648e93" xml:space="preserve"><value>Capture &amp; Act shortcut</value></data>
   <data name="Ui_a862c2b21b" xml:space="preserve"><value>Downloads</value></data>
   <data name="Ui_a8c58424e1" xml:space="preserve"><value>Export Markdown</value></data>
   <data name="Ui_a9609fd3eb" xml:space="preserve"><value>Downloaded files</value></data>

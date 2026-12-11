@@ -36,7 +36,7 @@ public static class SettingsSections
         new Section(
             Features,
             "Features",
-            "windows debloat android debloat opt-in feature text selection toolbar agents preview circle to act " +
+            "windows debloat android debloat opt-in feature text selection toolbar agents preview capture & act " +
             "hardware sensors temperature admin driver d-043"),
         new Section(
             DesktopToolbar,

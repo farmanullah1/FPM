@@ -167,7 +167,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     public RelayCommand CancelTempConsentCommand { get; }
     public AsyncRelayCommand CaptureCommand { get; }
 
-    /// <summary>HM-04: the Home strip badge mirrors the recorded Circle to Act shortcut.</summary>
+    /// <summary>HM-04: the Home strip badge mirrors the recorded Capture & Act shortcut.</summary>
     public string CircleToActShortcut => _settings.Current.CircleToActShortcut;
     public RelayCommand CleanEverythingCommand { get; }
     public RelayCommand OpenProtectionCommand { get; }
@@ -495,7 +495,7 @@ public sealed partial class HomeViewModel : ViewModelBase, IDisposable
     private async Task CaptureAsync()
     {
         _aiTools.Open("circle-to-act");
-        StatusMessage = "Circle to Act opened. Drag a region to read its text.";
+        StatusMessage = "Capture & Act opened. Drag a region to read its text.";
         await Task.CompletedTask;
     }
 

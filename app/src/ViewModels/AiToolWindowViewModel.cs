@@ -147,7 +147,7 @@ public sealed partial class AiToolWindowViewModel : ObservableObject
     {
         (WindowTitle, SelectedTabIndex, CapturePurpose) = toolId switch
         {
-            "circle-to-act" => ("Circle to Act", 5, AiCapturePurpose.Region),
+            "circle-to-act" => ("Capture & Act", 5, AiCapturePurpose.Region),
             "ocr" => ("OCR text & table", 5, AiCapturePurpose.Region),
             "color-picker" => ("Color picker", 6, AiCapturePurpose.Color),
             "file-hash" => ("File hash checker", 0, AiCapturePurpose.Region),

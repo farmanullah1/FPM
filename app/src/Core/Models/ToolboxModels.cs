@@ -245,7 +245,7 @@ public sealed class AppSettings
     /// <summary>V8-19: the build whose What's New sheet was already shown once.</summary>
     public string LastWhatsNewVersion { get; set; } = string.Empty;
 
-    /// <summary>O11: recorded Circle to Act shortcut; registration happens with V8-21c.</summary>
+    /// <summary>O11: recorded Capture & Act shortcut; registration happens with V8-21c.</summary>
     public string CircleToActShortcut { get; set; } = AiShortcut.Default;
 
     /// <summary>O11: the text-selection toolbar is off until the user asks for it.</summary>

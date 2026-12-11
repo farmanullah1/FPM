@@ -22,7 +22,7 @@ public enum AiToolLaunchKind
     ClipboardSettings,
 }
 
-/// <summary>Cross-checks a recorded Circle to Act shortcut before it is persisted.</summary>
+/// <summary>Cross-checks a recorded Capture & Act shortcut before it is persisted.</summary>
 public static class AiShortcut
 {
     public const string Default = "Ctrl+Alt+Shift+Y";

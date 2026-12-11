@@ -66,7 +66,7 @@ registry and reviews leftovers.
 page whose fixes run as typed, confirmed helper commands.
 
 **AI Tools and the desktop toolbar** — local tools (file hashing, image resize, unit conversion, text cleanup, colour
-picker, Windows OCR), Circle to Act, and a dockable toolbar with a live memory ring, upload/download rates and an
+picker, Windows OCR), Capture & Act, and a dockable toolbar with a live memory ring, upload/download rates and an
 editable set of metrics and tools.
 
 **Restore and Undo** — a combined timeline of every FPM change with its real undo path, plus startup, hosts, Android
