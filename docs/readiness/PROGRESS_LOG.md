@@ -2378,3 +2378,19 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 | Fixed this pass | `MainWindow.GetPageView` now maps `RestoreViewModel`, removing the prewarm `No view is registered` crash |
 | Gates | build **0/0**; **700 passed**; lint **289 / 11**; contrast **OK both themes**; IconGen **113 / 213** |
 | Not checked | creating a restore point (UAC not pressed), the elevated restore-point list, live Android/startup/hosts/restore-point timeline rows, Dark render of this page, keyboard traversal |
+
+## V9 wave
+
+### V9-00a — remote history check (read-only)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Blob in local history | `git rev-list --objects --all \| grep b2b6cc9` → `b2b6cc9757aa… Microsoft PC Manager Installer.exe`; `git cat-file -s` → **813,088 B** | present |
+| Introducing commits | `git log --all --oneline -- "Microsoft PC Manager Installer.exe"` → `6d211f3`, `91c5f14`; `git branch -a --contains` shows `main`, `origin/main` | two commits |
+| On the remote | `git rev-list origin/main --objects \| grep -c b2b6cc9` → `1`; all seven `refs/pull/*/head` also contain it | **public** |
+| Divergence | `git ls-remote origin` → `origin/main` `0c8df5c`; local `main` 4 ahead, 0 behind at check time | nothing pushed |
+| Objects | `git count-objects -vH` → 3 packs, 1.19 GiB, 5,956 packed, 754 loose (10.03 MiB) | recorded |
+| Repo metadata | `gh repo view --json` → PUBLIC, GPL-3.0, default `main`, issues on, description still ".NET 8 & WPF MVVM", 18 topics; `gh release list` and the tags API return nothing | no releases, no tags |
+| Written | `docs/readiness/V9_REMOTE_CHECK.md` | verdict + exact refs |
+| Not checked | GitHub code-search for the file name (API scope), and whether any fork exists — both stated in the report | not claimed |
+| Never | no push, no tag, no rewrite in this card | obeyed |
