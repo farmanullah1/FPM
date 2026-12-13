@@ -60,6 +60,6 @@ None of this is done yet: nothing was copied, nothing was built, nothing was dow
 | Crate | What it is |
 |---|---|
 | `crates/framing` | the sidecar's line framing and token comparison, from `docs/dev/DOWNLOADS_IPC.md`; no dependencies, 9 tests |
-| `crates/ipc` | `fpm-dl-ipc`: the contract's client/server messages, its closed error-code list and the `ipc.json` discovery file, checked as wire text; serde + serde_json only, 20 tests |
+| `crates/ipc` | `fpm-dl-ipc`: the contract's client/server messages, its closed error-code list and the `ipc.json` discovery file plus the sidecar's own re-checks on a command (`check_url` schemes, `check_dir` absolute-and-writable with a write probe, `check_checksum` SHA-256); serde + serde_json only, 31 tests |
 | `crates/store` | `fpm-dl-store`: the sidecar's `state.json` with the V9-74 rules — `schemaVersion`, atomic write, version 0 upgraded, a newer FPM's queue read but never overwritten, a corrupt file kept as `.corrupt.bak`; 10 tests |
 | `crates/motw` | `fpm-dl-motw`: the `Zone.Identifier` mark on finished downloads — `http`/`https`/`magnet` only, line-injection and over-long URLs refused, absolute paths only, the file's own bytes never touched; no dependencies, 14 tests |

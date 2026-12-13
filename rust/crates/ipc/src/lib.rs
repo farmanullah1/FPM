@@ -8,9 +8,11 @@
 
 pub mod discovery;
 pub mod message;
+pub mod validate;
 
 pub use discovery::Discovery;
 pub use message::{
     ClientMessage, DownloadItem, DownloadKind, DownloadState, ErrorCode, PROTOCOL_VERSION,
     ProtocolError, ServerMessage, parse_client, parse_server, to_line,
 };
+pub use validate::{check_checksum, check_dir, check_url};

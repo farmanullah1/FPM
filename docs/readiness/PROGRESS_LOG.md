@@ -2662,3 +2662,14 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Same shape as the protocol | Items are `fpm_dl_ipc::DownloadItem` — the exact struct `list` answers with — so the file cannot drift from the wire format | type used in the crate's public API |
 | Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `assert_is_empty` hits fixed by asserting the length); `cargo test --workspace` → **53 passed** (9 framing + 20 ipc + 14 motw + 10 store), 0 failed | Files 194 + 233 lines |
 | Not checked | Resume data (segment map) is **not** stored yet — the contract leaves its shape open until the engine is vendored, and nothing is invented here. No sidecar process writes this file yet. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
+
+### V9-81 — the sidecar's own re-checks on a command (2026-12-13) — **PARTIAL (validation landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Why | The contract's security rule 3 says the client validates and the **sidecar re-checks** | A token proves who the client is, not that its input is sane, so the checks live in the sidecar's own crate |
+| URL | `check_url`: `http://`, `https://`, `magnet:` only; `file:`, `ftp:`, `data:`, `javascript:`, protocol-relative, a bare Windows path, an empty value, control characters and > 8192 bytes are all `bad-url` | 11 tests; the control-character case is the header/log-injection one |
+| Folder | `check_dir`: absolute, no `..` component, exists, is a folder, and a **write probe** (create + remove a uniquely named empty file) succeeds; anything else is `bad-path` | `the_write_probe_leaves_nothing_behind` asserts the folder is empty afterwards; a file passed as a folder is refused |
+| Checksum | `check_checksum`: `sha256:`/`SHA256:` prefix or a bare value, exactly 64 hex digits, either case; `md5:`, `sha1:`, wrong length, non-hex and a padded value are `bad-checksum` | Covered in `both_checksum_spellings_of_a_sha256_pass` / `anything_that_is_not_a_sha256_is_a_bad_checksum` |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean; `cargo test --workspace` → **64 passed** (9 framing + 31 ipc + 14 motw + 10 store), 0 failed | No new dependency |
+| Not checked | Scheme matching is case-sensitive (`HTTPS://…` is refused) — deliberate, and stated in the test, because a browser never sends an upper-case scheme and accepting both spellings widens the parsing surface. No engine calls these yet. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |

@@ -87,7 +87,9 @@ the protocol cannot drift apart. Resume data inside an item is still open (see b
 2. The token is compared in constant time; a wrong token is not retried and is logged without the
    value.
 3. URLs are validated by the client (scheme allow-list: `http`, `https`, `magnet`) and re-checked by
-   the sidecar; `file:` and `ftp:` are refused.
+the sidecar; `file:` and `ftp:` are refused. The sidecar's re-checks are implemented in
+`rust/crates/ipc` (`check_url`, `check_dir`, `check_checksum`) and answer `bad-url`, `bad-path` and
+`bad-checksum`; a folder is probed with a created-and-removed empty file, not judged by attributes.
 4. The sidecar writes only inside the chosen download folder and its own data folder.
 5. No telemetry, no analytics, no remote logging — the same law that governs the rest of FPM (L26).
 
