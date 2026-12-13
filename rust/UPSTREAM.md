@@ -61,3 +61,4 @@ None of this is done yet: nothing was copied, nothing was built, nothing was dow
 |---|---|
 | `crates/framing` | the sidecar's line framing and token comparison, from `docs/dev/DOWNLOADS_IPC.md`; no dependencies, 9 tests |
 | `crates/ipc` | `fpm-dl-ipc`: the contract's client/server messages, its closed error-code list and the `ipc.json` discovery file, checked as wire text; serde + serde_json only, 20 tests |
+| `crates/motw` | `fpm-dl-motw`: the `Zone.Identifier` mark on finished downloads — `http`/`https`/`magnet` only, line-injection and over-long URLs refused, absolute paths only, the file's own bytes never touched; no dependencies, 14 tests |

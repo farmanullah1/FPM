@@ -2638,3 +2638,14 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Gates | `cargo fmt --all` applied; `cargo test --workspace` → **29 passed** (9 framing + 20 ipc), 0 failed; `cargo clippy --all-targets -- -D warnings` → **clean** (workspace lints: `unsafe_code = forbid`, `missing_docs = warn`, clippy `all` + `pedantic`) | Every file < 400 lines (largest 346) |
 | Licences | `cargo metadata --format-version 1` → 11 third-party crates, all MIT / Apache-2.0 / Unlicense / Unicode-3.0, each on `rust/deny.toml`'s allow-list | Added to `THIRD_PARTY_NOTICES.md` as the Rust dependency table, with the caveat that `cargo deny` has not run (AR-48) |
 | Not done | No pipe, no `fpm-dl.exe`, no supervisor, no engine, no labserver test, no Mark-of-the-Web; `mdm-engine` still blocked on the `craft-atomic` git dependency and its ~45-dep graph (see the entry above) | V9-81 remains **incomplete** |
+
+### V9-81 — Mark of the Web on finished downloads (2026-12-13) — **PARTIAL (crate landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New crate | `rust/crates/motw` → `fpm-dl-motw`, **no dependencies** | `ZoneTransfer::internet`, `render`, `parse`, `mark`, `read_mark`; constants `ZONE_STREAM = ":Zone.Identifier"`, `ZONE_INTERNET = 3`, `MAX_HOST_URL = 2048` |
+| What it writes | `mark()` writes `[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=<url>\r\n` into the file's own NTFS stream via `std::fs` on `<path>:Zone.Identifier`; the downloaded bytes and their hash are never touched | `the_downloaded_bytes_are_untouched` compares the file after marking; `the_stream_is_what_explorer_expects` asserts the exact text |
+| Guards | scheme allow-list `http`/`https`/`magnet` only; empty, over-long (> 2048) or **control-bearing** URLs refused (a `\r\n` would forge a second property); relative paths and any `..` component refused; a file that does not exist is refused | 14 tests, each refusal asserted by its error kind |
+| Read back | `read_mark` returns `None` when no stream exists, and parses a stream Windows or another download manager wrote, ignoring properties like `ReferrerUrl`; a missing or non-numeric `ZoneId` is `InvalidData` | `parsing_tolerates_the_properties_other_tools_add`, `a_stream_without_a_numeric_zone_is_invalid_data` |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `doc_markdown` hits fixed by wording, not by an allow); `cargo test --workspace` → **43 passed** (9 framing + 20 ipc + 14 motw), 0 failed | Files 191 + 209 lines |
+| Not checked | **No download was marked for real**, because there is no engine yet: the mark is proven against a file the test writes, not against a completed transfer. Explorer's *Unblock* checkbox, Office `Protected View` and SmartScreen behaviour for a marked file were **not** observed on this PC. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
