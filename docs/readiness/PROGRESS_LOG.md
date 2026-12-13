@@ -2594,3 +2594,23 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | IPC contract | written: named pipe with the helper's protected DACL, `ipc.json` discovery + token, one JSON line per message, **1 MiB** cap, `hello`/`init`/`ready` handshake, closed command and error lists, 500 ms progress coalescing, 60 s idle exit, versioned `state.json` | `docs/dev/DOWNLOADS_IPC.md` |
 | Gates | repo-audit 0 errors; ignore-check 0 problems; no code, no dependency and no binary added | — |
 | Not checked | the crates were **not** built or `cargo tree`-ed (that is V9-81, and it needs the vendoring first); MDM's optional engine features and their dependencies were not audited; no MDM binary was run and nothing was downloaded | stated |
+
+### V9-49b — Rust workspace, toolchain pin and CI stage (2026-12-13) — **DONE (deny/audit blocked)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Inventory | `docs/freebuff/v9/cards/V9-49b.md` step 1 assumes existing Rust crates | There were **none** in the tree, so the workspace starts with the first FPM-owned crate instead of an empty one (`cargo test` on an empty workspace fails with "the workspace has no members") |
+| Workspace | `rust/Cargo.toml` (resolver 3, edition 2024, `rust-version = "1.98"` from MDM's `Cargo.toml`, `license = "GPL-3.0-or-later"`, workspace lints), committed `rust/Cargo.lock` | Members `crates/framing`; `Cargo.lock` lists only `fpm-dl-framing` — **zero third-party dependencies** |
+| First crate | `rust/crates/framing` (`fpm-dl-framing`): the line framer and token matcher for the V9-80 IPC contract (1 MiB cap, `\n` framing, `hello`/`init`/`ready` handshake, constant-shape token compare) | 9 unit tests |
+| Toolchain | `rust/rust-toolchain.toml` → channel `1.100.0` (installed here; `rustc 1.100.0 (0ef1bc386 2026-11-09)`), components rustfmt + clippy | rustup read the file and used it for every command below |
+| Supply-chain config | `rust/deny.toml`: advisories v2, licence allow-list (incl. GPL-3.0-or-later), `multiple-versions = "warn"`, unknown registry/git = `deny` | In place for the first real run |
+| `cargo fmt --check` | `cd rust && cargo fmt --check` | **clean** (no diff) |
+| `cargo clippy -D warnings` | `cargo clippy --offline --all-targets -- -D warnings` | **clean**, 0 warnings |
+| `cargo test` | `cargo test --offline --workspace` | **9 passed, 0 failed** (+0 doc tests) |
+| `cargo build --release` | `cargo build --offline --workspace --release` | finished, `target/release` built |
+| `cargo deny check` / `cargo audit` | `cargo deny --version`, `cargo audit --version` | **NOT RUN — `error: no such command: deny` / `audit`.** Neither tool is installed on this PC and installing them needs a crates.io fetch the L26 allow-list does not cover; raised as **AR-48**. Nothing to inspect yet anyway (no third-party deps) |
+| Installer stage | `build-installer.ps1` new `== 3b/6 Rust` block: looks up `cargo` and throws "install the toolchain pinned in rust\rust-toolchain.toml" when absent, then runs `cargo test --offline --workspace` and `cargo build --offline --workspace --release`, failing the build on a non-zero exit; `-SkipTests` does not skip it | Script re-parsed with the PowerShell parser → **parse OK**; the two cargo commands were executed verbatim (9/9, release build finished) but the **full installer run was not re-executed** in this pass |
+| `.gitignore` | `/rust/target/` already listed (lines 23 and 100) | No change needed; `git status` shows no `target/` files |
+| CI job | `.github/workflows/ci.yml` new `rust` job, `working-directory: rust`: `rustup show active-toolchain`, `cargo fmt --check`, `cargo clippy --all-targets --locked -- -D warnings`, `cargo test --locked`; `actions/checkout` pinned by SHA, `persist-credentials: false`. No third-party toolchain action is used — the preinstalled rustup honours `rust-toolchain.toml` | SHA looked up, not remembered: `git ls-remote https://github.com/actions/checkout "refs/tags/v7*"` → `3d3c42e5aac5ba805825da76410c181273ba90b1 refs/tags/v7.0.1` (matches the pin) |
+| YAML validity | `python -c "yaml.safe_load(...)"` | jobs `['build-test', 'ui-gates', 'rust', 'secret-scan']`, 5 steps in `rust` |
+| Not checked | no `cargo deny` / `cargo audit` (AR-48); the CI `rust` job has not run (nothing is pushed, AR-23); the full `build-installer.ps1` was not re-run end to end, only its Rust commands and its syntax; no MDM code was vendored (V9-81) and nothing was downloaded |

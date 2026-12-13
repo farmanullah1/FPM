@@ -74,6 +74,33 @@ jobs:
       - name: Icon generator check
         run: dotnet run --project tools/IconGen -- --check
 
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rust/rust-toolchain.toml pins the channel and the rustfmt/clippy components, so no
+      # third-party toolchain action is involved: the preinstalled rustup reads the file.
+      - name: Toolchain (pinned by rust/rust-toolchain.toml)
+        run: rustup show active-toolchain
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
   secret-scan:
     name: Secret scan (full history)
     runs-on: windows-latest

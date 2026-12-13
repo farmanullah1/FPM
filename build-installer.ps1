@@ -109,6 +109,22 @@ if (-not $SkipTests) {
     if ($LASTEXITCODE -ne 0) { throw "Tests failed ($LASTEXITCODE)." }
 }
 
+$rustManifest = Join-Path $root 'rust\Cargo.toml'
+if (Test-Path $rustManifest) {
+    Write-Host '== 3b/6 Rust'
+    $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+    if (-not $cargo) {
+        throw 'The download engine needs Rust: install the toolchain pinned in rust\rust-toolchain.toml (https://rustup.rs) and re-run. -SkipTests does not skip this stage.'
+    }
+    Push-Location (Split-Path $rustManifest)
+    try {
+        & cargo test --offline --workspace
+        if ($LASTEXITCODE -ne 0) { throw "cargo test failed ($LASTEXITCODE)." }
+        & cargo build --offline --workspace --release
+        if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)." }
+    } finally { Pop-Location }
+}
+
 Write-Host '== 4/6 Publish (self-contained, no single file)'
 foreach ($p in @($appProj, $helperProj.FullName)) {
     & dotnet publish $p -c $Configuration -r $Runtime --self-contained true `
