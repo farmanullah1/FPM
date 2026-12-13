@@ -913,6 +913,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-dl-sidecar"
+version = "0.1.0"
+dependencies = [
+ "fpm-dl-atomic",
+ "fpm-dl-ipc",
+ "fpm-dl-motw",
+ "fpm-dl-pipe",
+ "fpm-dl-store",
+ "getrandom 0.4.4",
+ "hex",
+ "http",
+ "mdm-engine",
+ "mdm-labserver",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "fpm-dl-store"
 version = "0.1.0"
 dependencies = [
