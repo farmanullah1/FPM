@@ -98,16 +98,11 @@ jobs:
         run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic
 
       - name: Clippy (warnings are errors)
-        run: cargo clippy --workspace --exclude mdm-engine --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings
 
-      # The vendored engine's own `#[cfg(test)]` modules need the loopback lab server and its
-      # dev-dependencies, which are vendored in card V9-81 step 3; until then it is checked, not
-      # tested, and `cargo check -p mdm-engine` is the gate that keeps it compiling.
-      - name: Check the vendored engine
-        run: cargo check -p mdm-engine --locked
-
+      # The vendored engine's tests run against the vendored loopback lab server: no Internet, ever.
       - name: Test
-        run: cargo test --workspace --exclude mdm-engine --locked
+        run: cargo test --workspace --locked
 
   secret-scan:
     name: Secret scan (full history)

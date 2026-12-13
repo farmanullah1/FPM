@@ -34,9 +34,9 @@ unless a later sync says otherwise.
 |---|---|---|---|---|
 | `mdm-engine` | Mister Download Manager (`crates/engine`) | `0c453708` | 29,635 lines of Rust in `src/` (the 47,874 total included its tests and examples, which are not copied yet) | **VENDORED 2026-12-13** — 40 files, builds in this workspace |
 | `mdm-torrent` | Mister Download Manager (`crates/torrent`) | `0c453708` | 13,351 lines of Rust | planned |
+| `mdm-labserver` | Mister Download Manager (`crates/labserver`) | `0c453708` | 23 files, 11,175 lines of Rust (+ `assets/` test pages) | **VENDORED 2026-12-13** — loopback test server, test-only |
 | `mdm-tools` | Mister Download Manager (`crates/tools`) | `0c453708` | 46,083 lines of Rust | planned |
 | `mdm-ipc` | Mister Download Manager (`crates/ipc`) | `0c453708` | 7,381 lines of Rust | planned, adapted to FPM's contract |
-| (tests) `mdm-labserver` | Mister Download Manager (`crates/labserver`) | `0c453708` | 12,151 lines of Rust | planned, loopback tests only |
 
 ### Local changes to `mdm-engine`
 
@@ -55,8 +55,18 @@ unless a later sync says otherwise.
    `missing_docs = "allow"`) instead of FPM's workspace lints, because vendored code is not FPM's
    code: FPM's `cargo fmt --check` and `clippy -D warnings` gates run on FPM's own crates only, and
    the vendored crate must still compile.
-6. **Tests and examples are not copied yet.** Upstream's `tests/` and `examples/` stay behind until
-   the loopback lab-server tests land (card V9-81 step 3).
+6. **Test fixtures came with it.** `crates/engine/tests/` (17 fixture files under `data/`, plus the
+   integration tests that `include_str!`/`include_bytes!` them) and `fuzz/seeds/zip_directory/` at
+   `rust/fuzz/seeds/` (the one seed `src/remotezip.rs` embeds). Upstream's `examples/` stay behind.
+7. **One upstream defect fixed (2026-12-13).** `src/cookies.rs` `header_for` built the `Cookie`
+   header with `HeaderValue::from_str`, which accepts visible ASCII only, so a UTF-8 cookie value the
+   jar had accepted in `give` was silently dropped — exactly what
+   `a_given_cookie_in_utf8_goes_as_it_came` asserts and what the comment in `give` promises. It now
+   uses `from_bytes`. This was the single failure of 630 tests on the first full run (338 / 339 in
+   the lib target); it is a real defect in the vendored code, not a test to be skipped.
+8. **`mdm-labserver` vendored too** (`crates/labserver`, 23 files, 11,175 lines, plus its
+   `assets/` test pages): the engine's unit and integration tests drive it over loopback. Its
+   `[[bin]] labserver` is kept. Nothing from it ships in the installer.
 
 ### What blocks the first copy (found 2026-12-13, not a guess)
 

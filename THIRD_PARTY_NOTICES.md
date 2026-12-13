@@ -105,7 +105,11 @@ Future additions must be recorded here with their licence before merge. Planned,
 
 `rust/crates/engine` is the download engine of **Mister Download Manager**
 (`github.com/anefzaoui/misterdownloadmanager`, `crates/engine`), vendored at commit
-`0c453708a472f5a30bda022ba1eac683e6f6d` (2026-12-11) on 2026-12-13. Its licence is
+`0c453708a472f5a30bda022ba1eac683e6f6d` (2026-12-11) on 2026-12-13. `rust/crates/labserver` is the
+same project's loopback test server (`crates/labserver`), vendored at the same commit on the same
+day — it runs only in tests and ships in nothing. With the engine came its test fixtures
+(`crates/engine/tests/data`, `fuzz/seeds/zip_directory`) and three small test pages (`assets/`) that
+its code embeds; they are test material, not product art. Its licence is
 **GPL-3.0-or-later**, the same licence as FPM, and the full text is in `LICENSE`. The local changes
 (SPDX lines, the `fpm-dl-atomic` replacement, flattened dependency versions) are listed file by file
 in `rust/UPSTREAM.md`; no upstream art, icon, string or marketing text was copied.

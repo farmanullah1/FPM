@@ -186,7 +186,9 @@ impl CookieJar {
         if pairs.is_empty() {
             return None;
         }
-        HeaderValue::from_str(&pairs.join("; ")).ok()
+        // `from_str` takes visible ASCII only, which would drop a UTF-8 value the jar accepted in
+        // `give` (and that `a_given_cookie_in_utf8_goes_as_it_came` expects back). FPM local change.
+        HeaderValue::from_bytes(pairs.join("; ").as_bytes()).ok()
     }
 
     /// An answer from `url` arrived: the cookies its `Set-Cookie` headers set (or remove) are
