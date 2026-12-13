@@ -57,8 +57,14 @@ unless a later sync says otherwise.
    several of them `workspace = true` and therefore version-less until the workspace table is
    flattened. Building them means a crates.io fetch — the same class of build-time fetch `dotnet
    restore` already does, but it is the first Rust one in this tree.
-3. **A C build step.** `rquickjs` (proxy auto-config) compiles QuickJS from C; `bindgen`/libclang is
-   required only for 32-bit, win7 and Android targets, so the x64 Windows build avoids it.
+3. **A C build step — licence read 2026-12-13.** `rquickjs` (proxy auto-config) compiles QuickJS
+   from C; `bindgen`/libclang is required only for 32-bit, win7 and Android targets, so the x64
+   Windows build avoids it. QuickJS is **MIT** ("Copyright (c) 2017-2021 Fabrice Bellard,
+   Copyright (c) 2017-2021 Charlie Gordon", read from `bellard/quickjs` `LICENSE`), and `rquickjs` /
+   `rquickjs-sys` are MIT as well, so the check passes; the two copyright lines go into
+   `THIRD_PARTY_NOTICES.md` when the crate is vendored. All 53 direct dependencies of `mdm-engine`
+   were checked the same way — see `docs/legal/DOWNLOADS_DEPENDENCIES.md` (53/53 resolved,
+   two licence-list actions recorded there).
 
 None of this is done yet: nothing was copied, nothing was built, nothing was downloaded.
 
