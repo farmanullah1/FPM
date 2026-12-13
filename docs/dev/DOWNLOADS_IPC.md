@@ -77,7 +77,9 @@ Progress is coalesced: at most **one event per download per 500 ms**, plus one o
 
 `%LOCALAPPDATA%\FPM\downloads\state.json` — the queue, per-download progress and the resume data,
 written atomically (temp file + move) and versioned with `schemaVersion` like every other FPM store
-(card V9-74). A file from a newer FPM is never overwritten.
+(card V9-74). A file from a newer FPM is never overwritten. Implemented in `rust/crates/store`
+(`fpm-dl-store`): the items are the same `DownloadItem` shape `list` answers with, so the file and
+the protocol cannot drift apart. Resume data inside an item is still open (see below).
 
 ## Security rules
 

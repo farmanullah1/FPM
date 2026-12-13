@@ -2649,3 +2649,16 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Read back | `read_mark` returns `None` when no stream exists, and parses a stream Windows or another download manager wrote, ignoring properties like `ReferrerUrl`; a missing or non-numeric `ZoneId` is `InvalidData` | `parsing_tolerates_the_properties_other_tools_add`, `a_stream_without_a_numeric_zone_is_invalid_data` |
 | Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `doc_markdown` hits fixed by wording, not by an allow); `cargo test --workspace` → **43 passed** (9 framing + 20 ipc + 14 motw), 0 failed | Files 191 + 209 lines |
 | Not checked | **No download was marked for real**, because there is no engine yet: the mark is proven against a file the test writes, not against a completed transfer. Explorer's *Unblock* checkbox, Office `Protected View` and SmartScreen behaviour for a marked file were **not** observed on this PC. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
+
+### V9-81 — versioned queue file for the sidecar (2026-12-13) — **PARTIAL (crate landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New crate | `rust/crates/store` → `fpm-dl-store` (deps: `fpm-dl-ipc`, serde, serde_json) | `Store::{open, items, notice, writable, replace_items, save}`, `StoreNotice::{MigratedFromVersionZero, NewerFile, Corrupt}`, `SCHEMA_VERSION = 1` |
+| Rule 1 — versioning | The file is `{ "schemaVersion": 1, "items": [ … ] }`; a **bare array** (the pre-versioning shape) and an object with `schemaVersion: 0` are both read and reported as `MigratedFromVersionZero` | `a_bare_array_from_before_versioning_is_upgraded`, `an_object_with_version_zero_is_treated_the_same_way` |
+| Rule 2 — newer FPM wins | A file with a higher `schemaVersion` is read for the items this build understands, reported as `NewerFile(n)`, and `save()` then fails with `PermissionDenied`; the test asserts the file's **bytes are unchanged** afterwards | `a_queue_from_a_newer_fpm_is_read_but_never_overwritten` |
+| Rule 3 — no silent wipe | Unreadable or shape-invalid JSON is copied to `state.json.corrupt.bak` before the queue starts empty, and the store stays writable | `a_corrupt_file_is_kept_beside_the_new_one`, `an_object_without_items_is_corrupt_rather_than_empty` |
+| Rule 4 — atomic | Sibling `.tmp`, then a rename over the target; the folder is created when missing | `saving_creates_the_folder_and_leaves_no_temporary_file` |
+| Same shape as the protocol | Items are `fpm_dl_ipc::DownloadItem` — the exact struct `list` answers with — so the file cannot drift from the wire format | type used in the crate's public API |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `assert_is_empty` hits fixed by asserting the length); `cargo test --workspace` → **53 passed** (9 framing + 20 ipc + 14 motw + 10 store), 0 failed | Files 194 + 233 lines |
+| Not checked | Resume data (segment map) is **not** stored yet — the contract leaves its shape open until the engine is vendored, and nothing is invented here. No sidecar process writes this file yet. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
