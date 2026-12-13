@@ -101,6 +101,30 @@ package refresh on 2026-12-11 only moved versions upward within their stated lic
 Future additions must be recorded here with their licence before merge. Planned, not yet added:
 `LibreHardwareMonitorLib` (MPL-2.0, needs a licence review and attribution when used).
 
+## Rust dependencies (download sidecar)
+
+Resolved by `cd rust && cargo metadata --format-version 1` on 2026-12-13 (card V9-49b/V9-81), read
+from the committed `rust/Cargo.lock`. Every licence below is on the allow-list in `rust/deny.toml`.
+`cargo deny check` has **not** run — the tool is absent on this PC (AR-48), so this table is what the
+crate metadata states, not a verified licence scan.
+
+| Crate | Version | Licence |
+|---|---|---|
+| `serde` | 1.0.230 | MIT OR Apache-2.0 |
+| `serde_core` | 1.0.230 | MIT OR Apache-2.0 |
+| `serde_derive` | 1.0.230 | MIT OR Apache-2.0 |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 |
+| `itoa` | 1.0.19 | MIT OR Apache-2.0 |
+| `memchr` | 2.8.4 | Unlicense OR MIT |
+| `proc-macro2` | 1.0.107 | MIT OR Apache-2.0 |
+| `quote` | 1.0.47 | MIT OR Apache-2.0 |
+| `syn` | 3.0.10 | MIT OR Apache-2.0 |
+| `unicode-ident` | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
+| `zmij` | 1.0.23 | MIT |
+
+Vendored upstream code is not a package dependency and is recorded separately in `rust/UPSTREAM.md`,
+which gains a row per crate with its exact upstream commit when the engine is vendored.
+
 ## Fonts and icons
 
 FPM's imagery is original: the emblem and `Icon3D` geometry were drawn for this project. No vendor

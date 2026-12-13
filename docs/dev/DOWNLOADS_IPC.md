@@ -1,7 +1,9 @@
 # Downloads sidecar — IPC contract (card V9-80)
 
 The contract between `FPM.exe` (C#) and the Rust download engine (`fpm-downloads.exe`). Written
-before any code exists so both sides can be built against it. Nothing here is implemented yet.
+before any code exists so both sides can be built against it. The messages and the `ipc.json`
+discovery file are implemented in `rust/crates/ipc` (`fpm-dl-ipc`, `tests/protocol.rs`); the pipe, the
+engine and the supervisor are not.
 
 ## Transport
 

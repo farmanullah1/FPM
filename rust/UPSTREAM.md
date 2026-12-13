@@ -59,4 +59,5 @@ None of this is done yet: nothing was copied, nothing was built, nothing was dow
 
 | Crate | What it is |
 |---|---|
-| `crates/framing` | the sidecar's line framing and token comparison, from `docs/dev/DOWNLOADS_IPC.md` |
+| `crates/framing` | the sidecar's line framing and token comparison, from `docs/dev/DOWNLOADS_IPC.md`; no dependencies, 9 tests |
+| `crates/ipc` | `fpm-dl-ipc`: the contract's client/server messages, its closed error-code list and the `ipc.json` discovery file, checked as wire text; serde + serde_json only, 20 tests |
