@@ -40,11 +40,18 @@ unless a later sync says otherwise.
 
 ### What blocks the first copy (found 2026-12-13, not a guess)
 
-1. **A git dependency.** `mdm-engine` uses `craft-atomic` from
-   `git = "https://github.com/storytold/craft-libs", rev = "3eb5b528…"` — one of the git sources
-   `docs/legal/MDM_LICENCE_CHECK.md` excluded. It must be replaced with a small local equivalent or
-   vendored separately with its own licence check, and `deny.toml`'s `unknown-git = "deny"` forbids
-   leaving it in place.
+1. **A git dependency — RESOLVED 2026-12-13.** `mdm-engine` used `craft-atomic` from
+   `git = "https://github.com/storytold/craft-libs", rev = "3eb5b528…"`, one of the git sources
+   `docs/legal/MDM_LICENCE_CHECK.md` excluded and `deny.toml`'s `unknown-git = "deny"` forbids.
+   Upstream uses exactly seven items from it (`craft_atomic::atomic_write`,
+   `craft_atomic::retry_rename`, `RenameRetry::platform()`, `WriteOptions::default()`,
+   `with_new_file_permissions`, and `NewFilePermissions::Private`, at `engine/src/download.rs` ×2,
+   `engine/src/repair.rs`, `engine/src/state.rs` ×2 and `ipc/src/lib.rs`), so FPM now owns them as
+   `crates/atomic` (`fpm-dl-atomic`): `atomic_write` and `retry_rename` with a 20-attempt policy for
+   the lock a scanner puts on a fresh file. **Not reproduced:** the private-DACL half of
+   `WriteOptions`, because this workspace forbids `unsafe`; FPM's data folders are created with a
+   user-only ACL instead, so the folder is the protection. When the engine is vendored, its three
+   files call `fpm_dl_atomic` and the dependency disappears.
 2. **The dependency graph.** ~45 direct dependencies (tokio, reqwest, rustls, rustls-platform-verifier,
    hickory-resolver, suppaftp, socket2, rquickjs, brotli, zstd, sha1/sha2/md-5, windows-sys, …),
    several of them `workspace = true` and therefore version-less until the workspace table is
@@ -61,5 +68,6 @@ None of this is done yet: nothing was copied, nothing was built, nothing was dow
 |---|---|
 | `crates/framing` | the sidecar's line framing and token comparison, from `docs/dev/DOWNLOADS_IPC.md`; no dependencies, 9 tests |
 | `crates/ipc` | `fpm-dl-ipc`: the contract's client/server messages, its closed error-code list and the `ipc.json` discovery file plus the sidecar's own re-checks on a command (`check_url` schemes, `check_dir` absolute-and-writable with a write probe, `check_checksum` SHA-256); serde + serde_json only, 31 tests |
+| `crates/atomic` | `fpm-dl-atomic`: atomic file replace and a rename retry policy, standing in for upstream's git-hosted `craft-atomic`; no dependencies, 9 tests |
 | `crates/store` | `fpm-dl-store`: the sidecar's `state.json` with the V9-74 rules — `schemaVersion`, atomic write, version 0 upgraded, a newer FPM's queue read but never overwritten, a corrupt file kept as `.corrupt.bak`; 10 tests |
 | `crates/motw` | `fpm-dl-motw`: the `Zone.Identifier` mark on finished downloads — `http`/`https`/`magnet` only, line-injection and over-long URLs refused, absolute paths only, the file's own bytes never touched; no dependencies, 14 tests |
