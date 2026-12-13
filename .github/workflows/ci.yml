@@ -92,14 +92,22 @@ jobs:
       - name: Toolchain (pinned by rust/rust-toolchain.toml)
         run: rustup show active-toolchain
 
+      # FPM's own crates only: the vendored engine keeps upstream's formatting and lint posture
+      # (rust/UPSTREAM.md, "Local changes"), and is gated by `cargo test` below instead.
       - name: Format
-        run: cargo fmt --check
+        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic
 
       - name: Clippy (warnings are errors)
-        run: cargo clippy --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --exclude mdm-engine --all-targets --locked -- -D warnings
+
+      # The vendored engine's own `#[cfg(test)]` modules need the loopback lab server and its
+      # dev-dependencies, which are vendored in card V9-81 step 3; until then it is checked, not
+      # tested, and `cargo check -p mdm-engine` is the gate that keeps it compiling.
+      - name: Check the vendored engine
+        run: cargo check -p mdm-engine --locked
 
       - name: Test
-        run: cargo test --locked
+        run: cargo test --workspace --exclude mdm-engine --locked
 
   secret-scan:
     name: Secret scan (full history)

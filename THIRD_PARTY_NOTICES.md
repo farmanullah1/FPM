@@ -101,6 +101,22 @@ package refresh on 2026-12-11 only moved versions upward within their stated lic
 Future additions must be recorded here with their licence before merge. Planned, not yet added:
 `LibreHardwareMonitorLib` (MPL-2.0, needs a licence review and attribution when used).
 
+## Vendored: Mister Download Manager download engine
+
+`rust/crates/engine` is the download engine of **Mister Download Manager**
+(`github.com/anefzaoui/misterdownloadmanager`, `crates/engine`), vendored at commit
+`0c453708a472f5a30bda022ba1eac683e6f6d` (2026-12-11) on 2026-12-13. Its licence is
+**GPL-3.0-or-later**, the same licence as FPM, and the full text is in `LICENSE`. The local changes
+(SPDX lines, the `fpm-dl-atomic` replacement, flattened dependency versions) are listed file by file
+in `rust/UPSTREAM.md`; no upstream art, icon, string or marketing text was copied.
+
+That vendoring also builds two C-level components through its dependency tree:
+
+| Component | Licence | Note |
+|---|---|---|
+| **QuickJS** (via `rquickjs`/`rquickjs-sys`) | MIT — "Copyright (c) 2017-2021 Fabrice Bellard, Copyright (c) 2017-2021 Charlie Gordon" | Compiled from C by `rquickjs-sys` for the proxy-auto-config parser; read from `bellard/quickjs` `LICENSE` on 2026-12-13 |
+| **AWS-LC / BoringSSL** (via `aws-lc-sys`, through `rustls`) | ISC-style / OpenSSL-derived, Apache-2.0 OR ISC | Supplies the TLS implementation; its own notices are reproduced in the crate's source at build time |
+
 ## Rust dependencies (download sidecar)
 
 Resolved by `cd rust && cargo metadata --format-version 1` on 2026-12-13 (card V9-49b/V9-81), read

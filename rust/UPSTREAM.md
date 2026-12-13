@@ -4,7 +4,7 @@ Nothing is vendored yet. The rules below were fixed before the first copy (cards
 
 | Crate (in `rust/crates/`) | Upstream project | Upstream commit | Licence | Date vendored | Local changes |
 |---|---|---|---|---|---|
-| _fill per crate_ | Mister Download Manager (`anefzaoui/misterdownloadmanager`) | _full hash_ | GPL-3.0-or-later (verified 2026-12-11, `docs/legal/MDM_LICENCE_CHECK.md`) | _fill_ | _list files changed and why_ |
+| `mdm-engine` | Mister Download Manager, `crates/engine` (`anefzaoui/misterdownloadmanager`) | `0c453708a472f5a30bda022ba1eac683e6f6d` | GPL-3.0-or-later (verified 2026-12-11, `docs/legal/MDM_LICENCE_CHECK.md`) | 2026-12-13 | See "Local changes to `mdm-engine`" below |
 
 ## Re-sync procedure
 1. Compare the upstream commit named above with the new upstream commit (read the diff; do not run upstream binaries).
@@ -32,11 +32,31 @@ unless a later sync says otherwise.
 
 | Crate | Upstream | Commit | Size looked up 2026-12-13 | Status |
 |---|---|---|---|---|
-| `mdm-engine` | Mister Download Manager (`crates/engine`) | `0c453708` | 47,874 lines of Rust | planned — blocked, see below |
+| `mdm-engine` | Mister Download Manager (`crates/engine`) | `0c453708` | 29,635 lines of Rust in `src/` (the 47,874 total included its tests and examples, which are not copied yet) | **VENDORED 2026-12-13** — 40 files, builds in this workspace |
 | `mdm-torrent` | Mister Download Manager (`crates/torrent`) | `0c453708` | 13,351 lines of Rust | planned |
 | `mdm-tools` | Mister Download Manager (`crates/tools`) | `0c453708` | 46,083 lines of Rust | planned |
 | `mdm-ipc` | Mister Download Manager (`crates/ipc`) | `0c453708` | 7,381 lines of Rust | planned, adapted to FPM's contract |
 | (tests) `mdm-labserver` | Mister Download Manager (`crates/labserver`) | `0c453708` | 12,151 lines of Rust | planned, loopback tests only |
+
+### Local changes to `mdm-engine`
+
+1. **SPDX line on all 40 files.** Upstream carried no `SPDX-License-Identifier` and no copyright
+   line, so `// SPDX-License-Identifier: GPL-3.0-or-later` was added as line 1 of each file and
+   nothing else in those headers was touched.
+2. **`craft-atomic` → `fpm-dl-atomic`.** One dependency line and its three calling files; the
+   replacement lives in `crates/atomic` and its module docs say what was not reproduced.
+3. **Workspace inheritance flattened.** Upstream wrote `dep.workspace = true` against its own
+   workspace table; here every entry carries the exact version and feature list that table named,
+   because a vendored crate cannot inherit from a workspace it is not part of.
+4. **`browser-connection` stays off by default** and no `wreq`/`wreq-util`/`rustls-native-certs`
+   feature is enabled, so the browser-emulation path is compiled out. The optional dependencies are
+   still declared, as upstream declares them.
+5. **Lint posture.** The crate carries its own `[lints]` table (`unsafe_code = "allow"`,
+   `missing_docs = "allow"`) instead of FPM's workspace lints, because vendored code is not FPM's
+   code: FPM's `cargo fmt --check` and `clippy -D warnings` gates run on FPM's own crates only, and
+   the vendored crate must still compile.
+6. **Tests and examples are not copied yet.** Upstream's `tests/` and `examples/` stay behind until
+   the loopback lab-server tests land (card V9-81 step 3).
 
 ### What blocks the first copy (found 2026-12-13, not a guess)
 

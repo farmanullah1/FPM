@@ -118,9 +118,16 @@ if (Test-Path $rustManifest) {
     }
     Push-Location (Split-Path $rustManifest)
     try {
-        & cargo test --offline --workspace
+        # --locked keeps the committed Cargo.lock; the vendored engine brings ~270 crates, so the
+        # first run on a fresh machine restores them from crates.io (the same class of step as
+        # `dotnet restore`). No runtime network: nothing here talks to the Internet once built.
+        # The vendored engine is checked rather than tested until its lab-server dev-dependencies
+        # are vendored (card V9-81 step 3).
+        & cargo check -p mdm-engine --locked
+        if ($LASTEXITCODE -ne 0) { throw "cargo check of the vendored engine failed ($LASTEXITCODE)." }
+        & cargo test --locked --workspace --exclude mdm-engine
         if ($LASTEXITCODE -ne 0) { throw "cargo test failed ($LASTEXITCODE)." }
-        & cargo build --offline --workspace --release
+        & cargo build --locked --workspace --release
         if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)." }
     } finally { Pop-Location }
 }
