@@ -26,12 +26,34 @@ Every vendored file keeps its original copyright and licence header. Remove upst
 
 ## Planned (from `docs/legal/MDM_LICENCE_CHECK.md`)
 
-| Crate | Upstream | Commit | Status |
-|---|---|---|---|
-| `mdm-engine` | Mister Download Manager (`crates/engine`) | not yet chosen | planned |
-| `mdm-torrent` | Mister Download Manager (`crates/torrent`) | not yet chosen | planned |
-| `mdm-tools` | Mister Download Manager (`crates/tools`) | not yet chosen | planned |
-| `mdm-ipc` | Mister Download Manager (`crates/ipc`) | not yet chosen | planned, adapted to FPM's contract |
+Upstream is pinned at commit **`0c453708a472f5a30bda022ba1f72eac683e6f6d`** (dated 2026-12-11),
+read from the read-only `reference/misterdownloadmanager` clone. Every row below uses that commit
+unless a later sync says otherwise.
+
+| Crate | Upstream | Commit | Size looked up 2026-12-13 | Status |
+|---|---|---|---|---|
+| `mdm-engine` | Mister Download Manager (`crates/engine`) | `0c453708` | 47,874 lines of Rust | planned — blocked, see below |
+| `mdm-torrent` | Mister Download Manager (`crates/torrent`) | `0c453708` | 13,351 lines of Rust | planned |
+| `mdm-tools` | Mister Download Manager (`crates/tools`) | `0c453708` | 46,083 lines of Rust | planned |
+| `mdm-ipc` | Mister Download Manager (`crates/ipc`) | `0c453708` | 7,381 lines of Rust | planned, adapted to FPM's contract |
+| (tests) `mdm-labserver` | Mister Download Manager (`crates/labserver`) | `0c453708` | 12,151 lines of Rust | planned, loopback tests only |
+
+### What blocks the first copy (found 2026-12-13, not a guess)
+
+1. **A git dependency.** `mdm-engine` uses `craft-atomic` from
+   `git = "https://github.com/storytold/craft-libs", rev = "3eb5b528…"` — one of the git sources
+   `docs/legal/MDM_LICENCE_CHECK.md` excluded. It must be replaced with a small local equivalent or
+   vendored separately with its own licence check, and `deny.toml`'s `unknown-git = "deny"` forbids
+   leaving it in place.
+2. **The dependency graph.** ~45 direct dependencies (tokio, reqwest, rustls, rustls-platform-verifier,
+   hickory-resolver, suppaftp, socket2, rquickjs, brotli, zstd, sha1/sha2/md-5, windows-sys, …),
+   several of them `workspace = true` and therefore version-less until the workspace table is
+   flattened. Building them means a crates.io fetch — the same class of build-time fetch `dotnet
+   restore` already does, but it is the first Rust one in this tree.
+3. **A C build step.** `rquickjs` (proxy auto-config) compiles QuickJS from C; `bindgen`/libclang is
+   required only for 32-bit, win7 and Android targets, so the x64 Windows build avoids it.
+
+None of this is done yet: nothing was copied, nothing was built, nothing was downloaded.
 
 ## FPM's own crates
 
