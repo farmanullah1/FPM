@@ -903,6 +903,16 @@ name = "fpm-dl-motw"
 version = "0.1.0"
 
 [[package]]
+name = "fpm-dl-pipe"
+version = "0.1.0"
+dependencies = [
+ "fpm-dl-framing",
+ "fpm-dl-ipc",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "fpm-dl-store"
 version = "0.1.0"
 dependencies = [

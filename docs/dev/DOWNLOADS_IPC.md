@@ -2,16 +2,29 @@
 
 The contract between `FPM.exe` (C#) and the Rust download engine (`fpm-downloads.exe`). Written
 before any code exists so both sides can be built against it. The messages and the `ipc.json`
-discovery file are implemented in `rust/crates/ipc` (`fpm-dl-ipc`, `tests/protocol.rs`); the pipe, the
-engine and the supervisor are not.
+discovery file are implemented in `rust/crates/ipc` (`fpm-dl-ipc`, `tests/protocol.rs`), the pipe and
+the three-line handshake in `rust/crates/pipe` (`fpm-dl-pipe`, `tests/pipe.rs`); `fpm-dl.exe` and the
+C# supervisor are not written yet.
 
 ## Transport
 
 - **Named pipe**, not a TCP port: `\\.\pipe\fpm-downloads-<sid-hash>`, one server instance.
+  Implemented in `rust/crates/pipe`: `PipeServer::bind` claims the name with `first_pipe_instance`,
+  so a second sidecar — or a process squatting on the name — gets an error rather than a share of
+  the connections, and the claiming instance is kept (a dropped one would release the name again).
 - The pipe's DACL is the same shape the elevated helper uses (`Helper/PipeEndpoint.cs`): a protected
   DACL granting full control to the signed-in user's SID only, plus a Medium no-write-up label. No
   network listener exists, so Windows never shows a firewall prompt and nothing is reachable from
   another machine.
+- **Deviation, 2026-12-13:** the sidecar's pipe is created with `tokio::net::windows::named_pipe`,
+  whose safe API gives the process default DACL (the signed-in user, `SYSTEM` and `Administrators`)
+  rather than the user-only protected one above; setting a custom DACL needs the `unsafe`
+  Windows-sys calls this workspace forbids. What still protects it is the name (per-user SID hash)
+  and the token, which is required before any command is accepted — so a local administrator, or
+  `SYSTEM`, could open the pipe but still could not drive the engine without the token from
+  `ipc.json`, which only the user can read. Both are already more privileged than FPM on their own
+  machine, so this is a reduction in surface, not in who can act on that surface. Revisit if the
+  workspace ever allows audited `unsafe`.
 - The sidecar writes `%LOCALAPPDATA%\FPM\downloads\ipc.json` — `{ "pipe": "...", "token": "...",
   "pid": 1234, "protocol": 1 }` — with an ACL that admits only the current user, and deletes it on
   exit. The file is the discovery mechanism; the token is the second factor.
