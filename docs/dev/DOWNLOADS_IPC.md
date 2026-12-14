@@ -132,3 +132,11 @@ consequences, both seen live against the loopback lab server:
 - With the server reachable the same add completes normally: the engine's `state.json` recorded
   `"state": "done", "received": 2097152, "total": 2097152` and the page showed `Done / 2.0 MB`
   after a refresh, so the live `list` counters and the persisted state do agree.
+
+## Resume, cancel and progress, observed 2026-12-14
+
+| Observation | What happened | Consequence |
+|---|---|---|
+| `resume` after a pause | The engine started a **new job** named `slow (1).bin` at 1,991,808 bytes of 2,097,152 while the paused job's `slow.bin` was still on disk. Its own numbering avoided the taken name. | A resumed download appears as a second row and writes a second file; the paused job's partial file is left behind. The engine should continue the paused job's destination. |
+| `cancel` | The item disappeared from `list` entirely — `state.json` held no items — so no `Cancelled` row remains. | The contract has a `cancelled` state, but nothing keeps a record of it. A user cancelling loses the row. |
+| A slow transfer | `?rate=64K` on the lab server slowed the body enough to pause mid-transfer; `list` reported `running` with `received`/`total`, and the page drew the partial bar correctly. | Progress in `list` is live. The row shows the **total** size only; the `progress` event's `received`/`bytes_per_second` are not consumed by the page yet. |
