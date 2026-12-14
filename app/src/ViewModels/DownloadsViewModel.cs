@@ -92,6 +92,64 @@ public sealed partial class DownloadsViewModel : ViewModelBase
 
     partial void OnIsEmptyChanged(bool value) => OnPropertyChanged(nameof(HasItems));
 
+    /// <summary>How often the page re-reads the queue while something is downloading.</summary>
+    public TimeSpan LiveInterval { get; init; } = TimeSpan.FromSeconds(2);
+
+    /// <summary>The clock the rate is measured against; a test replaces it.</summary>
+    public Func<DateTime> Clock { get; init; } = () => DateTime.UtcNow;
+
+    private readonly Dictionary<string, (long Received, DateTime At)> _lastReceived = new();
+    private CancellationTokenSource? _watching;
+
+    /// <summary>
+    /// Re-reads the queue on a timer so a downloading row keeps moving. The engine sends its own
+    /// `progress` events on a second pipe, which this page does not open; the rate below is therefore
+    /// FPM's own measurement between two reads, never presented as the engine's figure.
+    /// </summary>
+    public void StartWatching()
+    {
+        if (_watching is not null)
+        {
+            return;
+        }
+
+        _watching = new CancellationTokenSource();
+        _ = WatchAsync(_watching.Token);
+    }
+
+    /// <summary>Stops the timer; the page is no longer on screen.</summary>
+    public void StopWatching()
+    {
+        if (_watching is null)
+        {
+            return;
+        }
+
+        _watching.Cancel();
+        _watching.Dispose();
+        _watching = null;
+    }
+
+    private async Task WatchAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(LiveInterval);
+
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(true))
+            {
+                if (Items.Any(row => row.Item.State is DownloadState.Running or DownloadState.Queued))
+                {
+                    await RefreshAsync().ConfigureAwait(true);
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Leaving the page is not an error.
+        }
+    }
+
     /// <inheritdoc />
     public override Task LoadAsync() => RefreshAsync();
 
@@ -127,9 +185,31 @@ public sealed partial class DownloadsViewModel : ViewModelBase
             UnavailableMessage = string.Empty;
             Items.Clear();
 
+            DateTime now = Clock();
+
             foreach (DownloadItem item in list.Items)
             {
-                Items.Add(new DownloadRowViewModel(item, this));
+                var row = new DownloadRowViewModel(item, this);
+
+                if (_lastReceived.TryGetValue(item.Id, out (long Received, DateTime At) before))
+                {
+                    double seconds = (now - before.At).TotalSeconds;
+                    long delta = item.Received - before.Received;
+
+                    if (seconds > 0 && delta > 0)
+                    {
+                        row.SetRate(delta / seconds);
+                    }
+                }
+
+                Items.Add(row);
+            }
+
+            _lastReceived.Clear();
+
+            foreach (DownloadItem item in list.Items)
+            {
+                _lastReceived[item.Id] = (item.Received, now);
             }
 
             IsEmpty = Items.Count == 0;
@@ -284,6 +364,25 @@ public sealed partial class DownloadRowViewModel : ObservableObject
 
     /// <summary>The size, or "Unavailable (N so far)" when the server sent no length.</summary>
     public string SizeText => Item.SizeText;
+
+    /// <summary>The rate FPM measured between two reads, or 0 when it has only one reading.</summary>
+    public double BytesPerSecond { get; private set; }
+
+    /// <summary>"1.4 MB/s", or empty when there is no measurement.</summary>
+    public string SpeedText => BytesPerSecond > 0
+        ? $"{DownloadItem.FormatBytes((long)BytesPerSecond)}/s"
+        : string.Empty;
+
+    /// <summary>The state, with the rate beside it while one is known.</summary>
+    public string StatusText => SpeedText.Length == 0 ? StateText : $"{StateText} · {SpeedText}";
+
+    /// <summary>Records the measured rate and refreshes the two strings that show it.</summary>
+    public void SetRate(double bytesPerSecond)
+    {
+        BytesPerSecond = bytesPerSecond;
+        OnPropertyChanged(nameof(SpeedText));
+        OnPropertyChanged(nameof(StatusText));
+    }
 
     /// <summary>The state in words, never a raw enum name.</summary>
     public string StateText => Item.State switch

@@ -241,13 +241,48 @@ public sealed class DownloadsViewModelTests
         File.Delete(page.AddFolder);
     }
 
+    [Fact]
+    public async Task ARunningRowShowsTheRateBetweenTwoReads()
+    {
+        var queue = new FakeQueue { Items = [Running with { Received = 1_000 }] };
+        DateTime now = new(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
+        var page = new DownloadsViewModel(queue) { Clock = () => now };
+
+        await page.RefreshAsync();
+
+        Assert.Equal(string.Empty, page.Items[0].SpeedText);
+
+        // One more read two seconds later, 2 MB further on: the page's own measurement.
+        queue.Items = [Running with { Received = 1_000 + 2_000_000 }];
+        now = now.AddSeconds(2);
+        await page.RefreshAsync();
+
+        Assert.Equal("976.6 KB/s", page.Items[0].SpeedText);
+        Assert.Equal("Downloading · 976.6 KB/s", page.Items[0].StatusText);
+    }
+
+    [Fact]
+    public async Task ARowThatDidNotMoveGetsNoRate()
+    {
+        var queue = new FakeQueue { Items = [Running with { Received = 1_000 }] };
+        DateTime now = new(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
+        var page = new DownloadsViewModel(queue) { Clock = () => now };
+
+        await page.RefreshAsync();
+        now = now.AddSeconds(2);
+        await page.RefreshAsync();
+
+        Assert.Equal(string.Empty, page.Items[0].SpeedText);
+        Assert.Equal("Downloading", page.Items[0].StatusText);
+    }
+
     private sealed class FakeQueue : IDownloadsQueue
     {
         public SidecarOutcome? Outcome { get; init; }
 
         public string? AddError { get; init; }
 
-        public IReadOnlyList<DownloadItem> Items { get; init; } = [];
+        public IReadOnlyList<DownloadItem> Items { get; set; } = [];
 
         public string? ListError { get; init; }
 

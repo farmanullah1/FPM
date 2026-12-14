@@ -12,6 +12,10 @@ public partial class DownloadsView : UserControl
     public DownloadsView()
     {
         InitializeComponent();
+        // The page only re-reads the queue while it is on screen, so a closed page cannot keep
+        // polling the engine or hold it awake.
+        Loaded += (_, _) => (DataContext as DownloadsViewModel)?.StartWatching();
+        Unloaded += (_, _) => (DataContext as DownloadsViewModel)?.StopWatching();
     }
 
     /// <summary>The feature window already owns the chrome; a second Pop-out there would open itself.</summary>
