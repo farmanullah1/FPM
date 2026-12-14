@@ -2872,3 +2872,13 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Tests | `ARunningItemShowsWhatItHasAndWhatItNeeds` (1.0 MB of 2.0 MB, `Fraction` 0.5) and `AFinishedItemShowsOnlyItsSize` (2.0 MB) in `DownloadsClientTests` | Build **0 / 0**; suite **1046 / 1046** (1044 before) |
 | Live | Same row-action run at `?rate=8K`: the row read `Downloading` + `184.0 KB of 2.0 MB` with the bar at about 9 %, and `Paused` + `329.0 KB of 2.0 MB` after Pause, in Light and Dark (`artifacts/v9-82/row-{running,paused}-{light,dark}.png`) | The number now matches the bar and the engine's `state.json` counters |
 | **Not checked** | Speed is still absent: it only exists in the contract's `progress` events, which the page does not read. A row whose server sent no length still cannot show a percentage, by design | The detail sheet's segment map and speed graph wait on the same event stream |
+
+### V9-86a — Install v9.5 / v3 support package & agent skill files (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Package sync | Copied v3 additions from `New Prompts/` without clobbering post-v1 repo edits: `FPM_V9_00_START_HERE.md`, `FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md`, cards `V9-86a`…`V9-95`, and 4 new skill files into `docs/readiness/skills/` (`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md`, `fpm-coding-standards-rust.md`, `fpm-scripts-and-registry-safety.md`) | `FPM_Master_Plan_v9.md` was already identical (`SHA256: 19AA4977…`) |
+| `AGENTS.md` | Merged the v9.5 skill list (all 9 project skills, read on every card) while preserving the V9-49 `.NET 10 LTS` header | Updated |
+| Law check | Reviewed all 4 new skill files against `FPM_V9_00_START_HERE.md` L1–L29 | No contradictions found |
+| Gates | `python tools/repo-audit.py` → **0 errors** (197 warnings, 1018 files); `python tools/ignore-check.py` → **0 problems** (1026 files); `python tools/tests/test_audit_tools.py` → **3 / 3 OK** | All Python gates green |
+| **Not checked** | `dotnet build`, `dotnet test`, `lint-xaml.ps1`, `contrast-check.ps1`, `IconGen`, and Rust gates were not run (docs/skills-only card; working tree holds unrelated uncommitted V9-82 edits in `DownloadsView*`) | No application code touched |

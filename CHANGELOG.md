@@ -5,6 +5,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Agent skill files and v9.5 / v3 plan docs (V9-86a, 2026-12-14)**: installed `fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md`, `fpm-coding-standards-rust.md`, and `fpm-scripts-and-registry-safety.md` under `docs/readiness/skills/`, updated `AGENTS.md` to reference all project skills, and synced the v3 plan/slice/card files (`FPM_V9_00_START_HERE.md`, `FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md`, `V9-86a`…`V9-95`). No application code changed.
+
 ### Changed
 - **A downloading row says how much it has (V9-82, 2026-12-14)**: with a length from the server, an unfinished row now reads "received of total" (`184.0 KB of 2.0 MB`) instead of printing only the file's size, so a download at 9 % can no longer look finished; a finished row still prints just its size, and a server that sent no length still gets "Unavailable (N so far)". Seen live on a rate-limited download in both themes. Two tests, suite **1046 / 1046**, build 0/0.
 

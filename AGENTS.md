@@ -15,9 +15,8 @@ coding agent. Read it first, then only the documents the current card needs.
 4. `docs/readiness/PHASE2_PLAN.md` — the ordered wave/card plan and current position (V8 wave added by card V8-00).
 5. `docs/readiness/PROGRESS_LOG.md` — the only place progress is evidenced.
 
-`docs/readiness/skills/` contains two project skills that must be applied on every card:
-`fpm-wpf-verification.md` (build/test/lint/contrast/runtime evidence) and
-`fpm-safety-contract.md` (any cleanup, debloat, ADB or helper change). They are repo files because
+`docs/readiness/skills/` contains project skills that must be applied on every card: `fpm-wpf-verification.md`, `fpm-safety-contract.md`,
+`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md` (and `-rust.md` when Rust is touched), `fpm-scripts-and-registry-safety.md` (debloat/helper/ADB), plus `fpm-downloads-safety.md`, `fpm-audio-safety.md`, `fpm-documents-safety.md` for those features. They are repo files because
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.
