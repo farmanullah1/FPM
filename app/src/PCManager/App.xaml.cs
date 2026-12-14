@@ -259,7 +259,8 @@ public partial class App : Application
             () => sp.GetRequiredService<FilesPageViewModel>(),
             () => sp.GetRequiredService<DeepUninstallViewModel>(),
             () => sp.GetRequiredService<AppUpdatesViewModel>(),
-            () => sp.GetRequiredService<TroubleshootViewModel>()));
+            () => sp.GetRequiredService<TroubleshootViewModel>(),
+            () => sp.GetRequiredService<DownloadsViewModel>()));
 
         // V8-21c9: One system-wide shortcut (Ctrl+Alt+Shift+H) owned by the shell window.
         collection.AddSingleton<IGlobalHotkeyService>(sp => new GlobalHotkeyService(
@@ -309,6 +310,7 @@ public partial class App : Application
         collection.AddSingleton<FeedbackViewModel>();
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
+        collection.AddSingleton<DownloadsViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
         collection.AddSingleton<RulesViewModel>();
         collection.AddSingleton<SettingsViewModel>();

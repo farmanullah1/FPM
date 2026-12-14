@@ -1075,4 +1075,14 @@
   <data name="Rules_Reset" xml:space="preserve"><value>Reset to shipped values</value></data>
   <data name="Rules_Enabled" xml:space="preserve"><value>Enabled</value></data>
   <data name="Rules_Threshold" xml:space="preserve"><value>Threshold</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Downloads</value></data>
+  <data name="Downloads_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Downloads_RefreshName" xml:space="preserve"><value>Refresh the download queue</value></data>
+  <data name="Downloads_UnavailableTitle" xml:space="preserve"><value>The queue is unavailable</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Nothing is queued. A download added from FPM appears here, with its size, speed and state.</value></data>
+  <data name="Downloads_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Downloads_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Downloads_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Downloads_List" xml:space="preserve"><value>Downloads in the queue</value></data>
+  <data name="Downloads_Status" xml:space="preserve"><value>Download queue status</value></data>
 </root>

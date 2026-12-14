@@ -34,6 +34,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly RestoreViewModel _restore;
     private readonly AgentsViewModel _agents;
     private readonly DebloatViewModel _debloat;
+    private readonly DownloadsViewModel _downloads;
     private readonly NavigationItem _debloatNav;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
@@ -48,6 +49,7 @@ public sealed partial class MainViewModel : ObservableObject
         ProcessViewModel process,
         StartupPageViewModel startup,
         FilesPageViewModel files,
+        DownloadsViewModel downloads,
         DeepUninstallViewModel deepUninstall,
         AppUpdatesViewModel appUpdates,
         TroubleshootViewModel troubleshoot,
@@ -79,6 +81,7 @@ public sealed partial class MainViewModel : ObservableObject
         _restore = restore;
         _agents = agents;
         _debloat = debloat;
+        _downloads = downloads;
         _settingsPage = settingsPage;
         _settings = settings;
 
@@ -100,6 +103,8 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.DeepUninstall, "Deep uninstall", "Uninstall and review leftovers", "DeepUninstall", deepUninstall),
             new(PageKeys.Startup, "Startup", "Apps that start with Windows", "StartupApps", startup),
             new(PageKeys.Files, "Files", "Downloads, large files and duplicates", "Storage", files),
+            // V9-82: the engine's own queue, next to Files so the two are found together.
+            new(PageKeys.Downloads, "Downloads", "Queue and finished files", "Storage", downloads),
             new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
             new(PageKeys.Restore, "Restore", "Defaults, undo and recovery", "Restore", restore),
             new(PageKeys.Agents, "Agents", "Sandbox, agents and footprint", "Agents", agents),
@@ -296,6 +301,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Navigate to Deep uninstall", "Navigation", string.Empty, () => SelectPage(PageKeys.DeepUninstall)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Startup", "Navigation", string.Empty, () => SelectPage(PageKeys.Startup)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Files", "Navigation", string.Empty, () => SelectPage(PageKeys.Files)));
+        _allCommands.Add(new CommandPaletteEntry("Navigate to Downloads", "Navigation", string.Empty, () => SelectPage(PageKeys.Downloads)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to App updates", "Navigation", string.Empty, () => SelectPage(PageKeys.AppUpdates)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Restore", "Navigation", string.Empty, () => SelectPage(PageKeys.Restore)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Agents", "Navigation", string.Empty, () => SelectPage(PageKeys.Agents)));
@@ -318,6 +324,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allCommands.Add(new CommandPaletteEntry("Open Startup window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Startup)));
         _allCommands.Add(new CommandPaletteEntry("Open Troubleshoot window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Troubleshoot)));
         _allCommands.Add(new CommandPaletteEntry("Open Files window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Files)));
+        _allCommands.Add(new CommandPaletteEntry("Open Downloads window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.Downloads)));
         _allCommands.Add(new CommandPaletteEntry("Open Deep uninstall window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.DeepUninstall)));
         _allCommands.Add(new CommandPaletteEntry("Open App updates window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.AppUpdates)));
 

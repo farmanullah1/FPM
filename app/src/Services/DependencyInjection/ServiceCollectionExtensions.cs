@@ -118,6 +118,9 @@ public static class ServiceCollectionExtensions
             sp.GetRequiredService<IAppLogger>(),
             sp.GetRequiredService<PCManager.Services.Downloads.ISidecarConnector>(),
             sp.GetRequiredService<PCManager.Services.Downloads.ISidecarProcessLauncher>()));
+        services.AddSingleton<PCManager.Services.Downloads.IDownloadsQueue>(sp =>
+            new PCManager.Services.Downloads.DownloadsQueueService(
+                sp.GetRequiredService<PCManager.Services.Downloads.DownloadsSidecarSupervisor>()));
 
         // --- Elevated helper (one fixed command per request, UAC on demand) ---
         services.AddSingleton<IElevationService>(sp =>

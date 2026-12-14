@@ -355,6 +355,7 @@ public partial class MainWindow : FpmWindow
             AppUpdatesViewModel => new AppUpdatesView(),
             StartupPageViewModel => new StartupView(),
             FilesPageViewModel => new FilesPage(),
+            DownloadsViewModel => new DownloadsView(),
             DiskAnalysisViewModel => new DiskAnalysisView(),
             ToolboxViewModel => new ToolboxView(),
             DebloatViewModel => new DebloatView(),

@@ -77,6 +77,21 @@ public sealed class DownloadsSidecarSupervisor : IDisposable
     /// <summary>False when the sidecar binary is not beside FPM, e.g. a portable copy without Rust.</summary>
     public bool IsAvailable => File.Exists(ExecutablePath);
 
+    /// <summary>
+    /// The live session, or <c>null</c> while the engine is stopped. Commands are written through
+    /// it; it is replaced on every start and closed on every stop.
+    /// </summary>
+    public ISidecarSession? Session
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _connection;
+            }
+        }
+    }
+
     /// <summary>True while a handshaken connection is held and the process has not exited.</summary>
     public bool IsRunning
     {
