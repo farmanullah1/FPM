@@ -1,0 +1,22 @@
+[package]
+name = "fpm-dl-nmhost"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Browser Native Messaging host for FPM Downloads (stdio <-> fpm-downloads pipe)"
+default-run = "fpm-nmhost"
+
+[[bin]]
+name = "fpm-nmhost"
+path = "src/main.rs"
+
+[dependencies]
+fpm-dl-framing = { path = "../framing" }
+fpm-dl-ipc = { path = "../ipc" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
