@@ -114,3 +114,20 @@ the sidecar; `file:` and `ftp:` are refused. The sidecar's re-checks are impleme
   does); not in V9-E.
 - Whether resume data should be per-download files instead of one `state.json`; decided when the
   engine crate is vendored (V9-81).
+
+## What an `add` without a `name` does (observed 2026-12-14)
+
+The contract lets `name` be omitted. The sidecar then keeps the *folder* as the destination and
+resolves the real file name from the server's `Content-Disposition` while the transfer runs. Two
+consequences, both seen live against the loopback lab server:
+
+- `list` used to report the folder's own last segment as the item's `name` (`FPM` for
+  `…\Downloads\FPM`), so a queued row was named after its folder. `Job::item()` now reports
+  `name: null` while the destination is still the folder (Rust test
+  `a_queued_item_with_only_a_folder_has_no_name`), and the page falls back to the link's file name.
+- With a folder destination the item's `received`/`total` stayed `0`/`null` in `list` even after
+  `state.json` had recorded the finished transfer (`done`, `received = total = 2097152`). A client
+  that refreshes after completion can therefore still render `Queued / 0 B`. **Open:** the live
+  counters and the persisted state disagree; either `Job::observe` does not run for this destination
+  or the app reads a different process. A name-bearing `add` is the workaround, and that path has
+  not been proven yet.

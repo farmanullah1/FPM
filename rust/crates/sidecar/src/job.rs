@@ -80,10 +80,15 @@ impl Job {
             id: self.id.clone(),
             url: self.url.clone(),
             dir: self.dir.to_string_lossy().into_owned(),
-            name: self
-                .dest
-                .file_name()
-                .map(|n| n.to_string_lossy().into_owned()),
+            // While the engine has only a folder (no name and no resolved file yet), the destination
+            // *is* the folder: reporting its last segment would name the download after the folder.
+            name: if self.dest == self.dir {
+                None
+            } else {
+                self.dest
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+            },
             kind: self.kind,
             state: self.state,
             received: self.received,
@@ -291,6 +296,28 @@ mod tests {
             redact("the server sent no length"),
             "the server sent no length"
         );
+    }
+
+    #[test]
+    fn a_queued_item_with_only_a_folder_has_no_name() {
+        // `add` without a name leaves the destination as the folder until the file is resolved;
+        // the folder's own segment must not become the download's name.
+        let job = Job {
+            id: "a".to_owned(),
+            url: "https://example.com/a.iso".to_owned(),
+            dir: PathBuf::from(r"C:\Users\me\Downloads\FPM"),
+            dest: PathBuf::from(r"C:\Users\me\Downloads\FPM"),
+            kind: DownloadKind::Http,
+            state: DownloadState::Queued,
+            received: 0,
+            total: None,
+            run: None,
+            last_progress: None,
+            paused: false,
+            finished: false,
+        };
+
+        assert_eq!(job.item().name, None);
     }
 
     #[test]

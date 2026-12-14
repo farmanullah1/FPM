@@ -126,21 +126,23 @@
                                     <TextBlock Grid.Column="1" Text="{Binding StateText}"
                                                Style="{StaticResource CaptionText}" FontWeight="SemiBold" />
 
-                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Folder}"
+                                    <TextBlock Grid.Row="1" Text="{Binding Folder}"
                                                Style="{StaticResource CaptionText}"
                                                TextTrimming="CharacterEllipsis"
                                                Margin="{StaticResource Thickness.1}" />
 
-                                    <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Maximum="100"
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SizeText}"
+                                               Style="{StaticResource CaptionText}"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                               Margin="{StaticResource Thickness.1}" />
+
+                                    <ProgressBar Grid.Row="2" Maximum="100"
                                                  Value="{Binding Percent, Mode=OneWay}"
                                                  Visibility="{Binding HasTotal, Converter={StaticResource BoolToVisibility}}"
                                                  Margin="{StaticResource Thickness.1}" />
 
                                     <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal"
                                                 HorizontalAlignment="Right">
-                                        <TextBlock Text="{Binding SizeText}" Style="{StaticResource CaptionText}"
-                                                   VerticalAlignment="Center"
-                                                   Margin="{StaticResource Thickness.1}" />
                                         <!-- Inside a DataTemplate a DynamicResource is not resolved, so the
                                              labels come from the localization indexer, as the other row
                                              templates in FPM do. -->
