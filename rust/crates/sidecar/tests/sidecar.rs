@@ -238,6 +238,125 @@ async fn a_download_goes_from_add_to_a_marked_file() {
     );
 }
 
+/// Waits for the next message of one kind, skipping the progress and state chatter about other
+/// downloads.
+async fn until<F>(client: &mut NamedPipeClient, mut pick: F) -> ServerMessage
+where
+    F: FnMut(&ServerMessage) -> bool,
+{
+    tokio::time::timeout(WAIT, async {
+        loop {
+            let message = next(client).await;
+            if pick(&message) {
+                return message;
+            }
+        }
+    })
+    .await
+    .expect("the expected message arrives")
+}
+
+/// The queue's one item: its id and its name.
+async fn single_item(client: &mut NamedPipeClient) -> (String, Option<String>) {
+    send(client, &ClientMessage::List).await;
+    match until(client, |m| matches!(m, ServerMessage::Items { .. })).await {
+        ServerMessage::Items { items } => {
+            assert_eq!(items.len(), 1, "one download, never two: {items:?}");
+            (items[0].id.clone(), items[0].name.clone())
+        }
+        other => panic!("expected items, got {other:?}"),
+    }
+}
+
+/// A download added without a name keeps its resume state under the *folder* key, because that is
+/// its destination until the engine resolves a file name. Resuming used to look the state up by the
+/// resolved file name, miss it, and start a second transfer beside the partial file, so the user saw
+/// `r (1).bin` and two rows for one download.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_paused_download_resumes_into_the_file_it_started() {
+    let server = LabServer::start(Config {
+        // 64 KiB/s, so 2 MiB lasts long enough to be paused in the middle.
+        faults: Faults::parse("rate=64K").expect("a rate fault"),
+        ..Config::default()
+    })
+    .await
+    .expect("the lab server starts");
+
+    let workspace = tempfile::tempdir().expect("a temporary folder");
+    let target = workspace.path().join("target");
+    std::fs::create_dir_all(&target).expect("the download folder");
+
+    let sidecar = Sidecar::start(&workspace.path().join("engine"));
+    let discovery = sidecar.discovery().await;
+    let mut client = connect(&discovery).await;
+    handshake(&mut client, &discovery).await;
+
+    send(
+        &mut client,
+        &ClientMessage::Add {
+            url: server.url("/gen/2M/r.bin"),
+            dir: downloads_dir(&target),
+            name: None,
+            checksum: None,
+            kind: DownloadKind::Http,
+            connections: None,
+        },
+    )
+    .await;
+
+    let id = match until(&mut client, |m| matches!(m, ServerMessage::Added { .. })).await {
+        ServerMessage::Added { id } => id,
+        other => panic!("expected added, got {other:?}"),
+    };
+
+    // Only stop it once it is really transferring.
+    until(
+        &mut client,
+        |m| matches!(m, ServerMessage::Progress { received, .. } if *received > 0),
+    )
+    .await;
+
+    send(&mut client, &ClientMessage::Pause { id: id.clone() }).await;
+    until(&mut client, |m| {
+        matches!(
+            m,
+            ServerMessage::State {
+                state: DownloadState::Paused,
+                ..
+            }
+        )
+    })
+    .await;
+
+    let (paused_id, paused_name) = single_item(&mut client).await;
+    assert_eq!(paused_id, id);
+    assert_eq!(
+        paused_name.as_deref(),
+        Some("r.bin"),
+        "the row keeps the link's own name"
+    );
+
+    send(&mut client, &ClientMessage::Resume { id: id.clone() }).await;
+    until(&mut client, |m| matches!(m, ServerMessage::State { .. })).await;
+
+    // Let the engine open its next segment, then read the queue again.
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    let (resumed_id, resumed_name) = single_item(&mut client).await;
+    assert_eq!(resumed_id, id, "resume continues the same job");
+    assert_eq!(
+        resumed_name.as_deref(),
+        Some("r.bin"),
+        "and writes the file it started, not a numbered copy"
+    );
+    assert!(
+        !target.join("r (1).bin").exists(),
+        "nothing is written beside the file it is continuing"
+    );
+
+    send(&mut client, &ClientMessage::Shutdown).await;
+    assert!(matches!(next(&mut client).await, ServerMessage::Bye));
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_wrong_token_is_refused_and_the_engine_stays_up() {
     let workspace = tempfile::tempdir().expect("a temporary folder");

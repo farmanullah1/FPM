@@ -21,6 +21,10 @@ pub struct Job {
     /// The file it is being written to. The engine numbers a taken name, so this is where the
     /// finished file goes.
     pub dest: PathBuf,
+    /// The engine's resume state for this job. It is keyed by the destination the job started
+    /// with, which is the folder while a download has no name yet, so it cannot be recomputed
+    /// from `dest` later: `resume` must reuse this exact path or the engine starts again.
+    pub resume_state: PathBuf,
     pub kind: DownloadKind,
     pub state: DownloadState,
     pub received: u64,
@@ -54,6 +58,7 @@ impl Job {
         url: String,
         dir: PathBuf,
         dest: PathBuf,
+        resume_state: PathBuf,
         kind: DownloadKind,
         run: Download,
     ) -> Self {
@@ -62,6 +67,7 @@ impl Job {
             url,
             dir,
             dest,
+            resume_state,
             kind,
             state: DownloadState::Queued,
             received: 0,
@@ -307,6 +313,7 @@ mod tests {
             url: "https://example.com/a.iso".to_owned(),
             dir: PathBuf::from(r"C:\Users\me\Downloads\FPM"),
             dest: PathBuf::from(r"C:\Users\me\Downloads\FPM"),
+            resume_state: PathBuf::from(r"C:\resume\FPM"),
             kind: DownloadKind::Http,
             state: DownloadState::Queued,
             received: 0,
@@ -327,6 +334,7 @@ mod tests {
             url: "https://example.com/a.iso".to_owned(),
             dir: PathBuf::from(r"C:\Downloads"),
             dest: PathBuf::from(r"C:\Downloads\a.iso"),
+            resume_state: PathBuf::from(r"C:\resume\a.iso"),
             kind: DownloadKind::Http,
             state: DownloadState::Running,
             received: 5,

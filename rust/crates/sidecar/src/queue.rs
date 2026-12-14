@@ -83,6 +83,8 @@ impl Queue {
             .map(|item| {
                 let dir = PathBuf::from(&item.dir);
                 let dest = dir.join(item.name.clone().unwrap_or_default());
+                // Restored jobs report the resolved file name, so their resume key is the file's.
+                let resume_state = state::state_path_in(Some(resume_dir), &dest);
                 let state = match item.state {
                     DownloadState::Done | DownloadState::Failed | DownloadState::Cancelled => {
                         item.state
@@ -95,6 +97,7 @@ impl Queue {
                     url: item.url.clone(),
                     dir,
                     dest,
+                    resume_state,
                     kind: item.kind,
                     state,
                     received: item.received,
@@ -184,8 +187,11 @@ impl Queue {
         }
 
         let options = self.options(&limits, checksum, connections);
+        // Kept on the job: while the destination is still the folder (no name yet) the key cannot be
+        // recomputed from `dest` after the engine has resolved a file name.
+        let resume_state = state::state_path_in(Some(&self.resume_dir), &dest);
         let download = Download::start_or_resume_own(
-            state::state_path_in(Some(&self.resume_dir), &dest),
+            resume_state.clone(),
             Request {
                 url: parsed,
                 headers: HeaderMap::new(),
@@ -198,7 +204,15 @@ impl Queue {
         let id = new_id();
         jobs.insert(
             0,
-            Job::new(id.clone(), url.to_owned(), directory, dest, kind, download),
+            Job::new(
+                id.clone(),
+                url.to_owned(),
+                directory,
+                dest,
+                resume_state,
+                kind,
+                download,
+            ),
         );
         drop(jobs);
         self.save();
@@ -248,30 +262,30 @@ impl Queue {
             ));
         }
 
-        let parsed = Url::parse(&job.url)
-            .map_err(|_| Refusal::new(ErrorCode::BadUrl, "the saved link is no longer a URL"))?;
         let options = self.options(&limits, None, None);
-        let state_file = state::state_path_in(Some(&self.resume_dir), &job.dest);
+        // The job's own key first: a download that started with a folder destination keeps its
+        // resume state under the folder, and looking it up by the resolved file name afterwards
+        // would miss it and start a second transfer beside the partial file.
+        if !job.resume_state.is_file() {
+            job.resume_state = state::state_path_in(Some(&self.resume_dir), &job.dest);
+        }
 
-        let download = if state_file.is_file() {
+        let state_file = job.resume_state.clone();
+
+        if !state_file.is_file() {
+            return Err(Refusal::new(
+                ErrorCode::Internal,
+                "the resume state was not kept, so this download cannot continue where it stopped",
+            ));
+        }
+
+        let download =
             Download::resume(state_file, HeaderMap::new(), options).map_err(|error| {
                 Refusal::new(
                     ErrorCode::Internal,
                     format!("the resume state could not be read: {error}"),
                 )
-            })?
-        } else {
-            Download::start_or_resume_own(
-                state_file,
-                Request {
-                    url: parsed,
-                    headers: HeaderMap::new(),
-                    dest: Destination::Free(job.dest.clone()),
-                },
-                options,
-                None,
-            )
-        };
+            })?;
 
         job.run = Some(download);
         job.paused = false;
