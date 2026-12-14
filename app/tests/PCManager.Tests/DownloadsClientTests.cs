@@ -70,6 +70,35 @@ public sealed class DownloadsClientTests
     }
 
     [Fact]
+    public async Task ARunningItemShowsWhatItHasAndWhatItNeeds()
+    {
+        const string text =
+            """
+            {"type":"items","items":[{"id":"c3","url":"https://example.test/a.bin","dir":"C:\\dl","name":"a.bin","kind":"http","state":"running","received":1048576,"total":2097152}]}
+            """;
+
+        DownloadItem item = Assert.Single(
+            (await new DownloadsClient(new ScriptedSession(text)).ListAsync()).Items);
+
+        Assert.Equal("1.0 MB of 2.0 MB", item.SizeText);
+        Assert.Equal(0.5, item.Fraction);
+    }
+
+    [Fact]
+    public async Task AFinishedItemShowsOnlyItsSize()
+    {
+        const string text =
+            """
+            {"type":"items","items":[{"id":"c4","url":"https://example.test/a.bin","dir":"C:\\dl","name":"a.bin","kind":"http","state":"done","received":2097152,"total":2097152}]}
+            """;
+
+        DownloadItem item = Assert.Single(
+            (await new DownloadsClient(new ScriptedSession(text)).ListAsync()).Items);
+
+        Assert.Equal("2.0 MB", item.SizeText);
+    }
+
+    [Fact]
     public async Task AnErrorAnswerIsTheSenteceShown()
     {
         var session = new ScriptedSession(

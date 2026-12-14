@@ -93,10 +93,18 @@ public sealed record DownloadItem(
     /// </summary>
     public double? Fraction => Total is > 0 ? (double)Received / Total.Value : null;
 
-    /// <summary>The size as the page prints it, or "Unavailable" with its reason.</summary>
-    public string SizeText => Total is { } total
-        ? FormatBytes(total)
-        : $"Unavailable ({FormatBytes(Received)} so far)";
+    /// <summary>
+    /// The size as the page prints it. While a download is unfinished and the server sent a length
+    /// it reads "received of total", so a row at 17 % cannot look like a finished 2.0 MB file; a
+    /// finished one prints the file's size, and a server that sent no length says "Unavailable" with
+    /// the bytes received so far.
+    /// </summary>
+    public string SizeText => Total switch
+    {
+        { } total when State is DownloadState.Done || Received >= total => FormatBytes(total),
+        { } total => $"{FormatBytes(Received)} of {FormatBytes(total)}",
+        null => $"Unavailable ({FormatBytes(Received)} so far)",
+    };
 
     /// <summary>Formats a byte count the way the rest of FPM does: one decimal, IEC units.</summary>
     public static string FormatBytes(long bytes)

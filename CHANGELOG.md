@@ -5,6 +5,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Changed
+- **A downloading row says how much it has (V9-82, 2026-12-14)**: with a length from the server, an unfinished row now reads "received of total" (`184.0 KB of 2.0 MB`) instead of printing only the file's size, so a download at 9 % can no longer look finished; a finished row still prints just its size, and a server that sent no length still gets "Unavailable (N so far)". Seen live on a rate-limited download in both themes. Two tests, suite **1046 / 1046**, build 0/0.
+
 ### Fixed
 - **Resuming a download continues it instead of starting a second one (V9-82, 2026-12-14)**: pausing `slow.bin` and pressing Resume produced a second job, `slow (1).bin`, written beside the partial file, because a job added without a name starts with its **folder** as the engine destination and files its resume state under that key — `resume` then looked the state up by the resolved file name, found nothing and began again. `Job` now keeps the exact resume-state path it was given at add time, `resume` uses it, and a resume with no state is refused with a sentence instead of silently restarting. New test `a_paused_download_resumes_into_the_file_it_started` (2 MiB at `rate=64K`, pause, resume, then one item, the same id, the same name, no `r (1).bin`), Rust suite **4 / 4** + **11 / 11** unit, `fmt --check` and `clippy -D warnings` clean. Proven again through the page at `rate=8K`: `running 237,568` → `paused 352,256` → `running 622,080`, one row named `slow.bin`, Light and Dark. One observation is left unexplained rather than "fixed": a single run's first add reported a numbered name with a clean folder. A per-job resume key looked like the answer but changed nothing measurable (a second-link test passes with either key), so it was reverted.
 
