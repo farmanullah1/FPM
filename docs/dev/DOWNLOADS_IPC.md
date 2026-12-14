@@ -125,9 +125,10 @@ consequences, both seen live against the loopback lab server:
   `…\Downloads\FPM`), so a queued row was named after its folder. `Job::item()` now reports
   `name: null` while the destination is still the folder (Rust test
   `a_queued_item_with_only_a_folder_has_no_name`), and the page falls back to the link's file name.
-- With a folder destination the item's `received`/`total` stayed `0`/`null` in `list` even after
-  `state.json` had recorded the finished transfer (`done`, `received = total = 2097152`). A client
-  that refreshes after completion can therefore still render `Queued / 0 B`. **Open:** the live
-  counters and the persisted state disagree; either `Job::observe` does not run for this destination
-  or the app reads a different process. A name-bearing `add` is the workaround, and that path has
-  not been proven yet.
+- A folder destination that cannot reach its server stays `running` with `received = 0` and no
+  failure message: the engine keeps retrying. `list` then reports an unfinished row for a link that
+  will never finish. **Open:** an unreachable server should become a `failed` with a code after the
+  engine's own timeout, which is not configured yet.
+- With the server reachable the same add completes normally: the engine's `state.json` recorded
+  `"state": "done", "received": 2097152, "total": 2097152` and the page showed `Done / 2.0 MB`
+  after a refresh, so the live `list` counters and the persisted state do agree.
