@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <!-- Version verified with "dotnet list package" outdated reporting on 2026-12-11 (card V9-49). -->
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" />
   </ItemGroup>
 
 </Project>
