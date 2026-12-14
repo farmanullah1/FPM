@@ -26,10 +26,15 @@ public partial class SubPageHeader : UserControl
     public static readonly DependencyProperty TitleProperty = Register(nameof(Title), string.Empty, OnTitleChanged);
     public static readonly DependencyProperty SubtitleProperty = Register(nameof(Subtitle), string.Empty, OnSubtitleChanged);
     public static readonly DependencyProperty PrimaryTextProperty = Register(nameof(PrimaryText), string.Empty, OnPrimaryChanged);
-    public static readonly DependencyProperty PrimaryCommandProperty = Register(nameof(PrimaryCommand), null, OnPrimaryChanged);
+    // The two commands are registered with their real type: Register derives the property type from the
+    // default value, so a null default would have made them string properties and refused every command
+    // (V9-82: that kept the primary and secondary header buttons hidden on every page).
+    public static readonly DependencyProperty PrimaryCommandProperty = DependencyProperty.Register(
+        nameof(PrimaryCommand), typeof(ICommand), typeof(SubPageHeader), new PropertyMetadata(null, OnPrimaryChanged));
     public static readonly DependencyProperty PrimaryAutomationNameProperty = Register(nameof(PrimaryAutomationName), string.Empty, OnPrimaryChanged);
     public static readonly DependencyProperty SecondaryTextProperty = Register(nameof(SecondaryText), string.Empty, OnSecondaryChanged);
-    public static readonly DependencyProperty SecondaryCommandProperty = Register(nameof(SecondaryCommand), null, OnSecondaryChanged);
+    public static readonly DependencyProperty SecondaryCommandProperty = DependencyProperty.Register(
+        nameof(SecondaryCommand), typeof(ICommand), typeof(SubPageHeader), new PropertyMetadata(null, OnSecondaryChanged));
     public static readonly DependencyProperty PopOutKeyProperty = Register(nameof(PopOutKey), string.Empty, OnPopOutKeyChanged);
     public static readonly DependencyProperty BadgeTextProperty = Register(nameof(BadgeText), string.Empty, OnBadgeChanged);
 

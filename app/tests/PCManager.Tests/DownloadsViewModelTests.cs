@@ -177,9 +177,75 @@ public sealed class DownloadsViewModelTests
         Assert.Equal(1, queue.ListCalls);
     }
 
+    [Fact]
+    public async Task AddingALinkSendsItWithTheFolderAndThenRereads()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"fpm-add-{Guid.NewGuid():N}", "FPM");
+        var queue = new FakeQueue { Items = [Running] };
+        var page = new DownloadsViewModel(queue)
+        {
+            AddUrl = " https://example.test/a.zip ",
+            AddFolder = folder,
+            IsAddOpen = true,
+        };
+
+        await page.AddAsync();
+
+        Assert.Equal(["add:https://example.test/a.zip"], queue.Calls);
+        Assert.Equal(1, queue.ListCalls);
+        Assert.Equal("Queued.", page.AddStatus);
+        Assert.Equal(string.Empty, page.AddUrl);
+        Assert.False(page.IsAddOpen);
+        Assert.True(Directory.Exists(folder), "the default save folder is created before the add");
+
+        Directory.Delete(Path.GetDirectoryName(folder)!, recursive: true);
+    }
+
+    [Fact]
+    public async Task ARefusedAddShowsTheSentenceAndLeavesTheQueueAlone()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"fpm-add-{Guid.NewGuid():N}");
+        var queue = new FakeQueue { AddError = "That link is already queued.", Items = [Running] };
+        var page = new DownloadsViewModel(queue)
+        {
+            AddUrl = "https://example.test/a.zip",
+            AddFolder = folder,
+        };
+
+        await page.AddAsync();
+
+        Assert.Equal("That link is already queued.", page.AddStatus);
+        Assert.Equal(0, queue.ListCalls);
+        Assert.Equal("https://example.test/a.zip", page.AddUrl);
+
+        Directory.Delete(folder, recursive: true);
+    }
+
+    [Fact]
+    public async Task AFolderThatCannotBeCreatedIsItsOwnSentence()
+    {
+        var queue = new FakeQueue();
+        var page = new DownloadsViewModel(queue)
+        {
+            AddUrl = "https://example.test/a.zip",
+            // A file cannot be a directory, so creating the folder fails the way a protected path does.
+            AddFolder = Path.Combine(Path.GetTempPath(), $"fpm-add-file-{Guid.NewGuid():N}"),
+        };
+        File.WriteAllText(page.AddFolder, "not a folder");
+
+        await page.AddAsync();
+
+        Assert.StartsWith("That folder cannot be used", page.AddStatus, StringComparison.Ordinal);
+        Assert.Empty(queue.Calls);
+
+        File.Delete(page.AddFolder);
+    }
+
     private sealed class FakeQueue : IDownloadsQueue
     {
         public SidecarOutcome? Outcome { get; init; }
+
+        public string? AddError { get; init; }
 
         public IReadOnlyList<DownloadItem> Items { get; init; } = [];
 
@@ -213,8 +279,10 @@ public sealed class DownloadsViewModelTests
             int? connections = null,
             CancellationToken cancellationToken = default)
         {
-            Calls.Add($"add:{url}");
-            return Task.FromResult(new DownloadAddResult("d1", null));
+            Calls.Add($"add:{url.Trim()}");
+            return Task.FromResult(AddError is null
+                ? new DownloadAddResult("d1", null)
+                : DownloadAddResult.Failed(AddError));
         }
 
         public Task<DownloadStateResult> PauseAsync(string id, CancellationToken cancellationToken = default) =>

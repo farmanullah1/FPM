@@ -1085,4 +1085,15 @@
   <data name="Downloads_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Downloads_List" xml:space="preserve"><value>Downloads in the queue</value></data>
   <data name="Downloads_Status" xml:space="preserve"><value>Download queue status</value></data>
+  <data name="Downloads_Add" xml:space="preserve"><value>Add download</value></data>
+  <data name="Downloads_AddName" xml:space="preserve"><value>Show the add download panel</value></data>
+  <data name="Downloads_Url" xml:space="preserve"><value>Link</value></data>
+  <data name="Downloads_UrlName" xml:space="preserve"><value>Download link, starting with http, https or magnet</value></data>
+  <data name="Downloads_Folder" xml:space="preserve"><value>Save to</value></data>
+  <data name="Downloads_FolderName" xml:space="preserve"><value>Folder to save the download into</value></data>
+  <data name="Downloads_ChooseFolder" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="Downloads_ChooseFolderName" xml:space="preserve"><value>Choose the folder to save into</value></data>
+  <data name="Downloads_AddGo" xml:space="preserve"><value>Add</value></data>
+  <data name="Downloads_AddGoName" xml:space="preserve"><value>Add this link to the queue</value></data>
+  <data name="Downloads_AddStatus" xml:space="preserve"><value>Add download result</value></data>
 </root>
