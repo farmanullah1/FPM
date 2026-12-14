@@ -25,6 +25,10 @@ impl Sidecar {
     fn start(dir: &Path) -> Self {
         let child = Command::new(env!("CARGO_BIN_EXE_fpm-downloads"))
             .env("FPM_DOWNLOADS_DIR", dir)
+            // The pipe name is derived from the profile path, so two tests running at once would
+            // fight over one name and the loser would exit 0 without a discovery file. A unique
+            // profile per test gives each its own pipe.
+            .env("USERPROFILE", dir)
             // The contract's 60 s would make a test wait a minute for the exit it is checking.
             .env("FPM_DOWNLOADS_IDLE_SECONDS", "3")
             .stdin(Stdio::null())
@@ -247,7 +251,7 @@ async fn a_wrong_token_is_refused_and_the_engine_stays_up() {
         &mut client,
         &ClientMessage::Init {
             protocol: discovery.protocol,
-            token: "not-the-token".to_owned(),
+            token: "nope".to_owned(),
         },
     )
     .await;

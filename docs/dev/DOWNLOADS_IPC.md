@@ -3,8 +3,10 @@
 The contract between `FPM.exe` (C#) and the Rust download engine (`fpm-downloads.exe`). Written
 before any code exists so both sides can be built against it. The messages and the `ipc.json`
 discovery file are implemented in `rust/crates/ipc` (`fpm-dl-ipc`, `tests/protocol.rs`), the pipe and
-the three-line handshake in `rust/crates/pipe` (`fpm-dl-pipe`, `tests/pipe.rs`); `fpm-dl.exe` and the
-C# supervisor are not written yet.
+the three-line handshake in `rust/crates/pipe` (`fpm-dl-pipe`, `tests/pipe.rs`). `fpm-downloads.exe`
+(`rust/crates/sidecar`) serves the contract, and the C# supervisor
+(`app/src/Services/Downloads/DownloadsSidecarSupervisor.cs`) starts, handshakes and restarts it; no
+UI surface calls the supervisor yet (card V9-82).
 
 ## Transport
 

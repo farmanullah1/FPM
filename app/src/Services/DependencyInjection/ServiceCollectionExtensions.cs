@@ -107,6 +107,18 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ICleanupHistoryService, CleanupHistoryService>();
         services.AddSingleton<ICleanupReportExporter, CleanupReportExporter>();
 
+        // --- Downloads sidecar (V9-81): start, handshake and restart the Rust engine on demand ---
+        services.AddSingleton<PCManager.Services.Downloads.NamedPipeSidecarConnector>();
+        services.AddSingleton<PCManager.Services.Downloads.ISidecarConnector>(sp =>
+            sp.GetRequiredService<PCManager.Services.Downloads.NamedPipeSidecarConnector>());
+        services.AddSingleton<PCManager.Services.Downloads.WindowsSidecarLauncher>();
+        services.AddSingleton<PCManager.Services.Downloads.ISidecarProcessLauncher>(sp =>
+            sp.GetRequiredService<PCManager.Services.Downloads.WindowsSidecarLauncher>());
+        services.AddSingleton(sp => new PCManager.Services.Downloads.DownloadsSidecarSupervisor(
+            sp.GetRequiredService<IAppLogger>(),
+            sp.GetRequiredService<PCManager.Services.Downloads.ISidecarConnector>(),
+            sp.GetRequiredService<PCManager.Services.Downloads.ISidecarProcessLauncher>()));
+
         // --- Elevated helper (one fixed command per request, UAC on demand) ---
         services.AddSingleton<IElevationService>(sp =>
             new ElevationService(sp.GetRequiredService<IAppLogger>()));
