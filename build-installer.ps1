@@ -110,6 +110,7 @@ if (-not $SkipTests) {
 }
 
 $rustManifest = Join-Path $root 'rust\Cargo.toml'
+$rustBuilt = $false
 if (Test-Path $rustManifest) {
     Write-Host '== 3b/6 Rust'
     $cargo = Get-Command cargo -ErrorAction SilentlyContinue
@@ -125,6 +126,7 @@ if (Test-Path $rustManifest) {
         if ($LASTEXITCODE -ne 0) { throw "cargo test failed ($LASTEXITCODE)." }
         & cargo build --locked --workspace --release
         if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)." }
+        $rustBuilt = $true
     } finally { Pop-Location }
 }
 
@@ -136,6 +138,15 @@ foreach ($p in @($appProj, $helperProj.FullName)) {
 }
 foreach ($exe in 'FPM.exe', 'FPM.Helper.exe') {
     if (-not (Test-Path (Join-Path $publishDir $exe))) { throw "$exe missing from $publishDir." }
+}
+
+# The download sidecar is a Rust binary, so publish cannot see it: copy it beside FPM.exe, which is
+# the only place the supervisor looks for it (DownloadsSidecarSupervisor.ExecutableName).
+if ($rustBuilt) {
+    $sidecar = Join-Path $root 'rust\target\release\fpm-downloads.exe'
+    if (-not (Test-Path $sidecar)) { throw "fpm-downloads.exe missing from $sidecar after a successful Rust build." }
+    Copy-Item $sidecar (Join-Path $publishDir 'fpm-downloads.exe') -Force
+    Write-Host "Download engine: $([math]::Round((Get-Item $sidecar).Length / 1MB, 1)) MB"
 }
 Get-ChildItem $publishDir -Recurse -Filter '*.pdb' | Remove-Item -Force
 $payloadBytes = (Get-ChildItem $publishDir -Recurse -File | Measure-Object Length -Sum).Sum

@@ -142,6 +142,10 @@ crate metadata states, not a verified licence scan.
 | `unicode-ident` | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | `zmij` | 1.0.23 | MIT |
 
+The installer ships the sidecar next to `FPM.exe` as **`fpm-downloads.exe`**, built by
+`build-installer.ps1` from this workspace (`rust/crates/sidecar`); it is FPM's own binary, not a
+separate third-party product, and it is covered by the same GPL-3.0-or-later licence as FPM.
+
 Vendored upstream code is not a package dependency and is recorded separately in `rust/UPSTREAM.md`,
 which gains a row per crate with its exact upstream commit when the engine is vendored.
 
