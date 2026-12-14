@@ -5,6 +5,9 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+### Added
+- **Cross-language IPC golden contract tests and Rust build notes (V9-88, 2026-12-14)**: added `contracts/v1/` with 20 golden JSON files covering all 8 client commands, 11 server messages, and `ipc.json` discovery. Added strict contract tests in both Rust (`rust/crates/ipc/tests/contract_golden.rs` using `#[serde(deny_unknown_fields)]`) and C# (`app/tests/PCManager.Tests/DownloadsContractGoldenTests.cs` using `JsonUnmappedMemberHandling.Disallow`) that fail on any renamed, added, or missing field. Added `docs/dev/BUILD_RUST.md` from verified `Cargo.toml` and `x86_64-pc-windows-msvc` toolchain checks. Build **0 / 0**, .NET tests **1052 / 1052**, Rust workspace `fmt`/`clippy`/`test` green.
+
 ### Changed
 - **Engineering baseline & Central Package Management (V9-87, 2026-12-14)**: enabled `Nullable`, `ImplicitUsings`, `TreatWarningsAsErrors`, `AnalysisLevel=latest`, `Deterministic`, and `ContinuousIntegrationBuild` (when `CI=true`) in `app/Directory.Build.props`, and moved all 10 NuGet package versions into `app/Directory.Packages.props` (`ManagePackageVersionsCentrally=true`). Build **0 / 0**, tests **1048 / 1048** (with `NO_PROXY=127.0.0.1,localhost`). Threading/blocking-call analyzers deferred because NuGet is unreachable in this environment to verify licence and version.
 
