@@ -2915,3 +2915,13 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | E2E verification | `tools/test-nmhost-e2e.ps1` driving `mdm-labserver` + `fpm-downloads` + `fpm-nmhost` | `ping` ok, `add` queued `ce52cdf0312e2e7e`, `hello.bin` (**4096 bytes**) downloaded via loopback |
 | Repo & .NET gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 / 0**; `dotnet test` → **1052 / 1052**; `lint-xaml.ps1` → **0**; `contrast-check.ps1` → **PASS**; `IconGen --check` → **113 / 213**; `repo-audit.py` → **0 errors** (198 warnings, 1046 files); `ignore-check.py` → **0 problems** (1036 files) | All checked gates green |
 | **Not checked** | Live browser capture in Chrome, Edge, Brave, Opera, Vivaldi, and Firefox (Unavailable — not tested in browser UI; requires owner-run matrix on PC); `cargo deny` / `cargo audit` (absent on PC); installer build not run | — |
+
+### V9-90 — Feature audit matrix (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Accessibility smoke | `tools/a11y-smoke.ps1 -ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe -OutDir artifacts/v9-90-a11y` | `Home` (168 elements, 45 focusable, 0 unnamed, `keyboard-inside=True`), `Settings` (279 / 88 / 0, `keyboard-inside=True`), `Deep cleanup` (252 / 71 / 0, `keyboard-inside=True`) |
+| UIA matrix probe | `tools/audit-features-uia.ps1` (`artifacts/v9-90-uia-audit.csv`): 16 default-visible nav rail pages × `Light`/`Dark` × `360/460/640/1280` | All 16 pages navigated (`True`) and stayed responsive across 4/4 widths in both themes. **0 unnamed focusables:** `Home`, `Downloads`, `Feedback`, `Settings` (`a11y-smoke` + Dark UIA). **>0 unnamed focusables (FAIL):** `Protection` (8), `Agents` (7), `Deep uninstall` (3), `Restore` (3), `Process` (2), `Troubleshoot` (2), `Startup` (2), `Files` (2), `App updates` (2), `Storage` (1), `Apps` (1), `Toolbox` (1) |
+| Audit matrix & fix cards | Created `docs/readiness/FEATURE_AUDIT.md` with all §49 columns and created `docs/freebuff/v9/cards/V9-96.md` (12 pages' unnamed focusables) and `V9-97.md` (untested surfaces/workflows/motion/perf) | Every FAIL has a numbered fix card; no cell marked PASS without evidence |
+| Repo gates | `python tools/repo-audit.py` → **0 errors** (199 warnings, 1063 files); `python tools/ignore-check.py` → **0 problems** (1040 files) | Green (no C# or XAML edited in V9-90) |
+| **Not checked** | Live execution of individual `Toolbox` (25) tools, `Debloat` opt-in page, `Health check` window, `FloatingToolbarWindow`, `Command Palette` actions, `Onboarding`/`HelpSheet`/`About`, per-feature `reduced motion`, and per-feature `perf trace` (all recorded as `Not checked` in `FEATURE_AUDIT.md` and assigned to `V9-97`) | — |
