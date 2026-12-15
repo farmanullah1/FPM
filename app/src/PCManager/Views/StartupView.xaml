@@ -63,8 +63,10 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
-            <ItemsControl ItemsSource="{Binding VisibleApps}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Startup_Content}">
+            <ItemsControl ItemsSource="{Binding VisibleApps}"
+                          AutomationProperties.Name="{loc:Name A11y_Startup_Apps}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"

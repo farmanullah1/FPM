@@ -40,7 +40,8 @@
         </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.MarginCompact}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.MarginCompact}"
+                  AutomationProperties.Name="{loc:Name A11y_Apps_Content}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
             <StackPanel>
                 <Grid Margin="{StaticResource Card.MarginExpanded}">
@@ -61,7 +62,8 @@
                         </StackPanel>
                     </Grid>
                     <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
-                            VerticalAlignment="Center" Command="{Binding RefreshCommand}">
+                            VerticalAlignment="Center" Command="{Binding RefreshCommand}"
+                            AutomationProperties.Name="{loc:Name Ui_56e3badc4e}">
                         <StackPanel Orientation="Horizontal">
                             <controls:Icon3D Key="Restore" Size="14" Margin="{StaticResource Thickness.1}" />
                             <TextBlock Text="{Binding Path=[Ui_56e3badc4e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />

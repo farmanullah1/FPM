@@ -148,6 +148,7 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
                       Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Process_Content}"
                       Visibility="{Binding IsMemoryTab, Converter={StaticResource InverseBoolToVisibility}}">
             <StackPanel>
                 <StackPanel Visibility="{Binding IsAppsTab, Converter={StaticResource BoolToVisibility}}">
@@ -177,6 +178,7 @@
                             <TextBlock Text="{Binding Path=[Ui_0d37ddee7f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="SemiBold"
                                        Margin="{StaticResource Thickness.1}" />
                             <ItemsControl ItemsSource="{Binding EndTheseApps}"
+                                          AutomationProperties.Name="{loc:Name A11y_Process_EndTheseApps}"
                                           ItemTemplate="{StaticResource ProcessRowTemplate}">
                                 <ItemsControl.ItemContainerStyle>
                                     <Style TargetType="ContentPresenter">
@@ -193,6 +195,7 @@
                             <TextBlock Text="{Binding Path=[Ui_6f3347fb1c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="12.5" FontWeight="SemiBold"
                                        Margin="{StaticResource Thickness.1}" />
                             <ItemsControl ItemsSource="{Binding AllApps}"
+                                          AutomationProperties.Name="{loc:Name A11y_Process_AllApps}"
                                           ItemTemplate="{StaticResource ProcessRowTemplate}">
                                 <ItemsControl.ItemContainerStyle>
                                     <Style TargetType="ContentPresenter">
@@ -217,6 +220,7 @@
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.2}"
                             Margin="{StaticResource Thickness.1}">
                         <ItemsControl ItemsSource="{Binding BackgroundApps}"
+                                      AutomationProperties.Name="{loc:Name A11y_Process_BackgroundApps}"
                                       ItemTemplate="{StaticResource ProcessRowTemplate}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">

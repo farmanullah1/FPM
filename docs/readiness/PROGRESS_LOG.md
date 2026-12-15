@@ -2937,3 +2937,13 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Soak tool | `tools/soak.ps1` navigates pages and logs WorkingSet/Private/Handles to `artifacts/v9-91-soak.csv` | Short run `-DurationMinutes 1 -SampleIntervalSeconds 5` → **Soak test PASSED** (WorkingSet +41.96 MB, Handles +71; limits 150 MB / 400) |
 | Repo gates | `lint-xaml.ps1 -Strict` → **0**; `contrast-check.ps1` → **PASS**; `lint-i18n.ps1` → **OK** (82 XAML, 1086 keys); `repo-audit.py` → **0 errors** (199 warnings, 1065 files); `ignore-check.py` → **0 problems** (1053 files); `python -m unittest discover tools/tests` → **4 / 4** | Green |
 | **Not checked** | Full 30-minute soak was **not** run (1-minute run passed; 30-minute run is owner-run). Crash dialog was verified through UIA text and buttons, not visually inspected; the Restart button was not clicked. Watchdog was not forced to stall inside the live app (unit test only). | — |
+
+### V9-96 — Unnamed focusable controls fixed across 12 pages (2026-12-15)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Names added | Explicit localized `AutomationProperties.Name` added to unnamed focusable controls in `ProtectionView`, `ProcessView`, `TroubleshootView`, `StorageView`, `AppsView`, `DeepUninstallView`, `StartupView`, `FilesPage`, `AppUpdatesView`, `RestoreView`, `AgentsView`, `ToolboxView`, `HomeView`, `MemoryView`, `SettingsView`, `FeedbackView` (page ScrollViewers, list controls, complex-content action buttons); 33 new `A11y_*` keys in `Strings.resx` | No control focusability removed; existing item names kept |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-features-uia.ps1 -OutCsv artifacts/v9-96-uia-audit.csv` | **0 unnamed focusables on all 16 pages × Light/Dark × 4 widths** (re-run also 0) |
+| Accessibility smoke | `tools/a11y-smoke.ps1` | `Home` 183/45/0, `Settings` 294/88/0, `Deep cleanup` 266/75/0, all `keyboard-inside=True`; passed |
+| Gates | `dotnet build` → **0 / 0**; `dotnet test` → **1056 / 1056**; `lint-xaml.ps1 -Strict` → **0**; `contrast-check.ps1` → **PASS**; `lint-i18n.ps1` → **OK** (82 XAML, 1134 keys); `repo-audit.py` → **0 errors** (201 warnings, 1075 files); `ignore-check.py` → **0 problems** (1053 files) | Green |
+| **Not checked** | Controls on pages outside the 16 default-visible pages (opt-in Debloat, secondary windows, popup states, Urdu RTL names) were not re-audited; `FEATURE_AUDIT.md` rows updated for automation names only. | — |

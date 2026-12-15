@@ -47,7 +47,8 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Files_Content}">
             <StackPanel>
                 <!-- Downloads tab (ST-06) -->
                 <StackPanel Visibility="{Binding IsDownloadsTab, Converter={StaticResource BoolToVisibility}}">
@@ -61,7 +62,8 @@
                                    VerticalAlignment="Center" Margin="{StaticResource Thickness.2}" />
                     </WrapPanel>
 
-                    <ItemsControl ItemsSource="{Binding VisibleDownloads}">
+                    <ItemsControl ItemsSource="{Binding VisibleDownloads}"
+                                  AutomationProperties.Name="{loc:Name A11y_Files_Downloads}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
@@ -125,7 +127,8 @@
                     </WrapPanel>
                     <TextBlock Text="{Binding LargeFilesSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
 
-                    <ItemsControl ItemsSource="{Binding VisibleLargeFiles}">
+                    <ItemsControl ItemsSource="{Binding VisibleLargeFiles}"
+                                  AutomationProperties.Name="{loc:Name A11y_Files_LargeFiles}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
@@ -183,7 +186,8 @@
                     <TextBlock Text="{Binding Path=[Ui_960c8919ca], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
 
-                    <ItemsControl ItemsSource="{Binding DuplicateGroups}">
+                    <ItemsControl ItemsSource="{Binding DuplicateGroups}"
+                                  AutomationProperties.Name="{loc:Name A11y_Files_Duplicates}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
@@ -233,7 +237,8 @@
                         <TextBlock Text="{Binding ReviewHeadline}" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding Path=[Ui_1e2f236a1f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                        <ItemsControl ItemsSource="{Binding ReviewPreviewLines}" MaxHeight="160" Margin="{StaticResource Thickness.1}">
+                        <ItemsControl ItemsSource="{Binding ReviewPreviewLines}" MaxHeight="160" Margin="{StaticResource Thickness.1}"
+                                      AutomationProperties.Name="{loc:Name A11y_Files_ReviewPreview}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" />

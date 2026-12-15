@@ -8,7 +8,8 @@
              xmlns:views="clr-namespace:PCManager.Views"
              mc:Ignorable="d">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  AutomationProperties.Name="{loc:Name A11y_Home_Content}">
         <!-- §8.4/§8.6 Bento shares the app-wide content cap; Stretch + MaxWidth centres the
              column on wider windows. -->
         <Grid x:Name="HomeLayout" MaxWidth="{StaticResource App.ContentMaxWidth}"

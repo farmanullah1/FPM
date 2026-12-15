@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}"
+                  AutomationProperties.Name="{loc:Name A11y_Protection_Content}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
         <StackPanel>
 
@@ -25,7 +26,8 @@
                     </StackPanel>
                 </Grid>
                 <Button Grid.Column="1" Style="{StaticResource SecondaryButton}"
-                        VerticalAlignment="Center" Command="{Binding RefreshCommand}">
+                        VerticalAlignment="Center" Command="{Binding RefreshCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_ade15a52e2}">
                     <StackPanel Orientation="Horizontal">
                         <controls:Icon3D Key="Restore" Size="14" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding Path=[Ui_ade15a52e2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
@@ -98,6 +100,7 @@
                         <TextBlock Text="{Binding QuickScanStatus}" Style="{StaticResource CaptionText}"
                                    Margin="{StaticResource Thickness.Top.1}" />
                         <ItemsControl ItemsSource="{Binding QuickScanHistory}" Margin="{StaticResource Thickness.Top.1}"
+                                      AutomationProperties.Name="{loc:Name A11y_Protection_QuickScanHistory}"
                                       MaxHeight="90">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -121,7 +124,8 @@
             <TextBlock Text="{Binding Path=[Ui_b137705c3e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="{StaticResource Block.CompactMargin}" />
 
             <UniformGrid Columns="1">
-                <Button Style="{StaticResource ActionCard}" Command="{Binding PopupCommand}">
+                <Button Style="{StaticResource ActionCard}" Command="{Binding PopupCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_f512a17e0a}">
                     <StackPanel>
                         <controls:Icon3D Key="Popup" Size="26" HorizontalAlignment="Left" Animated="True" />
                         <TextBlock Text="{Binding Path=[Ui_f512a17e0a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Section.TopTightBottom}" />
@@ -129,7 +133,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource ActionCard}" Command="{Binding BrowserCommand}">
+                <Button Style="{StaticResource ActionCard}" Command="{Binding BrowserCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_e02543edd0}">
                     <StackPanel>
                         <controls:Icon3D Key="Browser" Size="26" HorizontalAlignment="Left" Animated="True" />
                         <TextBlock Text="{Binding Path=[Ui_e02543edd0], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Section.TopTightBottom}" />
@@ -139,7 +144,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource ActionCard}" Command="{Binding TaskbarCommand}">
+                <Button Style="{StaticResource ActionCard}" Command="{Binding TaskbarCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_43d5132ec1}">
                     <StackPanel>
                         <controls:Icon3D Key="Taskbar" Size="26" HorizontalAlignment="Left" Animated="True" />
                         <TextBlock Text="{Binding Path=[Ui_43d5132ec1], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Section.TopTightBottom}" />
@@ -147,7 +153,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource ActionCard}" Command="{Binding RestoreAppsCommand}">
+                <Button Style="{StaticResource ActionCard}" Command="{Binding RestoreAppsCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_f718b5d3da}">
                     <StackPanel>
                         <controls:Icon3D Key="DefaultApps" Size="26" HorizontalAlignment="Left" Animated="True" />
                         <TextBlock Text="{Binding Path=[Ui_f718b5d3da], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Section.TopTightBottom}" />
@@ -155,7 +162,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTroubleshootCommand}">
+                <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTroubleshootCommand}"
+                        AutomationProperties.Name="{loc:Name Ui_7a1e17bc92}">
                     <StackPanel>
                         <controls:Icon3D Key="Shield" Size="26" HorizontalAlignment="Left" Animated="True" />
                         <TextBlock Text="{Binding Path=[Ui_7a1e17bc92], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" Margin="{StaticResource Thickness.2}" />
@@ -191,7 +199,8 @@
 
                     <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto"
                                   Visibility="{Binding HasPopupResults, Converter={StaticResource BoolToVisibility}}">
-                        <ItemsControl ItemsSource="{Binding PopupSources}">
+                        <ItemsControl ItemsSource="{Binding PopupSources}"
+                                      AutomationProperties.Name="{loc:Name A11y_Protection_PopupSources}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Bottom.1}">
@@ -256,6 +265,7 @@
                                        Visibility="{Binding HasAllowedPopups, Converter={StaticResource InverseBoolToVisibility}}" />
 
                             <ItemsControl ItemsSource="{Binding AllowedPopups}"
+                                          AutomationProperties.Name="{loc:Name A11y_Protection_AllowedPopups}"
                                           Visibility="{Binding HasAllowedPopups, Converter={StaticResource BoolToVisibility}}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -362,7 +372,8 @@
                     </Border>
 
                     <!-- Ping Latency Results -->
-                    <ItemsControl ItemsSource="{Binding PingResults}" Margin="{StaticResource Thickness.Top.Half}">
+                    <ItemsControl ItemsSource="{Binding PingResults}" Margin="{StaticResource Thickness.Top.Half}"
+                                  AutomationProperties.Name="{loc:Name A11y_Protection_PingResults}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Bottom.1}">

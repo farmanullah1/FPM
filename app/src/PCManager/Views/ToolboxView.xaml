@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.3}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Thickness.3}"
+                  AutomationProperties.Name="{loc:Name A11y_Toolbox_Content}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
             <StackPanel>
                 <Grid Margin="{StaticResource Card.MarginExpanded}">
@@ -61,7 +62,9 @@
                     </Border>
                 </Expander>
 
-                <ItemsControl ItemsSource="{Binding CategoryFilters}" Margin="{StaticResource Row.Margin}">
+                <ItemsControl ItemsSource="{Binding CategoryFilters}"
+                              AutomationProperties.Name="{loc:Name A11y_Toolbox_Categories}"
+                              Margin="{StaticResource Row.Margin}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
@@ -76,7 +79,8 @@
                 </ItemsControl>
 
                 <TextBlock Text="{Binding Path=[Ui_b390ab308b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" Margin="{StaticResource Section.HeaderMargin}" />
-                <ItemsControl ItemsSource="{Binding VisibleTools}">
+                <ItemsControl ItemsSource="{Binding VisibleTools}"
+                              AutomationProperties.Name="{loc:Name A11y_Toolbox_Tools}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><UniformGrid Columns="{Binding ToolColumns}" /></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
@@ -160,7 +164,8 @@
                             </ItemsControl>
                             <TextBlock Text="{Binding Path=[Ui_08ce3f8682], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Section.HeaderMargin}" />
-                            <ItemsControl ItemsSource="{Binding UnavailableMetricItems}">
+                            <ItemsControl ItemsSource="{Binding UnavailableMetricItems}"
+                                          AutomationProperties.Name="{loc:Name A11y_Toolbox_Unavailable}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"

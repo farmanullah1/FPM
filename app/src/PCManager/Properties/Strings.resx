@@ -1101,4 +1101,52 @@
   <data name="CrashDialog_ReportLabel" xml:space="preserve"><value>Redacted crash report</value></data>
   <data name="CrashDialog_Restart" xml:space="preserve"><value>Restart FPM</value></data>
   <data name="CrashDialog_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="A11y_Process_Content" xml:space="preserve"><value>Process page content</value></data>
+  <data name="A11y_Process_EndTheseApps" xml:space="preserve"><value>Apps with the most memory to close</value></data>
+  <data name="A11y_Process_AllApps" xml:space="preserve"><value>All running apps</value></data>
+  <data name="A11y_Process_BackgroundApps" xml:space="preserve"><value>Background apps</value></data>
+  <data name="A11y_Troubleshoot_Content" xml:space="preserve"><value>Troubleshoot results area</value></data>
+  <data name="A11y_Troubleshoot_Fixes" xml:space="preserve"><value>Troubleshoot fixes list</value></data>
+  <data name="A11y_Startup_Content" xml:space="preserve"><value>Startup page content</value></data>
+  <data name="A11y_Startup_Apps" xml:space="preserve"><value>Startup apps list</value></data>
+  <data name="A11y_Files_Content" xml:space="preserve"><value>Files page content</value></data>
+  <data name="A11y_AppUpdates_Content" xml:space="preserve"><value>App updates page content</value></data>
+  <data name="A11y_AppUpdates_List" xml:space="preserve"><value>Available app updates</value></data>
+  <data name="A11y_Restore_Content" xml:space="preserve"><value>Restore page content</value></data>
+  <data name="A11y_Restore_DefaultSettings" xml:space="preserve"><value>Default settings list</value></data>
+  <data name="A11y_Restore_Points" xml:space="preserve"><value>Restore points list</value></data>
+  <data name="A11y_Restore_Timeline" xml:space="preserve"><value>Activity timeline list</value></data>
+  <data name="A11y_Agents_Content" xml:space="preserve"><value>Agent management page content</value></data>
+  <data name="A11y_Agents_Agents" xml:space="preserve"><value>Detected AI agents list</value></data>
+  <data name="A11y_Agents_Startup" xml:space="preserve"><value>Agent startup entries list</value></data>
+  <data name="A11y_Agents_Tasks" xml:space="preserve"><value>Agent scheduled tasks list</value></data>
+  <data name="A11y_Agents_Folders" xml:space="preserve"><value>Agent folders list</value></data>
+  <data name="A11y_Agents_Ports" xml:space="preserve"><value>Agent ports list</value></data>
+  <data name="A11y_Agents_Notes" xml:space="preserve"><value>Agent notes list</value></data>
+  <data name="A11y_Toolbox_Content" xml:space="preserve"><value>Toolbox page content</value></data>
+  <data name="A11y_Toolbox_Categories" xml:space="preserve"><value>Toolbox categories</value></data>
+  <data name="A11y_Toolbox_Tools" xml:space="preserve"><value>Toolbox tools list</value></data>
+  <data name="A11y_Toolbox_Unavailable" xml:space="preserve"><value>Unavailable metrics list</value></data>
+  <data name="A11y_Storage_Content" xml:space="preserve"><value>Storage page content</value></data>
+  <data name="A11y_Storage_Drives" xml:space="preserve"><value>Physical drives list</value></data>
+  <data name="A11y_DeepUninstall_Content" xml:space="preserve"><value>App uninstall page content</value></data>
+  <data name="A11y_DeepUninstall_Apps" xml:space="preserve"><value>Installed apps list</value></data>
+  <data name="A11y_DeepUninstall_StoreApps" xml:space="preserve"><value>Store apps list</value></data>
+  <data name="A11y_DeepUninstall_Leftovers" xml:space="preserve"><value>Leftover items list</value></data>
+  <data name="A11y_Protection_QuickScanHistory" xml:space="preserve"><value>Quick scan history</value></data>
+  <data name="A11y_Protection_PopupSources" xml:space="preserve"><value>Popup sources list</value></data>
+  <data name="A11y_Protection_AllowedPopups" xml:space="preserve"><value>Allowed popup apps list</value></data>
+  <data name="A11y_Protection_PingResults" xml:space="preserve"><value>Ping results list</value></data>
+  <data name="A11y_Files_Downloads" xml:space="preserve"><value>Downloads list</value></data>
+  <data name="A11y_Files_LargeFiles" xml:space="preserve"><value>Large files list</value></data>
+  <data name="A11y_Files_Duplicates" xml:space="preserve"><value>Duplicate groups list</value></data>
+  <data name="A11y_Files_ReviewPreview" xml:space="preserve"><value>Review preview list</value></data>
+  <data name="A11y_Settings_Content" xml:space="preserve"><value>Settings page content</value></data>
+  <data name="A11y_Feedback_Content" xml:space="preserve"><value>Feedback page content</value></data>
+  <data name="A11y_Feedback_Preview" xml:space="preserve"><value>Diagnostic preview</value></data>
+  <data name="A11y_Apps_Content" xml:space="preserve"><value>Apps page content</value></data>
+  <data name="A11y_Home_Content" xml:space="preserve"><value>Home page content</value></data>
+  <data name="A11y_Protection_Content" xml:space="preserve"><value>Protection page content</value></data>
+  <data name="A11y_Memory_Content" xml:space="preserve"><value>Memory page content</value></data>
+  <data name="A11y_Memory_ProcessList" xml:space="preserve"><value>Process memory list</value></data>
 </root>

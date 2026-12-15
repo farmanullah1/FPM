@@ -75,6 +75,7 @@
         <ScrollViewer x:Name="SettingsScroll"
                       VerticalScrollBarVisibility="Auto"
                       Padding="{StaticResource Page.Padding}"
+                      AutomationProperties.Name="{loc:Name A11y_Settings_Content}"
                       Visibility="{Binding IsAboutOpen, Converter={StaticResource InverseBoolToVisibility}}">
             <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
                 <StackPanel>
