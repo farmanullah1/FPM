@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>How often the cleanup schedule preview would run a scan.</summary>

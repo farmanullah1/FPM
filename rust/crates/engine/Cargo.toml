@@ -1,0 +1,91 @@
+[package]
+name = "mdm-engine"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Vendored Mister Download Manager download engine (engine, workers, resume)"
+
+[dependencies]
+wreq = { version = "=0.16.5", default-features = false, features = ["webpki-roots", "tokio-rt", "socks", "stream", "gzip", "brotli", "zstd", "deflate"], optional = true }
+wreq-util = { version = "=0.2.1", default-features = false, features = ["emulation", "emulation-compression"], optional = true }
+rustls-native-certs = { version = "0.8.5", optional = true }
+webpki-root-certs = { version = "1.0.11" }
+webpki-roots = { version = "1.0.12" }
+bytes = { version = "1.12.1" }
+craft-atomic = { path = "../atomic", package = "fpm-dl-atomic" }
+serde_json = { version = "1.0.154" }
+futures = { version = "0.3.34" }
+percent-encoding = { version = "2.3.2" }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "system-proxy", "socks", "cookies"] }
+cookie_store = { version = "0.22.1", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = { version = "2.0.21" }
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = { version = "0.7.20" }
+url = { version = "2.5.8", features = ["serde"] }
+httpdate = { version = "1.0.3" }
+sha2 = { version = "0.11.1" }
+md-5 = { version = "0.11.0" }
+sha1 = { version = "0.11.0" }
+crc32fast = { version = "1.5.3" }
+flate2 = { version = "1.1.10" }
+brotli-decompressor = "6.4.0"
+zstd = { version = "0.14.3", default-features = false }
+base64 = { version = "0.23.1" }
+hex = { version = "0.4.3" }
+rquickjs = { version = "0.14.0", default-features = false, features = ["std"] }
+suppaftp = { version = "12.2.1", default-features = false, features = ["tokio-rustls-aws-lc-rs", "deprecated"] }
+tokio-socks = { version = "0.5.3" }
+hickory-resolver = { version = "0.26.3", default-features = false, features = ["tokio", "tls-aws-lc-rs", "https-aws-lc-rs", "rustls-platform-verifier"] }
+socket2 = { version = "0.6.5", features = ["all"] }
+network-interface = { version = "2.0.5" }
+hyper-util = { version = "0.1.21", default-features = false, features = ["client-proxy-system"] }
+tower-layer = "0.3.3"
+tower-service = "0.3.3"
+unicode-segmentation = "1.13.3"
+http = "1.5.0"
+rustls = { version = "0.23.46", default-features = false, features = ["aws-lc-rs", "std", "tls12", "logging"] }
+rustls-platform-verifier = { version = "0.7.1" }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12", "logging"] }
+
+[features]
+default = []
+browser-connection = []
+
+[target.'cfg(all(unix, not(target_os = "android"), not(target_vendor = "apple")))'.dependencies]
+rustls-native-certs = { version = "0.8.5" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Media_Audio", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinHttp", "Win32_Networking_WinSock", "Win32_Security_Credentials", "Win32_Security_Cryptography", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Console", "Win32_System_DataExchange", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Power", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_RemoteDesktop", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-registry = "0.6.1"
+
+[target.'cfg(all(windows, any(target_arch = "x86", target_vendor = "win7")))'.dependencies]
+rquickjs = { version = "0.14.0", default-features = false, features = ["std", "bindgen"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+rquickjs = { version = "0.14.0", default-features = false, features = ["std", "bindgen"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+core-foundation = "0.10.1"
+core-foundation-sys = "0.8.7"
+
+[dev-dependencies]
+mdm-labserver = { path = "../labserver" }
+cap = { version = "0.1.2", features = ["stats"] }
+sysinfo = { version = "0.40.0", default-features = false, features = ["disk"] }
+proptest = { version = "1.12.0" }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+serde_json = { version = "1.0.154" }
+tempfile = { version = "3.27.0" }
+brotli = "9.1.1"
+tokio = { version = "1.54.1", features = ["test-util"] }
+
+# Vendored code keeps the upstream author's formatting and lint posture; FPM's stricter workspace
+# lints (unsafe forbidden, pedantic) apply to FPM's own crates only. See rust/UPSTREAM.md.
+[lints.rust]
+unsafe_code = "allow"
+missing_docs = "allow"

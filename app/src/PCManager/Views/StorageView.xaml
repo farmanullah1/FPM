@@ -5,7 +5,8 @@
              xmlns:core="clr-namespace:PCManager.Core.Models;assembly=PCManager.Core"
              xmlns:views="clr-namespace:PCManager.Views">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.Padding}"
+                  AutomationProperties.Name="{loc:Name A11y_Storage_Content}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
         <StackPanel>
 
@@ -71,7 +72,9 @@
                     <TextBlock Text="{Binding DriveSummary}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
 
                     <!-- Physical Drive Hardware Health -->
-                    <ItemsControl ItemsSource="{Binding PhysicalDrives}" Margin="{StaticResource Thickness.Top.2_5}">
+                    <ItemsControl ItemsSource="{Binding PhysicalDrives}"
+                                  AutomationProperties.Name="{loc:Name A11y_Storage_Drives}"
+                                  Margin="{StaticResource Thickness.Top.2_5}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2_5}" Margin="{StaticResource Thickness.Bottom.1_5}">
@@ -252,7 +255,8 @@
                         </WrapPanel>
                     </StackPanel>
 
-                    <ItemsControl ItemsSource="{Binding QuarantineEntries}" Margin="{StaticResource Thickness.Top.2_5}"
+                    <ItemsControl ItemsSource="{Binding QuarantineEntries}"
+                                  Margin="{StaticResource Thickness.Top.2_5}"
                                   AutomationProperties.Name="{loc:Name Ui_7f983c163b}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>

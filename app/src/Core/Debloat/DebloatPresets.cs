@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Debloat;
 
 /// <summary>One named selection rule for the Windows tab (D3).</summary>

@@ -26,7 +26,8 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Feedback_Content}">
             <StackPanel MaxWidth="{StaticResource App.ContentMaxWidth}"
                         HorizontalAlignment="Stretch">
 
@@ -101,7 +102,8 @@
 
                         <Border Style="{StaticResource RowCard}" Margin="{StaticResource Thickness.Top.2}">
                             <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          AutomationProperties.Name="{loc:Name A11y_Feedback_Preview}">
                                 <TextBlock Text="{Binding DiagnosticPreview}"
                                            FontFamily="Consolas" FontSize="10.5" TextWrapping="Wrap"
                                            AutomationProperties.Name="{loc:Name Ui_d6c7b5e385}" />

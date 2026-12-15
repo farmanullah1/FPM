@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>What a tip's link opens. Pages are FPM's own; nothing leaves the machine.</summary>

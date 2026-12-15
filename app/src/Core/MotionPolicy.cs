@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core;
 
 /// <summary>How much motion the shell may use right now (plan U4).</summary>

@@ -11,6 +11,7 @@
 /publish/
 /app/publish/
 /artifacts/
+/app/artifacts/
 /installer-output/
 *.binlog
 *.trx
@@ -91,9 +92,12 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 .antigravity/
 .freebuff/
 .gemini/
+/New Prompts/
+/farmanullah-readme/
 .omnirush/
 .codebuff/
 /investigation.cany/
+/rust/target/
 /capture/
 /inbox/
 /craft.json
@@ -118,6 +122,15 @@ Desktop.ini
 
 # Owner-supplied reference images: never commit
 /Screenshots/
+
+# Agent memory file (read by the coding agent every session; never committed)
+/ORDER.md
+
+# Browser-extension build outputs
+*.crx
+*.xpi
+/extensions/**/dist/
+/extensions/**/web-ext-artifacts/
 
 # WPF generates these beside the project during XAML compilation
 *_wpftmp.csproj

@@ -109,6 +109,27 @@ if (-not $SkipTests) {
     if ($LASTEXITCODE -ne 0) { throw "Tests failed ($LASTEXITCODE)." }
 }
 
+$rustManifest = Join-Path $root 'rust\Cargo.toml'
+$rustBuilt = $false
+if (Test-Path $rustManifest) {
+    Write-Host '== 3b/6 Rust'
+    $cargo = Get-Command cargo -ErrorAction SilentlyContinue
+    if (-not $cargo) {
+        throw 'The download engine needs Rust: install the toolchain pinned in rust\rust-toolchain.toml (https://rustup.rs) and re-run. -SkipTests does not skip this stage.'
+    }
+    Push-Location (Split-Path $rustManifest)
+    try {
+        # --locked keeps the committed Cargo.lock; the vendored engine brings ~270 crates, so the
+        # first run on a fresh machine restores them from crates.io (the same class of step as
+        # `dotnet restore`). No runtime network: nothing here talks to the Internet once built.
+        & cargo test --locked --workspace
+        if ($LASTEXITCODE -ne 0) { throw "cargo test failed ($LASTEXITCODE)." }
+        & cargo build --locked --workspace --release
+        if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)." }
+        $rustBuilt = $true
+    } finally { Pop-Location }
+}
+
 Write-Host '== 4/6 Publish (self-contained, no single file)'
 foreach ($p in @($appProj, $helperProj.FullName)) {
     & dotnet publish $p -c $Configuration -r $Runtime --self-contained true `
@@ -117,6 +138,15 @@ foreach ($p in @($appProj, $helperProj.FullName)) {
 }
 foreach ($exe in 'FPM.exe', 'FPM.Helper.exe') {
     if (-not (Test-Path (Join-Path $publishDir $exe))) { throw "$exe missing from $publishDir." }
+}
+
+# The download sidecar is a Rust binary, so publish cannot see it: copy it beside FPM.exe, which is
+# the only place the supervisor looks for it (DownloadsSidecarSupervisor.ExecutableName).
+if ($rustBuilt) {
+    $sidecar = Join-Path $root 'rust\target\release\fpm-downloads.exe'
+    if (-not (Test-Path $sidecar)) { throw "fpm-downloads.exe missing from $sidecar after a successful Rust build." }
+    Copy-Item $sidecar (Join-Path $publishDir 'fpm-downloads.exe') -Force
+    Write-Host "Download engine: $([math]::Round((Get-Item $sidecar).Length / 1MB, 1)) MB"
 }
 Get-ChildItem $publishDir -Recurse -Filter '*.pdb' | Remove-Item -Force
 $payloadBytes = (Get-ChildItem $publishDir -Recurse -File | Measure-Object Length -Sum).Sum
@@ -156,7 +186,10 @@ Write-Host '== 6/6 SBOM and checksums'
 if ($LASTEXITCODE -ne 0) { throw "SBOM generation failed ($LASTEXITCODE)." }
 $sums = Get-ChildItem $outputDir -File | Where-Object Extension -in '.exe', '.zip', '.json' | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
-Set-Content -Path (Join-Path $outputDir 'SHA256SUMS.txt') -Value $sums -Encoding ascii
+# LF endings on purpose: `sha256sum -c` on WSL/Linux rejects a CRLF checksum file, and
+# Set-Content writes CRLF on Windows PowerShell.
+$sumsPath = Join-Path $outputDir 'SHA256SUMS.txt'
+[System.IO.File]::WriteAllText($sumsPath, (($sums -join "`n") + "`n"), (New-Object System.Text.ASCIIEncoding))
 Get-ChildItem $outputDir -File | Format-Table Name, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } } |
     Out-String | Write-Host
 Write-Host "OK: $setup"

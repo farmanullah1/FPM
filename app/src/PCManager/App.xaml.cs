@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -10,10 +11,12 @@ using Microsoft.Extensions.DependencyInjection;
 using PCManager.Cli;
 using PCManager.Core;
 using PCManager.Core.Debloat;
+using PCManager.Core.Diagnostics;
 using PCManager.Core.Models;
 using PCManager.Core.Windows;
 using PCManager.Motion;
 using PCManager.Services;
+using PCManager.Services.Diagnostics;
 using PCManager.Services.Windows;
 using MotionKit = PCManager.Motion.Motion;
 using PCManager.Services.Abstractions;
@@ -52,6 +55,10 @@ public partial class App : Application
     private string _healthShotTheme = "light";
     private bool _toolbarOnly;
     private bool _isExiting;
+    private bool _isDevMode;
+    private bool _showingCrashDialog;
+    private string _crashLogsFolder = Path.Combine(AppInfo.DefaultDataFolder, "logs");
+    private UiThreadWatchdog? _watchdog;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -122,7 +129,9 @@ public partial class App : Application
         // switch every value below is the production one, so nothing changes for the owner.
         DevInstanceOptions devInstance = DevInstanceOptions.Parse(
             e.Args, AppInfo.DefaultDataFolder);
+        _isDevMode = devInstance.IsDev;
         AppInfo.UseDevIdentity(devInstance.IsDev);
+        _crashLogsFolder = Path.Combine(AppInfo.DefaultDataFolder, "logs");
         ThemeService.Override = devInstance.ThemeOverride;
         ThemeService.HighContrastOverride = devInstance.IsDev && e.Args.Any(argument =>
             string.Equals(argument, "--high-contrast", StringComparison.OrdinalIgnoreCase));
@@ -258,7 +267,8 @@ public partial class App : Application
             () => sp.GetRequiredService<FilesPageViewModel>(),
             () => sp.GetRequiredService<DeepUninstallViewModel>(),
             () => sp.GetRequiredService<AppUpdatesViewModel>(),
-            () => sp.GetRequiredService<TroubleshootViewModel>()));
+            () => sp.GetRequiredService<TroubleshootViewModel>(),
+            () => sp.GetRequiredService<DownloadsViewModel>()));
 
         // V8-21c9: One system-wide shortcut (Ctrl+Alt+Shift+H) owned by the shell window.
         collection.AddSingleton<IGlobalHotkeyService>(sp => new GlobalHotkeyService(
@@ -308,7 +318,9 @@ public partial class App : Application
         collection.AddSingleton<FeedbackViewModel>();
         collection.AddSingleton<DiskAnalysisViewModel>();
         collection.AddSingleton<FilesPageViewModel>();
+        collection.AddSingleton<DownloadsViewModel>();
         collection.AddSingleton<UndoCenterViewModel>();
+        collection.AddSingleton<RulesViewModel>();
         collection.AddSingleton<SettingsViewModel>();
 
         collection.AddSingleton<MainViewModel>();
@@ -1268,6 +1280,41 @@ public partial class App : Application
         }
 
         MainWindow.Activate();
+
+        StartStabilityMonitoring();
+    }
+
+    private bool _forceCrashScheduled;
+
+    /// <summary>V9-91: starts the UI-thread watchdog once, and the dev-only forced crash check.</summary>
+    private void StartStabilityMonitoring()
+    {
+        if (_services?.GetService<IAppLogger>() is { } watchdogLogger)
+        {
+            _watchdog ??= new UiThreadWatchdog(action => Dispatcher.BeginInvoke(action), watchdogLogger);
+        }
+
+        if (_forceCrashScheduled || !_isDevMode)
+        {
+            return;
+        }
+
+        if (!Environment.GetCommandLineArgs().Any(a => string.Equals(a, "--force-crash", StringComparison.OrdinalIgnoreCase)))
+        {
+            return;
+        }
+
+        _forceCrashScheduled = true;
+        var crashTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(250),
+        };
+        crashTimer.Tick += (_, _) =>
+        {
+            crashTimer.Stop();
+            throw new InvalidOperationException("V9-91 forced crash verification.");
+        };
+        crashTimer.Start();
     }
 
     private async Task TrayBoostAsync()
@@ -1324,6 +1371,55 @@ public partial class App : Application
                 ? $" at line {parse.LineNumber}, position {parse.LinePosition}"
                 : string.Empty;
             _services?.GetService<IAppLogger>()?.Error($"Unhandled UI exception{location}.", args.Exception);
+
+            if (_showingCrashDialog)
+            {
+                args.Handled = true;
+                return;
+            }
+
+            _showingCrashDialog = true;
+            try
+            {
+                string report = CrashReportFormatter.FormatRedacted("DispatcherUnhandledException", args.Exception);
+                string? savedPath = null;
+                try
+                {
+                    savedPath = CrashReportFormatter.WriteCrashFile(_crashLogsFolder, "DispatcherUnhandledException", args.Exception);
+                }
+                catch
+                {
+                    // Never fail inside the crash handler if the disk is read-only.
+                }
+
+                var dialog = new CrashDialogWindow(report, savedPath);
+                dialog.ShowDialog();
+                args.Handled = true;
+
+                if (dialog.RestartRequested && Environment.ProcessPath is { } exePath)
+                {
+                    Process.Start(new ProcessStartInfo(exePath, _isDevMode ? "--dev --no-splash" : string.Empty)
+                    {
+                        UseShellExecute = true,
+                    });
+                }
+
+                Shutdown();
+            }
+            catch
+            {
+                // Fall back to default unhandled termination if the dialog itself cannot open.
+            }
+            finally
+            {
+                _showingCrashDialog = false;
+            }
+        };
+
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            _services?.GetService<IAppLogger>()?.Error("Unobserved task exception.", args.Exception);
+            args.SetObserved();
         };
 
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
@@ -1331,6 +1427,14 @@ public partial class App : Application
             if (args.ExceptionObject is Exception exception)
             {
                 _services?.GetService<IAppLogger>()?.Error("Unhandled exception.", exception);
+                try
+                {
+                    CrashReportFormatter.WriteCrashFile(_crashLogsFolder, "AppDomain.UnhandledException", exception);
+                }
+                catch
+                {
+                    // Best effort only.
+                }
             }
         };
     }
@@ -1344,6 +1448,8 @@ public partial class App : Application
 
         // V8-21c9c: stop the resource sampler with the shell.
         _services?.GetService<IResourceAlertMonitor>()?.Stop();
+        _watchdog?.Dispose();
+        _watchdog = null;
 
         if (_tray is not null)
         {

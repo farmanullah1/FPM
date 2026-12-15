@@ -1,0 +1,182 @@
+<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.DownloadsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             AutomationProperties.Name="{loc:Name Downloads_Title}">
+
+    <!-- V9-82: the engine's own queue. Every sentence on this page is either the engine's answer or
+         the supervisor's reason, so an empty list and an unavailable engine never look alike. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Home › Downloads"
+                                    IconKey="Storage"
+                                    Title="{loc:T Downloads_Title}"
+                                    Subtitle="The download engine's own queue. A link is added from the add dialog; nothing downloads on its own."
+                                    PrimaryText="{loc:T Downloads_Refresh}"
+                                    PrimaryCommand="{Binding RefreshCommand}"
+                                    PrimaryAutomationName="{loc:Name Downloads_RefreshName}"
+                                    SecondaryText="{loc:T Downloads_Add}"
+                                    SecondaryCommand="{Binding ToggleAddCommand}"
+                                    PopOutKey="downloads" />
+            <TextBlock Text="{Binding Summary}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="{StaticResource Thickness.3}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Style="{StaticResource Card}" VerticalAlignment="Top"
+                    Visibility="{Binding IsAddOpen, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Downloads_Url}" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding AddUrl, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="{StaticResource Thickness.1}"
+                             AutomationProperties.Name="{loc:Name Downloads_UrlName}" />
+
+                    <TextBlock Text="{loc:T Downloads_Folder}" FontWeight="SemiBold"
+                               Margin="{StaticResource Thickness.1}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding AddFolder, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:Name Downloads_FolderName}" />
+                        <Button Grid.Column="1" Content="{loc:T Downloads_ChooseFolder}"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="{StaticResource Thickness.1}"
+                                Click="ChooseFolder_Click"
+                                AutomationProperties.Name="{loc:Name Downloads_ChooseFolderName}" />
+                    </Grid>
+
+                    <Grid Margin="{StaticResource Thickness.1}">
+                        <TextBlock Text="{Binding AddStatus}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Margin="{StaticResource Thickness.1}"
+                                   AutomationProperties.Name="{loc:Name Downloads_AddStatus}" />
+                        <Button Content="{loc:T Downloads_AddGo}" Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Right"
+                                Command="{Binding AddCommand}"
+                                AutomationProperties.Name="{loc:Name Downloads_AddGoName}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Border Style="{StaticResource Card}"
+                        VerticalAlignment="Top"
+                        Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T Downloads_UnavailableTitle}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding UnavailableMessage}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}"
+                        VerticalAlignment="Top"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{loc:T Downloads_Empty}" Style="{StaticResource CaptionText}"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <ListBox ItemsSource="{Binding Items}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         HorizontalContentAlignment="Stretch"
+                         Visibility="{Binding HasItems, Converter={StaticResource BoolToVisibility}}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.CanContentScroll="True"
+                         AutomationProperties.Name="{loc:Name Downloads_List}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource RowCard}" Margin="{StaticResource Thickness.1}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+
+                                    <TextBlock Grid.Column="1" Text="{Binding StatusText}"
+                                               Style="{StaticResource CaptionText}" FontWeight="SemiBold" />
+
+                                    <TextBlock Grid.Row="1" Text="{Binding Folder}"
+                                               Style="{StaticResource CaptionText}"
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="{StaticResource Thickness.1}" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SizeText}"
+                                               Style="{StaticResource CaptionText}"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                                               Margin="{StaticResource Thickness.1}" />
+
+                                    <ProgressBar Grid.Row="2" Maximum="100"
+                                                 Value="{Binding Percent, Mode=OneWay}"
+                                                 Visibility="{Binding HasTotal, Converter={StaticResource BoolToVisibility}}"
+                                                 Margin="{StaticResource Thickness.1}" />
+
+                                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal"
+                                                HorizontalAlignment="Right">
+                                        <!-- Inside a DataTemplate a DynamicResource is not resolved, so the
+                                             labels come from the localization indexer, as the other row
+                                             templates in FPM do. -->
+                                        <Button Content="{Binding Path=[Downloads_Pause], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                Style="{StaticResource PillButton}"
+                                                Command="{Binding PauseCommand}"
+                                                AutomationProperties.Name="{loc:Name Downloads_Pause}"
+                                                Visibility="{Binding CanPause, Converter={StaticResource BoolToVisibility}}" />
+                                        <Button Content="{Binding Path=[Downloads_Resume], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                Style="{StaticResource PillButton}"
+                                                Command="{Binding ResumeCommand}"
+                                                Margin="{StaticResource Thickness.1}"
+                                                AutomationProperties.Name="{loc:Name Downloads_Resume}"
+                                                Visibility="{Binding CanResume, Converter={StaticResource BoolToVisibility}}" />
+                                        <Button Content="{Binding Path=[Downloads_Cancel], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                                                Style="{StaticResource PillButton}"
+                                                Command="{Binding CancelCommand}"
+                                                AutomationProperties.Name="{loc:Name Downloads_Cancel}"
+                                                Visibility="{Binding CanCancel, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{DynamicResource Surface.1}"
+                BorderBrush="{DynamicResource App.Border}" BorderThickness="1"
+                Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}">
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                       TextWrapping="Wrap"
+                       AutomationProperties.Name="{loc:Name Downloads_Status}" />
+        </Border>
+    </Grid>
+</UserControl>

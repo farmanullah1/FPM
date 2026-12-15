@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Services.Abstractions;
 
 /// <summary>Launching external programs and settings pages.</summary>

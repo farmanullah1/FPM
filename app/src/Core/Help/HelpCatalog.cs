@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Help;
 
 /// <summary>Short contextual help for one in-app page. No remote content and no fake claims.</summary>
@@ -92,6 +93,15 @@ public static class HelpCatalog
                     "Large-file scans use the selected drive and the real size threshold.",
                     "Duplicate groups use full SHA-256 and keep the oldest copy.",
                     "The only removal route is the Recycle Bin review; a group's last copy is refused.",
+                }),
+            ["downloads"] = new(
+                "Downloads",
+                "The download engine's own queue, with the reason whenever it cannot be read.",
+                new[]
+                {
+                    "FPM starts the engine itself; a missing engine names the file to reinstall, never an empty list.",
+                    "Speed, size and state come from the engine every time the page is read.",
+                    "A size the server never sent is shown as unavailable, not as 0 %.",
                 }),
             ["app-updates"] = new(
                 "App updates",

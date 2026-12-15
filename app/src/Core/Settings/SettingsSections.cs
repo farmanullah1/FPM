@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Settings;
 
 /// <summary>
@@ -8,6 +9,7 @@ public static class SettingsSections
 {
     public const string General = "general";
     public const string Performance = "performance";
+    public const string Rules = "rules";
     public const string Appearance = "appearance";
     public const string Features = "features";
     public const string DesktopToolbar = "desktop-toolbar";
@@ -30,13 +32,18 @@ public static class SettingsSections
             "smart boost memory threshold automatic trim temporary files temp consent ask safe only never " +
             "application usage duration usage tracking performance"),
         new Section(
+            Rules,
+            "Rules",
+            "rules thresholds alerts memory disk startup battery process signature enable disable test now reset " +
+            "why did this fire condition fact"),
+        new Section(
             Appearance,
             "Appearance",
             "theme system light dark sunlit obsidian appearance reduce motion battery temperature fahrenheit celsius units"),
         new Section(
             Features,
             "Features",
-            "windows debloat android debloat opt-in feature text selection toolbar agents preview circle to act " +
+            "windows debloat android debloat opt-in feature text selection toolbar agents preview capture & act " +
             "hardware sensors temperature admin driver d-043"),
         new Section(
             DesktopToolbar,

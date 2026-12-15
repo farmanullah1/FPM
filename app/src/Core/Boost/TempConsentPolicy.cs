@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Boost;
 
 /// <summary>How Boost treats temporary files after the first explicit choice (§4).</summary>

@@ -1,6 +1,6 @@
 # FPM 1.0.0 — C# / WPF
 
-A working reimplementation of the Microsoft PC Manager 3.23 feature set in .NET 8 + WPF (MVVM),
+A working reimplementation of the Microsoft PC Manager 3.23 feature set in .NET 10 + WPF (MVVM),
 shipped under its own identity so it can never collide with Microsoft PC Manager:
 `FarmanullahPCManager.exe`, mutex `Global\FarmanullahPCManager_SingleInstance_8A4F2C1E`,
 AppUserModelID `FarmanullahPCManager.Desktop.8A4F2C1E`, data in
@@ -14,8 +14,8 @@ cleaner/repair performs an actual operation.
 
 ## Build and run
 
-Requirements: Windows 10/11 and the .NET 8 SDK (`global.json` pins the SDK feature band,
-`rollForward: latestFeature`, so a newer 8.0.x band also works).
+Requirements: Windows 10/11 and the .NET 10 SDK (`global.json` pins 10.0.405,
+`rollForward: latestFeature`, so a newer 10.0.x band also works).
 
 ```powershell
 cd app
@@ -25,7 +25,7 @@ dotnet run --project src/PCManager/PCManager.csproj
 ```
 
 or open `app/PCManager.sln` in Visual Studio and press F5. The executable lands in
-`src/PCManager/bin/Debug/net8.0-windows/FarmanullahPCManager.exe`.
+`src/PCManager/bin/Debug/net10.0-windows/FPM.exe`.
 
 NuGet packages are declared per project and restore automatically:
 

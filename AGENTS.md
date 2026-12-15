@@ -1,10 +1,11 @@
 # FPM — agent instructions
 
-FPM is a WPF Windows PC manager (`app/PCManager.sln`), on .NET 8 today and **moving to .NET 10 LTS** (card V9-49; .NET 8 support ended 2026-11-10), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
+FPM is a WPF Windows PC manager (`app/PCManager.sln`) on **.NET 10 LTS** (retargeted in card V9-49; .NET 8 support ended 2026-11-10, and the `net8` branch is the rollback until v1.0.0 is tagged), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
 coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
 
+0. **`ORDER.md` (repo root, git-ignored) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
 1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (git-ignored) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
    Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, git-ignored).
    First card now: **V9-00a** (remote history check). The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent never pushes.
@@ -15,9 +16,8 @@ coding agent. Read it first, then only the documents the current card needs.
 4. `docs/readiness/PHASE2_PLAN.md` — the ordered wave/card plan and current position (V8 wave added by card V8-00).
 5. `docs/readiness/PROGRESS_LOG.md` — the only place progress is evidenced.
 
-`docs/readiness/skills/` contains two project skills that must be applied on every card:
-`fpm-wpf-verification.md` (build/test/lint/contrast/runtime evidence) and
-`fpm-safety-contract.md` (any cleanup, debloat, ADB or helper change). They are repo files because
+`docs/readiness/skills/` contains project skills that must be applied on every card: `fpm-wpf-verification.md`, `fpm-safety-contract.md`,
+`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md` (and `-rust.md` when Rust is touched), `fpm-scripts-and-registry-safety.md` (debloat/helper/ADB), plus `fpm-downloads-safety.md`, `fpm-audio-safety.md`, `fpm-documents-safety.md` for those features. They are repo files because
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.

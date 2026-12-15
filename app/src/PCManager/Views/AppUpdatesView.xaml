@@ -27,7 +27,8 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_AppUpdates_Content}">
             <StackPanel>
                 <TextBlock Text="{Binding Summary}" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.2}"
@@ -51,6 +52,7 @@
                         <TextBlock Text="{Binding Path=[Ui_26c16e159b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                    Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.1}" />
                         <ItemsControl ItemsSource="{Binding Updates}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_AppUpdates_List}"
                                       Margin="{StaticResource Thickness.2}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>

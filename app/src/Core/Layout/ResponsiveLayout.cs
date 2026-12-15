@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Layout;
 
 /// <summary>The four shell layouts from v8.2 §4, in DIP.</summary>

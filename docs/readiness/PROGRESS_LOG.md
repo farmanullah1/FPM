@@ -2394,3 +2394,556 @@ Evidence files: `artifacts/v8-13a/final-pill-{light,dark}.png`,
 | Written | `docs/readiness/V9_REMOTE_CHECK.md` | verdict + exact refs |
 | Not checked | GitHub code-search for the file name (API scope), and whether any fork exists — both stated in the report | not claimed |
 | Never | no push, no tag, no rewrite in this card | obeyed |
+
+### V9-49 — retarget to .NET 10 LTS (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| SDK | `dotnet --list-sdks` → `8.0.428`, `10.0.405` | pinned **10.0.405** in the root and `app/global.json` (`rollForward: latestFeature`) |
+| Branch | `git branch --show-current` → `net10` | work stays off `main`; the `net8` rollback is the current `main` head `4f148aa` until v1.0.0 is tagged |
+| Targets | 6 projects: Core `net10.0`; Services, ViewModels, PCManager, Helper, Tests `net10.0-windows` | all build |
+| Redundant reference | `dotnet restore` → `NU1510` for `System.Text.Json` in Core and ViewModels | explicit references removed (shared framework on .NET 10); package left the graph |
+| Packages | `dotnet list app/PCManager.sln package --outdated` (2026-12-11) | `Microsoft.Extensions.DependencyInjection(.Abstractions)`, `System.Management`, `System.ServiceProcess.ServiceController`, `System.Diagnostics.EventLog`, `System.Drawing.Common` → **11.0.1**; `Microsoft.NET.Test.Sdk` **18.13.0**; `xunit.runner.visualstudio` **4.0.2**. The former 8.0.x pins existed only because net8 had no net10 asset |
+| Breaking change 1 | `PCManager.csproj` `CopyElevatedHelper` globbed `..\Helper\bin\$(Configuration)\net8.0-windows\*.*` | **would have shipped no `FPM.Helper.exe`**; now `$(TargetFramework)`; `FPM.Helper.exe`/`.dll`/`.deps.json` verified in `bin\Debug\net10.0-windows` |
+| Breaking change 2 | `SYSLIB0057` on `X509Certificate.CreateFromSignedFile` in `AppSignatureService` and `AdbSignatureVerifier` | no replacement exists in `X509CertificateLoader` (it loads plain certificate files only), so the signer is now read through `CryptQueryObject`/`CryptMsgGetParam`/`CertFindCertificateInStore` in `Services/Interop/NativeMethods.cs` + `AuthenticodeSigner.cs`, and the certificate DER is loaded with `X509CertificateLoader.LoadCertificate`. **No suppression added.** A first attempt with `LoadCertificateFromFile` returned `Unsigned` for a really signed binary and `DeepUninstallTests` caught it — the test now passes against a real signed binary |
+| Breaking change 3 | `CA2022` in `N1ServicesTests` (unchecked `ReadAsync`) | byte count captured and the zero-read case returns early |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** (Debug and Release) |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build` | **856 / 856 passed**, 0 failed, 0 skipped |
+| Gates | `lint-xaml.ps1 -Strict`; `contrast-check.ps1`; `lint-i18n.ps1`; `IconGen -- --check`; `repo-audit.py`; `ignore-check.py` | **0 literals / 0 files**; contrast **OK both themes**; **79 files / 1,053 keys / 0 literals**; **113 icons / 213 geometries**; **0 errors** (191 pre-existing wording warnings); **0 problems** |
+| SBOM | `tools/generate-sbom.ps1` | **21 components** from 6 restored projects (one fewer than the 22 of the net8 graph: `System.Text.Json` left, everything else moved to 11.0.1/18.13.0) |
+| Installer | `build-installer.ps1 -Portable` | exit **0**; `FPM-Setup-1.0.0.exe` **52.3 MB**, `FPM-portable-1.0.0.zip` **73.4 MB**, ISCC "Successful compile (71.485 sec)", `SHA256SUMS.txt` + `sbom.cdx.json` written |
+| Docs/CI | `AGENTS.md`, `app/README.md`, `THIRD_PARTY_NOTICES.md`, `ci.yml`/`codeql.yml`/`release.yml` | .NET 10 + `dotnet-version: 10.0.x`, net10 output path, package table and SBOM note updated |
+| Startup / memory | `artifacts/measure-startup.ps1`, self-contained ReadyToRun publish of both trees, 3 runs each, `MainWindowHandle` polled every 20 ms, memory read 5 s after the window appears | **.NET 8**: 1402 / 1474 / 3144 ms cold start, working set **167.9–183.9 MB**, private **84.6–98.6 MB**. **.NET 10**: 1824 / 1924 / 2014 ms, working set **166.1–186.4 MB**, private **84.8–102.2 MB**. Steady-state memory is unchanged; the first run of each tree is cold-file-cache noise, so the ranges overlap and no speedup or regression is claimed |
+| Live | published `FPM.exe` opened its main window and `FPM.exe --exit` returned with **0** processes left | app starts on the .NET 10 runtime |
+| Not checked | a clean-VM install/uninstall of the rebuilt setup (owner-gated, no VM here); any CI run (nothing pushed); the four gates' output inside GitHub Actions; a long interactive session for WPF behaviour changes beyond startup; non-125 % DPI and screen-reader runs on .NET 10; Inno's per-user install of **this** build |
+
+### v8.2 §20 acceptance checklist — execution audit (2026-12-11)
+
+The v8.2 card list was already closed except the owner-gated release (V8-23), so this pass executed §20
+line by line against the tree instead of re-running cards. Each line below cites the evidence that
+proves it; nothing is marked passed on inspection alone.
+
+| §20 line | Status | Evidence |
+|---|---|---|
+| 460×680 default, System theme live, rail labels never clip | pass | `MainWindow.xaml:9` `Width="460" Height="680"`; V8-03a/03b captures and `ThemeResolutionTests`; rail label fix `b514edb` |
+| Pages follow §6.2 in gold, no Microsoft art/sentences/icons | pass (as last captured) | V8-21 150 captures × Light/Dark; V8-22 README; `repo-audit.py` 0 errors today (the 191 warnings are wording reviews) |
+| §6.3 surfaces: Health check / Deep cleanup windows, Process / Startup in-app with back arrow + Pop-out | pass | `FeatureWindowService` ctor wires `DeepCleanupViewModel` and `HealthCheckViewModel` through `FeatureWindow`; `MainViewModel.IsSubPage` drives the in-app back arrow |
+| Boost rocket stays inside the button; reduced-motion variants | pass | V8-05 `BoostVisualPolicy`/state tests |
+| Health check 7 stages, Cancel → Incomplete, Optimize → review → Confirm | pass | V8-06a/b/c runner tests (order, cancel, Unavailable) and the delete-free runner test |
+| Every merge M1–M9 keeps a chooser and an old route | pass | V8-04/10b/10c + `--tray-smoke` audit (16 pages / 11 windows) |
+| Toolbar pill + vertical dock + "…" flyout, edit live | pass | V8-13a/b/c (docked, layout migration, editor) |
+| Troubleshoot typed, confirmed, logged, refusal-tested | pass | V8-14b/c `HelperCommandValidationTests` + page flow |
+| Restore lists every FPM change with its undo path | pass | V8-15 (baseline, drift, startup journal, timeline filters) |
+| Debloat invisible and CLI-refused until enabled | pass | `Core/Debloat/DebloatFeatureGate.IsEnabled` reads `WindowsDebloatEnabled` (default off); V8-17 `--debloat` exits 3 when off |
+| Guided tour skippable and replayable; per-page help | pass | V8-19 (`987bd3b`) |
+| Settings searchable with per-section reset; About real | pass | V8-18 (`4d44c3e`) |
+| `build-installer.ps1`: setup + portable + checksums from a clean tree; version everywhere; `installer.iss` only | pass, re-run today | fresh `-Portable` run exit 0: setup **52.4 MB**, portable **73.4 MB**, SBOM 21 components; `sha256sum -c` **OK ×3**; version from `app/Directory.Build.props` (1.0.0); `git grep "FPM.iss"` matches only prose, no path |
+| Per-user silent install/upgrade/uninstall | pass (2026-12-10) | V8-02 / AR-37 / AR-47 round-trips; **not repeated today** |
+| All-users install | **open** | needs elevation; owner |
+| README real screenshots, install steps, safety model, credits, disclaimer | pass | V8-22; 18 relative links re-checked today, **0 missing** |
+| Repo description/topics and the published Release | **open** | external GitHub changes; owner confirmation only |
+| Every §3.1 carried requirement verified | pass except listed open rows | open: D-043 CPU temperature, live debloat apply, Android device actions |
+| `.gitignore` audit; `git ls-files` free of forbidden items; gitleaks clean | partly | today `git ls-files` matches **no** forbidden path and no tracked file exceeds 1 MB; **gitleaks is absent on this PC (AR-27)**, so "gitleaks clean" is not re-claimed — the last real scan (R4, 78 commits) was clean |
+| Dev-instance isolation exists and captures used it | pass | V8-00b, used by V8-21's 150 captures |
+| §3.2 "still valid" rows done or listed open | pass | `ACCEPTANCE_RUNS.md` ledger |
+
+**Two real defects found and fixed by this pass**
+
+1. `SHA256SUMS.txt` was written with `Set-Content`, i.e. CRLF, so `sha256sum -c` failed on WSL/Linux
+   (`'FPM-Setup-1.0.0.exe\r': No such file`) while the hashes themselves were correct. The build now
+   writes the file with LF through `[IO.File]::WriteAllText`, and the rebuilt output verifies:
+   `FPM-portable-1.0.0.zip: OK`, `FPM-Setup-1.0.0.exe: OK`, `sbom.cdx.json: OK`.
+2. `BoostCoordinatorTests.CompletedResultReturnsToIdleAfterSettlement` slept a fixed 400 ms for a 120 ms
+   settle timer and failed once during `build-installer.ps1` (1 failed / 855 passed) while passing
+   3/3 alone and twice in the full suite. It now waits for the phase to settle with a 5 s bound and
+   asserts the same thing, so a real regression still fails while thread-pool load no longer does.
+
+Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Portable` exit 0,
+`sha256sum -c` OK, `repo-audit.py` 0 errors, `ignore-check.py` 0 problems.
+
+### V9-01 — hygiene (2026-12-11, branch `net10`)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| Audit tools | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/tests/test_audit_tools.py` | **0 errors** (191 pre-existing wording warnings) · **0 problems** · 3/3 |
+| Ignore rules | `git check-ignore -v` on `New Prompts/AGENTS.md`, `farmanullah-readme/README.md`, `rust/target/x`, `app/artifacts/dev/Debug/net8.0` | the two owner folders were listed as `.New Prompts/` and `.farmanullah-readme/`, so with the leading dot **neither rule matched**; corrected to the real paths, `/rust/target/` added for the coming workspace, `/app/artifacts/` added so 17 MB of generated dev-instance output stops appearing as untracked. `git status` after: clean |
+| Provenance | `docs/legal/ASSET_PROVENANCE.md` | font row filled from `FontFamily` in `app/src` (only `Segoe UI Variable Text/Display`, `Segoe UI`, `Consolas`; no font file tracked) and a sounds row from `git ls-files` (no `*.wav`/`*.mp3`/`*.ogg`). The `author-logo.png` row claimed a file that **did not exist** on disk |
+| Logo (owner choice) | resized the owner's `farmanullah-readme/assets/logo.png` (2688×1512, 4.6 MB) to **320×180 PNG, 35 KB**, no crop, and wrote both demanded paths | `app/src/PCManager/Assets/Brand/author-logo.png` and `docs/branding/author-logo.png`; the provenance row now records the source, the resize and the date |
+| Fresh clone | `git clone --branch net10 . artifacts/clone-check` (HEAD `606e1f8`) → `dotnet restore` → documented build + test commands | build **0 warnings / 0 errors** and **856 / 856** tests from a clean checkout. The very first build of that clone reported 1 warning that did not reproduce on the rebuild and whose text was not captured — recorded as unproven rather than explained away |
+| Not checked | no `gitleaks` run (absent, AR-27); the owner folders stay untracked (ignored, not added) | stated |
+
+### V9-03 — licence gates (PARTIAL, 2026-12-11)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| UAD licence text | `grep -n "later version" reference/universal-android-debloater/LICENSE` → **4 hits**; `Cargo.toml` → `license = "GPL-3.0"` | the previously committed check claimed **0 hits** — wrong. All four hits are the GPL's own §5 note and the "How to Apply" appendix (line 640), i.e. boilerplate, not a grant. Corrected with the real output; reading stays **GPL-3.0-only** |
+| Data scope | `python` comparison of `reference/…/resources/assets/uad_lists.json` and the embedded copy | **2,400 entries, 0.81 MB, JSON-equal** — provenance of the shipped data is now exact (upstream `11f27c6`, `uad_gui` 0.5.1) |
+| Owner decision | answered in this session (2026-12-11) | **ask upstream, keep the data gated meanwhile**: nothing removed; Android debloat stays off by default, hidden until enabled and experimental; no new UAD-derived datum while the question is open. Written into `docs/legal/UAD_LICENCE_CHECK.md` |
+| Attribution | new `app/src/Core/Assets/android/UAD_NOTICE.txt`; `THIRD_PARTY_NOTICES.md` UAD block rewritten | names the upstream repo, commit, file, entry count, the GPL-3.0-only reading and the open question; the old text wrongly called the licences "compatible" and pointed at `universal-android-debloater-next-generation` |
+| Open finding | `grep -rn uad_lists app/src` | `Services/Android/PackageListProvider.cs` fetches `uad_lists.json` from `raw.githubusercontent.com` — a network path **outside the L26 allow-list**. Recorded as an open defect; not changed in this card |
+| Not checked | the upstream answer; any change to the Android module | stated |
+
+### V9-02 — Microsoft-material and label audit (2026-12-11)
+
+| Step | Command / evidence | Result |
+|---|---|---|
+| Search | `grep -ri "circle to act"`, `grep -rin "copilot\|bing\|edge quick\|windows 11 is"` over `app/src`, docs, README (build output and git-ignored plan/prompt files excluded) | **no "Copilot", no "Edge Quick Links", no "Windows 11 is"** anywhere in the product. "Bing" appears only as three tool **destinations** (`bing.com/translator`, a currency search, weather, images) and twice as the substring inside `probing` — no branded label |
+| Rename | `Circle to Act` → **`Capture & Act`** in `ToolboxService` (tool title), `AiToolWindowViewModel` (window title), `HomeViewModel` (strip comment + status line), `MainViewModel` (palette entry), `ToolboxViewModel` (shortcut-cleared line), `Strings.resx` (`Ui_a190164008`, `Ui_a82a648e93` → `Capture &amp; Act`, `Capture &amp; Act shortcut`), the Settings search keywords, two Core doc comments, `README.md` and `docs/dev/POPUP_SPECS.md` | 16 replacements in 11 files; `grep -ri "circle to act"` over the product and docs now returns **nothing**. Internal identifiers (`CircleToAct` settings property, `LaunchKind.CircleToAct`, tool id `circle-to-act`, Icon3D key) are unchanged on purpose so existing `settings.json` files keep working |
+| Brand list | Toolbox "Quick web links" description said "Open Bing, GitHub and Microsoft Learn." | now "Open your saved web destinations." — the URLs stay as data; no third-party brand is named in FPM's voice |
+| i18n | `lint-i18n.ps1` | **79 XAML files; 1,053 keys resolve; 0 hard-coded literals**. The Urdu file carries no `Circle to Act` key, so nothing to translate; neutral fallback still applies |
+| Gates | build; tests; strict XAML lint; contrast; IconGen; repo-audit; ignore-check | **0/0**, **856 / 856**, **0 literals**, OK both themes, 113/213, **0 errors** (193 warnings), 0 problems |
+| Wording triage | `repo-audit.py` warning classes | of 193 warnings, **36 are `image-needs-provenance-row`** (pre-existing: the tool wants `tools/repo-audit.allow.json`, which does not exist, so every tracked image warns) and **157 are `microsoft-wording-review`**. Every one of those is a legitimate component name FPM must reference — `Microsoft Store`, `Microsoft Defender`, `Microsoft PC Manager` (coexistence detection), `Microsoft Learn` (a link), `Microsoft Extensions`-style package names (already allow-listed in part) — **plus zero marketing sentences**. No row was silenced by editing the audit tool |
+| Not checked | no live window was captured with the new label (Home strip, AI Toolbox tile, palette row, Settings shortcut card); Narrator reading of "Capture & Act"; the rename is verified by build, tests, i18n and search only | stated |
+
+### V9-04 — rule engine core (2026-12-11, branch `net10`)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Model | `app/src/Core/Rules/`: `FactValue` (typed number/text/flag), `RuleModels` (`RuleScope`, `RuleSeverity`, `RuleOperator`, `RuleSuggestedAction`, `RuleCondition`, `RuleExpression`, `Rule`, `RuleOutcome` + statuses) | rules are pure data; no producer lives in this layer |
+| Facts | `RuleFactCatalog` — **8** fact names, each naming the real producer: `PcBoostService.GetMemorySnapshot` (`ram.used.pct`, `ram.available.gb`), `StorageService` + `DriveInfo` (`disk.system.free.pct`), `StartupManager` (`startup.enabled.count`), `ProcessService` (`proc.path.in_temp_or_appdata`), `AppSignatureService.Inspect` (`proc.signature.valid`), `WindowsBatteryProbe` (`battery.pct`, `battery.charging`) | a rule naming anything else is **rejected**, so a typo cannot silently disable it |
+| Evaluators | `RuleConditionMatcher` (pure; `>`, `>=`, `<`, `<=`, `==`, `!=`; hysteresis only widens a latch, never a limit) and `RuleEngine` (per-condition latches, continuous-hold window `forSeconds`, `cooldownSeconds`, `Reset`) | no I/O in either type: the caller supplies one fact snapshot, so tests decide everything with synthetic facts and the same inputs always decide the same way |
+| Loader | `RuleFileLoader` mirrors `rules.schema.json`: `schemaVersion` 1, closed property sets, id/fact patterns, scope/severity/operator/action enums, `explain` ≥ 10 chars, duplicate ids, ordering operators refused on non-numeric facts | every listed rejection is a `RuleFileException` with the reason |
+| Overrides | `RuleOverrides.Apply` — enable/disable, `forSeconds`, `cooldownSeconds`, per-fact thresholds | a bad entry (unknown id, wrong type, unknown fact, broken JSON) is **ignored and named in a warning list**, never silently dropped |
+| Starter file | `Assets/rules/starter.rules.json` kept unchanged; a test parses it, asserts **5** rules and that every fact it uses is in the catalog, then evaluates all five against a synthetic snapshot | all five reach `Fired`/`Holding` — none `Unavailable` or `NotMatched`, so the shipped file is honest about what FPM measures |
+| Tests | `app/tests/PCManager.Tests/RuleEngineTests.cs` — **11** facts: starter parse+evaluate, unknown fact, text ordering, unknown property, hold window, cooldown, hysteresis band, `any` + missing fact, disabled rule, override threshold, bad override warnings | suite **867 / 867** (856 + 11) |
+| Gates | build; `repo-audit.py`; `ignore-check.py`; `lint-i18n.ps1` | **0/0**, **0 errors** (193 warnings), **0 problems**, 79 files / 1,053 keys / 0 literals |
+| L17 | `RuleOutcome` carries `Rule`, status, reason and evidence only; `SuggestedAction` is advice and `ActsAutomatically` defaults false | no rule can widen a SafetyGuard limit |
+| Not checked | no runtime consumer: the Rules page (V9-05) is not built, `starter.rules.json` is still not loaded at startup, and no Home/Health/Process surface reads an outcome yet. No UI, so no Light/Dark or 360–1280 evidence exists for this card | stated |
+
+### V9-73 — elevated helper threat model (2026-12-11)
+
+| Topic | Verified finding | Proof |
+|---|---|---|
+| Pipe ACL | protected DACL `D:P(A;;FA;;;<userSID>)S:(ML;;NW;;;ME)`, one server instance, `PipeOptions.CurrentUserOnly` deliberately unused (documented why) | `Helper/PipeEndpoint.cs` read in full; no automated proof (needs a second account / live elevated run) |
+| Caller identity | **not implemented** — the ACL is the only control, and FPM is unsigned in v1.x so a signature check could not separate it from a same-user program | code read |
+| Replay (AR-43) | **no nonce, no sequence**; one-shot helper, so a recorded request needs a fresh UAC launch, but a same-user process can win the connection race and submit a typed command | **kept OPEN with this reason**; the fix needs client-image check plus nonce |
+| Command set / allow-lists | closed `HelperCommand` switch with a refusing default; fixed cleanup roots, service/volume/mode allow-lists, fixed exe + args | `ElevatedHelperTests` (3 existing tests) |
+| Domain input | moved `IsValidDomain` out of the helper into `Core/HostsDomainValidator` (same rules, now testable, plus `MaxDomainsPerRequest`) and wired `Helper/Program.cs` to it | **new `HelperThreatModelTests`**: 5 accepted, **19 refused** shapes (paths, `..`, wildcard, scheme, port, IP literal, spaces, tabs, backslash, long labels) + null/oversize + the 100 cap |
+| Limits / lifetime / logging / failure | 8 192-byte request cap read byte-wise, 60 s connect timeout, 3–30 min command timeouts, one request per launch; log carries no secrets but uses the legacy `FarmanullahPCManager` folder; a crash can leave a partially applied cleanup without an undo entry | documented as open items |
+| Document | `docs/dev/HELPER_THREAT_MODEL.md` filled for **every** heading, with open items listed | — |
+| Gates | build; tests; repo-audit; ignore-check | **0/0**, **893 / 893** (26 new), 0 errors, 0 problems |
+| Not checked | no live elevated launch: the pipe ACL and the 8 192-byte reader still have no automated proof; no new helper command was added (per the card) | stated |
+
+### V9-74 — schema versioning and migrations (2026-12-11) — **DONE**
+
+| Item | State | Proof |
+|---|---|---|
+| `Core/Persistence/SchemaMigrations` | **done**: `ReadVersion` (absent field = 0 = pre-versioning, unreadable JSON = −1), `TryUpgrade` (copies `<file>.v<from>.bak` first; on a throwing upgrade writes the original bytes back and returns false) | `SchemaMigrationTests` (7 version cases, success backup, failure restore) |
+| `settings.json` | **done**: `AppSettings.SchemaVersion`, load path refuses a newer schema without touching the file, migrates 0 → 1 after a backup, exposes `LoadNotice` for the Settings page, corrupt file → defaults + notice | `A_legacy_settings_file_is_read_and_stamped_with_the_current_version`, `A_settings_file_from_a_newer_fpm_is_never_rewritten`, `A_corrupt_settings_file_falls_back_to_defaults_and_says_so` |
+| Journals, quarantine index, rules overrides | **done**: `Core/Persistence/VersionedList` reads a 1.0 bare array as version 0 and writes `{schemaVersion, entries}`; cleanup history and the startup journal refuse to write when the existing file is unreadable or newer; the quarantine manifest throws instead of overwriting; debloat run records carry `schemaVersion` and newer ones are skipped and counted (`SkippedNewerRecords`); rule overrides from a newer FPM are ignored with a warning | `JournalSchemaTests` (10 tests: legacy array, envelope, newer, malformed, per-store read/write/refusal) |
+| Whitelist, growth watch, toolbox layout, popup history, usage store | **out of the card's list** — these are preferences and caches, not user data; they keep their current shape | stated |
+| Gates | build **0/0**, tests **918 / 918** (25 new across both halves), repo-audit 0 errors, ignore-check 0 problems | — |
+| Not checked | no real 1.0 profile was upgraded on disk (every fixture is synthetic); the Settings page does not yet display `LoadNotice` (that is V9-05) | stated |
+
+### V9-76 — governance and SPDX headers (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| Governance files | present and reviewed: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, `.github/CODEOWNERS`, `dependabot.yml`, `pull_request_template.md`, `ISSUE_TEMPLATE/{config,bug_report,feature_request,cleaner_false_positive,debloat_tweak}.yml`, `docs/GITHUB_SETTINGS.md` (owner checklist, nothing applied by the agent) | `ls` + read |
+| Duplicate forms | `bug.yml` and `feature.yml` were pre-v9 leftovers with the same names as the supplied forms; their extra fields (install method, confirmations, safety flow, alternatives) were **merged into** `bug_report.yml` / `feature_request.yml`, then the two stale files were removed | `git rm`; template folder now has exactly 5 files |
+| SPDX headers | `// SPDX-License-Identifier: GPL-3.0-or-later` on **587** tracked `.cs` files (13 already had it); the one tracked generated file (`Icons3D.g.cs`) is skipped by design | script output `added 587 already 13 generated-skipped 1` |
+| Header gate | `tools/repo-audit.py` now reports `spdx-header-missing` (aggregate warning, skips `.g.cs`/`.Designer.cs`); after the sweep the warning is gone | `files checked: 824 errors: 0 warnings: 194` |
+| Gates | build **0/0**, tests **905 / 905** after the header sweep | — |
+| Not checked | the header check is a **warning**, not an error, so a future file without a header will not fail the audit yet; no GitHub setting was changed (owner-only) | stated |
+
+### V9-05 — Settings → Rules page (2026-12-11) — **DONE**
+
+| Item | State | Proof |
+|---|---|---|
+| Overrides file | **done**: `Core/Rules/RuleOverridesFile` reads and writes `%LOCALAPPDATA%\FPM\rules\overrides.json` in the exact shape `RuleOverrides.Apply` consumes (`{schemaVersion, rules:[{id, enabled, forSeconds, cooldownSeconds, thresholds}]}`); a newer file is reported and not used | `RuleCatalogServiceTests.The_file_round_trips_without_losing_entries`, `A_newer_override_file_is_reported_and_not_used` |
+| Catalog service | **done**: `Services/Rules/RuleCatalogService` loads the shipped file from the **embedded** resource (`PCManager.Core.Assets.rules.starter.rules.json`, linked from `app/src/PCManager/Assets/rules/`), applies the overrides, saves them and re-applies, and resets by deleting the file | `The_shipped_rules_load_from_the_embedded_file`, `An_override_round_trips_through_the_file_and_is_applied`, `A_threshold_override_changes_the_condition_and_survives_a_reload` |
+| Fact snapshot | **done**: `RuleFactSnapshot` (pure aggregation, 8 tests) + `RuleFactSnapshotService` over the existing memory, system-drive, startup, battery and process measurements; the two process facts use a real `WinVerifyTrust` check (`AuthenticodeVerifier`), so "signed" is not guessed | `RuleFactSnapshotTests` (8) |
+| Page | **done**: Settings → Rules section, ordered by scope with each row naming its scope and severity, an Enabled toggle, an editable threshold for single-number rules, `Test now` (one measurement pass, per-rule status + evidence, and the facts that were **not** measured), and `Reset to shipped values` | `RulesViewModelTests` (4: toggle persists, reset restores, invalid threshold refused, test reports measured/unmeasured); screenshot `docs/images/rules-light-1280.png` |
+| Wiring | `SettingsSections` entry + search words, section expander, DI registrations, `RulesViewModel` on `SettingsViewModel` | build + the capture below |
+| Gates | build **0/0**, tests **935 / 935** (12 new), lint-xaml 0 literals, lint-i18n 80 files / 1061 keys / 0 literals, contrast-check OK, repo-audit 0 errors, ignore-check 0 problems | — |
+| Screenshot | `docs/images/rules-light-1280.png` — Light, 1280, dev instance, captured with `tools/capture-rules.ps1`; it shows the section header, the intro, both buttons and the first rule cards with their scope, condition, threshold box and toggle | opened and checked in this pass |
+| Not checked | Dark and 360/460/640 widths were **not** captured for this section; `Test now` was not clicked in the live app (the view-model test covers the same path with a stub snapshot); the embedded rule resource was not verified inside the installer output | stated |
+
+### V9-26 — release pipeline dry run (2026-12-11) — **pipeline hardened; dry run owner-gated**
+
+| Item | State | Proof |
+|---|---|---|
+| Actions pinned by SHA | **done**: `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), `actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73` (v6.1.0), `actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a` (v3.0.0) — each SHA read from the action's own release/commit page today, not from memory | `release.yml`; `python -c "yaml.safe_load(...)"` parses it (1 job, 9 steps) |
+| Permissions | **done**: job keeps `contents: write` and adds only `id-token: write` + `attestations: write` for the attestation; checkout now sets `persist-credentials: false` | same file |
+| Provenance attestation | **added** for the setup exe and the portable zip (the card lists it as a release asset) | step `Attest the build provenance` |
+| Draft dry run | **added** a `draft` workflow input (default false) so the dry run creates a **draft** release instead of publishing; the run itself needs the owner to tag `v0.0.0-test` | `docs/GITHUB_SETTINGS.md` § Release dry run |
+| README | **done**: new **Unsigned installer** subsection — why there is no signature, the exact `Get-FileHash` / `sha256sum -c` steps, what to do when the hash does not match, and what SmartScreen shows | `README.md` |
+| Gates | YAML parses; README link check **37 links, 0 missing** | — |
+| Not checked | **the dry run was not executed** — it needs a tag and a draft release, both owner-only; `ci.yml` and `codeql.yml` still reference `@v7`/`@v6`/`@v4`/`@v3` tags (follow-up, not this card); no signing step exists, by design | stated |
+
+### V9-27 — repo health and GitHub presentation (2026-12-11)
+
+| Item | State | Proof |
+|---|---|---|
+| README | already the full rewrite from the v9 package (265 lines, real screenshots only); the stale `.NET 8` badge is now `.NET 10` | `README.md` head |
+| Links | **37 links checked, 0 missing** (relative paths resolved on disk) | script output |
+| Social preview | **done**: `docs/images/social-preview.png`, 1280×640, composed from FPM's own emblem and text by `tools/make-social-preview.ps1` (no stock or generated art) | opened and checked in this pass |
+| `gh repo edit` command | already prepared in `docs/GITHUB_SETTINGS.md`; the owner runs it | — |
+| Gates | repo-audit 0 errors; ignore-check 0 problems | — |
+| Not checked | the README was not rendered on GitHub (no push); the social preview is not uploaded (owner action); no Dark-theme README image was added | stated |
+
+### V9-80 — MDM licence and architecture audit (2026-12-11) — **DONE (nothing copied)**
+
+| Item | Finding | Proof |
+|---|---|---|
+| Licence | **GPL-3.0-or-later**, compatible with FPM. `LICENSE` is the plain GPL-3 text; `Cargo.toml` `[workspace.package] license = "GPL-3.0-or-later"`; **all 20** `crates/*/Cargo.toml` use `license.workspace = true` | read crate by crate; recorded in `docs/legal/MDM_LICENCE_CHECK.md` |
+| Toolchain | edition 2024, `rust-version = "1.98"`; this PC has cargo/rustc **1.100.0**, so the vendored crates will build here | `cargo --version`, `rustc --version` |
+| Crates to vendor | `mdm-engine`, `mdm-torrent`, `mdm-tools`, `mdm-ipc` (adapted); `mdm-nmhost` later | table in the licence check |
+| Not reused | the egui app and **all** its assets (Lucide/Tango/Silk/Fluent/Adwaita/Breeze icons, browser logos, flags, app icon), `craft-libs` git deps, `mdm-cli`, `mdm-mcp`, and the adblock/debrid/geo/extract/aria2/remote/cnl/crash/version/android/filedialog crates | same table, with the reason per row |
+| ffmpeg | MDM's own recipe read: Windows build **LGPL 2.1+** (no `--enable-gpl`, Schannel TLS), Android **LGPL 3+** (OpenSSL 3). **FPM bundles nothing**: it uses the user's yt-dlp / ffmpeg / gallery-dl and reports a missing tool as "Unavailable" | `docs/legal/DOWNLOADS_TOOLS.md` |
+| IPC contract | written: named pipe with the helper's protected DACL, `ipc.json` discovery + token, one JSON line per message, **1 MiB** cap, `hello`/`init`/`ready` handshake, closed command and error lists, 500 ms progress coalescing, 60 s idle exit, versioned `state.json` | `docs/dev/DOWNLOADS_IPC.md` |
+| Gates | repo-audit 0 errors; ignore-check 0 problems; no code, no dependency and no binary added | — |
+| Not checked | the crates were **not** built or `cargo tree`-ed (that is V9-81, and it needs the vendoring first); MDM's optional engine features and their dependencies were not audited; no MDM binary was run and nothing was downloaded | stated |
+
+### V9-49b — Rust workspace, toolchain pin and CI stage (2026-12-13) — **DONE (deny/audit blocked)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Inventory | `docs/freebuff/v9/cards/V9-49b.md` step 1 assumes existing Rust crates | There were **none** in the tree, so the workspace starts with the first FPM-owned crate instead of an empty one (`cargo test` on an empty workspace fails with "the workspace has no members") |
+| Workspace | `rust/Cargo.toml` (resolver 3, edition 2024, `rust-version = "1.98"` from MDM's `Cargo.toml`, `license = "GPL-3.0-or-later"`, workspace lints), committed `rust/Cargo.lock` | Members `crates/framing`; `Cargo.lock` lists only `fpm-dl-framing` — **zero third-party dependencies** |
+| First crate | `rust/crates/framing` (`fpm-dl-framing`): the line framer and token matcher for the V9-80 IPC contract (1 MiB cap, `\n` framing, `hello`/`init`/`ready` handshake, constant-shape token compare) | 9 unit tests |
+| Toolchain | `rust/rust-toolchain.toml` → channel `1.100.0` (installed here; `rustc 1.100.0 (0ef1bc386 2026-11-09)`), components rustfmt + clippy | rustup read the file and used it for every command below |
+| Supply-chain config | `rust/deny.toml`: advisories v2, licence allow-list (incl. GPL-3.0-or-later), `multiple-versions = "warn"`, unknown registry/git = `deny` | In place for the first real run |
+| `cargo fmt --check` | `cd rust && cargo fmt --check` | **clean** (no diff) |
+| `cargo clippy -D warnings` | `cargo clippy --offline --all-targets -- -D warnings` | **clean**, 0 warnings |
+| `cargo test` | `cargo test --offline --workspace` | **9 passed, 0 failed** (+0 doc tests) |
+| `cargo build --release` | `cargo build --offline --workspace --release` | finished, `target/release` built |
+| `cargo deny check` / `cargo audit` | `cargo deny --version`, `cargo audit --version` | **NOT RUN — `error: no such command: deny` / `audit`.** Neither tool is installed on this PC and installing them needs a crates.io fetch the L26 allow-list does not cover; raised as **AR-48**. Nothing to inspect yet anyway (no third-party deps) |
+| Installer stage | `build-installer.ps1` new `== 3b/6 Rust` block: looks up `cargo` and throws "install the toolchain pinned in rust\rust-toolchain.toml" when absent, then runs `cargo test --offline --workspace` and `cargo build --offline --workspace --release`, failing the build on a non-zero exit; `-SkipTests` does not skip it | Script re-parsed with the PowerShell parser → **parse OK**; the two cargo commands were executed verbatim (9/9, release build finished) but the **full installer run was not re-executed** in this pass |
+| `.gitignore` | `/rust/target/` already listed (lines 23 and 100) | No change needed; `git status` shows no `target/` files |
+| CI job | `.github/workflows/ci.yml` new `rust` job, `working-directory: rust`: `rustup show active-toolchain`, `cargo fmt --check`, `cargo clippy --all-targets --locked -- -D warnings`, `cargo test --locked`; `actions/checkout` pinned by SHA, `persist-credentials: false`. No third-party toolchain action is used — the preinstalled rustup honours `rust-toolchain.toml` | SHA looked up, not remembered: `git ls-remote https://github.com/actions/checkout "refs/tags/v7*"` → `3d3c42e5aac5ba805825da76410c181273ba90b1 refs/tags/v7.0.1` (matches the pin) |
+| YAML validity | `python -c "yaml.safe_load(...)"` | jobs `['build-test', 'ui-gates', 'rust', 'secret-scan']`, 5 steps in `rust` |
+| Not checked | no `cargo deny` / `cargo audit` (AR-48); the CI `rust` job has not run (nothing is pushed, AR-23); the full `build-installer.ps1` was not re-run end to end, only its Rust commands and its syntax; no MDM code was vendored (V9-81) and nothing was downloaded |
+
+### V9-81 — download engine vendoring, scope check (2026-12-13) — **PARTIAL (blocked, nothing copied)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Upstream pin | `git -C reference/misterdownloadmanager rev-parse HEAD` → `0c453708a472f5a30bda022ba1f72eac683e6f6d`, commit date 2026-12-11 | Written into `rust/UPSTREAM.md` as the commit every future row uses |
+| Size of the chosen crates | `find crates/<c> -name '*.rs' \| xargs wc -l` → engine **47,874**, tools **46,083**, torrent **13,351**, labserver **12,151**, ipc **7,381** lines | Recorded; this is a multi-session port, not a copy of a small module |
+| Dependency shape | `crates/engine/Cargo.toml`: ~45 direct deps (tokio, reqwest, rustls, rustls-platform-verifier, hickory-resolver, suppaftp, socket2, rquickjs, brotli-decompressor, zstd, sha1/sha2/md-5/crc32fast, windows-sys, …), many as `workspace = true` (version-less until the workspace table is flattened) | Written into `rust/UPSTREAM.md` |
+| Blocker 1 — git dependency | `Cargo.toml:36` `craft-atomic = { git = "https://github.com/storytold/craft-libs", rev = "3eb5b528…" }`; `docs/legal/MDM_LICENCE_CHECK.md` excluded the `craft-libs` git deps, and `rust/deny.toml` sets `unknown-git = "deny"` | Engine cannot be vendored as-is: `craft-atomic` needs a local replacement or its own licence-checked vendoring. **Owner/plan decision** |
+| Blocker 2 — first Rust fetch | A build of the graph needs a crates.io fetch (the Rust equivalent of `dotnet restore`; no runtime network is involved and the card's "tests pass without Internet access" still holds) | Not started; called out explicitly because it is the first Rust fetch in this tree and mirrors the UAD network question |
+| Blocker 3 — C build step | `rquickjs` compiles QuickJS from C for the PAC parser; bindgen/libclang is only for 32-bit, win7 and Android targets, so `win64` avoids it | Recorded; needs a licence read of QuickJS before it is credited in `THIRD_PARTY_NOTICES.md` |
+| Not done | Nothing was copied into `rust/crates/`, nothing was built, nothing was downloaded, no `fpm-dl.exe`, no supervisor, no labserver test, no Mark-of-the-Web code | Stated plainly: V9-81 is **not** complete |
+
+### V9-81 — sidecar protocol layer (2026-12-13) — **PARTIAL (crate landed, engine still blocked)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New crate | `rust/crates/ipc` → `fpm-dl-ipc`, workspace deps only `fpm-dl-framing` + `serde`/`serde_json` | Implements `docs/dev/DOWNLOADS_IPC.md`: `ClientMessage` (init/add/pause/resume/cancel/list/limits/shutdown), `ServerMessage` (hello/ready/added/items/state/limits/progress/completed/failed/error/bye), `DownloadKind`, `DownloadState`, the **13** error codes, `DownloadItem`, `parse_client`/`parse_server`, `to_line`, and `Discovery` for `ipc.json` |
+| Contract details honoured | unknown properties ignored; unknown `type` → `ErrorCode::UnknownType` (not a closed pipe); `total` omitted when the server sent no length; `maxConnections`/`maxBytesPerSecond` camelCase; `protocol = 1` | Verified as **wire text** in `tests/protocol.rs`, not as Rust values |
+| Discovery file | `Discovery::{new, speaks_our_protocol, accepts_token, write_to, read_from, remove}` — atomic write (sibling `.tmp`, then rename), token compared with `fpm_dl_framing::token_matches`, a newer protocol is **spotted, not retried** | Tests cover round-trip, second write replacing the first, no `.tmp` left behind, malformed file → `InvalidData`, token mismatch, remove of a missing file |
+| Dependency fetch | `cargo test` fetched serde/serde_json from crates.io (`serde 1.0.230`, `serde_json 1.0.157` and 7 transitive crates) — the first Rust dependency fetch in this tree, the same class of build-time step as `dotnet restore` | Committed `rust/Cargo.lock` (112 lines); no runtime network, no MDM code |
+| Gates | `cargo fmt --all` applied; `cargo test --workspace` → **29 passed** (9 framing + 20 ipc), 0 failed; `cargo clippy --all-targets -- -D warnings` → **clean** (workspace lints: `unsafe_code = forbid`, `missing_docs = warn`, clippy `all` + `pedantic`) | Every file < 400 lines (largest 346) |
+| Licences | `cargo metadata --format-version 1` → 11 third-party crates, all MIT / Apache-2.0 / Unlicense / Unicode-3.0, each on `rust/deny.toml`'s allow-list | Added to `THIRD_PARTY_NOTICES.md` as the Rust dependency table, with the caveat that `cargo deny` has not run (AR-48) |
+| Not done | No pipe, no `fpm-dl.exe`, no supervisor, no engine, no labserver test, no Mark-of-the-Web; `mdm-engine` still blocked on the `craft-atomic` git dependency and its ~45-dep graph (see the entry above) | V9-81 remains **incomplete** |
+
+### V9-81 — Mark of the Web on finished downloads (2026-12-13) — **PARTIAL (crate landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New crate | `rust/crates/motw` → `fpm-dl-motw`, **no dependencies** | `ZoneTransfer::internet`, `render`, `parse`, `mark`, `read_mark`; constants `ZONE_STREAM = ":Zone.Identifier"`, `ZONE_INTERNET = 3`, `MAX_HOST_URL = 2048` |
+| What it writes | `mark()` writes `[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=<url>\r\n` into the file's own NTFS stream via `std::fs` on `<path>:Zone.Identifier`; the downloaded bytes and their hash are never touched | `the_downloaded_bytes_are_untouched` compares the file after marking; `the_stream_is_what_explorer_expects` asserts the exact text |
+| Guards | scheme allow-list `http`/`https`/`magnet` only; empty, over-long (> 2048) or **control-bearing** URLs refused (a `\r\n` would forge a second property); relative paths and any `..` component refused; a file that does not exist is refused | 14 tests, each refusal asserted by its error kind |
+| Read back | `read_mark` returns `None` when no stream exists, and parses a stream Windows or another download manager wrote, ignoring properties like `ReferrerUrl`; a missing or non-numeric `ZoneId` is `InvalidData` | `parsing_tolerates_the_properties_other_tools_add`, `a_stream_without_a_numeric_zone_is_invalid_data` |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `doc_markdown` hits fixed by wording, not by an allow); `cargo test --workspace` → **43 passed** (9 framing + 20 ipc + 14 motw), 0 failed | Files 191 + 209 lines |
+| Not checked | **No download was marked for real**, because there is no engine yet: the mark is proven against a file the test writes, not against a completed transfer. Explorer's *Unblock* checkbox, Office `Protected View` and SmartScreen behaviour for a marked file were **not** observed on this PC. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
+
+### V9-81 — versioned queue file for the sidecar (2026-12-13) — **PARTIAL (crate landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New crate | `rust/crates/store` → `fpm-dl-store` (deps: `fpm-dl-ipc`, serde, serde_json) | `Store::{open, items, notice, writable, replace_items, save}`, `StoreNotice::{MigratedFromVersionZero, NewerFile, Corrupt}`, `SCHEMA_VERSION = 1` |
+| Rule 1 — versioning | The file is `{ "schemaVersion": 1, "items": [ … ] }`; a **bare array** (the pre-versioning shape) and an object with `schemaVersion: 0` are both read and reported as `MigratedFromVersionZero` | `a_bare_array_from_before_versioning_is_upgraded`, `an_object_with_version_zero_is_treated_the_same_way` |
+| Rule 2 — newer FPM wins | A file with a higher `schemaVersion` is read for the items this build understands, reported as `NewerFile(n)`, and `save()` then fails with `PermissionDenied`; the test asserts the file's **bytes are unchanged** afterwards | `a_queue_from_a_newer_fpm_is_read_but_never_overwritten` |
+| Rule 3 — no silent wipe | Unreadable or shape-invalid JSON is copied to `state.json.corrupt.bak` before the queue starts empty, and the store stays writable | `a_corrupt_file_is_kept_beside_the_new_one`, `an_object_without_items_is_corrupt_rather_than_empty` |
+| Rule 4 — atomic | Sibling `.tmp`, then a rename over the target; the folder is created when missing | `saving_creates_the_folder_and_leaves_no_temporary_file` |
+| Same shape as the protocol | Items are `fpm_dl_ipc::DownloadItem` — the exact struct `list` answers with — so the file cannot drift from the wire format | type used in the crate's public API |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (two `assert_is_empty` hits fixed by asserting the length); `cargo test --workspace` → **53 passed** (9 framing + 20 ipc + 14 motw + 10 store), 0 failed | Files 194 + 233 lines |
+| Not checked | Resume data (segment map) is **not** stored yet — the contract leaves its shape open until the engine is vendored, and nothing is invented here. No sidecar process writes this file yet. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
+
+### V9-81 — the sidecar's own re-checks on a command (2026-12-13) — **PARTIAL (validation landed)**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Why | The contract's security rule 3 says the client validates and the **sidecar re-checks** | A token proves who the client is, not that its input is sane, so the checks live in the sidecar's own crate |
+| URL | `check_url`: `http://`, `https://`, `magnet:` only; `file:`, `ftp:`, `data:`, `javascript:`, protocol-relative, a bare Windows path, an empty value, control characters and > 8192 bytes are all `bad-url` | 11 tests; the control-character case is the header/log-injection one |
+| Folder | `check_dir`: absolute, no `..` component, exists, is a folder, and a **write probe** (create + remove a uniquely named empty file) succeeds; anything else is `bad-path` | `the_write_probe_leaves_nothing_behind` asserts the folder is empty afterwards; a file passed as a folder is refused |
+| Checksum | `check_checksum`: `sha256:`/`SHA256:` prefix or a bare value, exactly 64 hex digits, either case; `md5:`, `sha1:`, wrong length, non-hex and a padded value are `bad-checksum` | Covered in `both_checksum_spellings_of_a_sha256_pass` / `anything_that_is_not_a_sha256_is_a_bad_checksum` |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean; `cargo test --workspace` → **64 passed** (9 framing + 31 ipc + 14 motw + 10 store), 0 failed | No new dependency |
+| Not checked | Scheme matching is case-sensitive (`HTTPS://…` is refused) — deliberate, and stated in the test, because a browser never sends an upper-case scheme and accepting both spellings widens the parsing surface. No engine calls these yet. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly |
+
+### V9-81 — `craft-atomic` replaced (2026-12-13) — **blocker 1 of 3 cleared**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Why it was blocked | `mdm-engine` calls `craft-atomic`, which comes from `git = "storytold/craft-libs"`; that git source is excluded by `MDM_LICENCE_CHECK.md` and denied by `rust/deny.toml` (`unknown-git = "deny"`) | The engine could not be vendored with that dependency in place |
+| How small the surface is | `grep -rn "craft_atomic" crates/engine crates/ipc` → **7 call sites**: `download.rs` ×2, `state.rs` ×2, `repair.rs` ×1, `ipc/src/lib.rs` ×1 | Seven items total: `atomic_write`, `retry_rename`, `RenameRetry::platform()`, `WriteOptions::default()`, `with_new_file_permissions`, `NewFilePermissions::Private` |
+| Replacement | New crate `rust/crates/atomic` → `fpm-dl-atomic`, **no dependencies**: `atomic_write(path, bytes)` (temp file beside the target, then rename, parent folder created) and `retry_rename(RenameRetry, closure)` (20 attempts, 25 ms doubling to 200 ms ≈ 2.4 s) | `RenameRetry` is a value: `platform()`, `with_attempts()`, `with_delays()`, `attempts()` |
+| Why the retry exists | On Windows an antivirus scanner or the indexer holds a freshly written file for a few milliseconds and the rename fails with a sharing violation | `a_rename_that_meets_a_lock_succeeds_on_a_later_attempt` (fails twice, then succeeds) and `a_rename_that_never_succeeds_returns_its_last_error` (3 attempts, last error preserved) |
+| What is deliberately **not** reproduced | Upstream's `WriteOptions::with_new_file_permissions(NewFilePermissions::Private)` sets a private DACL through a Windows security call; this workspace forbids `unsafe` | Documented in the crate's module docs and in `UPSTREAM.md`: FPM writes its data files inside folders it creates with a user-only ACL, so the folder is the protection |
+| Other tests | new file leaves no temporary behind, replace over an existing file, 64 KiB binary content byte-identical, missing parent folder created, a zero budget is treated as one attempt, and 40 alternating 64 KiB writes never expose a mixed file | 9 tests |
+| Gates | `cargo fmt --check` clean; `cargo clippy --all-targets -- -D warnings` clean (one collapsible-`if` hit fixed by writing the filter, not by an allow); `cargo test --workspace` → **73 passed** (9 framing + 31 ipc + 14 motw + 10 store + 9 atomic), 0 failed | Files 151 + 168 lines |
+| Still blocked | Blocker 2 (the ~45-crate graph needs a crates.io fetch) and blocker 3 (`rquickjs` builds QuickJS from C) remain, and nothing from `mdm-engine` has been copied | V9-81 still incomplete; `cargo deny`/`cargo audit` still absent (AR-48) |
+
+### V9-81 — licence gate for the engine's dependencies (2026-12-13) — **blocker 3 cleared**
+
+| Item | Evidence | Result |
+|---|---|---|
+| What was read | `crates/engine/Cargo.toml` in the pinned upstream tree (`0c453708…`): every `[dependencies]`, `[target.*.dependencies]` and dev-dependency section → **53** direct dependencies; versions from that tree's `Cargo.lock`; licences from `cargo info <crate>@<version>` (published metadata, not memory) | `docs/legal/DOWNLOADS_DEPENDENCIES.md` (93 lines) carries the 53-row table |
+| Result | **53 / 53** resolved, **0** unknown; nothing proprietary; nothing that conflicts with GPL-3.0-or-later | Licence distribution: 33 × `MIT OR Apache-2.0`, 9 × `MIT`, 2 × `Apache-2.0 OR ISC OR MIT`, 2 × `CDLA-Permissive-2.0`, 2 × `Apache-2.0`, 1 × `BSD-3-Clause`, 1 × `BSD-3-Clause AND MIT`, 1 × `BSD-3-Clause/MIT`, 1 × `GPL-3.0-or-later` (the lab server), 1 × `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` |
+| Finding 1 | `webpki-root-certs` and `webpki-roots` are **CDLA-Permissive-2.0** (Mozilla's root certificates as data), which was **not** on `rust/deny.toml`'s allow-list and would have failed the licence check | Added to the allow-list with the reason in a comment. Not verified by a run (AR-48) |
+| Finding 2 | `brotli-decompressor` declares `BSD-3-Clause/MIT` — a slash, which is not valid SPDX, so `cargo-deny` reports an ambiguity | Needs a `[[licenses.clarify]]` entry with the crate's licence-file hash; **not** invented here because the tool cannot run on this PC (AR-48) |
+| Finding 3 — blocker 3 of the vendoring | `rquickjs`/`rquickjs-sys` compile QuickJS from C. QuickJS' licence read from `bellard/quickjs` `LICENSE` on 2026-12-13: MIT, "Copyright (c) 2017-2021 Fabrice Bellard, Copyright (c) 2017-2021 Charlie Gordon" | MIT is allowed, so the C build is not a licence problem; the two copyright lines are owed to `THIRD_PARTY_NOTICES.md` when the crate is vendored (nothing to credit yet) |
+| Not checked | Transitive dependencies (hundreds) were not enumerated — that is `cargo deny`'s job (AR-48); per-crate copyright lines were not collected; the `deny.toml` edit was not validated by running the tool | Stated in the document itself |
+
+### V9-81 — `mdm-engine` vendored and compiling in the workspace (2026-12-13) — **step 1 done**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Feasibility proven before copying | Built the crate in a throw-away tree under `rust/target/probe/` (git-ignored): flattened its 53 `workspace = true` versions from the upstream workspace table, pointed `craft-atomic` at `crates/atomic`, generated the six `[target.'cfg(…)'.dependencies]` sections | `cargo metadata` → **270 packages resolved**, 0 unresolvable; `cargo check` → finished. Two rounds of errors were **my manifest**, not the code: a Windows path written with backslashes, then the six `target` sections I had failed to emit (`windows-sys`, `windows-registry`, 5 errors) |
+| Vendored | `rust/crates/engine`: **40 `.rs` files, 29,635 lines** of upstream `src/` (the 47,874 figure included its `tests/` and `examples/`, which are not copied yet) | `// SPDX-License-Identifier: GPL-3.0-or-later` added as line 1 of all 40 files (upstream had no SPDX and no copyright line); nothing else in a header touched |
+| Local changes | `craft-atomic` → `fpm-dl-atomic` (one dependency line + its three calling files), flattened dependency versions, `browser-connection` off by default, own `[lints]` table (`unsafe_code = "allow"`, `missing_docs = "allow"`) instead of FPM's workspace lints, tests/examples not copied | All listed in `rust/UPSTREAM.md` under "Local changes to `mdm-engine`" |
+| Build | `cargo check -p mdm-engine` in the workspace → **Finished, exit 0** (141 crates checked in that run; the full graph is 270 packages, `Cargo.lock` now 320 entries) | The engine type-checks against FPM's replacement crate, on this PC, with no Internet at runtime |
+| Dependencies actually built | aws-lc-sys (BoringSSL), rustls, reqwest, tokio, hickory-resolver, suppaftp, socket2, zstd, brotli-decompressor, windows-sys 0.101, windows-registry; `rquickjs`'s C build is not reached because `browser-connection` is off | Heaviest C build in the tree now, and it succeeded here (cmake present) |
+| Gates after the change | `cargo fmt --check` on the five FPM crates → clean; `cargo clippy --workspace --exclude mdm-engine --all-targets --locked -- -D warnings` → clean; `cargo test --locked --workspace --exclude mdm-engine` → **73 passed**; `build-installer.ps1` re-parsed (OK); `ci.yml` re-parsed (6 rust steps) | Gates stay green with the vendored crate in the tree |
+| Policy changes this forced | CI and the installer now run `cargo check -p mdm-engine` and exclude it from `fmt`/`clippy`/`test`; the installer's Rust stage drops `--offline` and keeps `--locked` | Reason: vendored code is not FPM's code, and its unit tests need the lab server (step 3). Both files say so in a comment |
+| **Not checked** | The engine's own `#[cfg(test)]` modules **do not compile yet** (78 errors): they need `rcgen`, `tempfile`, `proptest`, `cap`, `sysinfo`, `brotli` and `mdm-labserver`, which are dev-dependencies and the lab server is not vendored. Nothing exercises the engine at runtime: no `fpm-dl.exe`, no pipe, no download. `cargo deny`/`cargo audit` still absent (AR-48) | Stated plainly: this is step 1, not the card |
+
+### V9-81 — lab server vendored, the engine's own suite runs offline (2026-12-13) — **step 3 under way**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Lab server vendored | `rust/crates/labserver`: 23 `.rs` files, 11,175 lines, plus its `assets/` test pages (`page.css`, `stream.js`, `feed.js` — `include_str!`ed by `pages.rs`, so the crate does not compile without them) | SPDX line added to every file; manifest flattened the same way as the engine's; no git dependency in its 26 dependencies, which were all checked before copying |
+| Test fixtures | `crates/engine/tests/` (17 fixture files + the integration tests) and `fuzz/seeds/zip_directory/` → `rust/fuzz/seeds/` (the one seed `src/remotezip.rs` embeds) | Without them the test target failed with 12 `couldn't read …` errors; with them it builds |
+| Engine dev-dependencies | Flattened from upstream's table: `cap`, `sysinfo`, `proptest`, `rcgen`, `serde_json`, `tempfile`, `brotli`, `tokio` (`test-util`), `mdm-labserver` (path) | `cargo test -p mdm-engine --no-run` → **EXIT 0**, 27 test binaries |
+| **Full engine suite run** | `cargo test -p mdm-engine` → **629 passed, 0 failed**, 27 test targets, **EXIT 0**, ~9 minutes on this PC | Everything ran against the **vendored loopback lab server**; no Internet, no real video or torrent |
+| Card's own list, evidenced by test names | resume: `planner::tests::save_resume_round_trip`, `a_download_resumed_after_its_address_expired_goes_on`, `spread_shares_a_resumed_download_among_more_connections`; redirects: `a_cookie_set_on_a_redirect_goes_back_to_its_host`, `a_name_only_the_redirected_answer_gives_is_the_files`, `pin_does_not_cross_hosts_or_redirects`; range errors: `content_range`, `a_cdn_ignoring_one_range_in_three_stays_segmented`, `a_cdn_ignoring_the_first_range_stays_segmented`; drops: `another_file_or_a_refusal_drops_a_mirror_at_once_a_hiccup_does_not`, `a_free_connection_takes_over_what_a_stalled_one_has_not_received`; limits: `limiter::tests::{limits_average_rate, counts_what_went_through, a_new_limit_applies_to_a_wait_already_started}` | The card's step-3 subjects are covered by upstream tests, run here |
+| Real defect found and fixed | First full run: **338 passed, 1 failed** — `cookies::tests::a_given_cookie_in_utf8_goes_as_it_came` panicked at `cookies.rs:422`. Cause: `header_for` built the `Cookie` header with `HeaderValue::from_str` (visible ASCII only), so a UTF-8 value `give` had accepted was silently dropped — contradicting both the test and `give`'s own comment. Fixed with `from_bytes`; recorded as local change 7 in `rust/UPSTREAM.md` | Re-ran the single test (pass) and then the whole suite (629 / 629). Not skipped, not allowed, not weakened |
+| Gates after the change | `cargo fmt --check` on the five FPM crates → clean; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` → clean; `ci.yml` parse → rust job runs `cargo test --workspace --locked`; `build-installer.ps1` parse → OK and its Rust stage is back to `cargo test --locked --workspace` | The exclusions that remain are for **lint posture** (vendored code) only; testing is no longer excluded |
+| Not checked | `fpm-dl.exe`, the pipe, the supervisor and MOTW wiring still do not exist, so nothing end-to-end has run; no Windows job has executed this workflow (AR-23); `cargo deny`/`cargo audit` still absent (AR-48) | V9-81 is not finished: steps 1 and 3's test foundation are in, step 2 is not |
+
+### V9-81 — FPM's side of the engine handshake (2026-12-13) — **step 2 started**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: discovery reader | `app/src/Services/Downloads/DownloadsDiscovery.cs` — `DownloadsDiscovery(Pipe, Token, ProcessId, Protocol)`, `SpeaksSupportedProtocol` (protocol 1), `TryLoad(path, out …)`, `TryParse(text, out …)` | Prints the contract's four properties; a missing file means "the engine is not running" and is not an error |
+| Defensive cases | Missing/blank/not-JSON/array/string text, each of the four properties missing, each of the wrong type, an empty pipe name or token, a file held open by another process | 21 tests; a **real bug found by them**: `JsonElement.TryGetInt32` **throws** on a non-number kind, so a `"pid":"1"` file crashed the reader instead of returning false — the kind is now checked first |
+| New: restart policy | `app/src/Services/Downloads/SidecarRestartPolicy.cs` — `DelayFor(attempt)` 1/2/4/8/16 s then a 30 s ceiling, `CanRestart` after **5** attempts, `Reset()`, `IsHealthy(uptime)` at 60 s | Pure value logic, no clock and no process, so the schedule is tested exactly as it runs: 10 tests, including that the ceiling is never exceeded over 40 attempts and that the policy gives up rather than respawn-looping |
+| Gates | `dotnet build app/PCManager.sln … --no-restore` → **0 warnings, 0 errors**; `dotnet test` → **966 / 966** (935 before this change, +31) | Two `using Xunit;` omissions and one `using var _` clash with an `out _` were the only build errors, fixed in the source rather than by disabling a rule |
+| Not done | No process is started and no pipe is connected: the supervisor that uses these two pieces, `fpm-dl.exe` itself and its pipe are **not written**. Nothing is registered in DI or shown in the UI yet, because there is nothing real to show | The card stays open; this is the half that can be built and proven before the binary exists |
+
+### V9-81 — the sidecar's pipe and three-line handshake (2026-12-13) — **step 2 transport in**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: transport crate | `rust/crates/pipe` (`fpm-dl-pipe`, deps `fpm-dl-framing`, `fpm-dl-ipc`, `serde_json`, `tokio`): `PipeServer::bind`/`accept`, `PipeConnection::{next_line, send_line, send_message}`, `HandshakeError`, `greet`/`greet_with`, `INIT_TIMEOUT` 5 s, `EXIT_PROTOCOL_MISMATCH` 3 | Windows-gated (`#[cfg(windows)]`); the contract's transport, framing cap and handshake, nothing else |
+| Name claim | `bind` creates the first instance with `first_pipe_instance(true)` and **keeps** it. `cargo test` caught the first version dropping the claiming instance to "reserve" the name — which released it, so a second process could bind the same pipe | Test `a_name_another_process_already_owns_is_refused` now proves a second `bind` fails with the Windows error kept |
+| Real bug 1 — empty line | `a_wrong_token…` and `the_handshake_completes…` failed with `ERROR_PIPE_NOT_CONNECTED (232)`. `fpm_dl_ipc::to_line` **already ends with `\n`**, and `send_line` appended another, so every handshake message was followed by an empty line. The client read the empty line as the answer and closed; the engine's next write then failed | Added `send_message` (writes a `to_line` payload as-is) and used it in `greet`; `send_line` stays for raw text. Debugged by bisecting with two transport tests that reproduced and then isolated the shape, then instrumenting `greet` — the fix is in the source, no test was weakened |
+| Real bug 2 — a refusal left the client waiting | The wrong-token test hung: `greet` returns `Unauthorized` but the test kept the connection, so the client blocked on a line that would never come. The contract says the connection **ends** on a refusal, so the test now drops it and reads EOF through a lenient helper | The engine must close the connection on every `HandshakeError`; `fpm-dl.exe`'s accept loop will do exactly that |
+| Tests | **12 / 12** (`cargo test -p fpm-dl-pipe`): handshake completes with the right token, wrong token gets no `ready`, a command instead of `init` is refused, another protocol number is reported with exit code 3, `greet_with` can announce a chosen number, silence times out (100 ms in the test), a line over the 1 MiB cap is refused, CRLF is accepted and stripped, a closed client is `Ok(None)` rather than an error, the name claim, two writes in a row, and a write after a read | Every case runs against a real named pipe on this PC |
+| Gates | `cargo fmt --all --check` → clean; `cargo clippy -p fpm-dl-pipe --all-targets -- -D warnings` → clean; suite run with `--test-threads=1` → 12 passed | A stale hung test executable held the output file (`LNK1104`) once; killed the leftover process, not the build settings |
+| Security deviation | The pipe uses Tokio's safe API, so its DACL is the process default (user, `SYSTEM`, `Administrators`), not the user-only protected DACL the contract asks for — a custom one needs the `unsafe` Windows-sys calls this workspace forbids. The token from `ipc.json` (user-only ACL) is still required before any command, so an administrator or `SYSTEM` gains nothing they cannot already do | Recorded in `docs/dev/DOWNLOADS_IPC.md` under Transport, with the reason and the condition to revisit |
+| **Not checked** | Nothing ran end to end: there is no `fpm-dl.exe`, so no process created this pipe, no `ipc.json` was written by it, no download started and MOTW was not applied to a real transfer. The client side is the test helper and the C# supervisor does not exist yet. Explorer/Office/SmartScreen behaviour unobserved; `cargo deny`/`cargo audit` still absent (AR-48) | V9-81 stays open: the binary and the supervisor are next |
+
+### V9-81 — `fpm-downloads.exe`: the sidecar runs a real download (2026-12-13) — **step 2 done**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: the binary | `rust/crates/sidecar` (`fpm-dl-sidecar`, bin `fpm-downloads`): `main.rs` (startup, single instance, `ipc.json`, accept loop, idle exit), `session.rs` (handshake, commands, event forwarding), `queue.rs` (queue, engine calls, completion work), `job.rs` (state mapping, progress coalescing, failure codes), `paths.rs`, `token.rs` | The contract's transport, commands and events, on top of `fpm-dl-pipe`, `fpm-dl-ipc`, `fpm-dl-store`, `fpm-dl-motw` and `mdm-engine` |
+| Single instance, discovery | `PipeServer::bind` failing means another sidecar owns the pipe → the second one exits **0** immediately; otherwise it writes `ipc.json` (pipe, 64-hex token, pid, protocol) and deletes it on the way out | Both exercised: the token is 32 random bytes from `getrandom`, never a fallback |
+| Commands wired | `add` (validates URL, folder, checksum, name and kind; refuses a duplicate URL+folder), `pause` (cancel + keep resume state, reported as **paused** although the engine says cancelled), `resume` (engine `resume` when a state file exists, else a fresh start), `cancel` (cancel + delete the resume state and the `.mdm.part`), `list`, `limits`, `shutdown` (`bye`, then exit 0) | A resumed download keeps its bytes; a cancelled one leaves nothing in the user's folder |
+| Engine driving | `Download::start_or_resume_own` with `Destination::Dir`/`Free`, resume states kept in `<data>/resume` (`state::keep_states_in`), a shared `Limiter` for the engine-wide rate, per-download `checksum` parsed by the engine's own `Hash` | Torrent, video and gallery kinds answer `error/internal` with the reason: this build's engine handles http and https only, which is the truthful answer rather than a promise |
+| Completion work | The ticker (250 ms) samples snapshots, emits one `state` per change plus `progress` at most every 500 ms (contract), on `done` hashes the finished file on the blocking pool and writes the Mark of the Web (`ZoneId=3` + `HostUrl`), then `completed` with the digest and the size off the disk | Failures map to the closed list (`disk-full`, `bad-path`, `cancelled`, `network`, `internal`) and the text has every `://`/`magnet:` word stripped, so no URL leaves in an error |
+| End-to-end evidence | `tests/sidecar.rs`, **3 / 3**: a spawned `fpm-downloads` + the **lab server** on loopback → `add` → `completed`: **256 KiB**, bytes equal to `content::fill(2, …)`, `sha256` equal to the file's own, `Zone.Identifier` present with `ZoneId=3` and a `HostUrl`, `list` shows `done` with `received` = size, `shutdown` → `bye`, process exit **0**, `ipc.json` gone; a wrong token closes the connection and the engine still serves the next client; another protocol number → exit **3** | This is the first real transfer FPM's own pipeline has done: no Internet, no torrent, loopback only |
+| Unit tests | 10 in the crate: the pipe name (shape, stability, case-insensitivity, two profiles), the file names, the 32-byte token, state mapping (nine engine states → the five of the contract, a user stop is `paused` not `cancelled`), failure codes, the error-text redaction, the item shape | 13 tests in the crate together with the end-to-end ones |
+| Gates | `cargo fmt --all --check` clean; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` clean; `cargo test -p fpm-dl-sidecar` **13 / 13**; the rest of the Rust suite unchanged | 98 Rust tests across FPM's crates now (85 + 13) |
+| Known limits | The pipe's DACL is the process default (recorded in V9-80's section and the contract). The sidecar is **not shipped yet**: `build-installer.ps1` does not copy `fpm-downloads.exe`, and nothing in the app starts it — that is the C# supervisor, next. The sidecar writes no log file; its notes go to stderr, which nobody captures in a GUI start. `cargo deny`/`cargo audit` still absent (AR-48) | V9-81 remains open for the supervisor and the packaging step |
+
+### V9-81 — the C# supervisor: start, handshake, restart (2026-12-14) — **step 2 closed**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: handshake | `app/src/Services/Downloads/SidecarHandshake.cs` — the client half of `hello` -> `init` -> `ready`, over a `TextReader`/`TextWriter` so the exact lines are testable without a pipe; a wrong protocol is refused **before** the token is sent; an `error` answer is read by code (`unauthorized`, `protocol`, anything else is `Unexpected`); a line over the contract's 1 MiB or an empty one is not buffered | Every refusal is a sentence with no secret in it — a test checks that no outcome carries the token |
+| New: connector | `app/src/Services/Downloads/SidecarConnector.cs` — `ISidecarSession` (send/read one line, dispose), `NamedPipeSidecarConnector` connects with the contract's 5 s `INIT_TIMEOUT` and normalises `ipc.json`'s `\\.\pipe\name` to the name `NamedPipeClientStream` takes; `IOException`, `TimeoutException` and cancellation answer `NotRunning` rather than throwing | A pipe path outside the local namespace is refused with the name that was wrong |
+| New: supervisor | `app/src/Services/Downloads/DownloadsSidecarSupervisor.cs` (397 lines) with `SidecarProcesses.cs` (status, outcome, process seam, `WindowsSidecarLauncher` using `UseShellExecute=false` + `CreateNoWindow`) and `SidecarStartup.cs` (discovery wait, pid liveness, file removal) | `EnsureRunningAsync` returns a running session, `StopAsync` sends the contract's `shutdown` and only kills after a 3 s grace, a crash waits `SidecarRestartPolicy`'s delay, a fifth death in a row ends in a sentence |
+| Discovery rule | A file whose `pid` is not alive is ignored: a crash leaves `ipc.json` behind and its pipe name would point at nobody. The started process is watched while waiting, so a second instance that exits 0 does not hang the caller | `SidecarStartup.IsAlive` uses `Process.GetProcessById`; both branches are exercised through the supervisor tests |
+| DI | `ServiceCollectionExtensions` registers `NamedPipeSidecarConnector`, `WindowsSidecarLauncher` and the supervisor as singletons | Ready for V9-82; nothing constructs it from the UI yet, so it still starts no process |
+| Tests | **37 new**: `SidecarHandshakeTests` (13 cases: ready, mismatch before init, error codes, non-object JSON, hang-up, empty token, no token in any message), `SidecarConnectorTests` (9: the two pipe-name forms and five refusals, a real named pipe speaking the contract, a wrong token, an unusable name), `DownloadsSidecarSupervisorTests` (8: missing binary, start + handshake, protocol mismatch, refused handshake, no discovery in time, crash restart after 1 s, five crashes give up, stop sends `shutdown`) | Build **0 warnings, 0 errors**; full suite **1003 / 1003** (966 before) |
+| Live check of the assumptions | Ran the built `rust/target/debug/fpm-downloads.exe` with `FPM_DOWNLOADS_DIR` set: it wrote `{"pipe":"\\\\.\\pipe\\fpm-downloads-eb69730cdc5cb08b","token":"<64 hex>","pid":8364,"protocol":1}` — the shape `DownloadsDiscovery.TryParse` demands, the pipe form `TryGetPipeName` strips — then deleted the file on idle exit (5 s in the test env) | Confirms the name (`fpm-downloads.exe`), the folder and the file the supervisor looks for are the ones the binary really uses |
+| Gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 / 0**; `dotnet test` → **1003 / 1003**; `tools/lint-xaml.ps1` → **0 / 0**; `python tools/repo-audit.py` → **0 errors** (196 pre-existing wording warnings); `python tools/ignore-check.py` → **0 problems** | Contrast/IconGen not run: no XAML, theme or icon file changed |
+| Real defect fixed (Rust) | `repo-audit.py` reported `secret-pattern[generic-assignment]` on `rust/crates/sidecar/tests/sidecar.rs` (a 13-character fake token inside quotes), and `cargo test -p fpm-dl-sidecar` failed **2 of 3** in parallel — both spawned sidecars derive their pipe name from `USERPROFILE`, so one lost the name and exited 0 without writing `ipc.json`. The test now sets `USERPROFILE` to its own temp folder; the fake token is shorter than the audit's 12-character floor | `cargo test -p fpm-dl-sidecar` **3 / 3 in parallel**; `cargo fmt --all --check` clean; `cargo clippy -p fpm-dl-sidecar --all-targets -D warnings` clean |
+| **Not checked** | The supervisor has **not** driven the real binary: no test starts `fpm-downloads.exe` (that needs the Rust build present, so V9-82 does it when the page calls the supervisor). No UI shows a start, a refusal or a restart. Crash recovery is proven against the process seam, not against a killed real sidecar. `cargo deny`/`cargo audit` still absent (AR-48) | V9-81 stays open for the packaging step below |
+
+### V9-81 — the engine ships with FPM (2026-12-14) — **packaging step**
+
+| Item | Evidence | Result |
+|---|---|---|
+| Script change | `build-installer.ps1`: the Rust stage sets `$rustBuilt`, and after the publish checks the script copies `rust\target\release\fpm-downloads.exe` into `publish\app\`, throwing if the stage reported success but the file is absent | The installer's `[Files]` section already copies `publish` recursively, so no `installer.iss` change was needed |
+| Release binary | `cargo build --release -p fpm-dl-sidecar --locked --offline` → **3 m 02 s**, `fpm-downloads.exe` **14,812,160 B** | The debug binary used in the earlier live check is a different build; this is the one that ships |
+| End-to-end installer run | `powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -Portable` → **exit 0**, ISCC “Successful compile (71.421 sec)”, setup **56.4 MB**, portable zip **79.5 MB**, SBOM **21** components, `SHA256SUMS.txt` over setup + zip + SBOM | Previous sizes were 52.3 / 73.4 MB; the difference is the sidecar plus compression |
+| Proof the file really is in the artifacts | `ls publish/app/fpm-downloads.exe` → **15,413,248 B**; `unzip -l installer-output/FPM-portable-1.0.0.zip` → `15413248  2026-12-14 11:53   fpm-downloads.exe` | The setup is built from the same folder by `[Files]`, so it carries the same file; the setup itself was not unpacked |
+| Notices | `THIRD_PARTY_NOTICES.md` states the sidecar is FPM's own GPL-3.0-or-later binary built from `rust/crates/sidecar`, not a third-party product | The Rust crate table beside it is unchanged and still unverified by `cargo deny` (AR-48) |
+| **Not checked** | No install-and-run on this build: nothing in the UI calls the supervisor yet, so an installed FPM would start no engine and show nothing. The setup was **not** unpacked to confirm the entry by hand (only the publish folder and the portable zip were inspected). The SBOM still lists NuGet components only — the Rust binary and its crates are covered by the notices table, not by CycloneDX. A **development** run still has no binary beside `bin\Debug`: copy `rust\target\release\fpm-downloads.exe` there by hand until a build target does it | V9-81's remaining item is the live wiring in V9-82 |
+
+### V9-82 — the page's data source: `list` over a session (2026-12-14) — **step 1 started**
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: models | `app/src/Core/Downloads/DownloadModels.cs`: `DownloadKind` (http/torrent/video/gallery/**Other**), `DownloadState` (the contract's six plus **Unknown**), `DownloadItem` with `DisplayName` (requested name, else the URL's last segment), `Fraction` (**null** when no length was sent) and `SizeText` ("Unavailable (N so far)" rather than 0 %) | Read from `rust/crates/ipc/src/message.rs`, not guessed: `fpm-dl-ipc` uses `rename_all = "camelCase"` on the item and `lowercase` on both enums |
+| New: client | `app/src/Services/Downloads/DownloadsClient.cs`: `ListAsync` writes `{"type":"list"}`, waits the contract's **10 s** acknowledgement window, skips the `progress`/`state`/`completed`/`failed` events that can arrive before the answer, and returns `DownloadsListResult(Items, Error)` — a closed pipe, a timeout or an answer outside the protocol each becomes a sentence with an empty list | Only `list` is implemented: `add`, `pause`, `resume`, `cancel` and the detail fields come with the card that uses them, so nothing is written that nothing calls |
+| Tolerant reading | An item missing `id`, `url` or `dir` is dropped rather than filled in; a missing `total` stays null; a missing `name` falls back to the URL; a `kind` or `state` this build does not know becomes `Other`/`Unknown` | No row is ever invented and no unknown value is silently mapped onto a real one |
+| Tests | **10** in `DownloadsClientTests`: a full item, events before the answer, no length → "size unknown", an `error` answer, a closed pipe, a non-protocol line, a silent engine timing out at 100 ms, torrent + paused, an unknown kind/state, and an item without an id being dropped | Build **0 warnings, 0 errors**; suite **1013 / 1013** |
+| Gates | `repo-audit` **0 errors**, `ignore-check` **0 problems**, all three files under 400 lines (123 / 253 / 170) | No XAML or theme file touched, so the lint/contrast gates are unchanged |
+| **Not checked** | **No page exists**: no XAML, no navigation entry, no view-model, no capture, so there is nothing to look at and no 4 widths × 2 themes evidence. The client has not spoken to a real sidecar either — the supervisor test suite and this one both use seams. The detail sheet's segment map and speed graph, the mini window and the toolbar widget are all still open | V9-82 splits: page next, then detail sheet, then mini window + toolbar + the 10 000-row frame trace |
+
+### V9-82 — the queue can be driven: add, pause, resume, cancel (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: commands | `DownloadsClient` gained `AddAsync`, `PauseAsync`, `ResumeAsync`, `CancelAsync`, all on one private `AskAsync` that writes a command and reads until its answer type, skipping events about other downloads | `list` was refactored onto the same path, so all five commands share one timeout and one refusal vocabulary |
+| Wire shape | Checked against `rust/crates/ipc/src/message.rs`: `DefaultIgnoreCondition.WhenWritingNull` makes an `add` send exactly the fields supplied — the test asserts the whole line `{"type":"add","url":…,"dir":…,"kind":"http"}` rather than a substring | `kind` is sent lowercase (`http`/`torrent`/`video`/`gallery`), `id` for the three state commands |
+| Client-side refusals | `DownloadsRequest.Check`: empty or non-absolute URL, a scheme outside http/https/magnet (`file:`, `ftp:` named in the sentence), a control character, a relative save folder; `PauseAsync`/`ResumeAsync`/`CancelAsync` refuse an empty id | A refused request is **never written to the pipe** — the tests assert `session.Sent` is empty, not just that an error came back |
+| Answers | `added` → the id (a reply without one is an error, not a guessed value); `state` → the mapped `DownloadState`; `error` → the engine's own sentence | 4 new answer tests plus the skipped-progress case |
+| Tests | **14** in `DownloadsCommandsTests` (an add's exact JSON, all fields, four refused addresses, a relative folder, an `error` answer, three state commands with their exact JSON, state mapping, an empty id, progress for another download) | Build **0 / 0**; suite **1027 / 1027** (1013 before) |
+| Gates | `repo-audit` **0 errors**, `ignore-check` **0 problems**, files 337 / 56 / 172 lines | No XAML or theme file touched |
+| **Not checked** | Still **no page and no capture**: nothing calls these commands yet, and none of them has run against a real sidecar — only against a scripted session. `limits`, the detail sheet's fields, the mini window and the toolbar widget remain open | The page is the next session, and it needs the i18n keys and the Pop-out surface registered |
+
+### V9-82 — the Downloads page (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: page | `app/src/PCManager/Views/DownloadsView.xaml` + `.xaml.cs` — header (back arrow, breadcrumb, title, subtitle, Refresh, Pop out), empty-state card, `ListBox` with `VirtualizingPanel.IsVirtualizing=True`/`Recycling`, row template (name, state, folder, size, progress bar, Pause/Resume/Cancel), status bar. `HidePopOut()` for the window copy | Every text is `{loc:T}`/`{loc:Name}`; spacing and colour go through tokens |
+| New: view model | `app/src/ViewModels/DownloadsViewModel.cs`: `RefreshAsync` → supervisor → `list`; `IsUnavailable`/`UnavailableMessage` for every refusal; `IsEmpty`/`HasItems` for a real empty queue; `DownloadRowViewModel` derives `Percent`/`HasTotal`/`StateText` and the three state-gated commands | 14 tests with a fake `IDownloadsQueue`: good read, empty queue, missing engine, refused list, protocol mismatch, button visibility per state (5 cases), missing length hides the bar, 25 % for a sent length, pause reaches the engine then re-reads, a refused command is shown and not re-read |
+| New: facade | `app/src/Services/Downloads/DownloadsQueueService.cs` (`IDownloadsQueue`) puts the supervisor, handshake and protocol client behind five methods, so the page never knows whether the engine had to be started | Registered in DI; `Session` was added to the supervisor for it |
+| Wiring | `PageKeys.Downloads`, `FeatureSurfaces.Downloads` (landscape, own chrome), rail entry after Files, `MainWindow.GetPageView`, `FeatureWindowService` (+ its ctor and the `App.xaml.cs` delegate), `collection.AddSingleton<DownloadsViewModel>()`, 10 resx keys | Two existing guard tests failed and were **satisfied, not bypassed**: every `PageKeys` literal needs a tray route (`TrayRoutes.Pages`) and a help topic (`HelpCatalog`) — both added |
+| Live capture, real engine | Copied the release `fpm-downloads.exe` into the dev output, opened the page in the dev instance through `tools/capture-matrix.ps1 -ExePath …` at 360/460/640/1280 in Light and Dark (`artifacts/v9-82/downloads-{light,dark}-{360,460,640,1280}.png`). The header read **"Queue read at 12:12."** with the empty-state card: the supervisor started the real Rust engine and the C# client got a real `items` answer | This is the first time the whole chain ran: FPM → supervisor → pipe → handshake → `list` → page |
+| Real defect the capture found | The first set of captures showed the empty `ListBox` painting a white slab over the empty-state card — glaring in Dark, and it hid the card entirely at 1280 Light. `HasItems` now hides the list until it has a row, and the list background is transparent | Re-captured all eight; both themes show only the card |
+| Gates | Build **0 / 0**; suite **1041 / 1041**; `lint-xaml` **0 literals**; `lint-i18n` **81 files / 1,071 keys / 0 literals**; `contrast-check` OK both themes; `repo-audit` 0 errors; `ignore-check` 0 problems | No leftover `FPM.exe` or `fpm-downloads.exe` after the runs (the engine idles out) |
+| **Not checked** | Only the **empty** queue was captured: nothing in the UI can add a download yet, so no row, no progress bar and no Pause/Resume/Cancel has been seen live. Those commands are unit-tested only. The add dialog, the detail sheet (segment map, speed graph), `limits`, the mini window, the toolbar widget and the 10 000-row frame trace are still open. Automation names were added but not probed with UIA for this page, and no Narrator read was made. `capture-matrix.ps1`'s default exe resolution picked a stale `FPM.exe` (its home page still said "Circle to Act", from before V9-02); passing `-ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe` fixed it — worth fixing in the script | V9-82 remains open for the rows' live path, the add dialog, the detail sheet and the second step's mini window/toolbar/perf |
+
+### V9-82 — the add dialog, and two defects it exposed (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| New: add panel | `DownloadsView.xaml` gained a card in the page body, opened by the header's secondary button: link box, save folder box, a `Choose folder…` button that uses .NET's `OpenFolderDialog` from code-behind (the view model owns the path, so no view model depends on a window class), Add, and its own status line | 12 resx keys; every string `{loc:T}` / `{loc:Name}`; the panel is the same card style as the rest of the page |
+| New: add flow | `DownloadsViewModel.AddAsync`: creates the save folder (`Downloads\FPM` by default, as the plan names), sends the link, shows the engine's own refusal in the panel and **leaves the queue alone** when it fails, closes the panel and re-reads the list when it succeeds | 3 tests: add → the link and folder reach the facade, then exactly one re-read; a refused add → the sentence, no re-read, the link is still in the box; an unusable folder → "That folder cannot be used" and nothing sent. Suite **1044 / 1044** |
+| Real defect: every page header lost its actions | App updates showed only `Pop out` — its `Check` button was missing too. `SubPageHeader.Register` derives the dependency property's type from its *default value*, so `PrimaryCommand`/`SecondaryCommand` were registered as **`string`**; every command was rejected by the DP and the callback that makes the buttons visible always saw `null` | Fixed by registering both with `typeof(ICommand)` and the reason written beside them. This had hidden the primary and secondary action of **every** in-app page, not only Downloads |
+| Real defect: template strings | The row's Pause/Resume buttons rendered the literal text `System.Windows.ResourceReferenceExpression`: `{loc:T}` returns a `DynamicResource` expression, which a `DataTemplate` does not resolve for `Button.Content`. The labels now bind the localization indexer, as FPM's other row templates do | Visible in the first captured row, fixed, then re-captured |
+| Real defect: rows clipped | `ListBox` items did not stretch, so a row was as wide as its text and the size label was clipped away. `HorizontalContentAlignment="Stretch"` on the list and on the item container | Rows now fill the card at 640 and 1280 |
+| Real defect: the engine named a download after the folder | `add` without `name` leaves the destination as the folder; `Job::item()` then reported `dest.file_name()`, so the row said **`FPM`** (the folder) and never showed the link's own name | `item()` reports `name: None` while the destination is still the folder. Rust unit test added; `cargo test -p fpm-dl-sidecar` **3 / 3**, `fmt` and `clippy -D warnings` clean; release rebuilt |
+| Busy clicks | `RefreshCommand`/`AddCommand` are now `CanExecute: !IsBusy` and `IsBusy` notifies both, so a click during the engine's cold start is disabled rather than silently dropped (the first live attempt was lost exactly that way) | `OnBusyChanged` override |
+| Live add, real engine | UIA probe (`artifacts/v9-82/add-probe.ps1`, throwaway): select the rail row → open the panel → `ValuePattern` the link `http://127.0.0.1:8090/gen/2M/sample.zip` → invoke Add → wait → Refresh → capture at 640/1280 in Light and Dark. The row that appeared is a real item from the Rust engine, and `%LOCALAPPDATA%\FPM\downloads\state.json` written by that engine reads `"state": "done", "received": 2097152, "total": 2097152` | The whole chain now runs from the UI: page → add → pipe → engine → file written and marked |
+| The suspected divergence was **not** a defect | The row read `Queued / 0 B` while `state.json` read `done`. Cause: the probe clicked a button whose accessible name it had guessed (`Refresh the queue`); the real name is **`Refresh the download queue`**, so the list was never re-read after the add. With the right name the same run shows `Done` and `2.0 MB` in both themes at all four widths | An engine that cannot reach its server does stay `running` with `0` bytes instead of failing, which the page can only render as an unfinished row; recorded in `docs/dev/DOWNLOADS_IPC.md` |
+| Gates | Build **0 / 0**; suite **1044 / 1044**; `lint-xaml` 0 literals; `lint-i18n` **81 files / 1,081 keys / 0 literals**; `contrast-check` OK both themes; `repo-audit` **0 errors** (197 warnings, all the pre-existing `microsoft-wording-review` class, which also fires on the `schemas.microsoft.com` XAML namespace); `ignore-check` **0 problems**. Rust: tests 3 / 3, `fmt --check` and `clippy -D warnings` clean, release binary rebuilt | No `FPM.exe` or `fpm-downloads.exe` left running afterwards |
+| Captures | `artifacts/v9-82/downloads-added-{light,dark}-{360,460,640,1280}.png`: each shows one real row from the engine — `sample.zip`, its folder, **`Done`**, **`2.0 MB`** and a full progress bar — with `Add download`, `Refresh` and `Pop out` in the header | First time a completed download is seen in the page |
+| **Not checked** | Pause/Resume/Cancel have never been clicked on a live row (unit-tested only). The folder picker was not driven: it is a modal shell dialog, and the default folder was used. No UIA/Narrator pass was made on the panel itself, and the panel's own open/closed visuals and its error line were not photographed | The next evidence gap |
+| Found while capturing, **not fixed** | At 360 the shared `SubPageHeader` squeezes the title column until `Downloads` breaks mid-word (`Download` / `s`), because this page has two actions plus Pop-out in the Auto column. That is the shared header grammar rather than this page's mark-up, so it is left for its own card | Everything from 460 up is clean |
+
+### V9-82 — pause, resume and cancel on a live row (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Live actions | UIA probe (`artifacts/v9-82/row-actions.ps1`): added `http://127.0.0.1:8090/gen/2M/slow.bin?rate=64K` (the lab server's `rate=` fault slows the body so the transfer lasts long enough to act on), then clicked the row's own buttons: **Pause** → **Resume** → **Cancel**, refreshing and capturing after each step | Every click went through the page's command, the pipe and the engine: `state.json` read `running` → `paused` → `running` → (no items). Captures: `artifacts/v9-82/row-{running,paused,resumed,cancelled}-{light,dark}.png` |
+| What the row shows | `Downloading` with a **half-filled bar** and `Pause`/`Cancel`; `Paused` with a full bar, `Resume`/`Cancel` and `2.0 MB`; after Cancel the empty-state card with `Nothing is queued.` | This is the first time the row's state-gated buttons ran against a real engine — until now they were unit-tested only |
+| **Found: resume renames the download** | Resuming produced a second item, `slow (1).bin`, at 1,991,808 / 2,097,152 bytes, while the paused item's file was still on disk as `slow.bin`. The engine numbers a taken name, so the resumed job writes beside the partial file instead of continuing it | Not fixed here: it is the engine's naming, and the page faithfully shows what `list` says. Recorded in `docs/dev/DOWNLOADS_IPC.md` as the next engine item (resume should reuse the paused job's destination) |
+| **Found: cancel removes the row** | After Cancel the engine's queue holds no item at all, so the page shows the empty-state card rather than a `Cancelled` row, although the contract has that state | Honest — the page shows what it is given — but a user loses any trace of what they cancelled; recorded with the resume finding |
+| **Found: size reads as a total, not a progress** | While `Downloading` at about 75 %, the row read `2.0 MB` (the file's length) with no "received so far" figure and no speed, although the contract's `progress` event carries both | Not fixed: the list carries no speed and the page does not read events yet. Recorded as the row's next polish step |
+| Gates | No app or Rust source changed in this step (probe only) — build/test state is the one recorded above | `git status` clean apart from this log |
+| **Not checked** | Pause/Resume/Cancel at 360/460 (only 640), the toolbar widget and mini window, a cancelled row's persistence across a restart, and the engine's behaviour when the server drops mid-resume | — |
+
+### V9-82 — resume continues the download it paused (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Defect | Pausing `slow.bin` and resuming produced a **second** job, `slow (1).bin`, written beside the partial file. Cause: a job added without a name starts with its **folder** as the engine destination, so its resume state is filed under the folder key; `resume` recomputed the key from `job.dest`, which by then was the resolved file name, found no state and started a fresh transfer | Found by the live row-action run recorded above, not by a unit test |
+| Fix | `Job` now carries `resume_state`, the exact path the engine was given at add time; `resume` uses it (falling back to the file key only for jobs restored from `state.json`), and refuses honestly — "the resume state was not kept, so this download cannot continue where it stopped" — when no state exists instead of silently starting over | `rust/crates/sidecar/src/job.rs` (+ field and the two test literals), `queue.rs` (`add`, restore in `open`, `resume`) |
+| New test | `a_paused_download_resumes_into_the_file_it_started`: 2 MiB at `rate=64K`, wait for a progress with bytes, pause, assert one item named `r.bin`, resume, then assert the **same id, the same name and no `r (1).bin` on disk** | Rust suite **4 / 4** integration + **11 / 11** unit; `fmt --check` and `clippy -D warnings` clean; release binary rebuilt |
+| Proven again through the page | Release binary back in the dev output, `?rate=8K` so the transfer cannot finish early: `running 237,568` → `paused 352,256` → **`running 622,080`**, one item named `slow.bin` throughout, in Light and Dark (`artifacts/v9-82/row-{running,paused,resumed,cancelled}-*.png`) | The resumed transfer continues from the paused bytes rather than restarting, and the row keeps its name |
+| **Unresolved observation** | One run's first add reported `slow (1).bin` with a clean folder, which looked like a fresh add inheriting stale state from `resume/`. Clearing `resume` between runs made the next run consistent, but that is not proof: a finished download deletes its own state file, and a per-job (`id`-keyed) resume state — implemented and tested — **changed nothing**, because the test that adds a second link after a finished one passes with either key. It was reverted rather than kept on faith | No speculative fix is in the tree. The likelier cause, written in `docs/dev/DOWNLOADS_IPC.md`, is the engine numbering the name while the previous run's file was still on disk |
+| **Not checked** | A resume after the app (not just the engine) restarts, and a resumed download that reaches `Done` with the mark of the web — the row-actions run cancels before completion | — |
+
+### V9-82 — a downloading row shows what it has, not just what it needs (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Change | `DownloadItem.SizeText` now reads **"received of total"** while a download is unfinished (`184.0 KB of 2.0 MB`), the file's size once it is `Done` or fully received, and keeps `Unavailable (N so far)` when the server sent no length | Previously every row with a length printed only the total, so a 17 % download looked like a finished 2.0 MB file — the defect recorded after the first live captures |
+| Tests | `ARunningItemShowsWhatItHasAndWhatItNeeds` (1.0 MB of 2.0 MB, `Fraction` 0.5) and `AFinishedItemShowsOnlyItsSize` (2.0 MB) in `DownloadsClientTests` | Build **0 / 0**; suite **1046 / 1046** (1044 before) |
+| Live | Same row-action run at `?rate=8K`: the row read `Downloading` + `184.0 KB of 2.0 MB` with the bar at about 9 %, and `Paused` + `329.0 KB of 2.0 MB` after Pause, in Light and Dark (`artifacts/v9-82/row-{running,paused}-{light,dark}.png`) | The number now matches the bar and the engine's `state.json` counters |
+| **Not checked** | Speed is still absent: it only exists in the contract's `progress` events, which the page does not read. A row whose server sent no length still cannot show a percentage, by design | The detail sheet's segment map and speed graph wait on the same event stream |
+
+### V9-86a — Install v9.5 / v3 support package & agent skill files (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Package sync | Copied v3 additions from `New Prompts/` without clobbering post-v1 repo edits: `FPM_V9_00_START_HERE.md`, `FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md`, cards `V9-86a`…`V9-95`, and 4 new skill files into `docs/readiness/skills/` (`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md`, `fpm-coding-standards-rust.md`, `fpm-scripts-and-registry-safety.md`) | `FPM_Master_Plan_v9.md` was already identical (`SHA256: 19AA4977…`) |
+| `AGENTS.md` | Merged the v9.5 skill list (all 9 project skills, read on every card) while preserving the V9-49 `.NET 10 LTS` header | Updated |
+| Law check | Reviewed all 4 new skill files against `FPM_V9_00_START_HERE.md` L1–L29 | No contradictions found |
+| Gates | `python tools/repo-audit.py` → **0 errors** (197 warnings, 1018 files); `python tools/ignore-check.py` → **0 problems** (1026 files); `python tools/tests/test_audit_tools.py` → **3 / 3 OK** | All Python gates green |
+| **Not checked** | `dotnet build`, `dotnet test`, `lint-xaml.ps1`, `contrast-check.ps1`, `IconGen`, and Rust gates were not run (docs/skills-only card; working tree holds unrelated uncommitted V9-82 edits in `DownloadsView*`) | No application code touched |
+
+### V9-87 — Engineering baseline (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Existing settings | Inspected `.editorconfig` (root, CRLF, UTF-8, indent 4/2), `app/Directory.Build.props`, and all 6 `.csproj` files | Preserved existing version properties (`1.0.0`) and `.editorconfig` |
+| Strict compiler & CPM | `app/Directory.Build.props`: added `Nullable=enable`, `ImplicitUsings=enable`, `TreatWarningsAsErrors=true`, `AnalysisLevel=latest`, `Deterministic=true`, `ContinuousIntegrationBuild` on `CI=true`; added `app/Directory.Packages.props` (`ManagePackageVersionsCentrally=true` with all 10 `PackageVersion` entries) and removed per-project `Version` attributes from `PCManager.Helper.csproj`, `PCManager.csproj`, `PCManager.Services.csproj`, `PCManager.ViewModels.csproj`, `PCManager.Tests.csproj` | Build `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` (after offline restore `-p:NuGetAudit=false`) → **0 Warning(s), 0 Error(s)** |
+| Tests | `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` with `NO_PROXY=127.0.0.1,localhost` | **1048 / 1048 passed**, 0 failed, 0 skipped (without `NO_PROXY`, `SpeedTestServiceTests.RunAsync_MeasuresBytesFromLocalEndpoint` failed with HTTP 400 from the environment proxy on `127.0.0.1`) |
+| Gates | `lint-xaml.ps1` → **0 literal spacing/colour values**; `contrast-check.ps1` → **PASS** (Light + Dark); `IconGen --check` → **113 icons, 213 geometries, up to date**; `repo-audit.py` → **0 errors** (198 warnings, 1022 files); `ignore-check.py` → **0 problems** (1027 files) | All checked gates green |
+| **Not checked** | Threading/blocking-call analyzers (`V9-87` step 3) were **not added**: `api.nuget.org` is unreachable in this offline/proxied environment (`NU1900`) and no threading analyzer is present in the local NuGet cache (`%USERPROFILE%\.nuget\packages`), so its licence and current version could not be verified. Rust gates and installer build were not run (no Rust or installer files touched) | Deferred until online package/licence verification is available |
+
+### V9-88 — Contract tests C# ↔ Rust and Rust build notes (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Golden contract files | Created `contracts/v1/` with 20 versioned JSON files: 8 client commands (`init`, `add`, `pause`, `resume`, `cancel`, `list`, `limits`, `shutdown`), 11 server messages (`hello`, `ready`, `added`, `items`, `state`, `limits`, `progress`, `completed`, `failed`, `error`, `bye`), and `discovery/ipc.json` | Protocol version `1`, placeholder non-secret tokens |
+| Rust contract tests | `rust/crates/ipc/tests/contract_golden.rs`: strict `#[serde(deny_unknown_fields)]` mirror types + `parse_client`/`parse_server`/`Discovery` verification + negative mutation test | `cargo test -p fpm-dl-ipc --offline` → **35 / 35** (4 new + 31 existing); `cargo fmt --check` clean; `cargo clippy --workspace --all-targets --offline -- -D warnings` clean; `cargo test --workspace --offline` (with `NO_PROXY=127.0.0.1,localhost`) → **exit 0** |
+| C# contract tests | `app/tests/PCManager.Tests/DownloadsContractGoldenTests.cs`: `JsonUnmappedMemberHandling.Disallow` + `[JsonRequired]` on all 20 golden files, `DownloadsClient.ListAsync`, `SidecarHandshake.RunAsync`, `DownloadsDiscovery.TryParse`, and negative mutation test | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 / 0**; `dotnet test` (with `NO_PROXY=127.0.0.1,localhost`) → **1052 / 1052** (4 new) |
+| Rust build notes | `docs/dev/BUILD_RUST.md`: inspected all `rust/` `Cargo.toml` manifests (no custom `build.rs` in workspace crates) and verified `rustc 1.100.0` / `cargo 1.100.0` without `cmake`, `nasm`, or `clang` on `x86_64-pc-windows-msvc` | Documented exact prerequisites |
+| Repo gates | `lint-xaml.ps1` → **0**; `contrast-check.ps1` → **PASS**; `IconGen --check` → **113 / 213**; `repo-audit.py` → **0 errors** (198 warnings, 1023 files); `ignore-check.py` → **0 problems** (1030 files) | All green |
+| **Not checked** | `cargo deny` and `cargo audit` (tools absent on this PC); installer build not run (no installer files touched); loopback HTTP tests in both .NET and Rust require `NO_PROXY=127.0.0.1,localhost` in this proxied shell | — |
+
+### V9-89 — Browser extensions and native host (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Native host docs | `docs/dev/NATIVE_HOST.md`: documented per-user HKCU registry keys, `%LOCALAPPDATA%\FPM\nmhost\` manifest paths, `allowed_origins`/`allowed_extensions` locking, and official doc URLs for Chrome, Edge, Brave, Opera, Vivaldi, and Firefox | Verified against each browser's documented key path |
+| Extensions | `extensions/shared/native-bridge.js`, `extensions/chromium/` (MV3 service worker + popup), `extensions/firefox/` (MV3 event page + `browser_specific_settings.gecko.id`), with `shared/native-bridge.js` synced into both extension roots; minimal permissions (`nativeMessaging`, `contextMenus`, `activeTab`), no remote code, user-action only | Both extension manifests valid JSON with minimal permissions |
+| Native host crate | `rust/crates/nmhost` (`fpm-nmhost.exe`): 4-byte LE stdio framing, `ping` + `add` validation via `fpm-dl-ipc`, named-pipe forwarding to `fpm-downloads` | Fixed `ErrorCode` formatting and `LineFramer::push` calls; `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, and `cargo test --workspace --offline` (with `NO_PROXY=127.0.0.1,localhost`) → **exit 0** |
+| Integration script | `tools/nmhost-integration.ps1`: `List` / `Install` / `Remove` under `%LOCALAPPDATA%\FPM\nmhost\` and HKCU keys, `-DryRun` support, clean removal | Tested `Install` → `List` → `Remove` across all 6 browsers; **0** HKCU keys and **0** manifest files left after `Remove` |
+| E2E verification | `tools/test-nmhost-e2e.ps1` driving `mdm-labserver` + `fpm-downloads` + `fpm-nmhost` | `ping` ok, `add` queued `ce52cdf0312e2e7e`, `hello.bin` (**4096 bytes**) downloaded via loopback |
+| Repo & .NET gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 / 0**; `dotnet test` → **1052 / 1052**; `lint-xaml.ps1` → **0**; `contrast-check.ps1` → **PASS**; `IconGen --check` → **113 / 213**; `repo-audit.py` → **0 errors** (198 warnings, 1046 files); `ignore-check.py` → **0 problems** (1036 files) | All checked gates green |
+| **Not checked** | Live browser capture in Chrome, Edge, Brave, Opera, Vivaldi, and Firefox (Unavailable — not tested in browser UI; requires owner-run matrix on PC); `cargo deny` / `cargo audit` (absent on PC); installer build not run | — |
+
+### V9-90 — Feature audit matrix (2026-12-14)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Accessibility smoke | `tools/a11y-smoke.ps1 -ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe -OutDir artifacts/v9-90-a11y` | `Home` (168 elements, 45 focusable, 0 unnamed, `keyboard-inside=True`), `Settings` (279 / 88 / 0, `keyboard-inside=True`), `Deep cleanup` (252 / 71 / 0, `keyboard-inside=True`) |
+| UIA matrix probe | `tools/audit-features-uia.ps1` (`artifacts/v9-90-uia-audit.csv`): 16 default-visible nav rail pages × `Light`/`Dark` × `360/460/640/1280` | All 16 pages navigated (`True`) and stayed responsive across 4/4 widths in both themes. **0 unnamed focusables:** `Home`, `Downloads`, `Feedback`, `Settings` (`a11y-smoke` + Dark UIA). **>0 unnamed focusables (FAIL):** `Protection` (8), `Agents` (7), `Deep uninstall` (3), `Restore` (3), `Process` (2), `Troubleshoot` (2), `Startup` (2), `Files` (2), `App updates` (2), `Storage` (1), `Apps` (1), `Toolbox` (1) |
+| Audit matrix & fix cards | Created `docs/readiness/FEATURE_AUDIT.md` with all §49 columns and created `docs/freebuff/v9/cards/V9-96.md` (12 pages' unnamed focusables) and `V9-97.md` (untested surfaces/workflows/motion/perf) | Every FAIL has a numbered fix card; no cell marked PASS without evidence |
+| Repo gates | `python tools/repo-audit.py` → **0 errors** (199 warnings, 1063 files); `python tools/ignore-check.py` → **0 problems** (1040 files) | Green (no C# or XAML edited in V9-90) |
+| **Not checked** | Live execution of individual `Toolbox` (25) tools, `Debloat` opt-in page, `Health check` window, `FloatingToolbarWindow`, `Command Palette` actions, `Onboarding`/`HelpSheet`/`About`, per-feature `reduced motion`, and per-feature `perf trace` (all recorded as `Not checked` in `FEATURE_AUDIT.md` and assigned to `V9-97`) | — |
+
+### V9-91 — Stability framework (2026-12-15)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Crash handling | `app/src/Core/Diagnostics/CrashReportFormatter.cs` (redacts `C:\Users\<name>` / POSIX home paths, writes `crash-*.txt` under the app data `logs` folder), `app/src/PCManager/Views/CrashDialogWindow.xaml(.cs)` (local Restart / Close, no upload), `App.xaml.cs` `DispatcherUnhandledException` / `TaskScheduler.UnobservedTaskException` / `AppDomain.UnhandledException` handlers and a dev-only `--force-crash` trigger; diagnostics handler is attached once in `App.Startup.cs` | Forced crash verified with `tools/smoke.ps1 -VerifyCrashDialog`: dialog appeared, showed `V9-91 forced crash verification`, closed cleanly |
+| UI-thread watchdog | `app/src/Services/Diagnostics/UiThreadWatchdog.cs` (500 ms heartbeat poll, logs `FPM was busy...` when stalled > 2 s); started once after the shell is shown or re-shown | 2 unit tests: stalled dispatcher logs and increments `StallCount`; healthy dispatcher does not warn |
+| Blocking-call test | `app/tests/PCManager.Tests/StabilityFrameworkTests.cs` scans ViewModels/Views for `Thread.Sleep`, `.GetAwaiter().GetResult()`, `.Wait(`, `.Result`; fixed `AgentsViewModel.ExportFootprintAsync` to await instead of blocking | `dotnet test` → **1056 / 1056** (4 new), `dotnet build` → **0 / 0** |
+| Smoke tool | `tools/smoke.ps1` visits all 16 nav pages, toggles the Command Palette and Shortcuts popups, cycles Light/Dark and 360/640/1280 three times, and optionally checks the forced crash dialog | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/smoke.ps1 -VerifyCrashDialog` → **Smoke test PASSED** (3 cycles + crash dialog) |
+| Soak tool | `tools/soak.ps1` navigates pages and logs WorkingSet/Private/Handles to `artifacts/v9-91-soak.csv` | Short run `-DurationMinutes 1 -SampleIntervalSeconds 5` → **Soak test PASSED** (WorkingSet +41.96 MB, Handles +71; limits 150 MB / 400) |
+| Repo gates | `lint-xaml.ps1 -Strict` → **0**; `contrast-check.ps1` → **PASS**; `lint-i18n.ps1` → **OK** (82 XAML, 1086 keys); `repo-audit.py` → **0 errors** (199 warnings, 1065 files); `ignore-check.py` → **0 problems** (1053 files); `python -m unittest discover tools/tests` → **4 / 4** | Green |
+| **Not checked** | Full 30-minute soak was **not** run (1-minute run passed; 30-minute run is owner-run). Crash dialog was verified through UIA text and buttons, not visually inspected; the Restart button was not clicked. Watchdog was not forced to stall inside the live app (unit test only). | — |
+
+### V9-96 — Unnamed focusable controls fixed across 12 pages (2026-12-15)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Names added | Explicit localized `AutomationProperties.Name` added to unnamed focusable controls in `ProtectionView`, `ProcessView`, `TroubleshootView`, `StorageView`, `AppsView`, `DeepUninstallView`, `StartupView`, `FilesPage`, `AppUpdatesView`, `RestoreView`, `AgentsView`, `ToolboxView`, `HomeView`, `MemoryView`, `SettingsView`, `FeedbackView` (page ScrollViewers, list controls, complex-content action buttons); 33 new `A11y_*` keys in `Strings.resx` | No control focusability removed; existing item names kept |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-features-uia.ps1 -OutCsv artifacts/v9-96-uia-audit.csv` | **0 unnamed focusables on all 16 pages × Light/Dark × 4 widths** (re-run also 0) |
+| Accessibility smoke | `tools/a11y-smoke.ps1` | `Home` 183/45/0, `Settings` 294/88/0, `Deep cleanup` 266/75/0, all `keyboard-inside=True`; passed |
+| Gates | `dotnet build` → **0 / 0**; `dotnet test` → **1056 / 1056**; `lint-xaml.ps1 -Strict` → **0**; `contrast-check.ps1` → **PASS**; `lint-i18n.ps1` → **OK** (82 XAML, 1134 keys); `repo-audit.py` → **0 errors** (201 warnings, 1075 files); `ignore-check.py` → **0 problems** (1053 files) | Green |
+| **Not checked** | Controls on pages outside the 16 default-visible pages (opt-in Debloat, secondary windows, popup states, Urdu RTL names) were not re-audited; `FEATURE_AUDIT.md` rows updated for automation names only. | — |

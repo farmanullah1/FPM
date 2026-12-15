@@ -27,7 +27,8 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_DeepUninstall_Content}">
             <StackPanel>
                 <WrapPanel Margin="{StaticResource Thickness.1}">
                     <TextBox Text="{Binding AppSearch, UpdateSourceTrigger=PropertyChanged}"
@@ -60,6 +61,7 @@
                                        Margin="{StaticResource Thickness.Start.2}" />
                         </Grid>
                         <ItemsControl ItemsSource="{Binding VisibleApps}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_DeepUninstall_Apps}"
                                       Margin="{StaticResource Thickness.2}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -135,6 +137,7 @@
                                        Margin="{StaticResource Thickness.Start.2}" />
                         </Grid>
                         <ItemsControl ItemsSource="{Binding StoreApps}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_DeepUninstall_StoreApps}"
                                       Margin="{StaticResource Thickness.2}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -186,7 +189,8 @@
                                     Command="{Binding ExportRegBackupCommand}"
                                     Margin="{StaticResource Thickness.1}" />
                         </WrapPanel>
-                        <ItemsControl ItemsSource="{Binding LeftoverItems}" Style="{StaticResource CardList}">
+                        <ItemsControl ItemsSource="{Binding LeftoverItems}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_DeepUninstall_Leftovers}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Style="{StaticResource RowCard}">

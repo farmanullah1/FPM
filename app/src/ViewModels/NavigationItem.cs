@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 
 namespace PCManager.ViewModels;
@@ -17,6 +18,9 @@ public static class PageKeys
     public const string Process = "process";
     public const string Startup = "startup";
     public const string Files = "files";
+
+    /// <summary>V9-82: the download queue, its own page beside Files.</summary>
+    public const string Downloads = "downloads";
     public const string Debloat = "debloat";
     public const string DeepUninstall = "deep-uninstall";
     public const string AppUpdates = "app-updates";

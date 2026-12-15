@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "fpm-dl-pipe"
+description = "FPM download sidecar: the named pipe and the handshake of the IPC contract"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+fpm-dl-framing = { path = "../framing" }
+fpm-dl-ipc = { path = "../ipc" }
+serde_json = "1.0.145"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+
+[lints]
+workspace = true

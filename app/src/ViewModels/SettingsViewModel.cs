@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -52,7 +53,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         INavigationService? navigation = null,
         ITourLauncher? tourLauncher = null,
         ILanguageSwitchService? languageSwitch = null,
-        IGlobalHotkeyService? hotkeys = null)
+        IGlobalHotkeyService? hotkeys = null,
+        RulesViewModel? rules = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -66,6 +68,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _diagnostics = diagnostics;
         Privacy = privacy;
         UndoCenter = undoCenter;
+        Rules = rules;
         Battery = battery;
         Temperature = temperature;
         _readinessService = readinessService;
@@ -93,6 +96,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
         RefreshWhitelist();
     }
+
+    /// <summary>V9-05: the Rules section; null only in tests that do not exercise it.</summary>
+    public RulesViewModel? Rules { get; }
 
     public RelayCommand OpenDataFolderCommand { get; }
     public RelayCommand ReplayTourCommand { get; private set; } = null!;

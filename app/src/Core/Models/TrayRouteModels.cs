@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Windows;
 
 namespace PCManager.Core.Models;
@@ -28,6 +29,7 @@ public static class TrayRoutes
         new TrayRoute("Memory (Process tab)", "memory", TrayRouteKind.Page, "Memory"),
         new TrayRoute("Startup", "startup", TrayRouteKind.Page, "StartupApps"),
         new TrayRoute("Files", "files", TrayRouteKind.Page, "Storage"),
+        new TrayRoute("Downloads", "downloads", TrayRouteKind.Page, "Storage"),
         new TrayRoute("Deep uninstall", "deep-uninstall", TrayRouteKind.Page, "DeepUninstall"),
         new TrayRoute("App updates", "app-updates", TrayRouteKind.Page, "WindowsUpdate"),
         new TrayRoute("Troubleshoot", "troubleshoot", TrayRouteKind.Page, "Shield"),

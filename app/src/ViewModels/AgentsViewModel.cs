@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.ObjectModel;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -44,7 +45,7 @@ public sealed partial class AgentsViewModel : ViewModelBase
         EnableSandboxCommand = new AsyncRelayCommand(EnableSandboxAsync, CanEnableSandbox);
         RunInSandboxCommand = new AsyncRelayCommand<AiAgentInfo>(RunInSandboxAsync, CanRunInSandbox);
         CleanCacheCommand = new RelayCommand<AiAgentInfo>(CleanCache, agent => agent?.CanCleanCache == true);
-        ExportFootprintCommand = new RelayCommand(ExportFootprint, () => HasFootprint);
+        ExportFootprintCommand = new AsyncRelayCommand(ExportFootprintAsync, () => HasFootprint);
         OpenWindowsFeaturesCommand = new RelayCommand(OpenWindowsFeatures);
         OpenSandboxFolderCommand = new RelayCommand(OpenSandboxFolder);
 
@@ -67,7 +68,7 @@ public sealed partial class AgentsViewModel : ViewModelBase
     public AsyncRelayCommand EnableSandboxCommand { get; }
     public AsyncRelayCommand<AiAgentInfo> RunInSandboxCommand { get; }
     public RelayCommand<AiAgentInfo> CleanCacheCommand { get; }
-    public RelayCommand ExportFootprintCommand { get; }
+    public AsyncRelayCommand ExportFootprintCommand { get; }
     public RelayCommand OpenWindowsFeaturesCommand { get; }
     public RelayCommand OpenSandboxFolderCommand { get; }
 

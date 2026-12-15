@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>What the tray Exit command should do (W3).</summary>

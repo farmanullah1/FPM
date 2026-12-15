@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.ScrollPadding}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.ScrollPadding}"
+                  AutomationProperties.Name="{loc:Name A11y_Memory_Content}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
         <StackPanel>
             <!-- Page Header -->
@@ -119,7 +120,8 @@
                     <!-- Process List -->
                     <Border BorderBrush="{DynamicResource App.Border}" BorderThickness="1" CornerRadius="{StaticResource Radius.Small}"
                             MaxHeight="360" Background="{DynamicResource App.Card}">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      AutomationProperties.Name="{loc:Name A11y_Memory_ProcessList}">
                             <ItemsControl x:Name="MemoryProcessList" ItemsSource="{Binding Processes}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>

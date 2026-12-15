@@ -27,7 +27,8 @@
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Agents_Content}">
             <StackPanel>
 
                 <Border Style="{StaticResource Card}">
@@ -156,7 +157,8 @@
                             </StackPanel>
                         </Border>
 
-                        <ItemsControl ItemsSource="{Binding Agents}">
+                        <ItemsControl ItemsSource="{Binding Agents}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Agents}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
@@ -236,7 +238,8 @@
 
                         <TextBlock Text="{Binding Path=[Ui_ab9e1754ae], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
-                        <ItemsControl ItemsSource="{Binding StartupEntries}" Style="{StaticResource CardList}">
+                        <ItemsControl ItemsSource="{Binding StartupEntries}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Startup}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding DisplayText}" />
@@ -252,7 +255,8 @@
 
                         <TextBlock Text="{Binding Path=[Ui_c71a5e88d6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
-                        <ItemsControl ItemsSource="{Binding ScheduledTasks}" Style="{StaticResource CardList}">
+                        <ItemsControl ItemsSource="{Binding ScheduledTasks}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Tasks}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding DisplayText}" />
@@ -268,7 +272,8 @@
 
                         <TextBlock Text="{Binding Path=[Ui_62304a405b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
-                        <ItemsControl ItemsSource="{Binding Folders}" Style="{StaticResource CardList}">
+                        <ItemsControl ItemsSource="{Binding Folders}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Folders}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName}" />
@@ -295,7 +300,8 @@
 
                         <TextBlock Text="{Binding Path=[Ui_c304af31b6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                    Margin="{StaticResource Section.HeaderMargin}" />
-                        <ItemsControl ItemsSource="{Binding Ports}" Style="{StaticResource CardList}">
+                        <ItemsControl ItemsSource="{Binding Ports}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Ports}">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding DisplayText}" />
@@ -309,7 +315,9 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <ItemsControl ItemsSource="{Binding Notes}" Margin="{StaticResource Thickness.2}">
+                        <ItemsControl ItemsSource="{Binding Notes}"
+                                      AutomationProperties.Name="{loc:Name A11y_Agents_Notes}"
+                                      Margin="{StaticResource Thickness.2}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"

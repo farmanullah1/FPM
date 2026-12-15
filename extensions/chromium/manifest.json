@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "FPM Downloads Bridge",
+  "version": "1.0.0",
+  "description": "Send a selected link or page to Farmanullah PC Manager Downloads on user action.",
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Send link to FPM Downloads",
+    "default_popup": "popup.html"
+  }
+}

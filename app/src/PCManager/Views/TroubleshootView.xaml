@@ -51,8 +51,10 @@
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                      Padding="{StaticResource Thickness.3}">
-            <ItemsControl ItemsSource="{Binding VisibleFixes}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Troubleshoot_Content}">
+            <ItemsControl ItemsSource="{Binding VisibleFixes}"
+                          AutomationProperties.Name="{loc:Name A11y_Troubleshoot_Fixes}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type core:TroubleshootFix}">
                         <Button Style="{StaticResource ActionCard}"

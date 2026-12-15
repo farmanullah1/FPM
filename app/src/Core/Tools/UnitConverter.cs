@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Tools;
 
 public sealed record UnitDefinition(string Id, string Label, double ToBase, double FromBase = 0)

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
@@ -90,6 +91,7 @@ public partial class App
             window.Closing += OnMainWindowClosing;
             window.Show();
             _shellShown = true;
+            StartStabilityMonitoring();
 
             // V8-21c9: Ctrl+Alt+Shift+H opens Health check even while FPM sits in the tray.
             AttachGlobalHotkey(window);

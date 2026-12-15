@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -354,6 +355,7 @@ public partial class MainWindow : FpmWindow
             AppUpdatesViewModel => new AppUpdatesView(),
             StartupPageViewModel => new StartupView(),
             FilesPageViewModel => new FilesPage(),
+            DownloadsViewModel => new DownloadsView(),
             DiskAnalysisViewModel => new DiskAnalysisView(),
             ToolboxViewModel => new ToolboxView(),
             DebloatViewModel => new DebloatView(),

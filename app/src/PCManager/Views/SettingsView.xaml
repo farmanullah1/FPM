@@ -75,6 +75,7 @@
         <ScrollViewer x:Name="SettingsScroll"
                       VerticalScrollBarVisibility="Auto"
                       Padding="{StaticResource Page.Padding}"
+                      AutomationProperties.Name="{loc:Name A11y_Settings_Content}"
                       Visibility="{Binding IsAboutOpen, Converter={StaticResource InverseBoolToVisibility}}">
             <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
                 <StackPanel>
@@ -199,6 +200,21 @@
                             </StackPanel>
                         </Expander.Header>
                         <views:SettingsToolbarView />
+                    </Expander>
+
+                    <Expander Style="{StaticResource SettingsSectionExpander}"
+                              AutomationProperties.Name="{loc:Name Rules_SectionName}"
+                              IsExpanded="{Binding IsRulesGroupExpanded, Mode=TwoWay}"
+                              Visibility="{Binding IsRulesGroupVisible, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock FontSize="17" FontWeight="SemiBold"
+                                           Text="{Binding Path=[Rules_Title], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource CaptionText}"
+                                           Text="{Binding Path=[Rules_Subtitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander.Header>
+                        <views:SettingsRulesView DataContext="{Binding Rules}" />
                     </Expander>
 
                     <Expander Style="{StaticResource SettingsSectionExpander}"

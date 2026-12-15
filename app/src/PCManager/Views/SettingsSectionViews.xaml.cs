@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Windows.Controls;
 
 namespace PCManager.Views;
@@ -25,6 +26,11 @@ public partial class SettingsFeaturesView : UserControl
 public partial class SettingsToolbarView : UserControl
 {
     public SettingsToolbarView() => InitializeComponent();
+}
+
+public partial class SettingsRulesView : UserControl
+{
+    public SettingsRulesView() => InitializeComponent();
 }
 
 public partial class SettingsCleanupView : UserControl

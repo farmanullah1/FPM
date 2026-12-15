@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>V8-21c9c: the two tray alerts the toolbar/sensor pipeline raises on its own.</summary>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Feedback;
 
 /// <summary>FB-01: the reference form's problem types, worded for FPM.</summary>

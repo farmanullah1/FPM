@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>Shared Boost state machine (U7/W5): every Boost surface renders the same phases.</summary>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Services.Abstractions;
 
 /// <summary>Applies a language change to the running UI without a restart.</summary>

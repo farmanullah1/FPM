@@ -28,7 +28,8 @@
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                      Padding="{StaticResource Thickness.3}">
+                      Padding="{StaticResource Thickness.3}"
+                      AutomationProperties.Name="{loc:Name A11y_Restore_Content}">
             <StackPanel>
                 <StackPanel Visibility="{Binding IsDefaultsTab, Converter={StaticResource BoolToVisibility}}">
                     <Border Style="{StaticResource Card}" Padding="{StaticResource Card.Padding}">
@@ -42,7 +43,8 @@
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding Path=[Ui_d27d97626c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Section.HeaderMargin}" />
-                            <ItemsControl ItemsSource="{Binding DefaultSettings}">
+                            <ItemsControl ItemsSource="{Binding DefaultSettings}"
+                                          AutomationProperties.Name="{loc:Name A11y_Restore_DefaultSettings}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"
@@ -99,7 +101,9 @@
                             <TextBlock Text="{Binding Path=[Ui_485d910d62], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        Visibility="{Binding IsSystemProtectionOff, Converter={StaticResource BoolToVisibility}}" />
-                            <ItemsControl ItemsSource="{Binding RestorePoints}" Margin="{StaticResource Thickness.1}">
+                            <ItemsControl ItemsSource="{Binding RestorePoints}"
+                                          AutomationProperties.Name="{loc:Name A11y_Restore_Points}"
+                                          Margin="{StaticResource Thickness.1}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DisplayText}" Style="{StaticResource CaptionText}"
@@ -136,7 +140,8 @@
                               MinWidth="140" AutomationProperties.Name="{loc:Name Ui_a2dff9effe}"
                               Margin="{StaticResource Thickness.1}" />
                     </WrapPanel>
-                    <ItemsControl ItemsSource="{Binding VisibleTimeline}">
+                    <ItemsControl ItemsSource="{Binding VisibleTimeline}"
+                                  AutomationProperties.Name="{loc:Name A11y_Restore_Timeline}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Row.Padding}"

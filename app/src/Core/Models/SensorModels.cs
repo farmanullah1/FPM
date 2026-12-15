@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Models;
 
 /// <summary>Outcome of one sensor sample. Unavailable is a real answer, never a placeholder value.</summary>

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Debloat;
 
 /// <summary>Parsed --debloat options. Kept in Core so the CLI rules are testable without WPF.</summary>

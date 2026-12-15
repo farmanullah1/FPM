@@ -3,6 +3,13 @@
 Thanks for helping. FPM is a safety-first Windows utility; contributions are judged on correctness
 and safety before features.
 
+## Licence and sign-off
+
+FPM is licensed **GPL-3.0-or-later**. By contributing you agree your work can be distributed under
+that licence. Sign off every commit (`git commit -s`): the `Signed-off-by` line states that you
+wrote the change or have the right to submit it
+(<https://developercertificate.org>).
+
 ## Ground rules
 
 1. **Safety before features.** Read `docs/readiness/skills/fpm-safety-contract.md`. Anything that

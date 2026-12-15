@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Models;
 
 namespace PCManager.Core.Windows;
@@ -52,6 +53,9 @@ public static class FeatureSurfaces
     public const string Troubleshoot = "troubleshoot";
 
     public const string Files = "files";
+
+    /// <summary>V9-82: the Downloads page's Pop-out.</summary>
+    public const string Downloads = "downloads";
 
     public const string DeepUninstall = "deep-uninstall";
 
@@ -142,6 +146,16 @@ public static class FeatureSurfaces
             Files,
             "Files",
             "Downloads, large files and duplicates",
+            "Storage",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
+        // V9-82: the queue, its own header and list, so the shared feature header is not used.
+        new FeatureSurface(
+            Downloads,
+            "Downloads",
+            "Queue, speed and finished files",
             "Storage",
             FeaturePreset.Landscape,
             OwnChrome: true,

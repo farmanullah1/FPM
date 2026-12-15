@@ -48,7 +48,7 @@ Rule: a REA result changes the row and the card before any code.
    value and a caption; full-width primary **Boost**. Rocket animation plays inside the button.
 3. **2×2 grid** — Health check ("Last check …"), Process ("N running"), Deep cleanup ("Local Disk
    (C:) x / y"), Startup ("Manage startup items in system settings"), each with a top-right glyph.
-4. **Further FPM cards** — One-Click Cleanup, Circle to Act (only when OCR is verified), optional
+4. **Further FPM cards** — One-Click Cleanup, Capture & Act (only when OCR is verified), optional
    live status strip in expanded widths, coexistence card while Microsoft PC Manager is present.
 
 ## 4. Health check window
@@ -149,7 +149,7 @@ FPM side: real dev-instance captures at 460 DIP, Light, from `tools/capture-matr
 
 | Reference screen | FPM today (observed) | Difference that matters | Fed to |
 |---|---|---|---|
-| Main window + Home | Same rail order concept, but 68 DIP rail with Memory/Toolbox/Debloat instead of AI Tools/Restore/Agents; big Icon3D header + stacked cards; labels clip ("rotectic", "ettings") at 460 | Rail width/labels, surface rhythm, Home anatomy (tips ×12, boost metrics, 2×2 grid, Circle to Act) | SH-01/02/04, HM-01…07 |
+| Main window + Home | Same rail order concept, but 68 DIP rail with Memory/Toolbox/Debloat instead of AI Tools/Restore/Agents; big Icon3D header + stacked cards; labels clip ("rotectic", "ettings") at 460 | Rail width/labels, surface rhythm, Home anatomy (tips ×12, boost metrics, 2×2 grid, Capture & Act) | SH-01/02/04, HM-01…07 |
 | Home, in context on the desktop | FPM window same shell concept | Frameless portrait look is close; window proportions and panel tint differ | SH-01/04 |
 | Toolbar strip (97×260) | FPM toolbar is a horizontal pill; vertical strip not implemented | Vertical dock, grip side, ring/metrics order | V8-13b |
 | Protection | FPM shows a banner + two-column detail tiles + "Check for updates"; reference is one flat list with trailing Scan/status/chevron | Row anatomy, inline scan progress, no tile grid | PR-01…03 |
@@ -170,7 +170,7 @@ subtitle; rail labels clip. Recorded for SH-02/PR-01/AP-01; not fixed in this do
 ## 15. Not observed yet (REA targets, §6.4)
 
 Deep cleanup scan/result/empty · Disk analysis · Downloaded/Large/Duplicate files · Deep uninstall ·
-Boost progress/result · toolbar flyout and settings · tray menu · Circle to Act overlay and OCR
+Boost progress/result · toolbar flyout and settings · tray menu · Capture & Act overlay and OCR
 tools · Health check cancelled/error · Network check · Pop-up management · Windows update action ·
 Discover more tips · Smart boost settings · Feedback form · Restore with zero items · Agents create
 flow · first-run behaviour.

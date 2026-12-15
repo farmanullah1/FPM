@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# FPM's Rust side: the download engine sidecar and the crates it is built from.
+# Nothing from upstream is vendored yet. These are FPM's own crates: `framing` (no dependencies)
+# and `ipc` (serde + serde_json), both implementing docs/dev/DOWNLOADS_IPC.md.
+# See UPSTREAM.md for what will be vendored and from which commit.
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+authors = ["Farmanullah A."]
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"

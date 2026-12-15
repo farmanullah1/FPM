@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Services.Abstractions;
 
 /// <summary>Reads Authenticode information for one executable without changing it.</summary>

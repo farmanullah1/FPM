@@ -1,0 +1,21 @@
+Universal Android Debloater (UAD) — package list data
+=====================================================
+
+uad_lists.json in this folder is copied unmodified from
+
+    https://github.com/0x192/universal-android-debloater
+    commit 11f27c6, project version uad_gui 0.5.1
+    file resources/assets/uad_lists.json
+
+Verified on 2026-12-11: the reference file and this copy both parse to 2,400 entries and compare
+identical (JSON-equal, key order preserved).
+
+Copyright (C) the Universal Android Debloater contributors.
+Licensed under the GNU General Public License, version 3. The upstream manifest declares the bare
+SPDX identifier "GPL-3.0" and grants no "or later" option, so the reading is GPL-3.0-only.
+
+FPM ships this data inside its GPL-3.0-or-later work as part of the gated, experimental Android
+debloat module (off by default, hidden until enabled in Settings -> Features). Whether that
+combination is acceptable is an open question being asked upstream; see
+docs/legal/UAD_LICENCE_CHECK.md and THIRD_PARTY_NOTICES.md. No new UAD-derived data may be added
+while the question is open.

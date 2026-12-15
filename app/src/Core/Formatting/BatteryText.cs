@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Formatting;
 
 /// <summary>One shared sampling cadence for every sensor surface (T1).</summary>

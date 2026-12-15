@@ -6,15 +6,34 @@ body:
     id: problem
     attributes:
       label: What problem would this solve?
+      description: Describe the user need, not only the proposed UI.
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: What would you like FPM to do?
+      label: What would you like FPM to do, and where?
     validations:
       required: true
   - type: textarea
     id: safety
     attributes:
       label: Does it delete or change anything? How should it be reviewed and undone?
+      description: |
+        If it deletes, uninstalls or changes system state, describe the scan → review → approval →
+        verify → undo flow it would use.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: This does not require telemetry, accounts or remote execution.
+          required: true
+        - label: This does not copy Microsoft/Google assets or run third-party scripts.
+          required: true

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 namespace PCManager.Core.Windows;
 
 /// <summary>Opens the §7.6 feature windows and keeps one live instance per key.</summary>

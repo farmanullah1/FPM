@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 using System.Windows;
 using PCManager.Core.Agents;
 using PCManager.Core.Cleanup;
@@ -30,6 +31,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<DeepUninstallViewModel> _deepUninstall;
     private readonly Func<AppUpdatesViewModel> _appUpdates;
     private readonly Func<TroubleshootViewModel> _troubleshoot;
+    private readonly Func<DownloadsViewModel> _downloads;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -44,7 +46,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<FilesPageViewModel> files,
         Func<DeepUninstallViewModel> deepUninstall,
         Func<AppUpdatesViewModel> appUpdates,
-        Func<TroubleshootViewModel> troubleshoot)
+        Func<TroubleshootViewModel> troubleshoot,
+        Func<DownloadsViewModel> downloads)
     {
         _settings = settings;
         _logger = logger;
@@ -59,6 +62,9 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _deepUninstall = deepUninstall;
         _appUpdates = appUpdates;
         _troubleshoot = troubleshoot;
+        _downloads = downloads;
+
+        // V9-82: its own view model instance would start a second session; the page's is used.
     }
 
     public int OpenCount => _registry.Count;
@@ -211,6 +217,13 @@ public sealed class FeatureWindowService : IFeatureWindowService
             var appUpdates = new AppUpdatesView { DataContext = _appUpdates() };
             appUpdates.HidePopOut();
             return appUpdates;
+        }
+
+        if (string.Equals(key, FeatureSurfaces.Downloads, StringComparison.Ordinal))
+        {
+            var downloads = new DownloadsView { DataContext = _downloads() };
+            downloads.HidePopOut();
+            return downloads;
         }
 
         if (string.Equals(key, FeatureSurfaces.Troubleshoot, StringComparison.Ordinal))
