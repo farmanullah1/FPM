@@ -1158,4 +1158,12 @@
   <data name="A11y_SettingsHelp_Readiness" xml:space="preserve"><value>Readiness checks</value></data>
   <data name="A11y_HelpSheet_Content" xml:space="preserve"><value>Help sheet content</value></data>
   <data name="A11y_HelpSheet_Items" xml:space="preserve"><value>Help sheet items</value></data>
+  <data name="A11y_Health_Rail" xml:space="preserve"><value>Health check sections</value></data>
+  <data name="A11y_Health_ProgressStages" xml:space="preserve"><value>Progress stages</value></data>
+  <data name="A11y_Health_ProgressDetails" xml:space="preserve"><value>Health check progress details</value></data>
+  <data name="A11y_Health_ProgressList" xml:space="preserve"><value>Health check progress list</value></data>
+  <data name="A11y_Health_ResultCardsArea" xml:space="preserve"><value>Health check results</value></data>
+  <data name="A11y_Health_ResultCards" xml:space="preserve"><value>Health check result cards</value></data>
+  <data name="A11y_Health_ReportArea" xml:space="preserve"><value>Health check report</value></data>
+  <data name="A11y_Health_ScoreFactors" xml:space="preserve"><value>Health score factors</value></data>
 </root>

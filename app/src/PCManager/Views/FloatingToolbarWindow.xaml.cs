@@ -269,6 +269,9 @@ public partial class FloatingToolbarWindow : Window
         SizeToContent = SizeToContent.WidthAndHeight;
         Width = double.NaN;
         Height = double.NaN;
+        // Measure the visible shell before reading ActualWidth/ActualHeight; otherwise an early
+        // hover (for example at startup under the pointer) can compute a 2 x 2 target.
+        UpdateLayout();
 
         Dispatcher.BeginInvoke(new Action(() =>
         {
@@ -286,6 +289,15 @@ public partial class FloatingToolbarWindow : Window
 
         if (_edge == DockEdge.None || _pinned || !_expanded)
         {
+            return;
+        }
+
+        // The expanded drawer sits beside the strip. Keep it open while the pointer still rests
+        // on the tab: collapsing would put the tab under the pointer again and start a
+        // hover-expand/collapse flicker loop.
+        if (IsCursorOverStrip())
+        {
+            ArmCollapse();
             return;
         }
 
@@ -512,10 +524,40 @@ public partial class FloatingToolbarWindow : Window
         Hide();
     }
 
+    private bool IsCursorOverStrip()
+    {
+        if (_edge == DockEdge.None || !GetCursorPos(out POINT point))
+        {
+            return false;
+        }
+
+        Point cursor = new(point.X, point.Y);
+        if (PresentationSource.FromVisual(this)?.CompositionTarget is { } target)
+        {
+            cursor = target.TransformFromDevice.Transform(cursor);
+        }
+
+        (Rect work, _, _) = WorkArea();
+        WindowBounds strip = DockMath.Strip(_edge, work.Left, work.Top, work.Width, work.Height);
+        return cursor.X >= strip.Left && cursor.X <= strip.Left + strip.Width
+            && cursor.Y >= strip.Top && cursor.Y <= strip.Top + strip.Height;
+    }
+
     private void RefreshDockTab()
     {
         DockTab.ToolTip = "FPM — hover to expand";
     }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct POINT
+    {
+        public int X;
+        public int Y;
+    }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetCursorPos(out POINT point);
 
     [DllImport("shell32.dll")]
     private static extern int SHQueryUserNotificationState(out int state);

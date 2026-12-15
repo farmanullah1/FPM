@@ -108,9 +108,11 @@
             </Grid.RowDefinitions>
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled">
+                          HorizontalScrollBarVisibility="Disabled"
+                          AutomationProperties.Name="{loc:Name A11y_Health_ResultCardsArea}">
                 <StackPanel Margin="{StaticResource Thickness.1}">
                     <ItemsControl ItemsSource="{Binding Cards}"
+                                  AutomationProperties.Name="{loc:Name A11y_Health_ResultCards}"
                                   ItemTemplate="{StaticResource ResultCardTemplate}">
                         <ItemsControl.ItemContainerStyle>
                             <Style TargetType="ContentPresenter">
@@ -134,7 +136,8 @@
         </Grid>
 
         <!-- ==================== Report tab ==================== -->
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      AutomationProperties.Name="{loc:Name A11y_Health_ReportArea}">
             <ScrollViewer.Style>
                 <Style TargetType="ScrollViewer">
                     <Setter Property="Visibility" Value="Collapsed" />
@@ -182,6 +185,7 @@
                 <TextBlock Text="{Binding Path=[Ui_757bbae2b3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="11.5" FontWeight="SemiBold"
                            Margin="{StaticResource Thickness.2}" />
                 <ItemsControl ItemsSource="{Binding Factors}"
+                              AutomationProperties.Name="{loc:Name A11y_Health_ScoreFactors}"
                               ItemTemplate="{StaticResource FactorRowTemplate}">
                     <ItemsControl.ItemContainerStyle>
                         <Style TargetType="ContentPresenter">

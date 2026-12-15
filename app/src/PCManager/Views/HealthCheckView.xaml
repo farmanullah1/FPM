@@ -201,6 +201,7 @@
                                  Margin="{StaticResource Thickness.3}" />
 
                 <ItemsControl Grid.Row="1" ItemsSource="{Binding Rail}"
+                              AutomationProperties.Name="{loc:Name A11y_Health_Rail}"
                               Margin="{StaticResource Thickness.1}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type vm:HealthRailItem}">
@@ -342,6 +343,7 @@
                         </Border>
 
                         <ItemsControl ItemsSource="{Binding Stages}"
+                                      AutomationProperties.Name="{loc:Name A11y_Health_ProgressStages}"
                                       Canvas.Left="0" Canvas.Top="0" Width="440" Height="196"
                                       ItemTemplate="{StaticResource StageChipTemplate}">
                             <ItemsControl.ItemsPanel>
@@ -378,8 +380,10 @@
                     </Grid>
 
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled">
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  AutomationProperties.Name="{loc:Name A11y_Health_ProgressDetails}">
                         <ItemsControl ItemsSource="{Binding Stages}"
+                                      AutomationProperties.Name="{loc:Name A11y_Health_ProgressList}"
                                       ItemTemplate="{StaticResource ChecklistRowTemplate}" />
                     </ScrollViewer>
                 </Grid>

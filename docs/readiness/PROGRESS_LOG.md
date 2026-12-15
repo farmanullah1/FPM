@@ -2980,3 +2980,24 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 - Added localized names to the Notifications, Privacy and Help `ItemsControl`s and the Help sheet `ScrollViewer` + `ItemsControl` (`A11y_SettingsNotifications_Types`, `A11y_SettingsPrivacy_Locations`, `A11y_SettingsHelp_Readiness`, `A11y_HelpSheet_Content`, `A11y_HelpSheet_Items`).
 - Gates: build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1143 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
 - **Not checked:** Esc actually closed the palette/help sheet (key was sent, close state not re-measured), Pop-out windows and palette actions, Onboarding and Exit dialog, fresh first-run state, sub-view widths 360/460/640, reduced motion and perf trace. Other V9-97 surfaces (Health check, Floating toolbar, Deep cleanup widths, Toolbox 25, Debloat) still open.
+
+### V9-97 slice — secondary windows: Health check, Deep cleanup, Floating toolbar (2026-12-15)
+
+Tool: `tools/audit-windows-uia.ps1` → `artifacts/v9-97-windows-uia.csv` (dev `--health-smoke`, `--cleanup-smoke`, `--toolbar-only`; pointer parked away from windows).
+
+| Surface | Light (width → elements / focusable / unnamed) | Dark | Result |
+|---|---|---|---|
+| Health check running state | 1280 → 92 / 16 / 0 | 1280 → 92 / 16 / 0 | Focus inside app, responsive |
+| Health check result | 1280 → 60 / 18 / 0; 360–640 clamp to 800 | same | 0 unnamed, focus inside, responsive |
+| Deep cleanup window | 360/460 → 575 wide, 640 → 640, 1280 → 1280; 215 / 60 / 0 | same counts | 0 unnamed, responsive; Light focus inside, Dark sample focus outside |
+| Floating toolbar strip (docked left) | 40 wide → 2 / 0 / 0 | same | Collapsed tab shows load text |
+| Floating toolbar expanded drawer | 83 × 223 → 7 / 2 / 0 | same | Hover keeps drawer open; 0 unnamed; no-activate by design |
+
+**Bugs found and fixed:**
+- **Left/right docked toolbar opened a blank `2 × 2` window.** `VerticalDockShell` was nested inside `CompactShell`; expanding for a vertical edge hid `CompactShell`, so the visible shell was hidden too. Moved `VerticalDockShell` to the window root beside `CompactShell`.
+- **Hover flicker on the docked tab.** The expanded drawer moves off the strip, so the pointer resting on the tab fired `MouseLeave` and collapsed it back under the pointer, repeating. `Collapse` now checks the pointer against the strip rectangle (`IsCursorOverStrip`) and re-arms the timer while the pointer rests there. Also added `UpdateLayout()` before reading `ActualWidth/ActualHeight` in `Expand`.
+- Added localized names to Health check containers: rail, progress stages/list/details, result card area/cards, report area, score factors (`A11y_Health_*`).
+
+**Not checked:** health Cancel/Optimize actions, cleanup scan/review/clean beyond existing smoke, toolbar Boost/widget/quick actions, ExitDialog, Onboarding, Toolbox 25 tools, Debloat, Esc-close, reduced motion and perf trace.
+
+**Gates:** build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1151 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
