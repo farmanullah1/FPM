@@ -2947,3 +2947,12 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Accessibility smoke | `tools/a11y-smoke.ps1` | `Home` 183/45/0, `Settings` 294/88/0, `Deep cleanup` 266/75/0, all `keyboard-inside=True`; passed |
 | Gates | `dotnet build` → **0 / 0**; `dotnet test` → **1056 / 1056**; `lint-xaml.ps1 -Strict` → **0**; `contrast-check.ps1` → **PASS**; `lint-i18n.ps1` → **OK** (82 XAML, 1134 keys); `repo-audit.py` → **0 errors** (201 warnings, 1075 files); `ignore-check.py` → **0 problems** (1053 files) | Green |
 | **Not checked** | Controls on pages outside the 16 default-visible pages (opt-in Debloat, secondary windows, popup states, Urdu RTL names) were not re-audited; `FEATURE_AUDIT.md` rows updated for automation names only. | — |
+
+### V9-97 — Live workflow, reduced-motion and perf audit (partial, 2026-12-15)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Freeze found | Expanding Settings → Cleanup on the dev instance (6,000+ quarantine entries) left the window not responding (`Responding=False`, 100% CPU for 6 s+). Cause: `UndoCenterViewModel` put every quarantine entry into a non-virtualized `ItemsControl`. | Confirmed with a live UIA probe |
+| Fix | `UndoCenterViewModel` now shows the 20 most recent quarantine entries in the Undo Center preview and keeps the total count in the summary (`QuarantinePreviewDepth = 20`); added `UndoCenterTests.Quarantine_preview_is_capped_so_a_large_manifest_cannot_freeze_the_card`. Added localized names to the Cleanup whitelist `ListBox` and the 3 `UndoCenterView` lists (`A11y_SettingsCleanup_Whitelist`, `A11y_UndoCenter_Quarantine`, `A11y_UndoCenter_ProtectedPaths`, `A11y_UndoCenter_RecentRuns`). | Live probe after fix: Cleanup expanded, `Responding=True`, 508 elements, 130 focusable, **0 unnamed** |
+| Gates | Build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1138 keys); `repo-audit.py` **0 errors** (201 warnings, 1075 files); `ignore-check.py` **0 problems** | Green |
+| **Not checked** | The rest of V9-97 is still open: Settings 11 sub-views in Light and Dark, Command Palette, Help sheet, About, ExitDialog, Health check window, Floating toolbar, Deep cleanup widths, Toolbox 25 tools, opt-in Debloat, per-feature reduced motion and perf trace. | Card remains PARTIAL |

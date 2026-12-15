@@ -17,6 +17,7 @@ namespace PCManager.ViewModels;
 public sealed class UndoCenterViewModel : ObservableObject
 {
     private const int HistoryDepth = 5;
+    private const int QuarantinePreviewDepth = 20;
     private const string RecycleBinTarget = "shell:RecycleBinFolder";
 
     private readonly IQuarantineService _quarantine;
@@ -207,7 +208,7 @@ public sealed class UndoCenterViewModel : ObservableObject
             .OrderByDescending(entry => entry.QuarantinedUtc)
             .ToArray();
 
-        foreach (QuarantineEntry entry in entries)
+        foreach (QuarantineEntry entry in entries.Take(QuarantinePreviewDepth))
         {
             QuarantineEntries.Add(entry);
         }
@@ -215,7 +216,9 @@ public sealed class UndoCenterViewModel : ObservableObject
         long totalBytes = entries.Sum(entry => entry.Bytes);
         QuarantineSummary = entries.Length == 0
             ? "Quarantine is empty. Nothing from cleanup is waiting to be restored."
-            : $"{entries.Length} file(s), {ByteFormatter.Format(totalBytes)}, restorable.";
+            : entries.Length > QuarantinePreviewDepth
+                ? $"{entries.Length} file(s), {ByteFormatter.Format(totalBytes)}, restorable. Showing the {QuarantinePreviewDepth} most recent; the rest stay in quarantine."
+                : $"{entries.Length} file(s), {ByteFormatter.Format(totalBytes)}, restorable.";
         OnPropertyChanged(nameof(HasQuarantineEntries));
     }
 

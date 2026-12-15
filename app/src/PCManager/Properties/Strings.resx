@@ -1149,4 +1149,8 @@
   <data name="A11y_Protection_Content" xml:space="preserve"><value>Protection page content</value></data>
   <data name="A11y_Memory_Content" xml:space="preserve"><value>Memory page content</value></data>
   <data name="A11y_Memory_ProcessList" xml:space="preserve"><value>Process memory list</value></data>
+  <data name="A11y_SettingsCleanup_Whitelist" xml:space="preserve"><value>Protected path whitelist</value></data>
+  <data name="A11y_UndoCenter_Quarantine" xml:space="preserve"><value>Quarantined files</value></data>
+  <data name="A11y_UndoCenter_ProtectedPaths" xml:space="preserve"><value>Protected paths</value></data>
+  <data name="A11y_UndoCenter_RecentRuns" xml:space="preserve"><value>Recent cleanup runs</value></data>
 </root>

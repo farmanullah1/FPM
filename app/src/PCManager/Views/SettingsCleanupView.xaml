@@ -92,6 +92,7 @@
 
                 <ListBox ItemsSource="{Binding WhitelistEntries}"
                          SelectedItem="{Binding SelectedWhitelistEntry, Mode=TwoWay}"
+                         AutomationProperties.Name="{loc:Name A11y_SettingsCleanup_Whitelist}"
                          Background="{DynamicResource App.Card}"
                          BorderBrush="{DynamicResource App.Border}"
                          Foreground="{DynamicResource App.Text}"

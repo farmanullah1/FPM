@@ -26,7 +26,8 @@
             <TextBlock Text="{Binding QuarantineSummary}" FontWeight="SemiBold"
                        Margin="{StaticResource Thickness.2}" TextWrapping="Wrap" />
 
-            <ItemsControl ItemsSource="{Binding QuarantineEntries}" Style="{StaticResource CardList}">
+            <ItemsControl ItemsSource="{Binding QuarantineEntries}" Style="{StaticResource CardList}"
+                          AutomationProperties.Name="{loc:Name A11y_UndoCenter_Quarantine}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource RowCard}">
@@ -66,7 +67,8 @@
 
             <TextBlock Text="{Binding ProtectedSummary}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-            <ItemsControl ItemsSource="{Binding ProtectedPaths}">
+            <ItemsControl ItemsSource="{Binding ProtectedPaths}"
+                          AutomationProperties.Name="{loc:Name A11y_UndoCenter_ProtectedPaths}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
@@ -86,7 +88,8 @@
 
             <TextBlock Text="{Binding HistorySummary}" Style="{StaticResource CaptionText}"
                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-            <ItemsControl ItemsSource="{Binding RecentRuns}">
+            <ItemsControl ItemsSource="{Binding RecentRuns}"
+                          AutomationProperties.Name="{loc:Name A11y_UndoCenter_RecentRuns}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding DisplayText}" Style="{StaticResource CaptionText}"

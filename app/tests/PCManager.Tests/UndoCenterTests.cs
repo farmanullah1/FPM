@@ -120,6 +120,22 @@ public sealed class UndoCenterTests
     }
 
     [Fact]
+    public async Task Quarantine_preview_is_capped_so_a_large_manifest_cannot_freeze_the_card()
+    {
+        var harness = Create();
+        for (int index = 0; index < 60; index++)
+        {
+            harness.Quarantine.Entries.Add(Entry($"e{index:00}", $"2026-11-{1 + (index % 28):00}T08:00:00Z", 100));
+        }
+
+        await harness.Vm.RefreshAsync();
+
+        Assert.Equal(20, harness.Vm.QuarantineEntries.Count);
+        Assert.Contains("60 file(s)", harness.Vm.QuarantineSummary);
+        Assert.Contains("20 most recent", harness.Vm.QuarantineSummary);
+    }
+
+    [Fact]
     public async Task History_keeps_only_the_newest_five_runs()
     {
         var harness = Create();
