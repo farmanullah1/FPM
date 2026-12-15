@@ -91,6 +91,7 @@ public partial class App
             window.Closing += OnMainWindowClosing;
             window.Show();
             _shellShown = true;
+            StartStabilityMonitoring();
 
             // V8-21c9: Ctrl+Alt+Shift+H opens Health check even while FPM sits in the tray.
             AttachGlobalHotkey(window);

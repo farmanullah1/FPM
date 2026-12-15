@@ -1096,4 +1096,9 @@
   <data name="Downloads_AddGo" xml:space="preserve"><value>Add</value></data>
   <data name="Downloads_AddGoName" xml:space="preserve"><value>Add this link to the queue</value></data>
   <data name="Downloads_AddStatus" xml:space="preserve"><value>Add download result</value></data>
+  <data name="CrashDialog_Title" xml:space="preserve"><value>FPM ran into an unexpected error</value></data>
+  <data name="CrashDialog_Subtitle" xml:space="preserve"><value>A redacted diagnostic report was saved locally. Nothing is uploaded.</value></data>
+  <data name="CrashDialog_ReportLabel" xml:space="preserve"><value>Redacted crash report</value></data>
+  <data name="CrashDialog_Restart" xml:space="preserve"><value>Restart FPM</value></data>
+  <data name="CrashDialog_Close" xml:space="preserve"><value>Close</value></data>
 </root>

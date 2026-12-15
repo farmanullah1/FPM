@@ -106,7 +106,7 @@ public sealed partial class AgentsViewModel
         OnPropertyChanged(nameof(IsOverCacheBudget));
     }
 
-    private void ExportFootprint()
+    private async Task ExportFootprintAsync()
     {
         if (!HasFootprint)
         {
@@ -129,9 +129,7 @@ public sealed partial class AgentsViewModel
 
         try
         {
-            string path = _discovery.ExportMarkdownAsync(_footprint, Sandbox, dialog.FileName)
-                .GetAwaiter()
-                .GetResult();
+            string path = await _discovery.ExportMarkdownAsync(_footprint, Sandbox, dialog.FileName);
             StatusMessage = $"Redacted Markdown report written to {path}.";
         }
         catch (Exception ex)
