@@ -3053,3 +3053,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Live 16-page perf trace | `artifacts/v9-97-perf-trace.csv` | Startup `3333 ms` (`153.28 MB` WS, `852` handles) → 16 pages (`260.7 MB` WS, `1028` handles), `Responsive=True` on all pages |
 | Reduced motion | `AppMotionPolicy.cs` + `MotionPolicyTests.cs` | `ReduceMotion=true` resolves to `MotionLevel.Reduced` (`AllowsTransforms=false`) |
 | **Not checked** | — | Individual launches of the 25 Toolbox tools, Onboarding/ExitDialog live, page Pop-out windows, per-page error/cancel workflow paths, Rust gates, installer |
+
+## 2026-12-15 — V9-97 Toolbox 25-tool audit & Pop-out UIA slice
+
+| Step | Evidence | Result |
+|---|---|---|
+| Toolbox 25-tool unit test | `AiToolTests.Catalog_has_25_tools_across_5_categories_and_dispatches_safe_launches` | **10 / 10** `AiToolTests` passed; verified 25 unique IDs (`5` Capture, `6` Text, `2` Convert, `6` System, `6` Web) and safe dispatch |
+| Toolbox UIA (`tools/audit-toolbox-uia.ps1`) | `artifacts/v9-97-toolbox-uia.csv` | `Text` 6, `Convert` 2, `System` 6, `Web` 6; `0` unnamed at `360/460/640/1280` Light & Dark, `Responsive=True` |
+| Dialogs & Pop-outs (`tools/audit-dialogs-uia.ps1`) | `artifacts/v9-97-dialogs-uia.csv` | `PopOut/Tips` (Light) and `PopOut/Health score` (Dark) passed at `360/460/640/1280` (`0` unnamed, `0` out-of-bounds); Onboarding, ExitDialog, and 9 other Pop-outs timed out / did not open |
+| **Not checked** | — | Live launches of local-panel Toolbox tools, remaining 9 Pop-out routes, Onboarding & ExitDialog live, per-page error/cancel flows |

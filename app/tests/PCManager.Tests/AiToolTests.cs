@@ -184,10 +184,69 @@ public sealed class AiToolTests
         Assert.Equal(tools.Count - 1, withoutHash.Count);
     }
 
+    [Fact]
+    public async Task Catalog_has_25_tools_across_5_categories_and_dispatches_safe_launches()
+    {
+        var launcher = new RecordingLauncher();
+        var service = new ToolboxService(launcher, new TestLogger());
+        var tools = service.GetTools();
+
+        Assert.Equal(25, tools.Count);
+        Assert.Equal(25, tools.Select(t => t.Id).Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(5, tools.Count(t => t.Category == AiToolCategory.Capture));
+        Assert.Equal(6, tools.Count(t => t.Category == AiToolCategory.Text));
+        Assert.Equal(2, tools.Count(t => t.Category == AiToolCategory.Convert));
+        Assert.Equal(6, tools.Count(t => t.Category == AiToolCategory.System));
+        Assert.Equal(6, tools.Count(t => t.Category == AiToolCategory.Web));
+
+        // Verify launcher-backed external/browser/clipboard tools dispatch without error.
+        foreach (string id in new[]
+        {
+            "calculator", "notepad", "taskmgr", "screen-recorder",
+            "translate", "translator", "currency", "weather", "image-search",
+            "quick-links", "captions", "clipboard-history", "calendar",
+        })
+        {
+            OperationResult result = await service.LaunchAsync(id);
+            Assert.True(result.Success, $"{id}: {result.Message}");
+        }
+
+        Assert.Contains("calc.exe", launcher.Starts);
+        Assert.Contains("notepad.exe", launcher.Starts);
+        Assert.Contains("taskmgr.exe", launcher.Starts);
+        Assert.Contains("ms-settings:clipboard", launcher.Uris);
+        Assert.Contains("https://translate.google.com/", launcher.Uris);
+
+        // Local-panel tools report cleanly when invoked directly on ToolboxService.
+        foreach (string localId in new[]
+        {
+            "circle-to-act", "color-picker", "ocr", "file-hash",
+            "image-resize", "unit-converter", "focus-timer", "text-cleaner",
+        })
+        {
+            OperationResult localResult = await service.LaunchAsync(localId);
+            Assert.False(localResult.Success);
+            Assert.Contains("local tool", localResult.Message, StringComparison.OrdinalIgnoreCase);
+        }
+
+        OperationResult unknown = await service.LaunchAsync("nonexistent-tool");
+        Assert.False(unknown.Success);
+    }
+
     private sealed class NoOpLauncher : IToolLauncher
     {
         public void Start(string fileName, string? arguments = null) { }
         public void OpenUri(string uri) { }
         public void OpenFolder(string path) { }
+    }
+
+    private sealed class RecordingLauncher : IToolLauncher
+    {
+        public List<string> Starts { get; } = new();
+        public List<string> Uris { get; } = new();
+        public List<string> Folders { get; } = new();
+        public void Start(string fileName, string? arguments = null) => Starts.Add(fileName);
+        public void OpenUri(string uri) => Uris.Add(uri);
+        public void OpenFolder(string path) => Folders.Add(path);
     }
 }
