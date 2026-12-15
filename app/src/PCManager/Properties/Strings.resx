@@ -1158,6 +1158,7 @@
   <data name="A11y_SettingsHelp_Readiness" xml:space="preserve"><value>Readiness checks</value></data>
   <data name="A11y_HelpSheet_Content" xml:space="preserve"><value>Help sheet content</value></data>
   <data name="A11y_HelpSheet_Items" xml:space="preserve"><value>Help sheet items</value></data>
+  <data name="Ui_CommandPalette_Hint" xml:space="preserve"><value>↑ ↓ to move  ·  Enter to run  ·  Esc to close</value></data>
   <data name="A11y_Health_Rail" xml:space="preserve"><value>Health check sections</value></data>
   <data name="A11y_Health_ProgressStages" xml:space="preserve"><value>Progress stages</value></data>
   <data name="A11y_Health_ProgressDetails" xml:space="preserve"><value>Health check progress details</value></data>

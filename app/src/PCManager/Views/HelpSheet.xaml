@@ -11,10 +11,11 @@
     <Grid>
         <Border x:Name="DimLayer" Background="Transparent" />
         <Border x:Name="SheetCard"
-                Width="430"
+                MaxWidth="430"
                 MaxHeight="620"
-                HorizontalAlignment="Center"
+                HorizontalAlignment="Stretch"
                 VerticalAlignment="Center"
+                Margin="{StaticResource Thickness.4}"
                 Background="{DynamicResource App.Card}"
                 BorderBrush="{DynamicResource App.Border}"
                 BorderThickness="1"

@@ -3001,3 +3001,22 @@ Tool: `tools/audit-windows-uia.ps1` → `artifacts/v9-97-windows-uia.csv` (dev `
 **Not checked:** health Cancel/Optimize actions, cleanup scan/review/clean beyond existing smoke, toolbar Boost/widget/quick actions, ExitDialog, Onboarding, Toolbox 25 tools, Debloat, Esc-close, reduced motion and perf trace.
 
 **Gates:** build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1151 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
+
+### V9-97 slice — Command Palette, Help sheet widths and Esc close (2026-12-15)
+
+Tool: `tools/audit-popups-uia.ps1` → `artifacts/v9-97-popups-uia.csv`.
+
+| Surface | Widths | Result |
+|---|---|---|
+| Command Palette | 360/460/640/1280 | Query in bounds, `0` unnamed (305–342 elements, 93–105 focusable), focus inside app, Esc closes, responsive |
+| Help sheet | 360/460/640/1280 | Content in bounds, `0` unnamed (281–314 elements, 81–93 focusable), focus inside app, Esc closes, responsive |
+| Palette empty state | 1280 | `No command matches this search` shown in both themes |
+| Palette action | 1280 | Query → Enter ran `Open health check window`; Health check window opened and palette closed in both themes |
+
+**Fixes:**
+- Command Palette and Help sheet had fixed widths (`420` / `430`) that overflowed at 360. Palette now uses `MaxWidth=420` + centered stretch with `Overlay.PanelMargin` (`16,48,16,0` token in `Spacing.xaml`); Help sheet uses `MaxWidth=430`, stretch and `Thickness.4` margin.
+- Localized the palette shortcut hint (`Ui_CommandPalette_Hint`) instead of hard-coded XAML text.
+
+**Gates:** build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1152 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
+
+**Not checked:** page Pop-out windows, Onboarding, Exit dialog, reduced motion, perf trace, Toolbox 25 tools, Debloat live page.
