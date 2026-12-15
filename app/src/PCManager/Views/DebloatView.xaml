@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:PCManager.Controls">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="{StaticResource Page.MarginCompact}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="{StaticResource Page.MarginCompact}">
         <Grid MaxWidth="{StaticResource App.ContentMaxWidth}" HorizontalAlignment="Stretch">
             <StackPanel>
 
@@ -23,7 +23,7 @@
                     </StackPanel>
                 </Grid>
 
-                <StackPanel Orientation="Horizontal" Margin="{StaticResource Card.Margin}">
+                <WrapPanel Margin="{StaticResource Card.Margin}">
                     <Button Content="{Binding Path=[Ui_26d9c28d78], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
                             Command="{Binding ShowWindowsCommand}" AutomationProperties.Name="{loc:Name Ui_5a72fba894}"
                             Visibility="{Binding IsWindowsTabAvailable, Converter={StaticResource BoolToVisibility}}" />
@@ -33,7 +33,7 @@
                     <Button Content="{Binding Path=[Ui_1928f95c59], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
                             Command="{Binding ShowAndroidCommand}" AutomationProperties.Name="{loc:Name Ui_5baefbbacb}"
                             Visibility="{Binding IsAndroidTabAvailable, Converter={StaticResource BoolToVisibility}}" />
-                </StackPanel>
+                </WrapPanel>
 
                 <Border Style="{StaticResource Card}" Padding="{StaticResource Thickness.4}"
                         Visibility="{Binding IsDebloatFeatureOff, Converter={StaticResource BoolToVisibility}}">
@@ -69,7 +69,7 @@
                             <TextBlock Text="{Binding TargetWarning}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Foreground="{DynamicResource App.Warning.Text}" />
 
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_ca6f1a0544], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding ExportPresetCommand}" Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="{loc:Name Ui_6f522a7f0a}" />
@@ -79,7 +79,7 @@
                                 <Button Content="{Binding Path=[Ui_197d62ed7d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                         Command="{Binding DriftCheckCommand}" Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="{loc:Name Ui_a582f4d4f7}" />
-                            </StackPanel>
+                            </WrapPanel>
                             <TextBlock Text="{Binding PresetFileText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding DriftText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        AutomationProperties.Name="{loc:Name Ui_3da942ee53}" />
@@ -109,20 +109,15 @@
                                           ToolTip="{Binding Path=[Ui_f5454ede23], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                             </Grid>
 
-                            <Grid Margin="{StaticResource Thickness.3}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-
-                                <Border BorderBrush="{DynamicResource App.Border}" BorderThickness="0,0,1,0"
+                            <StackPanel Margin="{StaticResource Thickness.3}">
+                                <Border BorderBrush="{DynamicResource App.Border}" BorderThickness="0,0,0,1"
                                         Padding="{StaticResource Thickness.2}" Margin="{StaticResource Thickness.2}">
                                     <StackPanel>
                                         <TextBlock Text="{Binding Path=[Ui_6ccb60071b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                                         <ListBox ItemsSource="{Binding Categories}"
                                                  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
                                                  Background="Transparent" BorderThickness="0"
-                                                 MaxHeight="340"
+                                                 MaxHeight="200"
                                                  AutomationProperties.Name="{loc:Name Ui_505ee96bf1}">
                                             <ListBox.ItemTemplate>
                                                 <DataTemplate>
@@ -137,15 +132,14 @@
                                     </StackPanel>
                                 </Border>
 
-                                <StackPanel Grid.Column="1">
+                                <StackPanel>
                                     <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                                              ToolTip="{Binding Path=[Ui_8aa80e9dc7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Row.Margin}"
                                              AutomationProperties.Name="{loc:Name Ui_8aa80e9dc7}" />
-                                    <ListBox ItemsSource="{Binding Tweaks}" MaxHeight="340"
-                                             Background="Transparent" BorderThickness="0"
-                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                             AutomationProperties.Name="{loc:Name Ui_003fb8148f}">
-                                        <ListBox.ItemTemplate>
+                                    <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl ItemsSource="{Binding Tweaks}"
+                                                      AutomationProperties.Name="{loc:Name Ui_003fb8148f}">
+                                        <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}"
                                                         AutomationProperties.Name="{Binding AutomationName}">
@@ -176,17 +170,18 @@
                                                     </Grid>
                                                 </Border>
                                             </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
+                                        </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
                                 </StackPanel>
-                            </Grid>
+                            </StackPanel>
 
                             <TextBlock Text="{Binding PlanSummary}" FontWeight="SemiBold" TextWrapping="Wrap"
                                        Margin="{StaticResource Thickness.2}" />
                             <TextBlock Text="{Binding Path=[Ui_35bf8ddb98], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                        Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
 
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_d88560ec4c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding SelectAllVisibleCommand}" Margin="{StaticResource Thickness.1}" />
                                 <Button Content="{Binding Path=[Ui_719ea396ad], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
@@ -197,7 +192,7 @@
                                 <Button Content="{Binding Path=[Ui_a7ca4ca898], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}" Margin="{StaticResource Thickness.1}"
                                         Command="{Binding DetectCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_cf1bea0885}" />
-                            </StackPanel>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -225,7 +220,8 @@
                             <TextBlock Text="{Binding Path=[Ui_d174dd6e48], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                             <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                                        Text="{Binding Path=[Ui_8102ad5f2a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
-                            <ItemsControl ItemsSource="{Binding PlanRows}" Margin="{StaticResource Thickness.2}">
+                            <ItemsControl ItemsSource="{Binding PlanRows}" Margin="{StaticResource Thickness.2}"
+                                               AutomationProperties.Name="{loc:Name A11y_Debloat_PlanRows}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Grid Margin="{StaticResource Thickness.1}">
@@ -239,7 +235,8 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <ItemsControl ItemsSource="{Binding ReviewItems}" MaxHeight="220">
+                            <ItemsControl ItemsSource="{Binding ReviewItems}" MaxHeight="220"
+                                               AutomationProperties.Name="{loc:Name A11y_Debloat_ReviewItems}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
@@ -247,13 +244,13 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_216e09c24e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding ApplyCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_1e7b7c62b7}" />
                                 <Button Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Margin="{StaticResource Thickness.2}"
                                         Command="{Binding CloseReviewCommand}" />
-                            </StackPanel>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -271,11 +268,11 @@
                             </Border>
                             <TextBlock Text="{Binding ReportDetail}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_2898f20e42], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding UndoCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_b4d6768cd0}" />
-                            </StackPanel>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -293,7 +290,8 @@
                         <StackPanel>
                             <TextBlock Text="{Binding Path=[Ui_90ccd64974], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="16" FontWeight="SemiBold" />
                             <TextBlock Text="{Binding HistoryText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
-                            <ItemsControl ItemsSource="{Binding HistoryRows}" Margin="{StaticResource Thickness.1}">
+                            <ItemsControl ItemsSource="{Binding HistoryRows}" Margin="{StaticResource Thickness.1}"
+                                               AutomationProperties.Name="{loc:Name A11y_Debloat_History}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
@@ -301,12 +299,12 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_e1ffb09fe7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding UndoCommand}" />
                                 <TextBlock Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="{StaticResource Thickness.2}"
                                            Text="{Binding Path=[Ui_ed676b76c5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
-                            </StackPanel>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -341,7 +339,8 @@
                                      AutomationProperties.Name="{loc:Name Ui_d77401413b}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}">
+                                        <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}" Margin="{StaticResource Row.Margin}"
+                                                MaxWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -389,14 +388,14 @@
                             <TextBlock Text="{Binding Android.DeviceCountText}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" />
 
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <WrapPanel Margin="{StaticResource Thickness.2}">
                                 <Button Content="{Binding Path=[Ui_954454f5c3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                         Command="{Binding Android.RefreshCommand}" Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="{loc:Name Ui_954454f5c3}" />
                                 <Button Content="{Binding Path=[Ui_7b02808a40], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                         Command="{Binding Android.DownloadCommand}" Margin="{StaticResource Thickness.1}"
                                         AutomationProperties.Name="{loc:Name Ui_7b02808a40}" />
-                            </StackPanel>
+                            </WrapPanel>
 
                             <TextBlock Text="{Binding Path=[Ui_db08259e33], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}"
                                        Margin="{StaticResource Thickness.2}" />
@@ -468,7 +467,8 @@
                                        AutomationProperties.Name="{loc:Name Ui_362320a8f7}" />
                             <TextBlock Text="{Binding Android.ProfileText}" Style="{StaticResource CaptionText}"
                                        TextWrapping="Wrap" />
-                            <ItemsControl ItemsSource="{Binding Android.UserRows}" Margin="{StaticResource Thickness.1}">
+                            <ItemsControl ItemsSource="{Binding Android.UserRows}" Margin="{StaticResource Thickness.1}"
+                                               AutomationProperties.Name="{loc:Name A11y_Debloat_UserRows}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
@@ -497,7 +497,7 @@
                                                  Width="90" AutomationProperties.Name="{loc:Name Ui_a24e57109e}"
                                                  Margin="{StaticResource Thickness.1}" />
                                     </WrapPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                                    <WrapPanel Margin="{StaticResource Thickness.1}">
                                         <Button Content="{Binding Path=[Ui_2537f88ac2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                                 Command="{Binding Android.PairWirelessCommand}"
                                                 AutomationProperties.Name="{loc:Name Ui_81994f375f}"
@@ -510,7 +510,7 @@
                                                 Command="{Binding Android.DisconnectWirelessCommand}"
                                                 AutomationProperties.Name="{loc:Name Ui_dade9b6b70}"
                                                 Margin="{StaticResource Thickness.1}" />
-                                    </StackPanel>
+                                    </WrapPanel>
                                     <TextBlock Text="{Binding Android.WirelessStatusText}"
                                                Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                                 </StackPanel>
@@ -584,7 +584,7 @@
                                           AutomationProperties.Name="{loc:Name Ui_45cf4a600f}"
                                           Margin="{StaticResource Thickness.1}" />
                             </WrapPanel>
-                            <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                            <WrapPanel Margin="{StaticResource Thickness.1}">
                                 <Button Content="{Binding Path=[Ui_d88560ec4c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                         Command="{Binding Android.PackageManagement.SelectAllCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_0d0b91a6d5}" />
@@ -596,7 +596,7 @@
                                         Command="{Binding Android.PackageManagement.InvertCommand}"
                                         AutomationProperties.Name="{loc:Name Ui_76e8892db8}"
                                         Margin="{StaticResource Thickness.1}" />
-                            </StackPanel>
+                            </WrapPanel>
 
                             <ListBox ItemsSource="{Binding Android.PackageManagement.VisiblePackages}"
                                      SelectedItem="{Binding Android.PackageManagement.FocusedPackage, Mode=TwoWay}"
@@ -610,6 +610,7 @@
                                     <DataTemplate>
                                         <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
                                                 Margin="{StaticResource Row.Margin}"
+                                                MaxWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                 AutomationProperties.Name="{Binding AutomationName}">
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
@@ -652,7 +653,7 @@
                                     <TextBox Text="{Binding Android.PackageManagement.ExpertConfirmation, UpdateSourceTrigger=PropertyChanged}"
                                              AutomationProperties.Name="{loc:Name Ui_720ef872ec}"
                                              Margin="{StaticResource Thickness.1}" />
-                                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                                    <WrapPanel Margin="{StaticResource Thickness.1}">
                                         <Button Content="{Binding Path=[Ui_20a40c1d1d], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                                 Command="{Binding Android.PackageManagement.ReviewCommand}"
                                                 AutomationProperties.Name="{loc:Name Ui_cdb9bf7813}" />
@@ -664,7 +665,7 @@
                                                 Command="{Binding Android.PackageManagement.UndoCommand}"
                                                 AutomationProperties.Name="{loc:Name Ui_eb6ecadc6f}"
                                                 Margin="{StaticResource Thickness.1}" />
-                                    </StackPanel>
+                                    </WrapPanel>
                                     <WrapPanel Margin="{StaticResource Thickness.1}">
                                         <Button Content="{Binding Path=[Ui_5c3d927f47], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                 Command="{Binding Android.PackageManagement.RecommendedPresetCommand}"

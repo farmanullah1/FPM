@@ -1159,6 +1159,10 @@
   <data name="A11y_HelpSheet_Content" xml:space="preserve"><value>Help sheet content</value></data>
   <data name="A11y_HelpSheet_Items" xml:space="preserve"><value>Help sheet items</value></data>
   <data name="Ui_CommandPalette_Hint" xml:space="preserve"><value>↑ ↓ to move  ·  Enter to run  ·  Esc to close</value></data>
+  <data name="A11y_Debloat_PlanRows" xml:space="preserve"><value>Debloat plan lines</value></data>
+  <data name="A11y_Debloat_ReviewItems" xml:space="preserve"><value>Debloat review notes</value></data>
+  <data name="A11y_Debloat_History" xml:space="preserve"><value>Debloat history</value></data>
+  <data name="A11y_Debloat_UserRows" xml:space="preserve"><value>Android user packages</value></data>
   <data name="A11y_Health_Rail" xml:space="preserve"><value>Health check sections</value></data>
   <data name="A11y_Health_ProgressStages" xml:space="preserve"><value>Progress stages</value></data>
   <data name="A11y_Health_ProgressDetails" xml:space="preserve"><value>Health check progress details</value></data>

@@ -3020,3 +3020,23 @@ Tool: `tools/audit-popups-uia.ps1` → `artifacts/v9-97-popups-uia.csv`.
 **Gates:** build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1152 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
 
 **Not checked:** page Pop-out windows, Onboarding, Exit dialog, reduced motion, perf trace, Toolbox 25 tools, Debloat live page.
+
+### V9-97 slice — Settings sub-view widths and opt-in Debloat live page (2026-12-15)
+
+Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-widths-uia.csv`; `tools/audit-debloat-uia.ps1` → `artifacts/v9-97-debloat-uia.csv`.
+
+| Surface | Widths / themes | Result |
+|---|---|---|
+| Settings 11 sub-views | 360/460/640/1280 × Light/Dark (88 samples) | All 88 expand and collapse, `0` unnamed focusables, `0` focusables outside the window, focus inside app, responsive |
+| Debloat opt-in (L13) | 1280 × Light/Dark | Nav item absent before opt-in and present after enabling Windows + Android debloat in Settings → Features; both toggles restored to off after the probe |
+| Debloat Windows tab | 360/460/640/1280 × Light/Dark | `0` unnamed focusables, in bounds at all widths, responsive (`470–510` elements / `125–138` focusable) |
+| Debloat Apps and Android tabs | 1280 × Light/Dark | Both tab buttons switch correctly; `0` unnamed focusables and in bounds (`Apps` 133/47, `Android` 187/62) |
+
+**Bugs found and fixed:**
+- **Settings → Performance slider overflowed at 360/460/640.** The slider had a fixed `Width=520`; it now stretches up to `MaxWidth=520`.
+- **Debloat tweak rows overflowed at 360/460 and had unnamed automation peers.** The fixed two-column categories/tweaks grid was stacked vertically, horizontal button bars became `WrapPanel`, and the tweak list became a constrained `ScrollViewer` + `ItemsControl` so rows wrap inside the viewport. Added names to the Debloat plan/review/history/Android user-package list controls.
+- Probe cursor parked outside the window to avoid transient hover Tooltip popups; Settings/Features navigation uses retries plus the Ctrl+, shortcut fallback when UIA selection does not switch pages.
+
+**Gates:** build **0 / 0**; tests **1057 / 1057** (one timing-sensitive `UiThreadWatchdog` test failed under concurrent gate load, then passed alone and in the full rerun); `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1156 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
+
+**Not checked:** Debloat apply/review/scan actions, Android device/ADB flows, reduced motion, performance traces, page Pop-out windows, Onboarding/Exit dialog, Toolbox tool launches, Health check and Deep cleanup actions, toolbar actions.

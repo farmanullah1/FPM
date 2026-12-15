@@ -31,7 +31,7 @@
                 <Slider Style="{StaticResource FluentSlider}" Minimum="50" Maximum="95"
                         TickFrequency="1" IsSnapToTickEnabled="True"
                         Value="{Binding SmartBoostThreshold, Mode=TwoWay}" Margin="{StaticResource Thickness.Top.4}" MaxWidth="520"
-                        HorizontalAlignment="Left" Width="520"
+                        HorizontalAlignment="Stretch"
                         AutomationProperties.Name="{loc:Name Ui_f09342570a}" />
                 <Button Content="{Binding Path=[Ui_3a859fa847], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.3}" Command="{Binding ResetThresholdCommand}" />
