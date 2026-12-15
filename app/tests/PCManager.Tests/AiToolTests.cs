@@ -5,6 +5,7 @@ using PCManager.Core.Models;
 using PCManager.Core.Tools;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Toolbox;
+using PCManager.ViewModels;
 using Xunit;
 
 namespace PCManager.Tests;
@@ -231,6 +232,59 @@ public sealed class AiToolTests
 
         OperationResult unknown = await service.LaunchAsync("nonexistent-tool");
         Assert.False(unknown.Success);
+    }
+
+    [Fact]
+    public async Task ToolboxViewModel_opens_all_local_panel_tools_via_IAiToolWindowService()
+    {
+        var service = new ToolboxService(new NoOpLauncher(), new TestLogger());
+        var settings = new FakeSettings();
+        var aiTools = new RecordingAiTools();
+        string layoutPath = Path.Combine(Path.GetTempPath(), $"fpm-toolbox-layout-{Guid.NewGuid():N}.json");
+        try
+        {
+            var vm = new ToolboxViewModel(
+                service,
+                settings,
+                new NoOpToolbarHost(),
+                new TestLogger(),
+                new ToolboxLayoutService(layoutPath),
+                aiTools);
+
+            string[] localIds =
+            {
+                "circle-to-act", "color-picker", "ocr", "file-hash",
+                "image-resize", "unit-converter", "focus-timer", "text-cleaner",
+            };
+
+            foreach (string id in localIds)
+            {
+                await vm.LaunchToolCommand.ExecuteAsync(id);
+            }
+
+            Assert.Equal(localIds, aiTools.Opened);
+            Assert.EndsWith("opened.", vm.StatusMessage, StringComparison.Ordinal);
+        }
+        finally
+        {
+            if (File.Exists(layoutPath))
+            {
+                File.Delete(layoutPath);
+            }
+        }
+    }
+
+    private sealed class RecordingAiTools : IAiToolWindowService
+    {
+        public List<string> Opened { get; } = new();
+        public void Open(string toolId) => Opened.Add(toolId);
+    }
+
+    private sealed class NoOpToolbarHost : IFloatingToolbarHost
+    {
+        public bool IsVisible => false;
+        public void Show() { }
+        public void Hide() { }
     }
 
     private sealed class NoOpLauncher : IToolLauncher

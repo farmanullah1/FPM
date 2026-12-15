@@ -55,6 +55,11 @@ function Find-Window([int]$ProcessId, [string]$Title, [int]$TimeoutSeconds = 30)
             [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $ProcessId)
         foreach ($w in $root.FindAll([System.Windows.Automation.TreeScope]::Children, $cond)) {
             if ($w.Current.Name -eq $Title) { return $w }
+            $childCond = New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::NameProperty, $Title)
+            foreach ($sub in $w.FindAll([System.Windows.Automation.TreeScope]::Children, $childCond)) {
+                if ($sub.Current.ControlType -eq [System.Windows.Automation.ControlType]::Window) { return $sub }
+            }
         }
         Start-Sleep -Milliseconds 300
     }
@@ -199,12 +204,18 @@ try {
                 try {
                     [void][DialogAuditWin32]::SetCursorPos(400, 10)
                     [void][DialogAuditWin32]::SetForegroundWindow($hwnd)
-                    Start-Sleep -Milliseconds 220
+                    try { $win.SetFocus() } catch { }
+                    Start-Sleep -Milliseconds 300
                     [System.Windows.Forms.SendKeys]::SendWait('^k')
                     $query = $null
-                    for ($try = 0; $try -lt 5 -and -not $query; $try++) {
-                        Start-Sleep -Milliseconds 220
+                    for ($try = 0; $try -lt 8 -and -not $query; $try++) {
+                        Start-Sleep -Milliseconds 250
                         $query = Find-ById $win 'PaletteQuery'
+                        if (-not $query -and $try -eq 3) {
+                            [void][DialogAuditWin32]::SetForegroundWindow($hwnd)
+                            try { $win.SetFocus() } catch { }
+                            [System.Windows.Forms.SendKeys]::SendWait('^k')
+                        }
                     }
                     if (-not $query) { throw "Palette query not found" }
                     $vp = $null

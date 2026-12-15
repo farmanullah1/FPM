@@ -3062,3 +3062,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Toolbox UIA (`tools/audit-toolbox-uia.ps1`) | `artifacts/v9-97-toolbox-uia.csv` | `Text` 6, `Convert` 2, `System` 6, `Web` 6; `0` unnamed at `360/460/640/1280` Light & Dark, `Responsive=True` |
 | Dialogs & Pop-outs (`tools/audit-dialogs-uia.ps1`) | `artifacts/v9-97-dialogs-uia.csv` | `PopOut/Tips` (Light) and `PopOut/Health score` (Dark) passed at `360/460/640/1280` (`0` unnamed, `0` out-of-bounds); Onboarding, ExitDialog, and 9 other Pop-outs timed out / did not open |
 | **Not checked** | — | Live launches of local-panel Toolbox tools, remaining 9 Pop-out routes, Onboarding & ExitDialog live, per-page error/cancel flows |
+
+## 2026-12-15 — V9-97 ExitDialog UIA & Toolbox local-panel dispatch slice
+
+| Step | Evidence | Result |
+|---|---|---|
+| `ExitDialog` (`--exit-smoke`) via `tools/audit-dialogs-uia.ps1` | `artifacts/v9-97-dialogs-uia.csv` | Light (`14` elements, `5` focusable, `0` unnamed, `0` out-of-bounds) & Dark (`14` elements, `6` focusable, `0` unnamed, `0` out-of-bounds); `Cancel` closes cleanly leaving `FPM DEV` alive |
+| `PopOut/Health score` via `tools/audit-dialogs-uia.ps1` | `artifacts/v9-97-dialogs-uia.csv` | Light & Dark × `360/460/640/1280`: `17` elements, `4` focusable, `0` unnamed, `0` out-of-bounds, `Responsive=True` |
+| Toolbox local-panel VM dispatch | `AiToolTests.ToolboxViewModel_opens_all_local_panel_tools_via_IAiToolWindowService` | All 8 `LocalWindow`/`CircleToAct` tools (`circle-to-act`, `color-picker`, `ocr`, `file-hash`, `image-resize`, `unit-converter`, `focus-timer`, `text-cleaner`) dispatch to `IAiToolWindowService.Open` |
+| **Not checked** | — | Onboarding live (without `--no-splash`), remaining 9 Pop-out routes, health/cleanup/toolbar actions, per-page error/cancel flows |
