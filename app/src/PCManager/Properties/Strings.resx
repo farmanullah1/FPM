@@ -1153,4 +1153,9 @@
   <data name="A11y_UndoCenter_Quarantine" xml:space="preserve"><value>Quarantined files</value></data>
   <data name="A11y_UndoCenter_ProtectedPaths" xml:space="preserve"><value>Protected paths</value></data>
   <data name="A11y_UndoCenter_RecentRuns" xml:space="preserve"><value>Recent cleanup runs</value></data>
+  <data name="A11y_SettingsNotifications_Types" xml:space="preserve"><value>Notification types</value></data>
+  <data name="A11y_SettingsPrivacy_Locations" xml:space="preserve"><value>Data locations</value></data>
+  <data name="A11y_SettingsHelp_Readiness" xml:space="preserve"><value>Readiness checks</value></data>
+  <data name="A11y_HelpSheet_Content" xml:space="preserve"><value>Help sheet content</value></data>
+  <data name="A11y_HelpSheet_Items" xml:space="preserve"><value>Help sheet items</value></data>
 </root>

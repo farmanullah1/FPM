@@ -55,8 +55,10 @@
 
                 <ScrollViewer Grid.Row="1"
                               VerticalScrollBarVisibility="Auto"
-                              Margin="{StaticResource Thickness.Top.3}">
-                    <ItemsControl ItemsSource="{Binding Items}">
+                              Margin="{StaticResource Thickness.Top.3}"
+                              AutomationProperties.Name="{loc:Name A11y_HelpSheet_Content}">
+                    <ItemsControl ItemsSource="{Binding Items}"
+                                  AutomationProperties.Name="{loc:Name A11y_HelpSheet_Items}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border BorderThickness="0,0,0,1"

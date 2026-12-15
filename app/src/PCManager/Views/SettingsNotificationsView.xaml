@@ -13,6 +13,7 @@
                 <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
                            Text="{Binding Path=[Ui_eb22e90735], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 <ItemsControl ItemsSource="{Binding NotificationTypes}"
+                              AutomationProperties.Name="{loc:Name A11y_SettingsNotifications_Types}"
                               Margin="{StaticResource Thickness.Top.2}">
                     <ItemsControl.ItemContainerStyle>
                         <Style TargetType="ContentPresenter">

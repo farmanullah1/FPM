@@ -77,7 +77,8 @@
                 </TextBlock>
                 <TextBlock Text="{Binding Privacy.DataRootText}" Style="{StaticResource CaptionText}"
                            FontFamily="Consolas" TextWrapping="Wrap" />
-                <ItemsControl ItemsSource="{Binding Privacy.Locations}" Margin="{StaticResource Thickness.1}">
+                <ItemsControl ItemsSource="{Binding Privacy.Locations}" Margin="{StaticResource Thickness.1}"
+                              AutomationProperties.Name="{loc:Name A11y_SettingsPrivacy_Locations}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource App.Border}"

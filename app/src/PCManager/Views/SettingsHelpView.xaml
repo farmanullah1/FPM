@@ -33,7 +33,8 @@
                         HorizontalAlignment="Left" Margin="{StaticResource Thickness.2}"
                         Command="{Binding RunReadinessCheckCommand}"
                         AutomationProperties.Name="{loc:Name Ui_8ad4815755}" />
-                <ItemsControl ItemsSource="{Binding ReadinessChecks}">
+                <ItemsControl ItemsSource="{Binding ReadinessChecks}"
+                              AutomationProperties.Name="{loc:Name A11y_SettingsHelp_Readiness}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource App.Border}"

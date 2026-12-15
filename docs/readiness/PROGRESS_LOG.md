@@ -2956,3 +2956,27 @@ Gates after the fixes: build **0/0**, **856 / 856**, `build-installer.ps1 -Porta
 | Fix | `UndoCenterViewModel` now shows the 20 most recent quarantine entries in the Undo Center preview and keeps the total count in the summary (`QuarantinePreviewDepth = 20`); added `UndoCenterTests.Quarantine_preview_is_capped_so_a_large_manifest_cannot_freeze_the_card`. Added localized names to the Cleanup whitelist `ListBox` and the 3 `UndoCenterView` lists (`A11y_SettingsCleanup_Whitelist`, `A11y_UndoCenter_Quarantine`, `A11y_UndoCenter_ProtectedPaths`, `A11y_UndoCenter_RecentRuns`). | Live probe after fix: Cleanup expanded, `Responding=True`, 508 elements, 130 focusable, **0 unnamed** |
 | Gates | Build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1138 keys); `repo-audit.py` **0 errors** (201 warnings, 1075 files); `ignore-check.py` **0 problems** | Green |
 | **Not checked** | The rest of V9-97 is still open: Settings 11 sub-views in Light and Dark, Command Palette, Help sheet, About, ExitDialog, Health check window, Floating toolbar, Deep cleanup widths, Toolbox 25 tools, opt-in Debloat, per-feature reduced motion and perf trace. | Card remains PARTIAL |
+
+### V9-97 slice — Settings sub-views, Command Palette, Help sheet, About (2026-12-15)
+
+| Surface | Light (elements / focusable / unnamed) | Dark | Result |
+|---|---|---|---|
+| Settings: General | 150 / 57 / 0 | 150 / 57 / 0 | Expanded, `FocusInsideApp=yes`, responsive |
+| Settings: Performance | 143 / 55 / 0 | 143 / 55 / 0 | Expanded, focus inside, responsive |
+| Settings: Appearance | 148 / 53 / 0 | 148 / 53 / 0 | Expanded, focus inside, responsive |
+| Settings: Features | 142 / 53 / 0 | 142 / 53 / 0 | Expanded, focus inside, responsive |
+| Settings: Desktop toolbar | 144 / 55 / 0 | 144 / 55 / 0 | Expanded, focus inside, responsive |
+| Settings: Rules | 183 / 60 / 0 | 183 / 60 / 0 | Expanded, focus inside, responsive |
+| Settings: Cleanup | 333 / 90 / 0 | 333 / 90 / 0 | Expanded, focus inside, responsive (freeze fixed) |
+| Settings: Notifications | 161 / 61 / 0 | 161 / 61 / 0 | Expanded, focus inside, responsive |
+| Settings: Privacy and data | 236 / 59 / 0 | 236 / 59 / 0 | Expanded, focus inside, responsive |
+| Settings: Help | 144 / 54 / 0 | 144 / 54 / 0 | Expanded, focus inside, responsive |
+| Settings: About and data | 137 / 52 / 0 | 137 / 52 / 0 | Expanded, focus inside, responsive |
+| Command Palette (Ctrl+K) | 170 / 66 / 0 | 170 / 66 / 0 | Opened, focus inside; Esc sent |
+| Help sheet (Ctrl+/) | 158 / 54 / 0 | 158 / 54 / 0 | Opened, focus inside; Esc sent |
+| About view (from Settings) | 115 / 34 / 0 | 115 / 34 / 0 | Opened, focus inside; "Back to settings" invoked |
+
+- Tool: `tools/audit-surfaces-uia.ps1` → `artifacts/v9-97-surfaces-uia.csv`.
+- Added localized names to the Notifications, Privacy and Help `ItemsControl`s and the Help sheet `ScrollViewer` + `ItemsControl` (`A11y_SettingsNotifications_Types`, `A11y_SettingsPrivacy_Locations`, `A11y_SettingsHelp_Readiness`, `A11y_HelpSheet_Content`, `A11y_HelpSheet_Items`).
+- Gates: build **0 / 0**; tests **1057 / 1057**; `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1143 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
+- **Not checked:** Esc actually closed the palette/help sheet (key was sent, close state not re-measured), Pop-out windows and palette actions, Onboarding and Exit dialog, fresh first-run state, sub-view widths 360/460/640, reduced motion and perf trace. Other V9-97 surfaces (Health check, Floating toolbar, Deep cleanup widths, Toolbox 25, Debloat) still open.
