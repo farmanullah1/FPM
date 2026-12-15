@@ -47,6 +47,10 @@ def main():
     root = "."
     if "--root" in sys.argv:
         root = sys.argv[sys.argv.index("--root") + 1]
+    chk = subprocess.run(["git", "-C", root, "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True)
+    if chk.returncode != 0 or chk.stdout.strip() != "true":
+        print("ERROR: not inside a git work tree: " + os.path.abspath(root))
+        sys.exit(2)
     allow = load_allow(root)
     files = [f for f in git(root, "ls-files", "-z").decode("utf-8", "replace").split("\0") if f]
     errors, warns, missing_spdx = [], [], []

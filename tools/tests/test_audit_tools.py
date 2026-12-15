@@ -60,5 +60,17 @@ class IgnoreCheck(Base):
         self.assertEqual(run(self.d, "ignore-check.py").returncode, 0)
 
 
+class NotARepo(unittest.TestCase):
+    def test_outside_git_is_an_error_not_a_pass(self):
+        d = tempfile.mkdtemp()
+        try:
+            for script in ("repo-audit.py", "ignore-check.py"):
+                r = run(d, script, "--root", d)
+                self.assertEqual(r.returncode, 2, script)
+                self.assertIn("not inside a git work tree", r.stdout)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

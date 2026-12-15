@@ -5,6 +5,7 @@ coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
 
+0. **`ORDER.md` (repo root, git-ignored) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
 1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (git-ignored) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
    Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, git-ignored).
    First card now: **V9-00a** (remote history check). The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent never pushes.

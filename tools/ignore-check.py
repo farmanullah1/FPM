@@ -16,6 +16,10 @@ def main():
     root = "."
     if "--root" in sys.argv:
         root = sys.argv[sys.argv.index("--root") + 1]
+    chk = subprocess.run(["git", "-C", root, "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True)
+    if chk.returncode != 0 or chk.stdout.strip() != "true":
+        print("ERROR: not inside a git work tree: " + os.path.abspath(root))
+        sys.exit(2)
     paths = []
     for r in ROOTS:
         base = os.path.join(root, r)
