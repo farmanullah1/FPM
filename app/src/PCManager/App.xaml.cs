@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -52,6 +52,7 @@ public partial class App : Application
     private string? _cleanupShotDirectory;
     private string? _processShotDirectory;
     private bool _cleanupSmoke;
+    private bool _exitSmoke;
     private string _healthShotTheme = "light";
     private bool _toolbarOnly;
     private bool _isExiting;
@@ -148,6 +149,9 @@ public partial class App : Application
         // Dev diagnostic: open the Deep cleanup window and leave it up, so its UIA tree can be read.
         _cleanupSmoke = devInstance.IsDev && e.Args.Any(argument =>
             string.Equals(argument, "--cleanup-smoke", StringComparison.OrdinalIgnoreCase));
+        // Dev diagnostic: show the exit question so its UIA tree can be measured, then cancel it.
+        _exitSmoke = devInstance.IsDev && e.Args.Any(argument =>
+            string.Equals(argument, "--exit-smoke", StringComparison.OrdinalIgnoreCase));
 
         // Dev diagnostic: render the live window to PNG offscreen, which also works while the
         // desktop is locked and hardware screen capture cannot read the display.
@@ -928,6 +932,19 @@ public partial class App : Application
         }
 
         return null;
+    }
+
+    /// <summary>Dev-only: show the exit question without exiting, so UIA can measure it.</summary>
+    private void RunExitSmoke()
+    {
+        if (!_exitSmoke || MainWindow is not { } window)
+        {
+            return;
+        }
+
+        var dialog = new ExitDialog { Owner = window };
+        dialog.Show();
+        _services?.GetService<IAppLogger>()?.Info("Exit smoke: exit dialog shown.");
     }
 
     /// <summary>

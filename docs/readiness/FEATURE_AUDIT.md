@@ -3,6 +3,7 @@
 Generated in card **V9-90** (`FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md` §49) from live UIA runs on `FPM.exe --dev --no-splash` (`.NET 10`, branch `net10`, commit `d6974e4`). Automation names re-counted in **V9-96** (`artifacts/v9-96-uia-audit.csv`): 0 unnamed focusables on all 16 pages in Light and Dark:
 - `tools/a11y-smoke.ps1 -ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe -OutDir artifacts/v9-90-a11y`
 - `tools/audit-features-uia.ps1` (`artifacts/v9-90-uia-audit.csv`): 16 default-visible nav rail pages × 2 themes (`Light`, `Dark`) × 4 widths (`360`, `460`, `640`, `1280`).
+- **V9-97 Perf trace & Reduced motion (2026-12-15):** `artifacts/v9-97-perf-trace.csv` measured cold startup (`3333 ms`, `153.28 MB` WS, `852` handles) and all 16 nav rail pages (`Home` → `Feedback`, final `260.7 MB` WS, `1028` handles, `Responsive=True` on every page). Reduced motion policy verified via `AppMotionPolicy` + `MotionPolicyTests` (`ReduceMotion=true` → `MotionLevel.Reduced`, `AllowsTransforms=false`).
 
 > **Rule:** Never mark `PASS` without direct evidence. Cells not exercised in this run are marked `Not checked` and tracked by fix card **V9-97**. Any page with `> 0` unnamed focusable controls in UIA is marked `FAIL` and tracked by fix card **V9-96**.
 

@@ -3040,3 +3040,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 **Gates:** build **0 / 0**; tests **1057 / 1057** (one timing-sensitive `UiThreadWatchdog` test failed under concurrent gate load, then passed alone and in the full rerun); `lint-xaml -Strict` **0**; `contrast-check` **PASS**; `lint-i18n` **OK** (82 XAML, 1156 keys); `repo-audit.py` **0 errors**; `ignore-check.py` **0 problems**.
 
 **Not checked:** Debloat apply/review/scan actions, Android device/ADB flows, reduced motion, performance traces, page Pop-out windows, Onboarding/Exit dialog, Toolbox tool launches, Health check and Deep cleanup actions, toolbar actions.
+
+
+## 2026-12-15 — V9-97 live perf trace, reduced-motion, and UIA re-verification
+
+| Step | Evidence | Result |
+|---|---|---|
+| Build & unit tests | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` + `NO_PROXY=127.0.0.1,localhost dotnet test` | Build **0 warnings / 0 errors**; **1057 / 1057** passed (`SpeedTestServiceTests` 5/5 with `NO_PROXY`) |
+| Static & repo gates | `lint-xaml.ps1 -Strict`, `contrast-check.ps1`, `py -3 tools/repo-audit.py`, `py -3 tools/ignore-check.py` | `lint-xaml` **0**, `contrast-check` **PASS**, `repo-audit` **0 errors** (201 warnings), `ignore-check` **0 problems** |
+| Secondary windows UIA (`tools/audit-v97-remaining.ps1`) | `artifacts/v9-97-remaining-uia.csv` | HealthCheck `0` unnamed (92 elements, 16 focusable, Light & Dark); DeepCleanup `0` unnamed across 360/460/640/1280 Light & Dark (238 elements, 67 focusable) |
+| Floating toolbar, Palette Esc, Debloat (`tools/audit-v97-debloat-toolbox.ps1`) | `artifacts/v9-97-debloat-toolbox-uia.csv` | FloatingToolbar (`FPM - Toolbar`) `0` unnamed Light & Dark; CommandPalette `Ctrl+K` / `Esc` (`505 -> 552 -> 505`); opt-in Debloat `0` unnamed across 4 widths × 2 themes |
+| Live 16-page perf trace | `artifacts/v9-97-perf-trace.csv` | Startup `3333 ms` (`153.28 MB` WS, `852` handles) → 16 pages (`260.7 MB` WS, `1028` handles), `Responsive=True` on all pages |
+| Reduced motion | `AppMotionPolicy.cs` + `MotionPolicyTests.cs` | `ReduceMotion=true` resolves to `MotionLevel.Reduced` (`AllowsTransforms=false`) |
+| **Not checked** | — | Individual launches of the 25 Toolbox tools, Onboarding/ExitDialog live, page Pop-out windows, per-page error/cancel workflow paths, Rust gates, installer |

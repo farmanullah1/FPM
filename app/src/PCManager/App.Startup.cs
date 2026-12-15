@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
@@ -173,6 +173,11 @@ public partial class App
             if (_processShotDirectory is not null)
             {
                 _ = Dispatcher.BeginInvoke(new Action(RunProcessShots), DispatcherPriority.ApplicationIdle);
+            }
+
+            if (_exitSmoke)
+            {
+                _ = Dispatcher.BeginInvoke(new Action(RunExitSmoke), DispatcherPriority.ApplicationIdle);
             }
 
             // v7 §16.2: first-run choices are applied only when the user finishes. Existing
