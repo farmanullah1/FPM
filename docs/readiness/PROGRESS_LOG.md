@@ -3168,3 +3168,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Health actions audit | `tools/audit-health-actions-uia.ps1` → `artifacts/v9-97-health-actions-uia.csv` | **6 / 6** rows `PASS`: Cancel during run, Check again to completion, and Optimize now hand-off to Deep cleanup (closed without confirming), Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Health check Workflows, Happy path, Cancel and Result cells updated; result stays PARTIAL (error paths, reduced motion and perf still open) |
 | **Not checked** | — | No cleanup confirm or deletion; Deep cleanup scan/clean; Health check error path; reduced motion; perf trace; live workflow on other pages |
+
+## 2026-12-16 — V9-97 live Deep cleanup scan actions
+
+| Step | Evidence | Result |
+|---|---|---|
+| Cleanup actions audit | `tools/audit-cleanup-actions-uia.ps1` → `artifacts/v9-97-cleanup-actions-uia.csv` | **6 / 6** rows `PASS`: initial auto scan, manual rescan, and Cancel scan, Light and Dark; 13 cleanup rows measured; cancel said nothing was measured or removed |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup Workflows, Happy path, Cancel and Result cells updated; result stays PARTIAL (review/clean/undo, motion, perf open) |
+| **Not checked** | — | Review command, Confirm deletion, Undo run, empty scan state, error path, reduced motion, perf trace. No row was ticked, reviewed or deleted |
