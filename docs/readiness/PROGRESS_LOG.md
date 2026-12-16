@@ -3211,3 +3211,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Settings search audit | `tools/audit-settings-search-uia.ps1` → `artifacts/v9-97-settings-search-uia.csv` | **6 / 6** rows `PASS`: search `theme` → `1 section matches your search.`, Clear search → empty box and baseline summary, no-results query → `0 sections match your search.`, Light and Dark. No setting was toggled or saved |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path, Empty/Unavailable and Result cells updated; result stays PARTIAL (reset/transfer, error paths, motion open) |
 | **Not checked** | — | Section reset, settings export/import, error path, reduced motion, live behaviour of individual setting controls |
+
+## 2026-12-16 — V9-97 Health check pulse also follows Windows animation preference
+
+| Step | Evidence | Result |
+|---|---|---|
+| Code fix | `HealthCheckViewModel` takes an optional `animationsAllowed` callback (default true for tests) and disables the scanning pulse when `ReduceMotion` is on or the callback returns false; `App.xaml.cs` supplies `() => MotionKit.Policy.AllowsTransforms` | Pulse now stops when Windows animations are off, not only when the FPM setting is on |
+| Tests | Added `Windows_animation_preference_disables_the_scanning_pulse`; `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `dotnet test ... --filter "FullyQualifiedName~HealthCheck"` | Build **0 warnings / 0 errors**; **26 passed / 26**, 0 failed |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Health check Reduced motion cell updated; result stays PARTIAL (error paths and perf open) |
+| **Not checked** | — | No live frame capture of the pulse with Windows animations off; only the ViewModel pulse flag is tested; callback wired in App but not visually checked |

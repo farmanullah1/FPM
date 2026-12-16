@@ -148,6 +148,19 @@ public sealed class HealthCheckViewModelTests
     }
 
     [Fact]
+    public void Windows_animation_preference_disables_the_scanning_pulse()
+    {
+        var settings = new FakeSettings();
+
+        var viewModel = new HealthCheckViewModel(
+            CompletedReportService(), new FakeHealthScoreService(), settings, new TestLogger(),
+            animationsAllowed: () => false);
+
+        Assert.False(viewModel.ReduceMotion);
+        Assert.All(viewModel.Stages, stage => Assert.False(stage.PulseEnabled));
+    }
+
+    [Fact]
     public void Cancel_before_a_run_does_nothing()
     {
         HealthCheckViewModel viewModel = CreateViewModel(CompletedReport());

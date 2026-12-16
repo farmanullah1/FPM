@@ -318,7 +318,13 @@ public partial class App : Application
         collection.AddSingleton<INavigationService>(sp => sp.GetRequiredService<NavigationService>());
 
         // §7.1: transient, because a new window runs its own check from the start.
-        collection.AddTransient<HealthCheckViewModel>();
+        collection.AddTransient<HealthCheckViewModel>(sp => new HealthCheckViewModel(
+            sp.GetRequiredService<IHealthCheckService>(),
+            sp.GetRequiredService<IHealthScoreService>(),
+            sp.GetRequiredService<ISettingsService>(),
+            sp.GetRequiredService<IAppLogger>(),
+            sp.GetService<ITrayNotificationService>(),
+            () => MotionKit.Policy.AllowsTransforms));
 
         // §7.3: transient too, so every Deep cleanup window owns its scan and selection.
         collection.AddTransient<DeepCleanupViewModel>();

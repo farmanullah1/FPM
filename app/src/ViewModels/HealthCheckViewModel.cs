@@ -19,6 +19,7 @@ public sealed partial class HealthCheckViewModel : ObservableObject
     private readonly IHealthScoreService _scores;
     private readonly ISettingsService _settings;
     private readonly IAppLogger _logger;
+    private readonly Func<bool> _animationsAllowed;
     private readonly ITrayNotificationService? _notifications;
 
     private CancellationTokenSource? _cancellation;
@@ -37,12 +38,14 @@ public sealed partial class HealthCheckViewModel : ObservableObject
         IHealthScoreService scores,
         ISettingsService settings,
         IAppLogger logger,
-        ITrayNotificationService? notifications = null)
+        ITrayNotificationService? notifications = null,
+        Func<bool>? animationsAllowed = null)
     {
         _service = service;
         _scores = scores;
         _settings = settings;
         _logger = logger;
+        _animationsAllowed = animationsAllowed ?? (() => true);
         _notifications = notifications;
 
         // Each row is a real stage; the description says only what the stage reads.
@@ -50,19 +53,19 @@ public sealed partial class HealthCheckViewModel : ObservableObject
             new[]
             {
                 new HealthCheckStageItem(0, HealthStage.PcInformation,
-                    "OS build, uptime, RAM, drives and thermal", !ReduceMotion),
+                    "OS build, uptime, RAM, drives and thermal", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(1, HealthStage.Network,
-                    "Adapter, gateway, DNS and internet reachability", !ReduceMotion),
+                    "Adapter, gateway, DNS and internet reachability", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(2, HealthStage.Space,
-                    "Read-only scan of safe and caution cleanup items", !ReduceMotion),
+                    "Read-only scan of safe and caution cleanup items", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(3, HealthStage.Apps,
-                    "Installed apps, sizes and rarely used candidates", !ReduceMotion),
+                    "Installed apps, sizes and rarely used candidates", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(4, HealthStage.UsageTraces,
-                    "Recent items, jump lists and Run dialog history", !ReduceMotion),
+                    "Recent items, jump lists and Run dialog history", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(5, HealthStage.Defaults,
-                    "Drift from FPM's recorded default settings", !ReduceMotion),
+                    "Drift from FPM's recorded default settings", !ReduceMotion && _animationsAllowed()),
                 new HealthCheckStageItem(6, HealthStage.Startup,
-                    "Enabled startup entries and their measured impact", !ReduceMotion),
+                    "Enabled startup entries and their measured impact", !ReduceMotion && _animationsAllowed()),
             });
 
         Rail = new ObservableCollection<HealthRailItem>(
