@@ -93,6 +93,16 @@ function Find-TextMatch($Window, [string]$Pattern) {
     return $null
 }
 
+function Wait-TextMatch($Window, [string]$Pattern, [int]$TimeoutMs = 4000) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    while ((Get-Date) -lt $deadline) {
+        $t = Find-TextMatch $Window $Pattern
+        if ($t) { return $t }
+        Start-Sleep -Milliseconds 150
+    }
+    return $null
+}
+
 function Click-Tool($Window, [string]$Title) {
     $list = Find-ByName $Window 'Toolbox tools list'
     if (-not $list) { return $false }
@@ -147,6 +157,9 @@ function Stop-Instance([int]$ProcessId) {
 
 $rows = New-Object System.Collections.Generic.List[string]
 $rows.Add('Tool,Theme,Result,Focusable,UnnamedFocusable,TotalElements,Note')
+$hashSample = Join-Path $repoRoot 'artifacts/hash-audit-sample.txt'
+Set-Content -Path $hashSample -Value 'fpm-v9-97-hash-check' -Encoding ASCII -NoNewline
+$expectedSha = '6d540ce072d6b073634bd4f977ede34c03aad67d3d365a4fdc4e5c071e2a4617'
 
 function Add-Row([string]$tool, [string]$theme, [string]$result, $m, [string]$note = '') {
     $line = "$tool,$theme,$result,$($m.Focusable),$($m.Unnamed),$($m.Total),$note"
@@ -284,6 +297,36 @@ foreach ($theme in @('Light', 'Dark')) {
                         Add-Row 'Unit converter action' $theme 'FAIL' $m "controls: value=$([bool]$valueBox);convert=$([bool]$convert)"
                     }
                 }
+                if ($tool.Title -eq 'File hash checker') {
+                    $pathBox = Find-Control $panel 'File path' ([System.Windows.Automation.ControlType]::Edit)
+                    $expectedBox = Find-Control $panel 'Expected hash' ([System.Windows.Automation.ControlType]::Edit)
+                    $shaBox = Find-Control $panel 'SHA-256' ([System.Windows.Automation.ControlType]::Edit)
+                    $calc = Find-Control $panel 'Calculate hashes' ([System.Windows.Automation.ControlType]::Button)
+                    $pp = $null; $ep = $null; $sp = $null; $cp = $null
+                    if ($pathBox -and $expectedBox -and $shaBox -and $calc -and
+                        $pathBox.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$pp) -and
+                        $expectedBox.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$ep) -and
+                        $shaBox.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$sp) -and
+                        $calc.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$cp)) {
+                        $pp.SetValue($hashSample)
+                        $ep.SetValue('')
+                        $cp.Invoke()
+                        $calcText = Wait-TextMatch $panel '^Hashes calculated\. Paste a value to compare\.$' 4000
+                        $gotSha = $sp.Current.Value
+                        $calcOk = ($calcText -and $gotSha -eq $expectedSha)
+                        Add-Row 'File hash calculate' $theme $(if ($calcOk) { 'PASS' } else { 'FAIL' }) $m "sha256=$gotSha; status='$calcText' (expected $expectedSha)"
+                        $ep.SetValue($expectedSha.ToUpperInvariant())
+                        $cp.Invoke()
+                        $matchText = Wait-TextMatch $panel '^The pasted hash matches this file\.$' 4000
+                        Add-Row 'File hash match' $theme $(if ($matchText) { 'PASS' } else { 'FAIL' }) $m "pasted SHA-256 upper case; status='$matchText'"
+                        $ep.SetValue('0000000000000000000000000000000000000000000000000000000000000000')
+                        $cp.Invoke()
+                        $missText = Wait-TextMatch $panel '^The pasted hash does not match this file\.$' 4000
+                        Add-Row 'File hash mismatch' $theme $(if ($missText) { 'PASS' } else { 'FAIL' }) $m "pasted wrong SHA-256; status='$missText'"
+                    } else {
+                        Add-Row 'File hash calculate' $theme 'FAIL' $m "controls: path=$([bool]$pathBox);expected=$([bool]$expectedBox);sha=$([bool]$shaBox);calc=$([bool]$calc)"
+                    }
+                }
             } catch {
                 Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) $_.Exception.Message
             } finally {
@@ -302,5 +345,6 @@ foreach ($theme in @('Light', 'Dark')) {
     }
 }
 
+Remove-Item $hashSample -Force -ErrorAction SilentlyContinue
 Set-Content -Path $outPath -Value $rows -Encoding UTF8
 Write-Output "Saved Toolbox panels audit to $outPath"

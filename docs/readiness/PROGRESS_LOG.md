@@ -3279,3 +3279,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Success and error audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **4 / 4** rows `PASS` in Light and Dark: `1` Metres → Kilometres shows `1 Metres = 0.001 Kilometres`; value `abc` shows `Enter a number and choose both units.` 7 panel rows still 0 unnamed focusable controls |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated. Repaired the Toolbox table row that the previous options edit split across lines |
 | **Not checked** | — | Other categories/units, Copy result, File hash/OCR/resize/color/focus timer actions, perf, reduced motion |
+
+## 2026-12-16 — V9-97 Toolbox File hash checker calculate, match and mismatch
+
+| Step | Evidence | Result |
+|---|---|---|
+| Hash audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **6 / 6** rows `PASS` in Light and Dark on `artifacts/hash-audit-sample.txt` (removed after the run): SHA-256 equals `6D540CE0…2A4617`; upper-case paste shows `The pasted hash matches this file.`; wrong hash shows `The pasted hash does not match this file.` 7 panels still 0 unnamed focusable controls |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated |
+| **Not checked** | — | Browse file picker, SHA-1/MD5 comparison display, missing-file error, Copy SHA-256, OCR/resize/color/focus timer actions, perf, reduced motion |
