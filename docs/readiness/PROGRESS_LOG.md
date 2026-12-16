@@ -3071,3 +3071,18 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | `PopOut/Health score` via `tools/audit-dialogs-uia.ps1` | `artifacts/v9-97-dialogs-uia.csv` | Light & Dark × `360/460/640/1280`: `17` elements, `4` focusable, `0` unnamed, `0` out-of-bounds, `Responsive=True` |
 | Toolbox local-panel VM dispatch | `AiToolTests.ToolboxViewModel_opens_all_local_panel_tools_via_IAiToolWindowService` | All 8 `LocalWindow`/`CircleToAct` tools (`circle-to-act`, `color-picker`, `ocr`, `file-hash`, `image-resize`, `unit-converter`, `focus-timer`, `text-cleaner`) dispatch to `IAiToolWindowService.Open` |
 | **Not checked** | — | Onboarding live (without `--no-splash`), remaining 9 Pop-out routes, health/cleanup/toolbar actions, per-page error/cancel flows |
+
+## 2026-12-16 — Branches merged, PR #16 handled, v4 package re-checked (no product code)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Branches against `main` | `git log main..<branch>` and `git branch -r --merged main` for `net10`, `origin/net10` and the four `dependabot/nuget/*` heads | Every branch was already contained in `main`; nothing was left to merge, so no merge commit, no conflict and no conflict resolution were needed |
+| Open pull requests | `gh pr list --state open --limit 50` | One: **#16 "pull .net"**, head `main` → base `net10` (the wrong way round) carrying the 24 commits `main` gained after PR #15 merged `net10` |
+| PR #16 merge | `PUT /repos/farmanullah1/FPM/pulls/16/merge-async` → `status: failed, "Could not create merge commit"` (the merge is a fast-forward); then `git push origin main:net10` → `795cc1c..67a28c2` | `net10` fast-forwarded to `main`; the pull request reports `merged: true`, `merged_at 2026-12-16T06:04:47Z`, merge commit `67a28c2`; `gh pr list --state open` is now empty |
+| v4 support package vs the tree | SHA-256 compare of all 71 non-zip files under `New Prompts/` against the repo | 62 identical, 34 newer in the repo (left untouched), 9 looked "missing" only because the package uses pre-`app/src` paths (`app/PCManager.Core/AuthorInfo.cs` → `app/src/Core/AuthorInfo.cs`, logo and rules assets → `app/src/PCManager/Assets/…`), plus package-only files (`FPM_V9_PACKAGE_README.md`, `*.proposed`); `README.draft.md` is already `README.md` (V9-27) and `PROFILE_README_FPM_ENTRY.md` belongs to the profile repo |
+| Newer plan synced | copied `New Prompts/FPM_Master_Plan_v9.md` over the git-ignored root copy | Only addition is §54 (final canonical order) with §54.1 dependencies and §54.2 owner matrix; nothing else changed |
+| Owner profile README | `farmanullah-readme/README.md` (not a git repo here) | FPM row replaced with the supplied sentence and the stack cell corrected to `C#, .NET 10, WPF, GPL-3.0`; the owner pushes that repo |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** (15.9 s) |
+| Tests | `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` (`NO_PROXY=127.0.0.1,localhost`) | **1059 / 1059 passed**, 0 failed, 0 skipped |
+| Repo gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/tests/test_audit_tools.py` (Python 3.14.5) | 1,084 files checked, **0 errors**, 201 warnings (pre-existing `microsoft-wording-review`) · 1,062 source files, **0 problems** · **4 / 4** tests OK |
+| **Not checked** | — | No card work: V9-83/84/85 (Downloads), V9-92/93 (debloat rebuild) and the owner-gated release steps (§54 item 16) are still open; no live UI capture, no `cargo`/`cargo deny` run, no installer build in this session |
