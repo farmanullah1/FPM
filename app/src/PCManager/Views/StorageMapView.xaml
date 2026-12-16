@@ -58,7 +58,8 @@
                        Margin="{StaticResource Thickness.1}"
                        TextWrapping="Wrap" />
 
-            <ItemsControl ItemsSource="{Binding VisibleFolders}" Style="{StaticResource CardList}">
+            <ItemsControl ItemsSource="{Binding VisibleFolders}" Style="{StaticResource CardList}"
+                          AutomationProperties.Name="{loc:Name A11y_StorageMap_Folders}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource RowCard}">

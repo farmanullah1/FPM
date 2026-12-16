@@ -42,7 +42,8 @@
                                 HorizontalAlignment="Right" Command="{Binding RefreshTreemapCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_937b0c07ec}" />
                     </Grid>
-                    <ItemsControl ItemsSource="{Binding TreemapItems}">
+                    <ItemsControl ItemsSource="{Binding TreemapItems}"
+                                  AutomationProperties.Name="{loc:Name A11y_DiskAnalysis_Treemap}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"
@@ -76,7 +77,8 @@
                                 HorizontalAlignment="Right" Command="{Binding RefreshHealthCommand}"
                                 AutomationProperties.Name="{loc:Name Ui_dc2b869431}" />
                     </Grid>
-                    <ItemsControl ItemsSource="{Binding Drives}">
+                    <ItemsControl ItemsSource="{Binding Drives}"
+                                  AutomationProperties.Name="{loc:Name A11y_DiskAnalysis_Drives}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border Style="{StaticResource RowCard}" Padding="{StaticResource Thickness.2}"

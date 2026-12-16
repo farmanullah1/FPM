@@ -44,7 +44,8 @@
                         AutomationProperties.Name="{loc:Name Ui_23eb276aa2}" />
             </StackPanel>
 
-            <ItemsControl ItemsSource="{Binding Volumes}" Style="{StaticResource CardList}">
+            <ItemsControl ItemsSource="{Binding Volumes}" Style="{StaticResource CardList}"
+                          AutomationProperties.Name="{loc:Name A11y_GrowthWatch_Volumes}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Style="{StaticResource RowCard}">

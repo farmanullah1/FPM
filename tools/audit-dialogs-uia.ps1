@@ -147,15 +147,23 @@ try {
         $proc = $null
         try {
             [void][DialogAuditWin32]::SetCursorPos(400, 10)
-            if (Test-Path $settingsPath) { Remove-Item $settingsPath -Force }
+            if (Test-Path $backupPath) {
+                $json = Get-Content $backupPath -Raw | ConvertFrom-Json
+                $json.OnboardingCompleted = $false
+                $json | ConvertTo-Json -Depth 8 | Set-Content $settingsPath -Encoding UTF8
+            } elseif (Test-Path $settingsPath) {
+                Remove-Item $settingsPath -Force
+            }
             $proc = Start-Process -FilePath $exe -ArgumentList '--dev','--no-splash','--theme',$theme.ToLowerInvariant() -PassThru
-            $welcome = Find-Window -ProcessId $proc.Id -Title 'FPM - Welcome' -TimeoutSeconds 35
+            $welcome = Find-Window -ProcessId $proc.Id -Title 'First-run onboarding' -TimeoutSeconds 35
             if (-not $welcome) { throw "Onboarding window did not appear ($theme)" }
             Start-Sleep -Milliseconds 400
+            [void][DialogAuditWin32]::SetForegroundWindow([IntPtr]$welcome.Current.NativeWindowHandle)
+            Start-Sleep -Milliseconds 250
             $m = Measure-Window $welcome $proc.Id
             $skip = Invoke-ByName $welcome 'Skip onboarding'
             Start-Sleep -Milliseconds 800
-            $closed = if (Find-Window -ProcessId $proc.Id -Title 'FPM - Welcome' -TimeoutSeconds 1) { 'no' } else { 'yes' }
+            $closed = if (Find-Window -ProcessId $proc.Id -Title 'First-run onboarding' -TimeoutSeconds 1) { 'no' } else { 'yes' }
             $main = Find-Window -ProcessId $proc.Id -Title 'FPM DEV' -TimeoutSeconds 15
             Add-Row 'Onboarding' $theme 'fixed' $m (-not $proc.HasExited) "bounds=600x720;skipClicked=$skip;closed=$closed;mainShown=$([bool]$main)"
             Start-Sleep -Milliseconds 300
@@ -204,8 +212,9 @@ try {
                 try {
                     [void][DialogAuditWin32]::SetCursorPos(400, 10)
                     [void][DialogAuditWin32]::SetForegroundWindow($hwnd)
-                    try { $win.SetFocus() } catch { }
-                    Start-Sleep -Milliseconds 300
+                    $homeNav = Find-ByName $win 'Home'
+                    if ($homeNav) { try { $homeNav.SetFocus() } catch { } } else { try { $win.SetFocus() } catch { } }
+                    Start-Sleep -Milliseconds 350
                     [System.Windows.Forms.SendKeys]::SendWait('^k')
                     $query = $null
                     for ($try = 0; $try -lt 8 -and -not $query; $try++) {
@@ -213,7 +222,7 @@ try {
                         $query = Find-ById $win 'PaletteQuery'
                         if (-not $query -and $try -eq 3) {
                             [void][DialogAuditWin32]::SetForegroundWindow($hwnd)
-                            try { $win.SetFocus() } catch { }
+                            if ($homeNav) { try { $homeNav.SetFocus() } catch { } }
                             [System.Windows.Forms.SendKeys]::SendWait('^k')
                         }
                     }
