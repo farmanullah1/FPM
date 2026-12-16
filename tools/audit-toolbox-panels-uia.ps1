@@ -332,6 +332,17 @@ foreach ($theme in @('Light', 'Dark')) {
                         Add-Row 'File hash calculate' $theme 'FAIL' $m "controls: path=$([bool]$pathBox);expected=$([bool]$expectedBox);sha=$([bool]$shaBox);calc=$([bool]$calc)"
                     }
                 }
+                if ($tool.Title -eq 'Image resize & convert') {
+                    $resizeBtn = Find-Control $panel 'Resize and save' ([System.Windows.Automation.ControlType]::Button)
+                    $rp2 = $null
+                    if ($resizeBtn -and $resizeBtn.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$rp2)) {
+                        $rp2.Invoke()
+                        $resizeErr = Wait-TextMatch $panel '^Choose an existing image first\.$' 3000
+                        Add-Row 'Image resize missing' $theme $(if ($resizeErr) { 'PASS' } else { 'FAIL' }) $m "empty input; status='$resizeErr'"
+                    } else {
+                        Add-Row 'Image resize missing' $theme 'FAIL' $m "controls: resize=$([bool]$resizeBtn)"
+                    }
+                }
                 if ($tool.Title -eq 'Focus timer') {
                     $minutesBox = Find-Control $panel 'Minutes' ([System.Windows.Automation.ControlType]::Edit)
                     $startBtn = Find-Control $panel 'Start' ([System.Windows.Automation.ControlType]::Button)

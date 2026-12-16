@@ -3496,3 +3496,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1121 files checked, 202 warnings) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | `Reduced motion` and `Result` updated on all 14 remaining default-visible nav rail pages (Home and Settings already passed) |
 | **Not checked** | — | Opt-in Debloat page and secondary windows (Deep cleanup) under live `ReduceMotion=true` |
+
+
+## 2026-12-16 — V9-97 Toolbox Image resize missing-input error live UIA audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Toolbox panels audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | `Image resize missing` **2 / 2** `PASS` in Light and Dark (`Resize and save` with empty input shows `Choose an existing image first.`); full Toolbox panel audit has **0** `FAIL`/`ERROR` rows |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25 tools Workflows, Error paths and Result updated |
+| **Not checked** | — | Image resize happy path with real image file, OCR/Color picker/Copy actions, panel keyboard/motion/perf |
