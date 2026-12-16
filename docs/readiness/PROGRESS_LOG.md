@@ -3327,3 +3327,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feedback audit | Added `tools/audit-feedback-form-uia.ps1`; `artifacts/v9-97-feedback-form-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: with empty summary and description both `Create local feedback bundle` and `Open a pre-filled GitHub issue` are disabled; filling both enables them; clicking Create writes a new `feedback-*.md` under `%LOCALAPPDATA%\FPM-dev\feedback` containing the summary and description. Nothing was uploaded; the new file was removed after the check. Dev settings backed up and restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Feedback Workflows, Happy path, Empty/Unavailable and Result updated; screenshot, GitHub prefill, error paths and reduced motion stay open |
 | **Not checked** | — | Open a pre-filled GitHub issue (not clicked; would open a browser), Choose/Clear screenshot, missing/oversized screenshot error, Open bundle folder, partial fields, reduced motion, perf |
+
+
+## 2026-12-16 — V9-97 Floating toolbar live actions and perf trace
+
+| Step | Evidence | Result |
+|---|---|---|
+| Toolbar audit | Added `tools/audit-toolbar-actions-uia.ps1`; `artifacts/v9-97-toolbar-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark (`--dev --no-splash --toolbar-only`): Light startup `2210 ms` (`127.62 MB` WS, `807` handles), Dark startup `1308 ms` (`126.33 MB` WS, `817` handles); hover-expanded strip has `0` unnamed focusable controls; `Boost from memory ring` and `Quick tools` invoke cleanly and remain responsive |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path, Perf trace and Result updated |
+| **Not checked** | — | Undocked `CompactShell` quick-tools drawer widgets (Screenshot, Notepad, Calculator, Task Manager, Focus timer, Pinned tools), right-click context menu |
