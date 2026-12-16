@@ -3486,3 +3486,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1120 files checked, 202 warnings) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path, Automation names, Widths and Result updated |
 | **Not checked** | — | Individual drawer widget launches (Screenshot/Notepad/Calculator/Task Manager/Focus timer/Open/Edit/Hide) and right-click context menu |
+
+
+## 2026-12-16 — V9-97 Reduced motion live UIA audit across all 16 nav rail pages
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reduced-motion UIA audit | Added `tools/audit-reduced-motion-uia.ps1`; `artifacts/v9-97-reduced-motion-uia.csv` | **32 / 32** rows `PASS` across all 16 default-visible nav rail pages in Light and Dark (`ReduceMotion=true` seeded, dev settings restored): `Navigated=True`, `UnnamedFocusables=0`, `Responsive=True` on every page |
+| Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1121 files checked, 202 warnings) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | `Reduced motion` and `Result` updated on all 14 remaining default-visible nav rail pages (Home and Settings already passed) |
+| **Not checked** | — | Opt-in Debloat page and secondary windows (Deep cleanup) under live `ReduceMotion=true` |
