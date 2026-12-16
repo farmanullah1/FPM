@@ -3125,3 +3125,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Secondary keyboard audit | `tools/audit-keyboard-secondary-uia.ps1` → `artifacts/v9-97-keyboard-secondary-uia.csv` | **10 / 10** rows `PASS`: Health check (running and result) and Deep cleanup windows (20 Tab presses each) plus Command Palette and Help sheet (8 Tab presses each), in Light and Dark; **0** focus escapes and **0** null focus |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup, Health check, Command Palette and Onboarding/HelpSheet keyboard cells updated with the measured Tab-order evidence |
 | **Not checked** | — | Live Health check Cancel/Optimize and Deep cleanup scan/clean actions, reduced motion per feature, pop-out window Tab walks, Debloat opt-in page keyboard |
+
+## 2026-12-16 — V9-95 release and Git runbook verified
+
+| Step | Evidence | Result |
+|---|---|---|
+| Repo facts | `git branch -a`, `git remote -v`, `git tag -l`, `ls .github/workflows`, `ls` of named scripts | Remote `origin` = `https://github.com/farmanullah1/FPM.git`; default `main`; local `main` + `net10`; remote `origin/main`, `origin/net10`, four `origin/dependabot/nuget/*`; only tag `readiness-baseline-ccdbff4`; workflows `ci.yml`, `codeql.yml`, `release.yml`; `build-installer.ps1`, `installer.iss`, `tools/build-release.ps1`, `tools/generate-sbom.ps1`, `tools/repo-audit.py`, `tools/ignore-check.py`, `docs/readiness/PR_BODY.md` all exist |
+| Runbook | `docs/dev/RELEASE_RUNBOOK.md` | Added the verified repo facts (remote, branches, PR #15/#16 branch state, tags, workflows, scripts, `python` fallback) and allowed `main` in the commit check and precondition |
+| PR body template | `docs/readiness/PR_BODY.md` | Has What/why, cards, evidence table, required NOT verified section and safety checklist; no change needed |
+| **Not checked** | — | Nothing pushed, tagged, merged or changed in GitHub settings; installer, Rust gates and release draft not run in this card |

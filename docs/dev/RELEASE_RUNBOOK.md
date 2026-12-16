@@ -3,9 +3,17 @@
 `[AGENT]` = local commands. `[OWNER]` = push, merge, tag, settings. The agent never pushes. Branch name: `net10` (Q-BF).
 Source: plan §51.
 
+## Verified against the real repo (2026-12-16, card V9-95)
+- Remote: `origin` = `https://github.com/farmanullah1/FPM.git` (fetch and push).
+- Default branch: `main`. Local branches: `main`, `net10`. Remote branches: `origin/main`, `origin/net10`, plus four `origin/dependabot/nuget/*` heads. PR #15 merged `net10` into `main`; PR #16 fast-forwarded `net10` to `main`, so both branches now point at the same commit at that time.
+- Tags present: `readiness-baseline-ccdbff4` only (no `v1.0.0` tag yet).
+- Workflows present: `.github/workflows/ci.yml`, `codeql.yml`, `release.yml`.
+- Scripts and files named in this runbook exist: `build-installer.ps1`, `installer.iss`, `tools/build-release.ps1`, `tools/generate-sbom.ps1`, `tools/repo-audit.py`, `tools/ignore-check.py`, `docs/readiness/PR_BODY.md`.
+- On this PC `python` is available (use it where the commands below say `py -3`).
+
 ## 0. Preconditions
 1. `[OWNER]` V9-00a and V9-01b are finished: the rewrite touched **all refs including `net10`**; `docs/readiness/HISTORY_REWRITE.md` shows the blob gone.
-2. `[AGENT]` `git status` clean; `git branch --show-current` → `net10`.
+2. `[AGENT]` `git status` clean; `git branch --show-current` → `net10` (or `main` when preparing a release after the branch was merged).
 
 ## 1. Verify `[AGENT]` (record numbers in PROGRESS_LOG; if anything fails, fix and re-run **all**)
 ```
@@ -20,7 +28,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1 -Porta
 (`python` instead of `py -3` if that is what the PC has.)
 
 ## 2. Commit `[AGENT]`
-One conventional commit per card, signed off (`git commit -s`), with the session's attribution lines. Check: `git log --oneline origin/main..net10`.
+One conventional commit per card, signed off (`git commit -s`), with the session's attribution lines. Check: `git log --oneline origin/main..net10` (or `origin/main..main` when working on `main`).
 
 ## 3. Line endings `[AGENT]`
 Only if `.gitattributes` changed: `git add --renormalize .` in its own commit `chore: renormalize line endings`.
