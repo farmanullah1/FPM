@@ -3134,3 +3134,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Runbook | `docs/dev/RELEASE_RUNBOOK.md` | Added the verified repo facts (remote, branches, PR #15/#16 branch state, tags, workflows, scripts, `python` fallback) and allowed `main` in the commit check and precondition |
 | PR body template | `docs/readiness/PR_BODY.md` | Has What/why, cards, evidence table, required NOT verified section and safety checklist; no change needed |
 | **Not checked** | — | Nothing pushed, tagged, merged or changed in GitHub settings; installer, Rust gates and release draft not run in this card |
+
+## 2026-12-16 — V9-97 keyboard Tab order on the opt-in Debloat page
+
+| Step | Evidence | Result |
+|---|---|---|
+| Debloat keyboard audit | `tools/audit-keyboard-debloat-uia.ps1` → `artifacts/v9-97-keyboard-debloat-uia.csv` | **6 / 6** rows `PASS`: Windows, Apps and Android tabs (20 Tab presses each), Light and Dark; **0** focus escapes and **0** null focus. Both opt-in toggles were restored to off after each run |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Debloat Keyboard cell updated with the measured Tab-order evidence; result stays PARTIAL (apply workflow, Android device, motion and perf still open) |
+| **Not checked** | — | Debloat apply/undo workflow on a real profile, Android device flow, per-feature reduced motion, pop-out Tab walks |
