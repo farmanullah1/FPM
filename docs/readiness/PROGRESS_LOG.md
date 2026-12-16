@@ -3086,3 +3086,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Tests | `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` (`NO_PROXY=127.0.0.1,localhost`) | **1059 / 1059 passed**, 0 failed, 0 skipped |
 | Repo gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/tests/test_audit_tools.py` (Python 3.14.5) | 1,084 files checked, **0 errors**, 201 warnings (pre-existing `microsoft-wording-review`) · 1,062 source files, **0 problems** · **4 / 4** tests OK |
 | **Not checked** | — | No card work: V9-83/84/85 (Downloads), V9-92/93 (debloat rebuild) and the owner-gated release steps (§54 item 16) are still open; no live UI capture, no `cargo`/`cargo deny` run, no installer build in this session |
+
+## 2026-12-16 — V9-83 browser integration and CLI switches
+
+| Step | Evidence | Result |
+|---|---|---|
+| Browser integration | `app/src/Core/Downloads/BrowserIntegration.cs`, `app/src/Services/Downloads/BrowserIntegrationService.cs`, Downloads page card in `DownloadsView.xaml` | Six HKCU keys (Chrome, Edge, Brave, Opera, Vivaldi, Firefox) and two manifests under `%LOCALAPPDATA%\FPM\nmhost`; Chromium `allowed_origins` holds **one** 32-letter (`a`–`p`) origin, Firefox `allowed_extensions` holds **one** add-on id; `HKLM` and non-HKCU paths are refused before any write; Remove deletes only keys/manifests it wrote |
+| CLI switches | `app/src/Core/Downloads/DownloadCli.cs`, `App.xaml.cs`, `App.Startup.cs`, `SingleInstanceChannel.cs` | `--download <http/https link> [--save-to <absolute folder>] [--name <file name>]`; bad switches show a sentence and start nothing; a second process forwards the link over the single-instance pipe; toolbar-only hands off to the full UI |
+| Unit tests | `DownloadCliTests`, `BrowserIntegrationTests`, updated `DownloadsViewModelTests` | suite **1122 / 1122** passed (`NO_PROXY=127.0.0.1,localhost`) |
+| Live registry before/after | `reg query` for all six keys before; temporary real-HKCU test (deleted after the run) installed then removed; `reg query` after | Before: all six keys absent. Install: all six pointed at the two manifests, both files existed. Remove: all six absent, manifest folder removed, **0 keys left** |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `lint-i18n`, `repo-audit`, `ignore-check`, `test_audit_tools` | build **0 / 0**, tests **1122 / 1122**, lint **0**, contrast **PASS**, i18n **82 files / 1175 keys / 0 literals**, repo-audit **0 errors** (201 warnings), ignore-check **0 problems**, audit tools **4 / 4** |
+| **Not checked** | — | Live hand-off in Chrome, Edge, Brave, Opera, Vivaldi and Firefox (owner-run matrix); installer build; Firefox real-engine confirmation |

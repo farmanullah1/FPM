@@ -147,6 +147,13 @@ if ($rustBuilt) {
     if (-not (Test-Path $sidecar)) { throw "fpm-downloads.exe missing from $sidecar after a successful Rust build." }
     Copy-Item $sidecar (Join-Path $publishDir 'fpm-downloads.exe') -Force
     Write-Host "Download engine: $([math]::Round((Get-Item $sidecar).Length / 1MB, 1)) MB"
+
+    # The browser integration is unusable without its host: the Downloads page says so plainly
+    # instead of offering a button that cannot work (V9-83).
+    $nmhost = Join-Path $root 'rust\target\release\fpm-nmhost.exe'
+    if (-not (Test-Path $nmhost)) { throw "fpm-nmhost.exe missing from $nmhost after a successful Rust build." }
+    Copy-Item $nmhost (Join-Path $publishDir 'fpm-nmhost.exe') -Force
+    Write-Host "Browser host: $([math]::Round((Get-Item $nmhost).Length / 1KB, 0)) KB"
 }
 Get-ChildItem $publishDir -Recurse -Filter '*.pdb' | Remove-Item -Force
 $payloadBytes = (Get-ChildItem $publishDir -Recurse -File | Measure-Object Length -Sum).Sum

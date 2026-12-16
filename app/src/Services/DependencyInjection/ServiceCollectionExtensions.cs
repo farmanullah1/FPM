@@ -122,6 +122,10 @@ public static class ServiceCollectionExtensions
             new PCManager.Services.Downloads.DownloadsQueueService(
                 sp.GetRequiredService<PCManager.Services.Downloads.DownloadsSidecarSupervisor>()));
 
+        // --- Browser integration (V9-83): per-user HKCU keys only, written on an explicit click ---
+        services.AddSingleton<PCManager.Services.Downloads.IBrowserIntegrationService,
+            PCManager.Services.Downloads.BrowserIntegrationService>();
+
         // --- Elevated helper (one fixed command per request, UAC on demand) ---
         services.AddSingleton<IElevationService>(sp =>
             new ElevationService(sp.GetRequiredService<IAppLogger>()));

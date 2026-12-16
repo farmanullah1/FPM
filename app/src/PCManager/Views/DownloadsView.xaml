@@ -33,6 +33,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Border Grid.Row="0" Style="{StaticResource Card}" VerticalAlignment="Top"
@@ -168,6 +169,94 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
+
+                <!-- V9-83: the browser integration. The keys and the manifest folder are shown before
+                     anything is written; Install and Remove act on an explicit click only. -->
+                <ScrollViewer Grid.Row="2" MaxHeight="260" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              AutomationProperties.Name="{loc:Name A11y_Downloads_IntegrationPanel}">
+                    <Border Style="{StaticResource Card}" Margin="{StaticResource Thickness.1}">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="{loc:T Downloads_BrowserIntegration}"
+                                           FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Button Content="{loc:T Downloads_IntegrationDetails}"
+                                        Style="{StaticResource PillButton}"
+                                        HorizontalAlignment="Right"
+                                        Command="{Binding ToggleIntegrationCommand}"
+                                        AutomationProperties.Name="{loc:Name Downloads_IntegrationDetailsName}" />
+                            </Grid>
+
+                            <TextBlock Text="{Binding IntegrationSummary}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+
+                            <TextBlock Text="{Binding IntegrationUnavailableMessage}"
+                                       Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                       Visibility="{Binding IsIntegrationAvailable, Converter={StaticResource InverseBoolToVisibility}}" />
+
+                            <StackPanel Visibility="{Binding IsIntegrationOpen, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{loc:T Downloads_ExtensionId}" FontWeight="SemiBold"
+                                           Margin="{StaticResource Thickness.1}" />
+                                <TextBox Text="{Binding ExtensionId, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{loc:Name Downloads_ExtensionIdName}" />
+
+                                <ItemsControl ItemsSource="{Binding Browsers}"
+                                              Margin="{StaticResource Thickness.1}"
+                                              AutomationProperties.Name="{loc:Name Downloads_IntegrationList}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="{StaticResource Thickness.1}">
+                                                <Grid>
+                                                    <TextBlock Text="{Binding Browser}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{loc:T Downloads_IntegrationRegistered}"
+                                                               Style="{StaticResource CaptionText}"
+                                                               HorizontalAlignment="Right"
+                                                               Visibility="{Binding IsRegistered, Converter={StaticResource BoolToVisibility}}" />
+                                                    <TextBlock Text="{loc:T Downloads_IntegrationMissing}"
+                                                               Style="{StaticResource CaptionText}"
+                                                               HorizontalAlignment="Right"
+                                                               Visibility="{Binding IsRegistered, Converter={StaticResource InverseBoolToVisibility}}" />
+                                                </Grid>
+                                                <TextBlock Text="{Binding RegistryKeyPath}"
+                                                           Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Text="{Binding ManifestFolderText}" Style="{StaticResource CaptionText}"
+                                           TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
+
+                                <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.1}">
+                                    <Button Content="{loc:T Downloads_IntegrationInstall}"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Command="{Binding InstallIntegrationCommand}"
+                                            AutomationProperties.Name="{loc:Name Downloads_IntegrationInstallName}" />
+                                    <Button Content="{loc:T Downloads_IntegrationRemove}"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Margin="{StaticResource Thickness.1}"
+                                            Command="{Binding RemoveIntegrationCommand}"
+                                            AutomationProperties.Name="{loc:Name Downloads_IntegrationRemoveName}" />
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding IntegrationStatus}" Style="{StaticResource CaptionText}"
+                                           TextWrapping="Wrap"
+                                           AutomationProperties.Name="{loc:Name Downloads_IntegrationStatus}" />
+
+                                <ItemsControl ItemsSource="{Binding IntegrationActions}"
+                                              Margin="{StaticResource Thickness.1}"
+                                              AutomationProperties.Name="{loc:Name Downloads_IntegrationActions}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}"
+                                                       TextWrapping="Wrap" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
             </Grid>
         </Grid>
 

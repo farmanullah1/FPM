@@ -35,7 +35,13 @@ FPM registers **only** under `HKEY_CURRENT_USER` (`HKCU`) on explicit user actio
 
 ## 4. Install / Remove integration
 
-Use `tools/nmhost-integration.ps1`:
+The same registration is available in the app: **Downloads → Browser integration**. It shows the six
+keys and the manifest folder before anything is written, needs the Chromium extension id (32 letters,
+`a`–`p`, copied from `chrome://extensions` with Developer mode on), writes both manifests and the six
+keys on the click, reads every value back, and removes exactly what it wrote. When `fpm-nmhost.exe` is
+not beside `FPM.exe` the card says so instead of offering an install that cannot work.
+
+For scripted or repair use, `tools/nmhost-integration.ps1`:
 - `-Action List` — prints the exact HKCU keys and `%LOCALAPPDATA%\FPM\nmhost\` manifest paths.
 - `-Action Install -ChromiumExtensionId <32-char-id>` — writes the manifests and HKCU keys for selected browsers (default: all 6).
 - `-Action Remove` — removes all HKCU keys and `%LOCALAPPDATA%\FPM\nmhost\` manifests cleanly, leaving zero keys behind.

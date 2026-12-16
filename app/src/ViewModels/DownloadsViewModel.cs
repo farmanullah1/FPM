@@ -16,15 +16,20 @@ namespace PCManager.ViewModels;
 public sealed partial class DownloadsViewModel : ViewModelBase
 {
     private readonly IDownloadsQueue _queue;
+    private readonly IBrowserIntegrationService _integration;
 
-    public DownloadsViewModel(IDownloadsQueue queue)
+    public DownloadsViewModel(IDownloadsQueue queue, IBrowserIntegrationService integration)
     {
         _queue = queue;
+        _integration = integration;
         // Both commands are disabled while a pipe call is in flight, so a click during the engine's cold
         // start is either queued by the button state or shown, never dropped silently.
         RefreshCommand = new AsyncRelayCommand(RefreshAsync, () => !IsBusy);
         ToggleAddCommand = new RelayCommand(() => IsAddOpen = !IsAddOpen);
         AddCommand = new AsyncRelayCommand(AddAsync, () => !IsBusy);
+        ToggleIntegrationCommand = new RelayCommand(() => IsIntegrationOpen = !IsIntegrationOpen);
+        InstallIntegrationCommand = new RelayCommand(InstallIntegration);
+        RemoveIntegrationCommand = new RelayCommand(RemoveIntegration);
     }
 
     /// <inheritdoc />
@@ -43,30 +48,14 @@ public sealed partial class DownloadsViewModel : ViewModelBase
     /// <summary>Shows or hides the add panel; the header's secondary button runs it.</summary>
     public IRelayCommand ToggleAddCommand { get; }
 
-    /// <summary>Sends the link to the engine. The folder is created first when it does not exist.</summary>
-    public IAsyncRelayCommand AddCommand { get; }
+    /// <summary>Shows or hides the browser integration card (V9-83).</summary>
+    public IRelayCommand ToggleIntegrationCommand { get; }
 
-    /// <summary>True while the add panel is open.</summary>
-    [ObservableProperty]
-    private bool _isAddOpen;
+    /// <summary>Writes the manifests and the six per-user keys.</summary>
+    public IRelayCommand InstallIntegrationCommand { get; }
 
-    /// <summary>What the user pasted. One link per add, as the contract's `add` command takes one.</summary>
-    [ObservableProperty]
-    private string _addUrl = string.Empty;
-
-    /// <summary>Where the file is written; the spec's default is `Downloads\FPM`.</summary>
-    [ObservableProperty]
-    private string _addFolder = DefaultFolder;
-
-    /// <summary>The add panel's own line: what happened, or why nothing did.</summary>
-    [ObservableProperty]
-    private string _addStatus = string.Empty;
-
-    /// <summary>`Downloads\FPM` under the signed-in profile, the folder the plan names.</summary>
-    public static string DefaultFolder => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-        "Downloads",
-        "FPM");
+    /// <summary>Deletes exactly what the install wrote.</summary>
+    public IRelayCommand RemoveIntegrationCommand { get; }
 
     /// <summary>One line under the header: what was read, and when.</summary>
     [ObservableProperty]
@@ -151,7 +140,11 @@ public sealed partial class DownloadsViewModel : ViewModelBase
     }
 
     /// <inheritdoc />
-    public override Task LoadAsync() => RefreshAsync();
+    public override async Task LoadAsync()
+    {
+        RefreshIntegration();
+        await RefreshAsync().ConfigureAwait(true);
+    }
 
     /// <summary>Starts the engine if needed, then replaces the rows with what it reports.</summary>
     public async Task RefreshAsync()
@@ -232,53 +225,6 @@ public sealed partial class DownloadsViewModel : ViewModelBase
         }
     }
 
-    /// <summary>
-    /// Creates the save folder when needed and asks the engine to queue the link. A refusal is shown
-    /// in the panel and the queue is left alone, so a failed add never looks like a successful one.
-    /// </summary>
-    public async Task AddAsync()
-    {
-        if (IsBusy)
-        {
-            return;
-        }
-
-        IsBusy = true;
-
-        try
-        {
-            string folder = AddFolder.Trim();
-            Directory.CreateDirectory(folder);
-
-            DownloadAddResult result = await _queue.AddAsync(AddUrl, folder).ConfigureAwait(true);
-
-            if (!result.Succeeded)
-            {
-                AddStatus = result.Error ?? "The engine did not accept that link.";
-                return;
-            }
-
-            AddStatus = "Queued.";
-            AddUrl = string.Empty;
-            IsAddOpen = false;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
-        {
-            AddStatus = $"That folder cannot be used: {ex.Message}";
-            return;
-        }
-        catch (Exception ex) when (ex is not OperationCanceledException)
-        {
-            AddStatus = $"The link could not be added: {ex.Message}";
-            return;
-        }
-        finally
-        {
-            IsBusy = false;
-        }
-
-        await RefreshAsync().ConfigureAwait(true);
-    }
 
     /// <summary>Stops one download, keeping its resume data, then re-reads the queue.</summary>
     public Task PauseAsync(DownloadRowViewModel row) => ChangeAsync(row.Id, _queue.PauseAsync);

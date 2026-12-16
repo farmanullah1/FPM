@@ -5,6 +5,8 @@ using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using PCManager.Core;
+using PCManager.Core.Downloads;
+using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
 using PCManager.ViewModels;
 using PCManager.Localization;
@@ -92,6 +94,15 @@ public partial class App
             window.Show();
             _shellShown = true;
             StartStabilityMonitoring();
+
+            // V9-83: a link that came in on this process's command line lands on the Downloads page,
+            // where the same panel and the same command report what happened.
+            if (_cliDownload is { } cliDownload)
+            {
+                _cliDownload = null;
+                services.GetRequiredService<MainViewModel>().NavigateFromTray(PageKeys.Downloads);
+                _ = QueueCommandLineDownloadAsync(cliDownload);
+            }
 
             // V8-21c9: Ctrl+Alt+Shift+H opens Health check even while FPM sits in the tray.
             AttachGlobalHotkey(window);

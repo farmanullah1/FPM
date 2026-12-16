@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Security.Principal;
 using System.Text;
+using PCManager.Core.Downloads;
 using PCManager.Core.Navigation;
 
 namespace PCManager.Services;
@@ -32,6 +33,9 @@ public sealed class SingleInstanceChannel : IDisposable
     public event Action? ShowRequested;
     public event Action<string?>? ShowSurfaceRequested;
     public event Action? ExitRequested;
+
+    /// <summary>A second process asked this one to queue a download (V9-83).</summary>
+    public event Action<DownloadCliRequest>? DownloadRequested;
 
     public string PipeName => _pipeName;
 
@@ -106,6 +110,29 @@ public sealed class SingleInstanceChannel : IDisposable
         }
     }
 
+    /// <summary>
+    /// V9-83: hands a command-line download to the running instance. False when no FPM answered,
+    /// so the caller can start its own UI instead of dropping the link silently.
+    /// </summary>
+    public static bool TrySendDownload(string pipeName, TimeSpan timeout, DownloadCliRequest request)
+    {
+        try
+        {
+            using var client = new NamedPipeClientStream(
+                ".", pipeName, PipeDirection.Out, PipeOptions.Asynchronous);
+
+            client.Connect((int)Math.Max(100, timeout.TotalMilliseconds));
+
+            using var writer = new StreamWriter(client, new UTF8Encoding(false)) { AutoFlush = true };
+            writer.WriteLine(DownloadCli.BuildHandoffMessage(request));
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     private async Task ListenAsync(CancellationToken token)
     {
         while (!token.IsCancellationRequested)
@@ -137,6 +164,11 @@ public sealed class SingleInstanceChannel : IDisposable
                 else if (string.Equals(message, ExitMessage, StringComparison.Ordinal))
                 {
                     ExitRequested?.Invoke();
+                }
+                else if (DownloadCli.TryParseHandoffMessage(message, out DownloadCliRequest? download)
+                    && download is not null)
+                {
+                    DownloadRequested?.Invoke(download);
                 }
             }
             catch (OperationCanceledException)

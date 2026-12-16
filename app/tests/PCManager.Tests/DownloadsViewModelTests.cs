@@ -20,7 +20,7 @@ public sealed class DownloadsViewModelTests
     public async Task AGoodReadFillsTheRowsAndCountsThem()
     {
         var queue = new FakeQueue { Items = [Running, Running with { Id = "a2" }] };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -35,7 +35,7 @@ public sealed class DownloadsViewModelTests
     [Fact]
     public async Task AnEmptyQueueSaysSoAndIsNotAnError()
     {
-        var page = new DownloadsViewModel(new FakeQueue());
+        var page = new DownloadsViewModel(new FakeQueue(), new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -56,7 +56,7 @@ public sealed class DownloadsViewModelTests
                 "The download engine is not in the application folder. Reinstall FPM to restore it."),
         };
 
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -71,7 +71,7 @@ public sealed class DownloadsViewModelTests
     public async Task ARefusedListIsUnavailableRatherThanEmpty()
     {
         var queue = new FakeQueue { ListError = "The download engine did not answer within 10 seconds." };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -90,7 +90,7 @@ public sealed class DownloadsViewModelTests
                 "FPM and its download engine are different versions — update FPM."),
         };
 
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
         await page.RefreshAsync();
 
         Assert.True(page.IsUnavailable);
@@ -110,7 +110,7 @@ public sealed class DownloadsViewModelTests
         bool canCancel)
     {
         var queue = new FakeQueue { Items = [Running with { State = state }] };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -124,7 +124,7 @@ public sealed class DownloadsViewModelTests
     public async Task ALengthTheServerNeverSentHidesTheBar()
     {
         var queue = new FakeQueue { Items = [Running with { Total = null }] };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -138,7 +138,7 @@ public sealed class DownloadsViewModelTests
     public async Task ALengthThatWasSentIsAPercentage()
     {
         var queue = new FakeQueue { Items = [Running] };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
 
         await page.RefreshAsync();
 
@@ -151,7 +151,7 @@ public sealed class DownloadsViewModelTests
     public async Task PausingARowReachesTheEngineAndThenRereads()
     {
         var queue = new FakeQueue { Items = [Running] };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
         await page.RefreshAsync();
 
         await page.PauseAsync(Assert.Single(page.Items));
@@ -168,7 +168,7 @@ public sealed class DownloadsViewModelTests
             Items = [Running],
             StateError = "That download is no longer queued.",
         };
-        var page = new DownloadsViewModel(queue);
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
         await page.RefreshAsync();
 
         await page.ResumeAsync(Assert.Single(page.Items));
@@ -182,7 +182,7 @@ public sealed class DownloadsViewModelTests
     {
         string folder = Path.Combine(Path.GetTempPath(), $"fpm-add-{Guid.NewGuid():N}", "FPM");
         var queue = new FakeQueue { Items = [Running] };
-        var page = new DownloadsViewModel(queue)
+        var page = new DownloadsViewModel(queue, new FakeIntegration())
         {
             AddUrl = " https://example.test/a.zip ",
             AddFolder = folder,
@@ -202,11 +202,44 @@ public sealed class DownloadsViewModelTests
     }
 
     [Fact]
+    public async Task ACommandLineAddUsesTheSamePanelAndTheSameCommand()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"fpm-cli-{Guid.NewGuid():N}");
+        var queue = new FakeQueue { Items = [Running] };
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
+
+        await page.AddFromCommandLineAsync("https://example.test/a.zip", folder, "a.zip");
+
+        Assert.Equal(["add:https://example.test/a.zip"], queue.Calls);
+        Assert.Equal(["a.zip"], queue.Names);
+        Assert.Equal("Queued.", page.AddStatus);
+        Assert.Equal(1, queue.ListCalls);
+        Assert.False(page.IsAddOpen, "the panel closes once the link is queued, as it does on a click");
+
+        Directory.Delete(folder, recursive: true);
+    }
+
+    [Fact]
+    public async Task ACommandLineAddWithNoNameSendsNoName()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"fpm-cli-{Guid.NewGuid():N}");
+        var queue = new FakeQueue { Items = [Running] };
+        var page = new DownloadsViewModel(queue, new FakeIntegration());
+
+        await page.AddFromCommandLineAsync("https://example.test/a.zip", folder, null);
+
+        Assert.Equal([string.Empty], queue.Names);
+        Assert.Equal("Queued.", page.AddStatus);
+
+        Directory.Delete(folder, recursive: true);
+    }
+
+    [Fact]
     public async Task ARefusedAddShowsTheSentenceAndLeavesTheQueueAlone()
     {
         string folder = Path.Combine(Path.GetTempPath(), $"fpm-add-{Guid.NewGuid():N}");
         var queue = new FakeQueue { AddError = "That link is already queued.", Items = [Running] };
-        var page = new DownloadsViewModel(queue)
+        var page = new DownloadsViewModel(queue, new FakeIntegration())
         {
             AddUrl = "https://example.test/a.zip",
             AddFolder = folder,
@@ -225,7 +258,7 @@ public sealed class DownloadsViewModelTests
     public async Task AFolderThatCannotBeCreatedIsItsOwnSentence()
     {
         var queue = new FakeQueue();
-        var page = new DownloadsViewModel(queue)
+        var page = new DownloadsViewModel(queue, new FakeIntegration())
         {
             AddUrl = "https://example.test/a.zip",
             // A file cannot be a directory, so creating the folder fails the way a protected path does.
@@ -246,7 +279,7 @@ public sealed class DownloadsViewModelTests
     {
         var queue = new FakeQueue { Items = [Running with { Received = 1_000 }] };
         DateTime now = new(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
-        var page = new DownloadsViewModel(queue) { Clock = () => now };
+        var page = new DownloadsViewModel(queue, new FakeIntegration()) { Clock = () => now };
 
         await page.RefreshAsync();
 
@@ -266,7 +299,7 @@ public sealed class DownloadsViewModelTests
     {
         var queue = new FakeQueue { Items = [Running with { Received = 1_000 }] };
         DateTime now = new(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
-        var page = new DownloadsViewModel(queue) { Clock = () => now };
+        var page = new DownloadsViewModel(queue, new FakeIntegration()) { Clock = () => now };
 
         await page.RefreshAsync();
         now = now.AddSeconds(2);
@@ -274,6 +307,147 @@ public sealed class DownloadsViewModelTests
 
         Assert.Equal(string.Empty, page.Items[0].SpeedText);
         Assert.Equal("Downloading", page.Items[0].StatusText);
+    }
+
+    [Fact]
+    public void TheIntegrationCardShowsEveryKeyBeforeAnythingIsWritten()
+    {
+        var integration = new FakeIntegration();
+        var page = new DownloadsViewModel(new FakeQueue(), integration);
+
+        page.RefreshIntegration();
+
+        Assert.True(page.IsIntegrationAvailable);
+        Assert.Equal(string.Empty, page.IntegrationUnavailableMessage);
+        Assert.Equal(6, page.Browsers.Count);
+        Assert.Equal("Not registered with any browser.", page.IntegrationSummary);
+        Assert.Equal(integration.Status.ManifestFolder, page.ManifestFolderText);
+        Assert.All(page.Browsers, browser => Assert.False(browser.IsRegistered));
+    }
+
+    [Fact]
+    public void ARegisteredBrowserIsCountedAndTheWrittenIdIsReused()
+    {
+        var integration = new FakeIntegration
+        {
+            Status = new FakeIntegration().Status with { ChromiumExtensionId = "abcdefghijklmnopabcdefghijklmnop" },
+        };
+        integration.Status = integration.Status with
+        {
+            Browsers = integration.Status.Browsers
+                .Select(browser => browser with { RegisteredValue = browser.ManifestPath })
+                .ToList(),
+        };
+
+        var page = new DownloadsViewModel(new FakeQueue(), integration);
+
+        page.RefreshIntegration();
+
+        Assert.Equal("Registered with 6 of 6 browsers.", page.IntegrationSummary);
+        Assert.Equal("abcdefghijklmnopabcdefghijklmnop", page.ExtensionId);
+    }
+
+    [Fact]
+    public void AMissingHostBinaryIsASentenceNotAButtonThatFailsLater()
+    {
+        var integration = new FakeIntegration
+        {
+            Status = new FakeIntegration().Status with { HostPresent = false },
+        };
+        var page = new DownloadsViewModel(new FakeQueue(), integration);
+
+        page.RefreshIntegration();
+
+        Assert.False(page.IsIntegrationAvailable);
+        Assert.StartsWith("fpm-nmhost.exe is not in the application folder", page.IntegrationUnavailableMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void InstallSendsTheTypedExtensionIdAndShowsEveryStep()
+    {
+        var integration = new FakeIntegration();
+        var page = new DownloadsViewModel(new FakeQueue(), integration) { ExtensionId = " abcdefghijklmnopabcdefghijklmnop " };
+
+        page.InstallIntegration();
+
+        Assert.Equal(["install"], integration.Calls);
+        Assert.Equal(" abcdefghijklmnopabcdefghijklmnop ", integration.InstalledExtensionId);
+        Assert.Equal("Registered with 6 browsers under the current user.", page.IntegrationStatus);
+        Assert.Single(page.IntegrationActions);
+        Assert.StartsWith("HKCU", page.IntegrationActions[0], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RemoveShowsWhatItDeleted()
+    {
+        var integration = new FakeIntegration();
+        var page = new DownloadsViewModel(new FakeQueue(), integration);
+
+        page.RemoveIntegration();
+
+        Assert.Equal(["remove"], integration.Calls);
+        Assert.Equal("Removed 6 registry keys and 2 manifest files.", page.IntegrationStatus);
+        Assert.Single(page.IntegrationActions);
+    }
+
+    [Fact]
+    public void RefusedInstallKeepsItsSentence()
+    {
+        const string Sentence =
+            "The Chromium extension id is 32 letters from a to p. Open chrome://extensions, turn on " +
+            "Developer mode and copy the id of FPM Downloads Bridge.";
+        var integration = new FakeIntegration
+        {
+            InstallResult = new BrowserIntegrationResult(false, Sentence, []),
+        };
+        var page = new DownloadsViewModel(new FakeQueue(), integration) { ExtensionId = "nope" };
+
+        page.InstallIntegration();
+
+        Assert.Equal(Sentence, page.IntegrationStatus);
+        Assert.Empty(page.IntegrationActions);
+    }
+
+    /// <summary>
+    /// A stand-in for the browser integration: it records what was asked and answers with a status the
+    /// test chose, so the page's sentences are checked without a registry or a browser.
+    /// </summary>
+    private sealed class FakeIntegration : IBrowserIntegrationService
+    {
+        public BrowserIntegrationStatus Status { get; set; } = new(
+            BrowserIntegration.Targets
+                .Select(target => new BrowserIntegrationEntry(
+                    target.Browser, target.Family, target.RegistryKeyPath, @"C:\manifests\host.json", null))
+                .ToList(),
+            @"C:\manifests",
+            @"C:\app\fpm-nmhost.exe",
+            HostPresent: true,
+            ChromiumExtensionId: null);
+
+        public BrowserIntegrationResult InstallResult { get; set; } = new(
+            true, "Registered with 6 browsers under the current user.", ["HKCU\\Software\\Google\\Chrome => written"]);
+
+        public BrowserIntegrationResult RemoveResult { get; set; } = new(
+            true, "Removed 6 registry keys and 2 manifest files.", ["HKCU\\Software\\Google\\Chrome removed"]);
+
+        public List<string> Calls { get; } = new();
+
+        public string? InstalledExtensionId { get; private set; }
+
+        public BrowserIntegrationStatus Read() => Status;
+
+        public BrowserIntegrationResult Install(string extensionId)
+        {
+            Calls.Add("install");
+            InstalledExtensionId = extensionId;
+            return InstallResult;
+        }
+
+        public BrowserIntegrationResult Remove()
+        {
+            Calls.Add("remove");
+            return RemoveResult;
+        }
     }
 
     private sealed class FakeQueue : IDownloadsQueue
@@ -289,6 +463,9 @@ public sealed class DownloadsViewModelTests
         public string? StateError { get; init; }
 
         public List<string> Calls { get; } = new();
+
+        /// <summary>The file name each add carried, empty when it carried none (V9-83).</summary>
+        public List<string> Names { get; } = new();
 
         public int ListCalls { get; private set; }
 
@@ -315,6 +492,7 @@ public sealed class DownloadsViewModelTests
             CancellationToken cancellationToken = default)
         {
             Calls.Add($"add:{url.Trim()}");
+            Names.Add(name ?? string.Empty);
             return Task.FromResult(AddError is null
                 ? new DownloadAddResult("d1", null)
                 : DownloadAddResult.Failed(AddError));

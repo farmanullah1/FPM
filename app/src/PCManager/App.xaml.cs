@@ -12,6 +12,7 @@ using PCManager.Cli;
 using PCManager.Core;
 using PCManager.Core.Debloat;
 using PCManager.Core.Diagnostics;
+using PCManager.Core.Downloads;
 using PCManager.Core.Models;
 using PCManager.Core.Windows;
 using PCManager.Motion;
@@ -58,6 +59,9 @@ public partial class App : Application
     private bool _isExiting;
     private bool _isDevMode;
     private bool _showingCrashDialog;
+
+    /// <summary>V9-83: a download asked for on this process's command line, queued once the shell is up.</summary>
+    private DownloadCliRequest? _cliDownload;
     private string _crashLogsFolder = Path.Combine(AppInfo.DefaultDataFolder, "logs");
     private UiThreadWatchdog? _watchdog;
 
@@ -184,6 +188,24 @@ public partial class App : Application
             return;
         }
 
+        // V9-83: the IDM-style switches. A line without --download parses to nothing, so every other
+        // switch keeps working exactly as before; a --download that cannot be honoured says why and
+        // starts nothing rather than opening a window that silently dropped the link.
+        if (DownloadCli.TryParse(e.Args, out DownloadCliRequest? cliDownload, out string? cliProblem))
+        {
+            _cliDownload = cliDownload;
+        }
+        else if (cliProblem is not null)
+        {
+            MessageBox.Show(
+                cliProblem,
+                AppInfo.ProductName,
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            Shutdown(1);
+            return;
+        }
+
         // Own taskbar group / notification identity.
         AppIdentity.ApplyAppUserModelId(AppInfo.AppUserModelId);
 
@@ -205,12 +227,14 @@ public partial class App : Application
         if (!TryAcquireSingleInstance())
         {
             // Another FPM owns the mutex (full UI or toolbar-only). Ask it to show itself (and
-            // any Jump List surface requested on the command line), then leave.
+            // any Jump List surface requested on the command line), then leave. A command-line
+            // download goes the same way, so the running instance queues it (V9-83).
             string? requestedSurface = PCManager.Core.Navigation.JumpListCatalog.ResolveStartupSurface(e.Args);
-            bool forwarded = SingleInstanceChannel.TrySendShow(
-                SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix),
-                TimeSpan.FromSeconds(3),
-                requestedSurface);
+            string pipeName = SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix);
+            TimeSpan handoffTimeout = TimeSpan.FromSeconds(3);
+            bool forwarded = _cliDownload is { } pendingDownload
+                ? SingleInstanceChannel.TrySendDownload(pipeName, handoffTimeout, pendingDownload)
+                : SingleInstanceChannel.TrySendShow(pipeName, handoffTimeout, requestedSurface);
             Shutdown(forwarded ? 0 : 1);
             return;
         }
@@ -364,6 +388,7 @@ public partial class App : Application
             SingleInstanceChannel.BuildPipeName(devInstance.PipeSuffix));
         _channel.ShowSurfaceRequested += OnShowSurfaceRequested;
         _channel.ExitRequested += OnExitRequested;
+        _channel.DownloadRequested += OnDownloadRequested;
         _channel.Start();
 
         // One motion policy for the whole shell: system settings, app settings, power and RDP.
@@ -413,8 +438,10 @@ public partial class App : Application
             return;
         }
 
-        // W3: lightweight mode — toolbar + tray only, no main window, no splash.
-        if (e.Args.Any(argument =>
+        // W3: lightweight mode — toolbar + tray only, no main window, no splash. A command-line
+        // download needs the page that shows it, so that one case gets the full shell (V9-83).
+        if (_cliDownload is null
+            && e.Args.Any(argument =>
                 string.Equals(argument, "--toolbar-only", StringComparison.OrdinalIgnoreCase)))
         {
             StartToolbarOnly("requested on the command line");
@@ -1133,6 +1160,27 @@ public partial class App : Application
         Shutdown();
     }
 
+    /// <summary>Builds the command line a new process needs to reopen with this download waiting.</summary>
+    private void HandOffToFullUi(DownloadCliRequest download)
+    {
+        _services?.GetService<IAppLogger>()?.Info(
+            "Hand-off: starting the full UI for a command-line download and ending toolbar-only mode.");
+        ReleaseInstanceResources();
+
+        string? executable = Environment.ProcessPath;
+
+        if (!string.IsNullOrWhiteSpace(executable))
+        {
+            Process.Start(new ProcessStartInfo(executable, $"--no-splash {DownloadCli.BuildArguments(download)}")
+            {
+                UseShellExecute = true,
+            });
+        }
+
+        _isExiting = true;
+        Shutdown();
+    }
+
     private void HideToolbarFromTray()
     {
         if (_services?.GetService<ISettingsService>() is { } settings)
@@ -1208,6 +1256,53 @@ public partial class App : Application
         _services?.GetService<IAppLogger>()?.Info(
             "Installer or uninstaller requested a graceful FPM shutdown.");
         Dispatcher.BeginInvoke(new Action(ExitNow));
+    }
+
+    /// <summary>
+    /// V9-83: a second process handed over a link. It is queued on the Downloads page — the same
+    /// panel and the same command the user would use — so the result is visible, not a silent add.
+    /// </summary>
+    private void OnDownloadRequested(DownloadCliRequest request)
+    {
+        _services?.GetService<IAppLogger>()?.Info(
+            "Command-line download hand-off received; queueing it instead of starting a second process.");
+
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_toolbarOnly)
+            {
+                HandOffToFullUi(request);
+                return;
+            }
+
+            OpenPageFromTray(PageKeys.Downloads);
+            _ = QueueCommandLineDownloadAsync(request);
+        }));
+    }
+
+    /// <summary>
+    /// Queues the link through the page's own view model and reports through it. A missing engine is
+    /// the page's "Unavailable" sentence, not an exception here.
+    /// </summary>
+    private async Task QueueCommandLineDownloadAsync(DownloadCliRequest request)
+    {
+        try
+        {
+            DownloadsViewModel? downloads = _services?.GetService<DownloadsViewModel>();
+            if (downloads is null)
+            {
+                return;
+            }
+
+            await downloads
+                .AddFromCommandLineAsync(request.Url, request.Folder, request.FileName)
+                .ConfigureAwait(true);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _services?.GetService<IAppLogger>()?.Error(
+                "The command-line download could not be queued.", ex);
+        }
     }
 
     /// <summary>Main window close (W3): hide to tray while the toolbar runs, otherwise exit.</summary>
