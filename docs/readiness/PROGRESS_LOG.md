@@ -3345,3 +3345,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Settings audit | Added `tools/audit-settings-errors-motion-uia.ps1`; `artifacts/v9-97-settings-errors-motion-uia.csv` | **8 / 8** rows `PASS` in Light and Dark: empty whitelist input shows `Enter a folder or file to protect.`; non-existent path shows `Choose an existing folder or file. Nothing was added.`; toggling `Reduce motion` on shows `Reduced motion: fades only.` and off shows `Full motion enabled.` Dev settings backed up and restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Error paths, Reduced motion and Result updated |
 | **Not checked** | — | Settings export/import transfer workflows, invalid-character whitelist exception path, per-section reduced-motion animations |
+
+
+## 2026-12-16 — V9-97 Home / Boost live actions and reduced motion
+
+| Step | Evidence | Result |
+|---|---|---|
+| Home audit | Added `tools/audit-home-actions-uia.ps1`; `artifacts/v9-97-home-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark with `ReduceMotion=true` seeded: `Smart boost` toggle updates status (`Smart Boost off.` ↔ `Smart Boost on - memory is trimmed automatically above 75%.`), `Boost` completes cleanly and stays responsive, `Set Smart boost` navigates to Settings. Dev settings backed up and restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Home / Boost Workflows, Happy path, Reduced motion and Result updated |
+| **Not checked** | — | Capture & Act live action, inline temp-file consent cancel/allow branches, Boost error/unavailable path |
