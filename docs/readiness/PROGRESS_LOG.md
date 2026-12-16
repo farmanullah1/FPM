@@ -3295,3 +3295,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Live audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **8 / 8** new rows `PASS` in Light and Dark: File hash missing path shows `Choose an existing file first.`; Focus timer with 1 minute: Start → `Focus is running.` (`01:00`), Pause → `Focus timer is ready.`, Reset → `01:00`. 0 FAIL/ERROR in the full Toolbox panel audit; 7 panels still 0 unnamed focusable controls |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated |
 | **Not checked** | — | Focus timer completion notification/quiet mode, invalid minutes, Browse file picker, SHA-1/MD5 display, Copy buttons, OCR/resize/color actions, perf, reduced motion |
+
+## 2026-12-16 — V9-97 Settings Appearance reset workflow
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reset audit | Added `tools/audit-settings-reset-uia.ps1`; `artifacts/v9-97-settings-reset-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: with a seeded profile Theme=Dark(2), ReduceMotion=true, TemperatureUnit=Fahrenheit(1), Reset Appearance settings shows `Appearance reset to its defaults.` and saved settings become Theme=System(3), ReduceMotion=false, TemperatureUnit=Celsius(0). Dev settings backed up and restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; other section resets, transfer, error paths and motion stay open |
+| **Not checked** | — | General/Features/Toolbar/Cleanup/Notifications/Privacy resets, Reset rules, settings export/import, confirmation dialogs, reduced motion, error paths |
