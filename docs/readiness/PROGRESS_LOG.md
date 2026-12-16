@@ -3195,3 +3195,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Build and checks | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `tools/lint-xaml.ps1 -Strict`; `tools/lint-i18n.ps1`; `dotnet test ... --filter "FullyQualifiedName~AiTool"` | Build **0/0**; lint-xaml 0; i18n 82 files / 1177 keys / 0 literals; tests 11/11 pass |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox page and Toolbox 25 tools rows updated; result stays PARTIAL (tool actions, error paths, reduced motion, perf open) |
 | **Not checked** | — | No capture/OCR/resize/convert action was executed; external/browser tools not launched; reduced motion and perf not measured for panels |
+
+## 2026-12-16 — V9-97 Deep cleanup Review open and Back
+
+| Step | Evidence | Result |
+|---|---|---|
+| Cleanup actions audit | `tools/audit-cleanup-actions-uia.ps1` → `artifacts/v9-97-cleanup-actions-uia.csv` | **8 / 8** rows `PASS`: initial scan, rescan, Review open and Back (10 rows / 466.17 MB selected), Cancel scan, Light and Dark. Confirm was present and never invoked; nothing was deleted |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup Workflows, Happy path and Result cells updated; result stays PARTIAL (confirm/clean/undo, error path, motion, perf open) |
+| **Not checked** | — | Confirm deletion, executed clean, Undo run, report export, reduced motion, perf trace |

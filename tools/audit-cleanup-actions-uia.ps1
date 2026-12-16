@@ -82,6 +82,29 @@ function Invoke-Button($Element) {
     return $false
 }
 
+function Find-ButtonMatch($Window, [string]$Pattern) {
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Button)
+    foreach ($el in $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+        try {
+            if ($el.Current.Name -match $Pattern) { return $el }
+        } catch { }
+    }
+    return $null
+}
+
+function Is-Shown($Window, [string]$Name) {
+    $el = Find-ByName $Window $Name
+    if (-not $el) { return $false }
+    try { return -not $el.Current.IsOffscreen } catch { return $false }
+}
+
+function Is-ElementShown($Element) {
+    if (-not $Element) { return $false }
+    try { return -not $Element.Current.IsOffscreen } catch { return $false }
+}
+
 function Stop-Instance([int]$ProcessId) {
     try { & $exe --dev --exit | Out-Null } catch { }
     Start-Sleep -Milliseconds 500
@@ -133,7 +156,43 @@ foreach ($theme in @('Light', 'Dark')) {
             }
         }
 
-        # 3. Cancel scan: start a scan and click Cancel scan as soon as it is available.
+        # 3. Review open and Back, never Confirm.
+        $review = Find-ButtonMatch $win '^Delete selected'
+        if (-not $review) {
+            Add-Row 'ReviewBack' $theme 'FAIL' 'Delete selected / Review button not found'
+        } elseif (-not $review.Current.IsEnabled) {
+            Add-Row 'ReviewBack' $theme 'SKIPPED' 'Review button disabled at zero selection'
+        } elseif (-not (Invoke-Button $review)) {
+            Add-Row 'ReviewBack' $theme 'FAIL' 'Review button not invokable'
+        } else {
+            $opened = $false
+            $deadline = (Get-Date).AddSeconds(6)
+            while ((Get-Date) -lt $deadline) {
+                $backNow = Find-ButtonMatch $win '^Back to the list$'
+                if (Is-ElementShown $backNow) { $opened = $true; break }
+                Start-Sleep -Milliseconds 150
+            }
+            $confirm = Find-ByName $win 'Confirm the cleanup plan'
+            $back = if ($opened) { Find-ButtonMatch $win '^Back to the list$' } else { $null }
+            if ($opened -and (Is-ElementShown $confirm) -and $back -and (Invoke-Button $back)) {
+                $closed = $false
+                $deadline = (Get-Date).AddSeconds(5)
+                while ((Get-Date) -lt $deadline) {
+                    $backAgain = Find-ButtonMatch $win '^Back to the list$'
+                    if (-not (Is-ElementShown $backAgain) -and (Find-ButtonMatch $win '^Scan for cleanup candidates$')) { $closed = $true; break }
+                    Start-Sleep -Milliseconds 150
+                }
+                if ($closed) {
+                    Add-Row 'ReviewBack' $theme 'PASS' "review opened from '$($review.Current.Name)'; Back closed it; Confirm was present and not invoked"
+                } else {
+                    Add-Row 'ReviewBack' $theme 'FAIL' 'Back did not return to the cleanup list'
+                }
+            } else {
+                Add-Row 'ReviewBack' $theme 'FAIL' "opened=$opened;confirm=$(Is-ElementShown $confirm);back=$([bool]$back)"
+            }
+        }
+
+        # 4. Cancel scan: start a scan and click Cancel scan as soon as it is available.
         $scan2 = Find-ByName $win 'Scan for cleanup candidates'
         if (-not $scan2 -or -not (Invoke-Button $scan2)) {
             Add-Row 'CancelScan' $theme 'FAIL' 'Scan button not found for cancel test'
