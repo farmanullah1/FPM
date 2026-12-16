@@ -518,7 +518,8 @@
                                             <Button Grid.Column="1" Style="{StaticResource OutlineGoldButton}"
                                 Command="{Binding CaptureCommand}"
                                 VerticalAlignment="Center"
-                                ToolTip="{Binding StatusMessage}">
+                                ToolTip="{Binding StatusMessage}"
+                                AutomationProperties.Name="{loc:Name Ui_772a4bcb65}">
                             <StackPanel Orientation="Horizontal">
                                 <controls:Icon3D Key="CircleToAct" Size="14" Margin="{StaticResource Thickness.1}" />
                                 <TextBlock Text="{Binding Path=[Ui_772a4bcb65], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />

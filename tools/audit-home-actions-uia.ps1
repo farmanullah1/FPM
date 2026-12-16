@@ -52,6 +52,16 @@ function Find-Control($Window, [string]$Name, $ControlType) {
     return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
 }
 
+function Wait-Control($Window, [string]$Name, $ControlType, [int]$TimeoutMs = 6000) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    while ((Get-Date) -lt $deadline) {
+        $c = Find-Control $Window $Name $ControlType
+        if ($c) { return $c }
+        Start-Sleep -Milliseconds 200
+    }
+    return $null
+}
+
 function Select-Nav($Window, [string]$Name) {
     $cond = New-Object System.Windows.Automation.PropertyCondition(
         [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
@@ -147,7 +157,20 @@ try {
             $responsive = (-not $proc.HasExited)
             Add-Row 'BoostReducedMotion' $theme $(if ($responsive) { 'PASS' } else { 'FAIL' }) "consent=$consentHandled; responsive=$responsive"
 
-            # 3. Set Smart boost -> Settings
+            # 3. Capture & Act -> opens Capture & Act tool window, close cleanly
+            $captureBtn = Find-Control $win 'Capture' ([System.Windows.Automation.ControlType]::Button)
+            if (-not $captureBtn) { throw "Capture button not found ($theme)" }
+            $captureBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+            $capWin = Wait-Control $win 'Capture & Act' ([System.Windows.Automation.ControlType]::Window)
+            if (-not $capWin) { $capWin = Find-Window -ProcessId $proc.Id -Title 'Capture & Act' -TimeoutSeconds 5 }
+            if (-not $capWin) { throw "Capture & Act window did not open ($theme)" }
+            $capWinPat = $capWin.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern)
+            $capWinPat.Close()
+            Start-Sleep -Milliseconds 400
+            $responsiveCap = (-not $proc.HasExited)
+            Add-Row 'CaptureAndAct' $theme $(if ($responsiveCap) { 'PASS' } else { 'FAIL' }) "opened='Capture & Act'; closed; responsive=$responsiveCap"
+
+            # 4. Set Smart boost -> Settings
             $setSbBtn = Find-Control $win 'Set Smart boost' ([System.Windows.Automation.ControlType]::Button)
             if (-not $setSbBtn) { throw "Set Smart boost button not found ($theme)" }
             $setSbBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()

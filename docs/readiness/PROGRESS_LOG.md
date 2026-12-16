@@ -3456,3 +3456,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Gates | `dotnet build` (0/0), `dotnet test` (1123/1123), `lint-xaml -Strict` (0), `contrast-check` (PASS), `IconGen --check` (113/213 up to date), `lint-i18n` (82 files / 1177 keys / 0 literals), `ignore-check.py` (0 problems), `tools/tests` (4/4) | All green |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Troubleshoot Workflows, Happy path, Cancel and Result updated |
 | **Not checked** | — | Troubleshoot fix execution, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Home Capture & Act live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Capture button UIA name | `app/src/PCManager/Views/HomeView.xaml` | Added `AutomationProperties.Name="{loc:Name Ui_772a4bcb65}"` to the `Capture` button |
+| Home actions audit | Extended `tools/audit-home-actions-uia.ps1`; `artifacts/v9-97-home-actions-uia.csv` | **8 / 8** rows `PASS` in Light and Dark (`SmartBoostToggle`, `BoostReducedMotion`, `CaptureAndAct` opening and closing `Capture & Act` cleanly with `responsive=True`, `SetSmartBoostNav`); dev settings restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Home / Boost Workflows, Happy path and Result updated |
+| **Not checked** | — | Capture & Act region drag/OCR execution, inline temp consent cancel/allow, Boost error/empty paths |
