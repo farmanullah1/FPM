@@ -3108,3 +3108,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Fixes found by the audit | `DiskAnalysisView.xaml`, `GrowthWatchView.xaml`, `StorageMapView.xaml` (+ `Strings.resx` A11y keys); Downloads pop-out `ScrollViewer` name committed with V9-83 because the same file/keys carry V9-83 edits | Growth watch, Disk analysis and Storage map lists named; onboarding window found by its real automation name; pop-out list names make all 11 pop-outs 0 unnamed |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `lint-i18n`, `repo-audit`, `ignore-check` | build **0 / 0**, tests **1122 / 1122**, lint **0**, contrast **PASS**, i18n **82 files / 1175 keys / 0 literals**, repo-audit **0 errors** (201 warnings), ignore-check **0 problems** |
 | **Not checked** | — | Health/cleanup/toolbar actions, per-page error/cancel workflow paths, per-page perf traces; ExitDialog Dark reported focus outside the app in this run (Cancel still closed it and left the main window alive) |
+
+## 2026-12-16 — V9-97 keyboard Tab order on all 16 nav pages
+
+| Step | Evidence | Result |
+|---|---|---|
+| Keyboard audit | `tools/audit-keyboard-uia.ps1` → `artifacts/v9-97-keyboard-uia.csv` | **32 / 32** rows: all 16 nav rail pages × Light/Dark, 20 Tab presses per page; **0** escapes from the window, **0** null focus, foreground stayed in FPM on every step; all rows `PASS` |
+| Perf trace columns | `artifacts/v9-97-perf-trace.csv` navigation timings copied into each page row | Per-page nav elapsed recorded (e.g. Home 1221 ms, Process 460 ms, Feedback 2258 ms), `Responsive=True` on all 16 pages |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Keyboard and Perf trace cells filled for the 16 nav pages; remaining gaps per row are live workflow/error/reduced-motion evidence → **V9-97** |
+| **Not checked** | — | Live action/error workflows, reduced motion per feature, Debloat page keyboard (opt-in page), secondary windows |
