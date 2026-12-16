@@ -3476,3 +3476,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Unit tests | `dotnet test --filter SettingsTransferTests` | **8 / 8** passed |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Cancel and Result updated |
 | **Not checked** | — | Live native file-picker save/load round-trip in the UI (covered at service level by `SettingsTransferTests`) |
+
+
+## 2026-12-16 — V9-97 Undocked FloatingToolbarWindow & quick-tools drawer live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Undocked toolbar audit | Added `tools/audit-toolbar-undocked-uia.ps1`; `artifacts/v9-97-toolbar-undocked-uia.csv` | **4 / 4** rows `PASS` in Light and Dark (`ToolbarDock=0` seeded, dev settings restored): `Quick tools` expands `CompactShell` (`223 × 83` → `223 × 293`) with **11** buttons and **0** unnamed focusables; `Boost from memory ring` runs and `Quick tools` closes back to `223 × 83` (`responsive=True`) |
+| Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1120 files checked, 202 warnings) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path, Automation names, Widths and Result updated |
+| **Not checked** | — | Individual drawer widget launches (Screenshot/Notepad/Calculator/Task Manager/Focus timer/Open/Edit/Hide) and right-click context menu |
