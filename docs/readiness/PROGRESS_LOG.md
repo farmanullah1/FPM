@@ -3390,3 +3390,30 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Restore audit | Added `tools/audit-restore-actions-uia.ps1`; `artifacts/v9-97-restore-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Restore: Refresh` populates `Default settings list` (`defaultsCount=8`), `Undo and recovery tab` shows `Restore timeline filter` and `Activity timeline list` (`timelineCount=26`), `Default settings tab` returns cleanly and remains responsive. Read-only (no settings restored or restore points created) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Restore Workflows, Happy path and Result updated |
 | **Not checked** | — | Restore/Keep setting actions, Create System Restore point, Undo action, timeline filters, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Protection Refresh status and Quick Scan cancel live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Protection audit | Added `tools/audit-protection-actions-uia.ps1`; `artifacts/v9-97-protection-actions-uia.csv` | **4 / 4** rows `PASS` in Light and Dark: `Refresh status` refreshes cleanly and re-enables, `Quick Scan` starts and `Cancel Windows Defender quick scan` cancels cleanly (`outcome=cancelled; responsive=True`) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Protection Workflows, Happy path, Cancel and Result updated |
+| **Not checked** | — | DNS flush, network diagnostics, Windows Update check, pop-up scan, hosts block, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Apps hub Refresh and navigation live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Apps audit | Added `tools/audit-apps-actions-uia.ps1`; `artifacts/v9-97-apps-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Refresh` refreshes cleanly, `Process management` opens `Process: Refresh`, `App updates` opens `App updates: Check`, responsive throughout |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Apps Workflows, Happy path and Result updated |
+| **Not checked** | — | Deep uninstall / Microsoft Store / Startup hub rows, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 App updates Check live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| App updates audit | Added `tools/audit-app-updates-actions-uia.ps1`; `artifacts/v9-97-app-updates-actions-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: `App updates: Check` completes and re-enables cleanly (`completed; responsive=True`). Read-only (no packages ticked or upgraded) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | App updates Workflows, Happy path, Long-running without freeze and Result updated |
+| **Not checked** | — | Unavailable state, update-selected flow, error/cancel paths, reduced motion |
