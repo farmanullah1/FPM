@@ -3336,3 +3336,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Toolbar audit | Added `tools/audit-toolbar-actions-uia.ps1`; `artifacts/v9-97-toolbar-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark (`--dev --no-splash --toolbar-only`): Light startup `2210 ms` (`127.62 MB` WS, `807` handles), Dark startup `1308 ms` (`126.33 MB` WS, `817` handles); hover-expanded strip has `0` unnamed focusable controls; `Boost from memory ring` and `Quick tools` invoke cleanly and remain responsive |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path, Perf trace and Result updated |
 | **Not checked** | — | Undocked `CompactShell` quick-tools drawer widgets (Screenshot, Notepad, Calculator, Task Manager, Focus timer, Pinned tools), right-click context menu |
+
+
+## 2026-12-16 — V9-97 Settings whitelist error paths and Reduce motion toggle
+
+| Step | Evidence | Result |
+|---|---|---|
+| Settings audit | Added `tools/audit-settings-errors-motion-uia.ps1`; `artifacts/v9-97-settings-errors-motion-uia.csv` | **8 / 8** rows `PASS` in Light and Dark: empty whitelist input shows `Enter a folder or file to protect.`; non-existent path shows `Choose an existing folder or file. Nothing was added.`; toggling `Reduce motion` on shows `Reduced motion: fades only.` and off shows `Full motion enabled.` Dev settings backed up and restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Error paths, Reduced motion and Result updated |
+| **Not checked** | — | Settings export/import transfer workflows, invalid-character whitelist exception path, per-section reduced-motion animations |
