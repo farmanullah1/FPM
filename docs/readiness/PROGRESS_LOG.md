@@ -3303,3 +3303,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Reset audit | Added `tools/audit-settings-reset-uia.ps1`; `artifacts/v9-97-settings-reset-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: with a seeded profile Theme=Dark(2), ReduceMotion=true, TemperatureUnit=Fahrenheit(1), Reset Appearance settings shows `Appearance reset to its defaults.` and saved settings become Theme=System(3), ReduceMotion=false, TemperatureUnit=Celsius(0). Dev settings backed up and restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; other section resets, transfer, error paths and motion stay open |
 | **Not checked** | — | General/Features/Toolbar/Cleanup/Notifications/Privacy resets, Reset rules, settings export/import, confirmation dialogs, reduced motion, error paths |
+
+## 2026-12-16 — V9-97 Settings all eight section resets
+
+| Step | Evidence | Result |
+|---|---|---|
+| Reset audit | Extended `tools/audit-settings-reset-uia.ps1`; `artifacts/v9-97-settings-reset-uia.csv` | **16 / 16** rows `PASS` in Light and Dark. One seeded profile per theme (Theme Dark, Reduce motion, Fahrenheit, splash off, tray off, smart boost off, threshold 90, quiet mode on, notification types off, toolbar extra options off, cleanup non-default, explainers seen, privacy tracking off) is reset section by section. Each `Reset … settings` shows `<Section> reset to its defaults.` and saved JSON matches the defaults (General, Privacy, Performance, Features, Cleanup, Notifications, Desktop toolbar, Appearance). 0 FAIL/ERROR. Dev settings backed up and restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; Reset rules, transfer, error paths and reduced motion stay open |
+| **Not checked** | — | Rules Reset, Settings export/import and portable transfer, confirmation dialogs, live effect of every reset control while its section is collapsed/expanded, reduced motion, error paths, confirmation undo |
