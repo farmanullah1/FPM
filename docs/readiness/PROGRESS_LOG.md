@@ -3203,3 +3203,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Cleanup actions audit | `tools/audit-cleanup-actions-uia.ps1` → `artifacts/v9-97-cleanup-actions-uia.csv` | **8 / 8** rows `PASS`: initial scan, rescan, Review open and Back (10 rows / 466.17 MB selected), Cancel scan, Light and Dark. Confirm was present and never invoked; nothing was deleted |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup Workflows, Happy path and Result cells updated; result stays PARTIAL (confirm/clean/undo, error path, motion, perf open) |
 | **Not checked** | — | Confirm deletion, executed clean, Undo run, report export, reduced motion, perf trace |
+
+## 2026-12-16 — V9-97 live Settings search, clear and no-results
+
+| Step | Evidence | Result |
+|---|---|---|
+| Settings search audit | `tools/audit-settings-search-uia.ps1` → `artifacts/v9-97-settings-search-uia.csv` | **6 / 6** rows `PASS`: search `theme` → `1 section matches your search.`, Clear search → empty box and baseline summary, no-results query → `0 sections match your search.`, Light and Dark. No setting was toggled or saved |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path, Empty/Unavailable and Result cells updated; result stays PARTIAL (reset/transfer, error paths, motion open) |
+| **Not checked** | — | Section reset, settings export/import, error path, reduced motion, live behaviour of individual setting controls |
