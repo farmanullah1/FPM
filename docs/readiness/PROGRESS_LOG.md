@@ -3354,3 +3354,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Home audit | Added `tools/audit-home-actions-uia.ps1`; `artifacts/v9-97-home-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark with `ReduceMotion=true` seeded: `Smart boost` toggle updates status (`Smart Boost off.` ↔ `Smart Boost on - memory is trimmed automatically above 75%.`), `Boost` completes cleanly and stays responsive, `Set Smart boost` navigates to Settings. Dev settings backed up and restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Home / Boost Workflows, Happy path, Reduced motion and Result updated |
 | **Not checked** | — | Capture & Act live action, inline temp-file consent cancel/allow branches, Boost error/unavailable path |
+
+
+## 2026-12-16 — V9-97 Process tabs, Refresh and Search empty state
+
+| Step | Evidence | Result |
+|---|---|---|
+| Process audit | Added `tools/audit-process-actions-uia.ps1`; `artifacts/v9-97-process-actions-uia.csv` | **8 / 8** rows `PASS` in Light and Dark: `Process: Refresh` populates `All running apps` (`count=8`), `Search running apps` with `zzzz-no-such-process` filters to `0`, clearing restores `8`, and switching `Background` → `Memory` → `Apps` stays responsive |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Process Workflows, Happy path, Empty / Unavailable and Result updated |
+| **Not checked** | — | End-process action/error paths, Sort dropdown, Background/Memory sub-actions, reduced motion |
