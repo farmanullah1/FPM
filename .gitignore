@@ -62,7 +62,11 @@ gitleaks-report*.sarif
 *.log
 *.tmp
 *.pid
-/Data/
+/data/*
+# Source data for the Windows debloat catalog (not runtime data).
+!/data/debloat/
+!/data/debloat/windows/
+!/data/debloat/windows/*.json
 cleanup_log.txt
 debloat_log.txt
 android_actions.log

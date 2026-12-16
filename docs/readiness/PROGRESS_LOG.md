@@ -3142,3 +3142,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Debloat keyboard audit | `tools/audit-keyboard-debloat-uia.ps1` → `artifacts/v9-97-keyboard-debloat-uia.csv` | **6 / 6** rows `PASS`: Windows, Apps and Android tabs (20 Tab presses each), Light and Dark; **0** focus escapes and **0** null focus. Both opt-in toggles were restored to off after each run |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Debloat Keyboard cell updated with the measured Tab-order evidence; result stays PARTIAL (apply workflow, Android device, motion and perf still open) |
 | **Not checked** | — | Debloat apply/undo workflow on a real profile, Android device flow, per-feature reduced motion, pop-out Tab walks |
+
+## 2026-12-16 — V9-92 Windows debloat catalog rebuild
+
+| Step | Evidence | Result |
+|---|---|---|
+| Catalog data path | Moved `app/src/Core/Assets/debloat/catalog.json` → `data/debloat/windows/catalog.json`; `app/src/Core/PCManager.Core.csproj` embeds it under the same logical resource name; `tools/debloat_catalog_gen.py` and `docs/readiness/TRACEABILITY.md` updated | `python tools/debloat_catalog_gen.py` → `90 tweaks, 161 apps`; regenerated catalog and `docs/dev/win11debloat-feature-map.md` are byte-identical to the committed files |
+| Catalog contract | Existing D1/D2 implementation reviewed: provenance fields (`source`, `generatedBy`), typed actions/probes, build-number `os` gates, allow-list validator, protected-package checks | `DebloatCatalogTests` 8/8; `DebloatSafetyTests` + `DebloatEngineTests` cover apply → undo exact restore, mid-run rollback, journal round-trip, dry-run diff/preset gates, build guard and HKLM helper keyed by catalog id |
+| Tests | `cd app && NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false --filter "FullyQualifiedName~Debloat"` | **53 passed / 53 total**, 0 failed, 0 skipped |
+| Build and audits | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `python tools/repo-audit.py`; `python tools/ignore-check.py` | **0 warnings / 0 errors**; repo-audit **0 errors** (202 warnings, 1094 files); ignore-check **0 problems** (1071 files) |
+| **Not checked** | — | Live registry apply/revert on a real machine (owner VM matrix); no Win11Debloat script was executed; no live UI run in this card |

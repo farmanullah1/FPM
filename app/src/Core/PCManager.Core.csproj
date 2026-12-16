@@ -9,7 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Assets\debloat\catalog.json" />
+    <EmbeddedResource Include="..\..\..\data\debloat\windows\catalog.json"
+                      Link="Assets\debloat\catalog.json"
+                      LogicalName="PCManager.Core.Assets.debloat.catalog.json" />
     <EmbeddedResource Include="Assets\android\uad_lists.json" />
     <!-- The shipped rule file stays next to the app's other assets; embedding it here lets the
          rule service and its tests read exactly the bytes the app ships. -->

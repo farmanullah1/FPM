@@ -2,7 +2,7 @@
 """Ports Win11Debloat's declarative data (MIT) into FPM's typed debloat catalog.
 
 Reads only: reference/win11debloat/Config/{Features,Apps}.json and Regfiles/*.reg.
-Writes: app/src/Core/Assets/debloat/catalog.json, docs/dev/win11debloat-feature-map.md.
+Writes: data/debloat/windows/catalog.json, docs/dev/win11debloat-feature-map.md.
 
 Nothing here executes reference PowerShell. The catalog is data plus typed action records;
 the FPM engine (D2) validates ids against it and never accepts free-form registry paths.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "reference" / "win11debloat"
-OUT_CATALOG = ROOT / "app" / "src" / "Core" / "Assets" / "debloat" / "catalog.json"
+OUT_CATALOG = ROOT / "data" / "debloat" / "windows" / "catalog.json"
 OUT_MAP = ROOT / "docs" / "dev" / "win11debloat-feature-map.md"
 
 HIVES = {
