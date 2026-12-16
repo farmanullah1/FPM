@@ -3505,3 +3505,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Toolbox panels audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | `Image resize missing` **2 / 2** `PASS` in Light and Dark (`Resize and save` with empty input shows `Choose an existing image first.`); full Toolbox panel audit has **0** `FAIL`/`ERROR` rows |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25 tools Workflows, Error paths and Result updated |
 | **Not checked** | — | Image resize happy path with real image file, OCR/Color picker/Copy actions, panel keyboard/motion/perf |
+
+
+## 2026-12-16 — V9-97 Deep cleanup & Health check perf trace and reduced-motion live UIA audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Secondary perf & reduced-motion audit | Added `tools/audit-secondary-perf-uia.ps1`; `artifacts/v9-97-secondary-perf-uia.csv` | **4 / 4** rows `PASS` with `ReduceMotion=true` seeded (dev settings restored): `DeepCleanup` Light `3690 ms` / `182.5 MB` / `927` handles, Dark `3524 ms` / `181.57 MB` / `927` handles; `HealthCheck` Light `3621 ms` / `167.28 MB` / `959` handles, Dark `3322 ms` / `185.07 MB` / `957` handles; **0** unnamed focusables and `Responsive=True` everywhere |
+| Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1122 files checked, 202 warnings) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup window and Health check window `Reduced motion`, `Perf trace`, and `Result` updated |
+| **Not checked** | — | Deep cleanup confirm/delete/undo, Health check error paths, pop-out/Onboarding perf traces |
