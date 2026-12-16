@@ -3271,3 +3271,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
  world  '` → `'HELLO WORLD'`. Options reset to Keep case and breaks kept. 7 panels still 0 unnamed focusable controls |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path and Result updated; other tool actions, error paths, motion and perf stay open |
 | **Not checked** | — | Copy result button, lower case/Title case options, other 24 tools' actions, error paths, perf, reduced motion |
+
+## 2026-12-16 — V9-97 Toolbox Unit converter success and error paths
+
+| Step | Evidence | Result |
+|---|---|---|
+| Success and error audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **4 / 4** rows `PASS` in Light and Dark: `1` Metres → Kilometres shows `1 Metres = 0.001 Kilometres`; value `abc` shows `Enter a number and choose both units.` 7 panel rows still 0 unnamed focusable controls |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated. Repaired the Toolbox table row that the previous options edit split across lines |
+| **Not checked** | — | Other categories/units, Copy result, File hash/OCR/resize/color/focus timer actions, perf, reduced motion |

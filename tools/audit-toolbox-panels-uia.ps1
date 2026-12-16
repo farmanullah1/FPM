@@ -74,6 +74,25 @@ function Find-ByName($Window, [string]$Name) {
     return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
 }
 
+function Find-Control($Window, [string]$Name, $ControlType) {
+    $conds = New-Object System.Windows.Automation.AndCondition(
+        (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $Name)),
+        (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $ControlType)))
+    return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $conds)
+}
+
+function Find-TextMatch($Window, [string]$Pattern) {
+    try {
+        $cond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::Text)
+        foreach ($el in $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+            if ($el.Current.Name -match $Pattern) { return $el.Current.Name }
+        }
+    } catch { }
+    return $null
+}
+
 function Click-Tool($Window, [string]$Title) {
     $list = Find-ByName $Window 'Toolbox tools list'
     if (-not $list) { return $false }
@@ -243,6 +262,27 @@ foreach ($theme in @('Light', 'Dark')) {
                         $optNote = "controls: input=$([bool]$input);rb=$([bool]$rb);case=$([bool]$case)"
                     }
                     Add-Row 'Text cleaner options' $theme $(if ($optOk) { 'PASS' } else { 'FAIL' }) $m $optNote
+                }
+                if ($tool.Title -eq 'Unit converter') {
+                    $valueBox = Find-Control $panel 'Value' ([System.Windows.Automation.ControlType]::Edit)
+                    $convert = Find-Control $panel 'Convert' ([System.Windows.Automation.ControlType]::Button)
+                    $vpat = $null; $cpat = $null
+                    if ($valueBox -and $convert -and
+                        $valueBox.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vpat) -and
+                        $convert.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$cpat)) {
+                        $vpat.SetValue('1')
+                        $cpat.Invoke()
+                        Start-Sleep -Milliseconds 250
+                        $okText = Find-TextMatch $panel '^1 Metres = 0\.001 Kilometres$'
+                        Add-Row 'Unit converter action' $theme $(if ($okText) { 'PASS' } else { 'FAIL' }) $m "1 Metres -> Kilometres; status='$okText' (expected '1 Metres = 0.001 Kilometres')"
+                        $vpat.SetValue('abc')
+                        $cpat.Invoke()
+                        Start-Sleep -Milliseconds 250
+                        $errText = Find-TextMatch $panel '^Enter a number and choose both units\.$'
+                        Add-Row 'Unit converter error' $theme $(if ($errText) { 'PASS' } else { 'FAIL' }) $m "value='abc'; status='$errText' (expected 'Enter a number and choose both units.')"
+                    } else {
+                        Add-Row 'Unit converter action' $theme 'FAIL' $m "controls: value=$([bool]$valueBox);convert=$([bool]$convert)"
+                    }
                 }
             } catch {
                 Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) $_.Exception.Message
