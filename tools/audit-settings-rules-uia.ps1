@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
     V9-97 UIA probe: Settings → Rules with a seeded override. Checks the "1 changed" summary,

@@ -3444,3 +3444,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Agents audit | Added `tools/audit-agents-actions-uia.ps1`; `artifacts/v9-97-agents-actions-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: `Agent management: Refresh` completes and re-enables cleanly (`completed; responsive=True`). Read-only |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Agents Workflows, Happy path, Long-running without freeze and Result updated |
 | **Not checked** | — | Sandbox create/enable, cache budget change, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Troubleshoot UIA fix, Refresh, category filter and Cancel live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| UIA list exposure fix | `app/src/PCManager/Views/TroubleshootView.xaml` | Switched `ItemsControl` to `ListBox` (`Focusable="False"` on `ListBoxItem`, `AutomationProperties.Name="{Binding Title}"`) so `ControlType.List:'Troubleshoot fixes list'` exposes fix items to UIA |
+| Troubleshoot audit | Added `tools/audit-troubleshoot-actions-uia.ps1`; `artifacts/v9-97-troubleshoot-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Troubleshoot: Refresh` lists Internet fixes (`Diagnose network`, `Flush DNS`), `FPM troubleshoot fixes` shows `Check FPM readiness`, `Internet troubleshoot fixes` restores `Diagnose network`, and selecting `Diagnose network` → `Cancel` closes the confirm bar cleanly (`responsive=True`). Read-only (no fix executed) |
+| Repo audit BOM fix | `tools/audit-settings-rules-uia.ps1` | Added UTF-8 BOM so `py -3 tools/repo-audit.py` reports **0** errors (202 warnings) |
+| Gates | `dotnet build` (0/0), `dotnet test` (1123/1123), `lint-xaml -Strict` (0), `contrast-check` (PASS), `IconGen --check` (113/213 up to date), `lint-i18n` (82 files / 1177 keys / 0 literals), `ignore-check.py` (0 problems), `tools/tests` (4/4) | All green |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Troubleshoot Workflows, Happy path, Cancel and Result updated |
+| **Not checked** | — | Troubleshoot fix execution, error/empty paths, reduced motion |

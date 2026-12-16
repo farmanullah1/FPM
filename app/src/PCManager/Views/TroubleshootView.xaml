@@ -53,12 +53,23 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
                       Padding="{StaticResource Thickness.3}"
                       AutomationProperties.Name="{loc:Name A11y_Troubleshoot_Content}">
-            <ItemsControl ItemsSource="{Binding VisibleFixes}"
-                          AutomationProperties.Name="{loc:Name A11y_Troubleshoot_Fixes}">
-                <ItemsControl.ItemTemplate>
+            <ListBox ItemsSource="{Binding VisibleFixes}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     HorizontalContentAlignment="Stretch"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     AutomationProperties.Name="{loc:Name A11y_Troubleshoot_Fixes}">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Focusable" Value="False" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type core:TroubleshootFix}">
                         <Button Style="{StaticResource ActionCard}"
-                                Command="{Binding DataContext.SelectFixCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                Command="{Binding DataContext.SelectFixCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                 CommandParameter="{Binding}"
                                 AutomationProperties.Name="{Binding Title}"
                                 Margin="{StaticResource Thickness.1}">
@@ -71,8 +82,8 @@
                             </StackPanel>
                         </Button>
                     </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </ScrollViewer>
 
         <Border Grid.Row="2" Background="{DynamicResource App.Background}"
