@@ -3311,3 +3311,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Reset audit | Extended `tools/audit-settings-reset-uia.ps1`; `artifacts/v9-97-settings-reset-uia.csv` | **16 / 16** rows `PASS` in Light and Dark. One seeded profile per theme (Theme Dark, Reduce motion, Fahrenheit, splash off, tray off, smart boost off, threshold 90, quiet mode on, notification types off, toolbar extra options off, cleanup non-default, explainers seen, privacy tracking off) is reset section by section. Each `Reset … settings` shows `<Section> reset to its defaults.` and saved JSON matches the defaults (General, Privacy, Performance, Features, Cleanup, Notifications, Desktop toolbar, Appearance). 0 FAIL/ERROR. Dev settings backed up and restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; Reset rules, transfer, error paths and reduced motion stay open |
 | **Not checked** | — | Rules Reset, Settings export/import and portable transfer, confirmation dialogs, live effect of every reset control while its section is collapsed/expanded, reduced motion, error paths, confirmation undo |
+
+## 2026-12-16 — V9-97 Settings Rules seeded override, reset and Test now
+
+| Step | Evidence | Result |
+|---|---|---|
+| Rules audit | Added `tools/audit-settings-rules-uia.ps1`; `artifacts/v9-97-settings-rules-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: seeded `memory.high-sustained` override (disabled) shows `5 rules, 1 changed.`; Reset to shipped values shows `Overrides removed; the shipped rules are back.` and `5 rules, all at their shipped values.` and deletes `rules/overrides.json`; Test now shows `Every fact was measured.` Dev overrides backed up and restored (removed when none existed) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; transfer, error paths and reduced motion stay open |
+| **Not checked** | — | Per-rule threshold editing/save errors, malformed override warnings, rule outcome reasons, settings export/import, reduced motion, perf |
