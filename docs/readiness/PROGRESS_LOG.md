@@ -3117,3 +3117,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Perf trace columns | `artifacts/v9-97-perf-trace.csv` navigation timings copied into each page row | Per-page nav elapsed recorded (e.g. Home 1221 ms, Process 460 ms, Feedback 2258 ms), `Responsive=True` on all 16 pages |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Keyboard and Perf trace cells filled for the 16 nav pages; remaining gaps per row are live workflow/error/reduced-motion evidence → **V9-97** |
 | **Not checked** | — | Live action/error workflows, reduced motion per feature, Debloat page keyboard (opt-in page), secondary windows |
+
+## 2026-12-16 — V9-97 keyboard Tab order in secondary windows
+
+| Step | Evidence | Result |
+|---|---|---|
+| Secondary keyboard audit | `tools/audit-keyboard-secondary-uia.ps1` → `artifacts/v9-97-keyboard-secondary-uia.csv` | **10 / 10** rows `PASS`: Health check (running and result) and Deep cleanup windows (20 Tab presses each) plus Command Palette and Help sheet (8 Tab presses each), in Light and Dark; **0** focus escapes and **0** null focus |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup, Health check, Command Palette and Onboarding/HelpSheet keyboard cells updated with the measured Tab-order evidence |
+| **Not checked** | — | Live Health check Cancel/Optimize and Deep cleanup scan/clean actions, reduced motion per feature, pop-out window Tab walks, Debloat opt-in page keyboard |
