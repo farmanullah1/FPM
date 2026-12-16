@@ -202,6 +202,47 @@ foreach ($theme in @('Light', 'Dark')) {
                         $note = "input=$([bool]$input);output=$([bool]$output);clean=$([bool]$clean)"
                     }
                     Add-Row 'Text cleaner action' $theme $(if ($actionOk) { 'PASS' } else { 'FAIL' }) $m $note
+
+                    # Options: Remove line breaks + UPPER CASE, then reset to Keep case and breaks kept.
+                    $optNote = ''
+                    $optOk = $false
+                    $rb = Find-ByName $panel 'Remove line breaks'
+                    $case = Find-ByName $panel 'Text case'
+                    if ($input -and $output -and $clean -and $rb -and $case) {
+                        $itp = $null; $ovp2 = $null; $cip2 = $null; $tgp = $null
+                        if ($input.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$itp) -and
+                            $output.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$ovp2) -and
+                            $clean.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$cip2) -and
+                            $rb.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$tgp)) {
+                            if ($tgp.Current.ToggleState -ne [System.Windows.Automation.ToggleState]::On) { $tgp.Toggle() }
+                            # ComboBox popup items are outside the panel UIA tree; select with the closed list.
+                            [void][ToolboxPanelWin32]::SetForegroundWindow([IntPtr]$panel.Current.NativeWindowHandle)
+                            $case.SetFocus()
+                            Start-Sleep -Milliseconds 150
+                            [System.Windows.Forms.SendKeys]::SendWait('{HOME}')
+                            Start-Sleep -Milliseconds 100
+                            [System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}')
+                            Start-Sleep -Milliseconds 200
+                            $itp.SetValue("  hello `n world  ")
+                            $cip2.Invoke()
+                            Start-Sleep -Milliseconds 250
+                            $optResult = $ovp2.Current.Value
+                            $optDisplay = ($optResult -replace "`r", '<CR>' -replace "`n", '<LF>')
+                            $optOk = ($optResult -eq 'HELLO WORLD')
+                            $optNote = "removeBreaks=on;case selected by 2 Down from Home;output='$optDisplay' (expected 'HELLO WORLD')"
+                            # Reset the draft options so the panel is left as opened.
+                            $case.SetFocus()
+                            Start-Sleep -Milliseconds 100
+                            [System.Windows.Forms.SendKeys]::SendWait('{HOME}')
+                            Start-Sleep -Milliseconds 150
+                            if ($tgp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::On) { $tgp.Toggle() }
+                        } else {
+                            $optNote = 'missing pattern for options'
+                        }
+                    } else {
+                        $optNote = "controls: input=$([bool]$input);rb=$([bool]$rb);case=$([bool]$case)"
+                    }
+                    Add-Row 'Text cleaner options' $theme $(if ($optOk) { 'PASS' } else { 'FAIL' }) $m $optNote
                 }
             } catch {
                 Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) $_.Exception.Message

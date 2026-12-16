@@ -3262,3 +3262,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Live action audit | `tools/audit-toolbox-panels-uia.ps1` → `artifacts/v9-97-toolbox-panels-uia.csv` | **2 / 2** action rows `PASS` in Light and Dark: input `'  hello   world  '` → Clean → read-only output `'hello world'`. The 7 panel rows still pass with 0 unnamed focusable controls |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25-tool Workflows, Happy path and Result updated; other tool actions, error paths, motion and perf stay open |
 | **Not checked** | — | Copy result button, TextCase dropdown options, other 24 tools' actions, error paths, perf, reduced motion |
+
+## 2026-12-16 — V9-97 Toolbox Text cleaner options
+
+| Step | Evidence | Result |
+|---|---|---|
+| Options audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **2 / 2** option rows `PASS` in Light and Dark: with Remove line breaks on and UPPER CASE selected, `'  hello 
+ world  '` → `'HELLO WORLD'`. Options reset to Keep case and breaks kept. 7 panels still 0 unnamed focusable controls |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path and Result updated; other tool actions, error paths, motion and perf stay open |
+| **Not checked** | — | Copy result button, lower case/Title case options, other 24 tools' actions, error paths, perf, reduced motion |
