@@ -22,8 +22,8 @@
                 Click="ExitAll_Click" />
         <Button Content="{Binding Path=[Ui_3cc7044952], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
                 Click="KeepToolbar_Click" />
-        <Button Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
-                Click="Cancel_Click" />
+        <Button x:Name="CancelButton" Content="{Binding Path=[Ui_77dfd2135f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}" Padding="{StaticResource Thickness.3}"
+                IsCancel="True" Click="Cancel_Click" />
 
         <CheckBox x:Name="RememberChoice" Content="{Binding Path=[Ui_296e591b7a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Margin="{StaticResource Thickness.2}"
                   AutomationProperties.Name="{loc:Name Ui_296e591b7a}" />

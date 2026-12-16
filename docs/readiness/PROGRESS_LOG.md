@@ -3245,3 +3245,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Extended live audit | `tools/audit-onboarding-tour-uia.ps1` → `artifacts/v9-97-onboarding-tour-uia.csv` | **12 / 12** rows `PASS` in Light and Dark: Start, Right/Left keys, Focus (5 Tabs stayed in tour), Next/Back, Finish, and Skip guided tour button (tour closed, main alive). Dev settings restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding Workflows, Happy path, Keyboard and Result updated; result stays PARTIAL (error paths and perf open) |
 | **Not checked** | — | Screen-reader announcements of tour step changes, RTL tour keys, error paths, motion, draft toggle persistence after restart |
+
+## 2026-12-16 — V9-97 ExitDialog focus on Cancel and Esc cancel
+
+| Step | Evidence | Result |
+|---|---|---|
+| Bug fixed | Earlier dialog audit recorded `FocusInsideApp=no` for ExitDialog Dark. `ExitDialog.xaml` now names `CancelButton` and sets `IsCancel="True"`; `ExitDialog.xaml.cs` activates the window and focuses Cancel on `Loaded` | Focus is on `Cancel` in Light and Dark; Esc cancels the exit and closes only the dialog |
+| Build and audit | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → 0 warnings / 0 errors; `tools/audit-dialogs-uia.ps1` → `artifacts/v9-97-dialogs-uia.csv` | Full dialog/pop-out audit rerun with no `FAIL`/`ERROR`; `ExitDialog` rows Light and Dark both `focusInside=yes`, Cancel closes, Esc closes, main alive |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | ExitDialog Workflows, Keyboard and Result notes updated; result stays PARTIAL (error paths/perf) |
+| **Not checked** | — | Real tray Exit choice flow (Exit everything / keep toolbar), Remember choice persistence, Escape when the dialog is shown from the tray |

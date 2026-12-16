@@ -15,6 +15,11 @@ public partial class ExitDialog : FpmWindow
     {
         InitializeComponent();
         AppIdentity.ApplyWindowIcon(this);
+        Loaded += (_, _) =>
+        {
+            Activate();
+            CancelButton.Focus();
+        };
     }
 
     public ExitAction? Choice { get; private set; }
