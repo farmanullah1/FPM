@@ -3363,3 +3363,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Process audit | Added `tools/audit-process-actions-uia.ps1`; `artifacts/v9-97-process-actions-uia.csv` | **8 / 8** rows `PASS` in Light and Dark: `Process: Refresh` populates `All running apps` (`count=8`), `Search running apps` with `zzzz-no-such-process` filters to `0`, clearing restores `8`, and switching `Background` → `Memory` → `Apps` stays responsive |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Process Workflows, Happy path, Empty / Unavailable and Result updated |
 | **Not checked** | — | End-process action/error paths, Sort dropdown, Background/Memory sub-actions, reduced motion |
+
+
+## 2026-12-16 — V9-97 Startup Refresh and Filter live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Startup audit | Added `tools/audit-startup-actions-uia.ps1`; `artifacts/v9-97-startup-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Startup: Refresh` populates `Startup apps list` (`count=215`), `Filter startup apps` selects `Disabled` (`49`) and restores `All` (`215`). Read-only (no startup items toggled or baseline mutated) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Startup Workflows, Happy path and Result updated |
+| **Not checked** | — | Startup item toggle/undo, Set startup New baseline, Open Windows startup settings, error/empty paths, reduced motion |
