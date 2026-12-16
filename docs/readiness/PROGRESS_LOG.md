@@ -3254,3 +3254,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Build and audit | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → 0 warnings / 0 errors; `tools/audit-dialogs-uia.ps1` → `artifacts/v9-97-dialogs-uia.csv` | Full dialog/pop-out audit rerun with no `FAIL`/`ERROR`; `ExitDialog` rows Light and Dark both `focusInside=yes`, Cancel closes, Esc closes, main alive |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | ExitDialog Workflows, Keyboard and Result notes updated; result stays PARTIAL (error paths/perf) |
 | **Not checked** | — | Real tray Exit choice flow (Exit everything / keep toolbar), Remember choice persistence, Escape when the dialog is shown from the tray |
+
+## 2026-12-16 — V9-97 Toolbox Text cleaner live action
+
+| Step | Evidence | Result |
+|---|---|---|
+| Live action audit | `tools/audit-toolbox-panels-uia.ps1` → `artifacts/v9-97-toolbox-panels-uia.csv` | **2 / 2** action rows `PASS` in Light and Dark: input `'  hello   world  '` → Clean → read-only output `'hello world'`. The 7 panel rows still pass with 0 unnamed focusable controls |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25-tool Workflows, Happy path and Result updated; other tool actions, error paths, motion and perf stay open |
+| **Not checked** | — | Copy result button, TextCase dropdown options, other 24 tools' actions, error paths, perf, reduced motion |

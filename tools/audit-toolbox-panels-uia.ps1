@@ -178,6 +178,31 @@ foreach ($theme in @('Light', 'Dark')) {
                 $m = Measure-Panel $panel
                 $ok = ($m.Unnamed -eq 0)
                 Add-Row $tool.Title $theme $(if ($ok) { 'PASS' } else { 'FAIL' }) $m $m.Details
+                if ($tool.Title -eq 'Text cleaner') {
+                    $note = ''
+                    $actionOk = $false
+                    $input = Find-ByName $panel 'Text to clean'
+                    $output = Find-ByName $panel 'Cleaned text'
+                    $clean = Find-ByName $panel 'Clean'
+                    if ($input -and $output -and $clean) {
+                        $ivp = $null; $ovp = $null; $cip = $null
+                        if ($input.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$ivp) -and
+                            $output.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$ovp) -and
+                            $clean.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$cip)) {
+                            $ivp.SetValue('  hello   world  ')
+                            $cip.Invoke()
+                            Start-Sleep -Milliseconds 250
+                            $result = $ovp.Current.Value
+                            $actionOk = ($result -eq 'hello world')
+                            $note = "input='  hello   world  ' -> output='$result' (expected 'hello world')"
+                        } else {
+                            $note = 'missing Value or Invoke pattern'
+                        }
+                    } else {
+                        $note = "input=$([bool]$input);output=$([bool]$output);clean=$([bool]$clean)"
+                    }
+                    Add-Row 'Text cleaner action' $theme $(if ($actionOk) { 'PASS' } else { 'FAIL' }) $m $note
+                }
             } catch {
                 Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) $_.Exception.Message
             } finally {
