@@ -3417,3 +3417,30 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | App updates audit | Added `tools/audit-app-updates-actions-uia.ps1`; `artifacts/v9-97-app-updates-actions-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: `App updates: Check` completes and re-enables cleanly (`completed; responsive=True`). Read-only (no packages ticked or upgraded) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | App updates Workflows, Happy path, Long-running without freeze and Result updated |
 | **Not checked** | — | Unavailable state, update-selected flow, error/cancel paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Files Scan and tab switching live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Files audit | Added `tools/audit-files-actions-uia.ps1`; `artifacts/v9-97-files-actions-uia.csv` | **4 / 4** rows `PASS` in Light and Dark: `Files: Scan` completes cleanly on Downloads tab, `Large files tab` → `Duplicates tab` → `Downloads tab` switches cleanly with `Downloads filter` present. Read-only (no files moved or deleted) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Files Workflows, Happy path, Long-running without freeze and Result updated |
+| **Not checked** | — | Large files/Duplicates scans, Recycle Bin move/error/cancel paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Storage Rescan live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Storage audit | Added `tools/audit-storage-actions-uia.ps1`; `artifacts/v9-97-storage-actions-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: `Rescan` completes and re-enables cleanly with `System drive` selector present (`completed; driveCombo=True; responsive=True`). Read-only (no cleanup or deletion executed) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Storage Workflows, Happy path, Long-running without freeze and Result updated |
+| **Not checked** | — | One-Click Cleanup, DISM, disk analysis, error/cancel paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Agents Refresh live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Agents audit | Added `tools/audit-agents-actions-uia.ps1`; `artifacts/v9-97-agents-actions-uia.csv` | **2 / 2** rows `PASS` in Light and Dark: `Agent management: Refresh` completes and re-enables cleanly (`completed; responsive=True`). Read-only |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Agents Workflows, Happy path, Long-running without freeze and Result updated |
+| **Not checked** | — | Sandbox create/enable, cache budget change, error/empty paths, reduced motion |
