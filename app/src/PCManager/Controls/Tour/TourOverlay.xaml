@@ -22,6 +22,7 @@
             <Border x:Name="TourCard"
                     Width="320"
                     Focusable="True"
+                    KeyboardNavigation.TabNavigation="Cycle"
                     Background="{DynamicResource App.Card}"
                     BorderBrush="{DynamicResource App.AccentBorder}"
                     BorderThickness="1"

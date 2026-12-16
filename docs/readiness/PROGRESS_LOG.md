@@ -3236,3 +3236,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Onboarding tour audit | `tools/audit-onboarding-tour-uia.ps1` → `artifacts/v9-97-onboarding-tour-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Show me around` opens the main window at `Step 1 of 9` (`Boost frees memory`); Next → Step 2 then Back → Step 1; 8 Next clicks close the tour with the main window alive. Step 6 is skipped because the Features anchor is hidden while Debloat is off. Dev settings backed up and restored, no setting left changed |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding Workflows, Happy path and Result updated; result stays PARTIAL (error paths and perf open) |
 | **Not checked** | — | Skip guided tour button, tour keyboard focus/announcements, error paths, motion, settings changed by draft toggles after restart |
+
+## 2026-12-16 — V9-97 guided tour keyboard focus fix, keys and Skip button
+
+| Step | Evidence | Result |
+|---|---|---|
+| Bug found and fixed | First live run: Tab left the tour card and focused the main window (`Skip guided tour -> Next tour step -> FPM DEV`). Added `KeyboardNavigation.TabNavigation="Cycle"` on `TourCard` in `TourOverlay.xaml` | Tab now cycles only between `Skip guided tour` and `Next tour step`; Build **0 warnings / 0 errors**; `tools/lint-xaml.ps1 -Strict` OK 0 literals; 7/7 tour tests pass |
+| Extended live audit | `tools/audit-onboarding-tour-uia.ps1` → `artifacts/v9-97-onboarding-tour-uia.csv` | **12 / 12** rows `PASS` in Light and Dark: Start, Right/Left keys, Focus (5 Tabs stayed in tour), Next/Back, Finish, and Skip guided tour button (tour closed, main alive). Dev settings restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding Workflows, Happy path, Keyboard and Result updated; result stays PARTIAL (error paths and perf open) |
+| **Not checked** | — | Screen-reader announcements of tour step changes, RTL tour keys, error paths, motion, draft toggle persistence after restart |

@@ -2,8 +2,9 @@
 <#
 .SYNOPSIS
     V9-97 UIA probe: Onboarding "Show me around" applies draft choices, opens the main
-    window and starts the coach-mark tour. Walks Next/Back, then finishes all steps.
-    Backs up the dev settings file and restores it at the end.
+    window and starts the coach-mark tour. Checks arrow keys, Tab focus containment,
+    Next/Back/Finish and the Skip guided tour button. Backs up the dev settings file
+    and restores it at the end.
 #>
 param(
     [string]$ExePath = 'app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe',
@@ -161,6 +162,38 @@ try {
                     Add-Row 'Start' $theme 'FAIL' "progress=$progress;title=$title"
                 }
 
+                # Right/Left keys move between steps.
+                [void][TourAuditWin32]::SetForegroundWindow($hwnd)
+                Start-Sleep -Milliseconds 250
+                [System.Windows.Forms.SendKeys]::SendWait('{RIGHT}')
+                $step2k = Wait-Text $main '^Step 2 of 9$' 3500
+                [System.Windows.Forms.SendKeys]::SendWait('{LEFT}')
+                $step1k = Wait-Text $main '^Step 1 of 9$' 3500
+                if ($step2k -and $step1k) {
+                    Add-Row 'Keyboard' $theme 'PASS' "Right -> $step2k; Left -> $step1k"
+                } else {
+                    Add-Row 'Keyboard' $theme 'FAIL' "right=$step2k;left=$step1k"
+                }
+
+                # Tab focus stays inside the tour card and its buttons.
+                $allowed = @('Boost frees memory', 'Previous tour step', 'Skip guided tour', 'Next tour step', 'Back', 'Next')
+                $seenFocus = New-Object System.Collections.Generic.List[string]
+                $focusOk = $true
+                for ($i = 0; $i -lt 5; $i++) {
+                    [System.Windows.Forms.SendKeys]::SendWait('{TAB}')
+                    Start-Sleep -Milliseconds 200
+                    $f = [System.Windows.Automation.AutomationElement]::FocusedElement
+                    $fname = if ($f) { $f.Current.Name } else { '' }
+                    $fpid = if ($f) { $f.Current.ProcessId } else { -1 }
+                    $seenFocus.Add($fname)
+                    if ($fpid -ne $proc.Id -or $allowed -notcontains $fname) { $focusOk = $false }
+                }
+                if ($focusOk) {
+                    Add-Row 'Focus' $theme 'PASS' "5 Tabs stayed in tour: $($seenFocus -join ' | ')"
+                } else {
+                    Add-Row 'Focus' $theme 'FAIL' "focus: $($seenFocus -join ' | ')"
+                }
+
                 # Next once, then Back once.
                 $nextOk = Invoke-ByName $main 'Next tour step'
                 $step2 = if ($nextOk) { Wait-Text $main '^Step 2 of 9$' 4000 } else { $null }
@@ -190,6 +223,44 @@ try {
                     Add-Row 'Finish' $theme 'PASS' "$clicks Next clicks; steps seen: $($seen -join ', '); tour closed; main alive"
                 } else {
                     Add-Row 'Finish' $theme 'FAIL' "clicks=$clicks;closed=$closed;alive=$(-not $proc.HasExited)"
+                }
+            }
+
+            # Second pass for the same theme: Skip guided tour button stops the tour.
+            if ($proc) { Stop-Instance $proc.Id }
+            $proc = $null
+            [void][TourAuditWin32]::SetCursorPos(400, 10)
+            if (Test-Path $backupPath) {
+                $raw = Get-Content $backupPath -Raw
+                $patched = [regex]::Replace($raw, '"OnboardingCompleted"\s*:\s*(true|false)', '"OnboardingCompleted": false')
+                if ($patched -notmatch '"OnboardingCompleted"\s*:\s*false') { throw 'could not patch OnboardingCompleted (skip)' }
+                Set-Content $settingsPath -Value $patched -Encoding UTF8 -NoNewline
+            } elseif (Test-Path $settingsPath) {
+                Remove-Item $settingsPath -Force
+            }
+            $proc = Start-Process -FilePath $exe -ArgumentList '--dev','--no-splash','--theme',$theme.ToLowerInvariant() -PassThru
+            $welcome = Find-Window -ProcessId $proc.Id -Title 'FPM - Welcome' -TimeoutSeconds 35
+            if (-not $welcome) { throw "Onboarding window did not appear for Skip ($theme)" }
+            Start-Sleep -Milliseconds 400
+            [void][TourAuditWin32]::SetForegroundWindow([IntPtr]$welcome.Current.NativeWindowHandle)
+            Start-Sleep -Milliseconds 200
+            if (-not (Invoke-ByName $welcome 'Show me around')) { throw "Show me around button not found for Skip ($theme)" }
+            $main = Find-Window -ProcessId $proc.Id -Title 'FPM DEV' -TimeoutSeconds 20
+            if (-not $main -or -not (Wait-Text $main '^Step 1 of 9$' 6000)) {
+                Add-Row 'SkipButton' $theme 'FAIL' 'tour did not open'
+            } else {
+                $hwnd = [IntPtr]$main.Current.NativeWindowHandle
+                [void][TourAuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, 1280, 900, 0x0040)
+                [void][TourAuditWin32]::SetForegroundWindow($hwnd)
+                Start-Sleep -Milliseconds 200
+                $skipClicked = Invoke-ByName $main 'Skip guided tour'
+                Start-Sleep -Milliseconds 500
+                $overlay = Find-ByName $main 'Guided tour'
+                $closed = (-not $overlay) -or $overlay.Current.IsOffscreen
+                if ($skipClicked -and $closed -and -not $proc.HasExited) {
+                    Add-Row 'SkipButton' $theme 'PASS' 'Skip guided tour closed the tour; main window alive'
+                } else {
+                    Add-Row 'SkipButton' $theme 'FAIL' "clicked=$skipClicked;closed=$closed;alive=$(-not $proc.HasExited)"
                 }
             }
             Start-Sleep -Milliseconds 300
