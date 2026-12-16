@@ -3381,3 +3381,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Deep uninstall audit | Added `tools/audit-deep-uninstall-actions-uia.ps1`; `artifacts/v9-97-deep-uninstall-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Deep uninstall: Refresh` populates `Installed apps list` (`count=73`), `Search installed apps` with `zzzz-no-such-app` filters to `0`, clearing restores `73`. Read-only (nothing uninstalled) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep uninstall Workflows, Happy path, Empty / Unavailable and Result updated |
 | **Not checked** | — | Uninstall/leftover scan/cancel/error paths, Store apps list actions, reduced motion |
+
+
+## 2026-12-16 — V9-97 Restore Refresh and tab switching live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Restore audit | Added `tools/audit-restore-actions-uia.ps1`; `artifacts/v9-97-restore-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Restore: Refresh` populates `Default settings list` (`defaultsCount=8`), `Undo and recovery tab` shows `Restore timeline filter` and `Activity timeline list` (`timelineCount=26`), `Default settings tab` returns cleanly and remains responsive. Read-only (no settings restored or restore points created) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Restore Workflows, Happy path and Result updated |
+| **Not checked** | — | Restore/Keep setting actions, Create System Restore point, Undo action, timeline filters, error/empty paths, reduced motion |
