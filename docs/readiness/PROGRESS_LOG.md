@@ -3372,3 +3372,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Startup audit | Added `tools/audit-startup-actions-uia.ps1`; `artifacts/v9-97-startup-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Startup: Refresh` populates `Startup apps list` (`count=215`), `Filter startup apps` selects `Disabled` (`49`) and restores `All` (`215`). Read-only (no startup items toggled or baseline mutated) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Startup Workflows, Happy path and Result updated |
 | **Not checked** | — | Startup item toggle/undo, Set startup New baseline, Open Windows startup settings, error/empty paths, reduced motion |
+
+
+## 2026-12-16 — V9-97 Deep uninstall Refresh and Search empty state
+
+| Step | Evidence | Result |
+|---|---|---|
+| Deep uninstall audit | Added `tools/audit-deep-uninstall-actions-uia.ps1`; `artifacts/v9-97-deep-uninstall-actions-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Deep uninstall: Refresh` populates `Installed apps list` (`count=73`), `Search installed apps` with `zzzz-no-such-app` filters to `0`, clearing restores `73`. Read-only (nothing uninstalled) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep uninstall Workflows, Happy path, Empty / Unavailable and Result updated |
+| **Not checked** | — | Uninstall/leftover scan/cancel/error paths, Store apps list actions, reduced motion |
