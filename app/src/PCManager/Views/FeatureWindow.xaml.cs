@@ -11,6 +11,7 @@ using PCManager.Motion;
 using PCManager.Services;
 using PCManager.Services.Abstractions;
 using PCManager.ViewModels;
+using MotionKit = PCManager.Motion.Motion;
 
 namespace PCManager.Views;
 
@@ -162,7 +163,8 @@ public partial class FeatureWindow : FpmWindow
         Loaded -= OnLoaded;
         UpdateCleanupFrameTrace();
 
-        if (_reduceMotion)
+        // The window follows both the app setting and the Windows animation preference.
+        if (_reduceMotion || !MotionKit.Policy.AllowsFades)
         {
             ContentRoot.Opacity = 1;
             EntranceScale.ScaleX = 1;
@@ -174,12 +176,21 @@ public partial class FeatureWindow : FpmWindow
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
         };
+
+        ContentRoot.BeginAnimation(OpacityProperty, fade);
+
+        if (!MotionKit.Policy.AllowsTransforms)
+        {
+            EntranceScale.ScaleX = 1;
+            EntranceScale.ScaleY = 1;
+            return;
+        }
+
         var grow = new DoubleAnimation(0.96, 1, new Duration(TimeSpan.FromMilliseconds(140)))
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
         };
 
-        ContentRoot.BeginAnimation(OpacityProperty, fade);
         EntranceScale.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
         EntranceScale.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
     }

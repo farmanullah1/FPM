@@ -7,10 +7,12 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PCManager.Core.Models;
+using PCManager.Motion;
 using PCManager.Services;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Desktop;
 using PCManager.ViewModels;
+using MotionKit = PCManager.Motion.Motion;
 
 namespace PCManager.Views;
 
@@ -326,6 +328,20 @@ public partial class FloatingToolbarWindow : Window
     {
         // SizeToContent would override explicit Width/Height, so docking owns the size from here on.
         SizeToContent = SizeToContent.Manual;
+
+        // Reduced motion (or animations off) moves the strip and drawer at once, with no tween.
+        if (!MotionKit.Policy.AllowsTransforms)
+        {
+            BeginAnimation(LeftProperty, null);
+            BeginAnimation(TopProperty, null);
+            BeginAnimation(WidthProperty, null);
+            BeginAnimation(HeightProperty, null);
+            Left = target.Left;
+            Top = target.Top;
+            Width = target.Width;
+            Height = target.Height;
+            return;
+        }
 
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
         var animation = new DoubleAnimation { Duration = duration, EasingFunction = ease, FillBehavior = FillBehavior.Stop };

@@ -3176,3 +3176,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Cleanup actions audit | `tools/audit-cleanup-actions-uia.ps1` → `artifacts/v9-97-cleanup-actions-uia.csv` | **6 / 6** rows `PASS`: initial auto scan, manual rescan, and Cancel scan, Light and Dark; 13 cleanup rows measured; cancel said nothing was measured or removed |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup Workflows, Happy path, Cancel and Result cells updated; result stays PARTIAL (review/clean/undo, motion, perf open) |
 | **Not checked** | — | Review command, Confirm deletion, Undo run, empty scan state, error path, reduced motion, perf trace. No row was ticked, reviewed or deleted |
+
+## 2026-12-16 — V9-97 reduced motion guards in toolbar and feature windows
+
+| Step | Evidence | Result |
+|---|---|---|
+| Code fix | `FloatingToolbarWindow.AnimateTo` now checks `MotionKit.Policy.AllowsTransforms` and sets the snap/expand bounds without a tween when transforms are off; `FeatureWindow.OnLoaded` now checks `_reduceMotion` or Windows `AllowsFades`, and skips the scale tween when `AllowsTransforms` is false | Reduced motion no longer moves the toolbar drawer or scales the feature window |
+| Build and tests | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `dotnet test ... --filter "FullyQualifiedName~MotionPolicy|FullyQualifiedName~FloatingToolbar|FullyQualifiedName~FeatureWindow|FullyQualifiedName~HealthCheck"` | **0 warnings / 0 errors**; **43 passed / 43**, 0 failed |
+| Live check | Temporary script backed up the dev settings, set `ReduceMotion=true`, launched `--toolbar-only`, moved the pointer over the strip, then restored the settings | Toolbar expanded live from 40×210 to 83×223 with reduced motion on; settings restored to `ReduceMotion=false` |
+| **Not checked** | — | No visual capture of the frame-by-frame transition; only the toolbar path was exercised live; page, pop-out and Health check reduced-motion paths are covered by `MotionPolicy`/`MotionKit` checks, not a live frame capture |
