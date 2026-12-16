@@ -3220,3 +3220,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Tests | Added `Windows_animation_preference_disables_the_scanning_pulse`; `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `dotnet test ... --filter "FullyQualifiedName~HealthCheck"` | Build **0 warnings / 0 errors**; **26 passed / 26**, 0 failed |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Health check Reduced motion cell updated; result stays PARTIAL (error paths and perf open) |
 | **Not checked** | — | No live frame capture of the pulse with Windows animations off; only the ViewModel pulse flag is tested; callback wired in App but not visually checked |
+
+## 2026-12-16 — V9-97 Command Palette live search, no-results and close
+
+| Step | Evidence | Result |
+|---|---|---|
+| Palette search audit | `tools/audit-palette-search-uia.ps1` → `artifacts/v9-97-palette-search-uia.csv` | **6 / 6** rows `PASS`: query `health` → 2 results incl. `Open health check window`; query `zzzz-no-such-command` → 0 results and `No command matches this search` visible; Esc hides the palette while the main window stays alive; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette Workflows, Happy path, Empty state and Result updated; result stays PARTIAL (error paths and perf open) |
+| **Not checked** | — | Executing a command from the filtered list, error paths, typing speed/perf, pop-out actions |
