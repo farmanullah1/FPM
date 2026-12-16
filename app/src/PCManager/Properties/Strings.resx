@@ -1140,6 +1140,8 @@
   <data name="A11y_Toolbox_Content" xml:space="preserve"><value>Toolbox page content</value></data>
   <data name="A11y_Toolbox_Categories" xml:space="preserve"><value>Toolbox categories</value></data>
   <data name="A11y_Toolbox_Tools" xml:space="preserve"><value>Toolbox tools list</value></data>
+  <data name="A11y_Toolbox_TextCase" xml:space="preserve"><value>Text case</value></data>
+  <data name="A11y_Toolbox_Tabs" xml:space="preserve"><value>Tool panels</value></data>
   <data name="A11y_Toolbox_Unavailable" xml:space="preserve"><value>Unavailable metrics list</value></data>
   <data name="A11y_Storage_Content" xml:space="preserve"><value>Storage page content</value></data>
   <data name="A11y_Storage_Drives" xml:space="preserve"><value>Physical drives list</value></data>

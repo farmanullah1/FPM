@@ -1,0 +1,200 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+<#
+.SYNOPSIS
+    V9-97 UIA probe: open each local Toolbox panel from the Toolbox page, measure its
+    focusable and unnamed elements, then close it without running any tool action.
+#>
+param(
+    [string]$ExePath = 'app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe',
+    [string]$OutCsv = 'artifacts/v9-97-toolbox-panels-uia.csv'
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
+Add-Type -TypeDefinition @"
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+public static class ToolboxPanelWin32 {
+    public delegate bool EnumProc(IntPtr handle, IntPtr state);
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc callback, IntPtr state);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+    public static IntPtr[] WindowsOf(uint wanted) {
+        var handles = new List<IntPtr>();
+        EnumWindows((handle, state) => {
+            uint owner;
+            GetWindowThreadProcessId(handle, out owner);
+            if (owner == wanted && IsWindowVisible(handle)) handles.Add(handle);
+            return true;
+        }, IntPtr.Zero);
+        return handles.ToArray();
+    }
+}
+"@
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$exe = (Resolve-Path (Join-Path $repoRoot $ExePath)).Path
+$outPath = Join-Path $repoRoot $OutCsv
+New-Item -ItemType Directory -Force (Split-Path -Parent $outPath) | Out-Null
+
+$tools = @(
+    @{ Title = 'OCR text & table'; Window = 'OCR text & table' },
+    @{ Title = 'Text cleaner'; Window = 'Text cleaner' },
+    @{ Title = 'Color picker'; Window = 'Color picker' },
+    @{ Title = 'File hash checker'; Window = 'File hash checker' },
+    @{ Title = 'Image resize & convert'; Window = 'Image resize & convert' },
+    @{ Title = 'Unit converter'; Window = 'Unit converter' },
+    @{ Title = 'Focus timer'; Window = 'Focus timer' }
+)
+
+function Find-Window([int]$ProcessId, [string]$Pattern, [int]$TimeoutSeconds = 35) {
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        foreach ($handle in [ToolboxPanelWin32]::WindowsOf([uint32]$ProcessId)) {
+            try {
+                $element = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
+                if ($element.Current.Name -match $Pattern) { return $element }
+            } catch { }
+        }
+        Start-Sleep -Milliseconds 250
+    }
+    return $null
+}
+
+function Find-ByName($Window, [string]$Name) {
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
+    return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+}
+
+function Click-Tool($Window, [string]$Title) {
+    $list = Find-ByName $Window 'Toolbox tools list'
+    if (-not $list) { return $false }
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::NameProperty, $Title)
+    foreach ($el in $list.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+        $ip = $null
+        if ($el.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$ip)) {
+            $ip.Invoke()
+            return $true
+        }
+    }
+    return $false
+}
+
+function Measure-Panel($Window) {
+    $all = $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+    $focusable = 0; $unnamed = 0
+    $details = New-Object System.Collections.Generic.List[string]
+    foreach ($el in $all) {
+        try {
+            $c = $el.Current
+            if ($c.IsKeyboardFocusable) {
+                $focusable++
+                if ([string]::IsNullOrWhiteSpace($c.Name)) {
+                    $unnamed++
+                    $details.Add("$($c.ControlType.ProgrammaticName)/id=$($c.AutomationId)")
+                }
+            }
+        } catch { }
+    }
+    return [pscustomobject]@{ Total = $all.Count; Focusable = $focusable; Unnamed = $unnamed; Details = ($details -join ' | ') }
+}
+
+function Select-Nav($Window, [string]$Name) {
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
+    foreach ($el in $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+        $pat = $null
+        if ($el.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$pat)) { $pat.Select(); return $true }
+        if ($el.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat)) { $pat.Invoke(); return $true }
+    }
+    return $false
+}
+
+function Stop-Instance([int]$ProcessId) {
+    try { & $exe --dev --exit | Out-Null } catch { }
+    Start-Sleep -Milliseconds 500
+    $p = Get-Process -Id $ProcessId -ErrorAction SilentlyContinue
+    if ($p -and -not $p.HasExited) { Stop-Process -Id $ProcessId -Force -ErrorAction SilentlyContinue }
+}
+
+$rows = New-Object System.Collections.Generic.List[string]
+$rows.Add('Tool,Theme,Result,Focusable,UnnamedFocusable,TotalElements,Note')
+
+function Add-Row([string]$tool, [string]$theme, [string]$result, $m, [string]$note = '') {
+    $line = "$tool,$theme,$result,$($m.Focusable),$($m.Unnamed),$($m.Total),$note"
+    $rows.Add($line)
+    Write-Output $line
+}
+
+foreach ($theme in @('Light', 'Dark')) {
+    [void][ToolboxPanelWin32]::SetCursorPos(400, 10)
+    $proc = $null
+    try {
+        $proc = Start-Process -FilePath $exe -ArgumentList '--dev','--no-splash','--theme',$theme.ToLowerInvariant() -PassThru
+        $win = Find-Window -ProcessId $proc.Id -Pattern '^FPM DEV$' -TimeoutSeconds 45
+        if (-not $win) { throw "FPM DEV did not appear ($theme)" }
+        $hwnd = [IntPtr]$win.Current.NativeWindowHandle
+        [void][ToolboxPanelWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, 1280, 900, 0x0040)
+        [void][ToolboxPanelWin32]::SetForegroundWindow($hwnd)
+        Start-Sleep -Milliseconds 1500
+        $nav = $false
+        for ($i = 0; $i -lt 12 -and -not $nav; $i++) {
+            $nav = Select-Nav $win 'Toolbox'
+            if (-not $nav) {
+                if ($i -eq 3) {
+                    [void](Select-Nav $win 'Agents')
+                    Start-Sleep -Milliseconds 200
+                    [System.Windows.Forms.SendKeys]::SendWait('{DOWN}')
+                }
+                Start-Sleep -Milliseconds 400
+            }
+        }
+        if (-not $nav) { throw "Toolbox nav not found ($theme)" }
+        Start-Sleep -Milliseconds 500
+
+        foreach ($tool in $tools) {
+            $panel = $null
+            try {
+                if (-not (Click-Tool $win $tool.Title)) {
+                    Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) 'tool button not found'
+                    continue
+                }
+                $pattern = '^' + [regex]::Escape($tool.Window) + '$|^FPM - ' + [regex]::Escape($tool.Window) + '$'
+                $panel = Find-Window -ProcessId $proc.Id -Pattern $pattern -TimeoutSeconds 12
+                if (-not $panel) {
+                    Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) 'panel window did not open'
+                    continue
+                }
+                Start-Sleep -Milliseconds 300
+                $m = Measure-Panel $panel
+                $ok = ($m.Unnamed -eq 0)
+                Add-Row $tool.Title $theme $(if ($ok) { 'PASS' } else { 'FAIL' }) $m $m.Details
+            } catch {
+                Add-Row $tool.Title $theme 'FAIL' ([pscustomobject]@{ Total=0;Focusable=0;Unnamed=0 }) $_.Exception.Message
+            } finally {
+                if ($panel) {
+                    $wp = $null
+                    if ($panel.TryGetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern, [ref]$wp)) { try { $wp.Close() } catch { } }
+                    Start-Sleep -Milliseconds 350
+                }
+            }
+        }
+    } catch {
+        Write-Output "ERROR ToolboxPanels $theme $($_.Exception.Message)"
+        $rows.Add("ToolboxPanels,$theme,FAIL,0,0,0,$($_.Exception.Message)")
+    } finally {
+        if ($proc) { Stop-Instance $proc.Id }
+    }
+}
+
+Set-Content -Path $outPath -Value $rows -Encoding UTF8
+Write-Output "Saved Toolbox panels audit to $outPath"

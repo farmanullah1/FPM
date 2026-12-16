@@ -3185,3 +3185,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Build and tests | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `dotnet test ... --filter "FullyQualifiedName~MotionPolicy|FullyQualifiedName~FloatingToolbar|FullyQualifiedName~FeatureWindow|FullyQualifiedName~HealthCheck"` | **0 warnings / 0 errors**; **43 passed / 43**, 0 failed |
 | Live check | Temporary script backed up the dev settings, set `ReduceMotion=true`, launched `--toolbar-only`, moved the pointer over the strip, then restored the settings | Toolbar expanded live from 40×210 to 83×223 with reduced motion on; settings restored to `ReduceMotion=false` |
 | **Not checked** | — | No visual capture of the frame-by-frame transition; only the toolbar path was exercised live; page, pop-out and Health check reduced-motion paths are covered by `MotionPolicy`/`MotionKit` checks, not a live frame capture |
+
+## 2026-12-16 — V9-97 Toolbox local panels live audit and accessible names
+
+| Step | Evidence | Result |
+|---|---|---|
+| A11y fix | `app/src/PCManager/Views/AiToolWindow.xaml`: added names to the hash outputs, resize input/output/max-side/quality boxes, unit category/from/input/to controls, text-case combo, focus minutes box and the tool tab strip; added `A11y_Toolbox_TextCase` and `A11y_Toolbox_Tabs` to `Strings.resx` | First audit found 1–4 unnamed focusable controls in 6 of 7 panels; after the fix none remain |
+| Live panel audit | `tools/audit-toolbox-panels-uia.ps1` → `artifacts/v9-97-toolbox-panels-uia.csv` | **14 / 14** rows `PASS`: OCR text & table, Text cleaner, Color picker, File hash checker, Image resize & convert, Unit converter, Focus timer open and close in Light and Dark; **0 unnamed** focusable controls. No tool action was run |
+| Build and checks | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `tools/lint-xaml.ps1 -Strict`; `tools/lint-i18n.ps1`; `dotnet test ... --filter "FullyQualifiedName~AiTool"` | Build **0/0**; lint-xaml 0; i18n 82 files / 1177 keys / 0 literals; tests 11/11 pass |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox page and Toolbox 25 tools rows updated; result stays PARTIAL (tool actions, error paths, reduced motion, perf open) |
+| **Not checked** | — | No capture/OCR/resize/convert action was executed; external/browser tools not launched; reduced motion and perf not measured for panels |

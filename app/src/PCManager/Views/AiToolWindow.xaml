@@ -21,6 +21,7 @@
         </StackPanel>
 
         <TabControl Grid.Row="1" x:Name="ToolTabs" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                    AutomationProperties.Name="{loc:Name A11y_Toolbox_Tabs}"
                     Background="{DynamicResource App.Background}"
                     Foreground="{DynamicResource App.Text}"
                     BorderBrush="{DynamicResource App.Border}">
@@ -75,11 +76,14 @@
                         <TextBlock Text="{Binding HashStatus}" Style="{StaticResource CaptionText}"
                                    TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                         <TextBlock Text="{Binding Path=[Ui_45792d6be6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
-                        <TextBox Text="{Binding HashSha256}" IsReadOnly="True" TextWrapping="Wrap" />
+                        <TextBox Text="{Binding HashSha256}" IsReadOnly="True" TextWrapping="Wrap"
+                                 AutomationProperties.Name="{loc:Name Ui_45792d6be6}" />
                         <TextBlock Text="{Binding Path=[Ui_c571b86549], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
-                        <TextBox Text="{Binding HashSha1}" IsReadOnly="True" TextWrapping="Wrap" />
+                        <TextBox Text="{Binding HashSha1}" IsReadOnly="True" TextWrapping="Wrap"
+                                 AutomationProperties.Name="{loc:Name Ui_c571b86549}" />
                         <TextBlock Text="{Binding Path=[Ui_b773bed04a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
-                        <TextBox Text="{Binding HashMd5}" IsReadOnly="True" TextWrapping="Wrap" />
+                        <TextBox Text="{Binding HashMd5}" IsReadOnly="True" TextWrapping="Wrap"
+                                 AutomationProperties.Name="{loc:Name Ui_b773bed04a}" />
                         <Button Content="{Binding Path=[Ui_339c6593f2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                 Command="{Binding CopySha256Command}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
@@ -93,20 +97,24 @@
                         <TextBlock Text="{Binding Path=[Ui_d266740d0e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
                         <TextBlock Text="{Binding Path=[Ui_f5404faf40], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                            <TextBox Text="{Binding ResizeInputPath}" IsReadOnly="True" />
+                            <TextBox Text="{Binding ResizeInputPath}" IsReadOnly="True"
+                                     AutomationProperties.Name="{loc:Name Ui_f5404faf40}" />
                             <Button Grid.Column="1" Content="{Binding Path=[Ui_2f3b5c55bc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeInputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
                         <TextBlock Text="{Binding Path=[Ui_5a172b570e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                            <TextBox Text="{Binding ResizeOutputPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Text="{Binding ResizeOutputPath, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:Name Ui_5a172b570e}" />
                             <Button Grid.Column="1" Content="{Binding Path=[Ui_f313a0b181], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
                                     Command="{Binding BrowseResizeOutputCommand}" Margin="{StaticResource Thickness.1}" />
                         </Grid>
                         <TextBlock Text="{Binding Path=[Ui_ee76048489], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
-                        <TextBox Text="{Binding ResizeMaxSide}" Width="120" HorizontalAlignment="Left" />
+                        <TextBox Text="{Binding ResizeMaxSide}" Width="120" HorizontalAlignment="Left"
+                                 AutomationProperties.Name="{loc:Name Ui_ee76048489}" />
                         <TextBlock Text="{Binding Path=[Ui_a3085827d3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
-                        <TextBox Text="{Binding ResizeQuality}" Width="120" HorizontalAlignment="Left" />
+                        <TextBox Text="{Binding ResizeQuality}" Width="120" HorizontalAlignment="Left"
+                                 AutomationProperties.Name="{loc:Name Ui_a3085827d3}" />
                         <Button Content="{Binding Path=[Ui_a53f41e1f6], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
                                 Command="{Binding ResizeCommand}" HorizontalAlignment="Left"
                                 Margin="{StaticResource Thickness.1}" />
@@ -122,15 +130,18 @@
                     <StackPanel>
                         <TextBlock Text="{Binding Path=[Ui_a3c686e711], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SectionTitle}" />
                         <ComboBox ItemsSource="{Binding UnitCategories}" SelectedItem="{Binding SelectedUnitCategory}"
-                                  DisplayMemberPath="Label" />
+                                  DisplayMemberPath="Label" AutomationProperties.Name="{loc:Name Ui_a3c686e711}" />
                         <Grid Margin="{StaticResource Thickness.1}">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                             <StackPanel><TextBlock Text="{Binding Path=[Ui_3f66052a10], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedFromUnit}" DisplayMemberPath="Label" /></StackPanel>
+                                <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedFromUnit}" DisplayMemberPath="Label"
+                                          AutomationProperties.Name="{loc:Name Ui_3f66052a10}" /></StackPanel>
                             <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.2}"><TextBlock Text="{Binding Path=[Ui_8dce170de2], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <TextBox Text="{Binding UnitInput, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+                                <TextBox Text="{Binding UnitInput, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{loc:Name Ui_8dce170de2}" /></StackPanel>
                             <StackPanel Grid.Column="2"><TextBlock Text="{Binding Path=[Ui_ae79ea1e9c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" />
-                                <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedToUnit}" DisplayMemberPath="Label" /></StackPanel>
+                                <ComboBox ItemsSource="{Binding UnitUnits}" SelectedItem="{Binding SelectedToUnit}" DisplayMemberPath="Label"
+                                          AutomationProperties.Name="{loc:Name Ui_ae79ea1e9c}" /></StackPanel>
                         </Grid>
                         <Button Content="{Binding Path=[Ui_3f15ce7953], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding ConvertUnitCommand}"
                                 HorizontalAlignment="Left" Margin="{StaticResource Thickness.1}" />
@@ -148,7 +159,8 @@
                     <WrapPanel Grid.Row="1" Margin="{StaticResource Thickness.1}">
                         <CheckBox Content="{Binding Path=[Ui_69b8a80b6f], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsChecked="{Binding RemoveLineBreaks}" Margin="{StaticResource Thickness.1}" />
                         <CheckBox Content="{Binding Path=[Ui_ed19744b91], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" IsChecked="{Binding CollapseSpaces}" Margin="{StaticResource Thickness.1}" />
-                        <ComboBox SelectedValue="{Binding TextCase}" SelectedValuePath="Tag" Width="120" Margin="{StaticResource Thickness.1}">
+                        <ComboBox SelectedValue="{Binding TextCase}" SelectedValuePath="Tag" Width="120" Margin="{StaticResource Thickness.1}"
+                                  AutomationProperties.Name="{loc:Name A11y_Toolbox_TextCase}">
                             <ComboBoxItem Content="{Binding Path=[Ui_884fe5740a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Keep" />
                             <ComboBoxItem Content="{Binding Path=[Ui_1bb3da8cec], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Lower" />
                             <ComboBoxItem Content="{Binding Path=[Ui_1835ac7a68], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Tag="Upper" />
@@ -170,7 +182,8 @@
                     <TextBlock Text="{Binding FocusStatus}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
                         <TextBlock Text="{Binding Path=[Ui_092f99ea11], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" Margin="{StaticResource Thickness.1}" />
-                        <TextBox Text="{Binding FocusMinutes}" Width="70" />
+                        <TextBox Text="{Binding FocusMinutes}" Width="70"
+                                 AutomationProperties.Name="{loc:Name Ui_092f99ea11}" />
                         <Button Content="{Binding Path=[Ui_952f375412], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}" Command="{Binding StartFocusCommand}"
                                 Margin="{StaticResource Thickness.1}" />
                         <Button Content="{Binding Path=[Ui_20746d29e7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}" Command="{Binding PauseFocusCommand}"
