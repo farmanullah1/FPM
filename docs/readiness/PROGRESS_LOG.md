@@ -3466,3 +3466,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Home actions audit | Extended `tools/audit-home-actions-uia.ps1`; `artifacts/v9-97-home-actions-uia.csv` | **8 / 8** rows `PASS` in Light and Dark (`SmartBoostToggle`, `BoostReducedMotion`, `CaptureAndAct` opening and closing `Capture & Act` cleanly with `responsive=True`, `SetSmartBoostNav`); dev settings restored |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Home / Boost Workflows, Happy path and Result updated |
 | **Not checked** | — | Capture & Act region drag/OCR execution, inline temp consent cancel/allow, Boost error/empty paths |
+
+
+## 2026-12-16 — V9-97 Settings transfer dialog launch & cancel live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Settings transfer audit | Added `tools/audit-settings-transfer-uia.ps1`; `artifacts/v9-97-settings-transfer-uia.csv` | **4 / 4** rows `PASS` in Light and Dark: `Export settings file` opens `Export FPM settings` and cancels cleanly; `Import settings file` opens `Import FPM settings` and cancels cleanly (`responsive=True`) |
+| Unit tests | `dotnet test --filter SettingsTransferTests` | **8 / 8** passed |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Cancel and Result updated |
+| **Not checked** | — | Live native file-picker save/load round-trip in the UI (covered at service level by `SettingsTransferTests`) |
