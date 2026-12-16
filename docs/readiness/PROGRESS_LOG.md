@@ -3228,3 +3228,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Palette search audit | `tools/audit-palette-search-uia.ps1` → `artifacts/v9-97-palette-search-uia.csv` | **6 / 6** rows `PASS`: query `health` → 2 results incl. `Open health check window`; query `zzzz-no-such-command` → 0 results and `No command matches this search` visible; Esc hides the palette while the main window stays alive; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette Workflows, Happy path, Empty state and Result updated; result stays PARTIAL (error paths and perf open) |
 | **Not checked** | — | Executing a command from the filtered list, error paths, typing speed/perf, pop-out actions |
+
+## 2026-12-16 — V9-97 Onboarding "Show me around" starts the guided tour
+
+| Step | Evidence | Result |
+|---|---|---|
+| Onboarding tour audit | `tools/audit-onboarding-tour-uia.ps1` → `artifacts/v9-97-onboarding-tour-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Show me around` opens the main window at `Step 1 of 9` (`Boost frees memory`); Next → Step 2 then Back → Step 1; 8 Next clicks close the tour with the main window alive. Step 6 is skipped because the Features anchor is hidden while Debloat is off. Dev settings backed up and restored, no setting left changed |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding Workflows, Happy path and Result updated; result stays PARTIAL (error paths and perf open) |
+| **Not checked** | — | Skip guided tour button, tour keyboard focus/announcements, error paths, motion, settings changed by draft toggles after restart |
