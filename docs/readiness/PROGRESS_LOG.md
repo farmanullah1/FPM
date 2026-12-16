@@ -3319,3 +3319,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Rules audit | Added `tools/audit-settings-rules-uia.ps1`; `artifacts/v9-97-settings-rules-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: seeded `memory.high-sustained` override (disabled) shows `5 rules, 1 changed.`; Reset to shipped values shows `Overrides removed; the shipped rules are back.` and `5 rules, all at their shipped values.` and deletes `rules/overrides.json`; Test now shows `Every fact was measured.` Dev overrides backed up and restored (removed when none existed) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Settings Workflows, Happy path and Result updated; transfer, error paths and reduced motion stay open |
 | **Not checked** | — | Per-rule threshold editing/save errors, malformed override warnings, rule outcome reasons, settings export/import, reduced motion, perf |
+
+## 2026-12-16 — V9-97 Feedback form validation and local bundle
+
+| Step | Evidence | Result |
+|---|---|---|
+| Feedback audit | Added `tools/audit-feedback-form-uia.ps1`; `artifacts/v9-97-feedback-form-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: with empty summary and description both `Create local feedback bundle` and `Open a pre-filled GitHub issue` are disabled; filling both enables them; clicking Create writes a new `feedback-*.md` under `%LOCALAPPDATA%\FPM-dev\feedback` containing the summary and description. Nothing was uploaded; the new file was removed after the check. Dev settings backed up and restored |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Feedback Workflows, Happy path, Empty/Unavailable and Result updated; screenshot, GitHub prefill, error paths and reduced motion stay open |
+| **Not checked** | — | Open a pre-filled GitHub issue (not clicked; would open a browser), Choose/Clear screenshot, missing/oversized screenshot error, Open bundle folder, partial fields, reduced motion, perf |
