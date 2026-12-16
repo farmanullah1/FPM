@@ -3152,3 +3152,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Tests | `cd app && NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false --filter "FullyQualifiedName~Debloat"` | **53 passed / 53 total**, 0 failed, 0 skipped |
 | Build and audits | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `python tools/repo-audit.py`; `python tools/ignore-check.py` | **0 warnings / 0 errors**; repo-audit **0 errors** (202 warnings, 1094 files); ignore-check **0 problems** (1071 files) |
 | **Not checked** | — | Live registry apply/revert on a real machine (owner VM matrix); no Win11Debloat script was executed; no live UI run in this card |
+
+## 2026-12-16 — V9-97 keyboard Tab order in all 11 pop-out windows
+
+| Step | Evidence | Result |
+|---|---|---|
+| Pop-out keyboard audit | `tools/audit-keyboard-popouts-uia.ps1` → `artifacts/v9-97-keyboard-popouts-uia.csv` | **22 / 22** rows `PASS`: all 11 pop-outs (Health score, Tips, Growth watch, Disk analysis, Process, Startup, Troubleshoot, Files, Downloads, Deep uninstall, App updates), 10 Tab presses each, Light and Dark; **0** focus escapes and **0** null focus |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette & Pop-out Keyboard cell updated with the measured Tab-order evidence |
+| **Not checked** | — | Pop-out workflow actions/error paths, per-feature reduced motion, Health check actions, Debloat apply workflow |
