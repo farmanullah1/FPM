@@ -3160,3 +3160,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Pop-out keyboard audit | `tools/audit-keyboard-popouts-uia.ps1` → `artifacts/v9-97-keyboard-popouts-uia.csv` | **22 / 22** rows `PASS`: all 11 pop-outs (Health score, Tips, Growth watch, Disk analysis, Process, Startup, Troubleshoot, Files, Downloads, Deep uninstall, App updates), 10 Tab presses each, Light and Dark; **0** focus escapes and **0** null focus |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette & Pop-out Keyboard cell updated with the measured Tab-order evidence |
 | **Not checked** | — | Pop-out workflow actions/error paths, per-feature reduced motion, Health check actions, Debloat apply workflow |
+
+## 2026-12-16 — V9-97 live Health check window actions
+
+| Step | Evidence | Result |
+|---|---|---|
+| Health actions audit | `tools/audit-health-actions-uia.ps1` → `artifacts/v9-97-health-actions-uia.csv` | **6 / 6** rows `PASS`: Cancel during run, Check again to completion, and Optimize now hand-off to Deep cleanup (closed without confirming), Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Health check Workflows, Happy path, Cancel and Result cells updated; result stays PARTIAL (error paths, reduced motion and perf still open) |
+| **Not checked** | — | No cleanup confirm or deletion; Deep cleanup scan/clean; Health check error path; reduced motion; perf trace; live workflow on other pages |
