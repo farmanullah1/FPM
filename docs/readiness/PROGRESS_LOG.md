@@ -3515,3 +3515,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1122 files checked, 202 warnings) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Deep cleanup window and Health check window `Reduced motion`, `Perf trace`, and `Result` updated |
 | **Not checked** | — | Deep cleanup confirm/delete/undo, Health check error paths, pop-out/Onboarding perf traces |
+
+
+## 2026-12-16 — V9-97 Opt-in Debloat perf trace and reduced-motion live UIA audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Debloat perf & reduced-motion audit | Added `tools/audit-debloat-perf-motion-uia.ps1`; `artifacts/v9-97-debloat-perf-motion-uia.csv` | **6 / 6** rows `PASS` across `Windows`, `Apps`, and `Android` tabs in Light and Dark (`ReduceMotion=true` + opt-in toggles seeded, dev settings restored): Light (`1791`/`815`/`1000` ms, `181.84`–`198.47` MB WS), Dark (`1138`/`928`/`746` ms, `188.67`–`201.38` MB WS), **0** unnamed focusables, `Responsive=True` |
+| Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1123 files checked, 202 warnings) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Debloat `Reduced motion`, `Perf trace`, and `Result` updated |
+| **Not checked** | — | Debloat apply/undo, Android ADB device connection/actions, error paths |
