@@ -3287,3 +3287,11 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Hash audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **6 / 6** rows `PASS` in Light and Dark on `artifacts/hash-audit-sample.txt` (removed after the run): SHA-256 equals `6D540CE0…2A4617`; upper-case paste shows `The pasted hash matches this file.`; wrong hash shows `The pasted hash does not match this file.` 7 panels still 0 unnamed focusable controls |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated |
 | **Not checked** | — | Browse file picker, SHA-1/MD5 comparison display, missing-file error, Copy SHA-256, OCR/resize/color/focus timer actions, perf, reduced motion |
+
+## 2026-12-16 — V9-97 Toolbox File hash missing file and Focus timer actions
+
+| Step | Evidence | Result |
+|---|---|---|
+| Live audit | Extended `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **8 / 8** new rows `PASS` in Light and Dark: File hash missing path shows `Choose an existing file first.`; Focus timer with 1 minute: Start → `Focus is running.` (`01:00`), Pause → `Focus timer is ready.`, Reset → `01:00`. 0 FAIL/ERROR in the full Toolbox panel audit; 7 panels still 0 unnamed focusable controls |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox Workflows, Happy path, Error paths and Result updated |
+| **Not checked** | — | Focus timer completion notification/quiet mode, invalid minutes, Browse file picker, SHA-1/MD5 display, Copy buttons, OCR/resize/color actions, perf, reduced motion |

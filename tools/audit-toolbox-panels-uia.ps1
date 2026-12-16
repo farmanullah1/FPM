@@ -323,8 +323,41 @@ foreach ($theme in @('Light', 'Dark')) {
                         $cp.Invoke()
                         $missText = Wait-TextMatch $panel '^The pasted hash does not match this file\.$' 4000
                         Add-Row 'File hash mismatch' $theme $(if ($missText) { 'PASS' } else { 'FAIL' }) $m "pasted wrong SHA-256; status='$missText'"
+                        $pp.SetValue((Join-Path $repoRoot 'artifacts/no-such-file-v9-97.txt'))
+                        $ep.SetValue('')
+                        $cp.Invoke()
+                        $missingText = Wait-TextMatch $panel '^Choose an existing file first\.$' 3000
+                        Add-Row 'File hash missing' $theme $(if ($missingText) { 'PASS' } else { 'FAIL' }) $m "missing path; status='$missingText' (expected 'Choose an existing file first.')"
                     } else {
                         Add-Row 'File hash calculate' $theme 'FAIL' $m "controls: path=$([bool]$pathBox);expected=$([bool]$expectedBox);sha=$([bool]$shaBox);calc=$([bool]$calc)"
+                    }
+                }
+                if ($tool.Title -eq 'Focus timer') {
+                    $minutesBox = Find-Control $panel 'Minutes' ([System.Windows.Automation.ControlType]::Edit)
+                    $startBtn = Find-Control $panel 'Start' ([System.Windows.Automation.ControlType]::Button)
+                    $pauseBtn = Find-Control $panel 'Pause / resume' ([System.Windows.Automation.ControlType]::Button)
+                    $resetBtn = Find-Control $panel 'Reset' ([System.Windows.Automation.ControlType]::Button)
+                    $mp = $null; $stp = $null; $pap = $null; $rp = $null
+                    if ($minutesBox -and $startBtn -and $pauseBtn -and $resetBtn -and
+                        $minutesBox.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$mp) -and
+                        $startBtn.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$stp) -and
+                        $pauseBtn.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pap) -and
+                        $resetBtn.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$rp)) {
+                        $mp.SetValue('1')
+                        $stp.Invoke()
+                        $runText = Wait-TextMatch $panel '^Focus is running\.$' 3000
+                        $runRemain = Find-TextMatch $panel '^(01:00|00:5[0-9])$'
+                        Add-Row 'Focus timer start' $theme $(if ($runText -and $runRemain) { 'PASS' } else { 'FAIL' }) $m "minutes=1; status='$runText'; remaining='$runRemain'"
+                        $pap.Invoke()
+                        $pauseText = Wait-TextMatch $panel '^Focus timer is ready\.$' 3000
+                        $pauseRemain = Find-TextMatch $panel '^(01:00|00:5[0-9])$'
+                        Add-Row 'Focus timer pause' $theme $(if ($pauseText -and $pauseRemain) { 'PASS' } else { 'FAIL' }) $m "status='$pauseText'; remaining='$pauseRemain'"
+                        $rp.Invoke()
+                        $resetText = Wait-TextMatch $panel '^Focus timer is ready\.$' 3000
+                        $resetRemain = Find-TextMatch $panel '^01:00$'
+                        Add-Row 'Focus timer reset' $theme $(if ($resetText -and $resetRemain) { 'PASS' } else { 'FAIL' }) $m "status='$resetText'; remaining='$resetRemain'"
+                    } else {
+                        Add-Row 'Focus timer start' $theme 'FAIL' $m "controls: minutes=$([bool]$minutesBox);start=$([bool]$startBtn);pause=$([bool]$pauseBtn);reset=$([bool]$resetBtn)"
                     }
                 }
             } catch {
