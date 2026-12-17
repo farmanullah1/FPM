@@ -130,14 +130,57 @@ foreach ($theme in @('Light', 'Dark')) {
         $restoredCount = $allApps.FindAll([System.Windows.Automation.TreeScope]::Children, [System.Windows.Automation.Condition]::TrueCondition).Count
         Add-Row 'SearchClear' $theme $(if ($restoredCount -gt 0) { 'PASS' } else { 'FAIL' }) "restoredCount=$restoredCount"
 
-        # 3. Switch tabs: Background -> Memory -> Apps
+        # 3. End-task Cancel flow using a harmless hidden background PowerShell process
         $bgTab = Find-Control $win 'Background tab' ([System.Windows.Automation.ControlType]::Button)
         $memTab = Find-Control $win 'Memory tab' ([System.Windows.Automation.ControlType]::Button)
         $appsTab = Find-Control $win 'Apps tab' ([System.Windows.Automation.ControlType]::Button)
         if (-not $bgTab -or -not $memTab -or -not $appsTab) { throw "Process tabs missing ($theme)" }
 
-        $bgTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-        Start-Sleep -Milliseconds 500
+        $dummy = $null
+        try {
+            $dummy = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-Command', 'Start-Sleep -Seconds 45') -WindowStyle Hidden -PassThru
+            Start-Sleep -Milliseconds 400
+            $refreshBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+            Start-Sleep -Milliseconds 700
+            $valPat.SetValue('powershell')
+            Start-Sleep -Milliseconds 350
+            $bgTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+            Start-Sleep -Milliseconds 500
+            $dummyBtn = Find-Control $win 'powershell' ([System.Windows.Automation.ControlType]::Button)
+            $keepBtn = $null
+            $keepGone = $false
+            if ($dummyBtn) {
+                $dummyBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                $keepBtn = Wait-Control $win 'Keep the app running' ([System.Windows.Automation.ControlType]::Button) 10
+                if ($keepBtn) {
+                    $keepBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                    $deadline = (Get-Date).AddSeconds(5)
+                    while ((Get-Date) -lt $deadline -and -not $keepGone) {
+                        if (-not (Find-Control $win 'Keep the app running' ([System.Windows.Automation.ControlType]::Button))) {
+                            $keepGone = $true
+                        } else {
+                            Start-Sleep -Milliseconds 150
+                        }
+                    }
+                }
+            }
+            $stillAlive = ($dummy -and -not $dummy.HasExited)
+            $stillListed = [bool](Find-Control $win 'powershell' ([System.Windows.Automation.ControlType]::Button))
+            $cancelOk = ([bool]$dummyBtn -and [bool]$keepBtn -and $keepGone -and $stillAlive -and $stillListed)
+            Add-Row 'EndTaskCancel' $theme $(if ($cancelOk) { 'PASS' } else { 'FAIL' }) "btn=$([bool]$dummyBtn);keep=$([bool]$keepBtn);keepGone=$keepGone;alive=$stillAlive;listed=$stillListed"
+        } finally {
+            if ($dummy -and -not $dummy.HasExited) {
+                Stop-Process -Id $dummy.Id -Force -ErrorAction SilentlyContinue
+            }
+        }
+        $valPat.SetValue('')
+        Start-Sleep -Milliseconds 350
+
+        # 4. Switch tabs: Background -> Memory -> Apps
+        $memTab = Find-Control $win 'Memory tab' ([System.Windows.Automation.ControlType]::Button)
+        $appsTab = Find-Control $win 'Apps tab' ([System.Windows.Automation.ControlType]::Button)
+        if (-not $memTab -or -not $appsTab) { throw "Process tabs missing ($theme)" }
+
         $memTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Start-Sleep -Milliseconds 500
         $appsTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()

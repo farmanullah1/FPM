@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 85 DONE 2026-12-17**: extended `tools/audit-process-actions-uia.ps1` with `EndTaskCancel` (harmless hidden `powershell` background process → Background tab End → `Keep the app running` closes confirm bar and keeps process alive and listed, cleaned up in `finally`); **10 / 10 PASS** Light & Dark. `FEATURE_AUDIT.md` Process Cancel cell is now **PASS**. **Not checked:** Process End-task execution, error paths, Sort dropdown, remaining `V9-97` cells.
+
 - **V9-97 slice 84 DONE 2026-12-17**: extended `tools/audit-settings-transfer-uia.ps1` with live native file-picker `ExportRoundTrip` and `ImportRoundTrip` (`Settings imported. ...` confirmed, temp file removed, dev settings restored); **8 / 8 PASS** Light & Dark. `FEATURE_AUDIT.md` Settings row is now **PASS**. **Not checked:** remaining `V9-97` cells on other pages.
 
 - **V9-97 slice 83 DONE 2026-12-17**: extended `tools/audit-toolbar-widgets-uia.ps1` with `WidgetEditToolbar` (`Edit toolbar layout` opens `Toolbox` Desktop toolbar editor with `Unavailable metrics` visible); **8 / 8 PASS** Light & Dark (dev settings restored). `FEATURE_AUDIT.md` Floating toolbar row updated. **Not checked:** external widget launches (screenshot/notepad/calculator/task manager/links), remaining V9-97 cells.

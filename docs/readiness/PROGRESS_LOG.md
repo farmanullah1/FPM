@@ -3912,3 +3912,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Live Export & Import | `Export settings file` → `Export FPM settings` saves temp JSON; `Import settings file` → `Import FPM settings` imports it | Valid JSON exported; status `Settings imported. Theme, Smart Boost, quarantine, motion and desktop-follow preferences were applied.`; temp file removed, dev settings backed up and restored; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Settings row | Workflows, Happy path, and Result updated (**PASS**) |
 | **Not checked** | — | Remaining `V9-97` cells on other pages |
+
+## 2026-12-17 — V9-97 Process End-task cancel (slice 85)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-process-actions-uia.ps1`; `artifacts/v9-97-process-actions-uia.csv` | **10 / 10** rows `PASS` (5 checks × Light and Dark) |
+| EndTaskCancel | Harmless hidden `powershell` background process; Background tab → End → `Keep the app running` | Confirm bar opens and closes on `Keep the app running`, dummy process stays alive and listed, temp process stopped in `finally`; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Process row | Workflows, Cancel (`PASS`), and Result updated |
+| **Not checked** | — | Process End-task execution, error paths, Sort dropdown, remaining `V9-97` cells |
