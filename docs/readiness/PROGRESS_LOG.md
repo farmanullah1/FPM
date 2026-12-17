@@ -3819,3 +3819,18 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Protection row | Error paths `PASS`; Workflows and Result updated |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | DNS flush, network diagnostics, Windows Update, pop-up scan/allow/history, hosts apply/remove UAC path, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Feedback screenshot error and attach flow
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-feedback-screenshot-uia.ps1`; `artifacts/v9-97-feedback-screenshot-uia.csv` | **10 / 10** rows `PASS` (5 checks × Light and Dark) |
+| Initial/no screenshot | Feedback page before any picker use | `Remove the feedback screenshot` disabled; Light and Dark |
+| Invalid file (error path) | Image picker → temp `v9-97-feedback-invalid.txt` | Dialog closes; `Remove the feedback screenshot` stays disabled; feedback folder file list unchanged; Light and Dark |
+| Valid PNG attach | Image picker → temp `v9-97-feedback-valid.png` | `Remove the feedback screenshot` enabled; Light and Dark |
+| Local bundle copy | Summary + description filled → `Create local feedback bundle` | new `.md` contains both fields; new `*-screenshot.png` matches source SHA-256; both new files removed afterwards; nothing uploaded; Light and Dark |
+| Clear screenshot | `Remove the feedback screenshot` | Attachment cleared and command disabled again; Light and Dark |
+| Temp files / settings | Temp `.txt`/`.png` removed; dev settings backed up and restored | No FPM process left; existing feedback files untouched |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Feedback row | Error paths `PASS`; Happy path, Workflows and Result updated |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | The invalid-file status message text is not exposed as UIA Name (the status TextBlock has fixed `AutomationProperties.Name` `Feedback status`), so only the effect was checked; Open pre-filled GitHub issue, live bundle write failure, remaining V9-97 cells |
