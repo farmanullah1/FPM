@@ -1,8 +1,11 @@
 # FPM .gitignore — v9 (run `python tools/ignore-check.py` before committing)
 # Principle: ignore build output, secrets, local data, local reference material and duplicates.
 # Owner request 2026-12-17 (Windows reinstall): the agent plan/memory files
-# (`ORDER.md`, `AGENT_STATE.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`,
-# `docs/freebuff/`) are tracked so the work can continue from GitHub after a reinstall.
+# (`ORDER.md`, `AGENT_STATE.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`,
+# `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `docs/freebuff/`,
+# `Prompts/*.md`, `New Prompts/**/*.md`) are tracked so work resumes from GitHub.
+# Keep ignored: references, owner screenshots, artifacts, installers, prompt zips,
+# non-Markdown support duplicates, and the Microsoft installer blob.
 # Never ignore source, tests, tools, docs, installer.iss, build-installer.ps1 or .github/.
 # IMPORTANT: on Windows git runs with core.ignorecase=true, so an UNANCHORED pattern such as "capture/"
 # or "packages/" also hides a SOURCE folder named "Capture" or "Packages". Folder-name patterns are therefore anchored.
@@ -46,6 +49,7 @@ node_modules/
 *.msixbundle
 *.appx
 *.appxbundle
+*.7z
 
 # Secrets and signing material
 .env

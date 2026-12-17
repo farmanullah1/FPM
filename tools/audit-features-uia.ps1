@@ -87,7 +87,7 @@ foreach ($theme in $themes) {
             [void][AuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, 1280, 900, 0x0040)
             Start-Sleep -Milliseconds 120
             $ok = Select-Page $win $page
-            Start-Sleep -Milliseconds 350
+            Start-Sleep -Milliseconds 800
 
             $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
             $focusable = 0

@@ -95,7 +95,7 @@ try {
 
             foreach ($page in $pages) {
                 $navOk = Select-Page $win $page
-                Start-Sleep -Milliseconds 250
+                Start-Sleep -Milliseconds 800
                 $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
                 $unnamed = 0
                 foreach ($el in $all) {

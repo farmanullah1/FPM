@@ -3721,3 +3721,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Protection row | Empty/Unavailable `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Protection error paths, DNS/network/Windows Update/pop-up/hosts actions, remaining V9-97 cells |
+
+
+## 2026-12-17 — Windows reinstall handoff verification (V9-97 / D-087)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New Prompts review | 82 / 82 Markdown files under `New Prompts/` tracked; 52 / 52 files under `docs/freebuff/` tracked; support-package files present at repo paths; 0 untracked non-ignored files | Recorded in `docs/readiness/HANDOFF_VERIFICATION.md` |
+| Ignore/attribute update | `.gitignore` header documents tracked handoff set and local-only ignores; added `*.7z`; `.gitattributes` labels v9 rules as final | `ignore-check.py` **0 problems**; `repo-audit.py` **0 errors** |
+| Build/tests/gates | `dotnet build` **0 / 0**; `dotnet test` **1123 / 1123**; XAML lint 0; contrast **OK**; i18n **82 files / 1177 keys / 0 literals**; IconGen **113 icons / 213 geometries up to date**; audit tool tests **4 / 4** | All green |
+| Live UI | `smoke.ps1` **3 / 3**; `a11y-smoke.ps1` pass; `audit-features-uia.ps1` **32 / 32**; `audit-reduced-motion-uia.ps1` **32 / 32**; `audit-dialogs-uia.ps1` **92 / 92**; `audit-popups-uia.ps1` **18 / 18** | 0 failures, 0 unnamed focusable, responsive; waits raised to 800 ms after page selection in the feature and reduced-motion audits |
+| Handoff | Commit and push to `origin/main` | Pushed for Windows reinstall resume |
+| **Not checked** | — | Owner-only hardware/GitHub/release/history steps, destructive/network/elevated actions, remaining V9-97 cells, Rust gates, installer rebuild, human visual review |

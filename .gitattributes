@@ -1,4 +1,4 @@
-# Line endings for FPM (Windows / WPF). v9 proposal: your file plus the additions marked [+].
+# Line endings for FPM (Windows / WPF). v9 final: the proposed rules, including the additions marked [+].
 #
 # The object database always stores LF; the working tree is CRLF so Visual
 # Studio, the WPF tooling and Notepad all behave normally on Windows.
