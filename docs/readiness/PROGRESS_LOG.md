@@ -3688,3 +3688,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Debloat row | Empty/Unavailable `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Debloat error paths, Windows apply/scan, Android device/connect/apply flows, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Deep uninstall cancel uninstall confirmation
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-deep-uninstall-cancel-uia.ps1`; `artifacts/v9-97-deep-uninstall-cancel-uia.csv` | **2 / 2** rows `PASS` in Light and Dark |
+| Cancel flow | Refresh lists 73 installed apps; click `Uninstall app` on the first row → native `Uninstall application` confirmation dialog → choose `No` | Dialog closes; 73 apps before and after; responsive; nothing uninstalled; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Deep uninstall row | Cancel `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Deep uninstall error paths, live uninstall allow path, leftover scan/clean flows, Store app uninstall, remaining V9-97 cells |
