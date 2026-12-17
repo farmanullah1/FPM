@@ -3893,3 +3893,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Image resize happy | Temp `40×20` PNG picked via `Browse` → `Choose an image` dialog; `Max side` set to `20`; `Resize and save` | Output `v9-97-resize-input-resized.png` created with `20×10` dimensions and `Saved 20 x 10 px ...` status; temp files removed; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox 25 tools row | Workflows updated with Image resize happy path |
 | **Not checked** | — | Remaining Toolbox tool actions (OCR/color live capture), remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Toolbar Edit toolbar layout widget (slice 83)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-toolbar-widgets-uia.ps1`; `artifacts/v9-97-toolbar-widgets-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| Edit toolbar widget | Full UI (`ShowFloatingToolbar=true`, `ToolbarDock=0`) → `Quick tools` → `Edit toolbar layout` | Navigates `FPM DEV` to `Toolbox` and opens the Desktop toolbar editor (`Unavailable metrics` visible); Light and Dark |
+| Safety / settings | Dev settings backed up and restored | No FPM process left |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Floating toolbar row | Workflows updated with `Edit toolbar layout` widget launch |
+| **Not checked** | — | Remaining external toolbar widget launches (screenshot, notepad, calculator, task manager, quick links), remaining V9-97 cells |

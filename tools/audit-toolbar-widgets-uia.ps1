@@ -242,6 +242,52 @@ try {
         } finally {
             Stop-DevApp $proc
         }
+
+        # 4. Edit toolbar widget from full UI (ShowFloatingToolbar=true, ToolbarDock=0).
+        if (Test-Path $backupPath) {
+            $seed2 = Get-Content $backupPath -Raw
+            $seed2 = [regex]::Replace($seed2, '"ToolbarDock"\s*:\s*\d+', '"ToolbarDock": 0')
+            $seed2 = [regex]::Replace($seed2, '"ShowFloatingToolbar"\s*:\s*(true|false)', '"ShowFloatingToolbar": true')
+            Set-Content -Path $settingsPath -Value $seed2 -Encoding UTF8
+        }
+        $proc2 = Start-Process -FilePath $exe -ArgumentList '--dev', '--no-splash', '--theme', $theme.ToLowerInvariant() -PassThru
+        try {
+            $main2 = Find-Window -ProcessId $proc2.Id -Title 'FPM DEV' -TimeoutSeconds 30
+            $tb2 = Find-Window -ProcessId $proc2.Id -Title 'FPM - Toolbar' -TimeoutSeconds 20
+            $editOk = $false
+            $editDetail = 'window-missing'
+            if ($main2 -and $tb2) {
+                $q2 = Find-Button $tb2 'Quick tools'
+                if ($q2) { [void](Invoke-Button $q2); Start-Sleep -Milliseconds 500 }
+                $editBtn = Find-ButtonLike $tb2 'Edit|Toolbar|Customize'
+                if ($editBtn) {
+                    $btnName = $editBtn.Current.Name
+                    if (Invoke-Button $editBtn) {
+                        Start-Sleep -Milliseconds 800
+                        $unavailList = $main2.FindFirst([System.Windows.Automation.TreeScope]::Descendants,
+                            (New-Object System.Windows.Automation.PropertyCondition(
+                                [System.Windows.Automation.AutomationElement]::NameProperty, 'Unavailable metrics')))
+                        $editOk = ($null -ne $unavailList)
+                        $editDetail = "button='$btnName';editorOpened=$editOk"
+                    } else {
+                        $editDetail = "invoke-failed:button='$btnName'"
+                    }
+                } else {
+                    $bCond3 = New-Object System.Windows.Automation.PropertyCondition(
+                        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                        [System.Windows.Automation.ControlType]::Button)
+                    $names3 = @()
+                    foreach ($b in $tb2.FindAll([System.Windows.Automation.TreeScope]::Descendants, $bCond3)) { $names3 += $b.Current.Name }
+                    $editDetail = "button-missing:buttons=$($names3 -join '|')"
+                }
+            }
+            $resp4 = (-not $proc2.HasExited)
+            $res4 = if ($editOk -and $resp4) { 'PASS' } else { 'FAIL' }
+            $row4 = "$theme,WidgetEditToolbar,$editDetail,$resp4,$res4"
+            $rows.Add($row4); Write-Output $row4
+        } finally {
+            Stop-DevApp $proc2
+        }
     }
 } finally {
     if (Test-Path $backupPath) {
