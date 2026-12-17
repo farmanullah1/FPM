@@ -3535,3 +3535,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette & Pop-out windows `Perf trace` and `Result` updated; Onboarding/HelpSheet/About/ExitDialog `Perf trace` and `Result` updated |
 | Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` 82 files / 1177 keys / 0 literals, `IconGen --check` 113/213 up to date, `repo-audit.py` 0 errors (202 warnings), `ignore-check.py` 0 problems | All green |
 | **Not checked** | — | Onboarding perf trace, pop-out/palette/per-window error paths, remaining V9-97 live workflows listed in `FEATURE_AUDIT.md` |
+
+
+## 2026-12-17 — V9-97 Onboarding perf trace live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Onboarding perf audit | Added `tools/audit-onboarding-perf-uia.ps1`; `artifacts/v9-97-onboarding-perf-uia.csv` | **2 / 2** rows `PASS` in Light and Dark with a temporary first-run profile (dev settings backed up and restored): Onboarding Light `2864 ms` / `152.18 MB` WS / `879` handles, Dark `2814 ms` / `151.66 MB` WS / `878` handles; `26` elements / `6` focusable / `0` unnamed; `Skip onboarding` closes the window and main shows (`responsive=True`) |
+| Repo audit | `py -3 tools/repo-audit.py`; `py -3 tools/ignore-check.py` | **0** errors (1125 files checked, 202 warnings); **0** problems (1102 source files) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding/HelpSheet/About/ExitDialog `Perf trace` and `Result` updated |
+| **Not checked** | — | Onboarding error paths, tour perf trace, remaining V9-97 live workflows listed in `FEATURE_AUDIT.md` |
