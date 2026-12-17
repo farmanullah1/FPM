@@ -3756,3 +3756,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage row | Empty/Unavailable `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Empty-quarantine message (4,368 entries on this PC), storage cleanup execution/DISM/disk analysis/error paths, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Startup empty New filter
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-startup-empty-uia.ps1`; `artifacts/v9-97-startup-empty-uia.csv` | **2 / 2** rows `PASS` in Light and Dark |
+| Empty state | `Set startup New baseline`, then filter `New`: Startup apps list shows `0` rows with no fake entries | Dev settings restored (baseline 215 after restore); no startup item toggled; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Startup row | Empty/Unavailable `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Startup toggle/baseline reset/error paths, remaining V9-97 cells |

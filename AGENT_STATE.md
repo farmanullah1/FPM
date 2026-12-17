@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 72 DONE 2026-12-17**: added `tools/audit-startup-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (`Set startup New baseline` then `New` filter shows 0 rows; dev settings restored with baseline 215). `FEATURE_AUDIT.md` Startup Empty/Unavailable PASS.
+
 - **V9-97 slice 71 DONE 2026-12-17**: added `tools/audit-storage-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (Storage Duplicate files card shows `Scan for identical files to see what can be removed.` and `Scan duplicate files` before scan, no fake rows). `FEATURE_AUDIT.md` Storage Empty/Unavailable PASS; empty-quarantine message not live-reachable (4,368 entries).
 
 - **V9-97 slice 70 DONE 2026-12-17**: added `tools/audit-storage-cancel-plan-uia.ps1`; **4 / 4 PASS** Light & Dark (Cleanup Center Advanced tab scan 12 rows; `proceed` review shows 9 items / 427.44 MB with `Confirm and clean`; `Cancel` -> `Plan cancelled. Nothing was deleted.`, confirm hidden, history unchanged). Added localized automation names to Cleanup Center Deep cleanup and Quick Scan buttons. `FEATURE_AUDIT.md` Storage Cancel PASS. Not checked: storage cleanup execution/DISM/disk analysis/error/empty paths.
