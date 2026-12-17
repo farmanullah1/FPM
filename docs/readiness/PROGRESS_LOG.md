@@ -3834,3 +3834,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Feedback row | Error paths `PASS`; Happy path, Workflows and Result updated |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | The invalid-file status message text is not exposed as UIA Name (the status TextBlock has fixed `AutomationProperties.Name` `Feedback status`), so only the effect was checked; Open pre-filled GitHub issue, live bundle write failure, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Apps hub remaining rows
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-apps-hub-rows-uia.ps1`; `artifacts/v9-97-apps-hub-rows-uia.csv` | **6 / 6** rows `PASS` (3 checks × Light and Dark) |
+| Deep uninstall row | Apps → `Deep uninstall` | Row enabled; page opens with `Search installed apps` box; responsive; Light and Dark |
+| Startup row | Apps → `Startup apps` | Page opens with `Startup apps list` and `Filter startup apps`; responsive; Light and Dark |
+| Store row | Apps → `Microsoft Store` (inspected only) | Row present and enabled; deliberately not invoked so no external Store launch or network; Light and Dark |
+| Dev settings | Backed up and restored | No FPM process left |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Apps row | Workflows and Happy path updated; Error paths remain not checked |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | Store launch/error path, process-enumeration refresh error (not inducible safely), remaining V9-97 cells |
