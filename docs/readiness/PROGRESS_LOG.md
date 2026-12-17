@@ -3603,3 +3603,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Docs sync | `AGENTS.md`, `docs/readiness/README.md`, `docs/readiness/DECISIONS.md` (D-087), `docs/dev/REPO_AUDIT.md` | Policy text matches |
 | Final verification | Build `0 / 0`, tests `1123 / 1123`, lint `0`, contrast PASS, i18n OK (82 files / 1177 keys / 0 literals), IconGen up to date, `repo-audit.py` 0 errors (1282 files, 263 warnings), `ignore-check.py` 0 problems, audit tool tests 4 / 4; live `audit-text-cleaner-uia.ps1` 6 / 6 PASS and `audit-popout-perf-uia.ps1` 8 / 8 PASS | All green; app copy result and popout/dialog perf re-confirmed live |
 | **Not checked** | — | Manual visual review of every screen; remaining V9-97 workflow cells (empty/error/cancel/long-running/reduced-motion/perf for several pages, listed in `docs/readiness/FEATURE_AUDIT.md`) |
+
+
+## 2026-12-17 — V9-97 Toolbox 25 tools idle state + keyboard traversal
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-toolbox-keyboard-empty-uia.ps1`; `artifacts/v9-97-toolbox-keyboard-empty-uia.csv` | **32 / 32** rows `PASS` in Light and Dark |
+| Idle / empty | 7 local panels open with their idle prompt (`Capture a region to read its text.`, `Paste text, choose a cleanup and copy the result.`, `Pick a pixel to read its color.`, `Choose a file to calculate its hashes.`, `Choose an image and a new output path.`, `Choose units and enter a value.`, `Focus timer is ready.`); Text cleaner `Cleaned text` is empty on open; Focus timer shows default `25:00` | No fake data in empty state; prompts match `AiToolWindowViewModel` |
+| Keyboard | 10 Tab presses in each of the 7 panels (`OCR text & table`, `Text cleaner`, `Color picker`, `File hash checker`, `Image resize & convert`, `Unit converter`, `Focus timer`), Light and Dark | 0 focus outside the panel, 0 null focus, 0 unnamed controls; 3–9 distinct named controls per panel in order |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox 25 tools row | Empty/Unavailable and Keyboard cells updated to `PASS`; Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Other Toolbox tool actions (OCR/Capture, color pick, resize convert, web tools), motion/perf for tools, remaining V9-97 workflow cells |
