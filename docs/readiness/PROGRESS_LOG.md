@@ -3874,3 +3874,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Workflows and Result updated |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | Remaining Toolbox live workflows/actions, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Toolbar Deep cleanup context menu & full suite re-check (slice 81)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Toolbar menu update | `tools/audit-toolbar-menu-uia.ps1` (`Deep cleanup` item); `artifacts/v9-97-toolbar-menu-uia.csv` | **16 / 16** rows `PASS` (Light and Dark: Dock left, Undock, Opacity 80%/100%, Always on top, Reset position, `Deep cleanup` opens `FPM - Deep cleanup`, Hide toolbar); dev settings backed up and restored |
+| Re-verified build, .NET, Rust & gates | `dotnet build`, `dotnet test`, `cargo fmt/clippy/test`, `lint-xaml -Strict`, `contrast-check`, `lint-i18n`, `IconGen --check`, `ignore-check.py`, `repo-audit.py`, `test_audit_tools.py` | Build **0 / 0**, .NET tests **1123 / 1123**, Rust fmt/clippy/test **exit 0**, XAML lint 0, contrast PASS, i18n 82/1177/0, IconGen 113/213, ignore-check 0 problems, repo-audit 0 errors, audit tools 4 / 4 |
+| Re-verified live UI & motion | `smoke.ps1`, `a11y-smoke.ps1`, `audit-reduced-motion-uia.ps1`, `audit-popups-uia.ps1`, `audit-dialogs-uia.ps1`, `audit-toolbar-actions-uia.ps1`, `audit-toolbar-widgets-uia.ps1`, `audit-onboarding-tour-uia.ps1` | Smoke 3/3, a11y PASS, reduced-motion 32/32, popups 18/18, dialogs 92/92, toolbar actions/widgets PASS, onboarding tour 12/12; `Settings` & `Feedback` 1500 ms re-check 0 unnamed |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Floating toolbar row | Workflows and Happy path updated with `Deep cleanup` menu launch |
+| **Not checked** | — | Remaining toolbar widget launches (screenshot/notepad/calculator/task manager/links/editor), remaining V9-97 cells, owner-only steps |

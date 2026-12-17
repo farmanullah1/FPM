@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 81 DONE 2026-12-17**: extended `tools/audit-toolbar-menu-uia.ps1` with `Deep cleanup` context menu launch (`FPM - Deep cleanup`); **16 / 16 PASS** Light & Dark (dev settings restored). `FEATURE_AUDIT.md` Floating toolbar row updated. Re-verified `.NET` build **0 / 0**, tests **1123 / 1123**, Rust `fmt`/`clippy`/`test`, all repo gates, and live UI/motion/dialog/toolbar/tour suites. **Not checked:** remaining toolbar widget launches (screenshot/notepad/calculator/task manager/links/editor), remaining V9-97 cells.
+
 - **V9-97 slice 80 DONE 2026-12-17**: added `tools/audit-toolbox-layout-import-errors-uia.ps1`; **8 / 8 PASS** Light & Dark (Toolbox layout import: malformed JSON → `Layout import failed: ...`; Version 2 and missing export file → `Layout import unavailable: choose a valid exported layout.`; saved layout/settings hashes unchanged; `Export layout` writes Version 1 JSON with 9 entries; dev files restored). `FEATURE_AUDIT.md` Toolbox row updated. **Not checked:** remaining toolbox workflow/actions, remaining V9-97 cells.
 
 - **V9-97 slice 79 DONE 2026-12-17**: added `tools/audit-agents-cache-budget-uia.ps1`; **6 / 6 PASS** Light & Dark (Agents cache budget 2/1/10 GB: display `1.02 GB measured of ...`, saved `AgentCacheBudgetBytes` 2147483648/1073741824/10737418240, over-budget alert visible at 1 GB and cleared at 10 GB; dev settings restored to 2 GB). `FEATURE_AUDIT.md` Agents row updated. **Not checked:** sandbox create/enable/error paths, remaining V9-97 cells.

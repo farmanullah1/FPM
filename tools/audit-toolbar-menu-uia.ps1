@@ -190,6 +190,28 @@ try {
             $ok = $ran -and ($s.ToolbarDock -eq 0) -and $visible -and $expanded
             Add-Row $theme 'ResetPosition' "ran=$ran;dock=$($s.ToolbarDock);left=$($s.FloatingToolbarLeft);top=$($s.FloatingToolbarTop);visible=$visible;expanded=$expanded" $proc $ok
 
+            # 5b. Deep cleanup -> opens FPM - Deep cleanup window, then close it.
+            $ran = Run-Action $proc.Id 'Deep cleanup'
+            $cleanupWin = $null
+            $deadline = (Get-Date).AddSeconds(15)
+            $rootEl = [System.Windows.Automation.AutomationElement]::RootElement
+            while ((Get-Date) -lt $deadline -and -not $cleanupWin) {
+                $tCond = New-Object System.Windows.Automation.PropertyCondition(
+                    [System.Windows.Automation.AutomationElement]::NameProperty, 'FPM - Deep cleanup')
+                $cleanupWin = $rootEl.FindFirst([System.Windows.Automation.TreeScope]::Children, $tCond)
+                if (-not $cleanupWin) { Start-Sleep -Milliseconds 200 }
+            }
+            $cleanupShown = ($null -ne $cleanupWin)
+            if ($cleanupWin) {
+                $wp = $null
+                if ($cleanupWin.TryGetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern, [ref]$wp)) {
+                    $wp.Close()
+                    Start-Sleep -Milliseconds 500
+                }
+            }
+            $ok = $ran -and $cleanupShown
+            Add-Row $theme 'DeepCleanup' "ran=$ran;cleanupShown=$cleanupShown" $proc $ok
+
             # 6. Hide toolbar -> ShowFloatingToolbar false and window hidden.
             $ran = Run-Action $proc.Id 'Hide toolbar'
             $s = Read-Settings
