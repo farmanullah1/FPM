@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 58 DONE 2026-12-17**: fixed broken WPF clipboard (11.0.1 packages shipped .NET 11 `System.Private.Windows.Core.dll`, causing `FileNotFoundException: System.Reflection.Metadata 11.0.0.0`) by pinning System.*/Extensions.* to **10.0.16** (D-086; notices updated); added `tools/audit-text-cleaner-uia.ps1`; 6/6 pass Light & Dark (Lower, Title Case, Copy result now works). Build **0 / 0**, tests **1123 / 1123**, gates green. **Not checked:** Copy SHA-256/OCR/color live, other tools' actions.
+
 - **Handoff / ignore policy D-085 DONE 2026-12-17**: plan and memory files (`ORDER.md`, `AGENT_STATE.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `docs/freebuff/`) are tracked for the Windows reinstall handoff; `.gitignore`, `repo-audit.py` and `ignore-check.py` updated; gates green. `New Prompts/` (with zips), `reference/`, `Screenshots/`, artifacts, installers and local status/spec files stay ignored.
 
 - **V9-97 slice 57 DONE 2026-12-17**: added `tools/audit-toolbar-menu-uia.ps1`; 14/14 pass Light & Dark (`ToolbarDock=0` seeded, dev settings restored) — Dock left (`1`), Undock (`0`), Opacity 80% (`0.8`) / 100% (`1.0`), Always on top toggles `ToolbarTopmost`, Reset position (visible expanded default placement), Hide toolbar (`ShowFloatingToolbar=false`, window hidden). **Not checked:** Deep cleanup menu item, remaining toolbar widget launches.

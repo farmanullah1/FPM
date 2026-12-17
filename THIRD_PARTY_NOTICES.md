@@ -73,14 +73,14 @@ resolved graph is published as a CycloneDX 1.5 SBOM (`sbom.cdx.json`), generated
 | Package | Version | Licence |
 |---|---|---|
 | `CommunityToolkit.Mvvm` | 8.4.2 | MIT |
-| `Microsoft.Extensions.DependencyInjection` | 11.0.1 | MIT |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.1 | MIT |
-| `System.CodeDom` | 11.0.1 | MIT |
-| `System.Diagnostics.EventLog` | 11.0.1 | MIT |
-| `System.Drawing.Common` | 11.0.1 | MIT |
-| `System.Management` | 11.0.1 | MIT |
-| `System.ServiceProcess.ServiceController` | 11.0.1 | MIT |
-| `Microsoft.Win32.SystemEvents` | 11.0.1 | MIT |
+| `Microsoft.Extensions.DependencyInjection` | 10.0.16 | MIT |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | 10.0.16 | MIT |
+| `System.CodeDom` | 10.0.16 | MIT |
+| `System.Diagnostics.EventLog` | 10.0.16 | MIT |
+| `System.Drawing.Common` | 10.0.16 | MIT |
+| `System.Management` | 10.0.16 | MIT |
+| `System.ServiceProcess.ServiceController` | 10.0.16 | MIT |
+| `Microsoft.Win32.SystemEvents` | 10.0.16 | MIT |
 | `Microsoft.CodeCoverage` | 18.13.0 | MIT |
 | `Microsoft.NET.Test.Sdk` | 18.13.0 | MIT |
 | `Microsoft.TestPlatform.ObjectModel` | 18.13.0 | MIT |

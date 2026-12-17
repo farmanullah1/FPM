@@ -3578,3 +3578,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Plan completeness | Every file in `New Prompts/docs/freebuff` exists in repo `docs/freebuff`; all written cards exist. Cards V9-06/07/10/13/16/21/28/31/38/44/48/50/75 are not written yet per plan §5 | No missing tracked deliverable; future cards are planned |
 | Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` OK (82 files / 1177 keys), `IconGen --check` up to date, `audit-popout-perf-uia.ps1` **8 / 8** PASS | All green |
 | **Not checked** | — | Live manual review of every screen; remaining V9-97 workflow cells |
+
+
+## 2026-12-17 — V9-97 Text cleaner options + Copy result; clipboard package fix (D-086)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Bug found | `tools/audit-text-cleaner-uia.ps1` Copy result → clipboard stayed unchanged; temporary catch log showed `System.Windows.Clipboard.SetDataInternal` → `FileNotFoundException: System.Reflection.Metadata, Version=11.0.0.0` | The 11.0.1 packages put a .NET 11 `System.Private.Windows.Core.dll` in the output folder next to the .NET 10 runtime |
+| Fix | `app/Directory.Packages.props`: `System.Drawing.Common`, `System.Management`, `System.Diagnostics.EventLog`, `System.ServiceProcess.ServiceController`, `Microsoft.Extensions.DependencyInjection` and `.Abstractions` pinned to **10.0.16**; `THIRD_PARTY_NOTICES.md` versions updated | Output folder has no .NET 11 Windows DLLs; build `0 / 0`; tests `1123 / 1123` |
+| Text cleaner audit | Added `tools/audit-text-cleaner-uia.ps1`; `artifacts/v9-97-text-cleaner-uia.csv` | **6 / 6** rows `PASS` in Light and Dark: `Hello   WORLD` + Lower → `hello world`; `hello world` + Title Case → `Hello World`; Copy result → clipboard `copy check 123` matches the cleaned output |
+| Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` 82 files / 1177 keys / 0 literals, `IconGen --check` up to date, `repo-audit.py` 0 errors (1184 files, 225 warnings), `ignore-check.py` 0 problems, audit tool tests 4 / 4 | All green |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25 tools Workflows and Result updated |
+| Decisions | `docs/readiness/DECISIONS.md` D-086 | 10.0.16 pins recorded |
+| **Not checked** | — | Copy SHA-256 / OCR / color buttons live, other tools' actions, motion/perf for panels, remaining V9-97 live workflows |
