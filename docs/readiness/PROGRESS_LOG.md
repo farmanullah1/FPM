@@ -3745,3 +3745,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage row | Cancel `PASS`; Workflows and Result updated |
 | Gates | build, tests, lint, contrast, i18n, IconGen, repo-audit, ignore-check, audit tool tests | See `AGENT_STATE.md` fresh output |
 | **Not checked** | — | Storage cleanup execution/DISM/disk analysis/error/empty paths; remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Storage duplicate not-scanned empty state
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-storage-empty-uia.ps1`; `artifacts/v9-97-storage-empty-uia.csv` | **2 / 2** rows `PASS` in Light and Dark |
+| Empty state | Storage Duplicate files card before any scan: `Scan for identical files to see what can be removed.` plus `Scan duplicate files`, no fake rows | Read-only; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage row | Empty/Unavailable `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Empty-quarantine message (4,368 entries on this PC), storage cleanup execution/DISM/disk analysis/error paths, remaining V9-97 cells |
