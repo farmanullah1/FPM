@@ -339,6 +339,59 @@ foreach ($theme in @('Light', 'Dark')) {
                         $rp2.Invoke()
                         $resizeErr = Wait-TextMatch $panel '^Choose an existing image first\.$' 3000
                         Add-Row 'Image resize missing' $theme $(if ($resizeErr) { 'PASS' } else { 'FAIL' }) $m "empty input; status='$resizeErr'"
+
+                        $sampleIn = Join-Path $env:TEMP 'v9-97-resize-input.png'
+                        $sampleOut = Join-Path $env:TEMP 'v9-97-resize-input-resized.png'
+                        Remove-Item $sampleIn, $sampleOut -Force -ErrorAction SilentlyContinue
+                        Add-Type -AssemblyName System.Drawing
+                        $bmp = New-Object System.Drawing.Bitmap(40, 20)
+                        try { $bmp.Save($sampleIn, [System.Drawing.Imaging.ImageFormat]::Png) } finally { $bmp.Dispose() }
+                        try {
+                            $browseBtn = Find-Control $panel 'Browse' ([System.Windows.Automation.ControlType]::Button)
+                            $bp = $null
+                            if ($browseBtn -and $browseBtn.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$bp)) {
+                                $bp.Invoke()
+                                $dlg = Find-Window $proc.Id '^Choose an image$' 8
+                                if ($dlg) {
+                                    $dh = [IntPtr]$dlg.Current.NativeWindowHandle
+                                    [void][ToolboxPanelWin32]::SetForegroundWindow($dh)
+                                    Start-Sleep -Milliseconds 350
+                                    [System.Windows.Forms.SendKeys]::SendWait('%n')
+                                    Start-Sleep -Milliseconds 250
+                                    [System.Windows.Forms.SendKeys]::SendWait($sampleIn)
+                                    Start-Sleep -Milliseconds 250
+                                    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+                                    $deadline = (Get-Date).AddSeconds(6)
+                                    while ((Get-Date) -lt $deadline -and (Find-Window $proc.Id '^Choose an image$' 1)) {
+                                        Start-Sleep -Milliseconds 150
+                                    }
+                                }
+                            }
+                            Start-Sleep -Milliseconds 300
+                            $editCond = New-Object System.Windows.Automation.PropertyCondition(
+                                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                                [System.Windows.Automation.ControlType]::Edit)
+                            foreach ($ed in $panel.FindAll([System.Windows.Automation.TreeScope]::Descendants, $editCond)) {
+                                $edPat = $null
+                                if ($ed.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$edPat) -and
+                                    $edPat.Current.Value -eq '1920') {
+                                    $edPat.SetValue('20')
+                                    break
+                                }
+                            }
+                            $rp2.Invoke()
+                            $resizeOkText = Wait-TextMatch $panel 'Saved|Resized|px' 5000
+                            $outExists = Test-Path $sampleOut
+                            $outDims = ''
+                            if ($outExists) {
+                                $outBmp = [System.Drawing.Image]::FromFile($sampleOut)
+                                try { $outDims = "$($outBmp.Width)x$($outBmp.Height)" } finally { $outBmp.Dispose() }
+                            }
+                            $happyOk = $outExists -and ($outDims -eq '20x10') -and [bool]$resizeOkText
+                            Add-Row 'Image resize happy' $theme $(if ($happyOk) { 'PASS' } else { 'FAIL' }) $m "outExists=$outExists; dims=$outDims; status='$resizeOkText'"
+                        } finally {
+                            Remove-Item $sampleIn, $sampleOut -Force -ErrorAction SilentlyContinue
+                        }
                     } else {
                         Add-Row 'Image resize missing' $theme 'FAIL' $m "controls: resize=$([bool]$resizeBtn)"
                     }

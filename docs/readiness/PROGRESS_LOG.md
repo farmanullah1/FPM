@@ -3884,3 +3884,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Re-verified live UI & motion | `smoke.ps1`, `a11y-smoke.ps1`, `audit-reduced-motion-uia.ps1`, `audit-popups-uia.ps1`, `audit-dialogs-uia.ps1`, `audit-toolbar-actions-uia.ps1`, `audit-toolbar-widgets-uia.ps1`, `audit-onboarding-tour-uia.ps1` | Smoke 3/3, a11y PASS, reduced-motion 32/32, popups 18/18, dialogs 92/92, toolbar actions/widgets PASS, onboarding tour 12/12; `Settings` & `Feedback` 1500 ms re-check 0 unnamed |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Floating toolbar row | Workflows and Happy path updated with `Deep cleanup` menu launch |
 | **Not checked** | — | Remaining toolbar widget launches (screenshot/notepad/calculator/task manager/links/editor), remaining V9-97 cells, owner-only steps |
+
+## 2026-12-17 — V9-97 Image resize & convert happy path (slice 82)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-toolbox-panels-uia.ps1`; `artifacts/v9-97-toolbox-panels-uia.csv` | **40 / 40** rows `PASS` (0 FAIL/ERROR; Light and Dark) |
+| Image resize happy | Temp `40×20` PNG picked via `Browse` → `Choose an image` dialog; `Max side` set to `20`; `Resize and save` | Output `v9-97-resize-input-resized.png` created with `20×10` dimensions and `Saved 20 x 10 px ...` status; temp files removed; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox 25 tools row | Workflows updated with Image resize happy path |
+| **Not checked** | — | Remaining Toolbox tool actions (OCR/color live capture), remaining V9-97 cells |

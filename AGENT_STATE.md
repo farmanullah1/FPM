@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 82 DONE 2026-12-17**: extended `tools/audit-toolbox-panels-uia.ps1` with `Image resize happy` (`40×20` temp PNG → max side `20` → `20×10` output PNG + `Saved 20 x 10 px ...`, temp files removed); **40 / 40 PASS** Light & Dark. `FEATURE_AUDIT.md` Toolbox 25 tools row updated. **Not checked:** OCR/color live capture, remaining V9-97 cells.
+
 - **V9-97 slice 81 DONE 2026-12-17**: extended `tools/audit-toolbar-menu-uia.ps1` with `Deep cleanup` context menu launch (`FPM - Deep cleanup`); **16 / 16 PASS** Light & Dark (dev settings restored). `FEATURE_AUDIT.md` Floating toolbar row updated. Re-verified `.NET` build **0 / 0**, tests **1123 / 1123**, Rust `fmt`/`clippy`/`test`, all repo gates, and live UI/motion/dialog/toolbar/tour suites. **Not checked:** remaining toolbar widget launches (screenshot/notepad/calculator/task manager/links/editor), remaining V9-97 cells.
 
 - **V9-97 slice 80 DONE 2026-12-17**: added `tools/audit-toolbox-layout-import-errors-uia.ps1`; **8 / 8 PASS** Light & Dark (Toolbox layout import: malformed JSON → `Layout import failed: ...`; Version 2 and missing export file → `Layout import unavailable: choose a valid exported layout.`; saved layout/settings hashes unchanged; `Export layout` writes Version 1 JSON with 9 entries; dev files restored). `FEATURE_AUDIT.md` Toolbox row updated. **Not checked:** remaining toolbox workflow/actions, remaining V9-97 cells.
