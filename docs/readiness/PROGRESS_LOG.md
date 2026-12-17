@@ -3627,3 +3627,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Empty/Unavailable cell updated to `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Toolbox error paths (invalid layout import, failed tool run), other Toolbox tool actions, motion/perf, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Agents unavailable state and no-Cancel check
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-agents-unavailable-uia.ps1`; `artifacts/v9-97-agents-unavailable-uia.csv` | **8 / 8** rows `PASS` in Light and Dark |
+| Unavailable state | Agents page after Refresh on this Windows Home PC: `Windows Sandbox unavailable`, `Not available on Windows Home`, `Windows edition: Core`, reason `Windows Sandbox is not available on Windows Home. FPM will not pretend to deploy one.`; `Create sandbox and deploy` button present and disabled | No fake sandbox launch offered; reason is shown |
+| Empty state note | This PC has 3 agents installed (Antigravity, Freebuff, Visual Studio Code), so live empty-agent state cannot be reached safely; covered by `AgentTests.The_page_reports_an_empty_measurement_without_inventing_an_agent` (asserts `IsEmpty`, `EmptyText`, `StatusMessage`) | Cell records both evidence types; no fake state forced |
+| No Cancel | Read-only page has no Cancel control (`cancelButtons=0`) and Refresh finishes on its own (`refreshFinished=True`) | Cancel column `N/A` with live evidence |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Agents row | Empty/Unavailable `PASS`, Cancel `N/A`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Agents error path (discovery failure), sandbox create/enable live (not available on Home), cache budget live, remaining V9-97 cells |
