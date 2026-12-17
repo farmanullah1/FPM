@@ -21,7 +21,7 @@ coding agent. Read it first, then only the documents the current card needs.
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.
-The plan and handoff files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`) are tracked since 2026-12-17 (D-085) so work resumes from a fresh clone. Read-only references and owner screenshots stay ignored.
+The plan, handoff and prompt Markdown files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `Prompts/*.md`, `New Prompts/**/*.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`) are tracked since 2026-12-17 (D-085, D-087) so work resumes from a fresh clone. Read-only references, `REA_REFERENCE_AUDIT.md`, owner screenshots and zip/installer files stay ignored.
 
 ## Non-negotiables
 

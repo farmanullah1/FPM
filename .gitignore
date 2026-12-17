@@ -82,20 +82,20 @@ android_actions.log
 platform-tools/
 
 # Agent and planning files (root-only, so tracked docs with the same name stay visible)
-# Tracked for handoff: ORDER.md, AGENT_STATE.md, FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md, docs/freebuff/.
-/BUILD_STATUS.md
-/PROJECT_SPEC.md
+# Tracked for handoff: ORDER.md, AGENT_STATE.md, BUILD_STATUS.md, PROJECT_SPEC.md,
+# FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md, docs/freebuff/, all prompt Markdown
+# in Prompts/ and New Prompts/, and FPM_FreeBuff_05_OPEN_SOURCE_INSTALLER_README.md.
 /REA_REFERENCE_AUDIT.md
 /rea/
 FPM_Master_*.md
 !/FPM_Master_Plan_v9.md
 !/FPM_Master_Plan_v8.2.md
 FPM_Master_Prompt*.md
-FPM_FreeBuff_*.md
-!/docs/freebuff/FPM_FreeBuff_*.md
 Farmanullah_PC_Manager_Master_Prompt*.md
 *_Master_Prompt*.md
-/Prompts/
+/Prompts/*
+!/Prompts/**/
+!/Prompts/*.md
 .claude/
 .cursor/
 .windsurf/
@@ -110,8 +110,10 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 /capture/
 /inbox/
 /.cloud-attachments/
-# Packaged copy with zip archives; canonical plan files are tracked in docs/freebuff/ and the root plans.
-/New Prompts/
+# Prompt package: track its Markdown instructions for handoff; zips and duplicate support files stay ignored.
+/New Prompts/**/*
+!/New Prompts/**/
+!/New Prompts/**/*.md
 /craft.json
 /feed.json
 /transcript.json

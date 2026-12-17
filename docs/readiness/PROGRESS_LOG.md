@@ -3591,3 +3591,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Toolbox 25 tools Workflows and Result updated |
 | Decisions | `docs/readiness/DECISIONS.md` D-086 | 10.0.16 pins recorded |
 | **Not checked** | — | Copy SHA-256 / OCR / color buttons live, other tools' actions, motion/perf for panels, remaining V9-97 live workflows |
+
+
+## 2026-12-17 — Prompt Markdown handoff (D-087)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Ignore policy | `.gitignore` updated; `New Prompts/**/*.md`, `Prompts/*.md`, `FPM_FreeBuff_05_OPEN_SOURCE_INSTALLER_README.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md` visible; `New Prompts` non-Markdown files/zips, `REA_REFERENCE_AUDIT.md`, `reference/`, `Screenshots/`, `.cloud-attachments/` ignored | Prompt and status Markdown tracked for reinstall handoff; binaries/zips/references stay off GitHub |
+| Local cleanup | Removed `New Prompts/.gitignore` (duplicate package file whose rules hid its own Markdown) | 82 Markdown files under `New Prompts/` and 12 under `Prompts/` are visible to Git |
+| Gate tools | `tools/repo-audit.py` forbids only `reference/`, `rea/`, `installer-output/`, `Screenshots/` and `REA_REFERENCE_AUDIT.md`; `tools/ignore-check.py` unchanged rules pass | `repo-audit.py` **0** errors (1282 files, 263 warnings); `ignore-check.py` **0** problems; audit tool tests **4 / 4** |
+| Docs sync | `AGENTS.md`, `docs/readiness/README.md`, `docs/readiness/DECISIONS.md` (D-087), `docs/dev/REPO_AUDIT.md` | Policy text matches |
+| Final verification | Build `0 / 0`, tests `1123 / 1123`, lint `0`, contrast PASS, i18n OK (82 files / 1177 keys / 0 literals), IconGen up to date, `repo-audit.py` 0 errors (1282 files, 263 warnings), `ignore-check.py` 0 problems, audit tool tests 4 / 4; live `audit-text-cleaner-uia.ps1` 6 / 6 PASS and `audit-popout-perf-uia.ps1` 8 / 8 PASS | All green; app copy result and popout/dialog perf re-confirmed live |
+| **Not checked** | — | Manual visual review of every screen; remaining V9-97 workflow cells (empty/error/cancel/long-running/reduced-motion/perf for several pages, listed in `docs/readiness/FEATURE_AUDIT.md`) |

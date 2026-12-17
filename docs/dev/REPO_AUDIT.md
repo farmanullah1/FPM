@@ -25,7 +25,7 @@ The working tree is small and text-heavy; the object store is not (F2).
 | Microsoft PC Manager installer | `git log --all --name-only` | **present in history** (F2); ignored today and never in the working tree |
 | Reference sources (`reference/`, `platform-tools/`) | `git log --all --name-only \| grep -E 'reference/\|platform-tools/'` | none, ever |
 | REA output (`REA_REFERENCE_AUDIT.md`, `/rea/`) | `git ls-files`, history scan | none tracked; both now ignored by root-scoped rules |
-| Agent/plan files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`) | `git ls-files -ci --exclude-standard` | tracked since 2026-12-17 (D-085) for reinstall handoff; `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `REA_REFERENCE_AUDIT.md`, `Prompts/` and `New Prompts/` stay ignored |
+| Agent/plan/prompt files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `Prompts/*.md`, `New Prompts/**/*.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`) | `git ls-files -ci --exclude-standard` | tracked since 2026-12-17 (D-085, D-087) for reinstall handoff; `REA_REFERENCE_AUDIT.md`, non-Markdown `New Prompts/` files, zips and local data stay ignored |
 | Build output (`bin/`, `obj/`, `artifacts/`, `installer-output/`, `publish/`, `*.trx`, `coverage/`) | `git ls-files`, `git check-ignore` | none tracked; all ignored |
 | Installer/release binaries (`*.exe`, `*.msi`, `*.msix`, `*.zip`, `*.nupkg`) | `git ls-files` | none tracked |
 | Secrets/signing (`.env*`, `*.pfx`, `*.p12`, `*.snk`, `*.pem`, `*.key`, `secrets.json`) | `git ls-files`, `git grep` patterns, `git log -S` | none tracked, no private-key or token pattern found in the tree or history |
@@ -73,8 +73,9 @@ Tracked assets needed to build or package are present: `app/PCManager.sln`, seve
 `tools/icons/*.json` (IconGen input), `docs/images/*.png` (README), `Assets/` icons, `installer/`
 script and text, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `AGENTS.md`, `.gitattributes` (CRLF for
 Windows, LF for `.sh`, binaries untouched). Ignored paths that a *reader* might expect
-(`BUILD_STATUS.md`, `PROJECT_SPEC.md`, `reference/`, `Screenshots/`) stay deliberately
-local-only (D-085); the plan files (`docs/freebuff/`, `AGENT_STATE.md`, `ORDER.md`) and
+(`reference/`, `REA_REFERENCE_AUDIT.md`, `Screenshots/`, zips/installers) stay deliberately
+local-only (D-085, D-087); the plan/prompt Markdown (`docs/freebuff/`, `AGENT_STATE.md`,
+`ORDER.md`, `Prompts/*.md`, `New Prompts/**/*.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`),
 `docs/readiness/` — including this file — are tracked.
 
 ## 5. Proof commands

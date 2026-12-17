@@ -6,11 +6,13 @@ which remains the working protocol, and `FPM_Master_Plan_v7.md`, which remains t
 specification. If this folder and those documents disagree, the plan documents win for product
 behaviour; this folder wins for process, status and evidence.
 
-The plan copies in `docs/freebuff/`, `AGENT_STATE.md`, `ORDER.md` and the root plan files
-(`FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`) are tracked since 2026-12-17 (D-085) so work
-can resume from a fresh clone. The read-only reference tree, owner screenshots, build output,
-installers and the `New Prompts/` package (with zip archives) stay local-only and git-ignored.
-This folder stays tracked; no status, decision, risk or evidence file depends on an ignored path.
+The plan copies in `docs/freebuff/`, `AGENT_STATE.md`, `ORDER.md`, the root plan files
+(`FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`), `Prompts/*.md`, the Markdown files in
+`New Prompts/`, `BUILD_STATUS.md` and `PROJECT_SPEC.md` are tracked since 2026-12-17 (D-085,
+D-087) so work can resume from a fresh clone. The read-only reference tree, `REA_REFERENCE_AUDIT.md`,
+owner screenshots, build output, installers, zips and the non-Markdown copies in `New Prompts/`
+stay local-only and git-ignored. This folder stays tracked; no status, decision, risk or evidence
+file depends on an ignored path.
 
 Status date: **2026-11-30**. Baseline commit: **`e307b89`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding, the Storage Map, quiet/focus mode, boot-time tracking, the Undo Center, portable mode, the Home Health Score, Storage Growth Watch, the FPM diagnostics card, the Settings Privacy & data card (2026-11-29), and the `--dev` instance with its capture tools (2026-11-30).
 
