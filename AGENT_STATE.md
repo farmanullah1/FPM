@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 80 DONE 2026-12-17**: added `tools/audit-toolbox-layout-import-errors-uia.ps1`; **8 / 8 PASS** Light & Dark (Toolbox layout import: malformed JSON → `Layout import failed: ...`; Version 2 and missing export file → `Layout import unavailable: choose a valid exported layout.`; saved layout/settings hashes unchanged; `Export layout` writes Version 1 JSON with 9 entries; dev files restored). `FEATURE_AUDIT.md` Toolbox row updated. **Not checked:** remaining toolbox workflow/actions, remaining V9-97 cells.
+
 - **V9-97 slice 79 DONE 2026-12-17**: added `tools/audit-agents-cache-budget-uia.ps1`; **6 / 6 PASS** Light & Dark (Agents cache budget 2/1/10 GB: display `1.02 GB measured of ...`, saved `AgentCacheBudgetBytes` 2147483648/1073741824/10737418240, over-budget alert visible at 1 GB and cleared at 10 GB; dev settings restored to 2 GB). `FEATURE_AUDIT.md` Agents row updated. **Not checked:** sandbox create/enable/error paths, remaining V9-97 cells.
 
 - **V9-97 slice 78 DONE 2026-12-17**: added `tools/audit-apps-hub-rows-uia.ps1`; **6 / 6 PASS** Light & Dark (Apps hub: `Deep uninstall` row opens `Search installed apps`; `Startup apps` row opens `Startup apps list` and `Filter startup apps`; `Microsoft Store` row present and enabled without invoking external Store; dev settings restored). `FEATURE_AUDIT.md` Apps row happy path PASS. **Not checked:** Store launch/error, process-enumeration refresh error, remaining V9-97 cells.

@@ -3860,3 +3860,17 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Agents row | Workflows and Result updated; Error paths remain not checked |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | Sandbox create/enable error paths, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Toolbox layout import validation and export
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-toolbox-layout-import-errors-uia.ps1`; `artifacts/v9-97-toolbox-layout-import-errors-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| Malformed JSON | `Import layout` with invalid export JSON | Status `Layout import failed: ...`; saved `toolbox.layout.json` and settings hashes unchanged; Light and Dark |
+| Unsupported version | `Import layout` with `{"Version":2,"Entries":[]}` | Status `Layout import unavailable: choose a valid exported layout.`; saved layout hash unchanged; Light and Dark |
+| Missing export file | Delete export file → `Import layout` | Same unavailable message; export file not recreated; layout hash unchanged; Light and Dark |
+| Valid export | `Export layout` | Export JSON written with `Version=1`, 9 entries; saved layout and settings unchanged; Light and Dark |
+| Safety / settings | Only export file written; no layout imported; dev settings/layout/export backed up and restored | No FPM process left; layout/export files removed again |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Workflows and Result updated |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | Remaining Toolbox live workflows/actions, remaining V9-97 cells |
