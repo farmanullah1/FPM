@@ -12,4 +12,7 @@ public interface IFloatingToolbarHost
     void Show();
 
     void Hide();
+
+    /// <summary>Shows the main window, or hands off to the full UI when running toolbar-only.</summary>
+    void OpenMainWindow();
 }

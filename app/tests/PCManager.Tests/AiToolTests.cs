@@ -285,6 +285,7 @@ public sealed class AiToolTests
         public bool IsVisible => false;
         public void Show() { }
         public void Hide() { }
+        public void OpenMainWindow() { }
     }
 
     private sealed class NoOpLauncher : IToolLauncher

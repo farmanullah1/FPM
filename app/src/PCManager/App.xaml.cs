@@ -1053,7 +1053,7 @@ public partial class App : Application
         logger?.Info("Tray smoke: route audit complete.");
     }
 
-    private void RequestShow()
+    internal void RequestShow()
     {
         if (_toolbarOnly)
         {
@@ -1156,6 +1156,10 @@ public partial class App : Application
         {
             string? cliFlag = PCManager.Core.Navigation.JumpListCatalog.ResolveCliFlag(surfaceKey);
             string launchArgs = cliFlag is null ? "--no-splash" : $"--no-splash {cliFlag}";
+            if (AppInfo.IsDevInstance)
+            {
+                launchArgs = "--dev " + launchArgs;
+            }
             Process.Start(new ProcessStartInfo(executable, launchArgs)
             {
                 UseShellExecute = true,

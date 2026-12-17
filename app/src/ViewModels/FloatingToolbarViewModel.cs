@@ -402,6 +402,13 @@ public sealed partial class FloatingToolbarViewModel : ObservableObject, IDispos
 
     private void OpenFpm()
     {
+        if (_toolbarHost is not null)
+        {
+            // The host shows the shell, or hands off to the full UI in toolbar-only mode.
+            _toolbarHost.OpenMainWindow();
+            return;
+        }
+
         Window? mainWindow = Application.Current?.MainWindow;
         if (mainWindow is null) return;
 

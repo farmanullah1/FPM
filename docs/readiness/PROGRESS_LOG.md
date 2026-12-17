@@ -3545,3 +3545,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py`; `py -3 tools/ignore-check.py` | **0** errors (1125 files checked, 202 warnings); **0** problems (1102 source files) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Onboarding/HelpSheet/About/ExitDialog `Perf trace` and `Result` updated |
 | **Not checked** | — | Onboarding error paths, tour perf trace, remaining V9-97 live workflows listed in `FEATURE_AUDIT.md` |
+
+
+## 2026-12-17 — V9-97 Undocked toolbar widgets and context menu live audit (+ Open fix)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Product fix | `FloatingToolbarViewModel.OpenFpm` → `IFloatingToolbarHost.OpenMainWindow` (`FloatingToolbarHost` → `App.RequestShow`); `HandOffToFullUi` passes `--dev` in dev runs | In toolbar-only mode `Open` did nothing because `Application.MainWindow` was the toolbar window; it now hands off to the full UI. Build `0 / 0` |
+| Toolbar widgets audit | Added `tools/audit-toolbar-widgets-uia.ps1`; `artifacts/v9-97-toolbar-widgets-uia.csv` | **6 / 6** rows `PASS` in Light and Dark (`ToolbarDock=0` seeded, dev settings restored): `Focus timer` starts (`Focus 24:59`) then pauses; right-click context menu lists 13 items and closes on Esc; `Open FPM Window` hands off to the full UI (`FPM DEV` window; hand-off process closed) |
+| Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` 82 files / 1177 keys / 0 literals, `repo-audit.py` 0 errors (202 warnings), `ignore-check.py` 0 problems | All green |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path and Result updated |
+| **Not checked** | — | Screenshot/Notepad/Calculator/Task Manager/Links/Edit toolbar widget launches (side effects), context menu actions, remaining V9-97 live workflows |

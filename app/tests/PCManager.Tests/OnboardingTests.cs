@@ -157,5 +157,7 @@ public sealed class OnboardingTests
             IsVisible = false;
             HideCount++;
         }
+
+        public void OpenMainWindow() { }
     }
 }

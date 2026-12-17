@@ -37,4 +37,12 @@ public sealed class FloatingToolbarHost : IFloatingToolbarHost
             _window.Hide();
         }
     }
+
+    public void OpenMainWindow()
+    {
+        if (System.Windows.Application.Current is App app)
+        {
+            app.RequestShow();
+        }
+    }
 }
