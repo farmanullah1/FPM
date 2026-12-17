@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 89 DONE 2026-12-17**: added `tools/audit-debloat-errors-cancel-uia.ps1`; **4 / 4 PASS** Light & Dark (`Review debloat changes` → `Cancel` closes cleanly; `Import debloat preset` with malformed JSON → `Import refused: The preset file is not valid JSON: ...`; dev settings restored). `FEATURE_AUDIT.md` Debloat Error paths and Cancel cells are now **PASS**. **Not checked:** Debloat apply/undo, Android connected-device actions, remaining `V9-97` cells.
+
 - **V9-97 slice 88 DONE 2026-12-17**: extended `tools/audit-deep-uninstall-actions-uia.ps1` with `EmptyLeftoverTarget` (`Enter an application name to scan for leftovers.`) and `ScanAppLeftovers` (`No orphaned remnants or leftovers detected for 'Microsoft Edge'.`); **10 / 10 PASS** Light & Dark. `FEATURE_AUDIT.md` Deep uninstall Error paths cell is now **PASS**. **Not checked:** Deep uninstall live uninstall execution, Store tab actions, remaining `V9-97` cells.
 
 - **V9-97 slice 87 DONE 2026-12-17**: extended `tools/audit-files-actions-uia.ps1` with `ScanLargeFiles` (`88 files · 27.6 GB`) and `ScanDuplicates` (`100 duplicate sets · 2.87 GB wasted`) read-only scans; **8 / 8 PASS** Light & Dark. `FEATURE_AUDIT.md` Files row updated. **Not checked:** Files Recycle Bin move, error paths, remaining `V9-97` cells.

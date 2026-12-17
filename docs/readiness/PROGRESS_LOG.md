@@ -3949,3 +3949,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | ScanAppLeftovers | `Scan app leftovers` on first installed app | `No orphaned remnants or leftovers detected for 'Microsoft Edge'.` shown; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Deep uninstall row | Workflows, Happy path, Error paths (`PASS`), and Result updated |
 | **Not checked** | — | Deep uninstall live uninstall execution, Store tab actions, remaining `V9-97` cells |
+
+## 2026-12-17 — V9-97 Debloat Review/Cancel & invalid preset import error (slice 89)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-debloat-errors-cancel-uia.ps1`; `artifacts/v9-97-debloat-errors-cancel-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark); dev settings backed up and restored with opt-in toggles off |
+| ReviewCancel | `Review debloat changes` → `Cancel` | Review panel opens and closes cleanly without applying changes; Light and Dark |
+| InvalidPresetImport | `Import debloat preset` with malformed `.json` | `Import refused: The preset file is not valid JSON: ...`; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Debloat row | Workflows, Error paths (`PASS`), Cancel (`PASS`), and Result updated |
+| **Not checked** | — | Debloat apply/undo, Android connected-device actions, remaining `V9-97` cells |
