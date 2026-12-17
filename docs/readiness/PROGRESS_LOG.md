@@ -3699,3 +3699,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Deep uninstall row | Cancel `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Deep uninstall error paths, live uninstall allow path, leftover scan/clean flows, Store app uninstall, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Troubleshoot initial empty result state
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-troubleshoot-empty-uia.ps1`; `artifacts/v9-97-troubleshoot-empty-uia.csv` | **4 / 4** rows `PASS` in Light and Dark |
+| Empty state | On open/Refresh: `No troubleshoot action has been run.` visible and the confirm bar (`Cancel`) hidden; select `Diagnose network` → preview `Run read-only network diagnostics. No network settings are changed.`; click `Cancel` → `Fix cancelled. Nothing was run.` and the confirm bar hidden again | Initial empty-result state verified; no fix executed; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Empty/Unavailable `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Troubleshoot error paths, live fix execution (requires elevation), remaining V9-97 cells |
