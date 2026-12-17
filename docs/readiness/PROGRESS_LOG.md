@@ -3733,3 +3733,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Live UI | `smoke.ps1` **3 / 3**; `a11y-smoke.ps1` pass; `audit-features-uia.ps1` **32 / 32**; `audit-reduced-motion-uia.ps1` **32 / 32**; `audit-dialogs-uia.ps1` **92 / 92**; `audit-popups-uia.ps1` **18 / 18** | 0 failures, 0 unnamed focusable, responsive; waits raised to 800 ms after page selection in the feature and reduced-motion audits |
 | Handoff | Commit and push to `origin/main` | Pushed for Windows reinstall resume |
 | **Not checked** | — | Owner-only hardware/GitHub/release/history steps, destructive/network/elevated actions, remaining V9-97 cells, Rust gates, installer rebuild, human visual review |
+
+
+## 2026-12-17 — V9-97 Storage plan cancel and Cleanup Center button names
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-storage-cancel-plan-uia.ps1`; `artifacts/v9-97-storage-cancel-plan-uia.csv` | **4 / 4** rows `PASS` in Light and Dark |
+| Cancel flow | Deep cleanup `Advanced` tab: `Quick Scan` measures 12 rows; `proceed` → `Review command` shows `You are about to delete 9 item(s), 427.44 MB. Confirm below to run the plan.` and `Confirm and clean`; `Cancel` → `Plan cancelled. Nothing was deleted.`, `Confirm and clean` hidden, cleanup history hash unchanged | Nothing deleted; `Confirm and clean` never clicked; Light and Dark |
+| Accessibility fix | `CleanupCenterView.xaml` `Deep cleanup` and `Quick Scan` buttons now have localized automation names (`Ui_a28fd8321b`, `Ui_cd25158781`) | Fixes two unnamed buttons on the Cleanup Center Advanced tab |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage row | Cancel `PASS`; Workflows and Result updated |
+| Gates | build, tests, lint, contrast, i18n, IconGen, repo-audit, ignore-check, audit tool tests | See `AGENT_STATE.md` fresh output |
+| **Not checked** | — | Storage cleanup execution/DISM/disk analysis/error/empty paths; remaining V9-97 cells |

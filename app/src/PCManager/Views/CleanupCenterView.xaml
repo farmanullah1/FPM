@@ -24,6 +24,7 @@
                             <Button Style="{StaticResource PrimaryButton}"
                                     Margin="{StaticResource Thickness.Right.2}"
                                     Command="{Binding OpenDeepCleanupCommand}"
+                                    AutomationProperties.Name="{loc:Name Ui_a28fd8321b}"
                                     ToolTip="{Binding Path=[Ui_3223885a27], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:Icon3D Key="DeepCleanup" Size="14" Tint="Neutral" Margin="{StaticResource Thickness.1}" />
@@ -31,7 +32,8 @@
                                 </StackPanel>
                             </Button>
                             <Button Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding ScanCleanupCommand}">
+                                    Command="{Binding ScanCleanupCommand}"
+                                    AutomationProperties.Name="{loc:Name Ui_cd25158781}">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:Icon3D Key="Scan" Size="14" Margin="{StaticResource Thickness.1}" />
                                     <TextBlock Text="{Binding Path=[Ui_cd25158781], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" VerticalAlignment="Center" />
