@@ -7,6 +7,7 @@
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
 - **V9-97 slice 67 DONE 2026-12-17**: added `tools/audit-troubleshoot-empty-uia.ps1`; **4 / 4 PASS** Light & Dark (initial `No troubleshoot action has been run.` with hidden confirm bar; Diagnose network preview; Cancel -> `Fix cancelled. Nothing was run.` bar hidden). `FEATURE_AUDIT.md` Troubleshoot Empty/Unavailable PASS.
+- **V9-97 slice 68 DONE 2026-12-17**: added `tools/audit-protection-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (after Refresh status the four not-run prompts are visible: no quick scan requested, pop-up scan prompt, network diagnostics prompt, speed test not run; no scan running). `FEATURE_AUDIT.md` Protection Empty/Unavailable PASS.
 
 - **V9-97 slice 66 DONE 2026-12-17**: added `tools/audit-deep-uninstall-cancel-uia.ps1`; **2 / 2 PASS** Light & Dark (first `Uninstall app` -> `Uninstall application` dialog -> No closes; 73 apps before/after, nothing uninstalled). `FEATURE_AUDIT.md` Deep uninstall Cancel PASS.
 

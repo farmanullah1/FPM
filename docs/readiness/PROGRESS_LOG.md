@@ -3710,3 +3710,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Empty/Unavailable `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Troubleshoot error paths, live fix execution (requires elevation), remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Protection initial empty states
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-protection-empty-uia.ps1`; `artifacts/v9-97-protection-empty-uia.csv` | **2 / 2** rows `PASS` in Light and Dark |
+| Empty state | After `Refresh status`, before any scan or test: `No quick scan has been requested.`, `Scan to list apps that currently own visible windows.`, `Check your active adapter, DNS response, and latency.`, `Not run yet. The test downloads from the endpoint above.`; no quick scan running | Not-run prompts verified; no test or scan started; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Protection row | Empty/Unavailable `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Protection error paths, DNS/network/Windows Update/pop-up/hosts actions, remaining V9-97 cells |
