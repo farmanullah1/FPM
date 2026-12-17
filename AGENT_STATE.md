@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 65 DONE 2026-12-17**: added `tools/audit-debloat-android-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (Android tab with no phone: ADB NoDevice status, `No device listed`, no-device onboarding, empty devices combo, no fake rows; settings restored with toggles off). `FEATURE_AUDIT.md` Debloat Empty/Unavailable PASS.
+
 - **V9-97 slice 64 DONE 2026-12-17**: added `tools/audit-app-updates-cancel-empty-uia.ps1`; **6 / 6 PASS** Light & Dark (18 updates listed; `Nothing selected` + update button disabled; select one -> enabled; `Update selected apps` confirmation dialog -> No closes, 18 rows and selection kept, nothing updated). `FEATURE_AUDIT.md` App updates Empty/Unavailable PASS (winget unavailable by `AppUpdateTests`) + Cancel PASS.
 
 - **V9-97 slice 63 DONE 2026-12-17**: added `tools/audit-files-review-empty-uia.ps1`; **6 / 6 PASS** Light & Dark (initial `Not scanned yet.` + `Nothing selected` + review disabled; selected Downloads file opens review sheet; `Cancel recycle review` closes it with 8 rows and selection kept, nothing moved). `FEATURE_AUDIT.md` Files Empty/Unavailable + Cancel PASS.

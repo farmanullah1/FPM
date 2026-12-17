@@ -3676,3 +3676,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` App updates row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | App updates error paths, live Update selected (Yes) flow, zero-update live screen, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Debloat Android no-device unavailable state
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-debloat-android-empty-uia.ps1`; `artifacts/v9-97-debloat-android-empty-uia.csv` | **2 / 2** rows `PASS` in Light and Dark |
+| State driven | Settings → Features toggles on (`Windows debloat`, `Android debloat`), open Debloat → `Android tab` with no phone connected; wait for ADB status | `ADB status: NoDevice — No Android device is connected.`; `No device listed`; no-device onboarding reason; `Android devices` combo and `Android device info` present; no fake device rows |
+| Cleanup | Dev settings file backed up before the run and restored in `finally`; checked after run: `WindowsDebloatEnabled=false`, `AndroidDebloatEnabled=false` | Opt-in stays off by default |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Debloat row | Empty/Unavailable `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Debloat error paths, Windows apply/scan, Android device/connect/apply flows, remaining V9-97 cells |
