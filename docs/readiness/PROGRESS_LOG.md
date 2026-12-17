@@ -3921,3 +3921,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | EndTaskCancel | Harmless hidden `powershell` background process; Background tab → End → `Keep the app running` | Confirm bar opens and closes on `Keep the app running`, dummy process stays alive and listed, temp process stopped in `finally`; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Process row | Workflows, Cancel (`PASS`), and Result updated |
 | **Not checked** | — | Process End-task execution, error paths, Sort dropdown, remaining `V9-97` cells |
+
+## 2026-12-17 — V9-97 Troubleshoot Check FPM readiness execution (slice 86)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-troubleshoot-actions-uia.ps1`; `artifacts/v9-97-troubleshoot-actions-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| RunFpmReadiness | `FPM troubleshoot fixes` → `Check FPM readiness` → `Confirm and run` | Confirm bar closes and status shows `Verified · All 5 readiness checks passed. FPM subsystems are operating normally.`; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Workflows, Happy path, and Result updated |
+| **Not checked** | — | Troubleshoot error paths, elevated fixes, remaining `V9-97` cells |

@@ -163,6 +163,34 @@ foreach ($theme in @('Light', 'Dark')) {
             throw "Cancel did not close confirm bar or app exited ($theme)"
         }
         Add-Row 'SelectAndCancel' $theme 'PASS' "preview='Diagnose network' cancelled; responsive=$responsive"
+
+        $fpmBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $readinessBtn2 = Wait-FixButton $win 'Check FPM readiness'
+        if (-not $readinessBtn2) { throw "Check FPM readiness missing before run ($theme)" }
+        $readinessBtn2.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $confirmBtn = Wait-Control $win 'Confirm and run' ([System.Windows.Automation.ControlType]::Button) 5000
+        if (-not $confirmBtn) { throw "Confirm and run button not shown ($theme)" }
+        $confirmBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+
+        $runMsg = $null
+        $deadline = (Get-Date).AddSeconds(10)
+        $tCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::Text)
+        while ((Get-Date) -lt $deadline -and -not $runMsg) {
+            foreach ($t in $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tCond)) {
+                try {
+                    $name = $t.Current.Name
+                    if ($name -match '^(Verified|Failed)\s') {
+                        $runMsg = $name; break
+                    }
+                } catch { }
+            }
+            if (-not $runMsg) { Start-Sleep -Milliseconds 150 }
+        }
+        $confirmGone = -not (Find-Control $win 'Confirm and run' ([System.Windows.Automation.ControlType]::Button))
+        $runOk = ($runMsg -match '^Verified\s' -and $confirmGone -and (-not $proc.HasExited))
+        Add-Row 'RunFpmReadiness' $theme $(if ($runOk) { 'PASS' } else { 'FAIL' }) "msg='$runMsg';confirmGone=$confirmGone"
     } finally {
         if ($proc) { Stop-Instance $proc.Id }
     }
