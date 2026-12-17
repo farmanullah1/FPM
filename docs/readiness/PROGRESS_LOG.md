@@ -3939,3 +3939,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Large files & Duplicates scans | `Large files tab` → `Files: Scan`; `Duplicates tab` → `Files: Scan` | `LargeFilesSummary` = `88 files · 27.6 GB`; `DuplicatesSummary` = `100 duplicate sets · 2.87 GB wasted`; both complete without freeze in Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Files row | Workflows, Happy path, Long-running, and Result updated |
 | **Not checked** | — | Files Recycle Bin move, error paths, remaining `V9-97` cells |
+
+## 2026-12-17 — V9-97 Deep uninstall leftover scan & empty-target error (slice 88)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-deep-uninstall-actions-uia.ps1`; `artifacts/v9-97-deep-uninstall-actions-uia.csv` | **10 / 10** rows `PASS` (5 checks × Light and Dark) |
+| EmptyLeftoverTarget | `Scan for leftovers` clicked with empty `LeftoverTargetApp` | `Enter an application name to scan for leftovers.` shown; Light and Dark |
+| ScanAppLeftovers | `Scan app leftovers` on first installed app | `No orphaned remnants or leftovers detected for 'Microsoft Edge'.` shown; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Deep uninstall row | Workflows, Happy path, Error paths (`PASS`), and Result updated |
+| **Not checked** | — | Deep uninstall live uninstall execution, Store tab actions, remaining `V9-97` cells |

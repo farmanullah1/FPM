@@ -133,6 +133,34 @@ foreach ($theme in @('Light', 'Dark')) {
         Start-Sleep -Milliseconds 350
         $restoredCount = $appsList.FindAll([System.Windows.Automation.TreeScope]::Children, [System.Windows.Automation.Condition]::TrueCondition).Count
         Add-Row 'SearchClear' $theme $(if ($restoredCount -eq $initialCount) { 'PASS' } else { 'FAIL' }) "restoredCount=$restoredCount"
+
+        # Empty-target leftover scan validation error
+        $scanLeftoversBtn = Wait-Control $win 'Scan for leftovers' ([System.Windows.Automation.ControlType]::Button)
+        if (-not $scanLeftoversBtn) { throw "Scan for leftovers button not found ($theme)" }
+        $scanLeftoversBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $emptyErr = Wait-Control $win 'Enter an application name to scan for leftovers.' ([System.Windows.Automation.ControlType]::Text) 5000
+        Add-Row 'EmptyLeftoverTarget' $theme $(if ($emptyErr) { 'PASS' } else { 'FAIL' }) "errorFound=$([bool]$emptyErr)"
+
+        # Read-only leftover scan on the first installed app
+        $scanAppBtn = Find-Control $win 'Scan app leftovers' ([System.Windows.Automation.ControlType]::Button)
+        if (-not $scanAppBtn) { throw "Scan app leftovers button not found ($theme)" }
+        $scanAppBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $leftoverSummary = $null
+        $deadline = (Get-Date).AddSeconds(20)
+        $tCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::Text)
+        while ((Get-Date) -lt $deadline -and -not $leftoverSummary) {
+            foreach ($t in $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tCond)) {
+                try {
+                    if ($t.Current.Name -match '^(Found \d+ leftover remnants|No orphaned remnants or leftovers detected)') {
+                        $leftoverSummary = $t.Current.Name; break
+                    }
+                } catch { }
+            }
+            if (-not $leftoverSummary) { Start-Sleep -Milliseconds 150 }
+        }
+        Add-Row 'ScanAppLeftovers' $theme $(if ($leftoverSummary -and -not $proc.HasExited) { 'PASS' } else { 'FAIL' }) "summary='$leftoverSummary'"
     } finally {
         if ($proc) { Stop-Instance $proc.Id }
     }
