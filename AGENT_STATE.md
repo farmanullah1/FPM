@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 84 DONE 2026-12-17**: extended `tools/audit-settings-transfer-uia.ps1` with live native file-picker `ExportRoundTrip` and `ImportRoundTrip` (`Settings imported. ...` confirmed, temp file removed, dev settings restored); **8 / 8 PASS** Light & Dark. `FEATURE_AUDIT.md` Settings row is now **PASS**. **Not checked:** remaining `V9-97` cells on other pages.
+
 - **V9-97 slice 83 DONE 2026-12-17**: extended `tools/audit-toolbar-widgets-uia.ps1` with `WidgetEditToolbar` (`Edit toolbar layout` opens `Toolbox` Desktop toolbar editor with `Unavailable metrics` visible); **8 / 8 PASS** Light & Dark (dev settings restored). `FEATURE_AUDIT.md` Floating toolbar row updated. **Not checked:** external widget launches (screenshot/notepad/calculator/task manager/links), remaining V9-97 cells.
 
 - **V9-97 slice 82 DONE 2026-12-17**: extended `tools/audit-toolbox-panels-uia.ps1` with `Image resize happy` (`40×20` temp PNG → max side `20` → `20×10` output PNG + `Saved 20 x 10 px ...`, temp files removed); **40 / 40 PASS** Light & Dark. `FEATURE_AUDIT.md` Toolbox 25 tools row updated. **Not checked:** OCR/color live capture, remaining V9-97 cells.

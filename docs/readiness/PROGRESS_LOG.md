@@ -3903,3 +3903,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Safety / settings | Dev settings backed up and restored | No FPM process left |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Floating toolbar row | Workflows updated with `Edit toolbar layout` widget launch |
 | **Not checked** | — | Remaining external toolbar widget launches (screenshot, notepad, calculator, task manager, quick links), remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Settings Export/Import live round-trip (slice 84)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-settings-transfer-uia.ps1`; `artifacts/v9-97-settings-transfer-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| Live Export & Import | `Export settings file` → `Export FPM settings` saves temp JSON; `Import settings file` → `Import FPM settings` imports it | Valid JSON exported; status `Settings imported. Theme, Smart Boost, quarantine, motion and desktop-follow preferences were applied.`; temp file removed, dev settings backed up and restored; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Settings row | Workflows, Happy path, and Result updated (**PASS**) |
+| **Not checked** | — | Remaining `V9-97` cells on other pages |

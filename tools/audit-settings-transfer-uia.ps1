@@ -12,7 +12,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
@@ -27,6 +27,9 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $exe = (Resolve-Path (Join-Path $repoRoot $ExePath)).Path
 $outPath = Join-Path $repoRoot $OutCsv
 New-Item -ItemType Directory -Force (Split-Path -Parent $outPath) | Out-Null
+$settingsPath = Join-Path $env:LOCALAPPDATA 'FPM-dev\settings.json'
+$backupPath = Join-Path $repoRoot 'artifacts/settings-dev-backup-transfer.json'
+$exportTemp = Join-Path $env:TEMP 'v9-97-settings-export.json'
 
 function Find-Window([int]$ProcessId, [string]$Title, [int]$TimeoutSeconds = 45) {
     $root = [System.Windows.Automation.AutomationElement]::RootElement
@@ -112,8 +115,11 @@ function Add-Row([string]$action, [string]$theme, [string]$result, [string]$note
     Write-Output $line
 }
 
+if (Test-Path $settingsPath) { Copy-Item $settingsPath $backupPath -Force }
+try {
 foreach ($theme in @('Light', 'Dark')) {
     $proc = $null
+    Remove-Item $exportTemp -Force -ErrorAction SilentlyContinue
     try {
         $proc = Start-Process -FilePath $exe -ArgumentList '--dev', '--no-splash', '--theme', $theme.ToLowerInvariant() -PassThru
         $win = Find-Window -ProcessId $proc.Id -Title 'FPM DEV' -TimeoutSeconds 45
@@ -155,8 +161,66 @@ foreach ($theme in @('Light', 'Dark')) {
             $responsive = (-not $proc.HasExited)
             Add-Row $item.Action $theme $(if ($responsive) { 'PASS' } else { 'FAIL' }) "dialog='$($item.Dialog)'; cancelled; responsive=$responsive"
         }
+
+        # Live Export -> Import round-trip via native file dialogs.
+        $expBtn = Find-Control $win 'Export settings file' ([System.Windows.Automation.ControlType]::Button)
+        $expBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $expDlg = Find-Dialog -ProcessId $proc.Id -OwnerWin $win -Title 'Export FPM settings' -TimeoutMs 8000
+        if (-not $expDlg) { throw "Export FPM settings dialog did not open for round-trip ($theme)" }
+        [void][SettingsTransferWin32]::SetForegroundWindow([IntPtr]$expDlg.Current.NativeWindowHandle)
+        Start-Sleep -Milliseconds 350
+        [System.Windows.Forms.SendKeys]::SendWait('%n')
+        Start-Sleep -Milliseconds 250
+        [System.Windows.Forms.SendKeys]::SendWait($exportTemp)
+        Start-Sleep -Milliseconds 250
+        [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+        $deadline = (Get-Date).AddSeconds(6)
+        while ((Get-Date) -lt $deadline -and (Find-Dialog -ProcessId $proc.Id -OwnerWin $win -Title 'Export FPM settings' -TimeoutMs 400)) {
+            Start-Sleep -Milliseconds 150
+        }
+        Start-Sleep -Milliseconds 400
+        $exported = Test-Path $exportTemp
+        $validJson = $false
+        if ($exported) {
+            try { $null = Get-Content $exportTemp -Raw | ConvertFrom-Json; $validJson = $true } catch { }
+        }
+        $respExp = (-not $proc.HasExited)
+        Add-Row 'ExportRoundTrip' $theme $(if ($exported -and $validJson -and $respExp) { 'PASS' } else { 'FAIL' }) "exported=$exported;validJson=$validJson;responsive=$respExp"
+
+        $impBtn = Find-Control $win 'Import settings file' ([System.Windows.Automation.ControlType]::Button)
+        $impBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        $impDlg = Find-Dialog -ProcessId $proc.Id -OwnerWin $win -Title 'Import FPM settings' -TimeoutMs 8000
+        if (-not $impDlg) { throw "Import FPM settings dialog did not open for round-trip ($theme)" }
+        [void][SettingsTransferWin32]::SetForegroundWindow([IntPtr]$impDlg.Current.NativeWindowHandle)
+        Start-Sleep -Milliseconds 350
+        [System.Windows.Forms.SendKeys]::SendWait('%n')
+        Start-Sleep -Milliseconds 250
+        [System.Windows.Forms.SendKeys]::SendWait($exportTemp)
+        Start-Sleep -Milliseconds 250
+        [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+        $deadline2 = (Get-Date).AddSeconds(6)
+        while ((Get-Date) -lt $deadline2 -and (Find-Dialog -ProcessId $proc.Id -OwnerWin $win -Title 'Import FPM settings' -TimeoutMs 400)) {
+            Start-Sleep -Milliseconds 150
+        }
+        Start-Sleep -Milliseconds 500
+        $importedMsg = $null
+        $tCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::Text)
+        foreach ($t in $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tCond)) {
+            try { if ($t.Current.Name -match 'Imported|settings') { if ($t.Current.Name -match 'Imported') { $importedMsg = $t.Current.Name; break } } } catch { }
+        }
+        $respImp = (-not $proc.HasExited)
+        Add-Row 'ImportRoundTrip' $theme $(if ($importedMsg -and $respImp) { 'PASS' } else { 'FAIL' }) "status='$importedMsg';responsive=$respImp"
     } finally {
+        Remove-Item $exportTemp -Force -ErrorAction SilentlyContinue
         if ($proc) { Stop-Instance $proc.Id }
+    }
+}
+} finally {
+    if (Test-Path $backupPath) {
+        Copy-Item $backupPath $settingsPath -Force
+        Remove-Item $backupPath -Force
     }
 }
 
