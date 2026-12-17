@@ -3806,3 +3806,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage and Deep cleanup window rows | Error paths `PASS`; Workflows and Results updated |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | Confirm deletion, clean/undo workflows, DISM, disk analysis, empty-quarantine state, Health check window errors/empty, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Protection input-validation errors
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-protection-errors-uia.ps1`; `artifacts/v9-97-protection-errors-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| Hosts invalid domain | Hosts box `not a domain` → `Block domains` | `'not' is not a valid domain name.`; input retained; hosts file hash unchanged; Light and Dark |
+| Hosts empty | Hosts box empty → `Block domains` | `Enter at least one domain to block.`; hosts file hash unchanged; Light and Dark |
+| Speed-test endpoint | Endpoint `ftp://example.invalid` → `Speed test`; empty → `Speed test` | `The speed-test endpoint must be an absolute http(s) URL.` then `Enter a speed-test endpoint URL.`; no download attempted; Light and Dark |
+| Dev settings | Backed up and restored | `SpeedTestEndpoint` back to `https://speed.cloudflare.com/__down?bytes=10000000`; no FPM process left |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Protection row | Error paths `PASS`; Workflows and Result updated |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | DNS flush, network diagnostics, Windows Update, pop-up scan/allow/history, hosts apply/remove UAC path, remaining V9-97 cells |
