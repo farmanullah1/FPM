@@ -3795,3 +3795,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Error paths `PASS`; Workflows and Result updated |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | Other Toolbox live workflows/actions (OCR/resize/color/SHA-1/MD5/Copy), remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Cleanup Center invalid approval commands
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-cleanup-invalid-command-uia.ps1`; `artifacts/v9-97-cleanup-invalid-command-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark) |
+| Unknown command | Deep cleanup window (`--cleanup-smoke`) → Advanced tab → approval box `bogus` → `Review command` | `"bogus" is not one of the three approval commands. Use "proceed", "only 1, 2" or "keep 1, 2". Ranges such as "only 3-7" also work.`; `Confirm and clean` hidden; cleanup history hash unchanged; responsive; Light and Dark |
+| Duplicate item number | Approval box `only 1,1` → `Review command` | `Number 1 appears twice. Use "proceed", "only 1, 2" or "keep 1, 2". Ranges such as "only 3-7" also work.`; `Confirm and clean` hidden; cleanup history hash unchanged; responsive; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Storage and Deep cleanup window rows | Error paths `PASS`; Workflows and Results updated |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | Confirm deletion, clean/undo workflows, DISM, disk analysis, empty-quarantine state, Health check window errors/empty, remaining V9-97 cells |
