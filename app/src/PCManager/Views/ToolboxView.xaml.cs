@@ -28,7 +28,9 @@ public partial class ToolboxView : UserControl
         e.Handled = true;
         if (DataContext is ToolboxViewModel viewModel)
         {
-            viewModel.RecordShortcut(Keyboard.Modifiers, e.Key);
+            // Alt chords arrive as Key.System; the pressed key is in SystemKey.
+            Key key = e.Key == Key.System ? e.SystemKey : e.Key;
+            viewModel.RecordShortcut(Keyboard.Modifiers, key);
         }
     }
 }

@@ -3782,3 +3782,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Home row | Workflows and Result updated (consent initial hidden, panel, Cancel, Skip, remember Skip, persisted no-ask PASS); consent allow/temp release still open |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | `Release safe temp files` allow path (would delete safe temp files), Home empty/error paths, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Toolbox shortcut recorder error paths
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-toolbox-shortcut-errors-uia.ps1`; `artifacts/v9-97-toolbox-shortcut-errors-uia.csv` | **6 / 6** rows `PASS` (3 checks × Light and Dark) |
+| Reserved chord | Seed `GlobalHotkeyEnabled=false` so the FPM-reserved `Ctrl+Alt+Shift+H` chord reaches the focused `Capture & Act shortcut` box (another process owns `Ctrl+Shift+A` on this PC); send the chord | Status `Ctrl+Alt+Shift+H is reserved by Windows or FPM. Choose another shortcut.`; box and `CircleToActShortcut` stay `Ctrl+Alt+Shift+Y`; Light and Dark |
+| No modifier | Focus the recorder box and send plain `b` | Status `The shortcut needs a modifier (Ctrl, Alt, Shift or Win) and a key.`; box and setting stay unchanged; Light and Dark |
+| Alt chord fix | `ToolboxView.xaml.cs` now maps `Key.System` to `SystemKey` before calling `RecordShortcut` | Alt chords reach `AiShortcut.TryValidate` instead of being reported as a non-modifier key |
+| Dev settings | Backed up and restored | `GlobalHotkeyEnabled` back to `true`, `CircleToActShortcut` back to `Ctrl+Alt+Shift+Y`; no FPM process left |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Error paths `PASS`; Workflows and Result updated |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | Other Toolbox live workflows/actions (OCR/resize/color/SHA-1/MD5/Copy), remaining V9-97 cells |
