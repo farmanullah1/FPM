@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 73 DONE 2026-12-17**: added `tools/audit-home-consent-uia.ps1`; **12 / 12 PASS** Light & Dark (no consent question before Boosting; panel shows question + `Release safe temp files` / `Skip temp files this time` / `Cancel Boost consent` + remember checkbox; Cancel closes with 0 Boost runs; Skip runs Boost keeping Ask; remember + Skip saves Never (2); fresh launch with Never never asks and runs Boost). Dev settings restored (Ask=0 seeded, backup back to 1); no temp files released. `FEATURE_AUDIT.md` Home row updated. **Not checked:** Release safe temp files allow path (deletes temp files), Home empty/error paths.
+
 - **V9-97 slice 72 DONE 2026-12-17**: added `tools/audit-startup-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (`Set startup New baseline` then `New` filter shows 0 rows; dev settings restored with baseline 215). `FEATURE_AUDIT.md` Startup Empty/Unavailable PASS.
 
 - **V9-97 slice 71 DONE 2026-12-17**: added `tools/audit-storage-empty-uia.ps1`; **2 / 2 PASS** Light & Dark (Storage Duplicate files card shows `Scan for identical files to see what can be removed.` and `Scan duplicate files` before scan, no fake rows). `FEATURE_AUDIT.md` Storage Empty/Unavailable PASS; empty-quarantine message not live-reachable (4,368 entries).

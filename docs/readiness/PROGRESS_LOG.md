@@ -3767,3 +3767,18 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Startup row | Empty/Unavailable `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Startup toggle/baseline reset/error paths, remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Home Boost inline temp-file consent
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-home-consent-uia.ps1`; `artifacts/v9-97-home-consent-uia.csv` | **12 / 12** rows `PASS` (6 checks × Light and Dark) |
+| Initial state | Home before any Boost | No consent question visible, `BoostTempConsent=0` (Ask); dev settings seeded and restored (back to 1) |
+| Consent panel | Click `Boost` | Question `Release 301.37 MB of safe temporary files from your own temp folder?`; `Release safe temp files`, `Skip temp files this time`, `Cancel Boost consent` buttons and `Don't ask again for safe temp files` checkbox present (Light & Dark) |
+| Cancel | `Cancel Boost consent` | Panel closes; 0 manual Boost runs logged; setting stays Ask |
+| Skip | `Skip temp files this time` (remember off) | `Boost complete.`; 1 manual Boost run; `BoostTempConsent` stays 0; log shows `0 bytes of temp removed` |
+| Remember Skip | Toggle remember, then `Skip temp files this time` | `Boost complete.`; 1 manual Boost run; `BoostTempConsent` saved as 2 (Never); log `Boost temp-file consent remembered: Never release temp files.` |
+| Persisted no-ask | Fresh launch with `BoostTempConsent=2`, click Boost | No consent question seen for 1.5 s; `Boost complete.`; 1 manual Boost run; setting stays 2; `0 bytes of temp removed` |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Home row | Workflows and Result updated (consent initial hidden, panel, Cancel, Skip, remember Skip, persisted no-ask PASS); consent allow/temp release still open |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | `Release safe temp files` allow path (would delete safe temp files), Home empty/error paths, remaining V9-97 cells |
