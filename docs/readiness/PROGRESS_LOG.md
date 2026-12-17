@@ -3556,3 +3556,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` 82 files / 1177 keys / 0 literals, `repo-audit.py` 0 errors (202 warnings), `ignore-check.py` 0 problems | All green |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path and Result updated |
 | **Not checked** | — | Screenshot/Notepad/Calculator/Task Manager/Links/Edit toolbar widget launches (side effects), context menu actions, remaining V9-97 live workflows |
+
+
+## 2026-12-17 — V9-97 Toolbar context menu actions live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Toolbar menu actions audit | Added `tools/audit-toolbar-menu-uia.ps1`; `artifacts/v9-97-toolbar-menu-uia.csv` | **14 / 14** rows `PASS` in Light and Dark (`ToolbarDock=0` seeded, dev settings backed up and restored): `Dock left` → `ToolbarDock=1`; `Undock` → `0`; `Opacity 80%` → `0.8`; `Opacity 100%` → `1.0`; `Always on top` flips `ToolbarTopmost`; `Reset position` → `ToolbarDock=0`, visible expanded default placement; `Hide toolbar` → `ShowFloatingToolbar=false` and window hidden |
+| Repo audit | `py -3 tools/repo-audit.py`; `py -3 tools/ignore-check.py` | **0** errors (1127 files checked, 202 warnings); **0** problems (1104 source files) |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path and Result updated |
+| **Not checked** | — | Deep cleanup, Screenshot/Notepad/Calculator/Task Manager/Links/Edit toolbar widget launches, remaining V9-97 live workflows |
