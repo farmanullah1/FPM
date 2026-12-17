@@ -3930,3 +3930,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | RunFpmReadiness | `FPM troubleshoot fixes` → `Check FPM readiness` → `Confirm and run` | Confirm bar closes and status shows `Verified · All 5 readiness checks passed. FPM subsystems are operating normally.`; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Workflows, Happy path, and Result updated |
 | **Not checked** | — | Troubleshoot error paths, elevated fixes, remaining `V9-97` cells |
+
+## 2026-12-17 — V9-97 Files Large files & Duplicates scans (slice 87)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-files-actions-uia.ps1`; `artifacts/v9-97-files-actions-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| Large files & Duplicates scans | `Large files tab` → `Files: Scan`; `Duplicates tab` → `Files: Scan` | `LargeFilesSummary` = `88 files · 27.6 GB`; `DuplicatesSummary` = `100 duplicate sets · 2.87 GB wasted`; both complete without freeze in Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Files row | Workflows, Happy path, Long-running, and Result updated |
+| **Not checked** | — | Files Recycle Bin move, error paths, remaining `V9-97` cells |

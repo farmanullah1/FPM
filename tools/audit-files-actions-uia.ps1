@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
     V9-97 UIA probe: Files page Scan (Downloads tab) and tab switching
@@ -119,8 +119,35 @@ foreach ($theme in @('Light', 'Dark')) {
 
         $largeTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Start-Sleep -Milliseconds 300
+        $scanBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        Start-Sleep -Milliseconds 300
+        $enLarge = (Get-Date).AddSeconds(35)
+        while (-not $scanBtn.Current.IsEnabled -and (Get-Date) -lt $enLarge) { Start-Sleep -Milliseconds 200 }
+        $tCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::Text)
+        $largeSummary = $null
+        foreach ($t in $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tCond)) {
+            try {
+                if ($t.Current.Name -match '^(\d+ files ·|No files .+ found\.)') { $largeSummary = $t.Current.Name; break }
+            } catch { }
+        }
+        Add-Row 'ScanLargeFiles' $theme $(if ($scanBtn.Current.IsEnabled -and -not $proc.HasExited -and $largeSummary) { 'PASS' } else { 'FAIL' }) "summary='$largeSummary'"
+
         $dupTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         Start-Sleep -Milliseconds 300
+        $scanBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        Start-Sleep -Milliseconds 300
+        $enDup = (Get-Date).AddSeconds(35)
+        while (-not $scanBtn.Current.IsEnabled -and (Get-Date) -lt $enDup) { Start-Sleep -Milliseconds 200 }
+        $dupSummary = $null
+        foreach ($t in $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $tCond)) {
+            try {
+                if ($t.Current.Name -match '^(\d+ duplicate sets ·|No duplicate files were found\.)') { $dupSummary = $t.Current.Name; break }
+            } catch { }
+        }
+        Add-Row 'ScanDuplicates' $theme $(if ($scanBtn.Current.IsEnabled -and -not $proc.HasExited -and $dupSummary) { 'PASS' } else { 'FAIL' }) "summary='$dupSummary'"
+
         $dlTab.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
         $dlFilter = Wait-Control $win 'Downloads filter' ([System.Windows.Automation.ControlType]::ComboBox)
         $responsive = (-not $proc.HasExited) -and [bool]$dlFilter
