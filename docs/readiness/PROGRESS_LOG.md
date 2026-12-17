@@ -3525,3 +3525,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py` | **0** errors (1123 files checked, 202 warnings) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Debloat `Reduced motion`, `Perf trace`, and `Result` updated |
 | **Not checked** | — | Debloat apply/undo, Android ADB device connection/actions, error paths |
+
+
+## 2026-12-17 — V9-97 Pop-out, palette, Help sheet and Exit dialog perf trace live audit
+
+| Step | Evidence | Result |
+|---|---|---|
+| Pop-out & dialog perf audit | Added `tools/audit-popout-perf-uia.ps1`; `artifacts/v9-97-popout-perf-uia.csv` | **8 / 8** rows `PASS` in Light and Dark: Command Palette Ctrl+K open Light `383 ms` / Dark `655 ms`, pop-out `Health score` Light `130 ms` / Dark `125 ms`, Help sheet Ctrl+/ Light `339 ms` / Dark `334 ms`, Exit dialog (`--exit-smoke`) Light `3173 ms` / Dark `3231 ms`; all `Responsive=True` |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Command Palette & Pop-out windows `Perf trace` and `Result` updated; Onboarding/HelpSheet/About/ExitDialog `Perf trace` and `Result` updated |
+| Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` 82 files / 1177 keys / 0 literals, `IconGen --check` 113/213 up to date, `repo-audit.py` 0 errors (202 warnings), `ignore-check.py` 0 problems | All green |
+| **Not checked** | — | Onboarding perf trace, pop-out/palette/per-window error paths, remaining V9-97 live workflows listed in `FEATURE_AUDIT.md` |
