@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 62 DONE 2026-12-17**: added `tools/audit-restore-empty-cancel-uia.ps1`; **6 / 6 PASS** Light & Dark (empty timeline filters: Debloat/Android/Hosts/Restore point show 0 rows, back to All=26; cancel create restore point via No → `Cancelled before requesting a restore point.`). `FEATURE_AUDIT.md` Restore Empty/Unavailable + Cancel PASS.
+
 - **V9-97 slice 61 DONE 2026-12-17**: added `tools/audit-agents-unavailable-uia.ps1`; **8 / 8 PASS** Light & Dark (Windows Sandbox unavailable on Home with reason; create button disabled; no Cancel control, refresh finishes on its own). `FEATURE_AUDIT.md` Agents Empty/Unavailable PASS (empty state covered by `AgentTests`; 3 agents installed on this PC), Cancel N/A.
 
 - **V9-97 slice 60 DONE 2026-12-17**: added `tools/audit-toolbox-unavailable-uia.ps1`; **16 / 16 PASS** Light & Dark (Desktop toolbar editor opens; all 7 unavailable metrics show title and `Unavailable — ...` reason, no fake values). `FEATURE_AUDIT.md` Toolbox Empty/Unavailable PASS.

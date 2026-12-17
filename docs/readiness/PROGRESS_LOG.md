@@ -3640,3 +3640,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Agents row | Empty/Unavailable `PASS`, Cancel `N/A`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Agents error path (discovery failure), sandbox create/enable live (not available on Home), cache budget live, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Restore empty timeline filters and cancel create point
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-restore-empty-cancel-uia.ps1`; `artifacts/v9-97-restore-empty-cancel-uia.csv` | **6 / 6** rows `PASS` in Light and Dark |
+| Empty / Unavailable | `No restore point created through FPM.` notice; timeline filter children counts `All=26, Cleanup=21, Debloat=0, Android=0, Startup=5, Hosts=0, Restore point=0`; zero filters (`Debloat`, `Android`, `Hosts`, `Restore point`) show an empty list cleanly; back to `All=26` | Empty filtered state verified without changing data |
+| Cancel | Click `Create a System Restore point` → confirmation dialog appears (native MessageBox; found via Win32 window enumeration) → choose `No` → `Cancelled before requesting a restore point.` | No elevation prompt, no restore point created; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Restore row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Restore error path, live restore of default settings, Undo action, Create restore point allow path (requires administrator), remaining V9-97 cells |
