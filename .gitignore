@@ -30,6 +30,11 @@ TestResults/
 *.rs.bk
 node_modules/
 
+# Python caches (tools/ helpers run with python 3)
+__pycache__/
+*.pyc
+.pytest_cache/
+
 # IDE
 .vs/
 .vscode/
