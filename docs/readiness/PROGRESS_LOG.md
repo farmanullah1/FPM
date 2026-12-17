@@ -3615,3 +3615,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox 25 tools row | Empty/Unavailable and Keyboard cells updated to `PASS`; Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Other Toolbox tool actions (OCR/Capture, color pick, resize convert, web tools), motion/perf for tools, remaining V9-97 workflow cells |
+
+
+## 2026-12-17 — V9-97 Toolbox page unavailable metrics state
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-toolbox-unavailable-uia.ps1`; `artifacts/v9-97-toolbox-unavailable-uia.csv` | **16 / 16** rows `PASS` in Light and Dark |
+| State driven | Open Toolbox → expand `Tools settings` → click `Edit toolbar ›` → Desktop toolbar editor opens; Unavailable metrics list shows 7 titles and 7 `Unavailable — ...` reasons (`CPU`, `GPU`, `Disk`, `Network`, `Battery time`, `CPU temperature`, `GPU temperature`) | 7 unavailable statuses; 14 labels (7 titles + 7 reasons); no fake numeric values |
+| Script detail | Windows PowerShell 5.1 reads the file with UTF-8 BOM so the `Edit toolbar ›` and `—` characters match UIA names | Script runs clean both themes |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Toolbox row | Empty/Unavailable cell updated to `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Toolbox error paths (invalid layout import, failed tool run), other Toolbox tool actions, motion/perf, remaining V9-97 cells |
