@@ -3847,3 +3847,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Apps row | Workflows and Happy path updated; Error paths remain not checked |
 | Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
 | **Not checked** | — | Store launch/error path, process-enumeration refresh error (not inducible safely), remaining V9-97 cells |
+
+## 2026-12-17 — V9-97 Agents cache budget selection and alert
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-agents-cache-budget-uia.ps1`; `artifacts/v9-97-agents-cache-budget-uia.csv` | **6 / 6** rows `PASS` (3 checks × Light and Dark) |
+| Budget 2 GB | Agents → `Agent cache budget in gigabytes` → 2 | Display `Cache budget: 1.02 GB measured of 2 GB`; saved `AgentCacheBudgetBytes=2147483648`; no alert; Light and Dark |
+| Budget 1 GB (over budget) | Select 1 | Display `of 1 GB`; saved `1073741824`; alert `Recommendation only: ... above the budget ... nothing is removed from here` shown; Light and Dark |
+| Budget 10 GB | Select 10 | Display `of 10 GB`; saved `10737418240`; alert cleared; Light and Dark |
+| Safety / settings | No cache deleted, no sandbox created; dev settings backed up and restored | `AgentCacheBudgetBytes` back to 2147483648; no FPM process left |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Agents row | Workflows and Result updated; Error paths remain not checked |
+| Gates | build, tests, `lint-xaml -Strict`, `contrast-check`, `IconGen --check`, `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 warnings / 0 errors, **1123 / 1123** tests, lint 0, contrast OK, IconGen 113 / 213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tools 4 / 4 |
+| **Not checked** | — | Sandbox create/enable error paths, remaining V9-97 cells |
