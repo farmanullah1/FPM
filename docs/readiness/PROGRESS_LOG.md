@@ -3652,3 +3652,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Restore row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Restore error path, live restore of default settings, Undo action, Create restore point allow path (requires administrator), remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 Files initial state and cancel Recycle Bin review
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-files-review-empty-uia.ps1`; `artifacts/v9-97-files-review-empty-uia.csv` | **6 / 6** rows `PASS` in Light and Dark |
+| Empty / Unavailable | Before scan: `Not scanned yet.`, `Nothing selected`, `Move to Recycle Bin` disabled; after scan 8 Downloads rows appear and no fake rows on open | Empty initial state verified; Light and Dark |
+| Review and Cancel | Toggle one Downloads checkbox (`Codes.zip`) → review button enabled; open review sheet with headline `Move 1 item(s) (… MB) to the Recycle Bin`, 1 preview line, confirm + cancel buttons; click `Cancel recycle review` | Sheet closes; `previewAfterCancel=False`; 8 rows remain before and after; selection kept; nothing moved to the Recycle Bin; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Files row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | Files error paths, Large files/Duplicates scans, live Confirm recycle move, remaining V9-97 cells |
