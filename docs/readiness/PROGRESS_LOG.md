@@ -3566,3 +3566,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Repo audit | `py -3 tools/repo-audit.py`; `py -3 tools/ignore-check.py` | **0** errors (1127 files checked, 202 warnings); **0** problems (1104 source files) |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` | Floating toolbar Workflows, Happy path and Result updated |
 | **Not checked** | — | Deep cleanup, Screenshot/Notepad/Calculator/Task Manager/Links/Edit toolbar widget launches, remaining V9-97 live workflows |
+
+
+## 2026-12-17 — Repository handoff: ignore policy update (D-085)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Ignore policy | `.gitignore` updated; `git check-ignore` on `ORDER.md`, `AGENT_STATE.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `docs/freebuff/v9/cards/V9-97.md` → not ignored; `New Prompts/`, `Prompts/`, `.cloud-attachments/`, `reference/`, `Screenshots/` → ignored | Plan and memory files tracked for reinstall handoff; references, screenshots, build output, installers, zips and duplicate packages stay ignored |
+| Gate tools | `tools/repo-audit.py` allows tracked plan files and still forbids `reference/`, `rea/`, `installer-output/`, `Screenshots/`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `REA_REFERENCE_AUDIT.md`, root `FPM_FreeBuff_*.md`; `tools/ignore-check.py` updated | `repo-audit.py` **0** errors (1184 files, 225 warnings); `ignore-check.py` **0** problems; `tools/tests/test_audit_tools.py` **4 / 4** |
+| Docs sync | `AGENTS.md`, `docs/readiness/README.md`, `docs/readiness/DECISIONS.md` (D-066 superseded by D-085), `docs/dev/REPO_AUDIT.md` | Policy text matches the new rules |
+| Plan completeness | Every file in `New Prompts/docs/freebuff` exists in repo `docs/freebuff`; all written cards exist. Cards V9-06/07/10/13/16/21/28/31/38/44/48/50/75 are not written yet per plan §5 | No missing tracked deliverable; future cards are planned |
+| Gates | build `0 / 0`, tests `1123 / 1123`, `lint-xaml -Strict` 0, `contrast-check` PASS, `lint-i18n` OK (82 files / 1177 keys), `IconGen --check` up to date, `audit-popout-perf-uia.ps1` **8 / 8** PASS | All green |
+| **Not checked** | — | Live manual review of every screen; remaining V9-97 workflow cells |

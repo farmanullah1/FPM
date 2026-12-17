@@ -5,9 +5,9 @@ coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
 
-0. **`ORDER.md` (repo root, git-ignored) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
-1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (git-ignored) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
-   Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, git-ignored).
+0. **`ORDER.md` (repo root, tracked) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
+1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (tracked) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
+   Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, tracked).
    First card now: **V9-00a** (remote history check). The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent never pushes.
    Precedence: **v9** → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
 2. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
@@ -21,7 +21,7 @@ coding agent. Read it first, then only the documents the current card needs.
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.
-Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_*.md`); they are git-ignored.
+The plan and handoff files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`) are tracked since 2026-12-17 (D-085) so work resumes from a fresh clone. Read-only references and owner screenshots stay ignored.
 
 ## Non-negotiables
 
@@ -49,7 +49,7 @@ Contributors can ignore agent-only files (`AGENT_STATE.md`, `docs/freebuff/`, `F
 
 ## State and reporting
 
-- `AGENT_STATE.md` (git-ignored) carries the live handoff: current card, done cards, next three,
+- `AGENT_STATE.md` (tracked) carries the live handoff: current card, done cards, next three,
   blockers, last build/test output.
 - `docs/readiness/PROGRESS_LOG.md` carries verified evidence per card, including what was **not**
   checked.

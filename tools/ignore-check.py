@@ -9,7 +9,7 @@ SRC_EXT = {".cs", ".xaml", ".resx", ".csproj", ".sln", ".props", ".ps1", ".json"
 ROOTS = ("app", "tools", "docs", ".github", "rust", "extension")
 # "out" and "installer-output" are build outputs, not sources: they are meant to be ignored.
 SKIP_DIRS = {"bin", "obj", "out", "artifacts", "target", "node_modules", ".git", "TestResults", "installer-output"}
-EXPECTED_IGNORED_PREFIX = ("docs/freebuff/",)  # agent-only folder is meant to be ignored
+EXPECTED_IGNORED_PREFIX = ()  # no source folder is meant to be ignored (docs/freebuff/ is tracked since 2026-12-17)
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
         bad.append(f"IGNORED {path}   <- {info}")
     tracked = subprocess.run(["git", "-C", root, "ls-files"], capture_output=True, text=True).stdout.splitlines()
     for t in tracked:
-        if t.startswith(("reference/", "rea/", "installer-output/", "docs/freebuff/")):
+        if t.startswith(("reference/", "rea/", "installer-output/", "Screenshots/")):
             bad.append(f"TRACKED-BUT-PRIVATE {t}")
     for b in bad:
         print(b)

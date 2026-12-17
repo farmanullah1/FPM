@@ -13,8 +13,11 @@ import fnmatch, json, os, re, subprocess, sys
 MAX_BYTES = 5 * 1024 * 1024
 BINARY_EXT = {".exe", ".dll", ".msi", ".zip", ".pdb", ".nupkg", ".msix", ".appx", ".7z", ".rar", ".iso", ".dmp"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".bmp", ".webp", ".svg", ".tif", ".tiff"}
-FORBIDDEN_PREFIX = ("reference/", "rea/", "installer-output/", "Screenshots/", "docs/freebuff/")
-FORBIDDEN_NAME = re.compile(r"(^|/)(AGENT_STATE|BUILD_STATUS|PROJECT_SPEC|REA_REFERENCE_AUDIT)\.md$|(^|/)FPM_Master_.*\.md$|(^|/)FPM_FreeBuff_.*\.md$")
+# Tracked for handoff since 2026-12-17 (owner reinstall request): ORDER.md, AGENT_STATE.md,
+# FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md and docs/freebuff/. Still forbidden: references,
+# screenshots, artifacts, local-only status/spec files and the duplicate root FreeBuff notes.
+FORBIDDEN_PREFIX = ("reference/", "rea/", "installer-output/", "Screenshots/")
+FORBIDDEN_NAME = re.compile(r"(^|/)(BUILD_STATUS|PROJECT_SPEC|REA_REFERENCE_AUDIT)\.md$|^FPM_FreeBuff_.*\.md$")
 FORBIDDEN_DIR = re.compile(r"(^|/)(bin|obj)/")
 SECRETS = {
     "private-key-block": re.compile(r"-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),

@@ -1,5 +1,8 @@
 # FPM .gitignore — v9 (run `python tools/ignore-check.py` before committing)
-# Principle: ignore build output, secrets, local data, agent-only files and references.
+# Principle: ignore build output, secrets, local data, local reference material and duplicates.
+# Owner request 2026-12-17 (Windows reinstall): the agent plan/memory files
+# (`ORDER.md`, `AGENT_STATE.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`,
+# `docs/freebuff/`) are tracked so the work can continue from GitHub after a reinstall.
 # Never ignore source, tests, tools, docs, installer.iss, build-installer.ps1 or .github/.
 # IMPORTANT: on Windows git runs with core.ignorecase=true, so an UNANCHORED pattern such as "capture/"
 # or "packages/" also hides a SOURCE folder named "Capture" or "Packages". Folder-name patterns are therefore anchored.
@@ -79,24 +82,26 @@ android_actions.log
 platform-tools/
 
 # Agent and planning files (root-only, so tracked docs with the same name stay visible)
-/AGENT_STATE.md
+# Tracked for handoff: ORDER.md, AGENT_STATE.md, FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md, docs/freebuff/.
 /BUILD_STATUS.md
 /PROJECT_SPEC.md
 /REA_REFERENCE_AUDIT.md
 /rea/
 FPM_Master_*.md
+!/FPM_Master_Plan_v9.md
+!/FPM_Master_Plan_v8.2.md
 FPM_Master_Prompt*.md
 FPM_FreeBuff_*.md
+!/docs/freebuff/FPM_FreeBuff_*.md
 Farmanullah_PC_Manager_Master_Prompt*.md
 *_Master_Prompt*.md
-/docs/freebuff/
+/Prompts/
 .claude/
 .cursor/
 .windsurf/
 .antigravity/
 .freebuff/
 .gemini/
-/New Prompts/
 /farmanullah-readme/
 .omnirush/
 .codebuff/
@@ -104,6 +109,9 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 /rust/target/
 /capture/
 /inbox/
+/.cloud-attachments/
+# Packaged copy with zip archives; canonical plan files are tracked in docs/freebuff/ and the root plans.
+/New Prompts/
 /craft.json
 /feed.json
 /transcript.json
@@ -126,9 +134,6 @@ Desktop.ini
 
 # Owner-supplied reference images: never commit
 /Screenshots/
-
-# Agent memory file (read by the coding agent every session; never committed)
-/ORDER.md
 
 # Browser-extension build outputs
 *.crx
