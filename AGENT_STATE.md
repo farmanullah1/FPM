@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 64 DONE 2026-12-17**: added `tools/audit-app-updates-cancel-empty-uia.ps1`; **6 / 6 PASS** Light & Dark (18 updates listed; `Nothing selected` + update button disabled; select one -> enabled; `Update selected apps` confirmation dialog -> No closes, 18 rows and selection kept, nothing updated). `FEATURE_AUDIT.md` App updates Empty/Unavailable PASS (winget unavailable by `AppUpdateTests`) + Cancel PASS.
+
 - **V9-97 slice 63 DONE 2026-12-17**: added `tools/audit-files-review-empty-uia.ps1`; **6 / 6 PASS** Light & Dark (initial `Not scanned yet.` + `Nothing selected` + review disabled; selected Downloads file opens review sheet; `Cancel recycle review` closes it with 8 rows and selection kept, nothing moved). `FEATURE_AUDIT.md` Files Empty/Unavailable + Cancel PASS.
 
 - **V9-97 slice 62 DONE 2026-12-17**: added `tools/audit-restore-empty-cancel-uia.ps1`; **6 / 6 PASS** Light & Dark (empty timeline filters: Debloat/Android/Hosts/Restore point show 0 rows, back to All=26; cancel create restore point via No → `Cancelled before requesting a restore point.`). `FEATURE_AUDIT.md` Restore Empty/Unavailable + Cancel PASS.

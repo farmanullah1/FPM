@@ -3664,3 +3664,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Files row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
 | Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
 | **Not checked** | — | Files error paths, Large files/Duplicates scans, live Confirm recycle move, remaining V9-97 cells |
+
+
+## 2026-12-17 — V9-97 App updates unselected state and cancel update dialog
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-app-updates-cancel-empty-uia.ps1`; `artifacts/v9-97-app-updates-cancel-empty-uia.csv` | **6 / 6** rows `PASS` in Light and Dark |
+| Unselected / unavailable | After Check: 18 updatable packages listed by winget; `Nothing selected` shown; `Update selected apps` disabled; no unavailable text because winget works on this PC. Winget unavailable path covered by `AppUpdateTests.Service_reports_real_winget_updates_or_an_honest_unavailable_reason` | Live unselected state verified; zero-update screen not reachable live; test covers unavailable reason |
+| Selection and Cancel | Tick one update → `1 app(s) selected`, button enabled; click `Update selected apps` → native confirmation dialog (`Update selected apps`) → choose `No` | Dialog closes; 18 rows before and after; selection kept; responsive; nothing updated; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` App updates row | Empty/Unavailable `PASS`, Cancel `PASS`; Workflows and Result updated |
+| Gates | `repo-audit.py`, `ignore-check.py`, `tools/tests/test_audit_tools.py` | 0 errors, 0 problems, 4 / 4 tools tests pass |
+| **Not checked** | — | App updates error paths, live Update selected (Yes) flow, zero-update live screen, remaining V9-97 cells |
