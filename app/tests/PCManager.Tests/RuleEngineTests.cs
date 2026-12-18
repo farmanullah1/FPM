@@ -33,7 +33,7 @@ public sealed class RuleEngineTests
         RuleDocument document = RuleFileLoader.Parse(File.ReadAllText(StarterPath()));
 
         Assert.Equal(1, document.SchemaVersion);
-        Assert.Equal(13, document.Rules.Count);
+        Assert.Equal(6, document.Rules.Count);
         Assert.All(document.Rules, rule =>
             Assert.All(rule.When.Conditions, condition => Assert.True(RuleFactCatalog.Contains(condition.Fact))));
 
@@ -48,24 +48,12 @@ public sealed class RuleEngineTests
                 ("proc.signature.valid", FactValue.FromFlag(false)),
                 ("battery.pct", FactValue.FromNumber(12)),
                 ("battery.charging", FactValue.FromFlag(false)),
-                ("downloads.bandwidth.bps", FactValue.FromNumber(20_000_000)),
-                ("audio.earphones.connected", FactValue.FromFlag(false)),
-                ("audio.bluetooth.default", FactValue.FromFlag(true)),
-                ("audio.battery.earphones.pct", FactValue.FromNumber(40)),
-                ("audio.pcsaver.active", FactValue.FromFlag(false)),
-                ("audio.lid.closed", FactValue.FromFlag(false)),
-                ("audio.session.locked", FactValue.FromFlag(false)),
-                ("audio.capture.sessions.count", FactValue.FromNumber(0))),
+                ("downloads.bandwidth.bps", FactValue.FromNumber(20_000_000))),
             T0);
 
-        Assert.Equal(13, outcomes.Count);
+        Assert.Equal(6, outcomes.Count);
         Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.Unavailable, outcome.Status));
-        Assert.All(outcomes, outcome => Assert.True(
-            outcome.Status is RuleEvaluationStatus.Fired or RuleEvaluationStatus.Disabled or
-                RuleEvaluationStatus.Holding or RuleEvaluationStatus.Cooldown or RuleEvaluationStatus.NotMatched,
-            $"Unexpected status {outcome.Status} for rule {outcome.Rule.Id}"));
-        // At least the enabled rules with satisfied conditions should fire.
-        Assert.Contains(outcomes, o => o.Rule.Id == "audio.earphones-disconnected" && o.Fired);
+        Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.NotMatched, outcome.Status));
     }
 
     [Fact]

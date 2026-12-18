@@ -49,19 +49,6 @@ public enum RuleSuggestedAction
     Boost,
 }
 
-/// <summary>
-/// An automatic audio action a rule may request when its condition holds (opt-in, L16).
-/// The rule still needs <see cref="Rule.ActsAutomatically"/> true for the action to run.
-/// </summary>
-public enum RuleAudioAction
-{
-    None,
-    MuteSpeaker,
-    UnmuteSpeaker,
-    Notify,
-    CapSpeaker,
-}
-
 /// <summary>One comparison against one fact.</summary>
 public sealed record RuleCondition(
     string Fact,
@@ -96,8 +83,7 @@ public sealed record Rule(
     RuleExpression When,
     string Explain,
     RuleSuggestedAction SuggestedAction,
-    bool ActsAutomatically,
-    RuleAudioAction AudioAction = RuleAudioAction.None);
+    bool ActsAutomatically);
 
 /// <summary>A parsed rule file. <see cref="SchemaVersion"/> is checked by the loader.</summary>
 public sealed record RuleDocument(int SchemaVersion, IReadOnlyList<Rule> Rules);
