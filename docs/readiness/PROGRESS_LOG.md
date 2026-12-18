@@ -4052,3 +4052,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | NoRestorePointRecorded | Notice and restore-point list before and after | `No restore point created through FPM.` kept; restore-point list `0` before and `0` after; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Restore row | Workflows, Error paths (`PASS`), and Result updated |
 | **Not checked** | — | Restore/undo/create-point success, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Onboarding, HelpSheet, About, ExitDialog cells closed (slice 99)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Empty / Unavailable | `HelpSheetTests.Whats_new_limits_the_sheet_and_handles_missing_files`; `HelpSheetTests.Unknown_page_gets_an_honest_fallback`; `HelpSheetTests.Every_page_key_has_a_non_empty_help_topic`; live nearest `artifacts/v9-97-popups-uia.csv`, `artifacts/v9-97-dialogs-uia.csv` | `PASS` — missing `CHANGELOG.md` gives an empty What's New list with no fake sheet; unknown page falls back to `FPM help`; Onboarding/About/ExitDialog are fixed static dialogs |
+| Error paths | Same static/read-only dialog code; live dialogs/perf audits | `N/A` — no error-producing action exists; HelpSheet handles missing input with honest fallbacks |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Onboarding, HelpSheet, About, ExitDialog row | Workflows, Empty / Unavailable (`PASS`), Error (`N/A`), Result **PASS** |
+| **Not checked** | — | Remaining V9-97 cells |

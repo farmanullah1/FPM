@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 99 DONE 2026-12-18**: closed Onboarding/HelpSheet/About/ExitDialog Empty/Unavailable (`PASS` with `HelpSheetTests` fallbacks + static dialogs explained) and Error (`N/A`, no error-producing action on static/read-only dialogs). Row is now **PASS**. **Not checked:** remaining V9-97 cells.
+
 - **V9-97 slice 98 DONE 2026-12-18**: added `tools/audit-restore-error-uia.ps1`; **4 / 4 PASS** Light & Dark (test copy without `FPM.Helper.exe`: confirming Create restore point shows `Restore point request failed: The elevated helper is missing from the application folder. Rebuild or reinstall the app.`, no UAC prompt, no point recorded). `FEATURE_AUDIT.md` Restore Error paths cell is now **PASS**. **Not checked:** restore/undo/create-point success, remaining V9-97 cells.
 
 - **V9-97 slice 97 DONE 2026-12-18**: added `tools/audit-troubleshoot-error-uia.ps1`; **4 / 4 PASS** Light & Dark (test copy without `FPM.Helper.exe`: `Check FPM readiness` returns `Failed · 1 readiness check(s) flagged issues.`, confirm bar closes, recheck same failure). `FEATURE_AUDIT.md` Troubleshoot Error paths cell is now **PASS**. **Not checked:** elevated fix execution, remaining V9-97 cells.

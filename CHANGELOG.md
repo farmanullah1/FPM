@@ -6,6 +6,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Onboarding, HelpSheet, About, ExitDialog row closed; V9-97 (2026-12-18)**: `FEATURE_AUDIT.md` records why Empty/Unavailable is `PASS` (HelpSheet missing-input and unknown-page fallbacks covered by `HelpSheetTests`; Onboarding, About and ExitDialog are fixed static dialogs) and why Error is `N/A` (static or read-only dialogs expose no error-producing action). Row Result is now **PASS**.
+
 - **Restore failed restore-point request path; V9-97 (2026-12-18)**: added `tools/audit-restore-error-uia.ps1`; **4 / 4** rows pass in Light and Dark (`artifacts/v9-97-restore-error-uia.csv`): a test copy without `FPM.Helper.exe` returns `Restore point request failed: The elevated helper is missing from the application folder. Rebuild or reinstall the app.` after confirming the dialog, with no UAC prompt, no recorded restore point and the Create button re-enabled. `FEATURE_AUDIT.md` Restore Error paths cell is now PASS.
 
 - **Troubleshoot failed readiness result path; V9-97 (2026-12-18)**: added `tools/audit-troubleshoot-error-uia.ps1`; **4 / 4** rows pass in Light and Dark (`artifacts/v9-97-troubleshoot-error-uia.csv`): a test copy without `FPM.Helper.exe` returns `Failed · 1 readiness check(s) flagged issues.` from the read-only `Check FPM readiness` fix, closes the confirm bar and repeats the same failure on recheck. `FEATURE_AUDIT.md` Troubleshoot Error paths cell is now PASS.
