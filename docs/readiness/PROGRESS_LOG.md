@@ -4000,3 +4000,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | CancelUncheckedCards | Cancel while running, then read result cards | `Not checked — the run ended before this stage.` shown for unfinished stages; no fake values; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Health check window row | Workflows, Empty / Unavailable (`PASS`), and Result updated |
 | **Not checked** | — | Health check error paths, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Process refusal error path (slice 94)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Accessibility fix | `ProcessView.xaml` status TextBlock | `AutomationProperties.HelpText="{Binding StatusMessage}"` exposes the status message value to UI Automation; visual layout unchanged |
+| Extended audit | `tools/audit-process-actions-uia.ps1`; `artifacts/v9-97-process-actions-uia.csv` | **12 / 12** rows `PASS` (6 checks × Light and Dark) |
+| EndTaskRefusalMessage | End on harmless hidden windowless `powershell` process | Status `powershell has no window to close.`; confirm bar opens; `Keep the app running` closes it; process alive and listed; Light and Dark |
+| Build and tests | `dotnet build` / `dotnet test` | Build 0 warnings / 0 errors; tests 1123 / 1123; `lint-xaml`, `lint-i18n`, `contrast-check` pass |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Process row | Workflows, Error paths (`PASS`), and Result updated |
+| **Not checked** | — | Process End-process execution, remaining V9-97 cells |

@@ -77,6 +77,16 @@ function Find-ByName($Window, [string]$Name) {
     return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
 }
 
+function Get-ElementText($Element) {
+    if (-not $Element) { return $null }
+    try {
+        $help = $Element.Current.HelpText
+        if (-not [string]::IsNullOrWhiteSpace($help)) { return $help }
+        return $Element.Current.Name
+    } catch { }
+    return $null
+}
+
 function Stop-Instance([int]$ProcessId) {
     try { & $exe --dev --exit | Out-Null } catch { }
     Start-Sleep -Milliseconds 500
@@ -149,8 +159,16 @@ foreach ($theme in @('Light', 'Dark')) {
             $dummyBtn = Find-Control $win 'powershell' ([System.Windows.Automation.ControlType]::Button)
             $keepBtn = $null
             $keepGone = $false
+            $refusal = $null
             if ($dummyBtn) {
                 $dummyBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                $statusEl = Find-Control $win 'Process status' ([System.Windows.Automation.ControlType]::Text)
+                $deadline = (Get-Date).AddSeconds(5)
+                while ((Get-Date) -lt $deadline -and -not $refusal) {
+                    $text = Get-ElementText $statusEl
+                    if ($text -and $text -match 'has no window to close') { $refusal = $text.Trim() }
+                    if (-not $refusal) { Start-Sleep -Milliseconds 100 }
+                }
                 $keepBtn = Wait-Control $win 'Keep the app running' ([System.Windows.Automation.ControlType]::Button) 10
                 if ($keepBtn) {
                     $keepBtn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
@@ -168,6 +186,7 @@ foreach ($theme in @('Light', 'Dark')) {
             $stillListed = [bool](Find-Control $win 'powershell' ([System.Windows.Automation.ControlType]::Button))
             $cancelOk = ([bool]$dummyBtn -and [bool]$keepBtn -and $keepGone -and $stillAlive -and $stillListed)
             Add-Row 'EndTaskCancel' $theme $(if ($cancelOk) { 'PASS' } else { 'FAIL' }) "btn=$([bool]$dummyBtn);keep=$([bool]$keepBtn);keepGone=$keepGone;alive=$stillAlive;listed=$stillListed"
+            Add-Row 'EndTaskRefusalMessage' $theme $(if ($refusal) { 'PASS' } else { 'FAIL' }) "status='$($refusal -replace ',', ';')"
         } finally {
             if ($dummy -and -not $dummy.HasExited) {
                 Stop-Process -Id $dummy.Id -Force -ErrorAction SilentlyContinue

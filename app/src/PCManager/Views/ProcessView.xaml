@@ -141,7 +141,8 @@
 
             <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
                        Margin="{StaticResource Thickness.1}"
-                       AutomationProperties.Name="{loc:Name Ui_e19a92ef93}" />
+                       AutomationProperties.Name="{loc:Name Ui_e19a92ef93}"
+                       AutomationProperties.HelpText="{Binding StatusMessage}" />
         </StackPanel>
 
         <!-- Apps and Background live in the scroll region; Memory brings its own page. -->
