@@ -4021,3 +4021,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | RecheckStillUnavailable | Click `App updates: Check` again | Same honest message, 0 rows, Check re-enabled; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` App updates row | Workflows, Empty / Unavailable (`PASS`), Error paths (`PASS`), and Result updated |
 | **Not checked** | — | Update-selected execution, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Health check error paths closed (slice 96)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Live probes | `tools/audit-health-actions-uia.ps1`; `artifacts/v9-97-health-actions-uia.csv` | All 7 live stages succeed on this PC; cancelled run leaves unfinished cards `Not checked — the run ended before this stage.`; no live probe failure can be injected safely |
+| Error handling unit tests | `HealthCheckRunnerTests.A_throwing_stage_becomes_unavailable_and_the_run_finishes`; `HealthCheckViewModelTests.An_unavailable_stage_keeps_its_reason_and_is_not_a_failure` | A throwing probe becomes `Unavailable` with its reason and remaining stages finish; view model keeps the unavailable reason and does not treat it as failure |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Health check window row | Error paths cell `PASS`; Result **PASS** (states error evidence is unit-test only) |
+| **Not checked** | — | Remaining V9-97 cells |

@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 96 DONE 2026-12-18**: closed Health check Error paths cell with transparent evidence (no live probe fails on this PC): `HealthCheckRunnerTests.A_throwing_stage_becomes_unavailable_and_the_run_finishes` + `HealthCheckViewModelTests.An_unavailable_stage_keeps_its_reason_and_is_not_a_failure`, plus live completed run and cancelled partial run `artifacts/v9-97-health-actions-uia.csv`. Health check row is now **PASS**. **Not checked:** remaining V9-97 cells.
+
 - **V9-97 slice 95 DONE 2026-12-18**: added `tools/audit-app-updates-unavailable-uia.ps1`; **4 / 4 PASS** Light & Dark (missing winget via child PATH without WindowsApps: `Unavailable — winget not found.`, 0 rows, recheck stable). `FEATURE_AUDIT.md` App updates Empty/Unavailable and Error paths cells are now **PASS**. **Not checked:** update-selected execution, remaining V9-97 cells.
 
 - **V9-97 slice 94 DONE 2026-12-18**: added `AutomationProperties.HelpText` for Process status; extended `tools/audit-process-actions-uia.ps1` with `EndTaskRefusalMessage`; **12 / 12 PASS** Light & Dark (`powershell has no window to close.` refusal, confirm bar cancelled, process alive). `FEATURE_AUDIT.md` Process Error paths cell is now **PASS**. Build 0 / 0, tests 1123 / 1123. **Not checked:** Process End-process execution, remaining V9-97 cells.

@@ -6,6 +6,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Health check error paths closed in the feature matrix; V9-97 (2026-12-18)**: no live probe fails on this PC, so `FEATURE_AUDIT.md` records the unit-test evidence (`HealthCheckRunnerTests.A_throwing_stage_becomes_unavailable_and_the_run_finishes`, `HealthCheckViewModelTests.An_unavailable_stage_keeps_its_reason_and_is_not_a_failure`) together with the live completed run and cancelled partial run. Health check window row is now **PASS**.
+
 - **App updates missing-winget error path; V9-97 (2026-12-18)**: added `tools/audit-app-updates-unavailable-uia.ps1`; **4 / 4** rows pass in Light and Dark (`artifacts/v9-97-app-updates-unavailable-uia.csv`): with WindowsApps removed from the child PATH, the page shows `Unavailable — winget not found.`, lists 0 rows, re-enables Check, and keeps the same honest message after recheck. `FEATURE_AUDIT.md` App updates Empty/Unavailable and Error paths cells are now PASS.
 
 - **Process refusal error path and status help text; V9-97 (2026-12-18)**: exposed `ProcessViewModel.StatusMessage` as `AutomationProperties.HelpText` on `ProcessView.xaml`; extended `tools/audit-process-actions-uia.ps1` with `EndTaskRefusalMessage`; **12 / 12** rows pass in Light and Dark (`artifacts/v9-97-process-actions-uia.csv`): End on a hidden windowless `powershell` process refuses graceful close with `powershell has no window to close.`, shows the confirm bar, and `Keep the app running` leaves the process alive and listed. Build 0 / 0, tests 1123 / 1123; `FEATURE_AUDIT.md` Process Error paths cell is now PASS.
