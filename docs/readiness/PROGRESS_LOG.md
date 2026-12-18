@@ -4011,3 +4011,13 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Build and tests | `dotnet build` / `dotnet test` | Build 0 warnings / 0 errors; tests 1123 / 1123; `lint-xaml`, `lint-i18n`, `contrast-check` pass |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Process row | Workflows, Error paths (`PASS`), and Result updated |
 | **Not checked** | — | Process End-process execution, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 App updates missing-winget error path (slice 95)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-app-updates-unavailable-uia.ps1`; `artifacts/v9-97-app-updates-unavailable-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark) |
+| MissingWingetUnavailable | FPM started with WindowsApps removed from child `PATH`; App updates initial scan | `wingetBefore=True; hidden=True`; `Unavailable — winget not found.` shown; 0 rows; Check enabled; responsive |
+| RecheckStillUnavailable | Click `App updates: Check` again | Same honest message, 0 rows, Check re-enabled; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` App updates row | Workflows, Empty / Unavailable (`PASS`), Error paths (`PASS`), and Result updated |
+| **Not checked** | — | Update-selected execution, remaining V9-97 cells |
