@@ -121,4 +121,64 @@ public sealed class RuleFactSnapshot
         builder.Add("downloads.active.count", FactValue.FromNumber(activeCount));
         builder.Add("downloads.bandwidth.bps", FactValue.FromNumber(totalBandwidthBps));
     }
+
+    /// <summary>
+    /// Audio facts from <see cref="Core.Audio.IAudioFactSource"/>. Every missing measurement is
+    /// named in <see cref="Unavailable"/>; a fact that Windows does not expose is never a fake zero.
+    /// </summary>
+    public static void AddAudio(Builder builder, Core.Audio.IAudioFactSource? source)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        if (source is null)
+        {
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.Endpoints, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.Bluetooth, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesBattery, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesCharging, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.BatterySaver, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.CaptureSessions, "the audio fact source is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesConnected, "the audio fact source is unavailable");
+            return;
+        }
+
+        var snapshot = source.GetFacts();
+        if (snapshot is null)
+        {
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.Endpoints, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.Bluetooth, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesBattery, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesCharging, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.BatterySaver, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.CaptureSessions, "the audio reading is unavailable");
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesConnected, "the audio reading is unavailable");
+            return;
+        }
+
+        builder.Add(Core.Audio.AudioRuleFacts.Endpoints, FactValue.FromNumber(snapshot.EndpointCount));
+        builder.Add(Core.Audio.AudioRuleFacts.Bluetooth, FactValue.FromFlag(snapshot.DefaultPlaybackIsBluetooth));
+        if (snapshot.EarphonesBatteryPercent is { } batteryPercent)
+        {
+            builder.Add(Core.Audio.AudioRuleFacts.EarphonesBattery, FactValue.FromNumber(batteryPercent));
+        }
+        else
+        {
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesBattery, "this headset does not report battery to Windows");
+        }
+
+        if (snapshot.EarphonesCharging is { } charging)
+        {
+            builder.Add(Core.Audio.AudioRuleFacts.EarphonesCharging, FactValue.FromFlag(charging));
+        }
+        else
+        {
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesCharging, "this headset does not report charging to Windows");
+        }
+
+        builder.Add(Core.Audio.AudioRuleFacts.BatterySaver, FactValue.FromFlag(snapshot.BatterySaverActive));
+        builder.Add(Core.Audio.AudioRuleFacts.CaptureSessions, FactValue.FromNumber(snapshot.CaptureSessionCount));
+        builder.Add(Core.Audio.AudioRuleFacts.EarphonesConnected, FactValue.FromFlag(snapshot.EarphonesConnected));
+        builder.Add(Core.Audio.AudioRuleFacts.LidClosed, FactValue.FromFlag(snapshot.LidClosed));
+        builder.Add(Core.Audio.AudioRuleFacts.SessionLocked, FactValue.FromFlag(snapshot.SessionLocked));
+    }
 }

@@ -137,7 +137,7 @@ public static partial class RuleFileLoader
 
         RuleJson.RejectUnknown(element, $"rule \"{id}\"",
             "id", "scope", "severity", "enabled", "forSeconds", "cooldownSeconds",
-            "when", "explain", "suggestedAction", "actsAutomatically");
+            "when", "explain", "suggestedAction", "actsAutomatically", "audioAction");
 
         string scopeText = RuleJson.RequiredString(element, "scope", id);
         if (!Scopes.TryGetValue(scopeText, out RuleScope scope))
@@ -180,6 +180,20 @@ public static partial class RuleFileLoader
         bool actsAutomatically = element.TryGetProperty("actsAutomatically", out JsonElement autoElement) &&
                                  autoElement.ValueKind == JsonValueKind.True;
 
+        RuleAudioAction audioAction = RuleAudioAction.None;
+        if (element.TryGetProperty("audioAction", out JsonElement audioElement))
+        {
+            string text = audioElement.ValueKind == JsonValueKind.String ? audioElement.GetString()! : string.Empty;
+            audioAction = text switch
+            {
+                "mute-speaker" => RuleAudioAction.MuteSpeaker,
+                "unmute-speaker" => RuleAudioAction.UnmuteSpeaker,
+                "notify" => RuleAudioAction.Notify,
+                "cap-speaker" => RuleAudioAction.CapSpeaker,
+                _ => throw new RuleFileException($"Rule \"{id}\" has an unknown audioAction \"{text}\"."),
+            };
+        }
+
         return new Rule(
             id,
             scope,
@@ -190,7 +204,8 @@ public static partial class RuleFileLoader
             ParseWhen(element, id),
             explain,
             action,
-            actsAutomatically);
+            actsAutomatically,
+            audioAction);
     }
 
     private static RuleExpression ParseWhen(JsonElement rule, string ruleId)

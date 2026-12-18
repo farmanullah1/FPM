@@ -61,6 +61,82 @@
       "when": { "all": [ { "fact": "downloads.bandwidth.bps", "op": ">=", "value": 10485760, "hysteresis": 1048576 } ] },
       "explain": "A download is using more than 10 MB/s of bandwidth.",
       "suggestedAction": "open-page"
+    },
+    {
+      "id": "audio.earphones-disconnected",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 600,
+      "when": { "all": [ { "fact": "audio.earphones.connected", "op": "==", "value": false }, { "fact": "audio.bluetooth.default", "op": "==", "value": true } ] },
+      "explain": "Your Bluetooth earphones disconnected; speakers are muted until they reconnect.",
+      "suggestedAction": "none",
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.earphones-low-battery",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "audio.battery.earphones.pct", "op": "<=", "value": 15, "hysteresis": 5 } ] },
+      "explain": "Earphone battery is at or below 15%.",
+      "suggestedAction": "none",
+      "audioAction": "notify"
+    },
+    {
+      "id": "audio.battery-saver",
+      "scope": "audio",
+      "severity": "info",
+      "enabled": false,
+      "cooldownSeconds": 1800,
+      "when": { "all": [ { "fact": "audio.pcsaver.active", "op": "==", "value": true } ] },
+      "explain": "The PC battery saver is active; speakers are capped.",
+      "suggestedAction": "none",
+      "audioAction": "cap-speaker"
+    },
+    {
+      "id": "audio.low-battery",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "battery.pct", "op": "<=", "value": 20, "hysteresis": 3 }, { "fact": "battery.charging", "op": "==", "value": false }, { "fact": "audio.earphones.connected", "op": "==", "value": true } ] },
+      "explain": "Battery is low and earphones are connected; consider pausing media.",
+      "suggestedAction": "none",
+      "audioAction": "notify"
+    },
+    {
+      "id": "audio.lid-closed",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "audio.lid.closed", "op": "==", "value": true } ] },
+      "explain": "The laptop lid is closed; speakers are muted.",
+      "suggestedAction": "none",
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.session-locked",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "audio.session.locked", "op": "==", "value": true } ] },
+      "explain": "The session is locked; speakers are muted.",
+      "suggestedAction": "none",
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.capture-active",
+      "scope": "audio",
+      "severity": "info",
+      "enabled": false,
+      "cooldownSeconds": 600,
+      "when": { "all": [ { "fact": "audio.capture.sessions.count", "op": ">=", "value": 1 } ] },
+      "explain": "An app is capturing audio (meeting guard active).",
+      "suggestedAction": "none"
     }
   ]
 }
