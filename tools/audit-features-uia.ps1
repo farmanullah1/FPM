@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
     UIA feature audit probe for V9-90: visits every nav rail page in Light and Dark
@@ -19,6 +19,7 @@ using System.Runtime.InteropServices;
 public static class AuditWin32 {
     [DllImport("user32.dll", SetLastError = true)]
     public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 }
 "@
 
@@ -73,6 +74,9 @@ $rows = New-Object System.Collections.Generic.List[string]
 $rows.Add('Page,Theme,Navigated,TotalElements,Focusable,UnnamedFocusable,WidthsTested')
 
 foreach ($theme in $themes) {
+    # Keep the pointer outside the window so a transient WPF hover tooltip popup
+    # cannot count as an unnamed focusable element.
+    [void][AuditWin32]::SetCursorPos(0, 0)
     $proc = Start-Process -FilePath $exe -ArgumentList '--dev', '--no-splash', '--theme', $theme.ToLowerInvariant() -PassThru
     try {
         $win = Find-DevWindow -ProcessId $proc.Id
@@ -96,6 +100,9 @@ foreach ($theme in $themes) {
                 try {
                     $c = $el.Current
                     if ($c.IsKeyboardFocusable) {
+                        # WPF opens a transient tooltip/popup host window (ClassName 'Popup');
+                        # it is framework chrome, not an addressable app control.
+                        if ($c.ClassName -eq 'Popup' -and $c.ControlType -eq [System.Windows.Automation.ControlType]::Window) { continue }
                         $focusable++
                         if ([string]::IsNullOrWhiteSpace($c.Name)) { $unnamed++ }
                     }

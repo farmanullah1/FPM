@@ -4061,3 +4061,21 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Error paths | Same static/read-only dialog code; live dialogs/perf audits | `N/A` — no error-producing action exists; HelpSheet handles missing input with honest fallbacks |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Onboarding, HelpSheet, About, ExitDialog row | Workflows, Empty / Unavailable (`PASS`), Error (`N/A`), Result **PASS** |
 | **Not checked** | — | Remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 final cells, popup-host audit fix and handoff verification (slice 100)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Home Error/consent policy | `BoostCoordinatorTests.FailureEndsInTheFailedPhaseWithTheReason`; `TempConsentTests.Only_safe_only_permits_file_cleanup`; `TempConsentTests.Remembering_allow_switches_to_safe_only_and_declining_to_never`; live nearest states in `artifacts/v9-97-home-actions-uia.csv`, `artifacts/v9-97-home-consent-uia.csv`, `artifacts/v9-97-home-unavailable-uia.csv` | Home Error `PASS` with test evidence; no live failure/consent-allow was induced because it needs an OS fault or would delete real temp files |
+| Apps, Startup, Files, Agents Error | Live nearest states from prior audits; code and `AgentTests` for sandbox/home and helper command; `StartupAppViewModel.ApplyAsync` code path | `N/A` — hub has fixed rows and Store launch/process-fault cannot be induced safely; startup toggles write real startup entries; Files recycle moves real Downloads files; Windows Sandbox is disabled on Windows Home |
+| Deep cleanup Empty | `DeepCleanupTests.The_agent_cache_handoff_says_when_no_row_matches_instead_of_inventing_one`; live C: has 13 measured rows | Empty state `PASS` with test evidence |
+| Matrix check | `docs/readiness/FEATURE_AUDIT.md` all table rows | **0 status cells** marked `Not checked`; remaining `PARTIAL` results are future or unsafe live flows, not unchecked cells |
+| Settings UIA false positive | Temporary diagnostic dump of unnamed focusable element; `tools/audit-features-uia.ps1` | The Settings Light/Dark count of 1 was a transient WPF `Popup` window host under the pointer (not an app control); tool now moves the pointer to (0,0) and skips only framework `Popup` window hosts in the unnamed count |
+| Features UIA re-run | `tools/audit-features-uia.ps1 -ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe`; `artifacts/final-uia-audit-1.csv`, `artifacts/final-uia-audit-2.csv` | **32 / 32** rows in each of 2 consecutive runs: 32 navigated, 0 unnamed focusable, 4/4 widths, Light and Dark |
+| Release build | `dotnet build app/PCManager.sln -c Release --no-restore -nodeReuse:false -m:1 -warnaserror` | **0 warnings / 0 errors** |
+| Debug build and tests | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; `NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **0 / 0**; **1123 / 1123** passed |
+| Lint, assets, audits | `lint-xaml.ps1 -Strict`; `lint-i18n.ps1`; `contrast-check.ps1`; `IconGen --check`; `repo-audit.py`; `ignore-check.py`; `python -m unittest tools/tests/test_audit_tools.py` | 0 literal spacing/colour; 82 XAML / 1177 keys / 0 literals; contrast OK; 113 icons / 213 geometries up to date; 0 errors; 0 problems; 4/4 tests OK |
+| UI smoke and a11y | `tools/smoke.ps1`; `tools/a11y-smoke.ps1 -ExePath app/src/PCManager/bin/Debug/net10.0-windows/FPM.exe -OutDir artifacts/final-a11y` | 3/3 smoke cycles PASS; a11y smoke PASS (0 unnamed focusable on sampled surfaces) |
+| Rust gates | `cargo fmt --check`; `cargo test --workspace`; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` (in `rust/`) | All pass; exit 0 |
+| Handoff files | `git ls-files 'New Prompts/*.md'` = 82/82; `.gitignore` updated with `/Task notes/`; `git ls-files '*.md'` = 215 tracked; ignored `.md` are reference/build/owner-note copies | All 82 prompt Markdown tracked; other-agent `Task notes/` left out of git |
+| **Not checked** | — | `cargo deny` and `cargo audit` not installed; Inno Setup `ISCC.exe` not installed so installer rebuild not run; V9-01b history rewrite owner-gated; `docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` still templates; destructive/network/elevated/hardware matrix flows and human visual review not run |
