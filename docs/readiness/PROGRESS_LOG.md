@@ -3971,3 +3971,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Build and tests | `dotnet build` / `dotnet test` | Build 0 warnings / 0 errors; tests 1123 / 1123 |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Downloads row | Workflows, Error paths (`PASS`), and Result (`PASS`) updated |
 | **Not checked** | — | Remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Growth watch pop-out validation errors (slice 91)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-growth-watch-error-uia.ps1`; `artifacts/v9-97-growth-watch-error-uia.csv` | **6 / 6** rows `PASS` (3 checks × Light and Dark) |
+| NonNumericMinimumRefused | Storage loaded, Growth watch pop-out opened from Command Palette, minimum `abc`, budget `5`, Apply volume limits | `Enter the minimum free GB and budget as positive numbers.` shown; inputs kept; no crash; Light and Dark |
+| NegativeBudgetRefused | Minimum `5`, budget `-1`, Apply volume limits | Same validation message shown; inputs kept; no crash; Light and Dark |
+| SavedLimitsUnchanged | `%LOCALAPPDATA%\FPM-dev\storage\growth.json` `Settings.Limits` before and after | `{}` unchanged in both themes |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Command Palette & Pop-out windows row | Workflows, Error paths (`PASS`), and Result (`PASS`) updated |
+| **Not checked** | — | Remaining V9-97 cells |
