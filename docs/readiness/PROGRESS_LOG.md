@@ -3982,3 +3982,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | SavedLimitsUnchanged | `%LOCALAPPDATA%\FPM-dev\storage\growth.json` `Settings.Limits` before and after | `{}` unchanged in both themes |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Command Palette & Pop-out windows row | Workflows, Error paths (`PASS`), and Result (`PASS`) updated |
 | **Not checked** | — | Remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Home temperature unavailable state (slice 92)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-home-unavailable-uia.ps1`; `artifacts/v9-97-home-unavailable-uia.csv` | **2 / 2** rows `PASS` (Light and Dark) |
+| Unavailable state | Home page after navigation | Temperature tile shows `Unavailable`, `System thermal zone`, and `Windows blocks thermal zone access; hardware sensors need administrator rights`, on screen, with no fake value; responsive |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Home / Boost row | Empty / Unavailable (`PASS`) and Result updated |
+| **Not checked** | — | Home consent allow/temp release, Home error paths, remaining V9-97 cells |
