@@ -4092,3 +4092,30 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Dialog audit | `tools/audit-dialogs-uia.ps1`; `artifacts/final-dialogs.csv` | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, 0 focus-outside, all responsive (Onboarding, ExitDialog, 11 pop-outs × 4 widths × Light/Dark) |
 | Popup audit | `tools/audit-popups-uia.ps1`; `artifacts/final-popups.csv` | **18 / 18 rows** — 0 unnamed, in bounds, Esc closes, palette empty state passes; 2 workflow summary rows use note fields by design |
 | **Not checked** | — | Same open items as slice 100: `cargo deny`/`cargo audit`, Inno Setup installer, owner-gated history rewrite/templates, live browser/device/hardware/destructive/network/elevated flows, human visual review |
+### 2026-12-18 — V9-93 Android debloat rebuild — DONE
+
+| Step | Evidence | Result |
+|---|---|---|
+| Memory refresh | AGENT_STATE, ORDER, PHASE2_PLAN read; active card set to V9-93 | Current state recorded |
+| Licence gate | UAD LICENSE read; GPL-3.0-only, no "or later" | No UAD-derived data ported |
+| First-party model | FpmPackageModels.cs: FpmPackageEntry, FpmPackageCatalog, FpmPackageListSource, FpmRemovalTier | 4 types |
+| Parser | FpmPackageParser.cs: JSON parse with duplicate Id/missing Id/bad enum validation | 96+ test cases by design |
+| Embedded list | fpm_packages.json: ~103 entries from Android public docs | 103 packages, no network |
+| Catalog loader | FpmPackageCatalogLoader.cs: embedded/file/device loaders | 3 loaders |
+| Provider | IPackageListProvider + FpmPackageListProvider in Services | async built-in/file, device discovery |
+| PackageModels | AndroidPackage now uses FpmPackageEntry + NeededBy | migrated |
+| Engine/Backup | PackageEngine, AndroidBackupService use FpmPackageCatalog | migrated |
+| ViewModels | PackageListViewModel, AndroidPackageViewModel/.Backup use FPM enums + TierText | migrated |
+| DI | Removed IUadListSource/HttpUadListSource/UadListProvider; added FpmPackageListProvider | cleaned |
+| Deleted UAD source | UadListCatalogLoader.cs, UadListModels.cs, UadListParser.cs | removed |
+| Deleted UAD tests | UadListParserTests.cs, UadListProviderTests.cs | removed |
+| Added tests | FpmPackageListProviderTests.cs: embedded load, invalid path, invalid JSON, valid import, device dedupe | 5 tests |
+| Build | dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore | 0 warnings, 0 errors |
+| Tests | dotnet test app/tests/PCManager.Tests/... --no-build -nodeReuse:false | 1128/1128 pass |
+| lint-xaml | tools/lint-xaml.ps1 | PASS |
+| contrast | tools/contrast-check.ps1 | PASS |
+| repo-audit | tools/repo-audit.py | 0 errors (264 pre-existing warnings) |
+| ignore-check | tools/ignore-check.py | 0 problems |
+| Commit | 4bc8780 | committed to main |
+
+Not checked: live adb device flows (no device on this PC), real device list accuracy vs public docs, owner-imported list UX review.
