@@ -6,6 +6,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Health check partial unchecked cards; V9-97 (2026-12-18)**: extended `tools/audit-health-actions-uia.ps1` with `CancelUncheckedCards`; **8 / 8** rows pass in Light and Dark (`artifacts/v9-97-health-actions-uia.csv`): cancelling a run labels unfinished stages `Not checked — the run ended before this stage.` instead of showing fake values. `FEATURE_AUDIT.md` Health check Empty/Unavailable cell is now PASS.
+
 - **Home temperature unavailable state; V9-97 (2026-12-18)**: added `tools/audit-home-unavailable-uia.ps1`; **2 / 2** rows pass in Light and Dark (`artifacts/v9-97-home-unavailable-uia.csv`): the Home Temperature tile shows `Unavailable`, `System thermal zone`, and the reason `Windows blocks thermal zone access; hardware sensors need administrator rights` on screen, with no fake value. `FEATURE_AUDIT.md` Home Empty/Unavailable cell is now PASS.
 
 - **Growth watch pop-out validation errors; V9-97 (2026-12-18)**: added `tools/audit-growth-watch-error-uia.ps1`; **6 / 6** rows pass in Light and Dark (`artifacts/v9-97-growth-watch-error-uia.csv`): after loading Storage, open the Growth watch pop-out from the Command Palette, enter non-numeric minimum `abc` and negative budget `-1`, and verify `Enter the minimum free GB and budget as positive numbers.` with the input kept and saved `Settings.Limits` unchanged (`{}`). `FEATURE_AUDIT.md` Command Palette & Pop-out windows row is now PASS.

@@ -73,6 +73,28 @@ function Wait-Name($Window, [string]$Name, [int]$Seconds = 12) {
     return $null
 }
 
+function Find-TextMatch($Window, [string]$Pattern) {
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Text)
+    foreach ($el in $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+        try {
+            if ($el.Current.Name -match $Pattern) { return $el.Current.Name }
+        } catch { }
+    }
+    return $null
+}
+
+function Wait-TextMatch($Window, [string]$Pattern, [int]$TimeoutMs = 5000) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    while ((Get-Date) -lt $deadline) {
+        $t = Find-TextMatch $Window $Pattern
+        if ($t) { return $t }
+        Start-Sleep -Milliseconds 150
+    }
+    return $null
+}
+
 function Stop-Instance([int]$ProcessId) {
     try { & $exe --dev --exit | Out-Null } catch { }
     Start-Sleep -Milliseconds 500
@@ -113,6 +135,12 @@ foreach ($theme in @('Light', 'Dark')) {
                 $cancelGone = -not (Find-ByName $win 'Cancel health check')
                 if ($incomplete -and $cancelGone) {
                     Add-Row 'CancelDuringRun' $theme 'PASS' 'Check incomplete shown; cancel button hidden'
+                    $unchecked = Wait-TextMatch $win 'run ended before this stage' 5000
+                    if ($unchecked -and -not $proc.HasExited) {
+                        Add-Row 'CancelUncheckedCards' $theme 'PASS' $unchecked
+                    } else {
+                        Add-Row 'CancelUncheckedCards' $theme 'FAIL' "unchecked=$([bool]$unchecked);responsive=$(-not $proc.HasExited)"
+                    }
                 } else {
                     Add-Row 'CancelDuringRun' $theme 'FAIL' "incomplete=$([bool]$incomplete);cancelGone=$cancelGone"
                 }

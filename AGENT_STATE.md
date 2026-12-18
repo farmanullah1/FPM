@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 93 DONE 2026-12-18**: extended `tools/audit-health-actions-uia.ps1` with `CancelUncheckedCards`; **8 / 8 PASS** Light & Dark (partial run shows `Not checked — the run ended before this stage.` cards). `FEATURE_AUDIT.md` Health check Empty/Unavailable cell is now **PASS**. **Not checked:** Health check error paths, remaining V9-97 cells.
+
 - **V9-97 slice 92 DONE 2026-12-18**: added `tools/audit-home-unavailable-uia.ps1`; **2 / 2 PASS** Light & Dark (Home temperature tile shows `Unavailable` with zone and permission reason, on screen, no fake value). `FEATURE_AUDIT.md` Home Empty/Unavailable cell is now **PASS**. **Not checked:** Home consent allow/temp release, Home error paths, remaining V9-97 cells.
 
 - **V9-97 slice 91 DONE 2026-12-18**: added `tools/audit-growth-watch-error-uia.ps1`; **6 / 6 PASS** Light & Dark (Growth watch pop-out validation: non-numeric minimum and negative budget refused, input kept, `Settings.Limits` unchanged `{}`). `FEATURE_AUDIT.md` Command Palette & Pop-out windows row is now **PASS**. **Not checked:** remaining `V9-97` cells.

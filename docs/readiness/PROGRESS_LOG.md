@@ -3991,3 +3991,12 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Unavailable state | Home page after navigation | Temperature tile shows `Unavailable`, `System thermal zone`, and `Windows blocks thermal zone access; hardware sensors need administrator rights`, on screen, with no fake value; responsive |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Home / Boost row | Empty / Unavailable (`PASS`) and Result updated |
 | **Not checked** | — | Home consent allow/temp release, Home error paths, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Health check partial unchecked cards (slice 93)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Extended audit | `tools/audit-health-actions-uia.ps1`; `artifacts/v9-97-health-actions-uia.csv` | **8 / 8** rows `PASS` (4 checks × Light and Dark) |
+| CancelUncheckedCards | Cancel while running, then read result cards | `Not checked — the run ended before this stage.` shown for unfinished stages; no fake values; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Health check window row | Workflows, Empty / Unavailable (`PASS`), and Result updated |
+| **Not checked** | — | Health check error paths, remaining V9-97 cells |
