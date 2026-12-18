@@ -3959,3 +3959,15 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | InvalidPresetImport | `Import debloat preset` with malformed `.json` | `Import refused: The preset file is not valid JSON: ...`; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Debloat row | Workflows, Error paths (`PASS`), Cancel (`PASS`), and Result updated |
 | **Not checked** | — | Debloat apply/undo, Android connected-device actions, remaining `V9-97` cells |
+
+## 2026-12-18 — V9-97 Downloads live validation errors and template crash fix (slice 90)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Real defect fixed | `DownloadsView.xaml` browser-integration `DataTemplate`: `Downloads_IntegrationRegistered` / `Downloads_IntegrationMissing` used `{loc:T}` on `TextBlock.Text` | Opening Downloads on restored `LastPageKey=downloads` threw `XamlParseException: 'System.Windows.ResourceReferenceExpression' is not a valid value for property 'Text'`; labels now bind `LocalizedText.Current` indexer |
+| New audit | `tools/audit-downloads-errors-uia.ps1`; `artifacts/v9-97-downloads-errors-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark) |
+| InvalidUrlRefused | Add download with `ftp://example.invalid` | Add panel stays open, URL kept; no network request or queue change; Light and Dark |
+| InvalidFolderRefused | Add download with `https://example.invalid/test.zip` and `C:\invalid<>folder` | Add panel stays open, URL kept; no network request or queue change; Light and Dark |
+| Build and tests | `dotnet build` / `dotnet test` | Build 0 warnings / 0 errors; tests 1123 / 1123 |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Downloads row | Workflows, Error paths (`PASS`), and Result (`PASS`) updated |
+| **Not checked** | — | Remaining V9-97 cells |

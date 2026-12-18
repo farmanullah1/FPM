@@ -208,11 +208,11 @@
                                             <StackPanel Margin="{StaticResource Thickness.1}">
                                                 <Grid>
                                                     <TextBlock Text="{Binding Browser}" FontWeight="SemiBold" />
-                                                    <TextBlock Text="{loc:T Downloads_IntegrationRegistered}"
+                                                    <TextBlock Text="{Binding Path=[Downloads_IntegrationRegistered], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                                Style="{StaticResource CaptionText}"
                                                                HorizontalAlignment="Right"
                                                                Visibility="{Binding IsRegistered, Converter={StaticResource BoolToVisibility}}" />
-                                                    <TextBlock Text="{loc:T Downloads_IntegrationMissing}"
+                                                    <TextBlock Text="{Binding Path=[Downloads_IntegrationMissing], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                                                                Style="{StaticResource CaptionText}"
                                                                HorizontalAlignment="Right"
                                                                Visibility="{Binding IsRegistered, Converter={StaticResource InverseBoolToVisibility}}" />

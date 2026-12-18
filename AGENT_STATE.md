@@ -6,6 +6,8 @@
 
 **Active card: V9-97 PARTIAL. Next: finish the remaining V9-97 checks (per-page error/cancel/empty flows, remaining toolbar widget launches, deep cleanup confirm/undo) or split them into slices.**
 
+- **V9-97 slice 90 DONE 2026-12-18**: fixed Downloads browser-integration `DataTemplate` crash (`loc:T` on `TextBlock.Text` → localization indexer bindings); added `tools/audit-downloads-errors-uia.ps1`; **4 / 4 PASS** Light & Dark (invalid URL scheme and invalid save folder refused, panel open, URL kept; no network request). `FEATURE_AUDIT.md` Downloads row is now **PASS**. Build 0 / 0, tests 1123 / 1123. **Not checked:** remaining V9-97 cells.
+
 - **V9-97 slice 89 DONE 2026-12-17**: added `tools/audit-debloat-errors-cancel-uia.ps1`; **4 / 4 PASS** Light & Dark (`Review debloat changes` → `Cancel` closes cleanly; `Import debloat preset` with malformed JSON → `Import refused: The preset file is not valid JSON: ...`; dev settings restored). `FEATURE_AUDIT.md` Debloat Error paths and Cancel cells are now **PASS**. **Not checked:** Debloat apply/undo, Android connected-device actions, remaining `V9-97` cells.
 
 - **V9-97 slice 88 DONE 2026-12-17**: extended `tools/audit-deep-uninstall-actions-uia.ps1` with `EmptyLeftoverTarget` (`Enter an application name to scan for leftovers.`) and `ScanAppLeftovers` (`No orphaned remnants or leftovers detected for 'Microsoft Edge'.`); **10 / 10 PASS** Light & Dark. `FEATURE_AUDIT.md` Deep uninstall Error paths cell is now **PASS**. **Not checked:** Deep uninstall live uninstall execution, Store tab actions, remaining `V9-97` cells.
