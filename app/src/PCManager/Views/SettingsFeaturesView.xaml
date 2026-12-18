@@ -90,5 +90,43 @@
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
             </StackPanel>
         </Border>
+
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <TextBlock Text="{Binding Path=[Ui_ddb9c2c1a3], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Ui_ebf8a4c3d5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=[Ui_f3c2a1e8b7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding Path=[Ui_a1b2c3d4e5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_f3c2a1e8b7], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                              VerticalAlignment="Center"
+                              AutomationProperties.Name="{loc:Name Ui_f3c2a1e8b7}"
+                              IsChecked="{Binding IsDownloadsVideosEnabled, Mode=TwoWay}" />
+                </Grid>
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_6e7f8a9b0c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="{loc:Name Ui_6e7f8a9b0c}"
+                          IsChecked="{Binding IsDownloadsTorrentsEnabled, Mode=TwoWay}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_1d2e3f4a5b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="{loc:Name Ui_1d2e3f4a5b}"
+                          IsChecked="{Binding IsDownloadsLocalApiEnabled, Mode=TwoWay}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_9a8b7c6d5e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="{loc:Name Ui_9a8b7c6d5e}"
+                          IsChecked="{Binding IsDownloadsMcpEnabled, Mode=TwoWay}" />
+                <TextBlock Text="{Binding DownloadsFeatureStatusText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>

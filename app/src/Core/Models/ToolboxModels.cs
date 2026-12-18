@@ -186,6 +186,30 @@ public sealed class AppSettings
     /// <summary>V8-17: the one-time Android debloat explainer was accepted.</summary>
     public bool AndroidDebloatExplainerSeen { get; set; }
 
+    /// <summary>V9-84: Videos via yt-dlp + ffmpeg is off until enabled in Settings → Features → Downloads.</summary>
+    public bool DownloadsVideosEnabled { get; set; }
+
+    /// <summary>V9-84: the one-time Videos explainer was accepted.</summary>
+    public bool DownloadsVideosExplainerSeen { get; set; }
+
+    /// <summary>V9-84: Torrents is off until enabled in Settings → Features → Downloads.</summary>
+    public bool DownloadsTorrentsEnabled { get; set; }
+
+    /// <summary>V9-84: the one-time Torrents explainer was accepted.</summary>
+    public bool DownloadsTorrentsExplainerSeen { get; set; }
+
+    /// <summary>V9-84: Local API is off until enabled in Settings → Features → Downloads.</summary>
+    public bool DownloadsLocalApiEnabled { get; set; }
+
+    /// <summary>V9-84: the one-time Local API explainer was accepted.</summary>
+    public bool DownloadsLocalApiExplainerSeen { get; set; }
+
+    /// <summary>V9-84: MCP server is off until enabled in Settings → Features → Downloads.</summary>
+    public bool DownloadsMcpEnabled { get; set; }
+
+    /// <summary>V9-84: the one-time MCP explainer was accepted.</summary>
+    public bool DownloadsMcpExplainerSeen { get; set; }
+
     /// <summary>Active application language code ("en" or "ur").</summary>
     public string Language { get; set; } = "en";
 
