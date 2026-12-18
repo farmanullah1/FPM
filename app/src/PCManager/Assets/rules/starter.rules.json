@@ -51,6 +51,16 @@
       "when": { "all": [ { "fact": "battery.pct", "op": "<=", "value": 20, "hysteresis": 3 }, { "fact": "battery.charging", "op": "==", "value": false } ] },
       "explain": "Battery is at or below 20% and the PC is not charging.",
       "suggestedAction": "none"
+    },
+    {
+      "id": "downloads.high-bandwidth",
+      "scope": "downloads",
+      "severity": "info",
+      "enabled": true,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "downloads.bandwidth.bps", "op": ">=", "value": 10485760, "hysteresis": 1048576 } ] },
+      "explain": "A download is using more than 10 MB/s of bandwidth.",
+      "suggestedAction": "open-page"
     }
   ]
 }

@@ -29,6 +29,10 @@ public static class RuleFactCatalog
             "Services/Sensors/WindowsBatteryProbe"),
         new("battery.charging", "the battery is charging",
             "Services/Sensors/WindowsBatteryProbe"),
+        new("downloads.active.count", "number of active (running or queued) downloads",
+            "Services/Downloads/DownloadsQueueService.ListAsync (Queued + Running states)"),
+        new("downloads.bandwidth.bps", "total download bandwidth in bytes per second",
+            "Services/Downloads/DownloadsQueueService.ListAsync (sum of BytesPerSecond for Running items)"),
     ];
 
     private static readonly Dictionary<string, RuleFactDefinition> ByName =

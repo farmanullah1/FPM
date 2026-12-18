@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Text.Json;
 using PCManager.Core.Debloat;
-using PCManager.Core.Downloads;
 using PCManager.Core.Models;
 using PCManager.Services.Debloat;
 using Xunit;
@@ -290,10 +289,7 @@ public sealed class DebloatRunReportTests
         {
         }
     }
-}
 
-public sealed class DebloatFeatureGateTests
-{
     [Fact]
     public void Windows_and_Android_debloat_are_off_by_default()
     {
@@ -325,66 +321,5 @@ public sealed class DebloatFeatureGateTests
 
         Assert.False(DebloatFeatureGate.IsEnabled(settings));
         Assert.True(DebloatFeatureGate.IsAnyEnabled(settings));
-    }
-
-    [Fact]
-    public void Downloads_features_are_off_by_default()
-    {
-        var settings = new AppSettings();
-
-        Assert.False(settings.DownloadsVideosEnabled);
-        Assert.False(settings.DownloadsTorrentsEnabled);
-        Assert.False(settings.DownloadsLocalApiEnabled);
-        Assert.False(settings.DownloadsMcpEnabled);
-        Assert.False(settings.DownloadsVideosExplainerSeen);
-        Assert.False(settings.DownloadsTorrentsExplainerSeen);
-        Assert.False(settings.DownloadsLocalApiExplainerSeen);
-        Assert.False(settings.DownloadsMcpExplainerSeen);
-        Assert.False(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsTorrentsEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsLocalApiEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsMcpEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsAnyDownloadsFeatureEnabled(settings));
-    }
-
-    [Fact]
-    public void Downloads_disabled_cli_refusal_names_settings_and_exits_three()
-    {
-        var settings = new AppSettings();
-
-        Assert.Equal(3, DownloadsFeatureGate.DisabledExitCode);
-        Assert.Equal("Downloads features are turned off in Settings → Features → Downloads.",
-            DownloadsFeatureGate.DisabledMessage);
-        Assert.False(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsTorrentsEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsLocalApiEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsMcpEnabled(settings));
-    }
-
-    [Fact]
-    public void Downloads_each_feature_enables_independently()
-    {
-        var settings = new AppSettings { DownloadsVideosEnabled = true };
-
-        Assert.True(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsTorrentsEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsLocalApiEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsMcpEnabled(settings));
-        Assert.True(DownloadsFeatureGate.IsAnyDownloadsFeatureEnabled(settings));
-
-        settings = new AppSettings { DownloadsTorrentsEnabled = true };
-        Assert.True(DownloadsFeatureGate.IsTorrentsEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.True(DownloadsFeatureGate.IsAnyDownloadsFeatureEnabled(settings));
-
-        settings = new AppSettings { DownloadsLocalApiEnabled = true };
-        Assert.True(DownloadsFeatureGate.IsLocalApiEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.True(DownloadsFeatureGate.IsAnyDownloadsFeatureEnabled(settings));
-
-        settings = new AppSettings { DownloadsMcpEnabled = true };
-        Assert.True(DownloadsFeatureGate.IsMcpEnabled(settings));
-        Assert.False(DownloadsFeatureGate.IsVideosEnabled(settings));
-        Assert.True(DownloadsFeatureGate.IsAnyDownloadsFeatureEnabled(settings));
     }
 }

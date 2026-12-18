@@ -406,7 +406,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
 
         long remainingBytes = dryRun
             ? 0
-            : CleanupScanner.Measure(item.Roots, TimeSpan.Zero, cancellationToken).Bytes;
+            : CleanupScanner.Measure(item.Roots, TimeSpan.Zero, Array.Empty<string>(), cancellationToken).Bytes;
 
         int handledFiles = deletedFiles + quarantinedFiles;
         CleanupItemOutcome itemOutcome;
@@ -495,7 +495,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
             else
             {
                 CleanupScanner.Measurement measurement =
-                    CleanupScanner.Measure(item.Roots, item.MinimumAge, cancellationToken);
+                    CleanupScanner.Measure(item.Roots, item.MinimumAge, Array.Empty<string>(), cancellationToken);
                 actualBytes = measurement.Bytes;
                 actualFiles = measurement.FileCount;
             }
@@ -582,7 +582,7 @@ public sealed class CleanupExecutor : ICleanupExecutor
             itemOutcome = CleanupItemOutcome.Deleted;
         }
 
-        long remaining = CleanupScanner.Measure(item.Roots, TimeSpan.Zero, cancellationToken).Bytes;
+        long remaining = CleanupScanner.Measure(item.Roots, TimeSpan.Zero, Array.Empty<string>(), cancellationToken).Bytes;
         string message = outcome.Message;
 
         _log.Write(

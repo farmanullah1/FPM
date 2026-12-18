@@ -113,4 +113,12 @@ public sealed class RuleFactSnapshot
         builder.Add("proc.path.in_temp_or_appdata", FactValue.FromFlag(anyInTempOrAppData));
         builder.Add("proc.signature.valid", FactValue.FromFlag(!anyUnsigned));
     }
+
+    /// <summary>Downloads facts from the queue.</summary>
+    public static void AddDownloads(Builder builder, int activeCount, long totalBandwidthBps)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        builder.Add("downloads.active.count", FactValue.FromNumber(activeCount));
+        builder.Add("downloads.bandwidth.bps", FactValue.FromNumber(totalBandwidthBps));
+    }
 }

@@ -131,7 +131,7 @@ public sealed class CleanupScanner : ICleanupScanner
         }
 
         var stopwatch = Stopwatch.StartNew();
-        Measurement measurement = Measure(roots, rule.MinimumAge, cancellationToken);
+        Measurement measurement = Measure(roots, rule.MinimumAge, rule.Extensions, cancellationToken);
         stopwatch.Stop();
 
         if (stopwatch.ElapsedMilliseconds > 2_000)
@@ -175,6 +175,7 @@ public sealed class CleanupScanner : ICleanupScanner
     internal static Measurement Measure(
         IReadOnlyList<string> roots,
         TimeSpan minimumAge,
+        IReadOnlyList<string> extensions,
         CancellationToken cancellationToken)
     {
         long bytes = 0;
@@ -183,6 +184,10 @@ public sealed class CleanupScanner : ICleanupScanner
         DateTime? oldest = null;
         DateTime? newest = null;
         DateTime cutoff = DateTime.UtcNow - minimumAge;
+        bool filterByExtension = extensions.Count > 0;
+        HashSet<string> extSet = filterByExtension
+            ? new HashSet<string>(extensions, StringComparer.OrdinalIgnoreCase)
+            : null!;
 
         foreach (string root in roots)
         {
@@ -197,6 +202,11 @@ public sealed class CleanupScanner : ICleanupScanner
                     DateTime written = file.LastWriteTimeUtc;
 
                     if (written > cutoff)
+                    {
+                        continue;
+                    }
+
+                    if (filterByExtension && !extSet.Contains(file.Extension))
                     {
                         continue;
                     }

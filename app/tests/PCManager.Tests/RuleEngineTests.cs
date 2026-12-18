@@ -33,7 +33,7 @@ public sealed class RuleEngineTests
         RuleDocument document = RuleFileLoader.Parse(File.ReadAllText(StarterPath()));
 
         Assert.Equal(1, document.SchemaVersion);
-        Assert.Equal(5, document.Rules.Count);
+        Assert.Equal(6, document.Rules.Count);
         Assert.All(document.Rules, rule =>
             Assert.All(rule.When.Conditions, condition => Assert.True(RuleFactCatalog.Contains(condition.Fact))));
 
@@ -47,10 +47,11 @@ public sealed class RuleEngineTests
                 ("proc.path.in_temp_or_appdata", FactValue.FromFlag(true)),
                 ("proc.signature.valid", FactValue.FromFlag(false)),
                 ("battery.pct", FactValue.FromNumber(12)),
-                ("battery.charging", FactValue.FromFlag(false))),
+                ("battery.charging", FactValue.FromFlag(false)),
+                ("downloads.bandwidth.bps", FactValue.FromNumber(20_000_000))),
             T0);
 
-        Assert.Equal(5, outcomes.Count);
+        Assert.Equal(6, outcomes.Count);
         Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.Unavailable, outcome.Status));
         Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.NotMatched, outcome.Status));
     }

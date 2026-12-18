@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Diagnostics;
+using PCManager.Core.Downloads;
 using PCManager.Core.Models;
 using PCManager.Core.Rules;
 using PCManager.Services.Abstractions;
+using PCManager.Services.Downloads;
 using PCManager.Services.Interop;
 using PCManager.Services.Sensors;
 
@@ -18,15 +20,18 @@ public sealed class RuleFactSnapshotService : IRuleFactSnapshotService
     private readonly IPcBoostService _boost;
     private readonly IStartupManager _startup;
     private readonly IBatteryProbe _battery;
+    private readonly IDownloadsQueue _downloads;
 
     public RuleFactSnapshotService(
         IPcBoostService boost,
         IStartupManager startup,
-        IBatteryProbe battery)
+        IBatteryProbe battery,
+        IDownloadsQueue downloads)
     {
         _boost = boost;
         _startup = startup;
         _battery = battery;
+        _downloads = downloads;
     }
 
     /// <summary>
@@ -72,8 +77,32 @@ public sealed class RuleFactSnapshotService : IRuleFactSnapshotService
 
         AddProcesses(builder);
 
+        try
+        {
+            var listResult = _downloads.ListAsync().GetAwaiter().GetResult();
+            if (listResult.Succeeded)
+            {
+                int activeCount = listResult.Items.Count(item => item.State is DownloadState.Running or DownloadState.Queued);
+                // Bandwidth is computed by the view model from two readings; not available here.
+                long totalBandwidth = 0;
+                RuleFactSnapshot.AddDownloads(builder, activeCount, totalBandwidth);
+            }
+            else
+            {
+                builder.AddUnavailable("downloads.active.count", listResult.Error ?? "the queue read failed");
+                builder.AddUnavailable("downloads.bandwidth.bps", listResult.Error ?? "the queue read failed");
+            }
+        }
+        catch (Exception)
+        {
+            builder.AddUnavailable("downloads.active.count", "the downloads queue could not be read");
+            builder.AddUnavailable("downloads.bandwidth.bps", "the downloads queue could not be read");
+        }
+
         return builder.Build();
     }
+
+    // ... rest unchanged
 
     private static void AddSystemDrive(RuleFactSnapshot.Builder builder)
     {

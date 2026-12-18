@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using PCManager.Core.Downloads;
+using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Downloads;
 
@@ -44,8 +45,13 @@ public interface IDownloadsQueue
 public sealed class DownloadsQueueService : IDownloadsQueue
 {
     private readonly DownloadsSidecarSupervisor _supervisor;
+    private readonly IActivityLog _activityLog;
 
-    public DownloadsQueueService(DownloadsSidecarSupervisor supervisor) => _supervisor = supervisor;
+    public DownloadsQueueService(DownloadsSidecarSupervisor supervisor, IActivityLog activityLog)
+    {
+        _supervisor = supervisor;
+        _activityLog = activityLog;
+    }
 
     /// <inheritdoc />
     public Task<SidecarOutcome> EnsureRunningAsync(CancellationToken cancellationToken = default) =>
@@ -76,35 +82,64 @@ public sealed class DownloadsQueueService : IDownloadsQueue
         SidecarOutcome outcome = await _supervisor.EnsureRunningAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        return outcome.Running && _supervisor.Session is { } session
+        DownloadAddResult result = outcome.Running && _supervisor.Session is { } session
             ? await new DownloadsClient(session)
                 .AddAsync(url, dir, kind, name, checksum, connections, cancellationToken)
                 .ConfigureAwait(false)
             : DownloadAddResult.Failed(outcome.Message);
+
+        if (result.Succeeded)
+        {
+            _activityLog.Write(new ActivityEntry(
+                DateTimeOffset.UtcNow,
+                ActivityKind.Added,
+                result.Id!,
+                name,
+                url,
+                null,
+                $"Kind: {kind}"));
+        }
+
+        return result;
     }
 
     /// <inheritdoc />
     public Task<DownloadStateResult> PauseAsync(string id, CancellationToken cancellationToken = default) =>
-        ChangeStateAsync(id, (client, token) => client.PauseAsync(id, token), cancellationToken);
+        ChangeStateAsync(id, ActivityKind.Paused, (client, token) => client.PauseAsync(id, token), cancellationToken);
 
     /// <inheritdoc />
     public Task<DownloadStateResult> ResumeAsync(string id, CancellationToken cancellationToken = default) =>
-        ChangeStateAsync(id, (client, token) => client.ResumeAsync(id, token), cancellationToken);
+        ChangeStateAsync(id, ActivityKind.Resumed, (client, token) => client.ResumeAsync(id, token), cancellationToken);
 
     /// <inheritdoc />
     public Task<DownloadStateResult> CancelAsync(string id, CancellationToken cancellationToken = default) =>
-        ChangeStateAsync(id, (client, token) => client.CancelAsync(id, token), cancellationToken);
+        ChangeStateAsync(id, ActivityKind.Cancelled, (client, token) => client.CancelAsync(id, token), cancellationToken);
 
     private async Task<DownloadStateResult> ChangeStateAsync(
         string id,
+        ActivityKind kind,
         Func<DownloadsClient, CancellationToken, Task<DownloadStateResult>> command,
         CancellationToken cancellationToken)
     {
         SidecarOutcome outcome = await _supervisor.EnsureRunningAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        return outcome.Running && _supervisor.Session is { } session
+        DownloadStateResult result = outcome.Running && _supervisor.Session is { } session
             ? await command(new DownloadsClient(session), cancellationToken).ConfigureAwait(false)
             : DownloadStateResult.Failed(outcome.Message);
+
+        if (result.Succeeded)
+        {
+            _activityLog.Write(new ActivityEntry(
+                DateTimeOffset.UtcNow,
+                kind,
+                id,
+                null,
+                null,
+                null,
+                null));
+        }
+
+        return result;
     }
 }

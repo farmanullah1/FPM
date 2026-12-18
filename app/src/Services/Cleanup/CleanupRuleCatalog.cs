@@ -339,6 +339,41 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
             Path.Combine(UserProfile, ".windsurf")
         });
 
+        // ------------------------------- Downloads ----------------------------------
+        string downloadsFolder = Path.Combine(UserProfile, "Downloads", "FPM");
+
+        rules.Add(new CleanupRule
+        {
+            Id = "downloads.partial-files",
+            Category = "Downloads",
+            Application = "FPM Downloads",
+            Name = "Stale partial download files",
+            Description = ".part and .mdm temp files left in the downloads folder after 48 hours.",
+            SafetyNote = "Only files older than 48 hours with .part or .mdm extensions are touched. Active downloads are never removed.",
+            RebuildImpact = "The download must be restarted from the engine.",
+            Tier = CleanupTier.Safe,
+            Roots = new[] { downloadsFolder },
+            MinimumAge = TimeSpan.FromHours(48),
+            Extensions = new[] { ".part", ".mdm" },
+            Evidence = downloadsFolder
+        });
+
+        rules.Add(new CleanupRule
+        {
+            Id = "downloads.old-installers",
+            Category = "Downloads",
+            Application = "FPM Downloads",
+            Name = "Old installers",
+            Description = ".exe and .msi installers in the downloads folder older than 30 days.",
+            SafetyNote = "Only installers older than 30 days are offered. Recently downloaded installers stay.",
+            RebuildImpact = "The installer must be re-downloaded to reinstall the program.",
+            Tier = CleanupTier.OptIn,
+            Roots = new[] { downloadsFolder },
+            MinimumAge = TimeSpan.FromDays(30),
+            Extensions = new[] { ".exe", ".msi" },
+            Evidence = downloadsFolder
+        });
+
         return rules;
     }
 

@@ -7,6 +7,8 @@ using PCManager.Services.Apps;
 using PCManager.Services.Boost;
 using PCManager.Services.Cleaners;
 using PCManager.Services.Cleanup;
+using PCManager.Services.Activity;
+using PCManager.Services.Documents;
 using PCManager.Services.Elevation;
 using PCManager.Services.Infrastructure;
 using PCManager.Services.Memory;
@@ -82,6 +84,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IWindowsUpdateStatusService, WindowsUpdateStatusService>();
         services.AddSingleton<IToolLauncher, ToolLauncher>();
         services.AddSingleton<IDefaultBrowserService, DefaultBrowserService>();
+        services.AddSingleton<IActivityLog, ActivityLog>();
+        services.AddSingleton<IDocumentsService, DocumentsService>();
 
         // --- Two-phase cleanup engine (Phase 1 read-only, Phase 2 approved) ---
         services.AddSingleton<IWhitelistService, WhitelistService>();
@@ -92,7 +96,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IRuleFactSnapshotService>(provider => new RuleFactSnapshotService(
             provider.GetRequiredService<IPcBoostService>(),
             provider.GetRequiredService<IStartupManager>(),
-            provider.GetRequiredService<PCManager.Services.Sensors.IBatteryProbe>()));
+            provider.GetRequiredService<PCManager.Services.Sensors.IBatteryProbe>(),
+            provider.GetRequiredService<PCManager.Services.Downloads.IDownloadsQueue>()));
         services.AddSingleton<ISafetyGuard, SafetyGuard>();
         services.AddSingleton<ICleanupRuleCatalog, CleanupRuleCatalog>();
         // The coordinator takes the concrete scanner and executor so one instance serves both the
@@ -120,7 +125,8 @@ public static class ServiceCollectionExtensions
             sp.GetRequiredService<PCManager.Services.Downloads.ISidecarProcessLauncher>()));
         services.AddSingleton<PCManager.Services.Downloads.IDownloadsQueue>(sp =>
             new PCManager.Services.Downloads.DownloadsQueueService(
-                sp.GetRequiredService<PCManager.Services.Downloads.DownloadsSidecarSupervisor>()));
+                sp.GetRequiredService<PCManager.Services.Downloads.DownloadsSidecarSupervisor>(),
+                sp.GetRequiredService<IActivityLog>()));
 
         // --- Browser integration (V9-83): per-user HKCU keys only, written on an explicit click ---
         services.AddSingleton<PCManager.Services.Downloads.IBrowserIntegrationService,

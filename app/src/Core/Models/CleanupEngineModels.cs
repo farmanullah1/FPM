@@ -65,6 +65,8 @@ public sealed record CleanupRule
     public string Evidence { get; init; } = string.Empty;
     public CleanupActionKind Action { get; init; } = CleanupActionKind.DeleteContents;
     public IReadOnlyList<string> Roots { get; init; } = Array.Empty<string>();
+    /// <summary>When set, only files whose extension (lowercased, with the dot) is listed are measured.</summary>
+    public IReadOnlyList<string> Extensions { get; init; } = Array.Empty<string>();
     public TimeSpan MinimumAge { get; init; } = TimeSpan.Zero;
     public bool RequiresElevation { get; init; }
     public bool RequiresAppClosed { get; init; }
