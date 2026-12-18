@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Runtime.InteropServices;
 using System.Text;
+using PCManager.Services.Audio;
 
 namespace PCManager.Services.Interop;
 
@@ -337,4 +338,14 @@ internal static class NativeMethods
         public uint dwUIContext;
         public IntPtr pSignatureSettings;
     }
+
+    // ---------------------------------------------------------------------
+    // ole32 / propsys: Core Audio property-store values
+    // ---------------------------------------------------------------------
+
+    [DllImport("ole32.dll")]
+    internal static extern int PropVariantClear(ref PROPVARIANT pvar);
+
+    [DllImport("propsys.dll")]
+    internal static extern int PropVariantToStringAlloc(ref PROPVARIANT propvar, out IntPtr ppszOut);
 }

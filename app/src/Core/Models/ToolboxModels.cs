@@ -174,6 +174,9 @@ public sealed class AppSettings
     /// <summary>V8-16: recommendation-only alert threshold for measured AI agent cache bytes.</summary>
     public long AgentCacheBudgetBytes { get; set; } = 2L * 1024 * 1024 * 1024;
 
+    /// <summary>V9-10: Audio Guard is off by default; when off there are no timers or COM objects.</summary>
+    public bool AudioGuardEnabled { get; set; }
+
     /// <summary>V8-17: Windows debloat is off and hidden until enabled in Settings → Features.</summary>
     public bool WindowsDebloatEnabled { get; set; }
 

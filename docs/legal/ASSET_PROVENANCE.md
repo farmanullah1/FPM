@@ -28,7 +28,8 @@ AppxPackage.cs`, `Core/Processes/CoexistenceMatch.cs`) and the notices that say 
   `Segoe UI Variable Display` with `Segoe UI` fallback, and `Consolas` for monospaced values — and
   bundles **no** font file (`git ls-files` matches no `*.ttf`/`*.otf`/`*.woff2`). Nothing to list.
 - **Sounds:** `git ls-files` matches **no** `*.wav`/`*.mp3`/`*.ogg`; FPM plays only Windows system sounds.
-  Re-confirm when Audio Guard lands (V9-10…12).
+  Re-confirmed 2026-12-18 in V9-10: the Audio Guard core added no sound files and bundles no audio
+  assets; notifications/UI sounds are deferred to V9-12 and must re-check this line.
 
 ## Rows still to be created
 

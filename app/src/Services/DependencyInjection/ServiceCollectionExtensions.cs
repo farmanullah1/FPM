@@ -227,6 +227,21 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<ITroubleshootService, PCManager.Services.Troubleshoot.TroubleshootService>();
         services.AddSingleton<IUndoTimelineService, PCManager.Services.Restore.UndoTimelineService>();
 
+        // --- Audio Guard core (V9-10): constructed lazily; off by default, no COM/timers until enabled ---
+        services.AddSingleton<PCManager.Services.Audio.IDebounceScheduler, PCManager.Services.Audio.TimerDebounceScheduler>();
+        services.AddSingleton<PCManager.Services.Audio.IEndpointController, PCManager.Services.Audio.ComAudioEndpointController>();
+        services.AddSingleton<PCManager.Services.Audio.ISessionController, PCManager.Services.Audio.ComAudioSessionController>();
+        services.AddSingleton<PCManager.Services.Audio.IDeviceWatcher>(sp => new PCManager.Services.Audio.AudioDeviceWatcher(
+            sp.GetRequiredService<PCManager.Services.Audio.IDebounceScheduler>()));
+        services.AddSingleton<PCManager.Services.Audio.IAudioGuardianProbe, PCManager.Services.Audio.AudioGuardianProbe>();
+        services.AddSingleton(sp => new PCManager.Services.Audio.AudioGuardController(
+            PCManager.Core.Audio.AudioGuardPaths.JournalFilePath,
+            sp.GetRequiredService<PCManager.Services.Audio.IEndpointController>(),
+            sp.GetRequiredService<PCManager.Services.Audio.ISessionController>(),
+            sp.GetRequiredService<PCManager.Services.Audio.IDeviceWatcher>(),
+            sp.GetRequiredService<PCManager.Services.Audio.IAudioGuardianProbe>(),
+            sp.GetRequiredService<IAppLogger>()));
+
         return services;
     }
 }

@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-using System.IO;
+using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using PCManager.Core.Audio;
+using PCManager.Core.Persistence;
+using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Audio;
 
 /// <summary>
 /// Ownership journal at <c>%LOCALAPPDATA%\FPM\audio-guard\journal.json</c>. Before FPM mutes, it
-/// records endpoint id, previous mute/volume, time and reason. Restore uses the entry and never
-/// overwrites a newer manual change (L19): if the endpoint's current state differs from the journal
-/// (or the journal id is stale), restore does nothing.
+/// records the target, previous mute/volume, time and reason; restore uses the entry and never
+/// overwrites a newer manual change (L19). The file uses the schema-versioned envelope, atomic
+/// temp-to-move writes, and malformed or newer files are left untouched.
 /// </summary>
 public sealed class AudioGuardJournal
 {
@@ -20,86 +23,150 @@ public sealed class AudioGuardJournal
     };
 
     private readonly string _filePath;
+    private readonly IAppLogger? _logger;
+    private readonly object _gate = new();
 
-    public AudioGuardJournal(string path)
+    /// <summary>Set when the file exists but cannot be used, so a later write never clobbers it.</summary>
+    private bool _blocked;
+
+    public AudioGuardJournal(string filePath, IAppLogger? logger = null)
     {
-        _filePath = path;
+        ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        _filePath = filePath;
+        _logger = logger;
     }
 
-    public string Path => _filePath;
+    public string JournalFilePath => _filePath;
+
+    /// <summary>True when the existing file could not be read and is left untouched.</summary>
+    public bool IsBlocked
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _blocked;
+            }
+        }
+    }
 
     public IReadOnlyList<AudioGuardJournalEntry> Entries
     {
         get
         {
-            try
+            lock (_gate)
             {
-                if (!File.Exists(_filePath))
-                {
-                    return Array.Empty<AudioGuardJournalEntry>();
-                }
-
-                var json = File.ReadAllText(_filePath);
-                var entries = JsonSerializer.Deserialize<List<AudioGuardJournalEntry>>(json, JsonOptions);
-                return entries is null ? Array.Empty<AudioGuardJournalEntry>() : entries;
-            }
-            catch (JsonException)
-            {
-                return Array.Empty<AudioGuardJournalEntry>();
-            }
-            catch (IOException)
-            {
-                return Array.Empty<AudioGuardJournalEntry>();
+                return Read();
             }
         }
     }
 
-    public void Add(AudioGuardJournalEntry entry)
+    /// <summary>Adds one entry atomically. False when the journal is unreadable or the write failed.</summary>
+    public bool TryAdd(AudioGuardJournalEntry entry)
     {
-        var entries = Entries.ToList();
-        entries.Add(entry);
-        Write(entries);
-    }
+        ArgumentNullException.ThrowIfNull(entry);
 
-    public void Remove(string journalId)
-    {
-        var entries = Entries.Where(e => e.JournalId != journalId).ToList();
-        Write(entries);
-    }
-
-    /// <summary>
-    /// Returns true when <paramref name="entry"/> is still owned by FPM: no later entry for the same
-    /// endpoint exists after the recorded time. A stale entry means "not ours" (restore does nothing).
-    /// </summary>
-    public bool IsStillOwned(AudioGuardJournalEntry entry, DateTimeOffset now)
-    {
-        if (entry is null)
+        lock (_gate)
         {
-            return false;
-        }
+            List<AudioGuardJournalEntry> entries = Read();
+            if (_blocked)
+            {
+                return false;
+            }
 
-        var entries = Entries;
-        var later = entries.FirstOrDefault(e =>
-            e.EndpointId == entry.EndpointId &&
-            e.RecordedAt > entry.RecordedAt);
-        return later is null;
+            entries.Add(entry);
+            return TryWrite(entries);
+        }
     }
 
-    private void Write(IReadOnlyList<AudioGuardJournalEntry> entries)
+    /// <summary>Removes one entry atomically. True when it is gone (or was absent).</summary>
+    public bool TryRemove(string journalId)
     {
+        lock (_gate)
+        {
+            List<AudioGuardJournalEntry> entries = Read();
+            if (_blocked)
+            {
+                return false;
+            }
+
+            int removed = entries.RemoveAll(entry =>
+                string.Equals(entry.JournalId, journalId, StringComparison.Ordinal));
+            return removed == 0 || TryWrite(entries);
+        }
+    }
+
+    private List<AudioGuardJournalEntry> Read()
+    {
+        if (_blocked)
+        {
+            return new List<AudioGuardJournalEntry>();
+        }
+
         try
         {
-            var dir = System.IO.Path.GetDirectoryName(_filePath);
-            if (!string.IsNullOrEmpty(dir))
+            if (!File.Exists(_filePath))
             {
-                Directory.CreateDirectory(dir);
+                return new List<AudioGuardJournalEntry>();
             }
 
-            File.WriteAllText(_filePath, JsonSerializer.Serialize(entries, JsonOptions));
+            string json = File.ReadAllText(_filePath);
+            VersionedList.ReadResult<AudioGuardJournalEntry> result =
+                VersionedList.Read<AudioGuardJournalEntry>(json, JsonOptions);
+
+            if (result.Ok)
+            {
+                return result.Entries;
+            }
+
+            _blocked = true;
+            _logger?.Error(result.Problem == "newer"
+                ? "The audio guard journal was written by a newer FPM; it is left untouched and not used."
+                : "The audio guard journal could not be read; it is left untouched and not used.");
+            return new List<AudioGuardJournalEntry>();
         }
-        catch (IOException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            // The journal is best-effort; a failed write must not break the guard.
+            _blocked = true;
+            _logger?.Error("Could not read the audio guard journal; it is left untouched and not used.", ex);
+            return new List<AudioGuardJournalEntry>();
+        }
+    }
+
+    private bool TryWrite(List<AudioGuardJournalEntry> entries)
+    {
+        string temporary = $"{_filePath}.{Guid.NewGuid():N}.tmp";
+        try
+        {
+            string? directory = Path.GetDirectoryName(_filePath);
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            string json = VersionedList.Write(entries, JsonOptions);
+            File.WriteAllText(temporary, json, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            File.Move(temporary, _filePath, overwrite: true);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _logger?.Error("Could not write the audio guard journal.", ex);
+            return false;
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(temporary))
+                {
+                    File.Delete(temporary);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // The temporary file is harmless and stays beside the journal for a later cleanup.
+            }
         }
     }
 }

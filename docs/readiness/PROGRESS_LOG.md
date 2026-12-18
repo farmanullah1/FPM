@@ -4119,3 +4119,21 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Commit | 4bc8780 | committed to main |
 
 Not checked: live adb device flows (no device on this PC), real device list accuracy vs public docs, owner-imported list UX review.
+
+## 2026-12-18 — V9-10 Audio Guard core (split; DONE)
+
+**Card split (2026-12-18):** the monolithic V9-10 card was split per `FPM_Master_Plan_v9.md` §card table and recorded in `docs/freebuff/v9/cards/`: **V9-10** (this card) core; **V9-11** battery + power + rules; **V9-12** UI, tray, `--background`, auto-start and installer cleanup. The earlier draft `bebda7d` rule-engine audio actions/facts and `IPowerWatcher` were removed from the core so V9-11 owns them. Decision: raw Core Audio COM interop behind `IEndpointController`/`ISessionController`/`IDeviceWatcher` (no NAudio or new package; seen in `THIRD_PARTY_NOTICES.md` with the MIT Audio Guardian notice).
+
+| Step | Evidence | Result |
+|---|---|---|
+| Licence check | Read `reference/Audio Guardian Python/LICENSE` (MIT, Copyright 2026 Farmanullah Ansari); no script executed | MIT attribution added to `THIRD_PARTY_NOTICES.md`; no sound assets added (`docs/legal/ASSET_PROVENANCE.md` re-confirmed) |
+| Core models | `app/src/Core/Audio/AudioGuardModels.cs` (59 lines): `AudioGuardState`, `AudioEndpoint`, `AudioSession` (`HasActiveCapture`), `AudioGuardJournalEntry` (`IsSession`), `AudioGuardPaths.JournalFilePath`; `AppSettings.AudioGuardEnabled` default `false` | Off by default |
+| Journal | `AudioGuardJournal.cs` (172 lines): `VersionedList` schema envelope, atomic temp→move, legacy bare-array read, malformed/newer untouched + blocked writes | `AudioGuardJournalTests` 9 cases green |
+| Endpoint/session COM | `ComAudioInterfaces.cs` 319, `ComAudioHelpers.cs` 196, `ComAudioEndpointController.cs` 167, `ComAudioSessionController.cs` 275 lines; per-call COM release; per-app meeting guard uses capture-process set and `AudioSession.HasActiveCapture` | Behind interfaces + fakes; tests need no hardware |
+| Debounce/watcher | `AudioConnectionDebouncer.cs` 151, `TimerDebounceScheduler.cs` 54, `AudioDeviceWatcher.cs` 361 lines; 3 s debounce; stop/dispose cancels; no COM/timer until `Start` | `AudioGuardDebounceTests` 4 tests green |
+| Controller | `AudioGuardController.cs` 342 + `.Mute.cs` 349 + `.Device.cs` 86 lines: lifecycle, journal-before-mute, rollback, ownership check, endpoint-unavailable retry, crash recovery while Off, coexistence warn-once without touching Audio Guardian | `AudioGuardCoreTests` 14 + `AudioGuardSessionTests` 14 cases green |
+| App wiring | `ServiceCollectionExtensions.cs` registrations; `App.Startup.cs` calls `StartFromSettings` in `StartShellAsync` and `StartToolbarOnly`; `App.xaml.cs` `OnExit` disposes/restores controller | Off path makes zero backend calls (`Audio_guard_is_off_by_default_and_starting_disabled_touches_no_backend`) |
+| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
+| Tests | `cd app && NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1169 passed, 0 failed, 0 skipped** (net10.0-windows) |
+| Gates | `tools/lint-xaml.ps1 -Strict` (0 literals above baseline); `tools/contrast-check.ps1` (all pairs PASS); `tools/lint-i18n.ps1` (82 XAML, 1204 keys, 0 literals); `IconGen --check` (113 icons, 213 geometries); `python tools/repo-audit.py` (0 errors, 264 pre-existing warnings); `python tools/ignore-check.py` (1166 source files, 0 problems) | All green |
+| **Not checked** | — | Live Core Audio COM behavior and real earphone/Bluetooth hardware; owner's wireless-earphones matrix (V9-12 acceptance); live coexistence with Audio Guardian; live tray/startup UI (not built until V9-12); IL-level no-network test is card **V9-17a** (not yet present; Audio Guard adds no network API by source inspection); `cargo deny`/`cargo audit` and Inno Setup are not installed on this PC; push/merge/tag/signing are owner-gated |

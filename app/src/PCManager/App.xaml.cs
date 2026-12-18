@@ -1579,6 +1579,15 @@ public partial class App : Application
             _tray.Dispose();
         }
 
+        try
+        {
+            _services?.GetService<PCManager.Services.Audio.AudioGuardController>()?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            _services?.GetService<IAppLogger>()?.Error("Audio Guard cleanup failed.", ex);
+        }
+
         _services?.Dispose();
         _services = null;
 

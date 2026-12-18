@@ -36,6 +36,38 @@ SOFTWARE.
 
 Source: <https://github.com/Raphire/Win11Debloat>
 
+### Audio Guardian (Python)
+
+FPM's Audio Guard ports the design and logic of the owner's Audio Guardian (the read-only
+`reference/Audio Guardian Python` checkout, not redistributed and never executed by FPM). The
+concepts — ownership-journal mute/restore, debounced Bluetooth disconnect handling, per-app
+session mute, meeting guard and the coexistence warning — were reimplemented in C# with raw Core
+Audio COM interop; no upstream source, asset or Rust binary is bundled. Licence: MIT.
+
+```
+MIT License
+
+Copyright (c) 2026 Farmanullah Ansari
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### Universal Android Debloater (UAD)
 
 FPM ports UAD's package lists and debloat behaviour to native C#. The shipped data is

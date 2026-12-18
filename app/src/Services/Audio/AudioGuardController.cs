@@ -1,42 +1,48 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-using System.Runtime.InteropServices;
 using PCManager.Core.Audio;
+using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Audio;
 
 /// <summary>
-/// Owns the Audio Guard runtime: device watcher (Bluetooth disconnect debounce), endpoint controller
-/// (ownership-tracked mute/volume), session controller (per-app mute + meeting guard), power watcher
-/// (battery saver / low battery / lid / lock) and the rule evaluation hook. The feature is inert when
-/// <see cref="AudioGuardState.Off"/>: no timers, no COM, no events.
+/// Owns the Audio Guard runtime: lifecycle (Off/Watching/MutedByFpm/Paused), ownership journal
+/// recovery, debounced device events and Audio Guardian coexistence. The feature is inert when
+/// Off: no timers, no COM, no events.
 /// </summary>
-public sealed class AudioGuardController : IDisposable
+public sealed partial class AudioGuardController : IDisposable
 {
     private readonly object _gate = new();
     private readonly AudioGuardJournal _journal;
-    private readonly IAudioFactSource _factSource;
     private readonly IEndpointController _endpointController;
     private readonly ISessionController _sessionController;
     private readonly IDeviceWatcher _deviceWatcher;
-    private readonly IPowerWatcher _powerWatcher;
+    private readonly IAudioGuardianProbe _guardianProbe;
+    private readonly Func<DateTimeOffset> _clock;
     private readonly List<AudioGuardJournalEntry> _activeEntries = new();
+
     private AudioGuardState _state = AudioGuardState.Off;
+    private bool _coexistenceWarned;
+    private bool _meetingGuardEnabled;
+    private bool _subscribed;
     private bool _disposed;
 
     public AudioGuardController(
         string journalPath,
-        IAudioFactSource factSource,
         IEndpointController endpointController,
         ISessionController sessionController,
         IDeviceWatcher deviceWatcher,
-        IPowerWatcher powerWatcher)
+        IAudioGuardianProbe guardianProbe,
+        IAppLogger? logger = null,
+        Func<DateTimeOffset>? clock = null,
+        bool meetingGuardEnabled = false)
     {
-        _journal = new AudioGuardJournal(journalPath);
-        _factSource = factSource;
+        _journal = new AudioGuardJournal(journalPath, logger);
         _endpointController = endpointController;
         _sessionController = sessionController;
         _deviceWatcher = deviceWatcher;
-        _powerWatcher = powerWatcher;
+        _guardianProbe = guardianProbe;
+        _clock = clock ?? (() => DateTimeOffset.UtcNow);
+        _meetingGuardEnabled = meetingGuardEnabled;
     }
 
     public AudioGuardState State
@@ -50,256 +56,287 @@ public sealed class AudioGuardController : IDisposable
         }
     }
 
-    public IReadOnlyList<AudioGuardJournalEntry> ActiveEntries => _activeEntries.AsReadOnly();
+    public IReadOnlyList<AudioGuardJournalEntry> ActiveEntries
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _activeEntries.ToArray();
+            }
+        }
+    }
+
+    /// <summary>True when the file exists but could not be used and is left untouched.</summary>
+    public bool IsJournalBlocked => _journal.IsBlocked;
+
+    /// <summary>True when a journal from an earlier run still has entries to recover.</summary>
+    public bool HasPendingRecovery => _journal.Entries.Count > 0;
+
+    /// <summary>Meeting guard: while on, an app with an active capture session is never muted.</summary>
+    public bool MeetingGuardEnabled
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _meetingGuardEnabled;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _meetingGuardEnabled = value;
+            }
+        }
+    }
 
     public event Action<AudioGuardState>? StateChanged;
     public event Action<string>? EventRaised;
+    public event Action<string>? WarningRaised;
+
+    /// <summary>
+    /// App startup hook: enables watching when the setting is on, otherwise restores any journal
+    /// left by an earlier crash (only touching audio hardware when such an entry exists).
+    /// </summary>
+    public void StartFromSettings(bool enabled)
+    {
+        if (enabled)
+        {
+            Enable();
+        }
+        else
+        {
+            RecoverPending();
+        }
+    }
 
     public void Enable()
     {
+        var effects = new Effects();
         lock (_gate)
         {
-            if (_state == AudioGuardState.Off)
+            if (_disposed || _state != AudioGuardState.Off)
+            {
+                return;
+            }
+
+            SubscribeLocked();
+            _deviceWatcher.Start();
+            _sessionController.Start();
+            RecoverJournalLocked(entry => true, effects);
+
+            if (_guardianProbe.IsRunning())
+            {
+                WarnOnceLocked(effects);
+                _state = AudioGuardState.Paused;
+            }
+            else
             {
                 _state = AudioGuardState.Watching;
-                _deviceWatcher.Start();
-                _powerWatcher.Start();
-                _sessionController.Start();
-                StateChanged?.Invoke(_state);
             }
+
+            effects.States.Add(_state);
         }
+
+        effects.Flush(this);
     }
 
     public void Disable()
     {
+        var effects = new Effects();
         lock (_gate)
         {
-            if (_state != AudioGuardState.Off)
+            if (_disposed || _state == AudioGuardState.Off)
             {
-                RestoreAllFpmMutes();
-                _state = AudioGuardState.Off;
-                _deviceWatcher.Stop();
-                _powerWatcher.Stop();
-                _sessionController.Stop();
-                StateChanged?.Invoke(_state);
+                return;
             }
+
+            DisableLocked(effects);
         }
+
+        effects.Flush(this);
+    }
+
+    /// <summary>Crash recovery for a journal left by an earlier run while the feature is off.</summary>
+    public void RecoverPending()
+    {
+        var effects = new Effects();
+        lock (_gate)
+        {
+            if (_disposed || _state != AudioGuardState.Off || _journal.Entries.Count == 0)
+            {
+                return;
+            }
+
+            RestoreWithTemporarySessionLocked(effects);
+        }
+
+        effects.Flush(this);
     }
 
     public void Pause()
     {
+        var effects = new Effects();
         lock (_gate)
         {
-            if (_state == AudioGuardState.Watching || _state == AudioGuardState.MutedByFpm)
+            if (_disposed || _state is not (AudioGuardState.Watching or AudioGuardState.MutedByFpm))
             {
-                _state = AudioGuardState.Paused;
-                StateChanged?.Invoke(_state);
+                return;
             }
+
+            _state = AudioGuardState.Paused;
+            effects.States.Add(_state);
         }
+
+        effects.Flush(this);
     }
 
     public void Resume()
     {
+        var effects = new Effects();
         lock (_gate)
         {
-            if (_state == AudioGuardState.Paused)
+            if (!_disposed && _state == AudioGuardState.Paused)
             {
-                _state = AudioGuardState.Watching;
-                StateChanged?.Invoke(_state);
-            }
-        }
-    }
-
-    /// <summary>Mutes the speaker endpoint, journaling ownership. Returns false when not ours.</summary>
-    public bool MuteSpeaker(string reason, string endpointId)
-    {
-        lock (_gate)
-        {
-            if (_state != AudioGuardState.Watching && _state != AudioGuardState.MutedByFpm)
-            {
-                return false;
-            }
-
-            if (!IsSafeToMute(endpointId, reason))
-            {
-                EventRaised?.Invoke($"Skipped mute: {reason}");
-                return false;
-            }
-
-            var previous = _endpointController.GetState(endpointId);
-            if (previous is null)
-            {
-                EventRaised?.Invoke($"Skipped mute: endpoint {endpointId} not found");
-                return false;
-            }
-
-            if (previous.IsMuted || previous.VolumePercent <= 0)
-            {
-                EventRaised?.Invoke("Skipped mute: already muted or silent");
-                return false;
-            }
-
-            var entry = new AudioGuardJournalEntry(
-                Guid.NewGuid().ToString("N"),
-                endpointId,
-                WasMuted: true,
-                PreviousVolumePercent: previous.VolumePercent,
-                Reason: reason,
-                RecordedAt: DateTimeOffset.UtcNow);
-
-            if (!_endpointController.Mute(endpointId))
-            {
-                EventRaised?.Invoke($"Skipped mute: endpoint {endpointId} mute failed");
-                return false;
-            }
-
-            _journal.Add(entry);
-            _activeEntries.Add(entry);
-            _state = AudioGuardState.MutedByFpm;
-            StateChanged?.Invoke(_state);
-            EventRaised?.Invoke($"Muted {endpointId}: {reason}");
-            return true;
-        }
-    }
-
-    /// <summary>Unmutes and restores volume for one journal entry, or all of them.</summary>
-    public void Restore(string? journalId = null)
-    {
-        lock (_gate)
-        {
-            var targets = string.IsNullOrEmpty(journalId)
-                ? _activeEntries.ToList()
-                : _activeEntries.Where(e => e.JournalId == journalId).ToList();
-
-            foreach (var entry in targets)
-            {
-                if (!_journal.IsStillOwned(entry, DateTimeOffset.UtcNow))
+                if (_guardianProbe.IsRunning())
                 {
-                    _activeEntries.Remove(entry);
-                    continue;
-                }
-
-                if (_endpointController.Restore(entry.EndpointId, entry.PreviousVolumePercent, entry.WasMuted))
-                {
-                    _journal.Remove(entry.JournalId);
-                    _activeEntries.Remove(entry);
+                    WarnOnceLocked(effects);
                 }
                 else
                 {
-                    EventRaised?.Invoke($"Restore skipped for {entry.EndpointId}: user changed it meanwhile");
-                    _journal.Remove(entry.JournalId);
-                    _activeEntries.Remove(entry);
+                    _state = _activeEntries.Count > 0
+                        ? AudioGuardState.MutedByFpm
+                        : AudioGuardState.Watching;
+                    effects.States.Add(_state);
                 }
             }
-
-            if (_activeEntries.Count == 0 && _state == AudioGuardState.MutedByFpm)
-            {
-                _state = AudioGuardState.Watching;
-                StateChanged?.Invoke(_state);
-            }
-        }
-    }
-
-    /// <summary>Called by the device watcher after the debounce when earphones disconnect.</summary>
-    public void OnEarphonesDisconnected(string reason)
-    {
-        if (_state != AudioGuardState.Watching && _state != AudioGuardState.MutedByFpm)
-        {
-            return;
         }
 
-        var defaultPlayback = _deviceWatcher.GetDefaultPlaybackEndpointId();
-        if (string.IsNullOrEmpty(defaultPlayback))
-        {
-            return;
-        }
-
-        if (_sessionController.HasActiveCaptureOnDefaultPlayback())
-        {
-            EventRaised?.Invoke("Skipped mute: a meeting guard capture is active");
-            return;
-        }
-
-        MuteSpeaker(reason, defaultPlayback);
-    }
-
-    /// <summary>Called by the device watcher after the debounce when earphones reconnect.</summary>
-    public void OnEarphonesReconnected(string reason)
-    {
-        Restore();
-        EventRaised?.Invoke($"Restored on earphones reconnect: {reason}");
-    }
-
-    /// <summary>Called by the rule engine for a fired audio rule. Returns true when it acted.</summary>
-    public bool OnRuleFired(string ruleId, string reason, string? endpointId = null)
-    {
-        if (_state != AudioGuardState.Watching && _state != AudioGuardState.MutedByFpm)
-        {
-            return false;
-        }
-
-        if (string.IsNullOrEmpty(endpointId))
-        {
-            endpointId = _deviceWatcher.GetDefaultPlaybackEndpointId();
-        }
-
-        if (string.IsNullOrEmpty(endpointId))
-        {
-            return false;
-        }
-
-        if (_sessionController.HasActiveCaptureOnEndpoint(endpointId))
-        {
-            EventRaised?.Invoke($"Skipped {ruleId}: meeting guard active on {endpointId}");
-            return false;
-        }
-
-        return MuteSpeaker(reason, endpointId);
-    }
-
-    private bool IsSafeToMute(string endpointId, string reason)
-    {
-        // Protected endpoints and critical system audio are never muted by FPM.
-        if (string.IsNullOrEmpty(endpointId))
-        {
-            return false;
-        }
-
-        // Meeting guard: never mute an endpoint while a capture session is active on it.
-        if (_sessionController.HasActiveCaptureOnEndpoint(endpointId))
-        {
-            return false;
-        }
-
-        // Never mute the current capture endpoint (a headset used as a mic only).
-        var info = _endpointController.GetState(endpointId);
-        return info is not null;
-    }
-
-    private void RestoreAllFpmMutes()
-    {
-        Restore();
+        effects.Flush(this);
     }
 
     public void Dispose()
     {
-        if (_disposed)
+        var effects = new Effects();
+        lock (_gate)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            if (_state != AudioGuardState.Off)
+            {
+                DisableLocked(effects);
+            }
+            else if (_journal.Entries.Count > 0)
+            {
+                RestoreWithTemporarySessionLocked(effects);
+            }
+
+            _disposed = true;
+            _deviceWatcher.Dispose();
+            _sessionController.Dispose();
+        }
+
+        effects.Flush(this);
+    }
+
+    private void DisableLocked(Effects effects)
+    {
+        RecoverJournalLocked(entry => true, effects);
+        UnsubscribeLocked();
+        _deviceWatcher.Stop();
+        _sessionController.Stop();
+        _activeEntries.Clear();
+        _state = AudioGuardState.Off;
+        effects.States.Add(_state);
+    }
+
+    private void RestoreWithTemporarySessionLocked(Effects effects)
+    {
+        _sessionController.Start();
+        try
+        {
+            RecoverJournalLocked(entry => true, effects);
+        }
+        finally
+        {
+            _sessionController.Stop();
+        }
+    }
+
+    private void RecoverJournalLocked(
+        Func<AudioGuardJournalEntry, bool> filter,
+        Effects effects)
+    {
+        foreach (AudioGuardJournalEntry entry in _journal.Entries.Where(filter).ToList())
+        {
+            RestoreEntryLocked(entry, effects);
+        }
+    }
+
+    private bool CanActLocked(Effects effects)
+    {
+        if (_state is not (AudioGuardState.Watching or AudioGuardState.MutedByFpm))
+        {
+            return false;
+        }
+
+        if (_guardianProbe.IsRunning())
+        {
+            WarnOnceLocked(effects);
+            if (_state != AudioGuardState.Paused)
+            {
+                _state = AudioGuardState.Paused;
+                effects.States.Add(_state);
+            }
+
+            effects.Events.Add("Skipped mute: another audio guard is running");
+            return false;
+        }
+
+        return true;
+    }
+
+    private void WarnOnceLocked(Effects effects)
+    {
+        if (_coexistenceWarned)
         {
             return;
         }
 
-        _disposed = true;
-        try
-        {
-            RestoreAllFpmMutes();
-        }
-        catch
-        {
-            // Best-effort restore on exit; log-free by design (no telemetry).
-        }
+        _coexistenceWarned = true;
+        effects.Warnings.Add("Another audio guard is running");
+    }
 
-        _deviceWatcher.Dispose();
-        _powerWatcher.Dispose();
-        _sessionController.Dispose();
+    private sealed class Effects
+    {
+        public List<AudioGuardState> States { get; } = new();
+        public List<string> Events { get; } = new();
+        public List<string> Warnings { get; } = new();
+
+        public bool IsEmpty => States.Count == 0 && Events.Count == 0 && Warnings.Count == 0;
+
+        public void Flush(AudioGuardController owner)
+        {
+            foreach (string warning in Warnings)
+            {
+                owner.WarningRaised?.Invoke(warning);
+            }
+
+            foreach (AudioGuardState state in States)
+            {
+                owner.StateChanged?.Invoke(state);
+            }
+
+            foreach (string message in Events)
+            {
+                owner.EventRaised?.Invoke(message);
+            }
+        }
     }
 }
