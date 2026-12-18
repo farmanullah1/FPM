@@ -6,6 +6,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 ## [Unreleased]
 
 ### Added
+- **Restore failed restore-point request path; V9-97 (2026-12-18)**: added `tools/audit-restore-error-uia.ps1`; **4 / 4** rows pass in Light and Dark (`artifacts/v9-97-restore-error-uia.csv`): a test copy without `FPM.Helper.exe` returns `Restore point request failed: The elevated helper is missing from the application folder. Rebuild or reinstall the app.` after confirming the dialog, with no UAC prompt, no recorded restore point and the Create button re-enabled. `FEATURE_AUDIT.md` Restore Error paths cell is now PASS.
+
 - **Troubleshoot failed readiness result path; V9-97 (2026-12-18)**: added `tools/audit-troubleshoot-error-uia.ps1`; **4 / 4** rows pass in Light and Dark (`artifacts/v9-97-troubleshoot-error-uia.csv`): a test copy without `FPM.Helper.exe` returns `Failed · 1 readiness check(s) flagged issues.` from the read-only `Check FPM readiness` fix, closes the confirm bar and repeats the same failure on recheck. `FEATURE_AUDIT.md` Troubleshoot Error paths cell is now PASS.
 
 - **Health check error paths closed in the feature matrix; V9-97 (2026-12-18)**: no live probe fails on this PC, so `FEATURE_AUDIT.md` records the unit-test evidence (`HealthCheckRunnerTests.A_throwing_stage_becomes_unavailable_and_the_run_finishes`, `HealthCheckViewModelTests.An_unavailable_stage_keeps_its_reason_and_is_not_a_failure`) together with the live completed run and cancelled partial run. Health check window row is now **PASS**.

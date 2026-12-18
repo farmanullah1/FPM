@@ -4041,3 +4041,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | RecheckStillFailed | Second `Check FPM readiness` | Same failed message; app responsive; Light and Dark |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Workflows, Error paths (`PASS`), and Result updated |
 | **Not checked** | — | Elevated fix execution, remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Restore failed restore-point request path (slice 98)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-restore-error-uia.ps1`; `artifacts/v9-97-restore-error-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark) |
+| Missing helper copy | Built app copied to `artifacts/restore-missing-helper`, `FPM.Helper.exe` removed from copy | `helperHidden=True`; no UAC prompt; temporary copy removed after the run |
+| RestorePointRequestFailed | `Create a System Restore point` → confirmation `Yes` | `Restore point request failed: The elevated helper is missing from the application folder. Rebuild or reinstall the app.`; Create re-enables; app responsive |
+| NoRestorePointRecorded | Notice and restore-point list before and after | `No restore point created through FPM.` kept; restore-point list `0` before and `0` after; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Restore row | Workflows, Error paths (`PASS`), and Result updated |
+| **Not checked** | — | Restore/undo/create-point success, remaining V9-97 cells |
