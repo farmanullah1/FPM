@@ -4030,3 +4030,14 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Error handling unit tests | `HealthCheckRunnerTests.A_throwing_stage_becomes_unavailable_and_the_run_finishes`; `HealthCheckViewModelTests.An_unavailable_stage_keeps_its_reason_and_is_not_a_failure` | A throwing probe becomes `Unavailable` with its reason and remaining stages finish; view model keeps the unavailable reason and does not treat it as failure |
 | Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Health check window row | Error paths cell `PASS`; Result **PASS** (states error evidence is unit-test only) |
 | **Not checked** | — | Remaining V9-97 cells |
+
+## 2026-12-18 — V9-97 Troubleshoot failed readiness result path (slice 97)
+
+| Step | Evidence | Result |
+|---|---|---|
+| New audit | `tools/audit-troubleshoot-error-uia.ps1`; `artifacts/v9-97-troubleshoot-error-uia.csv` | **4 / 4** rows `PASS` (2 checks × Light and Dark) |
+| Missing helper copy | Built app copied to `artifacts/troubleshoot-missing-helper`, `FPM.Helper.exe` removed from copy | `helperHidden=True`; temporary copy removed after the run |
+| RunFpmReadinessFailed | Read-only `Check FPM readiness` | `Failed · 1 readiness check(s) flagged issues.`; confirm bar closes; no elevated fix |
+| RecheckStillFailed | Second `Check FPM readiness` | Same failed message; app responsive; Light and Dark |
+| Feature matrix | `docs/readiness/FEATURE_AUDIT.md` Troubleshoot row | Workflows, Error paths (`PASS`), and Result updated |
+| **Not checked** | — | Elevated fix execution, remaining V9-97 cells |
