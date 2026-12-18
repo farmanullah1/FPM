@@ -61,29 +61,26 @@ public sealed class AndroidBackupServiceTests
             new FakeLogger(),
             Path.Combine(temp.Path, "backups"),
             Path.Combine(temp.Path, "android_actions.log"));
-        string path = Path.Combine(temp.Path, "uad_exported_selection.txt");
+        string path = Path.Combine(temp.Path, "fpm_exported_selection.txt");
         await service.ExportSelectionAsync(
             path,
             new[] { "com.example.app", "bad id", "com.example.app" },
             true);
 
-        UadListCatalog catalog = new(
+        FpmPackageCatalog catalog = new(
             new[]
             {
-                new UadPackageEntry(
+                new FpmPackageEntry(
                     "com.example.app",
-                    UadListKind.Misc,
                     "Example",
+                    FpmRemovalTier.Safe,
+                    FpmPackageListSource.BuiltIn,
                     Array.Empty<string>(),
                     Array.Empty<string>(),
-                    Array.Empty<string>(),
-                    UadRemovalTier.Recommended),
+                    Array.Empty<string>()),
             },
-            UadListOrigin.Embedded,
-            "hash",
-            1,
-            0,
-            "Test");
+            "1.0.0",
+            "hash");
 
         AndroidSelectionImportResult imported =
             await service.ImportSelectionAsync(path, catalog);

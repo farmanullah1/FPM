@@ -11,11 +11,11 @@ public sealed partial class AndroidPackageRow(AndroidPackage package) : Observab
     public AndroidPackage Package { get; } = package;
     public string Id => Package.Id;
     public string ListText => Package.ListText;
-    public string RemovalText => Package.RemovalText;
+    public string TierText => Package.TierText;
     public string StateText => Package.StateText;
     public string Description => Package.Description;
     public string AutomationName =>
-        $"Package {Id}, {ListText}, {RemovalText}, {StateText}";
+        $"Package {Id}, {ListText}, {TierText}, {StateText}";
 
     [ObservableProperty]
     private bool _isSelected;

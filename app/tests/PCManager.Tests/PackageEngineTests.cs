@@ -246,21 +246,18 @@ public sealed class PackageEngineTests
     [Fact]
     public async Task Dependency_warnings_are_reported_without_changing_the_batch()
     {
-        UadPackageEntry app = new(
+        FpmPackageEntry app = new(
             "com.example.app",
-            UadListKind.Misc,
             "Example app",
+            FpmRemovalTier.Advanced,
+            FpmPackageListSource.BuiltIn,
             new[] { "com.example.base" },
             new[] { "com.example.host" },
-            Array.Empty<string>(),
-            UadRemovalTier.Advanced);
-        UadListCatalog catalog = new(
+            Array.Empty<string>());
+        FpmPackageCatalog catalog = new(
             new[] { app },
-            UadListOrigin.Embedded,
-            "hash",
-            1,
-            0,
-            "Test");
+            "1.0.0",
+            "hash");
         var executor = new QueueAdbExecutor(
             Packages("com.example.app"),
             Packages(),
@@ -279,7 +276,7 @@ public sealed class PackageEngineTests
         Assert.Equal(PackageResultStatus.Already, Assert.Single(result.Results).Status);
     }
 
-    private static PackageEngine Engine(QueueAdbExecutor executor, UadListCatalog? catalog = null) =>
+    private static PackageEngine Engine(QueueAdbExecutor executor, FpmPackageCatalog? catalog = null) =>
         new(new FakePackageListProvider(catalog ?? Catalog()), executor, new FakeLogger());
 
     private static AdbDevice Device(string serial = "SERIAL123") => new(
@@ -297,23 +294,19 @@ public sealed class PackageEngineTests
     private static AdbProcessResult Packages(params string[] ids) =>
         new(0, string.Join('\n', ids.Select(id => $"package:{id}")), "");
 
-    private static UadListCatalog Catalog()
+    private static FpmPackageCatalog Catalog()
     {
-        UadPackageEntry app = new(
+        FpmPackageEntry app = new(
             "com.example.app",
-            UadListKind.Misc,
             "Example app",
+            FpmRemovalTier.Advanced,
+            FpmPackageListSource.BuiltIn,
             Array.Empty<string>(),
-            Array.Empty<string>(),
-            Array.Empty<string>(),
-            UadRemovalTier.Advanced);
-        return new UadListCatalog(
+            Array.Empty<string>());
+        return new FpmPackageCatalog(
             new[] { app },
-            UadListOrigin.Embedded,
-            "hash",
-            1,
-            0,
-            "Test");
+            "1.0.0",
+            "hash");
     }
 
     private sealed class QueueAdbExecutor(params AdbProcessResult[] results) : IAdbCommandExecutor
@@ -336,19 +329,17 @@ public sealed class PackageEngineTests
         }
     }
 
-    private sealed class FakePackageListProvider(UadListCatalog catalog) : IPackageListProvider
+    private sealed class FakePackageListProvider(FpmPackageCatalog catalog) : IPackageListProvider
     {
-        public UadListCatalog? Current => catalog;
-        public string? LoadWarning => null;
-        public string CacheFilePath => "unused";
+        public FpmPackageCatalog? Current => catalog;
 
-        public Task<UadListCatalog> LoadAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(catalog);
+        public Task<FpmPackageLoadResult> LoadBuiltInAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new FpmPackageLoadResult(FpmPackageLoadStatus.Ready, "test", catalog));
 
-        public Task<UadListUpdateResult> UpdateAsync(
-            bool userInitiated,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult(new UadListUpdateResult(
-                UadListUpdateStatus.Unavailable, "fake", catalog, null, null));
+        public Task<FpmPackageLoadResult> LoadFromFileAsync(string path, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new FpmPackageLoadResult(FpmPackageLoadStatus.Failed, "not implemented", null));
+
+        public FpmPackageCatalog CreateFromDevicePackages(IReadOnlyList<string> packageIds) =>
+            FpmPackageCatalogLoader.CreateFromDevicePackages(packageIds);
     }
 }

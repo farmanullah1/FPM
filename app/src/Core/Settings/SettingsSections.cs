@@ -44,6 +44,7 @@ public static class SettingsSections
             Features,
             "Features",
             "windows debloat android debloat opt-in feature text selection toolbar agents preview capture & act " +
+            "downloads videos torrents local api mcp server yt-dlp ffmpeg " +
             "hardware sensors temperature admin driver d-043"),
         new Section(
             DesktopToolbar,

@@ -1,0 +1,822 @@
+{
+  "version": "1.0.0",
+  "sha256": "placeholder-will-be-computed-at-build",
+  "packages": [
+    {
+      "id": "android",
+      "description": "Core Android framework - critical system package",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.systemui",
+      "description": "System UI (status bar, navigation bar) - removing causes bootloop",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.phone",
+      "description": "Telephony/phone app - critical for calls",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "telephony"]
+    },
+    {
+      "id": "com.android.server.telecom",
+      "description": "Telecom server - critical for call handling",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "telephony"]
+    },
+    {
+      "id": "com.android.providers.settings",
+      "description": "Settings provider - critical for system settings",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.providers.telephony",
+      "description": "Telephony provider - critical for SMS/calls",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "telephony"]
+    },
+    {
+      "id": "com.android.settings",
+      "description": "Settings app - critical for device configuration",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.shell",
+      "description": "Shell - critical for ADB and system operations",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.packageinstaller",
+      "description": "Package installer - critical for app installation",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.google.android.packageinstaller",
+      "description": "Google package installer - critical for Play Store installs",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "google"]
+    },
+    {
+      "id": "com.android.permissioncontroller",
+      "description": "Permission controller - critical for runtime permissions",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.google.android.permissioncontroller",
+      "description": "Google permission controller - critical for Play Services permissions",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "google"]
+    },
+    {
+      "id": "com.android.launcher",
+      "description": "Default AOSP launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher"]
+    },
+    {
+      "id": "com.android.launcher3",
+      "description": "AOSP Launcher3 - default home screen",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher"]
+    },
+    {
+      "id": "com.google.android.apps.nexuslauncher",
+      "description": "Pixel Launcher - default on Pixel devices",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "google"]
+    },
+    {
+      "id": "com.android.setupwizard",
+      "description": "Setup wizard - critical for initial device setup",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.google.android.setupwizard",
+      "description": "Google setup wizard - critical for Google account setup",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "google"]
+    },
+    {
+      "id": "com.android.provision",
+      "description": "Device provisioning - critical for enterprise setup",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.certinstaller",
+      "description": "Certificate installer - critical for security certificates",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.keychain",
+      "description": "Keychain/credential storage - critical for security",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.android.location.fused",
+      "description": "Fused location provider - critical for location services",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "location"]
+    },
+    {
+      "id": "com.android.mms.service",
+      "description": "MMS service - critical for multimedia messaging",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "telephony"]
+    },
+    {
+      "id": "com.android.updater",
+      "description": "System updater - critical for OTA updates",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical"]
+    },
+    {
+      "id": "com.sec.android.app.launcher",
+      "description": "Samsung One UI Home launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "samsung"]
+    },
+    {
+      "id": "com.miui.home",
+      "description": "Xiaomi MIUI launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "xiaomi"]
+    },
+    {
+      "id": "com.huawei.android.launcher",
+      "description": "Huawei EMUI launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "huawei"]
+    },
+    {
+      "id": "com.oneplus.launcher",
+      "description": "OnePlus launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "oneplus"]
+    },
+    {
+      "id": "com.coloros.launcher",
+      "description": "OPPO ColorOS launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "oppo"]
+    },
+    {
+      "id": "com.oppo.launcher",
+      "description": "OPPO launcher (legacy)",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "oppo"]
+    },
+    {
+      "id": "com.vivo.launcher",
+      "description": "Vivo Funtouch OS launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "vivo"]
+    },
+    {
+      "id": "com.transsion.XOSLauncher",
+      "description": "Transsion (Infinix/Tecno/Itel) XOS launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "transsion"]
+    },
+    {
+      "id": "com.tcl.launcher",
+      "description": "TCL launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "tcl"]
+    },
+    {
+      "id": "com.motorola.launcher3",
+      "description": "Motorola launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "motorola"]
+    },
+    {
+      "id": "com.sonymobile.home",
+      "description": "Sony Xperia Home launcher",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "launcher", "sony"]
+    },
+    {
+      "id": "com.samsung.android.SettingsReceiver",
+      "description": "Samsung settings receiver - critical for system settings",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "samsung"]
+    },
+    {
+      "id": "com.miui.securitycenter",
+      "description": "Xiaomi security center - critical for device security",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.miui.securitycore",
+      "description": "Xiaomi security core - critical for device security",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.miui.securityadd",
+      "description": "Xiaomi security add-on - critical for device security",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.miui.core",
+      "description": "Xiaomi MIUI core framework - critical",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.miui.rom",
+      "description": "Xiaomi ROM manager - critical for system updates",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.xiaomi.misettings",
+      "description": "Xiaomi settings - critical for MIUI configuration",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "xiaomi"]
+    },
+    {
+      "id": "com.coloros.securitypermission",
+      "description": "OPPO ColorOS security permissions - critical",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "oppo"]
+    },
+    {
+      "id": "com.samsung.android.kgclient",
+      "description": "Samsung Knox client - critical for enterprise security",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "samsung", "knox"]
+    },
+    {
+      "id": "com.samsung.android.storage.watchstoragemanager",
+      "description": "Samsung storage manager - critical for storage monitoring",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "samsung"]
+    },
+    {
+      "id": "com.motorola.android.providers.settings",
+      "description": "Motorola settings provider - critical",
+      "tier": "Critical",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["system", "critical", "motorola"]
+    },
+    {
+      "id": "com.google.android.gms",
+      "description": "Google Play Services - core Google functionality",
+      "tier": "Advanced",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "play-services"]
+    },
+    {
+      "id": "com.google.android.gsf",
+      "description": "Google Services Framework - required for Play Services",
+      "tier": "Advanced",
+      "source": "BuiltIn",
+      "dependencies": ["com.google.android.gms"],
+      "labels": ["google", "play-services"]
+    },
+    {
+      "id": "com.google.android.gsf.login",
+      "description": "Google account login service",
+      "tier": "Advanced",
+      "source": "BuiltIn",
+      "dependencies": ["com.google.android.gsf"],
+      "labels": ["google", "account"]
+    },
+    {
+      "id": "com.android.vending",
+      "description": "Google Play Store - app distribution",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": ["com.google.android.gms"],
+      "labels": ["google", "store"]
+    },
+    {
+      "id": "com.google.android.youtube",
+      "description": "YouTube app",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "media"]
+    },
+    {
+      "id": "com.google.android.googlequicksearchbox",
+      "description": "Google Search app / Assistant",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "search", "assistant"]
+    },
+    {
+      "id": "com.google.android.apps.maps",
+      "description": "Google Maps",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "maps", "navigation"]
+    },
+    {
+      "id": "com.google.android.gm",
+      "description": "Gmail app",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "email"]
+    },
+    {
+      "id": "com.google.android.calendar",
+      "description": "Google Calendar",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "calendar"]
+    },
+    {
+      "id": "com.google.android.docs",
+      "description": "Google Docs",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "productivity"]
+    },
+    {
+      "id": "com.google.android.apps.photos",
+      "description": "Google Photos",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "photos", "backup"]
+    },
+    {
+      "id": "com.google.android.music",
+      "description": "YouTube Music / Google Play Music",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "music"]
+    },
+    {
+      "id": "com.google.android.videos",
+      "description": "Google Play Movies & TV",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "media"]
+    },
+    {
+      "id": "com.google.android.apps.books",
+      "description": "Google Play Books",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "books"]
+    },
+    {
+      "id": "com.google.android.apps.nbu.files",
+      "description": "Files by Google",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "file-manager"]
+    },
+    {
+      "id": "com.google.android.apps.tachyon",
+      "description": "Google Duo / Meet",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "video-call"]
+    },
+    {
+      "id": "com.google.android.talk",
+      "description": "Google Hangouts / Chat",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "messaging"]
+    },
+    {
+      "id": "com.google.android.apps.messaging",
+      "description": "Google Messages (RCS/SMS)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "messaging", "sms"]
+    },
+    {
+      "id": "com.google.android.dialer",
+      "description": "Google Phone dialer",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "dialer"]
+    },
+    {
+      "id": "com.google.android.contacts",
+      "description": "Google Contacts",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "contacts"]
+    },
+    {
+      "id": "com.google.android.keep",
+      "description": "Google Keep notes",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "notes"]
+    },
+    {
+      "id": "com.google.android.calculator",
+      "description": "Google Calculator",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "calculator"]
+    },
+    {
+      "id": "com.google.android.clock",
+      "description": "Google Clock",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "clock"]
+    },
+    {
+      "id": "com.google.android.deskclock",
+      "description": "Google Desk Clock (alarms/timers)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "clock", "alarms"]
+    },
+    {
+      "id": "com.google.android.inputmethod.latin",
+      "description": "Gboard - Google Keyboard",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["google", "keyboard", "input"]
+    },
+    {
+      "id": "com.samsung.android.app.sbrowser",
+      "description": "Samsung Internet Browser",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "browser"]
+    },
+    {
+      "id": "com.samsung.android.email.provider",
+      "description": "Samsung Email",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "email"]
+    },
+    {
+      "id": "com.samsung.android.app.memo",
+      "description": "Samsung Notes",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "notes"]
+    },
+    {
+      "id": "com.samsung.android.app.calculator",
+      "description": "Samsung Calculator",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "calculator"]
+    },
+    {
+      "id": "com.samsung.android.app.camera.sticker.facearavatar.preload",
+      "description": "Samsung AR Emoji Camera",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "camera", "ar"]
+    },
+    {
+      "id": "com.samsung.android.app.watchmanager",
+      "description": "Galaxy Watch Manager",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "wearable"]
+    },
+    {
+      "id": "com.samsung.android.app.spage",
+      "description": "Samsung Free / Bixby Home",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "bixby"]
+    },
+    {
+      "id": "com.samsung.android.bixby.agent",
+      "description": "Bixby Voice Assistant",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "bixby", "assistant"]
+    },
+    {
+      "id": "com.samsung.android.app.social",
+      "description": "Samsung Social (contacts integration)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "social"]
+    },
+    {
+      "id": "com.sec.android.app.samsungapps",
+      "description": "Galaxy Store",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["samsung", "store"]
+    },
+    {
+      "id": "com.miui.videoplayer",
+      "description": "Mi Video player",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "media"]
+    },
+    {
+      "id": "com.miui.player",
+      "description": "Mi Music player",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "music"]
+    },
+    {
+      "id": "com.miui.cleanmaster",
+      "description": "MIUI Cleaner",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "cleaner"]
+    },
+    {
+      "id": "com.miui.miservice",
+      "description": "Mi Service (account/backup)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "account", "backup"]
+    },
+    {
+      "id": "com.xiaomi.midrop",
+      "description": "Mi Drop (file sharing)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "file-sharing"]
+    },
+    {
+      "id": "com.xiaomi.mirecycle",
+      "description": "Mi Recycle Bin",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["xiaomi", "recycle-bin"]
+    },
+    {
+      "id": "com.huawei.hwid",
+      "description": "Huawei ID service",
+      "tier": "Advanced",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["huawei", "account"]
+    },
+    {
+      "id": "com.huawei.appmarket",
+      "description": "Huawei AppGallery",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["huawei", "store"]
+    },
+    {
+      "id": "com.huawei.himovie.overseas",
+      "description": "Huawei Video",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["huawei", "media"]
+    },
+    {
+      "id": "com.huawei.music",
+      "description": "Huawei Music",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["huawei", "music"]
+    },
+    {
+      "id": "com.huawei.browser",
+      "description": "Huawei Browser",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["huawei", "browser"]
+    },
+    {
+      "id": "com.oneplus.gallery",
+      "description": "OnePlus Gallery",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oneplus", "gallery"]
+    },
+    {
+      "id": "com.oneplus.filemanager",
+      "description": "OnePlus File Manager",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oneplus", "file-manager"]
+    },
+    {
+      "id": "com.oneplus.calculator",
+      "description": "OnePlus Calculator",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oneplus", "calculator"]
+    },
+    {
+      "id": "com.oneplus.notes",
+      "description": "OnePlus Notes",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oneplus", "notes"]
+    },
+    {
+      "id": "com.oneplus.weather",
+      "description": "OnePlus Weather",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oneplus", "weather"]
+    },
+    {
+      "id": "com.oppo.market",
+      "description": "OPPO App Market",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oppo", "store"]
+    },
+    {
+      "id": "com.oppo.browser",
+      "description": "OPPO Browser",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oppo", "browser"]
+    },
+    {
+      "id": "com.coloros.phonemanager",
+      "description": "ColorOS Phone Manager (cleaner/optimizer)",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["oppo", "cleaner"]
+    },
+    {
+      "id": "com.vivo.browser",
+      "description": "Vivo Browser",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["vivo", "browser"]
+    },
+    {
+      "id": "com.vivo.appstore",
+      "description": "Vivo App Store",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["vivo", "store"]
+    },
+    {
+      "id": "com.vivo.easyshare",
+      "description": "Vivo EasyShare",
+      "tier": "Safe",
+      "source": "BuiltIn",
+      "dependencies": [],
+      "labels": ["vivo", "file-sharing"]
+    }
+  ]
+}

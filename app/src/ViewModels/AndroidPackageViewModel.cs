@@ -62,9 +62,9 @@ public sealed partial class AndroidPackageViewModel : ObservableObject
     public ObservableCollection<AndroidPackageRow> Packages { get; } = new();
     public ObservableCollection<AndroidPackageRow> VisiblePackages { get; } = new();
     public ObservableCollection<string> ListFilters { get; } =
-        new(new[] { "All" }.Concat(Enum.GetNames(typeof(UadListKind))));
+        new(new[] { "All" }.Concat(Enum.GetNames(typeof(FpmPackageListSource))));
     public ObservableCollection<string> RemovalFilters { get; } =
-        new(new[] { "All", "Recommended", "Advanced", "Expert", "Unsafe", "Unlisted" });
+        new(new[] { "All", "Safe", "Advanced", "Expert", "Critical", "Unlisted" });
     public ObservableCollection<string> StateFilters { get; } =
         new(new[] { "All", "Enabled", "Disabled", "Uninstalled" });
     public ObservableCollection<AndroidPackageSnapshot> Snapshots { get; } = new();
@@ -212,7 +212,7 @@ public sealed partial class AndroidPackageViewModel : ObservableObject
                 (SelectedList == "All" ||
                  row.ListText.Equals(SelectedList, StringComparison.OrdinalIgnoreCase)) &&
                 (SelectedRemoval == "All" ||
-                 row.RemovalText.Equals(SelectedRemoval, StringComparison.OrdinalIgnoreCase)) &&
+                  row.TierText.Equals(SelectedRemoval, StringComparison.OrdinalIgnoreCase)) &&
                 (SelectedState == "All" ||
                  row.StateText.Equals(SelectedState, StringComparison.OrdinalIgnoreCase)) &&
                 (string.IsNullOrWhiteSpace(SearchText) ||

@@ -240,9 +240,35 @@ public sealed partial class SettingsViewModel
                 {
                     SetAndroidDebloat(false);
                 }
+                if (IsDownloadsVideosEnabled)
+                {
+                    SetDownloadsVideos(false);
+                }
+                if (IsDownloadsTorrentsEnabled)
+                {
+                    SetDownloadsTorrents(false);
+                }
+                if (IsDownloadsLocalApiEnabled)
+                {
+                    SetDownloadsLocalApi(false);
+                }
+                if (IsDownloadsMcpEnabled)
+                {
+                    SetDownloadsMcp(false);
+                }
                 _settings.Current.WindowsDebloatExplainerSeen = false;
                 _settings.Current.AndroidDebloatExplainerSeen = false;
+                _settings.Current.DownloadsVideosExplainerSeen = false;
+                _settings.Current.DownloadsTorrentsExplainerSeen = false;
+                _settings.Current.DownloadsLocalApiExplainerSeen = false;
+                _settings.Current.DownloadsMcpExplainerSeen = false;
+                IsDownloadsVideosExplainerOpen = false;
+                IsDownloadsTorrentsExplainerOpen = false;
+                IsDownloadsLocalApiExplainerOpen = false;
+                IsDownloadsMcpExplainerOpen = false;
                 _settings.Save();
+                OnPropertyChanged(nameof(DownloadsFeatureStatusText));
+                DownloadsFeaturesChanged?.Invoke(this, EventArgs.Empty);
                 TextSelectionToolbarEnabled = false;
                 break;
 

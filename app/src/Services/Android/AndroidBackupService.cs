@@ -15,7 +15,7 @@ public interface IAndroidBackupService
     Task<AndroidPackageSnapshot?> ReadSnapshotAsync(string path, CancellationToken cancellationToken = default);
     Task<PackageBatchResult> RestoreSnapshotAsync(AdbDevice device, AdbUser user, AndroidPackageSnapshot snapshot, CancellationToken cancellationToken = default);
     Task AppendLogAsync(AdbDevice device, AdbUser user, IReadOnlyList<PackageActionResult> results, CancellationToken cancellationToken = default);
-    Task<AndroidSelectionImportResult> ImportSelectionAsync(string path, UadListCatalog catalog, CancellationToken cancellationToken = default);
+    Task<AndroidSelectionImportResult> ImportSelectionAsync(string path, FpmPackageCatalog catalog, CancellationToken cancellationToken = default);
     Task ExportSelectionAsync(string path, IReadOnlyList<string> packageIds, bool upstreamTextFormat, CancellationToken cancellationToken = default);
     string LogFilePath { get; }
 }
@@ -167,7 +167,7 @@ public sealed class AndroidBackupService : IAndroidBackupService
 
     public async Task<AndroidSelectionImportResult> ImportSelectionAsync(
         string path,
-        UadListCatalog catalog,
+        FpmPackageCatalog catalog,
         CancellationToken cancellationToken = default)
     {
         string text = await File.ReadAllTextAsync(

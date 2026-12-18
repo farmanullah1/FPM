@@ -58,11 +58,11 @@ public sealed record AndroidPackage(
     string Id,
     PackageState State,
     bool IsSystem,
-    UadPackageEntry? Metadata)
+    FpmPackageEntry? Metadata)
 {
-    public string ListText => Metadata?.List.ToString() ?? "Unlisted";
+    public string ListText => Metadata?.Source.ToString() ?? "Unlisted";
 
-    public string RemovalText => Metadata?.Removal.ToString() ?? "Unlisted";
+    public string TierText => Metadata?.Tier.ToString() ?? "Unlisted";
 
     public string Description => Metadata?.Description is { Length: > 0 } text
         ? text
@@ -73,10 +73,10 @@ public sealed record AndroidPackage(
     public IReadOnlyList<string> NeededBy => Metadata?.NeededBy ?? Array.Empty<string>();
 
     public bool IsDenylisted()
-        => PackageDenylist.Contains(Id) || Metadata?.Removal == UadRemovalTier.Unsafe;
+        => PackageDenylist.Contains(Id) || Metadata?.Tier == FpmRemovalTier.Expert;
 
     public bool IsSelectable(bool expertMode) =>
-        expertMode || (Metadata is not null && Metadata.List != UadListKind.Unlisted);
+        expertMode || (Metadata is not null && Metadata.Tier != FpmRemovalTier.Unlisted);
 
     public string StateText => State switch
     {

@@ -1193,10 +1193,30 @@
   <data name="A11y_StorageMap_Folders" xml:space="preserve"><value>Storage folders list</value></data>
   <data name="A11y_Downloads_IntegrationPanel" xml:space="preserve"><value>Browser integration details</value></data>
   <data name="Ui_ddb9c2c1a3" xml:space="preserve"><value>Downloads features</value></data>
-  <data name="Ui_ebf8a4c3d5" xml:space="preserve"><value>Videos, torrents, local API and MCP server are off by default. Turning one on only reveals its page; nothing runs until you review and confirm there.</value></data>
+  <data name="Ui_ebf8a4c3d5" xml:space="preserve"><value>Videos, Torrents, Local API and MCP server are off by default. Turning one on only saves the preference after you read its explainer. These features do not run in the background.</value></data>
   <data name="Ui_f3c2a1e8b7" xml:space="preserve"><value>Videos</value></data>
-  <data name="Ui_a1b2c3d4e5" xml:space="preserve"><value>Video grabber via bundled yt-dlp + ffmpeg, hash-verified at start. Manual update only; never silent.</value></data>
+  <data name="Ui_a1b2c3d4e5" xml:space="preserve"><value>Video downloads use your own yt-dlp and ffmpeg. FPM does not bundle or auto-install these tools. Download only content you have the right to.</value></data>
   <data name="Ui_6e7f8a9b0c" xml:space="preserve"><value>Torrents</value></data>
   <data name="Ui_1d2e3f4a5b" xml:space="preserve"><value>Local API</value></data>
   <data name="Ui_9a8b7c6d5e" xml:space="preserve"><value>MCP server</value></data>
+  <data name="Downloads_VideosHint" xml:space="preserve"><value>Uses your own yt-dlp and ffmpeg; FPM does not bundle them.</value></data>
+  <data name="Downloads_VideosExplainerTitle" xml:space="preserve"><value>Before you turn on Videos</value></data>
+  <data name="Downloads_VideosExplainerBody" xml:space="preserve"><value>FPM does not bundle yt-dlp or ffmpeg and does not download them for you. Videos uses the copies already on this PC, and it says Unavailable when one is missing. There is no DRM bypass, and the update action is manual only. Download only content you have the right to. This build does not include the Videos page or tool runner yet: Turn on only saves the preference.</value></data>
+  <data name="Downloads_VideosTurnOnName" xml:space="preserve"><value>Turn on Videos</value></data>
+  <data name="Downloads_VideosCancelName" xml:space="preserve"><value>Not now, keep Videos off</value></data>
+  <data name="Downloads_TorrentsDesc" xml:space="preserve"><value>Torrent and magnet downloads with seeding limits. FPM has no built-in search or indexer. Download only content you have the right to.</value></data>
+  <data name="Downloads_TorrentsExplainerTitle" xml:space="preserve"><value>Before you turn on Torrents</value></data>
+  <data name="Downloads_TorrentsExplainerBody" xml:space="preserve"><value>FPM has no built-in torrent search or indexer. Seeding limits apply to torrents. Download only content you have the right to. This build does not include the torrent engine yet: Turn on only saves the preference.</value></data>
+  <data name="Downloads_TorrentsTurnOnName" xml:space="preserve"><value>Turn on Torrents</value></data>
+  <data name="Downloads_TorrentsCancelName" xml:space="preserve"><value>Not now, keep Torrents off</value></data>
+  <data name="Downloads_LocalApiDesc" xml:space="preserve"><value>Loopback-only API with a new random token each launch. Off unless you turn it on here.</value></data>
+  <data name="Downloads_LocalApiExplainerTitle" xml:space="preserve"><value>Before you turn on Local API</value></data>
+  <data name="Downloads_LocalApiExplainerBody" xml:space="preserve"><value>When available, the Local API listens on loopback only (127.0.0.1), uses a new random token each launch and sends no CORS headers. Only programs on this PC that have the token can use it. This build does not include the local API listener yet: Turn on only saves the preference.</value></data>
+  <data name="Downloads_LocalApiTurnOnName" xml:space="preserve"><value>Turn on Local API</value></data>
+  <data name="Downloads_LocalApiCancelName" xml:space="preserve"><value>Not now, keep Local API off</value></data>
+  <data name="Downloads_McpDesc" xml:space="preserve"><value>MCP server with an allow-list of safe tools, confirmations in FPM and a log of every call. Off unless you turn it on here.</value></data>
+  <data name="Downloads_McpExplainerTitle" xml:space="preserve"><value>Before you turn on MCP server</value></data>
+  <data name="Downloads_McpExplainerBody" xml:space="preserve"><value>When available, the MCP server offers only an allow-list of safe tools: list, add, pause and resume. Each change asks for confirmation in FPM, it never runs files or deletes anything, and every call is logged in the Activity timeline. This build does not include the MCP server yet: Turn on only saves the preference.</value></data>
+  <data name="Downloads_McpTurnOnName" xml:space="preserve"><value>Turn on MCP server</value></data>
+  <data name="Downloads_McpCancelName" xml:space="preserve"><value>Not now, keep MCP server off</value></data>
 </root>

@@ -160,11 +160,9 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<PCManager.Services.Android.IAdbCommandExecutor>(sp =>
             sp.GetRequiredService<PCManager.Services.Android.AdbService>());
 
-        // A2: embedded/cached UAD list, validated; HTTPS only on an explicit update command.
-        services.AddSingleton<PCManager.Services.Android.IUadListSource,
-            PCManager.Services.Android.HttpUadListSource>();
+        // A2: FPM first-party package list (built-in + user import), no network fetches.
         services.AddSingleton<PCManager.Services.Android.IPackageListProvider,
-            PCManager.Services.Android.UadListProvider>();
+            PCManager.Services.Android.FpmPackageListProvider>();
 
         // A3: read-only package state, typed actions, sequential batches and verification.
         services.AddSingleton<PCManager.Services.Android.IPackageEngine,

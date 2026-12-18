@@ -48,12 +48,12 @@ public sealed partial class AndroidPackageViewModel
     {
         foreach (AndroidPackageRow row in Packages)
         {
-            row.IsSelected = row.RemovalText.Equals(
-                "Recommended",
+            row.IsSelected = row.TierText.Equals(
+                "Safe",
                 StringComparison.OrdinalIgnoreCase);
         }
         UpdateSelection();
-        ResultText = "Recommended preset selected. Review before applying.";
+        ResultText = "Safe preset selected. Review before applying.";
     }
 
     private async Task CreateSnapshotAsync()
@@ -121,8 +121,8 @@ public sealed partial class AndroidPackageViewModel
         var dialog = new SaveFileDialog
         {
             Title = "Export Android package selection",
-            FileName = "uad_exported_selection.txt",
-            Filter = "UAD selection (*.txt)|*.txt|Text (*.txt)|*.txt",
+            FileName = "fpm_android_selection.txt",
+            Filter = "FPM selection (*.txt)|*.txt|Text (*.txt)|*.txt",
             AddExtension = true,
         };
         if (dialog.ShowDialog() == true)
@@ -174,9 +174,14 @@ public sealed partial class AndroidPackageViewModel
 
     private async Task ImportSelectionAsync(string path)
     {
-        UadListCatalog catalog = await _lists.LoadAsync();
+        var loadResult = await _lists.LoadBuiltInAsync();
+        if (loadResult.Status != FpmPackageLoadStatus.Ready || loadResult.Catalog is null)
+        {
+            ResultText = "Could not load FPM package list: " + loadResult.Message;
+            return;
+        }
         AndroidSelectionImportResult result =
-            await _backup.ImportSelectionAsync(path, catalog);
+            await _backup.ImportSelectionAsync(path, loadResult.Catalog);
         HashSet<string> ids =
             result.PackageIds.ToHashSet(StringComparer.Ordinal);
         foreach (AndroidPackageRow row in Packages)

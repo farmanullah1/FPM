@@ -14,14 +14,14 @@ public sealed class AndroidPackageRowTests
             "com.example.app",
             PackageState.Enabled,
             true,
-            new UadPackageEntry(
+            new FpmPackageEntry(
                 "com.example.app",
-                UadListKind.Misc,
                 "Example package",
+                FpmRemovalTier.Advanced,
+                FpmPackageListSource.BuiltIn,
                 Array.Empty<string>(),
                 Array.Empty<string>(),
-                Array.Empty<string>(),
-                UadRemovalTier.Advanced));
+                Array.Empty<string>()));
         var row = new AndroidPackageRow(package);
         bool changed = false;
         row.SelectionChanged += () => changed = true;
@@ -30,8 +30,8 @@ public sealed class AndroidPackageRowTests
 
         Assert.True(changed);
         Assert.Equal("com.example.app", row.Id);
-        Assert.Equal("Misc", row.ListText);
-        Assert.Equal("Advanced", row.RemovalText);
+        Assert.Equal("BuiltIn", row.ListText);
+        Assert.Equal("Advanced", row.TierText);
         Assert.Equal("Enabled", row.StateText);
         Assert.Equal("Example package", row.Description);
     }
@@ -48,20 +48,20 @@ public sealed class AndroidPackageRowTests
     }
 
     [Fact]
-    public void Unsafe_metadata_is_denied()
+    public void Expert_metadata_is_denied()
     {
         var package = new AndroidPackage(
-            "com.example.unsafe",
+            "com.example.expert",
             PackageState.Enabled,
             false,
-            new UadPackageEntry(
-                "com.example.unsafe",
-                UadListKind.Unlisted,
-                "Unsafe package",
+            new FpmPackageEntry(
+                "com.example.expert",
+                "Expert package",
+                FpmRemovalTier.Expert,
+                FpmPackageListSource.BuiltIn,
                 Array.Empty<string>(),
                 Array.Empty<string>(),
-                Array.Empty<string>(),
-                UadRemovalTier.Unsafe));
+                Array.Empty<string>()));
 
         Assert.True(package.IsDenylisted());
     }

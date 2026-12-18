@@ -51,17 +51,29 @@ public sealed class PackageEngine : IPackageEngine
             return new PackageScanResult(PackageScanStatus.Failed, "Package scan was cancelled.", null);
         }
 
-        UadListCatalog catalog;
+        FpmPackageCatalog catalog;
 
         try
         {
-            catalog = _lists.Current ?? await _lists.LoadAsync(cancellationToken).ConfigureAwait(false);
+            var loadResult = _lists.Current is not null
+                ? new FpmPackageLoadResult(FpmPackageLoadStatus.Ready, "Using cached catalog", _lists.Current)
+                : await _lists.LoadBuiltInAsync(cancellationToken).ConfigureAwait(false);
+
+            if (loadResult.Status != FpmPackageLoadStatus.Ready || loadResult.Catalog is null)
+            {
+                return new PackageScanResult(
+                    PackageScanStatus.Failed,
+                    "The FPM package list is unavailable: " + loadResult.Message,
+                    null);
+            }
+
+            catalog = loadResult.Catalog;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             return new PackageScanResult(
                 PackageScanStatus.Failed,
-                "The UAD package list is unavailable: " + ex.Message,
+                "The FPM package list is unavailable: " + ex.Message,
                 null);
         }
 

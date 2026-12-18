@@ -1,4 +1,4 @@
-﻿<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsFeaturesView"
+<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.SettingsFeaturesView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
@@ -112,18 +112,104 @@
                               AutomationProperties.Name="{loc:Name Ui_f3c2a1e8b7}"
                               IsChecked="{Binding IsDownloadsVideosEnabled, Mode=TwoWay}" />
                 </Grid>
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Downloads_VideosHint], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                        Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsDownloadsVideosExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=[Downloads_VideosExplainerTitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding Path=[Downloads_VideosExplainerBody], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <Button Content="{Binding Path=[Ui_26563efc2a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TurnOnDownloadsVideosCommand}"
+                                    AutomationProperties.Name="{loc:Name Downloads_VideosTurnOnName}" />
+                            <Button Content="{Binding Path=[Ui_e457149073], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelDownloadsVideosCommand}" Margin="{StaticResource Thickness.2}"
+                                    AutomationProperties.Name="{loc:Name Downloads_VideosCancelName}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding Path=[Ui_6e7f8a9b0c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.Top.2}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Downloads_TorrentsDesc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_6e7f8a9b0c], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_6e7f8a9b0c}"
                           IsChecked="{Binding IsDownloadsTorrentsEnabled, Mode=TwoWay}" />
+                <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                        Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsDownloadsTorrentsExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=[Downloads_TorrentsExplainerTitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding Path=[Downloads_TorrentsExplainerBody], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <Button Content="{Binding Path=[Ui_26563efc2a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TurnOnDownloadsTorrentsCommand}"
+                                    AutomationProperties.Name="{loc:Name Downloads_TorrentsTurnOnName}" />
+                            <Button Content="{Binding Path=[Ui_e457149073], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelDownloadsTorrentsCommand}" Margin="{StaticResource Thickness.2}"
+                                    AutomationProperties.Name="{loc:Name Downloads_TorrentsCancelName}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding Path=[Ui_1d2e3f4a5b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.Top.2}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Downloads_LocalApiDesc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_1d2e3f4a5b], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_1d2e3f4a5b}"
                           IsChecked="{Binding IsDownloadsLocalApiEnabled, Mode=TwoWay}" />
+                <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                        Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsDownloadsLocalApiExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=[Downloads_LocalApiExplainerTitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding Path=[Downloads_LocalApiExplainerBody], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <Button Content="{Binding Path=[Ui_26563efc2a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TurnOnDownloadsLocalApiCommand}"
+                                    AutomationProperties.Name="{loc:Name Downloads_LocalApiTurnOnName}" />
+                            <Button Content="{Binding Path=[Ui_e457149073], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelDownloadsLocalApiCommand}" Margin="{StaticResource Thickness.2}"
+                                    AutomationProperties.Name="{loc:Name Downloads_LocalApiCancelName}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding Path=[Ui_9a8b7c6d5e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontSize="17" FontWeight="SemiBold"
+                           Margin="{StaticResource Thickness.Top.2}" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{Binding Path=[Downloads_McpDesc], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
                 <CheckBox Style="{StaticResource ToggleSwitch}" Content="{Binding Path=[Ui_9a8b7c6d5e], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}"
                           Margin="{StaticResource Thickness.3}"
                           AutomationProperties.Name="{loc:Name Ui_9a8b7c6d5e}"
                           IsChecked="{Binding IsDownloadsMcpEnabled, Mode=TwoWay}" />
+                <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                        Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsDownloadsMcpExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Path=[Downloads_McpExplainerTitle], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding Path=[Downloads_McpExplainerBody], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.2}">
+                            <Button Content="{Binding Path=[Ui_26563efc2a], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TurnOnDownloadsMcpCommand}"
+                                    AutomationProperties.Name="{loc:Name Downloads_McpTurnOnName}" />
+                            <Button Content="{Binding Path=[Ui_e457149073], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelDownloadsMcpCommand}" Margin="{StaticResource Thickness.2}"
+                                    AutomationProperties.Name="{loc:Name Downloads_McpCancelName}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <TextBlock Text="{Binding DownloadsFeatureStatusText}" Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
             </StackPanel>

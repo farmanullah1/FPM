@@ -7,8 +7,8 @@ using PCManager.Services.Android;
 namespace PCManager.ViewModels;
 
 /// <summary>
-/// A2's small Debloat → Android surface: it loads the embedded/cached list without a request and
-/// contacts GitHub only when the user presses Check for list updates.
+/// Android package list surface: loads the built-in FPM starter list and supports importing
+/// user-provided community lists. No automatic network fetches.
 /// </summary>
 public sealed partial class PackageListViewModel : ObservableObject
 {
@@ -18,7 +18,7 @@ public sealed partial class PackageListViewModel : ObservableObject
     public PackageListViewModel(IPackageListProvider provider)
     {
         _provider = provider;
-        CheckForUpdatesCommand = new AsyncRelayCommand(CheckForUpdatesAsync, () => !IsUpdating);
+        ImportListCommand = new AsyncRelayCommand<string>(ImportListAsync, _ => !IsLoading);
     }
 
     public string ChineseOemNote =>
@@ -26,21 +26,21 @@ public sealed partial class PackageListViewModel : ObservableObject
         "names for modified apps. Treat an AOSP recommendation as a hint to verify on the device, " +
         "not as permission to remove it.";
 
-    public AsyncRelayCommand CheckForUpdatesCommand { get; }
+    public AsyncRelayCommand<string> ImportListCommand { get; }
 
     [ObservableProperty]
-    private string _statusText = "UAD package list: not loaded.";
+    private string _statusText = "FPM package list: not loaded.";
 
     [ObservableProperty]
-    private string _infoText = "The embedded list is the fallback; no update is fetched automatically.";
+    private string _infoText = "The built-in list is loaded automatically. Use Import to load a community list you obtained.";
 
     [ObservableProperty]
-    private string _diffText = "No update checked. FPM only contacts GitHub when you press Check for list updates.";
+    private string _diffText = "No list imported. FPM does not contact any network endpoint automatically.";
 
     [ObservableProperty]
-    private bool _isUpdating;
+    private bool _isLoading;
 
-    partial void OnIsUpdatingChanged(bool value) => CheckForUpdatesCommand.NotifyCanExecuteChanged();
+    partial void OnIsLoadingChanged(bool value) => ImportListCommand.NotifyCanExecuteChanged();
 
     public async Task LoadAsync()
     {
@@ -55,81 +55,76 @@ public sealed partial class PackageListViewModel : ObservableObject
         }
 
         _loading = true;
-        StatusText = "UAD package list: loading…";
+        IsLoading = true;
+        StatusText = "FPM package list: loading…";
 
         try
         {
-            UadListCatalog catalog = await _provider.LoadAsync();
-            Apply(catalog);
-
-            if (_provider.LoadWarning is { Length: > 0 } warning)
+            var result = await _provider.LoadBuiltInAsync();
+            if (result.Status == FpmPackageLoadStatus.Ready && result.Catalog is not null)
             {
-                DiffText = warning;
+                Apply(result.Catalog);
+            }
+            else
+            {
+                StatusText = "FPM package list: unavailable.";
+                InfoText = result.Message;
             }
         }
         catch (Exception ex)
         {
-            StatusText = "UAD package list: unavailable.";
+            StatusText = "FPM package list: unavailable.";
             InfoText = ex.Message;
         }
         finally
         {
             _loading = false;
+            IsLoading = false;
         }
     }
 
-    private async Task CheckForUpdatesAsync()
+    public async Task ImportListAsync(string? filePath)
     {
-        if (IsUpdating)
+        if (string.IsNullOrWhiteSpace(filePath) || IsLoading)
         {
             return;
         }
 
-        IsUpdating = true;
-        StatusText = "UAD package list: checking upstream…";
+        IsLoading = true;
+        StatusText = "FPM package list: importing…";
 
         try
         {
-            UadListUpdateResult result = await _provider.UpdateAsync(userInitiated: true);
-
-            if (result.Catalog is not null)
+            var result = await _provider.LoadFromFileAsync(filePath);
+            if (result.Status == FpmPackageLoadStatus.Ready && result.Catalog is not null)
             {
                 Apply(result.Catalog);
+                DiffText = result.Message;
             }
-
-            StatusText = result.Status switch
+            else
             {
-                UadListUpdateStatus.Updated => "UAD package list: updated from upstream.",
-                UadListUpdateStatus.AlreadyCurrent => "UAD package list: already current.",
-                UadListUpdateStatus.Invalid => "UAD package list: upstream rejected by the schema.",
-                UadListUpdateStatus.Failed => "UAD package list: update failed.",
-                _ => "UAD package list: update unavailable.",
-            };
-
-            DiffText = result.Diff?.Summary ?? result.Message;
-
-            if (result.Status == UadListUpdateStatus.Invalid ||
-                result.Status == UadListUpdateStatus.Failed)
-            {
+                StatusText = "FPM package list: import failed.";
                 DiffText = result.Message;
             }
         }
         catch (Exception ex)
         {
-            StatusText = "UAD package list: update failed.";
+            StatusText = "FPM package list: import failed.";
             DiffText = ex.Message;
         }
         finally
         {
-            IsUpdating = false;
+            IsLoading = false;
         }
     }
 
-    private void Apply(UadListCatalog catalog)
+    private void Apply(FpmPackageCatalog catalog)
     {
-        StatusText = $"UAD package list: {catalog.Packages.Count:N0} package ids ready.";
+        StatusText = $"FPM package list: {catalog.Packages.Count:N0} package entries ready.";
         InfoText =
-            $"{catalog.SourceLabel} · {catalog.SourceRowCount:N0} source rows · " +
-            $"{catalog.DuplicateIdCount} duplicate id(s) normalized · SHA-256 {catalog.ShortHash}";
+            $"{catalog.Count(FpmPackageListSource.BuiltIn)} built-in, " +
+            $"{catalog.Count(FpmPackageListSource.Imported)} imported, " +
+            $"{catalog.Count(FpmPackageListSource.Device)} from device · " +
+            $"SHA-256 {catalog.Sha256[..Math.Min(12, catalog.Sha256.Length)]}…";
     }
 }
