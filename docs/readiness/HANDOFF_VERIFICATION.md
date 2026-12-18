@@ -5,6 +5,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 ## 1. New Prompts Markdown instructions
 
 - All **82** Markdown files under `New Prompts/` are tracked in git.
+- Tracked memory files were refreshed on 2026-12-18 (`AGENTS.md`, `ORDER.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, `docs/readiness/PHASE2_PLAN.md`, `docs/readiness/README.md`) so a fresh clone shows V9-97 DONE, next cards V9-84 → V9-85 → V9-93 and the current gates.
 - All **52** files under `docs/freebuff/` are tracked in git.
 - `ORDER.md`, `AGENT_STATE.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `Prompts/*.md` and `New Prompts/**/*.md` are tracked for resume after reinstall.
 - Support-package files are present in their repo locations: `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, `CODE_OF_CONDUCT.md`, `THIRD_PARTY_NOTICES.md`, `.github/**`, `.gitleaks.toml`, `docs/GITHUB_SETTINGS.md`, `docs/dev/**`, `docs/legal/**`, `docs/readiness/**`, `rust/**`, `tools/repo-audit.py`, `tools/repo-audit.allow.json`, `tools/ignore-check.py`, `tools/tests/test_audit_tools.py`, `app/src/Core/AuthorInfo.cs`, and both author-logo files.
@@ -18,7 +19,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 - `.gitignore` header states the tracked handoff set and the files that stay local. Added `*.7z` and `/Task notes/`. Kept ignored: `reference/`, `Screenshots/`, `REA_REFERENCE_AUDIT.md`, `artifacts/`, `installer-output/`, installers and zips, prompt non-Markdown support files, `New Prompts/` zips, `.cloud-attachments/`, `.freebuff/`, logs, build output, the Microsoft installer blob, and personal local data.
 - `.gitattributes` now labels the v9 rules as final; line-ending and binary rules match the package proposal.
 - `python tools/ignore-check.py`: **0 problems**.
-- `python tools/repo-audit.py`: **0 errors** (1310 files, 265 wording-review warnings).
+- `python tools/repo-audit.py`: **0 errors** (1310 files, 264 wording-review warnings).
 
 ## 3. Build and gates (fresh run)
 
@@ -42,11 +43,12 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 | `tools/smoke.ps1` | **3 / 3 cycles passed** (Light 360, Dark 640, Light 1280) |
 | `tools/a11y-smoke.ps1` | **Passed** — 0 unnamed focusable on sampled surfaces |
 | `tools/audit-features-uia.ps1` (`artifacts/final-uia-audit-1.csv`, `artifacts/final-uia-audit-2.csv`) | **32 / 32 rows PASS** in 2 consecutive runs — 16 pages × Light/Dark × 4/4 widths, 0 unnamed focusable |
-| `tools/audit-reduced-motion-uia.ps1` (`artifacts/v9-97-reduced-motion-uia.csv`) | **32 / 32 rows PASS** — all pages, Light/Dark, 0 unnamed, responsive |
-| `tools/audit-dialogs-uia.ps1` (`artifacts/v9-97-dialogs-uia.csv`) | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, responsive |
-| `tools/audit-popups-uia.ps1` (`artifacts/v9-97-popups-uia.csv`) | **18 / 18 rows** — 0 unnamed, in bounds, Esc closes, empty state passes |
+| `tools/audit-reduced-motion-uia.ps1` (`artifacts/final-reduced-motion.csv`) | **32 / 32 rows PASS** — all pages, Light/Dark, 0 unnamed, responsive |
+| `tools/audit-keyboard-uia.ps1` (`artifacts/final-keyboard.csv`) | **32 / 32 rows PASS** — 20 Tab presses per page/theme stayed inside, 0 null focus |
+| `tools/audit-dialogs-uia.ps1` (`artifacts/final-dialogs.csv`) | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, focus inside all; Light and Dark |
+| `tools/audit-popups-uia.ps1` (`artifacts/final-popups.csv`) | **18 / 18 rows** — 0 unnamed, in bounds, Esc closes, empty state passes |
 
-The feature and reduced-motion audits now wait 800 ms after selecting a page so the page transition has finished before counting controls. `audit-features-uia.ps1` also moves the pointer to (0,0) and skips only a framework `Popup` window host (for example a hover tooltip) in the unnamed count; a diagnostic dump showed the earlier Settings Light/Dark count of 1 was such a transient popup host, not an app control.
+The feature and reduced-motion audits now wait 800 ms after selecting a page so the page transition has finished before counting controls. `audit-features-uia.ps1` also moves the pointer to (0,0) and skips only a framework `Popup` window host (for example a hover tooltip) in the unnamed count; a diagnostic dump showed the earlier Settings Light/Dark count of 1 was such a transient popup host, not an app control. `audit-dialogs-uia.ps1` now brings ExitDialog to the foreground before measuring focus (matching Onboarding), so both themes report focus inside the app.
 
 ## 4a. Feature audit completion
 
@@ -63,5 +65,5 @@ The feature and reduced-motion audits now wait 800 ms after selecting a page so 
 
 ## 6. GitHub handoff
 
-- Commit includes `.gitignore` (with `/Task notes/`), `FEATURE_AUDIT.md` final cells, the popup-host audit fix, this record, `CHANGELOG.md`, `docs/readiness/PROGRESS_LOG.md` and `AGENT_STATE.md`.
+- Commit includes `.gitignore` (with `/Task notes/`), `FEATURE_AUDIT.md` final cells, the popup-host and dialog-focus audit fixes, refreshed tracked memory docs, this record, `CHANGELOG.md`, `docs/readiness/PROGRESS_LOG.md` and `AGENT_STATE.md`.
 - Push target: `origin/main` (`github.com/farmanullah1/FPM`).

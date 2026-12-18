@@ -1,53 +1,55 @@
 # Build status snapshot
 
-Snapshot date: **2026-11-30**. Commit: **`e307b89`** (`main`, local; nothing pushed). This file
-records only what was executed on the development machine. The previous 2026-11-23 snapshot,
-including the 2026-11-28 installer and README work, is archived at
-`docs/archive/BUILD_STATUS_2026-11-23.md`; runtime items still not run are tracked in
-`docs/readiness/ACCEPTANCE_RUNS.md`.
+Snapshot date: **2026-12-18**. Branch: **`main`** at base commit **`2f8ed21`** (plus this docs
+handoff commit). This file records only what was executed on this development machine. Full card
+evidence and every "not checked" list are in `docs/readiness/PROGRESS_LOG.md`; the live handoff is
+`AGENT_STATE.md`.
 
 ## Gates (fresh run for this snapshot)
 
 | Gate | Command | Result |
 |---|---|---|
-| Build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
-| Tests | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **523 passed**, 0 failed, net8.0 |
-| XAML lint | `powershell -File tools/lint-xaml.ps1` | 360 literal spacing/colour values across 10 files, none above baseline |
-| Contrast | `powershell -File tools/contrast-check.ps1` | every documented pair passes in Light and Dark |
-| Icons | `dotnet run --project tools/IconGen -- --check` | 113 icons, 213 geometries, up to date |
+| Build (Debug) | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
+| Build (Release) | `dotnet build app/PCManager.sln -c Release --no-restore -nodeReuse:false -m:1 -warnaserror` | **0 warnings, 0 errors** |
+| Tests | `cd app && NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1123 passed**, 0 failed, `net10.0-windows` |
+| XAML lint | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint-xaml.ps1 -Strict` | **0** literal spacing/colour values above the baseline |
+| Internationalization | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint-i18n.ps1` | **82 XAML files; 1177 keys resolve; 0 literals** |
+| Contrast | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/contrast-check.ps1` | every documented pair meets its ratio in Light and Dark |
+| Icons | `dotnet run --project tools/IconGen -- --check` | **113 icons, 213 geometries, up to date** |
+| Repo audit | `python tools/repo-audit.py` | **0 errors** (264 wording-review warnings) |
+| Ignore check | `python tools/ignore-check.py` | **0 problems** (1134 source files) |
+| Audit-tool tests | `python -m unittest tools/tests/test_audit_tools.py` | **4 / 4 passed** |
+| Rust format | `cd rust && cargo fmt --check` | pass |
+| Rust tests | `cd rust && cargo test --workspace` | pass (exit 0) |
+| Rust lint | `cd rust && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` | pass |
+| Rust supply chain | `cargo deny check`; `cargo audit` | **Not run** — tools are not installed on this PC |
 
-Toolchain used: .NET SDK 8.0.428 (SDK 10.0.404 also installed), Windows PowerShell 5.1, Git
-2.56.0.windows.2. Solution: six projects (`Core`, `Services`, `ViewModels`, `PCManager`, `Helper`,
-`Tests`); 509 tracked files.
+Toolchain: .NET SDK 10.0.404; six C# projects under `app/` plus the Rust workspace under `rust/`
+(pinned 1.100.0); Windows PowerShell 5.1; Git 2.56.0; 1310 tracked files at the base commit.
 
 ## Identity in this build
 
-- Assembly `FPM`; version `3.23.3` (Microsoft's number — FPM SemVer lands with V8-02).
+- Assembly `FPM`; version **`1.0.0`** from `app/Directory.Build.props` (single source of truth).
 - Data root `%LOCALAPPDATA%\FPM`; portable `.\Data`; dev instance `%LOCALAPPDATA%\FPM-dev`.
-- `FPM.exe --dev` verified beside a live normal instance: production pid and window handle stayed
-  the same and `settings.json` kept SHA-256 `619C0E9E…295D8F` while dev ran; dev exited on
-  `--dev --exit` without affecting it (2026-11-30, V8-00b).
+- Installer script is `installer.iss` at the repo root; build entry is `build-installer.ps1`.
 
-## Captures and probes
+## Live UI checks (fresh run)
 
-`tools/capture-matrix.ps1` wrote 8 real PNGs (Home, 360/460/640/1280 × Light/Dark, 75–160 KB) from
-the dev instance, and `tools/uia-probe.ps1` wrote 182 UIA rows (154 named) for Home. Both select
-the window by the `FPM DEV` title and the process they started. Generated files stay under
-`artifacts/` and are not committed.
-
-## Installer (last real attempt 2026-11-28, archived)
-
-Self-contained `win-x64` publish produced a 379.9 MB setup and a 360.4 MB portable zip, compiled
-with Inno Setup 6.7.3 from `installer/FPM.iss`. Two silent installs exited 0 but left no visible
-install directory or Add/Remove entry, so **silent install is not a pass**. The v8.2 pipeline
-(`installer.iss` at the repo root, `build-installer.ps1`, FPM version, smaller payload) does not
-exist yet; V8-02 builds and verifies it.
+| Check | Result |
+|---|---|
+| `tools/smoke.ps1` | **3 / 3 cycles passed** (Light 360, Dark 640, Light 1280) |
+| `tools/a11y-smoke.ps1` | passed — 0 unnamed focusable on sampled surfaces |
+| `tools/audit-features-uia.ps1` | **32 / 32 rows** in 2 consecutive runs — 16 pages × Light/Dark × 4/4 widths, 0 unnamed |
+| `tools/audit-reduced-motion-uia.ps1` | **32 / 32 rows PASS** — all pages, Light/Dark, 0 unnamed, responsive |
+| `tools/audit-keyboard-uia.ps1` | **32 / 32 rows PASS** — 20 Tab presses per page/theme stayed inside, 0 null focus |
+| `tools/audit-dialogs-uia.ps1` | **92 / 92 rows** — Onboarding, ExitDialog and 11 pop-outs; 0 unnamed, 0 out-of-bounds, focus inside all |
+| `tools/audit-popups-uia.ps1` | **18 / 18 rows** — Command Palette and Help sheet; 0 unnamed, in bounds, Esc closes, empty state passes |
+| `docs/readiness/FEATURE_AUDIT.md` | **0 status cells** marked `Not checked`; remaining `PARTIAL` results list future or unsafe live flows |
 
 ## Not executed in this snapshot
 
-Nothing below is claimed: installer matrix (per-user install/upgrade/uninstall, all-users), README
-screenshot matrix, virtual-desktop run, live Android device flow, UAC-approved debloat/helper run,
-hardware-sensor decision (D-043), Narrator/high-contrast/RTL review, CI status from this machine
-(no push), and any GitHub Release. Performance was measured on 2026-12-07 (V8-21a): the full
-results are in `docs/dev/PERFORMANCE_v8.md`; true storage-cold, 60 Hz and the owner's splash remain
-not checked. See `docs/readiness/ACCEPTANCE_RUNS.md`.
+Not claimed: `cargo deny`, `cargo audit`, a fresh Inno Setup installer build (`ISCC.exe` is not
+installed), owner-gated history rewrite (V9-01b), tag/merge/PR/release and GitHub settings, the
+`docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` templates, live browser/device/
+hardware/network/elevated/destructive flows, and a new human visual review of screenshots or
+animations. See `docs/readiness/HANDOFF_VERIFICATION.md` and `docs/readiness/PROGRESS_LOG.md`.

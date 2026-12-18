@@ -4079,3 +4079,16 @@ Tools: `tools/audit-settings-widths-uia.ps1` → `artifacts/v9-97-settings-width
 | Rust gates | `cargo fmt --check`; `cargo test --workspace`; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` (in `rust/`) | All pass; exit 0 |
 | Handoff files | `git ls-files 'New Prompts/*.md'` = 82/82; `.gitignore` updated with `/Task notes/`; `git ls-files '*.md'` = 215 tracked; ignored `.md` are reference/build/owner-note copies | All 82 prompt Markdown tracked; other-agent `Task notes/` left out of git |
 | **Not checked** | — | `cargo deny` and `cargo audit` not installed; Inno Setup `ISCC.exe` not installed so installer rebuild not run; V9-01b history rewrite owner-gated; `docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` still templates; destructive/network/elevated/hardware matrix flows and human visual review not run |
+
+## 2026-12-18 — Handoff memory refresh and UI audit recheck
+
+| Step | Evidence | Result |
+|---|---|---|
+| Package instruction check | All 82 `New Prompts/**/*.md` tracked; package file map paths checked; `.gitignore` / `.gitattributes` reviewed; ignored reference/build/zip files confirmed excluded; support fixes and root docs kept where newer | No missing instruction files or lost root updates; all essential Markdown tracked and binaries/references ignored |
+| Memory refresh | `AGENTS.md`, `ORDER.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`, `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, `docs/readiness/PHASE2_PLAN.md`, `docs/readiness/README.md` | Current state recorded: V9-97 DONE, 0 `Not checked` cells, .NET 10, version 1.0.0, 1123 tests, next cards V9-84 → V9-85 → V9-93; stale "nothing started" / .NET 8 / 523 tests text removed or marked historical |
+| Dialog audit fix | `tools/audit-dialogs-uia.ps1` ExitDialog block now calls `SetForegroundWindow` and waits 250 ms before `Measure-Window` (matching Onboarding) | ExitDialog Light `FocusInsideApp=no` was a foreground race in the audit, not an app control issue; both themes now `yes` |
+| Reduced-motion audit | `tools/audit-reduced-motion-uia.ps1`; `artifacts/final-reduced-motion.csv` | **32 / 32 PASS** (16 pages × Light/Dark; 0 unnamed; responsive) |
+| Keyboard audit | `tools/audit-keyboard-uia.ps1`; `artifacts/final-keyboard.csv` | **32 / 32 PASS** (20 Tab presses per page/theme stayed inside; 0 null focus) |
+| Dialog audit | `tools/audit-dialogs-uia.ps1`; `artifacts/final-dialogs.csv` | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, 0 focus-outside, all responsive (Onboarding, ExitDialog, 11 pop-outs × 4 widths × Light/Dark) |
+| Popup audit | `tools/audit-popups-uia.ps1`; `artifacts/final-popups.csv` | **18 / 18 rows** — 0 unnamed, in bounds, Esc closes, palette empty state passes; 2 workflow summary rows use note fields by design |
+| **Not checked** | — | Same open items as slice 100: `cargo deny`/`cargo audit`, Inno Setup installer, owner-gated history rewrite/templates, live browser/device/hardware/destructive/network/elevated flows, human visual review |

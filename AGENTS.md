@@ -8,7 +8,7 @@ coding agent. Read it first, then only the documents the current card needs.
 0. **`ORDER.md` (repo root, tracked) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
 1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (tracked) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
    Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, tracked).
-   First card now: **V9-00a** (remote history check). The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent never pushes.
+   Current position (2026-12-18): **V9-97 DONE** (`docs/readiness/FEATURE_AUDIT.md` has 0 status cells marked `Not checked`). Next card: **V9-84**. The owner has approved a history rewrite for the Microsoft installer blob (V9-01b); the agent pushes only when the owner confirms it in the session.
    Precedence: **v9** → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
 2. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
    session; never invent paths/APIs/versions; 0 warnings/0 errors; commit after each green card).

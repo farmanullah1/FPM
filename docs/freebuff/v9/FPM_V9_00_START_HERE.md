@@ -1,7 +1,8 @@
 # FPM v9 — START HERE (agent entry point)
 
-> Git-ignored agent file. Read **AGENTS.md first**, then this file, then ONLY the card file you are working on and the slice files it names.
+> Tracked for handoff (D-085, D-087). Read **AGENTS.md first**, then this file, then ONLY the card file you are working on and the slice files it names.
 > Full text of everything: `FPM_Master_Plan_v9.md` (repo root). This file wins over older plan files.
+> **Current position (2026-12-18):** V9-97 DONE; `FEATURE_AUDIT.md` has 0 status cells marked `Not checked`. Next cards: V9-84 → V9-85 → V9-93. See `AGENT_STATE.md`.
 
 ## 1. Read order for every session
 1. `AGENTS.md` → this file → `AGENT_STATE.md` → `docs/readiness/skills/*.md` (older verification + safety skills, plus `fpm-agent-operating-rules`, `fpm-coding-standards-dotnet`, `fpm-coding-standards-rust`, `fpm-scripts-and-registry-safety`, `fpm-downloads-safety`, `fpm-audio-safety`, `fpm-documents-safety`).
@@ -32,7 +33,7 @@ Begin by telling me in one sentence what you are about to do.
 
 ## 4. Binding decisions (all owner-approved; details in slice 01 §21 and slice 08)
 - **.NET 10 LTS** retarget before v1.0.0 (V9-49); keep a `net8` rollback branch until v1.0.0 is tagged. **No full Rust rewrite**; hybrid = WPF UI + Rust download-engine sidecar + optional native scan kernel only if ≥ 2× faster.
-- Git history rewrite **approved**; the agent never pushes or force-pushes; the owner does after reading `docs/readiness/HISTORY_REWRITE.md`.
+- Git history rewrite **approved**; the agent pushes or force-pushes only when the owner explicitly asks in the session; the history rewrite stays owner-only after reading `docs/readiness/HISTORY_REWRITE.md`.
 - FPM stays **GPL-3.0-or-later**. UAD-derived data is dropped if UAD is "GPL-3.0-only"; kept if "or later" (V9-03 reads the licence text).
 - Audio Guard coexists with the owner's Audio Guardian. Rust Audio Guardian is **not** in `reference/`; the Python one is. Email may appear in About/README (ask the owner for the address; never guess). "Capture & Act" is the name. **No code signing** for v1.x; README warns. Local-LLM explainer: yes, off by default, loopback only (§21.3).
 - Branch is `net10`. Extensions: Chrome, Edge, Brave, Opera, Vivaldi (Chromium build) + Firefox; verify each browser's native-host path. Debrid/aria2/gallery-dl deferred; remote/geo excluded; platform-tools not bundled. Agent may write the release runbook and PR body (never pushes). Read budget before first edit: 6 files (plan §53).

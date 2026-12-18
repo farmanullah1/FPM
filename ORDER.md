@@ -1,18 +1,18 @@
 # ORDER.md — FPM project memory for the coding agent (DeepSeek V4.1 Flash Efficient / FreeBuff)
 
-This file is git-ignored. It exists because your context is limited and gets reset. **Read it fully at the start of every session, and re-read §1, §5 and §9 every ~30 tool calls and before every commit.** When this file and the plan disagree, `FPM_Master_Plan_v9.md` wins — then tell the owner.
+This file is tracked for handoff (D-085, D-087). It exists because your context is limited and gets reset. **Read it fully at the start of every session, and re-read §1, §5 and §9 every ~30 tool calls and before every commit.** When this file and the plan disagree, `FPM_Master_Plan_v9.md` wins — then tell the owner.
 
 ## 1. Rituals (do these, in this order)
 1. Start of session: read `AGENTS.md` → this file → `docs/freebuff/v9/FPM_V9_00_START_HERE.md` → `AGENT_STATE.md` → the one card in `docs/freebuff/v9/cards/` → only the slice sections the card names.
 2. Tell the owner in one sentence what you are about to do.
 3. One card per session. Open every file before editing it. Never invent paths, APIs, versions, licences or file contents — run the command, read the file.
 4. Every ~30 tool calls: re-read §1, §5, §9 here, and write the current card, step and last green build into `AGENT_STATE.md`.
-5. End of card: gates green → PROGRESS_LOG (with what you did **not** check) → CHANGELOG → AGENT_STATE → one conventional commit (`git commit -s`) with the attribution lines your session gives you. **Do not push.**
+5. End of card: gates green → PROGRESS_LOG (with what you did **not** check) → CHANGELOG → AGENT_STATE → one conventional commit with the attribution lines your session gives you. **Do not push unless the owner explicitly asks in the session** (Windows handoff push was authorized 2026-12-18).
 6. If you are unsure whether you may do something, stop and ask (§8). A wrong guess costs more than a question.
 
 ## 2. Who and what
 - **Project:** FPM — Farmanullah PC Manager. Personal, open-source (GPL-3.0-or-later) Windows 10/11 PC manager, styled like Microsoft PC Manager but in a solar-gold/amber theme. Repo `github.com/farmanullah1/FPM`.
-- **Owner:** Farmanullah Ansari, Karachi. Builds with FreeBuff (you) and Antigravity. The owner does every push, merge, tag and GitHub setting.
+- **Owner:** Farmanullah Ansari, Karachi. Builds with FreeBuff (you) and Antigravity. The owner does every push, merge, tag and GitHub setting unless they explicitly ask the agent to push in the session (Windows handoff authorized 2026-12-18).
 - **App:** WPF, `app/PCManager.sln`. Projects `PCManager.Core ← Services ← ViewModels ← PCManager`, plus `PCManager.Helper` (elevated, typed named-pipe commands) and `PCManager.Tests`. Target **.NET 10 LTS** (the owner already uses branch `net10`; .NET 8 support ended 2026-11-10).
 - **Hybrid decision:** C# by default. Rust only for a long-running IO engine (`fpm-dl.exe` download sidecar), a tiny standalone exe (`fpm-nmhost.exe`), a benchmarked hot loop (optional scan kernel only if ≥ 2× faster), or an upstream already in Rust. **No full Rust rewrite.** MDM's egui app is not embedded.
 - **Who writes what:** Claude (the planner) writes plans/prompts/support files. You build the app. Claude has not seen the repo and had no .NET/Windows to compile with, so every plan statement about the repo is "inferred" until a card verifies it.
@@ -49,7 +49,7 @@ This file is git-ignored. It exists because your context is limited and gets res
 Everything not answered: `docs/freebuff/v9/OPEN_QUESTIONS.md` defaults apply.
 
 ## 5. Hard rules — NEVER
-- Never push, force-push, tag, merge to main, rename the repo, change signing or GitHub settings. The owner does.
+- Never push, force-push, tag, merge to main, rename the repo, change signing or GitHub settings unless the owner explicitly asks in the session. The owner normally does these.
 - Never store, print or commit tokens, keys, personal data. Never run downloaded or third-party scripts (including everything in `reference/`).
 - Never touch Microsoft PC Manager, Windows critical processes, protected Android packages.
 - Never use Microsoft code, art, icons, text or trademarks (L12, L18). Every non-original asset goes in `docs/legal/ASSET_PROVENANCE.md`.
@@ -69,12 +69,12 @@ Everything not answered: `docs/freebuff/v9/OPEN_QUESTIONS.md` defaults apply.
 ## 6. Gates (run all, record numbers)
 ```
 dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore         # 0 warnings, 0 errors
-cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false   # last known 838/838
+cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false   # last known 1123/1123 on 2026-12-18
 powershell -NoProfile -File tools/lint-xaml.ps1 -Strict
 powershell -NoProfile -File tools/contrast-check.ps1
 IconGen --check ; i18n lint
 py -3 tools/repo-audit.py ; py -3 tools/ignore-check.py
-cd rust && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo deny check && cargo audit   # once rust/ exists
+cd rust && cargo fmt --check && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings && cargo test --workspace   # cargo deny/audit are not installed on this PC
 ```
 
 ## 7. THE ORDER (final; plan §54; full table `FPM_V9_10_FINAL_ORDER.md`)
@@ -100,10 +100,11 @@ Gates are hard stops. ⚑ = the owner runs it.
 - a fix needs a new network use, a new elevated command, or touches Windows critical areas;
 - you cannot make a gate green after two honest attempts (write the failure into AGENT_STATE and stop; do not weaken a test or the ratchet).
 
-## 9. Current position
-- **Now:** nothing in the repo has been started from v9. **Next action: card V9-00a** (read-only remote check of history and release assets).
-- Then V9-00, V9-01, V9-01b. Do not create `net10` pushes before V9-01b is complete and owner-verified.
-- Update this section's "Now" line in `AGENT_STATE.md`, not here (this file stays stable).
+## 9. Current position (handoff 2026-12-18)
+- **Now:** **V9-97 DONE** (`FEATURE_AUDIT.md` has 0 status cells marked `Not checked`); `main` at `2f8ed21` plus the docs handoff commit; working tree clean. Read `AGENT_STATE.md` for live state.
+- **Next cards:** **V9-84** (videos/torrents/local API/MCP, all off by default) → **V9-85** (Downloads integrations) → **V9-93** (Android debloat rebuild).
+- **Owner-gated:** V9-01b history rewrite (owner force-push + GitHub Support purge), V9-26 draft release assets, `net10` merge and v1.0.0 tag, GitHub settings and signing. `cargo deny`/`cargo audit` and Inno Setup are not installed on this PC; `docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` are still templates.
+- This section is stable memory; update `AGENT_STATE.md` for live state.
 
 ## 10. Traps already found (do not rediscover)
 1. **Git ignore case trap:** Windows git runs `core.ignorecase=true`. Unanchored `capture/`, `packages/`, `publish/`, `artifacts/`, `coverage/`, `reference/` also hide source folders `Capture/`, `Packages/`… Patterns must be anchored (`/reference/`). `tools/ignore-check.py` catches it; it errors (exit 2) outside a git work tree.
@@ -118,7 +119,7 @@ Gates are hard stops. ⚑ = the owner runs it.
 
 ## 11. Glossary of IDs
 - **V9-nn / V8-nn:** cards (`docs/freebuff/v9/cards/<ID>.md`). **Q-xx:** questions (`OPEN_QUESTIONS.md`). **L1–L29:** laws. **C1–C11:** plan corrections. **CL/OR/TB:** cleaner, organizer, toolbar feature IDs in the plan. **G0–G6:** gates.
-- **Files:** `AGENTS.md` (entry), `ORDER.md` (this), `AGENT_STATE.md` (live handoff, git-ignored), `docs/readiness/PROGRESS_LOG.md` (evidence), `FPM_Master_Plan_v9.md` (full plan, git-ignored), `docs/legal/*` (licences, provenance, allow-list), `docs/dev/*` (recovery, threat model, runbook), `docs/readiness/skills/*` (project skills; read before the matching work).
+- **Files:** `AGENTS.md` (entry), `ORDER.md` (this), `AGENT_STATE.md` (live handoff, tracked), `docs/readiness/PROGRESS_LOG.md` (evidence), `FPM_Master_Plan_v9.md` (full plan, tracked), `docs/legal/*` (licences, provenance, allow-list), `docs/dev/*` (recovery, threat model, runbook), `docs/readiness/skills/*` (project skills; read before the matching work).
 
 ## 12. If you forget everything
 Read, in order: `AGENTS.md` → `ORDER.md` → `docs/freebuff/v9/FPM_V9_00_START_HERE.md` → `AGENT_STATE.md` → your card → the slices it names. Then run `git status`, `git branch --show-current`, the build and the tests, and report the numbers before changing anything.

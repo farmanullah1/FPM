@@ -14,7 +14,7 @@ owner screenshots, build output, installers, zips and the non-Markdown copies in
 stay local-only and git-ignored. This folder stays tracked; no status, decision, risk or evidence
 file depends on an ignored path.
 
-Status date: **2026-11-30**. Baseline commit: **`e307b89`** (A2 implementation; the evidence follow-up records the full hash in `PROGRESS_LOG.md`). Latest backlog deliveries: settings export/import, command palette completion, the cleanup schedule preview, first-run onboarding, the Storage Map, quiet/focus mode, boot-time tracking, the Undo Center, portable mode, the Home Health Score, Storage Growth Watch, the FPM diagnostics card, the Settings Privacy & data card (2026-11-29), and the `--dev` instance with its capture tools (2026-11-30).
+Status date: **2026-12-18**. Latest verified state: **V9-97 DONE** — `FEATURE_AUDIT.md` has 0 status cells marked `Not checked`; branch `main` at base commit `2f8ed21` (plus the docs handoff commit); .NET 10 with build 0 warnings / 0 errors (Debug and Release) and 1123 / 1123 tests; next cards V9-84, V9-85, V9-93. Full card evidence and the "not checked" lists are in `PROGRESS_LOG.md`; the live handoff is `AGENT_STATE.md`.
 
 ## 1. Documents in this folder
 

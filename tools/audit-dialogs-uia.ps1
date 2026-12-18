@@ -183,6 +183,8 @@ try {
             $dialog = Find-Window -ProcessId $proc.Id -Title 'FPM - Exit' -TimeoutSeconds 35
             if (-not $dialog) { throw "Exit dialog did not appear ($theme)" }
             Start-Sleep -Milliseconds 400
+            [void][DialogAuditWin32]::SetForegroundWindow([IntPtr]$dialog.Current.NativeWindowHandle)
+            Start-Sleep -Milliseconds 250
             $m = Measure-Window $dialog $proc.Id
             $hasCancel = [bool](Find-ByName $dialog 'Cancel')
             $cancel = Invoke-ByName $dialog 'Cancel'

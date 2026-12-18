@@ -6,6 +6,8 @@ everything they do not cover. No card is started before its dependencies and ent
 
 ## 1. Current position
 
+**Handoff update (2026-12-18):** **V9-97 DONE** — `FEATURE_AUDIT.md` has **0 status cells** marked `Not checked`; branch `main` at `2f8ed21` (plus the docs handoff commit); Debug and Release build **0 / 0**; tests **1123 / 1123**; live smoke 3/3, a11y pass, feature UIA 32/32 twice, reduced-motion 32/32, keyboard 32/32, dialogs 92/92, popups 18/18; Rust fmt/test/clippy pass. Next cards: **V9-84 → V9-85 → V9-93**. Full evidence is in `PROGRESS_LOG.md`; live state is in `AGENT_STATE.md`. The 2026-11-29 phase-1 note below is kept as history.
+
 Committed: **G0, R1, R2, R4, U1–U12, W1–W5, T1, D1–D5, A1–A7** plus the typed T3–T4
 layout/memory polish and R3/R5/R6 release work. Several UI cards remain **partial** on runtime
 evidence, not missing code. T2 is partial: the unprivileged path ships; LHM/helper awaits D-043.
@@ -214,7 +216,7 @@ Owner-runtime checks are recorded open, never as passed.
 
 | HM-07 | Coexistence notice for Microsoft PC Manager | **DONE 2026-12-10** — `CoexistenceMatch` + `ICoexistenceProbe`/`CoexistenceProbe` (Uninstall keys in three hives, then process list; failure ⇒ hidden), dismissible Home card with persisted `CoexistenceNoticeDismissed`, three resx keys, `CoexistenceMatchTests` 18 cases, suite **856 / 856**, build 0/0, strict lint 0/0, i18n 79 / 1,052 / 0. Live: Home at 460 DIP unchanged and the card correctly absent (Microsoft PC Manager is not installed here), so the visible state is not evidenced on this PC. |
 
-## V9 wave (plan: `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, git-ignored)
+## V9 wave (plan: `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, tracked)
 
 | Wave | Cards | Status |
 |---|---|---|
@@ -225,7 +227,9 @@ Owner-runtime checks are recorded open, never as passed.
 | V9-E Downloads | V9-80 … 85 | **V9-80 DONE 2026-12-11** — MDM licence confirmed GPL-3.0-or-later, vendoring plan + ffmpeg decision + sidecar IPC contract written, nothing copied; **V9-81 PARTIAL 2026-12-13** — nothing copied yet: upstream pinned at `0c453708` (2026-12-11), sizes and the ~45-dep graph recorded in `rust/UPSTREAM.md`, and three real blockers found — `mdm-engine` needs `craft-atomic` from a **git** source that the licence check excluded (and `deny.toml` denies git), the graph needs the first crates.io fetch in this tree, and `rquickjs` compiles QuickJS from C. That needs a plan decision before copying 47.9k lines. The FPM-owned half is now in: `rust/crates/ipc` (`fpm-dl-ipc`) implements the V9-80 messages, the 13 error codes and the `ipc.json` discovery file with 20 wire-text tests, so `fpm-dl.exe` has its protocol layer, `rust/crates/motw` writes the Mark of the Web on a finished file (14 tests), `rust/crates/store` is the versioned `state.json` under the V9-74 rules (10 tests), `fpm-dl-ipc::validate` re-checks every accepted command (11 tests), `rust/crates/atomic` replaces upstream's git-hosted `craft-atomic` (9 tests), and `docs/legal/DOWNLOADS_DEPENDENCIES.md` clears the licence gate for all **53** direct engine dependencies (CDLA-Permissive-2.0 added to the deny allow-list; QuickJS is MIT); Rust suite **73 / 73**, clippy clean. **`mdm-engine` VENDORED 2026-12-13** — 40 files / 29,635 lines at upstream `0c453708`, SPDX added, `craft-atomic` replaced, versions flattened; `cargo check -p mdm-engine` **clean** over a 270-package graph. Its own suite now runs offline: the loopback lab server and fixtures are vendored too, `cargo test -p mdm-engine` → **629 passed / 0 failed** over 27 targets (one real vendored defect found and fixed). FPM's side of the handshake is in (`DownloadsDiscovery` + `SidecarRestartPolicy`, 31 tests, C# suite **966 / 966**). The pipe and handshake are in too: `rust/crates/pipe` (`fpm-dl-pipe`) claims the per-user pipe name, enforces the 1 MiB line cap and runs `hello`→`init`→`ready` with the 5 s timeout and exit code 3 on a protocol mismatch — **12 / 12** tests against real named pipes, two real bugs caught (a doubled newline that made the client read an empty answer, and a refusal that left the client waiting). Its DACL is the process default, not the user-only protected one the contract asks for, because a custom DACL needs the `unsafe` calls the workspace forbids; recorded in `docs/dev/DOWNLOADS_IPC.md`. Left: `fpm-dl.exe` + the supervisor that starts it |
 | later waves | see `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §5 | not planned in detail |
 
-**Current position (2026-12-13):** `net10` branch, **not merged** (owner decides).
+**Handoff update (2026-12-18):** current branch `main` at `2f8ed21` (plus docs handoff commit); the 2026-12-13 position note below is historical. V9-97 is **DONE** (0 `Not checked` status cells in `FEATURE_AUDIT.md`); next cards **V9-84 → V9-85 → V9-93**. Build **0/0** Debug and Release, tests **1123 / 1123**, gates and UI audits green (see `HANDOFF_VERIFICATION.md`). `cargo deny`/`cargo audit` and Inno Setup are not installed here; V9-01b history rewrite stays owner-gated.
+
+**Historical position (2026-12-13):** `net10` branch, **not merged** (owner decides).
 Gates: build **0/0**, tests **935 / 935**, XAML lint 0 literals, i18n 80 files / 1,061 keys / 0
 literals, contrast OK both themes, repo-audit 0 errors (196 warnings, 38 of them images awaiting an
 allow-list entry), ignore-check 0 problems; Rust `fmt` clean, `clippy -D warnings` clean, **9 / 9**
