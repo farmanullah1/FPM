@@ -214,5 +214,37 @@
                            TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
             </StackPanel>
         </Border>
+
+        <!-- V9-12: Audio Guard stays off and hidden until the explainer is accepted here (L13). -->
+        <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+            <StackPanel>
+                <TextBlock Text="{loc:T AudioGuard_FeatureTitle}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                           Text="{loc:T AudioGuard_FeatureDesc}" />
+                <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_FeatureTitle}"
+                          Margin="{StaticResource Thickness.3}"
+                          AutomationProperties.Name="{loc:Name AudioGuard_FeatureTitle}"
+                          IsChecked="{Binding IsAudioGuardEnabled, Mode=TwoWay}" />
+                <Border Background="{DynamicResource App.CardHover}" CornerRadius="{StaticResource Radius.Card}"
+                        Padding="{StaticResource Thickness.3}" Margin="{StaticResource Thickness.2}"
+                        Visibility="{Binding IsAudioGuardExplainerOpen, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_ExplainerTitle}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{loc:T AudioGuard_ExplainerBody}" />
+                        <WrapPanel Margin="{StaticResource Thickness.2}">
+                            <Button Content="{loc:T AudioGuard_TurnOnName}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TurnOnAudioGuardCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_TurnOnName}" />
+                            <Button Content="{loc:T AudioGuard_CancelName}" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding CancelAudioGuardCommand}" Margin="{StaticResource Thickness.2}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_CancelName}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding AudioGuardFeatureStatusText}" Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="{StaticResource Thickness.2}" />
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>

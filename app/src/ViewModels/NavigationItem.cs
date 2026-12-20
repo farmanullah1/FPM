@@ -30,6 +30,9 @@ public static class PageKeys
 
     /// <summary>FB-01: the bottom-rail feedback form.</summary>
     public const string Feedback = "feedback";
+
+    /// <summary>V9-12: the off-by-default Audio Guard page and its Pop-out window.</summary>
+    public const string AudioGuard = "audio-guard";
 }
 
 /// <summary>Cross-page navigation, implemented by the shell view model.</summary>

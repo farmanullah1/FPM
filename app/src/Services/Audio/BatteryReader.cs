@@ -31,7 +31,7 @@ public interface IEarphoneBatteryReader
 public sealed class BatteryReader : IEarphoneBatteryReader
 {
     public const string NoDeviceReason = "No Bluetooth earphone is connected.";
-    public const string NotReportedReason = "Windows does not report earphone battery for this headset.";
+    public const string NotReportedReason = "this headset does not report battery to Windows";
 
     private static readonly string[] LeftTokens = { "left", "(l)", "- l", "_l_" };
     private static readonly string[] RightTokens = { "right", "(r)", "- r", "_r_" };

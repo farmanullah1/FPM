@@ -148,6 +148,15 @@ public static class HelpCatalog
                     "Every change is planned and reviewed with its typed action and undo data.",
                     "Unsupported or protected items stay disabled with the reason shown.",
                 }),
+            ["audio-guard"] = new(
+                "Audio Guard",
+                "An off-by-default earphone guard with honest battery, rules, history and undo.",
+                new[]
+                {
+                    "Audio Guard is off and hidden until enabled in Settings → Features.",
+                    "The battery card shows measured parts or Unavailable with the reason.",
+                    "Only rules you enable can mute or cap; Undo restores what FPM muted.",
+                }),
             ["feedback"] = new(
                 "Feedback",
                 "A local form, a redacted diagnostic preview and a pre-filled GitHub issue you submit yourself.",

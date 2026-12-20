@@ -36,6 +36,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly DebloatViewModel _debloat;
     private readonly DownloadsViewModel _downloads;
     private readonly NavigationItem _debloatNav;
+    private readonly NavigationItem _audioGuardNav;
     private readonly SettingsViewModel _settingsPage;
     private readonly ISettingsService _settings;
 
@@ -56,6 +57,7 @@ public sealed partial class MainViewModel : ObservableObject
         RestoreViewModel restore,
         AgentsViewModel agents,
         DebloatViewModel debloat,
+        AudioGuardViewModel audioGuard,
         FeedbackViewModel feedback,
         SettingsViewModel settingsPage,
         NavigationService navigation,
@@ -89,6 +91,16 @@ public sealed partial class MainViewModel : ObservableObject
         _debloatNav = debloatItem;
         _debloatNav.IsVisible = DebloatFeatureGate.IsAnyEnabled(settings.Current);
 
+        // V9-12: Audio Guard is off and hidden until enabled in Settings → Features (L13).
+        var audioGuardItem = new NavigationItem(
+            PageKeys.AudioGuard,
+            "Audio Guard",
+            "Earphone guard, battery and rules",
+            "Protection",
+            audioGuard);
+        _audioGuardNav = audioGuardItem;
+        _audioGuardNav.IsVisible = settings.Current.AudioGuardEnabled;
+
         Pages = new ObservableCollection<NavigationItem>
         {
             new(PageKeys.Home, "Home", "Boost and health", "Home", home),
@@ -108,7 +120,8 @@ public sealed partial class MainViewModel : ObservableObject
             new(PageKeys.AppUpdates, "App updates", "winget upgrade check", "WindowsUpdate", appUpdates),
             new(PageKeys.Restore, "Restore", "Defaults, undo and recovery", "Restore", restore),
             new(PageKeys.Agents, "Agents", "Sandbox, agents and footprint", "Agents", agents),
-            new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox)
+            new(PageKeys.Toolbox, "Toolbox", "Everyday utilities", "Toolbar", toolbox),
+            audioGuardItem
         };
 
         // Settings and Feedback are pinned under the rail separator (v8.2 §4/O1).
@@ -166,6 +179,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         BuildCommandPalette();
         _settingsPage.DebloatFeaturesChanged += (_, _) => ApplyDebloatFeatureVisibility();
+        _settingsPage.AudioGuardFeatureChanged += (_, _) => ApplyAudioGuardFeatureVisibility();
     }
 
     public ObservableCollection<NavigationItem> Pages { get; }
@@ -310,6 +324,11 @@ public sealed partial class MainViewModel : ObservableObject
         {
             _allCommands.Add(new CommandPaletteEntry("Navigate to Debloat", "Navigation", "Ctrl+7", () => SelectPage(PageKeys.Debloat)));
         }
+        if (_settings.Current.AudioGuardEnabled)
+        {
+            _allCommands.Add(new CommandPaletteEntry("Navigate to Audio Guard", "Navigation", string.Empty, () => SelectPage(PageKeys.AudioGuard)));
+            _allCommands.Add(new CommandPaletteEntry("Open Audio Guard window", "Window", string.Empty, () => FeatureWindows.Show(FeatureSurfaces.AudioGuard)));
+        }
         _allCommands.Add(new CommandPaletteEntry("Navigate to Settings", "Navigation", "Ctrl+,", () => SelectPage(PageKeys.Settings)));
         _allCommands.Add(new CommandPaletteEntry("Navigate to Feedback", "Navigation", string.Empty, () => SelectPage(PageKeys.Feedback)));
 
@@ -386,6 +405,20 @@ public sealed partial class MainViewModel : ObservableObject
         _debloatNav.IsVisible = enabled;
 
         if (!enabled && SelectedPage?.Key == PageKeys.Debloat)
+        {
+            SelectPage(PageKeys.Home);
+        }
+
+        BuildCommandPalette();
+    }
+
+    /// <summary>V9-12: the Settings → Features toggle updates the rail and palette without a restart.</summary>
+    private void ApplyAudioGuardFeatureVisibility()
+    {
+        bool enabled = _settings.Current.AudioGuardEnabled;
+        _audioGuardNav.IsVisible = enabled;
+
+        if (!enabled && SelectedPage?.Key == PageKeys.AudioGuard)
         {
             SelectPage(PageKeys.Home);
         }

@@ -360,6 +360,7 @@ public partial class MainWindow : FpmWindow
             ToolboxViewModel => new ToolboxView(),
             DebloatViewModel => new DebloatView(),
             TroubleshootViewModel => new TroubleshootView(),
+            AudioGuardViewModel => new AudioGuardView(),
             RestoreViewModel => new RestoreView(),
             AgentsViewModel => new AgentsView(),
             FeedbackViewModel => new FeedbackView(),

@@ -200,8 +200,17 @@ public sealed class AudioGuardRuntime : IAudioGuardRuntime
 
     public void ApplySettings()
     {
-        _coordinator.Options = AudioGuardSettingsMapper.ToRuleOptions(_settings.Current);
-        _facts.QuietHours = AudioGuardSettingsMapper.ToQuietHours(_settings.Current);
+        if (_disposed)
+        {
+            return;
+        }
+
+        AppSettings current = _settings.Current;
+        _coordinator.Options = AudioGuardSettingsMapper.ToRuleOptions(current);
+        _facts.QuietHours = AudioGuardSettingsMapper.ToQuietHours(current);
+        _controller.RestoreOnReconnect = current.AudioGuardRestoreOnReconnect;
+        _controller.RestoreDelaySeconds = Math.Clamp(current.AudioGuardRestoreDelaySeconds, 0, 60);
+        SyncAutoStart(current.AudioGuardEnabled);
     }
 
     public void PauseFor(TimeSpan duration)

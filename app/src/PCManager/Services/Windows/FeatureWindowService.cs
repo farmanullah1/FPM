@@ -32,6 +32,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
     private readonly Func<AppUpdatesViewModel> _appUpdates;
     private readonly Func<TroubleshootViewModel> _troubleshoot;
     private readonly Func<DownloadsViewModel> _downloads;
+    private readonly Func<AudioGuardViewModel> _audioGuard;
 
     public FeatureWindowService(
         ISettingsService settings,
@@ -47,7 +48,8 @@ public sealed class FeatureWindowService : IFeatureWindowService
         Func<DeepUninstallViewModel> deepUninstall,
         Func<AppUpdatesViewModel> appUpdates,
         Func<TroubleshootViewModel> troubleshoot,
-        Func<DownloadsViewModel> downloads)
+        Func<DownloadsViewModel> downloads,
+        Func<AudioGuardViewModel> audioGuard)
     {
         _settings = settings;
         _logger = logger;
@@ -63,6 +65,7 @@ public sealed class FeatureWindowService : IFeatureWindowService
         _appUpdates = appUpdates;
         _troubleshoot = troubleshoot;
         _downloads = downloads;
+        _audioGuard = audioGuard;
 
         // V9-82: its own view model instance would start a second session; the page's is used.
     }
@@ -224,6 +227,14 @@ public sealed class FeatureWindowService : IFeatureWindowService
             var downloads = new DownloadsView { DataContext = _downloads() };
             downloads.HidePopOut();
             return downloads;
+        }
+
+        // V9-12: the Audio Guard page's Pop-out shares the page's view model.
+        if (string.Equals(key, FeatureSurfaces.AudioGuard, StringComparison.Ordinal))
+        {
+            var audioGuard = new AudioGuardView { DataContext = _audioGuard() };
+            audioGuard.HidePopOut();
+            return audioGuard;
         }
 
         if (string.Equals(key, FeatureSurfaces.Troubleshoot, StringComparison.Ordinal))

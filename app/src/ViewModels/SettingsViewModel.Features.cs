@@ -11,6 +11,7 @@ public sealed partial class SettingsViewModel
 {
     private bool _isWindowsDebloatExplainerOpen;
     private bool _isAndroidDebloatExplainerOpen;
+    private bool _isAudioGuardExplainerOpen;
 
     public bool IsWindowsDebloatExplainerOpen
     {
@@ -43,6 +44,51 @@ public sealed partial class SettingsViewModel
     }
 
     public event EventHandler? DebloatFeaturesChanged;
+
+    /// <summary>V9-12: raised when Audio Guard is turned on or off in Settings → Features.</summary>
+    public event EventHandler? AudioGuardFeatureChanged;
+
+    public bool IsAudioGuardExplainerOpen
+    {
+        get => _isAudioGuardExplainerOpen;
+        set
+        {
+            if (_isAudioGuardExplainerOpen == value)
+            {
+                return;
+            }
+
+            _isAudioGuardExplainerOpen = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool IsAudioGuardEnabled
+    {
+        get => _settings.Current.AudioGuardEnabled;
+        set
+        {
+            if (_settings.Current.AudioGuardEnabled == value)
+            {
+                return;
+            }
+
+            if (value && !_settings.Current.AudioGuardExplainerSeen)
+            {
+                IsAudioGuardExplainerOpen = true;
+                OnPropertyChanged();
+                StatusMessage = "Review the Audio Guard explainer, then choose Turn on.";
+                return;
+            }
+
+            SetAudioGuard(value);
+        }
+    }
+
+    public string AudioGuardFeatureStatusText =>
+        $"Audio Guard: {(_settings.Current.AudioGuardEnabled ? "On" : "Off")}. " +
+        "Off keeps its page hidden and starts nothing. Turning it on only reveals the page: " +
+        "no rule runs until you choose one there.";
 
     public bool IsWindowsDebloatEnabled
     {
@@ -95,6 +141,8 @@ public sealed partial class SettingsViewModel
 
     public RelayCommand TurnOnWindowsDebloatCommand { get; private set; } = null!;
     public RelayCommand CancelWindowsDebloatCommand { get; private set; } = null!;
+    public RelayCommand TurnOnAudioGuardCommand { get; private set; } = null!;
+    public RelayCommand CancelAudioGuardCommand { get; private set; } = null!;
     public RelayCommand TurnOnAndroidDebloatCommand { get; private set; } = null!;
     public RelayCommand CancelAndroidDebloatCommand { get; private set; } = null!;
 
@@ -125,7 +173,40 @@ public sealed partial class SettingsViewModel
             StatusMessage = "Android debloat stays off; nothing was changed.";
         });
 
+        TurnOnAudioGuardCommand = new RelayCommand(() =>
+        {
+            _settings.Current.AudioGuardExplainerSeen = true;
+            SetAudioGuard(true);
+            IsAudioGuardExplainerOpen = false;
+        });
+        CancelAudioGuardCommand = new RelayCommand(() =>
+        {
+            IsAudioGuardExplainerOpen = false;
+            OnPropertyChanged(nameof(IsAudioGuardEnabled));
+            StatusMessage = "Audio Guard stays off; nothing was changed.";
+        });
+
         InitializeDownloadsFeatures();
+    }
+
+    private void SetAudioGuard(bool value)
+    {
+        if (_audioGuardRuntime is not null)
+        {
+            _audioGuardRuntime.SetEnabled(value);
+        }
+        else
+        {
+            _settings.Current.AudioGuardEnabled = value;
+            _settings.Save();
+        }
+
+        OnPropertyChanged(nameof(IsAudioGuardEnabled));
+        OnPropertyChanged(nameof(AudioGuardFeatureStatusText));
+        StatusMessage = value
+            ? "Audio Guard is on. Its nav item and page are now visible."
+            : "Audio Guard is off and hidden. Sound settings are left as they are.";
+        AudioGuardFeatureChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void SetWindowsDebloat(bool value)
@@ -134,6 +215,7 @@ public sealed partial class SettingsViewModel
         _settings.Save();
         OnPropertyChanged(nameof(IsWindowsDebloatEnabled));
         OnPropertyChanged(nameof(DebloatFeatureStatusText));
+        OnPropertyChanged(nameof(AudioGuardFeatureStatusText));
         StatusMessage = value
             ? "Windows debloat is on. Its nav item and Apps row are now visible."
             : "Windows debloat is off and hidden. Existing history stays readable in Restore.";

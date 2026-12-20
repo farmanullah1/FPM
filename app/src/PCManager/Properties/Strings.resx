@@ -1219,4 +1219,59 @@
   <data name="Downloads_McpExplainerBody" xml:space="preserve"><value>When available, the MCP server offers only an allow-list of safe tools: list, add, pause and resume. Each change asks for confirmation in FPM, it never runs files or deletes anything, and every call is logged in the Activity timeline. This build does not include the MCP server yet: Turn on only saves the preference.</value></data>
   <data name="Downloads_McpTurnOnName" xml:space="preserve"><value>Turn on MCP server</value></data>
   <data name="Downloads_McpCancelName" xml:space="preserve"><value>Not now, keep MCP server off</value></data>
+  <data name="AudioGuard_FeatureTitle" xml:space="preserve"><value>Audio Guard</value></data>
+  <data name="AudioGuard_FeatureDesc" xml:space="preserve"><value>Watches your audio devices and runs the audio rules you choose. Off by default and hidden until you turn it on here.</value></data>
+  <data name="AudioGuard_ExplainerTitle" xml:space="preserve"><value>Before you turn on Audio Guard</value></data>
+  <data name="AudioGuard_ExplainerBody" xml:space="preserve"><value>When on, FPM watches your audio devices and runs only the audio rules you enable. It never changes sound unless a rule acts, keeps a journal of every mute so it can restore it, and stops when you pause it. It does not touch Microsoft PC Manager or Audio Guardian. Nothing starts at sign-in unless you tick that option on the Audio Guard page.</value></data>
+  <data name="AudioGuard_TurnOnName" xml:space="preserve"><value>Turn on Audio Guard</value></data>
+  <data name="AudioGuard_CancelName" xml:space="preserve"><value>Not now, keep Audio Guard off</value></data>
+  <data name="AudioGuard_PageName" xml:space="preserve"><value>Audio Guard</value></data>
+  <data name="AudioGuard_Title" xml:space="preserve"><value>Audio Guard</value></data>
+  <data name="AudioGuard_Subtitle" xml:space="preserve"><value>Earphone guard, battery and rules</value></data>
+  <data name="AudioGuard_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="AudioGuard_RefreshName" xml:space="preserve"><value>Refresh Audio Guard readings</value></data>
+  <data name="AudioGuard_StateLabel" xml:space="preserve"><value>State</value></data>
+  <data name="AudioGuard_DeviceLabel" xml:space="preserve"><value>Default playback device</value></data>
+  <data name="AudioGuard_ConnectionLabel" xml:space="preserve"><value>Connection</value></data>
+  <data name="AudioGuard_LastEventLabel" xml:space="preserve"><value>Last event</value></data>
+  <data name="AudioGuard_BatteryTitle" xml:space="preserve"><value>Earphone battery</value></data>
+  <data name="AudioGuard_RulesTitle" xml:space="preserve"><value>Audio rules</value></data>
+  <data name="AudioGuard_RulesDesc" xml:space="preserve"><value>Only the rules you enable can act. Test now evaluates a rule and changes nothing.</value></data>
+  <data name="AudioGuard_RulesEmpty" xml:space="preserve"><value>No audio rules were found in the catalog.</value></data>
+  <data name="AudioGuard_TestNow" xml:space="preserve"><value>Test now</value></data>
+  <data name="AudioGuard_TestNowName" xml:space="preserve"><value>Test this audio rule now</value></data>
+  <data name="AudioGuard_ModeTitle" xml:space="preserve"><value>Mode</value></data>
+  <data name="AudioGuard_WholeSystem" xml:space="preserve"><value>Whole system</value></data>
+  <data name="AudioGuard_PerApp" xml:space="preserve"><value>Per app</value></data>
+  <data name="AudioGuard_PerAppDesc" xml:space="preserve"><value>In per-app mode only the ticked apps are muted by rules. Live audio apps appear here and are remembered by process name.</value></data>
+  <data name="AudioGuard_NoApps" xml:space="preserve"><value>No audio apps are playing and none are remembered yet.</value></data>
+  <data name="AudioGuard_RestoreTitle" xml:space="preserve"><value>Restore options</value></data>
+  <data name="AudioGuard_RestoreOnReconnect" xml:space="preserve"><value>Restore sound when earphones reconnect</value></data>
+  <data name="AudioGuard_RestoreDelayLabel" xml:space="preserve"><value>Restore after</value></data>
+  <data name="AudioGuard_Seconds" xml:space="preserve"><value>s</value></data>
+  <data name="AudioGuard_PauseTitle" xml:space="preserve"><value>Pause and quick actions</value></data>
+  <data name="AudioGuard_PauseHint" xml:space="preserve"><value>Pause stops rules from acting. Sound that FPM muted stays muted until you resume or undo.</value></data>
+  <data name="AudioGuard_Pause15" xml:space="preserve"><value>Pause 15 min</value></data>
+  <data name="AudioGuard_Pause60" xml:space="preserve"><value>Pause 1 h</value></data>
+  <data name="AudioGuard_PauseRestart" xml:space="preserve"><value>Pause until restart</value></data>
+  <data name="AudioGuard_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="AudioGuard_MuteNow" xml:space="preserve"><value>Mute now</value></data>
+  <data name="AudioGuard_UnmuteNow" xml:space="preserve"><value>Unmute now</value></data>
+  <data name="AudioGuard_HistoryTitle" xml:space="preserve"><value>History (this session)</value></data>
+  <data name="AudioGuard_HistoryFilterName" xml:space="preserve"><value>Filter history</value></data>
+  <data name="AudioGuard_UndoLast" xml:space="preserve"><value>Undo last action</value></data>
+  <data name="AudioGuard_HistoryEmpty" xml:space="preserve"><value>No events yet this session.</value></data>
+  <data name="AudioGuard_SettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="AudioGuard_AutoStart" xml:space="preserve"><value>Start Audio Guard at sign-in</value></data>
+  <data name="AudioGuard_Notifications" xml:space="preserve"><value>Show Audio Guard notifications</value></data>
+  <data name="AudioGuard_NotificationsNote" xml:space="preserve"><value>Uses FPM tray notifications with no sound. Repeated events are rate-limited.</value></data>
+  <data name="AudioGuard_RememberVolume" xml:space="preserve"><value>Remember volume for each device</value></data>
+  <data name="AudioGuard_PauseMedia" xml:space="preserve"><value>Pause media when earphones disconnect</value></data>
+  <data name="AudioGuard_QuietHours" xml:space="preserve"><value>Use quiet hours for audio rules</value></data>
+  <data name="AudioGuard_Hotkey" xml:space="preserve"><value>Toggle mute hotkey</value></data>
+  <data name="AudioGuard_HotkeyHelp" xml:space="preserve"><value>Use Ctrl, Alt, Shift or Win plus a letter or number. Ctrl+Alt+Shift+H is reserved for Health check.</value></data>
+  <data name="AudioGuard_HotkeyApply" xml:space="preserve"><value>Save hotkey</value></data>
+  <data name="AudioGuard_HotkeyName" xml:space="preserve"><value>Audio Guard hotkey</value></data>
+  <data name="AudioGuard_CapLabel" xml:space="preserve"><value>Safe volume cap</value></data>
+  <data name="AudioGuard_Percent" xml:space="preserve"><value>%</value></data>
 </root>

@@ -25,7 +25,7 @@ public interface IMediaKeySender
 /// </summary>
 public sealed class AudioRuleCoordinator : IDisposable
 {
-    private readonly RuleEngine _engine;
+    private RuleEngine _engine;
     private readonly AudioGuardController _controller;
     private readonly IPowerWatcher _power;
     private readonly IDeviceWatcher _devices;
@@ -64,6 +64,12 @@ public sealed class AudioRuleCoordinator : IDisposable
 
     /// <summary>Live options; the runtime updates this when the page saves a change.</summary>
     public AudioRuleOptions Options { get; set; }
+
+    /// <summary>V9-12: applies saved rule toggles without recreating the coordinator.</summary>
+    public void ReloadRules(IEnumerable<Rule> rules)
+    {
+        _engine = new RuleEngine(rules ?? throw new ArgumentNullException(nameof(rules)));
+    }
 
     public IReadOnlyDictionary<string, float> VolumeMemory => _volumeMemory;
 

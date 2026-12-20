@@ -59,6 +59,7 @@ public sealed partial class AudioGuardController
 
     private void OnEarphonesReconnected(string reason)
     {
+        int delaySeconds;
         var effects = new Effects();
         lock (_gate)
         {
@@ -67,15 +68,74 @@ public sealed partial class AudioGuardController
                 return;
             }
 
-            RecoverJournalLocked(entry => true, effects);
-
-            if (_state == AudioGuardState.MutedByFpm && _activeEntries.Count == 0)
+            if (!_restoreOnReconnect)
             {
-                _state = AudioGuardState.Watching;
-                effects.States.Add(_state);
+                effects.Events.Add($"Earphones reconnected: {reason} (automatic restore is off)");
+                delaySeconds = -1;
+            }
+            else
+            {
+                delaySeconds = _restoreDelaySeconds;
             }
 
-            effects.Events.Add($"Earphones reconnected: {reason}");
+            if (delaySeconds < 0)
+            {
+                // Automatic restore is off: log only and flush outside the lock.
+            }
+            else if (delaySeconds <= 0)
+            {
+                RestoreAfterReconnectLocked(reason, effects);
+            }
+
+            if (delaySeconds <= 0)
+            {
+                RestoreAfterReconnectLocked(reason, effects);
+            }
+        }
+
+        if (delaySeconds > 0)
+        {
+            _ = RestoreAfterReconnectAsync(reason, delaySeconds);
+            return;
+        }
+
+        effects.Flush(this);
+    }
+
+    private void RestoreAfterReconnectLocked(string reason, Effects effects)
+    {
+        RecoverJournalLocked(entry => true, effects);
+
+        if (_state == AudioGuardState.MutedByFpm && _activeEntries.Count == 0)
+        {
+            _state = AudioGuardState.Watching;
+            effects.States.Add(_state);
+        }
+
+        effects.Events.Add($"Earphones reconnected: {reason}");
+    }
+
+    private async Task RestoreAfterReconnectAsync(string reason, int delaySeconds)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(delaySeconds)).ConfigureAwait(false);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+
+        var effects = new Effects();
+        lock (_gate)
+        {
+            if (_disposed || !_restoreOnReconnect ||
+                _state is not (AudioGuardState.Watching or AudioGuardState.MutedByFpm))
+            {
+                return;
+            }
+
+            RestoreAfterReconnectLocked(reason, effects);
         }
 
         effects.Flush(this);

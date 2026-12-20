@@ -37,6 +37,7 @@ public static class TrayRoutes
         new TrayRoute("Agents", "agents", TrayRouteKind.Page, "Agents"),
         new TrayRoute("AI Tools", "toolbox", TrayRouteKind.Page, "Toolbar"),
         new TrayRoute("Debloat", "debloat", TrayRouteKind.Page, "Debloat"),
+        new TrayRoute("Audio Guard", "audio-guard", TrayRouteKind.Page, "Protection"),
         new TrayRoute("Settings", "settings", TrayRouteKind.Page, "Settings"),
         new TrayRoute("Feedback", "feedback", TrayRouteKind.Page, "Feedback"),
     };

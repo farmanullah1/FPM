@@ -251,39 +251,34 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(sp =>
         {
             var current = sp.GetRequiredService<ISettingsService>().Current;
-            var controller = sp.GetRequiredService<PCManager.Services.Audio.AudioGuardController>();
-            var power = sp.GetRequiredService<PCManager.Services.Audio.IPowerWatcher>();
             var devices = sp.GetRequiredService<PCManager.Services.Audio.IDeviceWatcher>();
-            var endpoints = sp.GetRequiredService<PCManager.Services.Audio.IEndpointController>();
             var sessions = sp.GetRequiredService<PCManager.Services.Audio.ISessionController>();
             var battery = sp.GetRequiredService<PCManager.Services.Audio.IEarphoneBatteryReader>();
-            var quiet = new PCManager.Core.Audio.AudioQuietHours(
-                current.AudioGuardQuietHoursEnabled,
-                TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(Math.Clamp(current.AudioGuardQuietStartMinutes, 0, 1439))),
-                TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(Math.Clamp(current.AudioGuardQuietEndMinutes, 0, 1439))),
-                current.AudioGuardQuietDays
-                    .Where(day => day is >= 0 and <= 6)
-                    .Select(day => (DayOfWeek)day)
-                    .ToHashSet());
-            var facts = new PCManager.Services.Audio.AudioGuardFactSource(devices, sessions, battery, power, quiet);
-            var options = new PCManager.Services.Audio.AudioRuleOptions(
-                current.AudioGuardMode,
-                current.AudioGuardSafeVolumeCapPercent,
-                current.AudioGuardPauseMediaOnDisconnect,
-                current.AudioGuardRememberVolumePerDevice,
-                current.AudioGuardPerAppProcesses.ToHashSet(StringComparer.OrdinalIgnoreCase));
-            var catalog = sp.GetRequiredService<IRuleCatalogService>();
-            return new PCManager.Services.Audio.AudioRuleCoordinator(
-                new PCManager.Core.Rules.RuleEngine(catalog.Document.Rules),
-                controller,
-                power,
-                devices,
-                endpoints,
-                facts,
-                options,
-                sp.GetRequiredService<PCManager.Services.Audio.IMediaKeySender>(),
-                message => sp.GetRequiredService<IAppLogger>().Info($"Audio Guard: {message}"));
+            var power = sp.GetRequiredService<PCManager.Services.Audio.IPowerWatcher>();
+            var quiet = PCManager.Services.Audio.AudioGuardSettingsMapper.ToQuietHours(current);
+            return new PCManager.Services.Audio.AudioGuardFactSource(devices, sessions, battery, power, quiet);
         });
+        services.AddSingleton(sp => new PCManager.Core.Rules.RuleEngine(
+            sp.GetRequiredService<IRuleCatalogService>().Document.Rules));
+        services.AddSingleton(sp => new PCManager.Services.Audio.AudioRuleCoordinator(
+            sp.GetRequiredService<PCManager.Core.Rules.RuleEngine>(),
+            sp.GetRequiredService<PCManager.Services.Audio.AudioGuardController>(),
+            sp.GetRequiredService<PCManager.Services.Audio.IPowerWatcher>(),
+            sp.GetRequiredService<PCManager.Services.Audio.IDeviceWatcher>(),
+            sp.GetRequiredService<PCManager.Services.Audio.IEndpointController>(),
+            sp.GetRequiredService<PCManager.Services.Audio.AudioGuardFactSource>(),
+            PCManager.Services.Audio.AudioGuardSettingsMapper.ToRuleOptions(
+                sp.GetRequiredService<ISettingsService>().Current),
+            sp.GetRequiredService<PCManager.Services.Audio.IMediaKeySender>(),
+            message => sp.GetRequiredService<IAppLogger>().Info($"Audio Guard: {message}")));
+
+        // --- Audio Guard runtime, opt-in sign-in entry and hotkey (V9-12) ---
+        services.AddSingleton<PCManager.Services.Audio.IRunValueStore,
+            PCManager.Services.Audio.RegistryRunValueStore>();
+        services.AddSingleton<PCManager.Services.Audio.IAudioGuardAutoStart,
+            PCManager.Services.Audio.AudioGuardAutoStart>();
+        services.AddSingleton<PCManager.Services.Audio.IAudioGuardRuntime,
+            PCManager.Services.Audio.AudioGuardRuntime>();
 
         return services;
     }

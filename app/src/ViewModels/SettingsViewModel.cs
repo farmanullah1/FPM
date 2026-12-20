@@ -32,6 +32,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     private readonly IPortableModeService _portable;
     private readonly ITourLauncher? _tourLauncher;
     private readonly ILanguageSwitchService? _languageSwitch;
+    private readonly PCManager.Services.Audio.IAudioGuardRuntime? _audioGuardRuntime;
 
     public SettingsViewModel(
         IAppStartupService appStartup,
@@ -54,7 +55,8 @@ public sealed partial class SettingsViewModel : ViewModelBase
         ITourLauncher? tourLauncher = null,
         ILanguageSwitchService? languageSwitch = null,
         IGlobalHotkeyService? hotkeys = null,
-        RulesViewModel? rules = null)
+        RulesViewModel? rules = null,
+        PCManager.Services.Audio.IAudioGuardRuntime? audioGuardRuntime = null)
     {
         _appStartup = appStartup;
         _settings = settings;
@@ -75,6 +77,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         _hotkeys = hotkeys;
         _tourLauncher = tourLauncher;
         _languageSwitch = languageSwitch;
+        _audioGuardRuntime = audioGuardRuntime;
 
         OpenDataFolderCommand = new RelayCommand(() => OpenFolder(AppInfo.DataFolder));
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);

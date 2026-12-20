@@ -64,6 +64,9 @@ public static class FeatureSurfaces
     /// <summary>HM-01: every local tip in one window.</summary>
     public const string Tips = "tips";
 
+    /// <summary>V9-12: the Audio Guard page's Pop-out.</summary>
+    public const string AudioGuard = "audio-guard";
+
     public static IReadOnlyList<FeatureSurface> All { get; } = new[]
     {
         // §7.1: landscape, its own rail and header, so the shared feature header is not used.
@@ -157,6 +160,16 @@ public static class FeatureSurfaces
             "Downloads",
             "Queue, speed and finished files",
             "Storage",
+            FeaturePreset.Landscape,
+            OwnChrome: true,
+            MinWidth: 460,
+            MinHeight: 480),
+        // V9-12: the off-by-default Audio Guard page, its own header like Files and Downloads.
+        new FeatureSurface(
+            AudioGuard,
+            "Audio Guard",
+            "Earphone guard, battery and rules",
+            "Protection",
             FeaturePreset.Landscape,
             OwnChrome: true,
             MinWidth: 460,

@@ -67,10 +67,14 @@ Type: files; Name: "{app}\install-choices.applied"
 Type: dirifempty; Name: "{app}"
 
 [Run]
-Filename: "{app}\FPM.exe"; Description: "{cm:LaunchProgram,FPM}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+; V9-12: unchecked, so setup never starts FPM unless the user ticks the box in the last page.
+Filename: "{app}\FPM.exe"; Description: "{cm:LaunchProgram,FPM}"; Flags: nowait postinstall skipifsilent unchecked runasoriginaluser
 
 [UninstallRun]
 Filename: "{app}\FPM.exe"; Parameters: "--exit"; Flags: runhidden waituntilterminated; RunOnceId: "StopFPM"
+; V9-12: removes the opt-in Audio Guard sign-in value written by FPM itself (HKCU of the signed-in
+; user, so uninstall runs it as the original user and never touches Audio Guardian's entries).
+Filename: "{sys}\reg.exe"; Parameters: "delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v ""FPM-AudioGuard"" /f"; Flags: runhidden waituntilterminated runasoriginaluser; RunOnceId: "RemoveAudioGuardRun"
 
 [Code]
 var

@@ -23,6 +23,8 @@ public sealed partial class AudioGuardController : IDisposable
     private AudioGuardState _state = AudioGuardState.Off;
     private bool _coexistenceWarned;
     private bool _meetingGuardEnabled;
+    private bool _restoreOnReconnect = true;
+    private int _restoreDelaySeconds;
     private bool _subscribed;
     private bool _disposed;
 
@@ -89,6 +91,46 @@ public sealed partial class AudioGuardController : IDisposable
             lock (_gate)
             {
                 _meetingGuardEnabled = value;
+            }
+        }
+    }
+
+    /// <summary>V9-12: restore muted sound automatically when earphones reconnect (default on).</summary>
+    public bool RestoreOnReconnect
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _restoreOnReconnect;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _restoreOnReconnect = value;
+            }
+        }
+    }
+
+    /// <summary>V9-12: optional wait before the automatic reconnect restore; 0 restores at once.</summary>
+    public int RestoreDelaySeconds
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _restoreDelaySeconds;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _restoreDelaySeconds = Math.Clamp(value, 0, 60);
             }
         }
     }

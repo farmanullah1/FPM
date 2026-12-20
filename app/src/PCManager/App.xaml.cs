@@ -56,6 +56,7 @@ public partial class App : Application
     private bool _exitSmoke;
     private string _healthShotTheme = "light";
     private bool _toolbarOnly;
+    private bool _background;
     private bool _isExiting;
     private bool _isDevMode;
     private bool _showingCrashDialog;
@@ -296,10 +297,15 @@ public partial class App : Application
             () => sp.GetRequiredService<DeepUninstallViewModel>(),
             () => sp.GetRequiredService<AppUpdatesViewModel>(),
             () => sp.GetRequiredService<TroubleshootViewModel>(),
-            () => sp.GetRequiredService<DownloadsViewModel>()));
+            () => sp.GetRequiredService<DownloadsViewModel>(),
+            () => sp.GetRequiredService<AudioGuardViewModel>()));
 
         // V8-21c9: One system-wide shortcut (Ctrl+Alt+Shift+H) owned by the shell window.
         collection.AddSingleton<IGlobalHotkeyService>(sp => new GlobalHotkeyService(
+            sp.GetRequiredService<IAppLogger>()));
+
+        // V9-12: the rebindable Audio Guard mute chord (default Ctrl+Alt+M).
+        collection.AddSingleton(sp => new PCManager.Services.Windows.AudioGuardHotkeyService(
             sp.GetRequiredService<IAppLogger>()));
 
         // One Boost run shared by Home and the floating toolbar (U7/W5).
@@ -356,6 +362,7 @@ public partial class App : Application
         collection.AddSingleton<UndoCenterViewModel>();
         collection.AddSingleton<RulesViewModel>();
         collection.AddSingleton<SettingsViewModel>();
+        collection.AddSingleton<AudioGuardViewModel>();
 
         collection.AddSingleton<MainViewModel>();
         collection.AddSingleton<MainWindow>();
@@ -444,9 +451,16 @@ public partial class App : Application
             return;
         }
 
+        // V9-12: --background starts the shell hidden so Audio Guard and its tray icon run with
+        // no window on screen. It is the command the opt-in HKCU Run entry launches.
+        _background = _cliDownload is null
+            && e.Args.Any(argument =>
+                string.Equals(argument, "--background", StringComparison.OrdinalIgnoreCase));
+
         // W3: lightweight mode — toolbar + tray only, no main window, no splash. A command-line
         // download needs the page that shows it, so that one case gets the full shell (V9-83).
-        if (_cliDownload is null
+        if (!_background
+            && _cliDownload is null
             && e.Args.Any(argument =>
                 string.Equals(argument, "--toolbar-only", StringComparison.OrdinalIgnoreCase)))
         {
@@ -513,10 +527,18 @@ public partial class App : Application
         bool debloatEnabled = settings is not null &&
             DebloatFeatureGate.IsAnyEnabled(settings.Current);
 
+        bool audioGuardEnabled = settings is not null && settings.Current.AudioGuardEnabled;
+
         foreach (TrayRoute route in TrayRoutes.Pages)
         {
             if (string.Equals(route.Key, PageKeys.Debloat, StringComparison.Ordinal) &&
                 !debloatEnabled)
+            {
+                continue;
+            }
+
+            if (string.Equals(route.Key, PageKeys.AudioGuard, StringComparison.Ordinal) &&
+                !audioGuardEnabled)
             {
                 continue;
             }

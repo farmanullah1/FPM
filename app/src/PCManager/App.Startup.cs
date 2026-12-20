@@ -53,9 +53,12 @@ public partial class App
             // The splash must already use the user's palette.
             theme.Apply(settings.Current.Theme);
 
-            bool wantsSplash = settings.Current.ShowSplash
-                && !args.Any(argument =>
-                    string.Equals(argument, "--no-splash", StringComparison.OrdinalIgnoreCase));
+            if (TryExitBackgroundWithoutAudioGuard(logger))
+            {
+                return;
+            }
+
+            bool wantsSplash = WantsSplash(settings.Current, args);
 
             var clock = Stopwatch.StartNew();
 
@@ -93,6 +96,7 @@ public partial class App
 
             window.Closing += OnMainWindowClosing;
             window.Show();
+            HideMainWindowForBackground(window, logger);
             _shellShown = true;
             StartStabilityMonitoring();
 

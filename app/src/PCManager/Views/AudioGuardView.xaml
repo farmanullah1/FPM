@@ -1,0 +1,320 @@
+<UserControl xmlns:loc="clr-namespace:PCManager.Localization" x:Class="PCManager.Views.AudioGuardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCManager.Controls"
+             AutomationProperties.Name="{loc:Name AudioGuard_PageName}">
+
+    <!-- V9-12: Audio Guard page. Off by default and hidden until enabled in Settings -> Features.
+         Every reading is either measured or says "Unavailable" with its reason. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="{StaticResource Thickness.3}">
+            <controls:SubPageHeader x:Name="PageHeader"
+                                    Breadcrumb="Toolbox › Audio Guard"
+                                    IconKey="Protection"
+                                    Title="{loc:T AudioGuard_Title}"
+                                    Subtitle="{loc:T AudioGuard_Subtitle}"
+                                    PrimaryText="{loc:T AudioGuard_Refresh}"
+                                    PrimaryCommand="{Binding RefreshCommand}"
+                                    PrimaryAutomationName="{loc:Name AudioGuard_RefreshName}"
+                                    PopOutKey="audio-guard" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="{StaticResource Thickness.3}">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <WrapPanel>
+                            <Border Style="{StaticResource Chip}" Margin="{StaticResource Thickness.1}">
+                                <TextBlock Text="{Binding StateText}" FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock Text="{Binding StateDetail}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" VerticalAlignment="Center"
+                                       Margin="{StaticResource Thickness.1}" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding CoexistenceWarningText}" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}"
+                                   Visibility="{Binding HasCoexistenceWarning, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Text="{Binding PauseStatusText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}" />
+
+                        <TextBlock Text="{loc:T AudioGuard_DeviceLabel}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.Top.2}" />
+                        <TextBlock Text="{Binding DefaultDeviceText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{loc:T AudioGuard_ConnectionLabel}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.Top.1}" />
+                        <TextBlock Text="{Binding ConnectionText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{loc:T AudioGuard_LastEventLabel}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.Top.1}" />
+                        <TextBlock Text="{Binding LastEventText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_BatteryTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <StackPanel Visibility="{Binding HasBattery, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding BatterySummary}" TextWrapping="Wrap"
+                                       Margin="{StaticResource Thickness.Top.1}" />
+                            <TextBlock Text="{Binding BatteryPartsText}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding BatteryUnavailableText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}"
+                                   Visibility="{Binding HasBattery, Converter={StaticResource InverseBoolToVisibility}}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_RulesTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{loc:T AudioGuard_RulesDesc}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding Rules}" Style="{StaticResource CardList}"
+                                      AutomationProperties.Name="{loc:Name AudioGuard_RulesTitle}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowCard}">
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Id}" Style="{StaticResource CaptionText}" />
+                                                    <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Margin="{StaticResource Thickness.Start.2}">
+                                                    <CheckBox Style="{StaticResource ToggleSwitch}"
+                                                              IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                              AutomationProperties.Name="{Binding Title}" />
+                                                    <Button Content="{loc:T AudioGuard_TestNow}" Style="{StaticResource PillButton}"
+                                                            Margin="{StaticResource Thickness.Top.1}"
+                                                            Command="{Binding DataContext.TestNowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                            CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="{loc:Name AudioGuard_TestNowName}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Text="{Binding ResultText}" Style="{StaticResource CaptionText}"
+                                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_ModeTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <WrapPanel Margin="{StaticResource Thickness.1}">
+                            <Button Content="{loc:T AudioGuard_WholeSystem}" Style="{StaticResource PillButton}"
+                                    Command="{Binding SetWholeSystemCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_WholeSystem}" />
+                            <Button Content="{loc:T AudioGuard_PerApp}" Style="{StaticResource PillButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding SetPerAppCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_PerApp}" />
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap"
+                                   Text="{Binding ModeText}" />
+                        <StackPanel Visibility="{Binding IsPerAppMode, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{loc:T AudioGuard_PerAppDesc}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                            <ItemsControl ItemsSource="{Binding Sessions}"
+                                          AutomationProperties.Name="{loc:Name AudioGuard_PerApp}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Style="{StaticResource ToggleSwitch}"
+                                                  Content="{Binding Label}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                  AutomationProperties.Name="{Binding ProcessName}"
+                                                  Margin="{StaticResource Thickness.Top.1}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{loc:T AudioGuard_NoApps}" Style="{StaticResource CaptionText}"
+                                       TextWrapping="Wrap" Margin="{StaticResource Thickness.Top.1}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_RestoreTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_RestoreOnReconnect}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_RestoreOnReconnect}"
+                                  IsChecked="{Binding RestoreOnReconnect, Mode=TwoWay}" />
+                        <TextBlock Text="{loc:T AudioGuard_RestoreDelayLabel}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.Top.1}" />
+                        <ItemsControl ItemsSource="{Binding RestoreDelayOptions}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding}" Style="{StaticResource PillButton}"
+                                            Margin="{StaticResource Thickness.Start.2}"
+                                            Command="{Binding DataContext.SetRestoreDelayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding RestoreDelayText}" Style="{StaticResource CaptionText}" />
+
+                        <TextBlock Text="{loc:T AudioGuard_PauseTitle}" FontSize="17" FontWeight="SemiBold"
+                                   Margin="{StaticResource Thickness.Top.2}" />
+                        <TextBlock Text="{loc:T AudioGuard_PauseHint}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <WrapPanel Margin="{StaticResource Thickness.Top.1}">
+                            <Button Content="{loc:T AudioGuard_Pause15}" Style="{StaticResource PillButton}"
+                                    Command="{Binding Pause15Command}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_Pause15}" />
+                            <Button Content="{loc:T AudioGuard_Pause60}" Style="{StaticResource PillButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding Pause60Command}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_Pause60}" />
+                            <Button Content="{loc:T AudioGuard_PauseRestart}" Style="{StaticResource PillButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding PauseUntilRestartCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_PauseRestart}" />
+                            <Button Content="{loc:T AudioGuard_Resume}" Style="{StaticResource SecondaryButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding ResumeCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_Resume}" />
+                        </WrapPanel>
+                        <WrapPanel Margin="{StaticResource Thickness.Top.1}">
+                            <Button Content="{loc:T AudioGuard_MuteNow}" Style="{StaticResource SecondaryButton}"
+                                    IsEnabled="{Binding CanAct}"
+                                    Command="{Binding MuteNowCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_MuteNow}" />
+                            <Button Content="{loc:T AudioGuard_UnmuteNow}" Style="{StaticResource SecondaryButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding UnmuteNowCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_UnmuteNow}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_HistoryTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{Binding HistoryFilters}"
+                                  SelectedItem="{Binding SelectedHistoryFilter, Mode=TwoWay}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_HistoryFilterName}" />
+                        <ItemsControl ItemsSource="{Binding VisibleHistory}" Margin="{StaticResource Thickness.Top.1}"
+                                      AutomationProperties.Name="{loc:Name AudioGuard_HistoryTitle}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="{StaticResource Thickness.Top.1}">
+                                        <TextBlock Text="{Binding TimeText}" Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="{Binding Kind}" Style="{StaticResource CaptionText}"
+                                                   Margin="{StaticResource Thickness.Start.2}" />
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"
+                                                   Margin="{StaticResource Thickness.Start.2}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{loc:T AudioGuard_HistoryEmpty}" Style="{StaticResource CaptionText}"
+                                   Visibility="{Binding HasHistory, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <Button Content="{loc:T AudioGuard_UndoLast}" Style="{StaticResource SecondaryButton}"
+                                HorizontalAlignment="Left" Margin="{StaticResource Thickness.Top.1}"
+                                IsEnabled="{Binding CanUndo}"
+                                Command="{Binding UndoLastCommand}"
+                                AutomationProperties.Name="{loc:Name AudioGuard_UndoLast}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="{StaticResource Card.PaddingExpanded}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:T AudioGuard_SettingsTitle}" FontSize="17" FontWeight="SemiBold" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_AutoStart}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_AutoStart}"
+                                  IsChecked="{Binding AutoStart, Mode=TwoWay}" />
+                        <TextBlock Text="{Binding AutoStartStatusText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_Notifications}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_Notifications}"
+                                  IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+                        <TextBlock Text="{loc:T AudioGuard_NotificationsNote}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_RememberVolume}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_RememberVolume}"
+                                  IsChecked="{Binding RememberVolumePerDevice, Mode=TwoWay}" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_PauseMedia}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_PauseMedia}"
+                                  IsChecked="{Binding PauseMediaOnDisconnect, Mode=TwoWay}" />
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_QuietHours}"
+                                  Margin="{StaticResource Thickness.Top.1}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_QuietHours}"
+                                  IsChecked="{Binding QuietHoursEnabled, Mode=TwoWay}" />
+
+                        <TextBlock Text="{loc:T AudioGuard_CapLabel}" Style="{StaticResource CaptionText}"
+                                   Margin="{StaticResource Thickness.Top.2}" />
+                        <ItemsControl ItemsSource="{Binding SafeVolumeCapOptions}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding}" Style="{StaticResource PillButton}"
+                                            Margin="{StaticResource Thickness.Start.2}"
+                                            Command="{Binding DataContext.SetSafeVolumeCapCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding SafeVolumeCapText}" Style="{StaticResource CaptionText}" />
+
+                        <CheckBox Style="{StaticResource ToggleSwitch}" Content="{loc:T AudioGuard_Hotkey}"
+                                  Margin="{StaticResource Thickness.Top.2}"
+                                  AutomationProperties.Name="{loc:Name AudioGuard_Hotkey}"
+                                  IsChecked="{Binding HotkeyEnabled, Mode=TwoWay}" />
+                        <TextBlock Text="{loc:T AudioGuard_HotkeyHelp}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                        <Grid Margin="{StaticResource Thickness.Top.1}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding HotkeyText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:Name AudioGuard_HotkeyName}" />
+                            <Button Grid.Column="1" Content="{loc:T AudioGuard_HotkeyApply}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="{StaticResource Thickness.Start.2}"
+                                    Command="{Binding ApplyHotkeyCommand}"
+                                    AutomationProperties.Name="{loc:Name AudioGuard_HotkeyApply}" />
+                        </Grid>
+                        <TextBlock Text="{Binding HotkeyErrorText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding HasHotkeyError, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBlock Text="{Binding HotkeyStatusText}" Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Style="{StaticResource CaptionText}"
+                   TextWrapping="Wrap" Margin="{StaticResource Thickness.3}" />
+    </Grid>
+</UserControl>
