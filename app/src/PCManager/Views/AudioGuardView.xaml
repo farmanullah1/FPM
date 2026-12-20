@@ -97,7 +97,7 @@
                                                     <CheckBox Style="{StaticResource ToggleSwitch}"
                                                               IsChecked="{Binding IsEnabled, Mode=TwoWay}"
                                                               AutomationProperties.Name="{Binding Title}" />
-                                                    <Button Content="{loc:T AudioGuard_TestNow}" Style="{StaticResource PillButton}"
+                                                    <Button Content="{Binding Path=[AudioGuard_TestNow], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
                                                             Margin="{StaticResource Thickness.Top.1}"
                                                             Command="{Binding DataContext.TestNowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                             CommandParameter="{Binding}"
@@ -158,7 +158,7 @@
                                   IsChecked="{Binding RestoreOnReconnect, Mode=TwoWay}" />
                         <TextBlock Text="{loc:T AudioGuard_RestoreDelayLabel}" Style="{StaticResource CaptionText}"
                                    Margin="{StaticResource Thickness.Top.1}" />
-                        <ItemsControl ItemsSource="{Binding RestoreDelayOptions}">
+                        <ItemsControl ItemsSource="{Binding RestoreDelayOptions}" AutomationProperties.Name="{loc:Name AudioGuard_RestoreDelayLabel}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
@@ -269,7 +269,7 @@
 
                         <TextBlock Text="{loc:T AudioGuard_CapLabel}" Style="{StaticResource CaptionText}"
                                    Margin="{StaticResource Thickness.Top.2}" />
-                        <ItemsControl ItemsSource="{Binding SafeVolumeCapOptions}">
+                        <ItemsControl ItemsSource="{Binding SafeVolumeCapOptions}" AutomationProperties.Name="{loc:Name AudioGuard_CapLabel}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>

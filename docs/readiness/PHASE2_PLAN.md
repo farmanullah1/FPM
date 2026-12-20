@@ -6,7 +6,7 @@ everything they do not cover. No card is started before its dependencies and ent
 
 ## 1. Current position
 
-**Handoff update (2026-12-18):** **V9-97 DONE** — `FEATURE_AUDIT.md` has **0 status cells** marked `Not checked`; branch `main` at `2f8ed21` (plus the docs handoff commit); Debug and Release build **0 / 0**; tests **1123 / 1123**; live smoke 3/3, a11y pass, feature UIA 32/32 twice, reduced-motion 32/32, keyboard 32/32, dialogs 92/92, popups 18/18; Rust fmt/test/clippy pass. Next cards: **V9-84 → V9-85 → V9-93**. Full evidence is in `PROGRESS_LOG.md`; live state is in `AGENT_STATE.md`. The 2026-11-29 phase-1 note below is kept as history.
+**Handoff update (2026-12-20):** **V9-12 DONE** (last open v9 plan card: Audio Guard UI/tray/`--background`/auto-start/installer cleanup) after **V9-97**; `FEATURE_AUDIT.md` has **0 status cells** marked `Not checked`; branch `main`; Debug build **0 / 0**; tests **1209 / 1209**; live smoke 3/3, feature UIA 32/32, Audio Guard 8-combo Light/Dark x 360/460/640/1280 UIA pass. All v9 plan cards are DONE; remaining work is owner-gated (V9-01b rewrite, V9-26 draft assets, v1.0.0 tag, hardware/VM matrices, `cargo deny`/`cargo audit`, Inno Setup). Full evidence is in `PROGRESS_LOG.md`; live state is in `AGENT_STATE.md`. The 2026-11-29 phase-1 note below is kept as history.
 
 Committed: **G0, R1, R2, R4, U1–U12, W1–W5, T1, D1–D5, A1–A7** plus the typed T3–T4
 layout/memory polish and R3/R5/R6 release work. Several UI cards remain **partial** on runtime

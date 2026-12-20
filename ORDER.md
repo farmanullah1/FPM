@@ -100,10 +100,10 @@ Gates are hard stops. ⚑ = the owner runs it.
 - a fix needs a new network use, a new elevated command, or touches Windows critical areas;
 - you cannot make a gate green after two honest attempts (write the failure into AGENT_STATE and stop; do not weaken a test or the ratchet).
 
-## 9. Current position (handoff 2026-12-18)
-- **Now:** **V9-97**, **V9-93**, **V9-84/85** and Audio Guard **V9-10** (core) + **V9-11** (battery/power/rules) DONE (`FEATURE_AUDIT.md` has 0 status cells marked `Not checked`); `main` at `1fcf9af` plus the V9-11 docs commit; working tree clean. Read `AGENT_STATE.md` for live state.
-- **Next cards:** **V9-12** (Audio Guard UI, tray, `--background`, auto-start, installer cleanup); recently done: **V9-84** (videos/torrents/local API/MCP, all off by default) → **V9-85** (Downloads integrations) → **V9-93** (Android debloat rebuild).
-- **Owner-gated:** V9-01b history rewrite (owner force-push + GitHub Support purge), V9-26 draft release assets, `net10` merge and v1.0.0 tag, GitHub settings and signing. `cargo deny`/`cargo audit` and Inno Setup are not installed on this PC; `docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` are still templates.
+## 9. Current position (handoff 2026-12-20)
+- **Now:** all v9 plan cards are DONE; **V9-12** (Audio Guard UI, tray, `--background`, auto-start, installer cleanup) closed 2026-12-20, after **V9-97**, **V9-93**, **V9-84/85** and Audio Guard **V9-10** + **V9-11**. `FEATURE_AUDIT.md` has 0 status cells marked `Not checked`; branch `main`; read `AGENT_STATE.md` for live state.
+- **Next cards:** none in `docs/freebuff/v9/cards/`. Remaining work is owner-gated or hardware/VM-gated.
+- **Owner-gated:** V9-01b history rewrite (owner force-push + GitHub Support purge), V9-26 draft release assets, `net10` merge and v1.0.0 tag, GitHub settings and signing; real Bluetooth battery/power/session events and the owner's wireless-earphones matrix; `cargo deny`/`cargo audit` and Inno Setup are not installed on this PC; `docs/legal/DOC_LIBS.md` and `docs/readiness/HISTORY_REWRITE.md` are still templates.
 - This section is stable memory; update `AGENT_STATE.md` for live state.
 
 ## 10. Traps already found (do not rediscover)

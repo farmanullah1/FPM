@@ -48,13 +48,13 @@ internal static partial class NativeMethods
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     internal static extern IntPtr DefWindowProcW(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
-    [DllImport("powrprof.dll", SetLastError = true)]
+    [DllImport("user32.dll", SetLastError = true)]
     internal static extern IntPtr RegisterPowerSettingNotification(
         IntPtr hRecipient,
         ref Guid powerSettingGuid,
         uint flags);
 
-    [DllImport("powrprof.dll")]
+    [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool UnregisterPowerSettingNotification(IntPtr handle);
 
