@@ -312,8 +312,11 @@ public sealed partial class AudioGuardController
         AudioGuardJournalEntry entry,
         bool currentMuted,
         float currentVolumePercent) =>
-        currentMuted &&
-        Math.Abs(currentVolumePercent - entry.PreviousVolumePercent) <= VolumeTolerancePercent;
+        entry.TargetVolumePercent is { } target
+            ? currentMuted == entry.WasMuted &&
+              Math.Abs(currentVolumePercent - target) <= VolumeTolerancePercent
+            : currentMuted &&
+              Math.Abs(currentVolumePercent - entry.PreviousVolumePercent) <= VolumeTolerancePercent;
 
     private void RemoveOwnedEntryLocked(string targetId, bool isSession, bool removeFromJournal)
     {

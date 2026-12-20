@@ -45,7 +45,8 @@
         },
         "explain": { "type": "string", "minLength": 10 },
         "suggestedAction": { "enum": ["none", "open-page", "review-plan", "end-process", "disable-startup", "boost"] },
-        "actsAutomatically": { "type": "boolean", "default": false }
+        "actsAutomatically": { "type": "boolean", "default": false },
+        "audioAction": { "enum": ["mute-speaker", "unmute-speaker", "notify", "cap-speaker"] }
       }
     }
   }

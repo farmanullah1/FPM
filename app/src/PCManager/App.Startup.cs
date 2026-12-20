@@ -34,8 +34,7 @@ public partial class App
         {
             ISettingsService settings = services.GetRequiredService<ISettingsService>();
             IThemeService theme = services.GetRequiredService<IThemeService>();
-            services.GetService<PCManager.Services.Audio.AudioGuardController>()
-                ?.StartFromSettings(settings.Current.AudioGuardEnabled);
+            StartAudioGuard(services);
                 
             // V8-21b: --language lets a dev capture review RTL without editing owner settings.
             string? languageOverride = null;
@@ -291,8 +290,7 @@ public partial class App
         try
         {
             ISettingsService settings = services.GetRequiredService<ISettingsService>();
-            services.GetService<PCManager.Services.Audio.AudioGuardController>()
-                ?.StartFromSettings(settings.Current.AudioGuardEnabled);
+            StartAudioGuard(services);
 
             // A toolbar-only process is a separate entry point; apply the same language override
             // before the window is created so its FlowDirection and labels are not stuck on English.

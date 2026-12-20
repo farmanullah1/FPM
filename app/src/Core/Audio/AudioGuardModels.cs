@@ -49,7 +49,8 @@ public sealed record AudioGuardJournalEntry(
     float PreviousVolumePercent,
     string Reason,
     DateTimeOffset RecordedAt,
-    bool IsSession = false);
+    bool IsSession = false,
+    float? TargetVolumePercent = null);
 
 /// <summary>Where Audio Guard keeps its ownership journal.</summary>
 public static class AudioGuardPaths

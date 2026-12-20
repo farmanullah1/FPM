@@ -8,7 +8,7 @@ namespace PCManager.Services.Interop;
 /// <summary>
 /// Every P/Invoke used by the app lives here so the native surface stays auditable.
 /// </summary>
-internal static class NativeMethods
+internal static partial class NativeMethods
 {
     // ---------------------------------------------------------------------
     // kernel32: physical memory

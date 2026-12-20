@@ -33,7 +33,7 @@ public sealed class RuleEngineTests
         RuleDocument document = RuleFileLoader.Parse(File.ReadAllText(StarterPath()));
 
         Assert.Equal(1, document.SchemaVersion);
-        Assert.Equal(6, document.Rules.Count);
+        Assert.Equal(14, document.Rules.Count);
         Assert.All(document.Rules, rule =>
             Assert.All(rule.When.Conditions, condition => Assert.True(RuleFactCatalog.Contains(condition.Fact))));
 
@@ -48,12 +48,46 @@ public sealed class RuleEngineTests
                 ("proc.signature.valid", FactValue.FromFlag(false)),
                 ("battery.pct", FactValue.FromNumber(12)),
                 ("battery.charging", FactValue.FromFlag(false)),
-                ("downloads.bandwidth.bps", FactValue.FromNumber(20_000_000))),
+                ("downloads.bandwidth.bps", FactValue.FromNumber(20_000_000)),
+                ("audio.earphones.connected", FactValue.FromFlag(true)),
+                ("audio.bluetooth.default", FactValue.FromFlag(true)),
+                ("audio.battery.earphones.pct", FactValue.FromNumber(10)),
+                ("audio.pcsaver.active", FactValue.FromFlag(true)),
+                ("audio.lid.closed", FactValue.FromFlag(true)),
+                ("audio.session.locked", FactValue.FromFlag(true)),
+                ("audio.quiet.hours.active", FactValue.FromFlag(true)),
+                ("audio.capture.sessions.count", FactValue.FromNumber(1))),
             T0);
 
-        Assert.Equal(6, outcomes.Count);
+        Assert.Equal(14, outcomes.Count);
         Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.Unavailable, outcome.Status));
-        Assert.All(outcomes, outcome => Assert.NotEqual(RuleEvaluationStatus.NotMatched, outcome.Status));
+        Assert.All(
+            outcomes.Where(outcome =>
+                outcome.Rule.Enabled &&
+                outcome.Rule.ForSeconds == 0 &&
+                outcome.Rule.Id != "audio.earphones-disconnected"),
+            outcome => Assert.Equal(RuleEvaluationStatus.Fired, outcome.Status));
+        Assert.All(
+            outcomes.Where(outcome => !outcome.Rule.Enabled),
+            outcome => Assert.Equal(RuleEvaluationStatus.Disabled, outcome.Status));
+        Assert.Equal(
+            RuleEvaluationStatus.Holding,
+            outcomes.Single(outcome => outcome.Rule.Id == "memory.high-sustained").Status);
+
+        IReadOnlyList<RuleOutcome> disconnected = engine.Evaluate(
+            Facts(
+                ("audio.earphones.connected", FactValue.FromFlag(false)),
+                ("audio.bluetooth.default", FactValue.FromFlag(true)),
+                ("audio.battery.earphones.pct", FactValue.FromNumber(80)),
+                ("audio.pcsaver.active", FactValue.FromFlag(false)),
+                ("audio.lid.closed", FactValue.FromFlag(false)),
+                ("audio.session.locked", FactValue.FromFlag(false)),
+                ("audio.quiet.hours.active", FactValue.FromFlag(false)),
+                ("audio.capture.sessions.count", FactValue.FromNumber(0))),
+            T0.AddSeconds(1));
+        Assert.Equal(
+            RuleEvaluationStatus.Fired,
+            disconnected.Single(outcome => outcome.Rule.Id == "audio.earphones-disconnected").Status);
     }
 
     [Fact]

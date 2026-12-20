@@ -121,4 +121,70 @@ public sealed class RuleFactSnapshot
         builder.Add("downloads.active.count", FactValue.FromNumber(activeCount));
         builder.Add("downloads.bandwidth.bps", FactValue.FromNumber(totalBandwidthBps));
     }
+
+    /// <summary>
+    /// Audio Guard facts. A null reading adds every audio fact as unavailable; a partial reading
+    /// (for example a headset that does not report battery) names only the missing fact and why.
+    /// </summary>
+    public static void AddAudio(Builder builder, Core.Audio.AudioFacts? facts)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+
+        if (facts is null)
+        {
+            const string reason = "the audio fact source is unavailable";
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EndpointCount, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.DefaultBluetooth, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphonesConnected, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphoneBatteryPercent, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.EarphoneCharging, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.BatterySaverActive, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.LidClosed, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.SessionLocked, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.CaptureSessionCount, reason);
+            builder.AddUnavailable(Core.Audio.AudioRuleFacts.QuietHoursActive, reason);
+            return;
+        }
+
+        AddFact(builder, Core.Audio.AudioRuleFacts.EndpointCount,
+            facts.EndpointCount is { } endpoints ? FactValue.FromNumber(endpoints) : null,
+            "audio endpoints could not be read");
+        AddFact(builder, Core.Audio.AudioRuleFacts.DefaultBluetooth,
+            facts.DefaultPlaybackIsBluetooth is { } bluetooth ? FactValue.FromFlag(bluetooth) : null,
+            "the default playback device could not be read");
+        AddFact(builder, Core.Audio.AudioRuleFacts.EarphonesConnected,
+            facts.EarphonesConnected is { } connected ? FactValue.FromFlag(connected) : null,
+            "the Bluetooth earphone state could not be read");
+        AddFact(builder, Core.Audio.AudioRuleFacts.EarphoneBatteryPercent,
+            facts.EarphoneBatteryPercent is { } percent ? FactValue.FromNumber(percent) : null,
+            "Windows does not expose earphone battery for this headset");
+        AddFact(builder, Core.Audio.AudioRuleFacts.EarphoneCharging,
+            facts.EarphoneCharging is { } charging ? FactValue.FromFlag(charging) : null,
+            "Windows does not expose earphone charging state for this headset");
+        AddFact(builder, Core.Audio.AudioRuleFacts.BatterySaverActive,
+            facts.BatterySaverActive is { } saver ? FactValue.FromFlag(saver) : null,
+            "the power watcher is unavailable");
+        AddFact(builder, Core.Audio.AudioRuleFacts.LidClosed,
+            facts.LidClosed is { } lid ? FactValue.FromFlag(lid) : null,
+            "the power watcher is unavailable");
+        AddFact(builder, Core.Audio.AudioRuleFacts.SessionLocked,
+            facts.SessionLocked is { } locked ? FactValue.FromFlag(locked) : null,
+            "the power watcher is unavailable");
+        AddFact(builder, Core.Audio.AudioRuleFacts.CaptureSessionCount,
+            facts.CaptureSessionCount is { } captures ? FactValue.FromNumber(captures) : null,
+            "audio capture sessions could not be read");
+        builder.Add(Core.Audio.AudioRuleFacts.QuietHoursActive, FactValue.FromFlag(facts.QuietHoursActive));
+    }
+
+    private static void AddFact(Builder builder, string fact, FactValue? value, string unavailableReason)
+    {
+        if (value is { } present)
+        {
+            builder.Add(fact, present);
+        }
+        else
+        {
+            builder.AddUnavailable(fact, unavailableReason);
+        }
+    }
 }

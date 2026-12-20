@@ -242,6 +242,49 @@ public static class ServiceCollectionExtensions
             sp.GetRequiredService<PCManager.Services.Audio.IAudioGuardianProbe>(),
             sp.GetRequiredService<IAppLogger>()));
 
+        // --- Audio Guard battery, power and rules (V9-11): lazy, off by default ---
+        services.AddSingleton<PCManager.Services.Audio.IBluetoothBatteryDeviceSource,
+            PCManager.Services.Audio.Cfgmgr32BluetoothBatteryDeviceSource>();
+        services.AddSingleton<PCManager.Services.Audio.IEarphoneBatteryReader, PCManager.Services.Audio.BatteryReader>();
+        services.AddSingleton<PCManager.Services.Audio.IPowerWatcher, PCManager.Services.Audio.PowerWatcher>();
+        services.AddSingleton<PCManager.Services.Audio.IMediaKeySender, PCManager.Services.Audio.MediaKeySender>();
+        services.AddSingleton(sp =>
+        {
+            var current = sp.GetRequiredService<ISettingsService>().Current;
+            var controller = sp.GetRequiredService<PCManager.Services.Audio.AudioGuardController>();
+            var power = sp.GetRequiredService<PCManager.Services.Audio.IPowerWatcher>();
+            var devices = sp.GetRequiredService<PCManager.Services.Audio.IDeviceWatcher>();
+            var endpoints = sp.GetRequiredService<PCManager.Services.Audio.IEndpointController>();
+            var sessions = sp.GetRequiredService<PCManager.Services.Audio.ISessionController>();
+            var battery = sp.GetRequiredService<PCManager.Services.Audio.IEarphoneBatteryReader>();
+            var quiet = new PCManager.Core.Audio.AudioQuietHours(
+                current.AudioGuardQuietHoursEnabled,
+                TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(Math.Clamp(current.AudioGuardQuietStartMinutes, 0, 1439))),
+                TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(Math.Clamp(current.AudioGuardQuietEndMinutes, 0, 1439))),
+                current.AudioGuardQuietDays
+                    .Where(day => day is >= 0 and <= 6)
+                    .Select(day => (DayOfWeek)day)
+                    .ToHashSet());
+            var facts = new PCManager.Services.Audio.AudioGuardFactSource(devices, sessions, battery, power, quiet);
+            var options = new PCManager.Services.Audio.AudioRuleOptions(
+                current.AudioGuardMode,
+                current.AudioGuardSafeVolumeCapPercent,
+                current.AudioGuardPauseMediaOnDisconnect,
+                current.AudioGuardRememberVolumePerDevice,
+                current.AudioGuardPerAppProcesses.ToHashSet(StringComparer.OrdinalIgnoreCase));
+            var catalog = sp.GetRequiredService<IRuleCatalogService>();
+            return new PCManager.Services.Audio.AudioRuleCoordinator(
+                new PCManager.Core.Rules.RuleEngine(catalog.Document.Rules),
+                controller,
+                power,
+                devices,
+                endpoints,
+                facts,
+                options,
+                sp.GetRequiredService<PCManager.Services.Audio.IMediaKeySender>(),
+                message => sp.GetRequiredService<IAppLogger>().Info($"Audio Guard: {message}"));
+        });
+
         return services;
     }
 }

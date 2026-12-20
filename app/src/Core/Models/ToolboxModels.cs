@@ -177,6 +177,33 @@ public sealed class AppSettings
     /// <summary>V9-10: Audio Guard is off by default; when off there are no timers or COM objects.</summary>
     public bool AudioGuardEnabled { get; set; }
 
+    /// <summary>V9-11: whole-system or per-app audio actions.</summary>
+    public PCManager.Core.Audio.AudioGuardMode AudioGuardMode { get; set; } = PCManager.Core.Audio.AudioGuardMode.WholeSystem;
+
+    /// <summary>V9-11: safe speaker cap percent used by the opt-in cap rule.</summary>
+    public float AudioGuardSafeVolumeCapPercent { get; set; } = 40f;
+
+    /// <summary>V9-11: opt-in media pause on earphone disconnect (off by default).</summary>
+    public bool AudioGuardPauseMediaOnDisconnect { get; set; }
+
+    /// <summary>V9-11: opt-in per-device volume memory (off by default).</summary>
+    public bool AudioGuardRememberVolumePerDevice { get; set; }
+
+    /// <summary>V9-11: opt-in quiet-hours schedule (off by default).</summary>
+    public bool AudioGuardQuietHoursEnabled { get; set; }
+
+    /// <summary>V9-11: quiet-hours start in minutes after midnight (default 22:00).</summary>
+    public int AudioGuardQuietStartMinutes { get; set; } = 22 * 60;
+
+    /// <summary>V9-11: quiet-hours end in minutes after midnight (default 07:00).</summary>
+    public int AudioGuardQuietEndMinutes { get; set; } = 7 * 60;
+
+    /// <summary>V9-11: weekday numbers (0 = Sunday) the quiet-hours range covers.</summary>
+    public List<int> AudioGuardQuietDays { get; set; } = new() { 1, 2, 3, 4, 5 };
+
+    /// <summary>V9-11: apps muted in per-app mode.</summary>
+    public List<string> AudioGuardPerAppProcesses { get; set; } = new();
+
     /// <summary>V8-17: Windows debloat is off and hidden until enabled in Settings → Features.</summary>
     public bool WindowsDebloatEnabled { get; set; }
 
