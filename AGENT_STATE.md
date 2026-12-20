@@ -1,5 +1,7 @@
 # Agent state
 
+- **All branches merged (2026-12-20)**: every local/remote branch is merged into `main` (Dependabot action bumps and package 11.0.1 bumps; `System.Diagnostics.EventLog` raised to 11.0.1 to fix NU1605; workflow files normalized to LF). Restore OK, Debug/Release build **0 / 0**, tests **1215 / 1215**, smoke 3/3, feature UIA 32/32, Audio Guard live check pass. **Not checked:** GitHub Actions runs for the bumped actions.
+
 **Current plan: v9.** `AGENTS.md` is the entry point; read it, then `ORDER.md`,
 `docs/freebuff/v9/FPM_V9_00_START_HERE.md`, then the active card. Full evidence lives in
 `docs/readiness/PROGRESS_LOG.md`; this file is the short handoff.

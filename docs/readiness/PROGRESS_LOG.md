@@ -4201,3 +4201,10 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - Live re-check (`artifacts/live-audio-check.ps1`): Audio Guard page stays `Watching` with 0 unnamed focusables; journal has 0 entries after enable and exit; `--background` alive/exit still pass. `tools/smoke.ps1` was not rerun after this logic-only follow-up; UI audits were run on the same UI build before it.
 
 **Not checked:** real Bluetooth earphone disconnect/reconnect transition with hardware; same hardware/owner-gated list as the V9-12 entry.
+
+## 2026-12-20 — Merge all remote branches (Dependabot action and package bumps)
+
+- Merged every local and remote branch into `main` (`git branch -r --no-merged main` is empty): `net10`, the two GitHub Actions branches (attest-build-provenance v4.2.2 with pinned SHA, CodeQL init/analyze v4) and all NuGet branches (`Microsoft.Extensions.DependencyInjection`, `.Abstractions`, `System.Drawing.Common`, `System.Management`, `System.ServiceProcess.ServiceController` -> 11.0.1). Conflicts in `app/Directory.Packages.props` were resolved to keep every bump.
+- Added the matching `System.Diagnostics.EventLog` 11.0.1 package pin (required by `System.ServiceProcess.ServiceController` 11.0.1; restore first failed with NU1605). Workflow files were renormalized to LF per `.gitattributes`.
+- Verification after the merge: `dotnet restore` OK; Debug build **0 / 0**; Release build `-warnaserror` **0 / 0**; tests **1215 / 1215**; `tools/smoke.ps1` 3/3; `audit-features-uia.ps1` 32 rows, 0 bad; Audio Guard live check stays `Watching`, 0 unnamed controls, background alive/exit, no auto-start value; `lint-xaml`, `contrast-check`, `lint-i18n` (83 XAML / 1255 keys), `repo-audit.py` (0 errors / 265 warnings), `ignore-check.py` (0 problems) pass; `git pull --ff-only origin main` up to date.
+- **Not checked:** GitHub Actions runs for the bumped actions (no workflow run was triggered from this PC); real hardware/owner-gated Audio Guard items as listed above.

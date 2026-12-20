@@ -71,6 +71,7 @@ The feature and reduced-motion audits wait 800 ms after selecting a page so the 
 
 ## 6. GitHub handoff
 
-- Commits include: V9-12 feature and live fixes (`8fcb239`, `2a75da8`), audit/handoff refresh (`3203875`, `cf75739`), and the Audio Guard startup-safety fix commit.
+- Commits include: V9-12 feature and live fixes (`8fcb239`, `2a75da8`), audit/handoff refresh (`3203875`, `cf75739`), Audio Guard startup-safety and rule-toggle fixes, and the merged Dependabot branches (actions v4/v4.2.2, packages 11.0.1, `System.Diagnostics.EventLog` 11.0.1).
+- All local and remote branches are merged into `main` (`git branch -r --no-merged main` is empty); `git pull --ff-only origin main` is up to date. GitHub Actions runs for the bumped action versions were not triggered from this PC.
 - `.gitignore` and `.gitattributes` are tracked and correct; no ignore changes were needed in this final check.
 - Push target: `origin/main` (`github.com/farmanullah1/FPM`), working tree clean and local `main` equal to `origin/main`.
