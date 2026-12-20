@@ -4153,3 +4153,16 @@ Not checked: live adb device flows (no device on this PC), real device list accu
 | Tests | `cd app && NO_PROXY=127.0.0.1,localhost dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1188 passed, 0 failed, 0 skipped** |
 | Gates | `lint-xaml.ps1 -Strict` (0 literals above baseline); `contrast-check.ps1` (all pairs PASS); `lint-i18n.ps1` (82 XAML, 1204 keys, 0 literals); `IconGen --check` (113 icons, 213 geometries); `python tools/repo-audit.py` (0 errors, 264 pre-existing warnings); `python tools/ignore-check.py` (1182 source files, 0 problems); `python -m unittest tools/tests` (4 tests OK) | All green |
 | **Not checked** | — | Real Bluetooth/`cfgmgr32` battery readings on hardware; live power/lid/session notification events; live Audio Guardian coexistence; live UI (V9-12 not implemented); owner wireless-earphones hardware matrix; `cargo deny`/`cargo audit` and Inno Setup not installed on this PC |
+
+## 2026-12-20 — V9-12 Audio Guard UI/tray/auto-start (IN PROGRESS; backend snapshot only)
+
+The V9-11 card was followed by a partial V9-12 start. It is **not** a completed card: only backend building blocks exist and nothing is wired into the UI, tray, settings page, routes or installer yet.
+
+| Step | Evidence | Result |
+|---|---|---|
+| Hotkey parsing | `app/src/Core/Input/AudioGuardHotkey.cs`: parse `Ctrl+Alt+M` style chords, require a modifier and key, conflict check against Health check and Capture & Act | Builds; no unit tests yet |
+| Auto-start store | `app/src/Services/Audio/AudioGuardAutoStart.cs`: `IRunValueStore`/`RegistryRunValueStore`, opt-in `HKCU\...\Run\FPM-AudioGuard` behind the interface | Builds; no tests yet |
+| Runtime shell | `app/src/Services/Audio/AudioGuardRuntime.cs`: `IAudioGuardRuntime` (start/stop from settings, live option apply, timed pause, mute/unmute now), `AudioGuardSettingsMapper` | Builds; not registered in DI or used by any view yet |
+| Settings/models | `ToolboxModels.cs` (+7 off-by-default Audio Guard settings), `NotificationModels.cs` (`NotificationKind.AudioGuard`), `AudioGuardFactSource.QuietHours` and `AudioRuleCoordinator.Options` live setters | Builds |
+| Verification on this snapshot | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` **0 warnings / 0 errors**; tests **1188 / 1188** (no new tests for the new files); `lint-xaml -Strict`, `lint-i18n` (82 XAML / 1204 keys / 0 literals), `contrast-check`, `IconGen --check` (113 icons / 213 geometries), `repo-audit.py` (0 errors / 264 warnings), `ignore-check.py` (1185 files, 0 problems), audit-tool tests 4/4; live `smoke.ps1` 3/3, `audit-features-uia` 32/32, `audit-popups-uia` 18/18 rows, `audit-dialogs-uia` 92/92 rows (0 unnamed, 0 out-of-bounds), `audit-reduced-motion-uia` 32/32 rows | Green |
+| **Not done / not checked** | — | Audio Guard page UI + view model, tray icon and menu, `--background` entry, hotkey registration, Settings → Features toggle/explainer and palette/Toolbox routes, localization keys, installer cleanup entries, unit tests for the new files, UIA/live verification of Audio Guard, real Bluetooth/power/session hardware and owner wireless-earphones matrix. `cargo fmt/clippy/test` not re-run (rustup tried to sync toolchain 1.100.0); `cargo deny`/`cargo audit` and Inno Setup are not installed. |

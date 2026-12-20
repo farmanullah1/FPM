@@ -33,7 +33,6 @@ public sealed class AudioRuleCoordinator : IDisposable
     private readonly IAudioFactSource _facts;
     private readonly IMediaKeySender? _mediaKeys;
     private readonly Action<string>? _notify;
-    private readonly AudioRuleOptions _options;
     private readonly Func<DateTimeOffset> _clock;
     private readonly Dictionary<string, float> _volumeMemory = new(StringComparer.Ordinal);
     private bool _attached;
@@ -57,11 +56,14 @@ public sealed class AudioRuleCoordinator : IDisposable
         _devices = devices ?? throw new ArgumentNullException(nameof(devices));
         _endpoints = endpoints ?? throw new ArgumentNullException(nameof(endpoints));
         _facts = facts ?? throw new ArgumentNullException(nameof(facts));
-        _options = options ?? new AudioRuleOptions();
+        Options = options ?? new AudioRuleOptions();
         _mediaKeys = mediaKeys;
         _notify = notify;
         _clock = clock ?? (() => DateTimeOffset.Now);
     }
+
+    /// <summary>Live options; the runtime updates this when the page saves a change.</summary>
+    public AudioRuleOptions Options { get; set; }
 
     public IReadOnlyDictionary<string, float> VolumeMemory => _volumeMemory;
 
@@ -163,7 +165,7 @@ public sealed class AudioRuleCoordinator : IDisposable
                 string? capEndpoint = _devices.GetDefaultPlaybackEndpointId();
                 if (!string.IsNullOrEmpty(capEndpoint))
                 {
-                    _controller.CapSpeaker(rule.Explain, capEndpoint, _options.SafeVolumeCapPercent);
+                    _controller.CapSpeaker(rule.Explain, capEndpoint, Options.SafeVolumeCapPercent);
                 }
 
                 break;
@@ -172,8 +174,8 @@ public sealed class AudioRuleCoordinator : IDisposable
 
     private void ApplyMute(string reason)
     {
-        if (_options.Mode == AudioGuardMode.PerApp &&
-            _options.PerAppProcessNames is { Count: > 0 } apps)
+        if (Options.Mode == AudioGuardMode.PerApp &&
+            Options.PerAppProcessNames is { Count: > 0 } apps)
         {
             foreach (string app in apps)
             {
@@ -198,7 +200,7 @@ public sealed class AudioRuleCoordinator : IDisposable
     private void OnDisconnected(string reason)
     {
         RememberPlaybackVolume();
-        if (_options.PauseMediaOnDisconnect)
+        if (Options.PauseMediaOnDisconnect)
         {
             _mediaKeys?.SendPlayPause();
         }
@@ -208,7 +210,7 @@ public sealed class AudioRuleCoordinator : IDisposable
 
     private void OnReconnected(string reason)
     {
-        if (_options.RememberVolumePerDevice)
+        if (Options.RememberVolumePerDevice)
         {
             RestoreRememberedVolume();
         }
@@ -218,7 +220,7 @@ public sealed class AudioRuleCoordinator : IDisposable
 
     private void RememberPlaybackVolume()
     {
-        if (!_options.RememberVolumePerDevice)
+        if (!Options.RememberVolumePerDevice)
         {
             return;
         }
@@ -238,7 +240,7 @@ public sealed class AudioRuleCoordinator : IDisposable
 
     private void RestoreRememberedVolume()
     {
-        if (!_options.RememberVolumePerDevice)
+        if (!Options.RememberVolumePerDevice)
         {
             return;
         }

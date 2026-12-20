@@ -13,7 +13,6 @@ public sealed class AudioGuardFactSource : IAudioFactSource
     private readonly ISessionController _sessions;
     private readonly IEarphoneBatteryReader _battery;
     private readonly IPowerWatcher _power;
-    private readonly AudioQuietHours _quietHours;
     private readonly Func<DateTimeOffset> _clock;
 
     public AudioGuardFactSource(
@@ -28,9 +27,12 @@ public sealed class AudioGuardFactSource : IAudioFactSource
         _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
         _battery = battery ?? throw new ArgumentNullException(nameof(battery));
         _power = power ?? throw new ArgumentNullException(nameof(power));
-        _quietHours = quietHours ?? throw new ArgumentNullException(nameof(quietHours));
+        QuietHours = quietHours ?? throw new ArgumentNullException(nameof(quietHours));
         _clock = clock ?? (() => DateTimeOffset.Now);
     }
+
+    /// <summary>Live quiet-hours schedule; the runtime updates this when the page saves a change.</summary>
+    public AudioQuietHours QuietHours { get; set; }
 
     public AudioFacts? GetFacts()
     {
@@ -58,7 +60,7 @@ public sealed class AudioGuardFactSource : IAudioFactSource
                 LidClosed: power.LidClosed,
                 SessionLocked: power.SessionLocked,
                 CaptureSessionCount: captureCount,
-                QuietHoursActive: _quietHours.IsActive(_clock()));
+                QuietHoursActive: QuietHours.IsActive(_clock()));
         }
         catch (Exception)
         {

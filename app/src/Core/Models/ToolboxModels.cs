@@ -204,6 +204,27 @@ public sealed class AppSettings
     /// <summary>V9-11: apps muted in per-app mode.</summary>
     public List<string> AudioGuardPerAppProcesses { get; set; } = new();
 
+    /// <summary>V9-12: opt-in sign-in entry (HKCU Run FPM-AudioGuard), off by default.</summary>
+    public bool AudioGuardAutoStart { get; set; }
+
+    /// <summary>V9-12: tray notifications for Audio Guard, off by default.</summary>
+    public bool AudioGuardNotificationsEnabled { get; set; }
+
+    /// <summary>V9-12: one-time Audio Guard explainer was accepted in Settings -> Features.</summary>
+    public bool AudioGuardExplainerSeen { get; set; }
+
+    /// <summary>V9-12: restore sound when earphones reconnect (default on once the feature is enabled).</summary>
+    public bool AudioGuardRestoreOnReconnect { get; set; } = true;
+
+    /// <summary>V9-12: optional delay in seconds before the reconnect restore runs (0 = immediately).</summary>
+    public int AudioGuardRestoreDelaySeconds { get; set; }
+
+    /// <summary>V9-12: rebindable system-wide mute/unmute chord (default Ctrl+Alt+M).</summary>
+    public string AudioGuardHotkey { get; set; } = "Ctrl+Alt+M";
+
+    /// <summary>V9-12: whether the Audio Guard hotkey is registered while the feature is on.</summary>
+    public bool AudioGuardHotkeyEnabled { get; set; } = true;
+
     /// <summary>V8-17: Windows debloat is off and hidden until enabled in Settings → Features.</summary>
     public bool WindowsDebloatEnabled { get; set; }
 
