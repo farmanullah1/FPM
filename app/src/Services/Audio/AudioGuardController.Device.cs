@@ -40,7 +40,7 @@ public sealed partial class AudioGuardController
                 return;
             }
 
-            if (CanActLocked(effects))
+            if (_autoMuteOnDisconnect && CanActLocked(effects))
             {
                 string? endpointId = _deviceWatcher.GetDefaultPlaybackEndpointId();
                 if (!string.IsNullOrEmpty(endpointId))

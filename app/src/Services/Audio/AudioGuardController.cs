@@ -25,6 +25,7 @@ public sealed partial class AudioGuardController : IDisposable
     private bool _meetingGuardEnabled;
     private bool _restoreOnReconnect = true;
     private int _restoreDelaySeconds;
+    private bool _autoMuteOnDisconnect = true;
     private bool _subscribed;
     private bool _disposed;
 
@@ -131,6 +132,29 @@ public sealed partial class AudioGuardController : IDisposable
             lock (_gate)
             {
                 _restoreDelaySeconds = Math.Clamp(value, 0, 60);
+            }
+        }
+    }
+
+    /// <summary>
+    /// V9-12 follow-up: core behaviour mutes directly on disconnect unless the rule coordinator owns
+    /// audio actions (then the enabled disconnect rule decides).
+    /// </summary>
+    public bool AutoMuteOnDisconnect
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _autoMuteOnDisconnect;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _autoMuteOnDisconnect = value;
             }
         }
     }

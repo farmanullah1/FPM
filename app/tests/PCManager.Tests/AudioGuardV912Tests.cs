@@ -167,6 +167,40 @@ public sealed class AudioGuardV912Tests : IDisposable
     }
 
     [Fact]
+    public void Disabled_disconnect_rule_does_not_mute_on_a_real_disconnect()
+    {
+        using var harness = new AudioGuardV912Harness(_root);
+        harness.Watcher.Connected = true;
+        harness.Runtime.SetEnabled(true);
+        var rules = harness.Catalog.Document.Rules
+            .Select(rule => string.Equals(rule.Id, "audio.earphones-disconnected", StringComparison.Ordinal)
+                ? rule with { Enabled = false }
+                : rule)
+            .ToList();
+        harness.Coordinator.ReloadRules(rules);
+
+        harness.Watcher.Connected = false;
+        harness.Watcher.RaiseDisconnected("Earphones disconnected");
+
+        Assert.Equal(AudioGuardState.Watching, harness.Runtime.State);
+        Assert.Empty(harness.Controller.ActiveEntries);
+    }
+
+    [Fact]
+    public void Enabled_disconnect_rule_mutes_on_a_real_disconnect_event()
+    {
+        using var harness = new AudioGuardV912Harness(_root);
+        harness.Watcher.Connected = true;
+        harness.Runtime.SetEnabled(true);
+
+        harness.Watcher.Connected = false;
+        harness.Watcher.RaiseDisconnected("Earphones disconnected");
+
+        Assert.Equal(AudioGuardState.MutedByFpm, harness.Runtime.State);
+        Assert.Single(harness.Controller.ActiveEntries);
+    }
+
+    [Fact]
     public void Enabling_and_disabling_sync_the_opt_in_run_value()
     {
         using var harness = new AudioGuardV912Harness(_root);

@@ -87,6 +87,7 @@ public sealed class AudioRuleCoordinator : IDisposable
         _devices.EarphonesDisconnected += OnDisconnected;
         _devices.EarphonesReconnected += OnReconnected;
         _observedEarphonesConnected = TryReadEarphonesConnected();
+        _controller.AutoMuteOnDisconnect = false;
         _attached = true;
     }
 
@@ -101,6 +102,7 @@ public sealed class AudioRuleCoordinator : IDisposable
         _devices.EarphonesDisconnected -= OnDisconnected;
         _devices.EarphonesReconnected -= OnReconnected;
         _observedEarphonesConnected = null;
+        _controller.AutoMuteOnDisconnect = true;
         _attached = false;
     }
 
