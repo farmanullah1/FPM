@@ -161,7 +161,6 @@ public sealed class AudioGuardRuntime : IAudioGuardRuntime
         {
             _power.Start();
             _coordinator.Attach();
-            _coordinator.EvaluateNow();
         }
 
         SyncAutoStart(enabled);
@@ -184,7 +183,6 @@ public sealed class AudioGuardRuntime : IAudioGuardRuntime
             _controller.Enable();
             _power.Start();
             _coordinator.Attach();
-            _coordinator.EvaluateNow();
         }
         else
         {

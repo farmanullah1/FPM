@@ -4187,3 +4187,15 @@ Completes V9-12 (supersedes the partial backend snapshot entry above). Audio Gua
 ### V9-12 post-card UI re-check (2026-12-20)
 
 After the V9-12 commit, the remaining live UI audits were re-run on the same build: `audit-keyboard-uia.ps1` **32 / 32 PASS** (`artifacts/v9-97-keyboard-uia.csv`), `audit-dialogs-uia.ps1` **92 / 92 PASS** (`artifacts/v9-97-dialogs-uia.csv`, 0 unnamed, 0 out-of-bounds, focus inside app on all rows), and `audit-popups-uia.ps1` **18 / 18 PASS** on re-run (`artifacts/v9-97-popups-uia.csv`; the first run had one transient CommandPalette Light/360 row before the popup finished opening). No source changes were needed. **Not checked:** same hardware/owner-gated list as the V9-12 entry above.
+
+### V9-12 follow-up: no audio change on startup or unrelated events (2026-12-20)
+
+A live check showed that enabling Audio Guard on a PC with no Bluetooth earphones muted the speakers at once. Cause: the state-based shipped rule `audio.earphones-disconnected` (`audio.earphones.connected == false`) fired during an early evaluation right after enable, and `StartIfEnabled`/`SetEnabled` also evaluated rules directly.
+
+- `AudioRuleCoordinator.cs`: applies `audio.earphones-disconnected` only on a real connected -> disconnected transition; tracks the last observed earphone state from `Attach()`. Unrelated power events while earphones are not connected no longer mute sound, and enabling with no earphones stays `Watching`.
+- `AudioGuardRuntime.cs`: removed `EvaluateNow()` from `StartIfEnabled` and `SetEnabled`; rules still run on device/power events, `Test now`, and explicit actions.
+- `AudioGuardController.Device.cs`: removed a duplicated `RestoreAfterReconnectLocked` call in the reconnect path.
+- Tests: added `Startup_and_enable_do_not_apply_rules_before_an_event`, `Unrelated_power_event_does_not_mute_without_a_disconnect_transition`, and `Disconnect_rule_acts_only_after_earphones_were_connected`; **1212 / 1212 pass**; build **0 warnings / 0 errors**.
+- Live re-check (`artifacts/live-audio-check.ps1`): Audio Guard page stays `Watching` with 0 unnamed focusables; journal has 0 entries after enable and exit; `--background` alive/exit still pass. `tools/smoke.ps1` was not rerun after this logic-only follow-up; UI audits were run on the same UI build before it.
+
+**Not checked:** real Bluetooth earphone disconnect/reconnect transition with hardware; same hardware/owner-gated list as the V9-12 entry.

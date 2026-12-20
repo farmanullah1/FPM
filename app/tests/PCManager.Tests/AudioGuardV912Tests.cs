@@ -120,6 +120,53 @@ public sealed class AudioGuardV912Tests : IDisposable
     }
 
     [Fact]
+    public void Startup_and_enable_do_not_apply_rules_before_an_event()
+    {
+        using var harness = new AudioGuardV912Harness(_root);
+        harness.Watcher.Connected = false;
+        harness.Settings.Current.AudioGuardEnabled = true;
+
+        harness.Runtime.StartIfEnabled();
+
+        Assert.Equal(AudioGuardState.Watching, harness.Runtime.State);
+        Assert.Empty(harness.Controller.ActiveEntries);
+
+        harness.Runtime.SetEnabled(false);
+        harness.Runtime.SetEnabled(true);
+
+        Assert.Equal(AudioGuardState.Watching, harness.Runtime.State);
+        Assert.Empty(harness.Controller.ActiveEntries);
+    }
+
+    [Fact]
+    public void Unrelated_power_event_does_not_mute_without_a_disconnect_transition()
+    {
+        using var harness = new AudioGuardV912Harness(_root);
+        harness.Watcher.Connected = false;
+        harness.Runtime.SetEnabled(true);
+
+        harness.Power.Raise("battery saver", new PowerSnapshot(80, false, false, false, false));
+
+        Assert.Equal(AudioGuardState.Watching, harness.Runtime.State);
+        Assert.Empty(harness.Controller.ActiveEntries);
+    }
+
+    [Fact]
+    public void Disconnect_rule_acts_only_after_earphones_were_connected()
+    {
+        using var harness = new AudioGuardV912Harness(_root);
+        harness.Watcher.Connected = true;
+        harness.Runtime.SetEnabled(true);
+        Assert.Equal(AudioGuardState.Watching, harness.Runtime.State);
+
+        harness.Watcher.Connected = false;
+        harness.Coordinator.EvaluateNow();
+
+        Assert.Equal(AudioGuardState.MutedByFpm, harness.Runtime.State);
+        Assert.Single(harness.Controller.ActiveEntries);
+    }
+
+    [Fact]
     public void Enabling_and_disabling_sync_the_opt_in_run_value()
     {
         using var harness = new AudioGuardV912Harness(_root);

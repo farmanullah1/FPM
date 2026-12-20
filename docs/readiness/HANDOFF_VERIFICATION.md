@@ -29,7 +29,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 |---|---|
 | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
 | `dotnet build app/PCManager.sln -c Release --no-restore -nodeReuse:false -m:1 -warnaserror` | **0 warnings, 0 errors** |
-| `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1209 / 1209 passed** |
+| `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1212 / 1212 passed** (includes the 3 Audio Guard startup-safety regression tests) |
 | `tools/lint-xaml.ps1 -Strict` | **0 literal spacing/colour values** |
 | `tools/contrast-check.ps1` | **OK** — every documented pair meets its ratio in both themes |
 | `tools/lint-i18n.ps1` | **OK** — 83 XAML files, 1255 keys resolve, 0 hard-coded literals |
@@ -48,7 +48,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 | `tools/audit-keyboard-uia.ps1` | **32 / 32 rows PASS** — 20 Tab presses per page/theme stayed inside, 0 null focus |
 | `tools/audit-dialogs-uia.ps1` | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, focus inside all; Light and Dark |
 | `tools/audit-popups-uia.ps1` | **18 / 18 rows** on clean rerun (first run had 1 transient CommandPalette Light/360 row before the popup finished opening); 0 unnamed, in bounds, Esc closes, empty state passes |
-| Audio Guard page (`artifacts/live-audio-check.ps1`, `artifacts/live-audio-matrix.ps1`) | Page opens with state `Watching` and `Muted by FPM`; device `Speaker (Realtek(R) Audio)`; battery `Unavailable — No Bluetooth earphone is connected.`; `Test now` text correct; 0 unnamed focusables at 8/8 Light/Dark × 360/460/640/1280 combos; 1280 Light capture `artifacts/v9-12-audio-guard-light.png`; `--background` alive with no visible window and exits on `--dev --exit`; HKCU Run value absent with auto-start off; journal restored on exit |
+| Audio Guard page (`artifacts/live-audio-check.ps1`, `artifacts/live-audio-matrix.ps1`) | Page opens and stays in state `Watching` with no earphones connected (no startup mute, 0 journal entries); device `Speaker (Realtek(R) Audio)`; battery `Unavailable — No Bluetooth earphone is connected.`; `Test now` text correct; 0 unnamed focusables at 8/8 Light/Dark × 360/460/640/1280 combos; 1280 Light capture `artifacts/v9-12-audio-guard-light.png`; `--background` alive with no visible window and exits on `--dev --exit`; HKCU Run value absent with auto-start off; journal restored on exit |
 
 The feature and reduced-motion audits wait 800 ms after selecting a page so the page transition has finished before counting controls. `audit-features-uia.ps1` also moves the pointer to (0,0) and skips only a framework `Popup` window host (for example a hover tooltip) in the unnamed count. `audit-dialogs-uia.ps1` brings ExitDialog to the foreground before measuring focus (matching Onboarding), so both themes report focus inside the app.
 
@@ -70,6 +70,6 @@ The feature and reduced-motion audits wait 800 ms after selecting a page so the 
 
 ## 6. GitHub handoff
 
-- Commits include: V9-12 feature and live fixes (`8fcb239`, `2a75da8`), and this handoff/audit refresh (`3203875` plus the commit adding this update).
+- Commits include: V9-12 feature and live fixes (`8fcb239`, `2a75da8`), audit/handoff refresh (`3203875`, `cf75739`), and the Audio Guard startup-safety fix commit.
 - `.gitignore` and `.gitattributes` are tracked and correct; no ignore changes were needed in this final check.
 - Push target: `origin/main` (`github.com/farmanullah1/FPM`), working tree clean and local `main` equal to `origin/main`.

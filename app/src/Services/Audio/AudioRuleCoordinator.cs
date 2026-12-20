@@ -35,8 +35,10 @@ public sealed class AudioRuleCoordinator : IDisposable
     private readonly Action<string>? _notify;
     private readonly Func<DateTimeOffset> _clock;
     private readonly Dictionary<string, float> _volumeMemory = new(StringComparer.Ordinal);
+    private const string EarphonesDisconnectedRuleId = "audio.earphones-disconnected";
     private bool _attached;
     private bool _disposed;
+    private bool? _observedEarphonesConnected;
 
     public AudioRuleCoordinator(
         RuleEngine engine,
@@ -84,6 +86,7 @@ public sealed class AudioRuleCoordinator : IDisposable
         _power.Changed += OnPowerChanged;
         _devices.EarphonesDisconnected += OnDisconnected;
         _devices.EarphonesReconnected += OnReconnected;
+        _observedEarphonesConnected = TryReadEarphonesConnected();
         _attached = true;
     }
 
@@ -97,6 +100,7 @@ public sealed class AudioRuleCoordinator : IDisposable
         _power.Changed -= OnPowerChanged;
         _devices.EarphonesDisconnected -= OnDisconnected;
         _devices.EarphonesReconnected -= OnReconnected;
+        _observedEarphonesConnected = null;
         _attached = false;
     }
 
@@ -109,6 +113,13 @@ public sealed class AudioRuleCoordinator : IDisposable
         }
 
         AudioFacts? facts = _facts.GetFacts();
+        bool disconnectedNow = false;
+        if (facts?.EarphonesConnected is bool connected)
+        {
+            disconnectedNow = _observedEarphonesConnected == true && !connected;
+            _observedEarphonesConnected = connected;
+        }
+
         var builder = new RuleFactSnapshot.Builder();
         RuleFactSnapshot.AddAudio(builder, facts);
         PowerSnapshot power = _power.Read();
@@ -123,6 +134,14 @@ public sealed class AudioRuleCoordinator : IDisposable
         {
             if (outcome.Fired && outcome.Rule.ActsAutomatically)
             {
+                // The disconnect rule is state-based; act only on a real connected -> disconnected
+                // transition so unrelated events (or enabling without earphones) never mute sound.
+                if (string.Equals(outcome.Rule.Id, EarphonesDisconnectedRuleId, StringComparison.Ordinal) &&
+                    !disconnectedNow)
+                {
+                    continue;
+                }
+
                 Apply(outcome.Rule);
             }
         }
@@ -195,6 +214,18 @@ public sealed class AudioRuleCoordinator : IDisposable
         if (!string.IsNullOrEmpty(endpointId))
         {
             _controller.MuteSpeaker(reason, endpointId);
+        }
+    }
+
+    private bool? TryReadEarphonesConnected()
+    {
+        try
+        {
+            return _devices.EarphonesConnected();
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 

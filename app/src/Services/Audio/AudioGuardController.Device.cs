@@ -86,11 +86,6 @@ public sealed partial class AudioGuardController
             {
                 RestoreAfterReconnectLocked(reason, effects);
             }
-
-            if (delaySeconds <= 0)
-            {
-                RestoreAfterReconnectLocked(reason, effects);
-            }
         }
 
         if (delaySeconds > 0)
