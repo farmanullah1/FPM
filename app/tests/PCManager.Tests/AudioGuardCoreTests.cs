@@ -134,6 +134,21 @@ public sealed class AudioGuardCoreTests
     }
 
     [Fact]
+    public void Mute_event_uses_the_friendly_device_name_not_the_raw_id()
+    {
+        using var harness = new Harness();
+        harness.Watcher.Endpoints.Add(
+            new AudioEndpoint(Speaker, "Speakers (Test Audio)", true, false, true, false));
+        harness.RecordEvents();
+        harness.Controller.Enable();
+
+        harness.Watcher.RaiseDisconnected("Earphones disconnected");
+
+        Assert.Contains(harness.Events, message => message == "Muted Speakers (Test Audio): Earphones disconnected");
+        Assert.DoesNotContain(harness.Events, message => message.Contains(Speaker, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Disconnect_skips_a_missing_default_endpoint_or_already_muted_or_silent_endpoint()
     {
         using var harness = new Harness();

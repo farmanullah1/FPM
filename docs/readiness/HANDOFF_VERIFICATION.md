@@ -29,7 +29,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 |---|---|
 | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings, 0 errors** |
 | `dotnet build app/PCManager.sln -c Release --no-restore -nodeReuse:false -m:1 -warnaserror` | **0 warnings, 0 errors** |
-| `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1212 / 1212 passed** (includes the 3 Audio Guard startup-safety regression tests) |
+| `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1213 / 1213 passed** (includes the Audio Guard startup-safety and friendly mute-label regression tests) |
 | `tools/lint-xaml.ps1 -Strict` | **0 literal spacing/colour values** |
 | `tools/contrast-check.ps1` | **OK** — every documented pair meets its ratio in both themes |
 | `tools/lint-i18n.ps1` | **OK** — 83 XAML files, 1255 keys resolve, 0 hard-coded literals |

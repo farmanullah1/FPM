@@ -4196,6 +4196,7 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - `AudioGuardRuntime.cs`: removed `EvaluateNow()` from `StartIfEnabled` and `SetEnabled`; rules still run on device/power events, `Test now`, and explicit actions.
 - `AudioGuardController.Device.cs`: removed a duplicated `RestoreAfterReconnectLocked` call in the reconnect path.
 - Tests: added `Startup_and_enable_do_not_apply_rules_before_an_event`, `Unrelated_power_event_does_not_mute_without_a_disconnect_transition`, and `Disconnect_rule_acts_only_after_earphones_were_connected`; **1212 / 1212 pass**; build **0 warnings / 0 errors**.
+- Mute/restore event text now uses the friendly device name (for example `Muted Speakers (Test Audio): Earphones disconnected`) instead of the raw endpoint ID; added `Mute_event_uses_the_friendly_device_name_not_the_raw_id`; **1213 / 1213 tests pass**.
 - Live re-check (`artifacts/live-audio-check.ps1`): Audio Guard page stays `Watching` with 0 unnamed focusables; journal has 0 entries after enable and exit; `--background` alive/exit still pass. `tools/smoke.ps1` was not rerun after this logic-only follow-up; UI audits were run on the same UI build before it.
 
 **Not checked:** real Bluetooth earphone disconnect/reconnect transition with hardware; same hardware/owner-gated list as the V9-12 entry.

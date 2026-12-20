@@ -171,6 +171,34 @@ public sealed partial class AudioGuardController
         return acted;
     }
 
+    private string EndpointLabelLocked(string endpointId)
+    {
+        try
+        {
+            foreach (AudioEndpoint endpoint in _deviceWatcher.EnumerateEndpoints())
+            {
+                if (endpoint.IsPlayback &&
+                    string.Equals(endpoint.Id, endpointId, StringComparison.Ordinal))
+                {
+                    string name = endpoint.FriendlyName;
+                    if (!string.IsNullOrWhiteSpace(name) &&
+                        !string.Equals(name, "Unavailable", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return name;
+                    }
+
+                    break;
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // A naming failure must never block the mute action or its event.
+        }
+
+        return "the default speaker";
+    }
+
     private bool MuteEndpointLocked(string reason, string endpointId, Effects effects)
     {
         if (string.IsNullOrWhiteSpace(endpointId))
@@ -179,22 +207,23 @@ public sealed partial class AudioGuardController
             return false;
         }
 
+        string label = EndpointLabelLocked(endpointId);
         AudioEndpointState? previous = _endpointController.GetState(endpointId);
         if (previous is null)
         {
-            effects.Events.Add($"Skipped mute: endpoint {endpointId} unavailable");
+            effects.Events.Add($"Skipped mute: {label} unavailable");
             return false;
         }
 
         if (previous.IsMuted)
         {
-            effects.Events.Add($"Skipped mute: endpoint {endpointId} is already muted");
+            effects.Events.Add($"Skipped mute: {label} is already muted");
             return false;
         }
 
         if (previous.VolumePercent <= 0f)
         {
-            effects.Events.Add($"Skipped mute: endpoint {endpointId} is silent");
+            effects.Events.Add($"Skipped mute: {label} is silent");
             return false;
         }
 
@@ -219,7 +248,7 @@ public sealed partial class AudioGuardController
         if (!_endpointController.Mute(endpointId))
         {
             _journal.TryRemove(entry.JournalId);
-            effects.Events.Add($"Skipped mute: endpoint {endpointId} mute failed");
+            effects.Events.Add($"Skipped mute: {label} mute failed");
             return false;
         }
 
@@ -230,7 +259,7 @@ public sealed partial class AudioGuardController
             effects.States.Add(_state);
         }
 
-        effects.Events.Add($"Muted {endpointId}: {reason}");
+        effects.Events.Add($"Muted {label}: {reason}");
         return true;
     }
 
