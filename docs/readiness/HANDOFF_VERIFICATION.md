@@ -75,3 +75,4 @@ The feature and reduced-motion audits wait 800 ms after selecting a page so the 
 - All local and remote branches are merged into `main` (`git branch -r --no-merged main` is empty); `git pull --ff-only origin main` is up to date. GitHub Actions runs for the bumped action versions were not triggered from this PC.
 - `.gitignore` and `.gitattributes` are tracked and correct; no ignore changes were needed in this final check.
 - Push target: `origin/main` (`github.com/farmanullah1/FPM`), working tree clean and local `main` equal to `origin/main`.
+- Fresh GitHub clone check (`git clone --depth 1 https://github.com/farmanullah1/FPM.git` at `354ec34`, temporary folder removed after): clean work tree, 1373 tracked files, 82 `New Prompts/**/*.md`, 12 `Prompts/*.md`, key files present; `dotnet restore` OK, Debug build **0 / 0**, tests **1215 / 1215**, `tools/smoke.ps1` **3 / 3 PASS**.
