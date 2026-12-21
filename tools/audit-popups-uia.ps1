@@ -20,6 +20,7 @@ public static class PopupAuditWin32 {
     [DllImport("user32.dll", SetLastError = true)]
     public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 }
 "@
 
@@ -55,6 +56,36 @@ function Find-ByName($Window, [string]$Name) {
     $cond = New-Object System.Windows.Automation.PropertyCondition(
         [System.Windows.Automation.AutomationElement]::NameProperty, $Name)
     return $Window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+}
+
+function Wait-ById($Window, [string]$Id, [int]$TimeoutMs = 1500) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    do {
+        $found = Find-ById $Window $Id
+        if ($found) { return $found }
+        Start-Sleep -Milliseconds 100
+    } while ((Get-Date) -lt $deadline)
+    return $null
+}
+
+function Wait-ByName($Window, [string]$Name, [int]$TimeoutMs = 1500) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    do {
+        $found = Find-ByName $Window $Name
+        if ($found) { return $found }
+        Start-Sleep -Milliseconds 100
+    } while ((Get-Date) -lt $deadline)
+    return $null
+}
+
+function Activate-Window([IntPtr]$Handle, [int]$TimeoutMs = 2500) {
+    $deadline = (Get-Date).AddMilliseconds($TimeoutMs)
+    do {
+        [void][PopupAuditWin32]::SetForegroundWindow($Handle)
+        Start-Sleep -Milliseconds 150
+        if ([PopupAuditWin32]::GetForegroundWindow() -eq $Handle) { return $true }
+    } while ((Get-Date) -lt $deadline)
+    return $false
 }
 
 function Measure-Window($Window, [int]$ProcessId) {
@@ -99,14 +130,19 @@ foreach ($theme in @('Light', 'Dark')) {
         $hwnd = [IntPtr]$win.Current.NativeWindowHandle
         foreach ($width in $widths) {
             [void][PopupAuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, $width, $heights[$width], 0x0040)
-            [void][PopupAuditWin32]::SetForegroundWindow($hwnd)
+            [void](Activate-Window $hwnd)
             Start-Sleep -Milliseconds 350
 
             # Command palette: Ctrl+K, measure, Esc close.
             [System.Windows.Forms.SendKeys]::SendWait('^k')
-            Start-Sleep -Milliseconds 400
+            $panel = Wait-ById $win 'PaletteQuery'
+            if (-not $panel) {
+                [void](Activate-Window $hwnd)
+                [System.Windows.Forms.SendKeys]::SendWait('^k')
+                $panel = Wait-ById $win 'PaletteQuery'
+            }
+            Start-Sleep -Milliseconds 200
             $m = Measure-Window $win $proc.Id
-            $panel = Find-ById $win 'PaletteQuery'
             $bounds = if ($panel) { In-Bounds $panel $win } else { 'not-found' }
             [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
             Start-Sleep -Milliseconds 300
@@ -116,12 +152,17 @@ foreach ($theme in @('Light', 'Dark')) {
             $rows.Add($line); Write-Output $line
 
             # Help sheet: Ctrl+/, measure, Esc close.
-            [void][PopupAuditWin32]::SetForegroundWindow($hwnd)
+            [void](Activate-Window $hwnd)
             Start-Sleep -Milliseconds 120
             [System.Windows.Forms.SendKeys]::SendWait('^/')
-            Start-Sleep -Milliseconds 400
+            $content = Wait-ByName $win 'Help sheet content'
+            if (-not $content) {
+                [void](Activate-Window $hwnd)
+                [System.Windows.Forms.SendKeys]::SendWait('^/')
+                $content = Wait-ByName $win 'Help sheet content'
+            }
+            Start-Sleep -Milliseconds 200
             $m = Measure-Window $win $proc.Id
-            $content = Find-ByName $win 'Help sheet content'
             $bounds = if ($content) { In-Bounds $content $win } else { 'not-found' }
             [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
             Start-Sleep -Milliseconds 300
@@ -133,11 +174,15 @@ foreach ($theme in @('Light', 'Dark')) {
 
         # Empty state + one action at 1280: query with no match, then run "Open health check window".
         [void][PopupAuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, 1280, 900, 0x0040)
-        [void][PopupAuditWin32]::SetForegroundWindow($hwnd)
+        [void](Activate-Window $hwnd)
         Start-Sleep -Milliseconds 350
         [System.Windows.Forms.SendKeys]::SendWait('^k')
-        Start-Sleep -Milliseconds 400
-        $query = Find-ById $win 'PaletteQuery'
+        $query = Wait-ById $win 'PaletteQuery'
+        if (-not $query) {
+            [void](Activate-Window $hwnd)
+            [System.Windows.Forms.SendKeys]::SendWait('^k')
+            $query = Wait-ById $win 'PaletteQuery'
+        }
         $empty = 'not-checked'; $action = 'not-checked'; $note = ''
         if ($query) {
             $vp = $null

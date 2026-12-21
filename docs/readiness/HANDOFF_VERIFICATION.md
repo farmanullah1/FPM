@@ -38,16 +38,16 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 | `python tools/ignore-check.py` | **0 problems** |
 | `python -m unittest tools/tests/test_audit_tools.py` | **OK (4 / 4)** |
 
-## 4. Live UI checks (fresh run, 2026-12-20)
+## 4. Live UI checks (fresh run 2026-12-20; post-merge rerun 2026-12-21)
 
 | Check | Result |
 |---|---|
 | `tools/smoke.ps1` | **3 / 3 cycles passed** (Light 360, Dark 640, Light 1280) |
 | `tools/audit-features-uia.ps1` | **32 / 32 rows PASS** — 16 pages × Light/Dark × 4/4 widths, 0 unnamed focusable |
-| `tools/audit-reduced-motion-uia.ps1` | **32 / 32 rows PASS** on clean rerun (first run had 2 transient hover-focus rows on Settings/Feedback Dark) |
-| `tools/audit-keyboard-uia.ps1` | **32 / 32 rows PASS** — 20 Tab presses per page/theme stayed inside, 0 null focus |
-| `tools/audit-dialogs-uia.ps1` | **92 / 92 rows** — 0 unnamed, 0 out-of-bounds, focus inside all; Light and Dark |
-| `tools/audit-popups-uia.ps1` | **18 / 18 rows** on clean rerun (first run had 1 transient CommandPalette Light/360 row before the popup finished opening); 0 unnamed, in bounds, Esc closes, empty state passes |
+| `tools/audit-reduced-motion-uia.ps1` | **32 / 32 rows PASS** on clean rerun after the merged dependency bumps (first run had 2 transient hover-focus rows on Settings/Feedback Dark) |
+| `tools/audit-keyboard-uia.ps1` | **32 / 32 rows PASS** on clean rerun after the merged dependency bumps (first run had 1 transient Apps Light focus race); 20 Tab presses per page/theme stayed inside, 0 null focus |
+| `tools/audit-dialogs-uia.ps1` | **92 / 92 rows** after the merged dependency bumps — 0 unnamed, 0 out-of-bounds, focus inside all; Light and Dark |
+| `tools/audit-popups-uia.ps1` | **18 / 18 rows** after the merged dependency bumps; 0 unnamed, in bounds, Esc closes, empty state and action pass. The script now waits for the window to become foreground and polls/retries the palette and help sheet after the first key press, because the first `CommandPalette` Light/360 row failed twice when focus stayed outside the new window (a separate 3/3 focused check confirmed the app opens the palette and focuses `PaletteQuery`). |
 | `tools/audit-palette-search-uia.ps1`, `audit-settings-widths-uia.ps1`, `audit-surfaces-uia.ps1`, `audit-keyboard-popouts-uia.ps1` | **6 / 6**, **88 / 88** (clean rerun), **28 / 28**, **22 / 22** rows PASS |
 | Audio Guard page (`artifacts/live-audio-check.ps1`, `artifacts/live-audio-matrix.ps1`) | Page opens and stays in state `Watching` with no earphones connected (no startup mute, 0 journal entries); device `Speaker (Realtek(R) Audio)`; battery `Unavailable — No Bluetooth earphone is connected.`; `Test now` text correct; 0 unnamed focusables at 8/8 Light/Dark × 360/460/640/1280 combos; 1280 Light capture `artifacts/v9-12-audio-guard-light.png`; `--background` alive with no visible window and exits on `--dev --exit`; HKCU Run value absent with auto-start off; journal restored on exit |
 
