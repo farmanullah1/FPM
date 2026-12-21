@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # FPM's Rust side: the download engine sidecar and the crates it is built from.
-# Nothing from upstream is vendored yet. These are FPM's own crates: `framing` (no dependencies)
-# and `ipc` (serde + serde_json), both implementing docs/dev/DOWNLOADS_IPC.md.
-# See UPSTREAM.md for what will be vendored and from which commit.
+# FPM-own crates: framing, ipc, atomic, store, motw, pipe, sidecar, nmhost.
+# Vendored upstream crates: mdm-engine and mdm-labserver under crates/; see UPSTREAM.md for the
+# pinned commit, local changes and the V10-02 clippy baseline/ratchet.
 
 [workspace]
 resolver = "3"

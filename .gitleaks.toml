@@ -8,4 +8,7 @@ description = "Paths that never hold real secrets"
 paths = [
   '''^reference/''',
   '''^docs/images/''',
+  # Spacing tokens like <Thickness x:Key="Space.3">0,0,0,8</Thickness> match the
+  # generic-api-key rule on entropy; this file only holds XAML Thickness values.
+  '''^app/src/PCManager/Styles/Spacing\.xaml$''',
 ]

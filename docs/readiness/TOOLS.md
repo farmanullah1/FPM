@@ -30,6 +30,10 @@ assume a tool exists. Baseline versions are in `BASELINE.md`.
 | W2 | COM `IVirtualDesktopManager` | documented API only |
 | R4 | `gitleaks` **8.30.1** via `tools/secret-scan.ps1` | Installed and checksum-verified; CI downloads the same pinned release |
 | R4 | `actionlint` **1.7.12** | Installed for local workflow validation |
+| V10-02 | `gitleaks` **8.30.1** | Installed via `tools/secret-scan.ps1` to `%LOCALAPPDATA%\FPM\tools\gitleaks\gitleaks.exe`; 497 commits, 0 leaks after `.gitleaks.toml` Spacing.xaml allowlist (2026-12-21) |
+| V10-02 | `cargo-audit` **0.23.0** | Installed with `cargo install --locked cargo-audit` to `%USERPROFILE%\.cargo\bin`; run with `RUSTUP_TOOLCHAIN=stable` locally because the pinned 1.100.0 toolchain manifest is incomplete |
+| V10-02 | `cargo-deny` **0.22.3** | Installed with `cargo install --locked cargo-deny`; same local toolchain note; `cargo deny check` exit 0 with 10 warnings |
+| V10-02 | `gh` CLI | **Not installed**; remote checks use public GitHub API when unauthenticated |
 
 ## 3. NuGet and runtime dependencies already in use
 

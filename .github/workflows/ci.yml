@@ -92,13 +92,17 @@ jobs:
       - name: Toolchain (pinned by rust/rust-toolchain.toml)
         run: rustup show active-toolchain
 
-      # FPM's own crates only: the vendored engine keeps upstream's formatting and lint posture
-      # (rust/UPSTREAM.md, "Local changes"), and is gated by `cargo test` below instead.
+      # Format FPM's own crates only: vendored crates keep upstream formatting
+      # (rust/UPSTREAM.md, "Local changes"); they get clippy below and `cargo test`.
       - name: Format
         run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic
 
       - name: Clippy (warnings are errors)
         run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings
+
+      # Vendored crates baseline (V10-02, 2026-12-21): 0 warnings. The ratchet never rises.
+      - name: Clippy vendored crates (warnings are errors)
+        run: cargo clippy -p mdm-engine -p mdm-labserver --all-targets --locked -- -D warnings
 
       # The vendored engine's tests run against the vendored loopback lab server: no Internet, ever.
       - name: Test

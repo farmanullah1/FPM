@@ -2,6 +2,8 @@
 
 Two upstream crates are vendored: `mdm-engine` and the test-only `mdm-labserver` (see the table below; measured 2026-12-21 at 67 and 23 Rust files). The rules below were fixed before the first copy (cards V9-80, V9-81).
 
+**Clippy ratchet (V10-02, 2026-12-21):** `cargo clippy -p mdm-engine -p mdm-labserver --all-targets --locked -- -D warnings` → **0 warnings** (both crates, rustc 1.100.1 locally with `RUSTUP_TOOLCHAIN=stable`; CI runs the same command on the pinned toolchain). The baseline is 0 and must not rise; a future vendored update that raises it must be fixed or recorded as an explicit owner decision.
+
 | Crate (in `rust/crates/`) | Upstream project | Upstream commit | Licence | Date vendored | Local changes |
 |---|---|---|---|---|---|
 | `mdm-engine` | Mister Download Manager, `crates/engine` (`anefzaoui/misterdownloadmanager`) | `0c453708a472f5a30bda022ba1eac683e6f6d` | GPL-3.0-or-later (verified 2026-12-11, `docs/legal/MDM_LICENCE_CHECK.md`) | 2026-12-13 | See "Local changes to `mdm-engine`" below |
