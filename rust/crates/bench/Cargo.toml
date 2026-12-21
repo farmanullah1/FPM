@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "fpm-bench"
+description = "FPM Rust port: benchmark harness for walk, hash, scan and scroll-model hot paths"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+sha2 = "0.11.3"
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile = "3.27.0"
+
+[[bench]]
+name = "hot_paths"
+harness = false
+
+[lints]
+workspace = true

@@ -95,7 +95,7 @@ jobs:
       # Format FPM's own crates only: vendored crates keep upstream formatting
       # (rust/UPSTREAM.md, "Local changes"); they get clippy below and `cargo test`.
       - name: Format
-        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-golden -p fpm-win
+        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-golden -p fpm-win -p fpm-bench
 
       - name: Clippy (warnings are errors)
         run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings
