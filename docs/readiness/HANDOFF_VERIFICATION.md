@@ -43,6 +43,7 @@ Windows reinstall handoff check for `github.com/farmanullah1/FPM` (`main`).
 | Check | Result |
 |---|---|
 | `tools/smoke.ps1` | **3 / 3 cycles passed** (Light 360, Dark 640, Light 1280) |
+| `tools/a11y-smoke.ps1` | **passed** on the merged 11.0.1 build (Dev, Deep cleanup: 0 unnamed focusable, keyboard stays inside) |
 | `tools/audit-features-uia.ps1` | **32 / 32 rows PASS** — 16 pages × Light/Dark × 4/4 widths, 0 unnamed focusable |
 | `tools/audit-reduced-motion-uia.ps1` | **32 / 32 rows PASS** on clean rerun after the merged dependency bumps (first run had 2 transient hover-focus rows on Settings/Feedback Dark) |
 | `tools/audit-keyboard-uia.ps1` | **32 / 32 rows PASS** on clean rerun after the merged dependency bumps (first run had 1 transient Apps Light focus race); 20 Tab presses per page/theme stayed inside, 0 null focus |
@@ -56,7 +57,7 @@ The feature and reduced-motion audits wait 800 ms after selecting a page so the 
 ## 4a. Feature audit completion
 
 - `docs/readiness/FEATURE_AUDIT.md` has **0 status cells** marked `Not checked`. The Audio Guard row was updated for V9-12 with live and unit-test evidence; remaining `Partial` cells list flows not exercised live.
-- Rust gates were last verified on 2026-12-18 (V9-12 touched no Rust files): `cargo fmt --check`, `cargo test --workspace`, and `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` pass.
+- Rust gates reverified on 2026-12-21 with the installed `stable` (rustc 1.100.1) toolchain: `cargo fmt --check`, `cargo test --workspace --locked` (all pass, 1 ignored), and `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` pass. Note: the pinned `1.100.0` toolchain has a missing manifest and rustup could not download it (network error), so the patch-level 1.100.1 was used; `cargo deny`/`cargo audit` remain not installed.
 - `git ls-files` matches 0 `*.wav`, `*.mp3`, `*.ogg` files; V9-12 added no sound or image assets.
 
 ## 5. Not checked
