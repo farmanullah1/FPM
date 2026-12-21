@@ -4288,6 +4288,17 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **Not checked:** true storage-cold/reboot startup or scan; the owner's normal splash path; a real Downloads page (or any real page) with 10,000 rows; Rust startup, idle RAM, real scan against the C# cache roots, scan frame pacing or a real 10,000-row UI scroll (Rust UI does not exist yet); 40 Hz display behaviour (panel now 60 Hz); a new 60-minute soak; identical-input C#/Rust scan comparison; `actionlint` (not installed); CI run on GitHub after this push; owner acceptance for the idle tray miss and the 40 Hz → 60 Hz display fact.
 
 
+### V10-R0-08 — Create `rust-port` branch, preconditions, and first push (2026-12-21) — PARTIAL (push held for owner)
+
+- Preconditions (§15.1):
+  - `python tools/repo-audit.py`: **0 errors** (checked on V10-R0-07, 1,455 files, 280 warnings; re-checked after card file below).
+  - `python tools/ignore-check.py`: **0 problems** (1,266 files).
+  - `.\tools\secret-scan.ps1` (`gitleaks 8.30.1`): **505 commits scanned (~31.81 MB), 0 leaks found** (EXIT=0).
+  - `git diff --stat origin/main...HEAD` (from `main`): 8 files (+295 / -3; commits `bacb83d`, `d97d714`); **0 forbidden paths** (`reference/`, `rea/`, `.exe`, `.msi`, `.zip`, screenshots).
+  - **V9-01b history rewrite status:** still open / owner-gated; the Microsoft installer blob remains in history (Q-V10-07 recommends rewriting before pushing `rust-port`).
+- Created local branch **`rust-port`** from `main` (`d97d714`). Note: local worktree branch `wip/v10-r0-07` was left untouched.
+- **Not checked / held:** first push to `origin/rust-port` and live GitHub Actions run on `rust-port` are **held** pending explicit owner confirmation (push now vs finish V9-01b first, Q-V10-07). Nothing pushed to `main` or `origin/rust-port`.
+
 ### V10-R0-07 — CI for `rust-port` (2026-12-21) — DONE
 
 - Added `tools/generate-rust-sbom.py` (Python stdlib `tomllib`, zero network/downloads) producing reproducible CycloneDX 1.5 JSON (`installer-output/sbom-rust.cdx.json`) from `rust/Cargo.lock`, matching `tools/generate-sbom.ps1`'s deterministic serial derivation.
