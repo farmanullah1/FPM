@@ -6,7 +6,8 @@ coding agent. Read it first, then only the documents the current card needs.
 ## Start here
 
 0. **`ORDER.md` (repo root, tracked) — read it first, and again every ~30 tool calls or after any context reset.** It holds the project memory: what was decided, the hard rules, the final gate order and where you are.
-1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (tracked) — the current plan entry point: prompts, laws L1–L29, decisions, canonical card order.
+0b. **`FPM_Master_Plan_v10.md` (repo root, tracked) — the current plan; v10.1 wins over v9.** Read §0–§5, §10 and §20. First card: **V10-R0-01** (`rust-anything`, write `docs/dev/RUST_PORT_NOTES.md`), then V10-00, V10-01, V10-02. New Rust skills are in `docs/readiness/skills/` (`fpm-rust-anything`, `fpm-rust-port-parity`, `fpm-rust-app-standards`, `fpm-win-ffi-safety`, `fpm-rust-ui-toolkit`, `fpm-rust-cleanup-safety`, `fpm-rust-testing`, `fpm-update-safety`, `fpm-rust-git-release`, `fpm-rust-agent-workflow`).
+1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (tracked) — the v9 plan entry point: prompts, laws L1–L29, decisions, canonical card order.
    Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, tracked).
    Current position (2026-12-20): **V9-12 DONE** (Audio Guard UI/tray/`--background`/auto-start/installer cleanup, last open v9 plan card); all v9 plan cards are DONE and `docs/readiness/FEATURE_AUDIT.md` has 0 status cells marked `Not checked`. Remaining items are owner-gated: V9-01b history rewrite (agent pushes only when the owner confirms it in the session), V9-26 draft release assets, v1.0.0 tag, GitHub settings/signing, and hardware/VM matrices.
    Precedence: **v9** → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
@@ -21,7 +22,7 @@ coding agent. Read it first, then only the documents the current card needs.
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.
-The plan, handoff and prompt Markdown files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `Prompts/*.md`, `New Prompts/**/*.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`) are tracked since 2026-12-17 (D-085, D-087) so work resumes from a fresh clone. Read-only references, `REA_REFERENCE_AUDIT.md`, owner screenshots and zip/installer files stay ignored.
+The plan, handoff and prompt Markdown files (`ORDER.md`, `AGENT_STATE.md`, `docs/freebuff/`, `FPM_Master_Plan_v10.md`, `FPM_Master_Plan_v9.md`, `FPM_Master_Plan_v8.2.md`, `Prompts/*.md`, `New Prompts/**/*.md`, `BUILD_STATUS.md`, `PROJECT_SPEC.md`) are tracked since 2026-12-17 (D-085, D-087) so work resumes from a fresh clone. Read-only references, `REA_REFERENCE_AUDIT.md`, owner screenshots and zip/installer files stay ignored.
 
 ## Non-negotiables
 

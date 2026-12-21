@@ -92,11 +92,12 @@ platform-tools/
 
 # Agent and planning files (root-only, so tracked docs with the same name stay visible)
 # Tracked for handoff: ORDER.md, AGENT_STATE.md, BUILD_STATUS.md, PROJECT_SPEC.md,
-# FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md, docs/freebuff/, all prompt Markdown
+# FPM_Master_Plan_v10.md, FPM_Master_Plan_v9.md, FPM_Master_Plan_v8.2.md, docs/freebuff/, all prompt Markdown
 # in Prompts/ and New Prompts/, and FPM_FreeBuff_05_OPEN_SOURCE_INSTALLER_README.md.
 /REA_REFERENCE_AUDIT.md
 /rea/
 FPM_Master_*.md
+!/FPM_Master_Plan_v10.md
 !/FPM_Master_Plan_v9.md
 !/FPM_Master_Plan_v8.2.md
 FPM_Master_Prompt*.md
