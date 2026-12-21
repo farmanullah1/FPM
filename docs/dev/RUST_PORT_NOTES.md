@@ -109,6 +109,8 @@ Not in this port (explicitly deferred/excluded in v10 §8): remote control/pairi
 
 Vectors live in `contracts/golden/<component>/*.json` with `{schema, name, input, expected, source}`; they are exported by the V10-R0-02 exporter from the named C# tests, never hand-written (L36). Each file stays below 400 lines.
 
+V10-R0-02 exported the first behaviour group: `contracts/golden/fpm-core/hosts-file-content.json` (7 vectors from `HostsFileContentTests`), documented in `contracts/golden/README.md`. The test-only `fpm-golden` crate loads and validates every file (2 tests); differential replay starts with the first component crate.
+
 | Component | Export from (C# tests) | Input → expected |
 |---|---|---|
 | `fpm-rules` | `RuleEngineTests`, `RuleFactSnapshotTests`, `RuleCatalogServiceTests`, `CoexistenceMatchTests` | Facts + rule set + overrides + time → fired/suppressed actions, reasons, cooldown/hysteresis/hold results |

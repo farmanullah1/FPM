@@ -1,0 +1,103 @@
+# Golden vectors (shared behaviour contracts)
+
+Card V10-R0-02. This directory holds **golden vectors** for the Rust port: C# input → expected
+output pairs exported by the C# oracle. The C# app defines correct behaviour until the parity gate
+(L31). The same files are run by the C# oracle and by Rust tests (L36); never hand-write expected
+values.
+
+## Layout
+
+- `contracts/golden/<component>/<behaviour>.json`
+  - `<component>` is the target Rust crate name from `docs/dev/RUST_PORT_NOTES.md`
+    (for example `fpm-core`, `fpm-rules`, `fpm-cleanup`).
+  - `<behaviour>` is one behaviour group (for example `hosts-file-content`).
+  - One file holds the vectors for one behaviour group. Keep each file under 400 lines.
+  - All files are UTF-8 without BOM, use LF newlines, and end with one newline.
+
+## File format
+
+Each file is a JSON array of vector objects. Every vector has exactly these fields:
+
+```json
+[
+  {
+    "schema": 1,
+    "name": "apply-block-adds-markers-and-domains",
+    "input": {
+      "operation": "applyBlock",
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n",
+      "domains": ["ads.example.com", "tracker.example.net"]
+    },
+    "expected": {
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n\r\n# BEGIN FPM\r\n0.0.0.0 ads.example.com\r\n0.0.0.0 tracker.example.net\r\n# END FPM\r\n",
+      "blockedDomains": 2,
+      "hasBlock": true
+    },
+    "source": "HostsFileContentTests.ApplyBlock_AddsMarkersAndDomains_AndPreservesExistingLines"
+  }
+]
+```
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema` | integer | Format version. Must be `1`. |
+| `name` | string | Stable vector name, unique inside the file. Lower-case kebab-case. |
+| `input` | object | Complete input for the behaviour. Its shape is documented by the component's vectors. |
+| `expected` | object | Exact C# oracle output for `input`. Never edited by hand. |
+| `source` | string | C# test class and method that proves the behaviour, for example `HostsFileContentTests.HasBlock_IsCaseInsensitive`. |
+
+Do not add other fields. Unknown fields, duplicate names, a missing required field, a non-object
+`input`/`expected`, or a file of 400 lines or more is an error.
+
+## Exporter
+
+The exporter is a C# test that calls the production C# oracle for the same inputs as the named
+C# tests and serializes the outputs. In normal test runs it **verifies** that the committed file
+matches the current oracle; a difference fails the test. Set `FPM_EXPORT_GOLDEN=1` to rewrite the
+file from the C# tests:
+
+```bash
+# From the repo root (Git Bash)
+FPM_EXPORT_GOLDEN=1 dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
+  --filter "FullyQualifiedName~GoldenVectorExporterTests"
+```
+
+```powershell
+# From the repo root (PowerShell)
+$env:FPM_EXPORT_GOLDEN = '1'
+dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj `
+  --filter "FullyQualifiedName~GoldenVectorExporterTests"
+Remove-Item Env:\FPM_EXPORT_GOLDEN
+```
+
+Normal check (no environment variable):
+
+```bash
+dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
+  --filter "FullyQualifiedName~GoldenVectorExporterTests"
+```
+
+The test-only Rust crate `fpm-golden` (`rust/crates/golden`) loads every file under
+`contracts/golden/` and enforces this format in Rust:
+
+```bash
+cd rust && cargo test -p fpm-golden
+```
+
+Currently exported components:
+
+| Component | Behaviour file | Vectors | Source tests |
+|---|---|---:|---|
+| `fpm-core` | `fpm-core/hosts-file-content.json` | 7 | `HostsFileContentTests` |
+
+## Rules for new vectors
+
+1. Add or change the behaviour test in `app/tests/PCManager.Tests` first. The C# build is the
+   oracle.
+2. Add the case to the exporter's vector builder, with `source` naming that C# test.
+3. Run the exporter with `FPM_EXPORT_GOLDEN=1`, then run the normal test and the C# test suite.
+4. Keep one behaviour group per file and each file under 400 lines. Split the group when it grows.
+5. Never include real user paths, registry data, device data, downloads/torrents, credentials or
+   secrets. Use synthetic fixtures only.
+6. Do not relax or delete a vector to make Rust pass. Log a difference in
+   `docs/dev/PORT_DIFFERENCES.md` and decide it there (L36).

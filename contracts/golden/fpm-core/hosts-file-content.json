@@ -1,0 +1,101 @@
+[
+  {
+    "schema": 1,
+    "name": "apply-block-adds-markers-and-domains",
+    "input": {
+      "operation": "applyBlock",
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n",
+      "domains": [
+        "ads.example.com",
+        "tracker.example.net"
+      ]
+    },
+    "expected": {
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n\r\n# BEGIN FPM\r\n0.0.0.0 ads.example.com\r\n0.0.0.0 tracker.example.net\r\n# END FPM\r\n",
+      "blockedDomains": 2,
+      "hasBlock": true
+    },
+    "source": "HostsFileContentTests.ApplyBlock_AddsMarkersAndDomains_AndPreservesExistingLines"
+  },
+  {
+    "schema": 1,
+    "name": "apply-block-replaces-existing-block",
+    "input": {
+      "operation": "applyBlock",
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n\r\n# BEGIN FPM\r\n0.0.0.0 old.example.com\r\n# END FPM\r\n",
+      "domains": [
+        "new.example.com"
+      ]
+    },
+    "expected": {
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n\r\n# BEGIN FPM\r\n0.0.0.0 new.example.com\r\n# END FPM\r\n",
+      "blockedDomains": 1,
+      "hasBlock": true
+    },
+    "source": "HostsFileContentTests.ApplyBlock_ReplacesAnExistingBlockInsteadOfAppendingASecondOne"
+  },
+  {
+    "schema": 1,
+    "name": "remove-block-leaves-every-other-line-intact",
+    "input": {
+      "operation": "removeBlock",
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n\r\n# BEGIN FPM\r\n0.0.0.0 ads.example.com\r\n# END FPM\r\n"
+    },
+    "expected": {
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n",
+      "blockedDomains": 0,
+      "hasBlock": false
+    },
+    "source": "HostsFileContentTests.RemoveBlock_LeavesEveryOtherLineIntact"
+  },
+  {
+    "schema": 1,
+    "name": "remove-block-is-idempotent",
+    "input": {
+      "operation": "removeBlock",
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n"
+    },
+    "expected": {
+      "content": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n",
+      "secondContent": "# Copyright (c) 1993-2009 Microsoft Corp.\r\n127.0.0.1 localhost\r\n::1 localhost\r\n",
+      "idempotent": true
+    },
+    "source": "HostsFileContentTests.RemoveBlock_IsIdempotent"
+  },
+  {
+    "schema": 1,
+    "name": "count-blocked-domains-ignores-comments-and-blank-lines",
+    "input": {
+      "operation": "countBlockedDomains",
+      "content": "# BEGIN FPM\n# a note\n\n0.0.0.0 one.example.com\n0.0.0.0 two.example.com\n# END FPM\n0.0.0.0 outside.example.com\n"
+    },
+    "expected": {
+      "count": 2
+    },
+    "source": "HostsFileContentTests.CountBlockedDomains_IgnoresCommentsAndBlankLinesInsideTheBlock"
+  },
+  {
+    "schema": 1,
+    "name": "has-block-is-case-insensitive-true",
+    "input": {
+      "operation": "hasBlock",
+      "content": "  # begin fpm  \n0.0.0.0 a.example.com\n# end fpm"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "HostsFileContentTests.HasBlock_IsCaseInsensitive"
+  },
+  {
+    "schema": 1,
+    "name": "has-block-is-case-insensitive-false",
+    "input": {
+      "operation": "hasBlock",
+      "content": "127.0.0.1 localhost"
+    },
+    "expected": {
+      "result": false
+    },
+    "source": "HostsFileContentTests.HasBlock_IsCaseInsensitive"
+  }
+]
