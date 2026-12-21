@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Audited Windows wrappers for the Rust port (law L30).
+//!
+//! This is the **only** crate in the workspace allowed to use `unsafe`. Every `unsafe` block
+//! carries a `// SAFETY:` comment, and the public API is safe and small:
+//!
+//! - [`UserOnlyPipe`]: a named pipe created with a protected DACL that grants full control to the
+//!   signed-in user's SID only (closes the process-default DACL gap in `docs/dev/DOWNLOADS_IPC.md`).
+//! - [`RegKey`] and [`FakeRegKey`]: read-only registry access behind a trait, with an in-memory
+//!   fake for tests. Tests never read or write the real registry.
+//!
+//! `unsafe_op_in_unsafe_fn` is denied crate-wide, so every unsafe operation is inside an explicit
+//! unsafe block.
+
+#![cfg(windows)]
+#![deny(unsafe_op_in_unsafe_fn)]
+
+mod error;
+mod pipe;
+mod reg;
+
+pub use error::WinError;
+pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
+pub use reg::{FakeRegKey, RegData, RegHive, RegKey};

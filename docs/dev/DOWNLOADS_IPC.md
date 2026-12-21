@@ -27,6 +27,12 @@ UI surface calls the supervisor yet (card V9-82).
   `ipc.json`, which only the user can read. Both are already more privileged than FPM on their own
   machine, so this is a reduction in surface, not in who can act on that surface. Revisit if the
   workspace ever allows audited `unsafe`.
+- **Update, card V10-R0-03 (2026-12-21):** `rust/crates/win` (`fpm-win`) now provides the audited
+  `UserOnlyPipe` wrapper with the protected DACL `D:P(A;;FA;;;<current user SID>)` (plus
+  `PIPE_REJECT_REMOTE_CLIENTS`), and a real-Windows test proves that a token without the current
+  user SID is refused with `ERROR_ACCESS_DENIED` while the signed-in user can connect. The
+  existing `fpm-dl-pipe` sidecar path still uses Tokio's safe API and the process-default DACL;
+  wiring it to `UserOnlyPipe` is still open, and the token handshake remains required.
 - The sidecar writes `%LOCALAPPDATA%\FPM\downloads\ipc.json` — `{ "pipe": "...", "token": "...",
   "pid": 1234, "protocol": 1 }` — with an ACL that admits only the current user, and deletes it on
   exit. The file is the discovery mechanism; the token is the second factor.
