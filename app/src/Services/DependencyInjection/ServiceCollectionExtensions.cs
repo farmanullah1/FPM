@@ -8,7 +8,6 @@ using PCManager.Services.Boost;
 using PCManager.Services.Cleaners;
 using PCManager.Services.Cleanup;
 using PCManager.Services.Activity;
-using PCManager.Services.Documents;
 using PCManager.Services.Elevation;
 using PCManager.Services.Infrastructure;
 using PCManager.Services.Memory;
@@ -85,7 +84,6 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IToolLauncher, ToolLauncher>();
         services.AddSingleton<IDefaultBrowserService, DefaultBrowserService>();
         services.AddSingleton<IActivityLog, ActivityLog>();
-        services.AddSingleton<IDocumentsService, DocumentsService>();
 
         // --- Two-phase cleanup engine (Phase 1 read-only, Phase 2 approved) ---
         services.AddSingleton<IWhitelistService, WhitelistService>();

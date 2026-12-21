@@ -4220,6 +4220,15 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **New v10.1 prompt package tracked (2026-12-21):** `New Prompts/FPM_Master_Plan_v10.md` and 11 new `New Prompts/docs/readiness/*.md` files appeared in the prompt drop. Added `/FPM_Master_Plan_v10.md` to the tracked plan files (`.gitignore` exception), copied the 10 new Rust skills + skills README to `docs/readiness/skills/`, and added the v10.1 pointer to `AGENTS.md`. No V10 card was executed in this session; next card per the plan is **V10-R0-01** (`rust-anything` / `RUST_PORT_NOTES.md`). `ignore-check.py` 0 problems; `repo-audit.py` 0 errors.
 - **Not checked:** v10 cards V10-00 and later (not started); hardware/owner-gated items unchanged; audits were not repeated on a clean machine; pinned 1.100.0 Rust toolchain could not be repaired offline.
 
+### V10-00 — doc truth fixes and Documents placeholder removal (2026-12-21) — DONE
+
+- Fixed §1.2 truth issues: `AGENTS.md` (v10.1 entry point, .NET 10 `main` branch/tag facts, new skills), `ORDER.md` (v10.1 precedence/order/laws L30–L36, branch/tag row, package timeline, test count, live position pointer, not-built table), `AGENT_STATE.md` (current plan v10.1, written-vs-unwritten v9 cards, not-built table), `docs/readiness/PHASE2_PLAN.md` (v10.1 handoff update + not-built table), `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (superseded notice).
+- `docs/readiness/FEATURE_AUDIT.md`: added scope note and §4 **Planned, not built** table from v10 §1.1 (11 rows).
+- `rust/UPSTREAM.md`: replaced “Nothing is vendored yet” and “None of this is done yet” with the measured vendored status (`mdm-engine` + `mdm-labserver`).
+- Removed the unused Documents placeholder per v10 §1.2 item 10: deleted `app/src/Services/Abstractions/IDocumentsService.cs` and `app/src/Services/Documents/DocumentsService.cs`, removed its DI registration/using and `DocumentsService_returns_false_for_nonexistent_file` test. No caller existed (grep showed only interface/DI/test).
+- Verified: `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` **0 warnings / 0 errors**; `dotnet test ... --no-build` **1214 / 1214 passed** (was 1215; one placeholder test removed); `repo-audit.py` 0 errors; `ignore-check.py` 0 problems.
+- **Not checked:** V10-01 remote state, V10-02 supply-chain gates, V10-03 installer, no UI change (UI audits not rerun for this doc/service-removal card).
+
 ### V10-R0-01 — rust-anything inventory and Rust port notes (2026-12-21) — DONE
 
 - Wrote `docs/freebuff/v10/cards/V10-R0-01.md` and `docs/dev/RUST_PORT_NOTES.md` using `docs/readiness/skills/fpm-rust-anything.md`; the external `rust-anything` skill was not present in this session.

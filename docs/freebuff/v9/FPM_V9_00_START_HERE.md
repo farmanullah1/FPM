@@ -2,7 +2,7 @@
 
 > Tracked for handoff (D-085, D-087). Read **AGENTS.md first**, then this file, then ONLY the card file you are working on and the slice files it names.
 > Full text of everything: `FPM_Master_Plan_v9.md` (repo root). This file wins over older plan files.
-> **Current position (2026-12-20):** V9-12 DONE (last open v9 plan card) — Audio Guard UI/tray/`--background`/auto-start/installer cleanup; `FEATURE_AUDIT.md` has 0 status cells marked `Not checked`. Remaining work is owner-gated. See `AGENT_STATE.md`.
+> **Superseded for new work:** v10.1 (`FPM_Master_Plan_v10.md`) is the current plan; this v9 file is the detailed spec for existing features. All **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented (v10 §1.1, `FEATURE_AUDIT.md` §4). `FEATURE_AUDIT.md` has 0 status cells marked `Not checked` for existing features only. Live position is in `AGENT_STATE.md`.
 
 ## 1. Read order for every session
 1. `AGENTS.md` → this file → `AGENT_STATE.md` → `docs/readiness/skills/*.md` (older verification + safety skills, plus `fpm-agent-operating-rules`, `fpm-coding-standards-dotnet`, `fpm-coding-standards-rust`, `fpm-scripts-and-registry-safety`, `fpm-downloads-safety`, `fpm-audio-safety`, `fpm-documents-safety`).

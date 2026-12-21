@@ -1,5 +1,7 @@
 # Feature Audit Matrix (`docs/readiness/FEATURE_AUDIT.md`)
 
+> Scope: §1–§2 audit **existing** features (`0 Not checked` means existing rows are checked or explained; it does not mean missing features are built). §4 lists **Planned, not built** features from v10 §1.1 (added by card V10-00, 2026-12-21).
+
 
 
 Generated in card **V9-90** (`FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md` §49) from live UIA runs on `FPM.exe --dev --no-splash` (`.NET 10`, branch `net10`, commit `d6974e4`). Automation names re-counted in **V9-96** (`artifacts/v9-96-uia-audit.csv`): 0 unnamed focusables on all 16 pages in Light and Dark:
@@ -89,4 +91,22 @@ Generated in card **V9-90** (`FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md` §49) fro
 - [V9-96.md](file:///C:/Users/farma/Documents/Craft%20Anything/microsoft-pc-manager-3-23-3-0/docs/freebuff/v9/cards/V9-96.md) — Fix unnamed focusable controls across the 12 failing nav rail pages.
 
 - [V9-97.md](file:///C:/Users/farma/Documents/Craft%20Anything/microsoft-pc-manager-3-23-3-0/docs/freebuff/v9/cards/V9-97.md) — Complete live workflow, secondary window, Toolbox, Settings sub-view, reduced-motion, and perf-trace checks.
+
+## 4. Planned, not built (v10 §1.1, checked 2026-12-21; added by V10-00)
+
+These owner requests were never written as v9 cards and are not implemented. They are separate from the existing-feature rows above and do not change their status cells.
+
+| Owner request | Plan card(s) | State in code (2026-12-21) |
+|---|---|---|
+| Deep Cleaner v2: orphan detection for uninstalled apps, wider scope (Windows, user folders, Program Files), rule/score “AI” | V9-13/14/15 | **Not implemented.** “orphan” appears only in Deep uninstall's per-app leftover scan; `CleanupRuleCatalog` has `Verified`/`Probable` confidence only. No scope tiers, scoring or whole-disk orphan scan. |
+| Process v2: app icons, grouping, insights | V9-16/17 | **Not implemented.** `ProcessViewModel` has no icon, grouping or insight code. |
+| About page with logo, name, email | V9-06 | **Partial.** About shows `Icon3D Key="Logo"`; `AuthorInfo.Email` is still `null` (owner has not supplied it). |
+| Maximize hover with several sizes | V9-19/20 | **Not implemented.** `FpmWindow` has only the Snap-Layouts `HTMAXBUTTON` handshake. |
+| Toolbar v2, popups v2, scroll/motion polish | V9-42…45, 07–09 | **Not implemented as planned** (the v8 toolbar exists). |
+| Organizer (favorites, modes, timeline, file organizing) | V9-38…41 | **Models only** (`Core/Organizer/OrganizerModels.cs`); no service or UI. |
+| Toolbox v2 | V9-21/22 | Not implemented beyond the 25 tools audited in V9-97. |
+| Documents suite (17 families, full editing) | V9-50…72, 86 | **Essentially absent.** The 1-file placeholder (`IDocumentsService`/`DocumentsService`) was removed in V10-00; no DocHost project or document libraries. |
+| More cleanup features CL16–CL32 | V9-28…37 | Not implemented. |
+| Download manager “all MDM features” | V9-84/85 | Engine vendored and wrapped; page, queue, browser integration and MOTW exist. **Not integrated:** video/gallery (yt-dlp/ffmpeg/gallery-dl), torrents, scheduler UI, bandwidth UI, link grabber, site rules UI, mirrors UI, statistics, mini mode, local API, MCP, CLI, import/export and update flow. V9-84 delivered the off-by-default gates. |
+| FPM's own auto-update | not planned in v9 | **Absent.** Only winget-based updates for other apps exist (`AppUpdatesViewModel`). |
 

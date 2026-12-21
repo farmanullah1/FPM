@@ -1,6 +1,6 @@
 # Vendored upstream code
 
-Nothing is vendored yet. The rules below were fixed before the first copy (cards V9-80, V9-81).
+Two upstream crates are vendored: `mdm-engine` and the test-only `mdm-labserver` (see the table below; measured 2026-12-21 at 67 and 23 Rust files). The rules below were fixed before the first copy (cards V9-80, V9-81).
 
 | Crate (in `rust/crates/`) | Upstream project | Upstream commit | Licence | Date vendored | Local changes |
 |---|---|---|---|---|---|
@@ -96,7 +96,7 @@ unless a later sync says otherwise.
    were checked the same way — see `docs/legal/DOWNLOADS_DEPENDENCIES.md` (53/53 resolved,
    two licence-list actions recorded there).
 
-None of this is done yet: nothing was copied, nothing was built, nothing was downloaded.
+Status note (updated 2026-12-21): the first copy is done — `mdm-engine` and `mdm-labserver` are vendored, built and tested in this workspace (see the table above and `rust/Cargo.lock`); the remaining planned crates are still not copied.
 
 ## FPM's own crates
 

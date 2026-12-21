@@ -6,7 +6,6 @@ using PCManager.Core.Rules;
 using PCManager.Services.Abstractions;
 using PCManager.Services.Activity;
 using PCManager.Services.Cleanup;
-using PCManager.Services.Documents;
 using Xunit;
 
 namespace PCManager.Tests;
@@ -133,14 +132,5 @@ public sealed class V9_85_DownloadsIntegrationsTests
         var installersCategory = rule.Categories.First(c => c.Name == "Installers");
         Assert.Contains(".exe", installersCategory.Extensions);
         Assert.Contains(".msi", installersCategory.Extensions);
-    }
-
-    [Fact]
-    public void DocumentsService_returns_false_for_nonexistent_file()
-    {
-        var service = new DocumentsService();
-
-        Assert.False(service.OpenFile(@"C:\nonexistent\file.pdf"));
-        Assert.False(service.OpenContainingFolder(@"C:\nonexistent\file.pdf"));
     }
 }

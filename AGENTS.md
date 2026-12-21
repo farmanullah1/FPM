@@ -1,6 +1,6 @@
 # FPM — agent instructions
 
-FPM is a WPF Windows PC manager (`app/PCManager.sln`) on **.NET 10 LTS** (retargeted in card V9-49; .NET 8 support ended 2026-11-10, and the `net8` branch is the rollback until v1.0.0 is tagged), with a planned Rust download-engine sidecar under `rust/`. This file is the entry point for any
+FPM is a WPF Windows PC manager (`app/PCManager.sln`) on **.NET 10 LTS** (retargeted in card V9-49; .NET 8 support ended 2026-11-10), with an existing Rust download sidecar under `rust/` and a planned full Rust port tracked in `FPM_Master_Plan_v10.md`. Current branch is `main`; a `net10` branch exists as an older merged pointer; there is no `net8` branch and no `pre-net10` or `v1.0.0` tag (checked 2026-12-21; V10-01 confirms remote state). This file is the entry point for any
 coding agent. Read it first, then only the documents the current card needs.
 
 ## Start here
@@ -9,8 +9,8 @@ coding agent. Read it first, then only the documents the current card needs.
 0b. **`FPM_Master_Plan_v10.md` (repo root, tracked) — the current plan; v10.1 wins over v9.** Read §0–§5, §10 and §20. First card: **V10-R0-01** (`rust-anything`, write `docs/dev/RUST_PORT_NOTES.md`), then V10-00, V10-01, V10-02. New Rust skills are in `docs/readiness/skills/` (`fpm-rust-anything`, `fpm-rust-port-parity`, `fpm-rust-app-standards`, `fpm-win-ffi-safety`, `fpm-rust-ui-toolkit`, `fpm-rust-cleanup-safety`, `fpm-rust-testing`, `fpm-update-safety`, `fpm-rust-git-release`, `fpm-rust-agent-workflow`).
 1. `docs/freebuff/v9/FPM_V9_00_START_HERE.md` (tracked) — the v9 plan entry point: prompts, laws L1–L29, decisions, canonical card order.
    Then **only** your card file `docs/freebuff/v9/cards/<ID>.md` and the slice files (`FPM_V9_01…08`) it names. Full text: `FPM_Master_Plan_v9.md` (repo root, tracked).
-   Current position (2026-12-20): **V9-12 DONE** (Audio Guard UI/tray/`--background`/auto-start/installer cleanup, last open v9 plan card); all v9 plan cards are DONE and `docs/readiness/FEATURE_AUDIT.md` has 0 status cells marked `Not checked`. Remaining items are owner-gated: V9-01b history rewrite (agent pushes only when the owner confirms it in the session), V9-26 draft release assets, v1.0.0 tag, GitHub settings/signing, and hardware/VM matrices.
-   Precedence: **v9** → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
+   All **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented — see `FPM_Master_Plan_v10.md` §1.1 and `docs/readiness/FEATURE_AUDIT.md` §4 (Planned, not built). Live position is kept only in `AGENT_STATE.md`.
+   Precedence: **v10.1** → v9 → `FPM_Master_Plan_v8.2.md` (V8 history; its cards are DONE except V8-23) → `FPM_Master_Plan_v8.1.md` (superseded) → older FreeBuff/v7/v6 files (history only).
 2. `docs/freebuff/FPM_FreeBuff_00_START_HERE.md` §1–§4 — the working protocol (one card per
    session; never invent paths/APIs/versions; 0 warnings/0 errors; commit after each green card).
 3. `docs/readiness/README.md` — scope, success criteria, phase gates, definition of done.
@@ -18,7 +18,7 @@ coding agent. Read it first, then only the documents the current card needs.
 5. `docs/readiness/PROGRESS_LOG.md` — the only place progress is evidenced.
 
 `docs/readiness/skills/` contains project skills that must be applied on every card: `fpm-wpf-verification.md`, `fpm-safety-contract.md`,
-`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md` (and `-rust.md` when Rust is touched), `fpm-scripts-and-registry-safety.md` (debloat/helper/ADB), plus `fpm-downloads-safety.md`, `fpm-audio-safety.md`, `fpm-documents-safety.md` for those features. They are repo files because
+`fpm-agent-operating-rules.md`, `fpm-coding-standards-dotnet.md` (oracle fixes only), `fpm-coding-standards-rust.md`, `fpm-scripts-and-registry-safety.md`, plus `fpm-downloads-safety.md`, `fpm-audio-safety.md`, `fpm-documents-safety.md` for those features. The ten v10 Rust skills (`fpm-rust-anything.md`, `fpm-rust-port-parity.md`, `fpm-rust-app-standards.md`, `fpm-win-ffi-safety.md`, `fpm-rust-ui-toolkit.md`, `fpm-rust-cleanup-safety.md`, `fpm-rust-testing.md`, `fpm-update-safety.md`, `fpm-rust-git-release.md`, `fpm-rust-agent-workflow.md`) are listed in `docs/readiness/skills/README.md`. They are repo files because
 the account skill library is full; read them directly.
 
 Paste-ready session prompts (start, resume, evidence-only, screenshot comparison) are in `docs/freebuff/v9/FPM_V9_00_START_HERE.md` §2.

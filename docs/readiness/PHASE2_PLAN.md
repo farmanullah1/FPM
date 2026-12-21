@@ -6,7 +6,22 @@ everything they do not cover. No card is started before its dependencies and ent
 
 ## 1. Current position
 
-**Handoff update (2026-12-20):** **V9-12 DONE** (last open v9 plan card: Audio Guard UI/tray/`--background`/auto-start/installer cleanup) after **V9-97**; `FEATURE_AUDIT.md` has **0 status cells** marked `Not checked`; branch `main`; Debug build **0 / 0**; tests **1209 / 1209**; live smoke 3/3, feature UIA 32/32, Audio Guard 8-combo Light/Dark x 360/460/640/1280 UIA pass. All v9 plan cards are DONE; remaining work is owner-gated (V9-01b rewrite, V9-26 draft assets, v1.0.0 tag, hardware/VM matrices, `cargo deny`/`cargo audit`, Inno Setup). Full evidence is in `PROGRESS_LOG.md`; live state is in `AGENT_STATE.md`. The 2026-11-29 phase-1 note below is kept as history.
+**Handoff update (2026-12-21, V10-00):** the active plan is **v10.1** (`FPM_Master_Plan_v10.md`): Rust conversion first on `rust-port` (V10-R0-01 DONE), then parity v2.0.0, then new features. All **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; **later v9 waves were never written and are NOT implemented** — see `FEATURE_AUDIT.md` §4 and the summary table below. `FEATURE_AUDIT.md` has **0 status cells** marked `Not checked` for **existing** features only. Current branch `main`; last verified C# build **0 / 0**, tests **1214 / 1214** after V10-00 removed the unused Documents placeholder (was 1215 / 1215), smoke/a11y/UI audits green; live position is in `AGENT_STATE.md`. Remaining owner-gated/unproven items: V9-01b rewrite, V9-26 draft assets, v1.0.0 tag, GitHub settings/signing, hardware/VM matrices, `cargo deny`/`cargo audit`/`gitleaks` (V10-02), Inno Setup installer (V10-03), clippy exclusion of vendored crates (V10-02 ratchet). The 2026-11-29 phase-1 note below is kept as history.
+
+### Planned, not built (v10 §1.1, checked 2026-12-21)
+| Owner request | Plan card(s) | State in code |
+|---|---|---|
+| Deep Cleaner v2 (orphans, wider scope, scoring) | V9-13/14/15 | Not implemented |
+| Process v2 (icons, grouping, insights) | V9-16/17 | Not implemented |
+| About page with logo/name/email | V9-06 | Partial; `AuthorInfo.Email` is null |
+| Maximize hover with several sizes | V9-19/20 | Not implemented (Snap Layouts handshake only) |
+| Toolbar v2, popups v2, scroll/motion polish | V9-42…45, 07–09 | Not implemented as planned (v8 toolbar exists) |
+| Organizer (favorites, modes, timeline) | V9-38…41 | Models only (`Core/Organizer/OrganizerModels.cs`) |
+| Toolbox v2 | V9-21/22 | Not implemented beyond the 25 audited tools |
+| Documents suite (17 families, full editing) | V9-50…72, 86 | Essentially absent; placeholder service removed in V10-00 |
+| More cleanup features CL16–CL32 | V9-28…37 | Not implemented |
+| Download manager all MDM features | V9-84/85 | Engine wrapped/page wired; video/gallery, torrents, scheduler/bandwidth UI, link grabber, site rules, mirrors, statistics, mini mode, local API/MCP/CLI, import/export and update flow not integrated |
+| FPM's own auto-update | not planned in v9 | Absent (only winget updates for other apps) |
 
 Committed: **G0, R1, R2, R4, U1–U12, W1–W5, T1, D1–D5, A1–A7** plus the typed T3–T4
 layout/memory polish and R3/R5/R6 release work. Several UI cards remain **partial** on runtime
