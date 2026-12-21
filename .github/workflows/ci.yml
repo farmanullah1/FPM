@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, rust-port]
   pull_request:
   workflow_dispatch:
 
@@ -77,7 +77,7 @@ jobs:
   rust:
     name: Rust (fmt, clippy, test)
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: rust
@@ -111,6 +111,48 @@ jobs:
       # The vendored engine's tests run against the vendored loopback lab server: no Internet, ever.
       - name: Test
         run: cargo test --workspace --locked
+
+      # Law L36: validate committed golden vectors in Rust (C# oracle checked in build-test).
+      - name: Differential golden vectors (L36)
+        run: cargo test -p fpm-golden --locked
+
+      - name: Supply-chain deny and audit
+        shell: powershell
+        run: |
+          if (-not (Get-Command cargo-deny -ErrorAction SilentlyContinue)) {
+            cargo install --locked cargo-deny
+          }
+          if (-not (Get-Command cargo-audit -ErrorAction SilentlyContinue)) {
+            cargo install --locked cargo-audit
+          }
+          cargo deny check
+          cargo audit
+
+      - name: Generate Rust SBOM
+        run: python ../tools/generate-rust-sbom.py
+
+      - name: Upload Rust SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-rust
+          path: installer-output/sbom-rust.cdx.json
+          if-no-files-found: error
+
+  repo-gates:
+    name: Repo gates (audit, ignore)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Repo audit
+        run: python tools/repo-audit.py
+
+      - name: Ignore case check
+        run: python tools/ignore-check.py
 
   secret-scan:
     name: Secret scan (full history)

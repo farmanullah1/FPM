@@ -4288,6 +4288,16 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **Not checked:** true storage-cold/reboot startup or scan; the owner's normal splash path; a real Downloads page (or any real page) with 10,000 rows; Rust startup, idle RAM, real scan against the C# cache roots, scan frame pacing or a real 10,000-row UI scroll (Rust UI does not exist yet); 40 Hz display behaviour (panel now 60 Hz); a new 60-minute soak; identical-input C#/Rust scan comparison; `actionlint` (not installed); CI run on GitHub after this push; owner acceptance for the idle tray miss and the 40 Hz → 60 Hz display fact.
 
 
+### V10-R0-07 — CI for `rust-port` (2026-12-21) — DONE
+
+- Added `tools/generate-rust-sbom.py` (Python stdlib `tomllib`, zero network/downloads) producing reproducible CycloneDX 1.5 JSON (`installer-output/sbom-rust.cdx.json`) from `rust/Cargo.lock`, matching `tools/generate-sbom.ps1`'s deterministic serial derivation.
+- Updated `.github/workflows/ci.yml` (169 lines, LF preserved):
+  - `push.branches: [main, rust-port]`
+  - Added `repo-gates` job (`actions/checkout` pinned SHA `3d3c42e5aac5ba805825da76410c181273ba90b1`, `python tools/repo-audit.py`, `python tools/ignore-check.py`).
+  - Extended `rust` job (`timeout-minutes: 40`): explicit `Differential golden vectors (L36)` (`cargo test -p fpm-golden --locked`), `Supply-chain deny and audit` (`cargo install --locked` if missing + `cargo deny check` + `cargo audit`), `Generate Rust SBOM`, and `Upload Rust SBOM` (`sbom-rust`). C# oracle `build-test` and `ui-gates` jobs kept intact.
+- Verified locally: `generate-rust-sbom.py` emitted **411 components**, deterministic across two runs (`sha256=982F0C4A3EDEA95A77F01296121EF2212CB8D6AC160FB49387969B859743823A`); `ci.yml` LF-only (169 lines); `cargo test -p fpm-golden --locked` **2 passed, 0 failed, 0 ignored**; `tools/rust-no-network-test.py` **L35 OK** (3 guarded crates, 10 allow-listed).
+- **Not checked:** actual GitHub Actions run (requires push in V10-R0-08), `actionlint` (not installed), PyYAML syntax parse (no PyYAML installed), C# build/test rerun (no C# change).
+
 ### V10-R0-06 — UI framework spike (2026-12-21) — DONE
 
 - Verified candidate versions, licences, and URLs from the local Cargo registry (and crates.io search for `tauri`) and inspected `reference/misterdownloadmanager/crates/app/Cargo.toml` (`mdm-app` uses `eframe`/`egui`/`egui_extras` + `unicode-bidi` + `DirectWrite`).
