@@ -110,17 +110,24 @@ foreach ($theme in @('Light', 'Dark')) {
         $win = Find-Window -ProcessId $proc.Id -Title 'FPM DEV'
         if (-not $win) { throw "FPM DEV did not appear for $theme" }
         $hwnd = [IntPtr]$win.Current.NativeWindowHandle
+        # Navigate to Settings at 1280 (where the rail is visible), then resize.
+        [void][SettingsAuditWin32]::SetCursorPos(400, 10)
+        [void][SettingsAuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, 1280, 900, 0x0040)
+        [void][SettingsAuditWin32]::SetForegroundWindow($hwnd)
+        Start-Sleep -Milliseconds 350
+        $expanders = @()
+        for ($try = 0; $try -lt 6 -and $expanders.Count -eq 0; $try++) {
+            [void](Select-Named $win 'Settings')
+            Start-Sleep -Milliseconds 600
+            $expanders = @(Get-Expanders $win)
+        }
+        if ($expanders.Count -eq 0) { throw "Settings sections not found after navigation ($theme)" }
         foreach ($width in $widths) {
             [void][SettingsAuditWin32]::SetCursorPos(400, 10)
             [void][SettingsAuditWin32]::SetWindowPos($hwnd, [IntPtr]::Zero, 40, 40, $width, $heights[$width], 0x0040)
             [void][SettingsAuditWin32]::SetForegroundWindow($hwnd)
             Start-Sleep -Milliseconds 300
-            $expanders = @()
-            for ($try = 0; $try -lt 6 -and $expanders.Count -eq 0; $try++) {
-                [void](Select-Named $win 'Settings')
-                Start-Sleep -Milliseconds 600
-                $expanders = @(Get-Expanders $win)
-            }
+            $expanders = @(Get-Expanders $win)
             if ($expanders.Count -eq 0) { throw "Settings sections not found at $width ($theme)" }
             for ($i = 0; $i -lt $expanders.Count; $i++) {
                 foreach ($other in $expanders) { Set-Expanded $other $false }
