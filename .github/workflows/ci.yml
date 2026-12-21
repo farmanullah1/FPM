@@ -97,6 +97,10 @@ jobs:
       - name: Format
         run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-golden -p fpm-win -p fpm-bench
 
+      # Law L35: only the allow-listed crates may pull network crates or network features.
+      - name: No-network check (L35)
+        run: python ../tools/rust-no-network-test.py
+
       - name: Clippy (warnings are errors)
         run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings
 
