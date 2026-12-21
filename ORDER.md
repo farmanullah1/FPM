@@ -44,7 +44,7 @@ This file is tracked for handoff (D-085, D-087). It exists because your context 
 | MDM crates | Adopt engine, ipc, tools, nmhost, torrent, cli, mcp (API/MCP/torrents **off by default**); labserver for tests; `mdm-extract` only if licence clean; defer aria2/debrid/gallery-dl; exclude remote/geo; Android app out of scope |
 | Documents | Inside FPM, full editing for all families |
 | Size | No longer a concern |
-| Branch | `main` is current (.NET 10). `net10` exists locally/remotely at an older merged commit (not a rollback); no `net8` branch; only tag `readiness-baseline-ccdbff4`; `v1.0.0` and `pre-net10` tags do not exist (checked 2026-12-21; V10-01 confirms GitHub state). v10.1 port branch will be `rust-port` (V10-R0-08). Merge with a **merge commit**, never squash, never force-push `main` |
+| Branch | `main` is current (.NET 10). `net10` exists locally/remotely at an older merged commit (not a rollback); no `net8` branch; **no remote tags** (a local-only tag `readiness-baseline-ccdbff4` exists); `v1.0.0` and `pre-net10` tags do not exist (checked 2026-12-21; see `docs/readiness/V10_REMOTE_CHECK.md`). v10.1 port branch will be `rust-port` (V10-R0-08). Merge with a **merge commit**, never squash, never force-push `main` |
 | Agent model | You: short cards, explicit steps, check your own work against the card's "Done when" |
 Everything not answered: `docs/freebuff/v9/OPEN_QUESTIONS.md` defaults apply.
 
@@ -105,7 +105,7 @@ Gates are hard stops. ⚑ = the owner runs it.
 
 ## 9. Current position (pointer only)
 - **Live position is kept only in `AGENT_STATE.md`** (v10 §1.2 item 4). Stable truth: all **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented (table below; full matrix in `FEATURE_AUDIT.md` §4).
-- **Active plan:** `FPM_Master_Plan_v10.md` (v10.1). **Next cards:** V10-01, V10-02, then V10-R0-02…08 (live state in `AGENT_STATE.md`).
+- **Active plan:** `FPM_Master_Plan_v10.md` (v10.1). **Next cards:** V10-02, then V10-R0-02…08 (live state in `AGENT_STATE.md`).
 - **Known unproven gates:** no Inno Setup installer built from this tree (`ISCC.exe` absent; V10-03), `cargo deny`/`cargo audit`/`gitleaks` not installed (V10-02), `clippy -D warnings` excludes the two vendored crates until the V10-02 ratchet, and V9-01b history rewrite is owner-gated.
 
 ### Planned, not built (v10 §1.1, checked 2026-12-21)
