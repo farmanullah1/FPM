@@ -4495,3 +4495,17 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
   - Line counts rechecked: all rules sources ≤ 311, golden test 228, C# test files ≤ 257, golden JSON ≤ 298.
 - **Config/docs updated:** `ci.yml` fmt list and golden-diff `cargo test` include `-p fpm-rules -p fpm-settings`; `contracts/golden/README.md` lists the three new behaviour files; `docs/dev/CRATES.md` marks the crate.
 - **Not checked:** GitHub CI run for this commit; `cargo deny`/`cargo audit`/gitleaks/SBOM not rerun; no Rust binary consumes `fpm-rules` yet; no UI, installer or live app run.
+
+### V10-R1-04 — fpm-i18n (2026-12-22) — DONE
+
+- **Scope (card):** load `data/i18n/*.json` (from `tools/resx-to-json.py`), English fallback, RTL flag; done when key-parity report and live switch test pass.
+- **Implementation:** `rust/crates/i18n` (`fpm-i18n`, `#![forbid(unsafe_code)]`, workspace lints, dep `serde_json` only): `Catalog` (`add_json`/`add_file`/`add_directory`, `get` with English fallback, `text`, `format`/`format_in` with `{0}`/`{1}` placeholders, `set_language` live switch returning `LocalizedStrings { language, right_to_left, direction }`, `right_to_left`, `languages`, `parity`), `Error` (`Io`/`InvalidJson`/`NotTextMap`), `Direction` (`LeftToRight`/`RightToLeft`), `direction_for`/`primary_subtag`/`is_right_to_left`, `KeyParity` (`total`/`translated`/`missing`/`extra`/`percent`/`summary`). RTL set from `fpm-i18n-rtl-fonts`: `ur`/`sd`/`ar`/`fa`/`ps`/`pa-Arab`; `hi`/`en` LTR. `en.json` and `ur.json` embedded via `include_str!`; `embedded_catalog()` test helper loads both. `data/i18n/` has `en` (1,272 strings) and `ur` (26 strings).
+- **Parity report (the card's done-when):** `Catalog::parity()` returns `Vec<KeyParity>`; Urdu: `total=1272`, `translated=26`, `missing=1246`, `extra=[]` (2%), all 26 Urdu keys exist in English.
+- **Live switch test (the card's done-when):** `set_language("ur")` changes `get("Home")` from `"Home"` to `"ہوم"` and `right_to_left` from `false` to `true`; `set_language("en")` restores; unknown tag falls back to English; missing key returns the key itself; invalid JSON / non-text-map rejected.
+- **Commands and results:**
+  - `cargo fmt -p fpm-i18n -- --check` → exit 0
+  - `cargo clippy -p fpm-i18n --all-targets --locked -- -D warnings` → exit 0
+  - `cargo test -p fpm-i18n --locked` → **16 passed, 0 failed** (0 unit + 13 catalog + 3 parity)
+  - `cargo test --workspace --locked` → workspace still green
+- **Config/docs updated:** CHANGELOG.md `[Unreleased]` entry; AGENT_STATE.md current-position entry.
+- **Not checked:** Rust UI consuming `fpm-i18n`, live RTL layout audit (360/640/1280), Hindi/Sindhi catalogs, `cargo deny`/`cargo audit`/gitleaks/SBOM rerun, GitHub CI run for this commit.

@@ -1077,6 +1077,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-i18n"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "fpm-rules"
 version = "0.1.0"
 dependencies = [
