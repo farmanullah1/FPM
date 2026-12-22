@@ -9,7 +9,7 @@
 | fpm-features | feature registry, chooser state (§22) | no | no |
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
 | fpm-alpha | alpha side-by-side identity and one-way v1 data import (V10-R0-09; added in R0) | no | no |
-| fpm-diag | local crash reports, watchdog, redacted logs | no | no |
+| fpm-diag | local redacted crash reports, panic hook, heartbeat watchdog (added in V10-R1-05) | no | no |
 | fpm-cleanup | SafetyGuard, scanner, plan, executor, quarantine, history | no | no |
 | fpm-cleaner-ai | scoring/orphan engine (rules + weights, no network) | no | no |
 | fpm-system | process, startup, memory, storage, health, protection, restore | no | no |

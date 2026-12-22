@@ -4526,6 +4526,23 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 
 ### V10-R1-05 — fpm-diag (2026-12-22) — DONE
 
+- **Scope (card):** panic hook with local redacted report; watchdog. Done when a planted panic writes a redacted file.
+- **Implementation:** `rust/crates/diag` (`fpm-diag`, dep `fpm-core` only, `#![forbid(unsafe_code)]`, workspace lints):
+  - `CrashReport` (source, message, optional location/backtrace, cause list) with `format_report`, `write_report`, `write_report_with_context` and `watchdog_report()`. Text follows the C# `CrashReportFormatter` report (header, UTC timestamp, source, OS, runtime, message, location, `--- Cause N ---` blocks capped at `MAX_CAUSES = 6`, backtrace). Every text passes through `fpm_core::redact_text` first, so user names become `%USERPROFILE%` / `$HOME`. Files are `crash-YYYYMMDD-HHMMSS-mmm.txt`; a second crash in the same millisecond gets `-1`, `-2` instead of overwriting.
+  - `install_panic_hook(folder)`, `set_report_folder`, `report_folder`: one process-wide hook writes the redacted report, then runs the previous hook so the panic still reaches stderr. A failing write is ignored so the hook cannot recurse.
+  - `Watchdog` (`start`, `start_with_defaults`, `heartbeat`, `stall_count`, `last_stall_ms`, `threshold`, `poll_interval`, `stop`; `Drop` stops and joins): 2 s threshold and 500 ms poll as in C# `UiThreadWatchdog`; one `Stall` per missing heartbeat gap, cleared by the next heartbeat; background thread wakes on a condition variable so `stop` is immediate.
+  - `timestamp` module: UTC formatting and file stamps without a calendar dependency.
+- **Commands and results:**
+  - `cargo test -p fpm-diag` → **12 passed, 0 failed** (2 timestamp, 1 planted panic in its own test binary: one redacted `crash-*.txt`, no user name, and a second panic adds a second file, 5 report, 4 watchdog).
+  - `cargo clippy -p fpm-diag --all-targets -- -D warnings` → exit 0; `cargo fmt --check` (workspace) → exit 0; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` → exit 0.
+  - `cargo test --workspace --locked` → one flaky vendored failure (`mdm-engine` e2e `a_silent_connection_does_not_hold_the_end`); `cargo test -p mdm-engine --test e2e --locked` alone → **121 passed, 0 failed**.
+  - `python tools/rust-no-network-test.py` → L35 OK, **9 guarded crates** incl. `fpm-diag`. Line counts: 32–183 per file, all under 400.
+- **Concurrent session:** it had started `fpm-diag` with a different design (`PanicHook` handle, mpsc watchdog that re-reports on every interval, `I18nError`-style error type). One design was kept (C#-matching: one report per stall, hook re-installable), incompatible helpers were removed, and clippy items were fixed.
+- **Config/docs updated:** CI fmt list includes `-p fpm-diag`; `docs/dev/CRATES.md`, `CHANGELOG.md`, `AGENT_STATE.md`.
+- **Not checked:** no Rust app shell calls `install_panic_hook` or starts `Watchdog` yet, so the file write is proven by a test panic and not by a running app; no OS version string from Win32 (reports `windows x86_64`); `cargo deny`/`audit`/gitleaks/SBOM and GitHub CI not run for this commit.
+
+### V10-R1-05 — fpm-diag (2026-12-22) — DONE
+
 - **Scope (card):** panic hook with local redacted report; watchdog; done when a planted panic writes a redacted file.
 - **Implementation:** `rust/crates/diag` (`fpm-diag`, `#![forbid(unsafe_code)]`, workspace lints, deps `fpm-core`/`serde`/`serde_json` only):
   - Panic hook: `install_panic_hook(folder)` writes a redacted `crash-YYYYMMDD-HHMMSS-mmm.txt` on every panic (paths/user names redacted via `fpm_core::redact_text`, backtrace captured, previous hook still runs); `set_report_folder`/`report_folder` configure the output directory. Safe to call more than once (installs once).
