@@ -15,7 +15,8 @@
         "height": 720,
         "minWidth": 360,
         "minHeight": 480,
-        "decorations": false
+        "decorations": false,
+        "browserAcceleratorKeys": false
       }
     ],
     "security": {

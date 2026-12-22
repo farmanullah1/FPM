@@ -9,31 +9,87 @@
 <body>
   <header class="titlebar" data-tauri-drag-region>
     <span class="app-title" data-tauri-drag-region>FPM</span>
+    <div class="titlebar-nav">
+      <button id="back" type="button" aria-label="Back" title="Back" disabled>&#8249;</button>
+      <button id="forward" type="button" aria-label="Forward" title="Forward" disabled>&#8250;</button>
+    </div>
     <div class="window-controls">
       <button id="minimize" type="button" aria-label="Minimize" title="Minimize">&#8211;</button>
       <button id="maximize" type="button" aria-label="Maximize" title="Maximize">&#9633;</button>
       <button id="close" type="button" aria-label="Close" title="Close">&#10005;</button>
     </div>
   </header>
-  <main class="shell">
-    <h1>Farmanullah PC Manager</h1>
-    <p class="subtitle">Rust port shell — Tauri 2 + WebView2</p>
-    <section class="card" aria-label="Appearance">
-      <h2>Appearance</h2>
-      <div class="row">
-        <span id="theme-label">Theme</span>
-        <div class="segmented" role="group" aria-labelledby="theme-label">
-          <button type="button" id="theme-light" aria-pressed="false">Light</button>
-          <button type="button" id="theme-dark" aria-pressed="false">Dark</button>
-          <button type="button" id="theme-system" aria-pressed="true">System</button>
+
+  <div class="layout">
+    <nav id="rail" class="nav-rail" aria-label="Pages"></nav>
+
+    <main class="content">
+      <header class="page-header">
+        <h1 id="page-title">Home</h1>
+        <p id="page-subtitle" class="subtitle">Boost and health</p>
+        <p id="page-status" class="status" role="status">Not refreshed yet</p>
+        <p id="page-note" class="note">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
+      </header>
+
+      <section class="card" aria-label="Appearance">
+        <h2>Appearance</h2>
+        <div class="row">
+          <span id="theme-label">Theme</span>
+          <div class="segmented" role="group" aria-labelledby="theme-label">
+            <button type="button" id="theme-light" aria-pressed="false">Light</button>
+            <button type="button" id="theme-dark" aria-pressed="false">Dark</button>
+            <button type="button" id="theme-system" aria-pressed="true">System</button>
+          </div>
         </div>
+        <div class="row">
+          <label for="reduce-motion">Reduce motion</label>
+          <input id="reduce-motion" type="checkbox">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav id="compact-bar" class="compact-bar" aria-label="Primary pages"></nav>
+
+  <div id="palette-overlay" class="overlay" hidden>
+    <section class="panel palette-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-head">
+        <input id="PaletteQuery" type="text" aria-label="Command palette search"
+               placeholder="Search commands" autocomplete="off" spellcheck="false">
+        <button id="palette-close" type="button" aria-label="Close command palette" title="Close">&#10005;</button>
       </div>
-      <div class="row">
-        <label for="reduce-motion">Reduce motion</label>
-        <input id="reduce-motion" type="checkbox">
-      </div>
+      <ul id="palette-list" class="palette-list" role="listbox" aria-label="Command palette results"></ul>
+      <p id="palette-empty" class="empty" hidden>No command matches this search</p>
     </section>
-  </main>
+  </div>
+
+  <div id="shortcuts-overlay" class="overlay" hidden>
+    <section class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <div class="sheet-head">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button id="shortcuts-close" type="button" aria-label="Close keyboard shortcuts" title="Close">&#10005;</button>
+      </div>
+      <ul id="shortcuts-list" class="shortcut-list"></ul>
+    </section>
+  </div>
+
+  <div id="help-overlay" class="overlay" hidden>
+    <section class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Help</p>
+          <h2 id="help-title">Home</h2>
+        </div>
+        <button id="help-close" type="button" aria-label="Close help" title="Close">&#10005;</button>
+      </div>
+      <p id="help-summary" class="subtitle"></p>
+      <ul id="help-points" class="help-points"></ul>
+    </section>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="nav.js"></script>
+  <script src="overlays.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
