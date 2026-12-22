@@ -37,6 +37,7 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="110" />
@@ -60,6 +61,11 @@
                                     <TextBlock Grid.Row="5" Text="{Binding Path=[Ui_879f0b1bef], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
                                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding AboutChannelText}"
                                                Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}" />
+                                    <TextBlock Grid.Row="6" Text="{Binding Path=[Ui_9e2c7a41], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource CaptionText}" Visibility="{Binding AboutEmailVisible, Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding AboutEmailText}"
+                                               Style="{StaticResource CaptionText}" Margin="{StaticResource Thickness.Top.1}"
+                                               AutomationProperties.Name="{loc:Name Ui_3d7f5b09}"
+                                               Visibility="{Binding AboutEmailVisible, Converter={StaticResource BoolToVisibility}}" />
                                 </Grid>
                             </StackPanel>
                         </Border>

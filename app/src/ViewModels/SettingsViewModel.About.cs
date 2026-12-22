@@ -41,6 +41,9 @@ public sealed partial class SettingsViewModel
         : "Release";
 #endif
 
+    public string AboutEmailText => AuthorInfo.Email ?? string.Empty;
+    public bool AboutEmailVisible => AuthorInfo.IsEmailVisible(AuthorInfo.Email);
+
     public string VersionText => $"Version {AppInfo.Version} · commit {AppInfo.CommitShort}";
 
     private void InitializeAbout()

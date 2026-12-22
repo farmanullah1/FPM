@@ -12,8 +12,11 @@ public static class AuthorInfo
     public const string Repository = "https://github.com/farmanullah1/FPM";
 
     /// <summary>
-    /// The owner agreed to show an email address (Q-B) but has not supplied it. Leave null until the owner gives it;
-    /// the About page hides the row when this is null. Never guess an address.
+    /// The owner supplied this address (Q-B). The About page shows the email row only when this is non-blank;
+    /// it stays hidden when null. Never guess an address.
     /// </summary>
-    public static readonly string? Email = null;
+    public static readonly string? Email = "farmanullahansari999@gmail.com";
+
+    /// <summary>True when <paramref name="email"/> is a non-blank address; drives the About row visibility.</summary>
+    public static bool IsEmailVisible(string? email) => !string.IsNullOrWhiteSpace(email);
 }

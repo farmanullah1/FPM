@@ -528,6 +528,8 @@
   <data name="Ui_865d105e6a" xml:space="preserve"><value>Export growth history</value></data>
   <data name="Ui_8695f04c44" xml:space="preserve"><value>Taskbar troubleshoot fixes</value></data>
   <data name="Ui_879f0b1bef" xml:space="preserve"><value>Channel</value></data>
+  <data name="Ui_9e2c7a41" xml:space="preserve"><value>Email</value></data>
+  <data name="Ui_3d7f5b09" xml:space="preserve"><value>Email address</value></data>
   <data name="Ui_87e4fbaf07" xml:space="preserve"><value>Create local feedback bundle</value></data>
   <data name="Ui_881de86fcf" xml:space="preserve"><value>Leftover app name</value></data>
   <data name="Ui_884fe5740a" xml:space="preserve"><value>Keep case</value></data>
