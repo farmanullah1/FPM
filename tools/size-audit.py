@@ -5,6 +5,8 @@ Usage:
   python tools/size-audit.py --root <project folder> [--top 25]            # report only (default)
   python tools/size-audit.py --root <project folder> --clean               # dry run: lists what WOULD be deleted
   python tools/size-audit.py --root <project folder> --clean --yes         # really deletes that list
+  Add --keep artifacts,installer-output (comma-separated repo-relative folders) to protect folders the
+  owner chose to keep even though they are regenerable (for example artifacts/ui-spike captures).
 
 Deletes only directories that are safe to rebuild, and only when proven by a sibling marker file:
   bin, obj      next to a *.csproj          target        next to Cargo.toml
@@ -102,6 +104,7 @@ def main(argv=None):
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--clean", action="store_true")
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--keep", default="", help="comma-separated repo-relative folders to keep (never deleted)")
     a = ap.parse_args(argv)
     root = os.path.realpath(a.root)
     if not os.path.isdir(root) or not (os.path.isdir(os.path.join(root, ".git")) or os.path.isfile(os.path.join(root, "app", "PCManager.sln"))
@@ -118,16 +121,27 @@ def main(argv=None):
     for size, name in rows[: a.top]:
         print(f"  {human(size):>10}  {name}/")
     found = find_regenerable(root)
-    sized = sorted(((dir_size(p), p) for p in found), reverse=True)
+    keep = {os.path.normcase(os.path.normpath(k.strip())) for k in a.keep.split(",") if k.strip()}
+
+    def is_kept(path):
+        rel = os.path.normcase(os.path.relpath(path, root))
+        return any(rel == k or rel.startswith(k + os.sep) for k in keep)
+
+    sized_all = sorted(((dir_size(p), p) for p in found), reverse=True)
+    kept = [(s, p) for s, p in sized_all if is_kept(p)]
+    sized = [(s, p) for s, p in sized_all if not is_kept(p)]
     total = sum(s for s, _ in sized)
-    print(f"\nRegenerable build output found: {len(sized)} folder(s), {human(total)}")
+    print(f"\nRegenerable build output found: {len(sized_all)} folder(s), {human(sum(s for s, _ in sized_all))}")
+    if kept:
+        print(f"Kept by --keep: {len(kept)} folder(s), {human(sum(s for s, _ in kept))}")
+    print(f"Selected for deletion: {len(sized)} folder(s), {human(total)}")
     for size, p in sized[: a.top]:
         print(f"  {human(size):>10}  {os.path.relpath(p, root)}")
     git = os.path.join(root, ".git")
     if os.path.isdir(git):
         print(f"\n.git size: {human(dir_size(git))}  (if large: run `git count-objects -vH`, then `git gc --prune=now`; big blobs in history need the history rewrite)")
     if not a.clean:
-        print("\nReport only. Nothing was deleted. Add --clean to preview, --clean --yes to delete the regenerable list above.")
+        print("\nReport only. Nothing was deleted. Add --clean to preview, --clean --yes to delete the selected list above.")
         return 0
     if not a.yes:
         print("\nDRY RUN: these would be deleted (add --yes to delete):")

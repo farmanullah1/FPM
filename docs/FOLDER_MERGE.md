@@ -46,3 +46,31 @@ confirmation in the session; the plan's stop rule is therefore satisfied for thi
 - Folder B was removed with `git worktree remove --force ../fpm-v10-r0-07`; `git worktree list`
   now shows only the destination folder.
 - Size audit: see `PROGRESS_LOG.md` entry for `V10-R0-10` / folder merge.
+
+## Size audit (2026-12-22, V10-R0-10)
+
+- **Read-only audit:** `python tools/size-audit.py --root . --top 25` → before ≈ **70.2 GB**:
+  `rust/` 57.7 GB (`rust/target`), `artifacts/` 6.1 GB, `reference/` 2.7 GB, `publish/` 1.5 GB,
+  `.git/` 1.2 GB, `app/` 738.6 MB, `installer-output/` 136.4 MB, `investigation.cany/` 62.9 MB,
+  other ignored/tracked folders small. Regenerable list: **28 folders, 66.1 GB**. `--clean` dry
+  run listed them; nothing was deleted.
+- **Owner decision (2026-12-22):** approve deleting all except `artifacts/` and
+  `installer-output/` (the tool lists `artifacts/`, which contains `artifacts/ui-spike/`; that
+  stays untouched, and `installer-output/` is kept as the V10-03 build output).
+- **Tooling:** added `--keep` to `tools/size-audit.py` (comma-separated repo-relative folders
+  never deleted, reported as `Kept by --keep`) and a test in `tools/tests/test_audit_tools.py`.
+- **Run 1:** `python tools/size-audit.py --root . --clean --yes --keep artifacts,installer-output --top 10`
+  → deleted 25 folders (`publish`, app `bin`/`obj`, tools `IconGen` `bin`/`obj`, `__pycache__`,
+  reference fixture `bin`/`obj`), freed ≈2.2 GB; `rust/target` failed with `WinError 5` because
+  VS Code's `rust-analyzer` (PID 7264) held a DLL. The owner closed VS Code; `rust-analyzer`
+  exited.
+- **Run 2 (same command):** deleted `rust/target` (57.6 GB); exit 0, `Freed about 57.6 GB`.
+- **After:** total ≈ **11.19 GB (10.42 GiB)**: `artifacts/` 6.1 GB (kept; `artifacts/ui-spike/`
+  intact), `reference/` 2.7 GB, `.git/` 1.2 GB, `installer-output/` 136.4 MB (kept),
+  `investigation.cany/` 62.9 MB (ignored owner folder, not regenerable), `app/` 30.3 MB,
+  `rust/` 2.8 MB. Total freed ≈ **59.8 GB** (2.2 + 57.6).
+- **Other Desktop folder (Q-V10-16, read-only):** `C:\Users\farma\Desktop\New folder` contains
+  only `win11debloat/` (7.9 MB, MIT reference clone); no Microsoft PC Manager files; nothing was
+  copied (the reference already lives at `reference/win11debloat`).
+- **Not touched:** `artifacts/ui-spike/`, `installer-output/`, `reference/` content, `.git/`,
+  `investigation.cany/`, `Screenshots/`, `New folder`. `.git` gc/rewrite is still open (V9-01b).

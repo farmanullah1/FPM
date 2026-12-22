@@ -72,5 +72,31 @@ class NotARepo(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class SizeAudit(unittest.TestCase):
+    def test_keep_protects_folder_and_clean_deletes_only_selected(self):
+        d = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(d, ".git"))
+            os.makedirs(os.path.join(d, "rust", "target", "debug"))
+            os.makedirs(os.path.join(d, "artifacts", "ui-spike"))
+            os.makedirs(os.path.join(d, "installer-output"))
+            with open(os.path.join(d, "rust", "Cargo.toml"), "w") as f:
+                f.write("[workspace]\n")
+            with open(os.path.join(d, "rust", "target", "debug", "x"), "w") as f:
+                f.write("x")
+            with open(os.path.join(d, "artifacts", "ui-spike", "shot.png"), "wb") as f:
+                f.write(b"png")
+            with open(os.path.join(d, "installer-output", "setup.exe"), "wb") as f:
+                f.write(b"MZ")
+            r = run(d, "size-audit.py", "--root", d, "--clean", "--yes", "--keep", "artifacts,installer-output")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertFalse(os.path.exists(os.path.join(d, "rust", "target")))
+            self.assertTrue(os.path.isfile(os.path.join(d, "artifacts", "ui-spike", "shot.png")))
+            self.assertTrue(os.path.isfile(os.path.join(d, "installer-output", "setup.exe")))
+            self.assertIn("Kept by --keep: 2 folder(s)", r.stdout)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()
