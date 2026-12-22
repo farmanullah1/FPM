@@ -1,0 +1,169 @@
+[
+  {
+    "schema": 1,
+    "name": "override-disable-move-threshold-without-touching-file",
+    "input": {
+      "operation": "apply",
+      "shipped": {
+        "schemaVersion": 1,
+        "rules": [
+          {
+            "id": "memory.high-sustained",
+            "scope": "memory",
+            "severity": "warning",
+            "enabled": true,
+            "forSeconds": 0,
+            "cooldownSeconds": 60,
+            "when": {
+              "all": [
+                {
+                  "fact": "ram.used.pct",
+                  "op": "\u003E=",
+                  "value": 85,
+                  "hysteresis": 5
+                }
+              ]
+            },
+            "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+            "suggestedAction": "open-page"
+          }
+        ]
+      },
+      "overrides": {
+        "rules": [
+          {
+            "id": "memory.high-sustained",
+            "thresholds": {
+              "ram.used.pct": 95
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "rules": [
+        {
+          "id": "memory.high-sustained",
+          "enabled": true,
+          "forSeconds": 0,
+          "cooldownSeconds": 60,
+          "when": {
+            "all": [
+              {
+                "fact": "ram.used.pct",
+                "op": "\u003E=",
+                "value": 95,
+                "hysteresis": 5
+              }
+            ]
+          }
+        }
+      ],
+      "warnings": []
+    },
+    "source": "Overrides_disable_rule_move_threshold_without_touching_file"
+  },
+  {
+    "schema": 1,
+    "name": "override-bad-override-ignored-with-visible-warning",
+    "input": {
+      "operation": "apply",
+      "shipped": {
+        "schemaVersion": 1,
+        "rules": [
+          {
+            "id": "memory.high-sustained",
+            "scope": "memory",
+            "severity": "warning",
+            "enabled": true,
+            "forSeconds": 0,
+            "cooldownSeconds": 60,
+            "when": {
+              "all": [
+                {
+                  "fact": "ram.used.pct",
+                  "op": "\u003E=",
+                  "value": 85,
+                  "hysteresis": 5
+                }
+              ]
+            },
+            "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+            "suggestedAction": "open-page"
+          }
+        ]
+      },
+      "overrides": {
+        "rules": [
+          {
+            "id": "no.such.rule",
+            "enabled": false
+          }
+        ]
+      }
+    },
+    "expected": {
+      "rules": [
+        {
+          "id": "memory.high-sustained",
+          "enabled": true,
+          "forSeconds": 0,
+          "cooldownSeconds": 60,
+          "when": {
+            "all": [
+              {
+                "fact": "ram.used.pct",
+                "op": "\u003E=",
+                "value": 85,
+                "hysteresis": 5
+              }
+            ]
+          }
+        }
+      ],
+      "warnings": [
+        "Override ignored: no rule is named \u0022no.such.rule\u0022."
+      ]
+    },
+    "source": "Overrides_bad_override_ignored_with_visible_warning"
+  },
+  {
+    "schema": 1,
+    "name": "loader-unknown-fact-rejected",
+    "input": {
+      "operation": "parse",
+      "json": "{\n  \u0022schemaVersion\u0022: 1,\n  \u0022rules\u0022: [\n    {\n      \u0022id\u0022: \u0022memory.high-sustained\u0022,\n      \u0022scope\u0022: \u0022memory\u0022,\n      \u0022severity\u0022: \u0022warning\u0022,\n      \u0022enabled\u0022: true,\n      \u0022forSeconds\u0022: 0,\n      \u0022cooldownSeconds\u0022: 60,\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022ram.made.up\u0022, \u0022op\u0022: \u0022\u003E=\u0022, \u0022value\u0022: 85, \u0022hysteresis\u0022: 5 } ] },\n      \u0022explain\u0022: \u0022Memory use has stayed at or above 85% for 5 minutes.\u0022,\n      \u0022suggestedAction\u0022: \u0022open-page\u0022\n    }\n  ]\n}"
+    },
+    "expected": {
+      "error": "Rule \u0022memory.high-sustained\u0022 uses the fact \u0022ram.made.up\u0022, which no FPM code produces. Known facts: audio.battery.earphones.charging, audio.battery.earphones.pct, audio.bluetooth.default, audio.capture.sessions.count, audio.earphones.connected, audio.endpoints.count, audio.lid.closed, audio.pcsaver.active, audio.quiet.hours.active, audio.session.locked, battery.charging, battery.pct, disk.system.free.pct, downloads.active.count, downloads.bandwidth.bps, proc.path.in_temp_or_appdata, proc.signature.valid, ram.available.gb, ram.used.pct, startup.enabled.count.",
+      "errorContains": true
+    },
+    "source": "Loader_unknown_fact_rejected"
+  },
+  {
+    "schema": 1,
+    "name": "loader-ordering-text-fact-rejected",
+    "input": {
+      "operation": "parse",
+      "json": "{\n  \u0022schemaVersion\u0022: 1,\n  \u0022rules\u0022: [\n    {\n      \u0022id\u0022: \u0022memory.high-sustained\u0022,\n      \u0022scope\u0022: \u0022memory\u0022,\n      \u0022severity\u0022: \u0022warning\u0022,\n      \u0022enabled\u0022: true,\n      \u0022forSeconds\u0022: 0,\n      \u0022cooldownSeconds\u0022: 60,\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022battery.charging\u0022, \u0022op\u0022: \u0022\u003E\u0022, \u0022value\u0022: true, \u0022hysteresis\u0022: 5 } ] },\n      \u0022explain\u0022: \u0022Memory use has stayed at or above 85% for 5 minutes.\u0022,\n      \u0022suggestedAction\u0022: \u0022open-page\u0022\n    }\n  ]\n}"
+    },
+    "expected": {
+      "error": "Rule \u0022memory.high-sustained\u0022 compares \u0022battery.charging\u0022 with \u0022\u003E\u0022; ordering only works on numbers.",
+      "errorContains": true
+    },
+    "source": "Loader_ordering_text_fact_rejected"
+  },
+  {
+    "schema": 1,
+    "name": "loader-unknown-property-rejected-instead-of-ignored",
+    "input": {
+      "operation": "parse",
+      "json": "{\n  \u0022schemaVersion\u0022: 1,\n  \u0022rules\u0022: [\n    {\n      \u0022id\u0022: \u0022memory.high-sustained\u0022,\n      \u0022scope\u0022: \u0022memory\u0022,\n      \u0022severity\u0022: \u0022warning\u0022,\n      \u0022enabled\u0022: true,\n      \u0022forSeconds\u0022: 0,\n      \u0022cooldownSeconds\u0022: 60, \u0022automaticallyDelete\u0022: true,\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022ram.used.pct\u0022, \u0022op\u0022: \u0022\u003E=\u0022, \u0022value\u0022: 85, \u0022hysteresis\u0022: 5 } ] },\n      \u0022explain\u0022: \u0022Memory use has stayed at or above 85% for 5 minutes.\u0022,\n      \u0022suggestedAction\u0022: \u0022open-page\u0022\n    }\n  ]\n}"
+    },
+    "expected": {
+      "error": "rule \u0022memory.high-sustained\u0022 has an unknown property \u0022automaticallyDelete\u0022.",
+      "errorContains": true
+    },
+    "source": "Loader_unknown_property_rejected_instead_of_ignored"
+  }
+]

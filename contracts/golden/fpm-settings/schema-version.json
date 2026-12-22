@@ -1,0 +1,101 @@
+[
+  {
+    "schema": 1,
+    "name": "empty-object-is-legacy",
+    "input": {
+      "json": "{}"
+    },
+    "expected": {
+      "version": 0
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "lowercase-version-one",
+    "input": {
+      "json": "{\u0022schemaVersion\u0022:1}"
+    },
+    "expected": {
+      "version": 1
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "future-version-99",
+    "input": {
+      "json": "{\u0022schemaVersion\u0022:99}"
+    },
+    "expected": {
+      "version": 99
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "pascalcase-version-two",
+    "input": {
+      "json": "{\u0022SchemaVersion\u0022:2}"
+    },
+    "expected": {
+      "version": 2
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "empty-string-is-legacy",
+    "input": {
+      "json": ""
+    },
+    "expected": {
+      "version": 0
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "invalid-json-is-unreadable",
+    "input": {
+      "json": "not json"
+    },
+    "expected": {
+      "version": -1
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "array-root-is-unreadable",
+    "input": {
+      "json": "[1,2]"
+    },
+    "expected": {
+      "version": -1
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "string-version-is-unreadable",
+    "input": {
+      "json": "{\u0022schemaVersion\u0022:\u00221\u0022}"
+    },
+    "expected": {
+      "version": -1
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  },
+  {
+    "schema": 1,
+    "name": "float-version-is-unreadable",
+    "input": {
+      "json": "{\u0022schemaVersion\u0022:1.5}"
+    },
+    "expected": {
+      "version": -1
+    },
+    "source": "SchemaMigrationTests.The_version_is_read_or_reported_as_unreadable"
+  }
+]

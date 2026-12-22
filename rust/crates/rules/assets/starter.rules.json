@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "memory.high-sustained",
+      "scope": "memory",
+      "severity": "warning",
+      "enabled": true,
+      "forSeconds": 300,
+      "cooldownSeconds": 3600,
+      "when": { "all": [ { "fact": "ram.used.pct", "op": ">=", "value": 85, "hysteresis": 5 } ] },
+      "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "storage.system-drive-low",
+      "scope": "storage",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 86400,
+      "when": { "all": [ { "fact": "disk.system.free.pct", "op": "<=", "value": 10, "hysteresis": 2 } ] },
+      "explain": "The system drive has 10% or less free space.",
+      "suggestedAction": "review-plan"
+    },
+    {
+      "id": "startup.many-enabled",
+      "scope": "startup",
+      "severity": "info",
+      "enabled": true,
+      "cooldownSeconds": 604800,
+      "when": { "all": [ { "fact": "startup.enabled.count", "op": ">=", "value": 15 } ] },
+      "explain": "15 or more programs start with Windows, which can slow sign-in.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "process.runs-from-temp",
+      "scope": "process",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 3600,
+      "when": { "all": [ { "fact": "proc.path.in_temp_or_appdata", "op": "==", "value": true }, { "fact": "proc.signature.valid", "op": "==", "value": false } ] },
+      "explain": "An unsigned program is running from a temporary or app-data folder.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "battery.low-unplugged",
+      "scope": "toolbar",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "battery.pct", "op": "<=", "value": 20, "hysteresis": 3 }, { "fact": "battery.charging", "op": "==", "value": false } ] },
+      "explain": "Battery is at or below 20% and the PC is not charging.",
+      "suggestedAction": "none"
+    },
+    {
+      "id": "downloads.high-bandwidth",
+      "scope": "downloads",
+      "severity": "info",
+      "enabled": true,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "downloads.bandwidth.bps", "op": ">=", "value": 10485760, "hysteresis": 1048576 } ] },
+      "explain": "A download is using more than 10 MB/s of bandwidth.",
+      "suggestedAction": "open-page"
+    },
+    {
+      "id": "audio.earphones-disconnected",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": true,
+      "cooldownSeconds": 600,
+      "when": { "all": [ { "fact": "audio.earphones.connected", "op": "==", "value": false } ] },
+      "explain": "Your Bluetooth earphones disconnected; speakers are muted until they reconnect.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.earphones-low-battery",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "audio.battery.earphones.pct", "op": "<=", "value": 15, "hysteresis": 5 } ] },
+      "explain": "Earphone battery is at or below 15%.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "notify"
+    },
+    {
+      "id": "audio.battery-saver",
+      "scope": "audio",
+      "severity": "info",
+      "enabled": false,
+      "cooldownSeconds": 1800,
+      "when": { "all": [ { "fact": "audio.pcsaver.active", "op": "==", "value": true } ] },
+      "explain": "The PC battery saver is active; speakers are capped.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "cap-speaker"
+    },
+    {
+      "id": "audio.pc-low-battery",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 900,
+      "when": { "all": [ { "fact": "battery.pct", "op": "<=", "value": 20, "hysteresis": 3 }, { "fact": "battery.charging", "op": "==", "value": false }, { "fact": "audio.earphones.connected", "op": "==", "value": true } ] },
+      "explain": "Battery is low and earphones are connected; consider pausing media.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "notify"
+    },
+    {
+      "id": "audio.lid-closed",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "audio.lid.closed", "op": "==", "value": true } ] },
+      "explain": "The laptop lid is closed; speakers are muted.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.session-locked",
+      "scope": "audio",
+      "severity": "warning",
+      "enabled": false,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "audio.session.locked", "op": "==", "value": true } ] },
+      "explain": "The session is locked; speakers are muted.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.schedule-quiet-hours",
+      "scope": "audio",
+      "severity": "info",
+      "enabled": false,
+      "cooldownSeconds": 300,
+      "when": { "all": [ { "fact": "audio.quiet.hours.active", "op": "==", "value": true } ] },
+      "explain": "Quiet hours are active; speakers are muted.",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "mute-speaker"
+    },
+    {
+      "id": "audio.capture-active",
+      "scope": "audio",
+      "severity": "info",
+      "enabled": false,
+      "cooldownSeconds": 600,
+      "when": { "all": [ { "fact": "audio.capture.sessions.count", "op": ">=", "value": 1 } ] },
+      "explain": "An app is capturing audio (meeting guard active).",
+      "suggestedAction": "none",
+      "actsAutomatically": true,
+      "audioAction": "notify"
+    }
+  ]
+}

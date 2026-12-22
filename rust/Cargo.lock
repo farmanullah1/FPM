@@ -1077,6 +1077,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-rules"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "serde_json",
+]
+
+[[package]]
+name = "fpm-settings"
+version = "0.1.0"
+dependencies = [
+ "fpm-alpha",
+ "fpm-core",
+ "fpm-golden",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "fpm-win"
 version = "0.1.0"
 dependencies = [

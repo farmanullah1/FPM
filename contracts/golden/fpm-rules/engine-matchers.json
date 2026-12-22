@@ -1,0 +1,240 @@
+[
+  {
+    "schema": 1,
+    "name": "engine-any-rule-fired-on-one-condition",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "toolbar.unplugged-low",
+        "scope": "toolbar",
+        "severity": "info",
+        "enabled": true,
+        "when": {
+          "any": [
+            {
+              "fact": "battery.pct",
+              "op": "\u003C=",
+              "value": 20
+            },
+            {
+              "fact": "battery.charging",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "explain": "Battery is low or the PC is not charging."
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "battery.pct": 35,
+            "battery.charging": false
+          },
+          "now": 1796979600
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "toolbar.unplugged-low",
+          "status": "Fired",
+          "reason": "Battery is low or the PC is not charging.",
+          "evidence": [
+            {
+              "fact": "battery.pct",
+              "operator": "\u003C=",
+              "threshold": 20,
+              "actual": 35,
+              "hysteresis": 0
+            },
+            {
+              "fact": "battery.charging",
+              "operator": "==",
+              "threshold": false,
+              "actual": false,
+              "hysteresis": 0
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_any_rule_fired_on_one_condition"
+  },
+  {
+    "schema": 1,
+    "name": "engine-any-rule-not-matched-when-all-false",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "toolbar.unplugged-low",
+        "scope": "toolbar",
+        "severity": "info",
+        "enabled": true,
+        "when": {
+          "any": [
+            {
+              "fact": "battery.pct",
+              "op": "\u003C=",
+              "value": 20
+            },
+            {
+              "fact": "battery.charging",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "explain": "Battery is low or the PC is not charging."
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "battery.pct": 80,
+            "battery.charging": true
+          },
+          "now": 1796979601
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "toolbar.unplugged-low",
+          "status": "NotMatched",
+          "reason": "Condition is not met.",
+          "evidence": [
+            {
+              "fact": "battery.pct",
+              "operator": "\u003C=",
+              "threshold": 20,
+              "actual": 80,
+              "hysteresis": 0
+            },
+            {
+              "fact": "battery.charging",
+              "operator": "==",
+              "threshold": false,
+              "actual": true,
+              "hysteresis": 0
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_any_rule_not_matched_when_all_false"
+  },
+  {
+    "schema": 1,
+    "name": "engine-any-rule-unavailable-when-fact-missing",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "toolbar.unplugged-low",
+        "scope": "toolbar",
+        "severity": "info",
+        "enabled": true,
+        "when": {
+          "any": [
+            {
+              "fact": "battery.pct",
+              "op": "\u003C=",
+              "value": 20
+            },
+            {
+              "fact": "battery.charging",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "explain": "Battery is low or the PC is not charging."
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "battery.pct": 80
+          },
+          "now": 1796979602
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "toolbar.unplugged-low",
+          "status": "Unavailable",
+          "reason": "A fact this rule needs was not measured, so it cannot answer.",
+          "evidence": [
+            {
+              "fact": "battery.pct",
+              "operator": "\u003C=",
+              "threshold": 20,
+              "actual": 80,
+              "hysteresis": 0
+            },
+            {
+              "fact": "battery.charging",
+              "operator": "==",
+              "threshold": false,
+              "actual": null,
+              "hysteresis": 0
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_any_rule_unavailable_when_fact_missing"
+  },
+  {
+    "schema": 1,
+    "name": "engine-disabled-rule-never-fires",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "storage.off",
+        "scope": "storage",
+        "severity": "warning",
+        "enabled": false,
+        "when": {
+          "all": [
+            {
+              "fact": "disk.system.free.pct",
+              "op": "\u003C=",
+              "value": 10
+            }
+          ]
+        },
+        "explain": "The system drive is nearly full."
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "disk.system.free.pct": 2
+          },
+          "now": 1796979600
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "storage.off",
+          "status": "Disabled",
+          "reason": "Disabled by the rule file or an override.",
+          "evidence": [
+            {
+              "fact": "disk.system.free.pct",
+              "operator": "\u003C=",
+              "threshold": 10,
+              "actual": 2,
+              "hysteresis": 0
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_disabled_rule_never_fires"
+  }
+]

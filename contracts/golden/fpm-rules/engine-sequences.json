@@ -1,0 +1,298 @@
+[
+  {
+    "schema": 1,
+    "name": "engine-memory-high-sustained-fires-immediately",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "memory.high-sustained",
+        "scope": "memory",
+        "severity": "warning",
+        "enabled": true,
+        "forSeconds": 0,
+        "cooldownSeconds": 60,
+        "when": {
+          "all": [
+            {
+              "fact": "ram.used.pct",
+              "op": "\u003E=",
+              "value": 85,
+              "hysteresis": 5
+            }
+          ]
+        },
+        "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+        "suggestedAction": "open-page"
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "ram.used.pct": 90
+          },
+          "now": 1796979600
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 90,
+              "hysteresis": 5
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_memory_high_sustained_fires_immediately"
+  },
+  {
+    "schema": 1,
+    "name": "engine-memory-high-sustained-cooldown-then-fires-again",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "memory.high-sustained",
+        "scope": "memory",
+        "severity": "warning",
+        "enabled": true,
+        "forSeconds": 0,
+        "cooldownSeconds": 60,
+        "when": {
+          "all": [
+            {
+              "fact": "ram.used.pct",
+              "op": "\u003E=",
+              "value": 85,
+              "hysteresis": 5
+            }
+          ]
+        },
+        "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+        "suggestedAction": "open-page"
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "ram.used.pct": 95
+          },
+          "now": 1796979600
+        },
+        {
+          "facts": {
+            "ram.used.pct": 95
+          },
+          "now": 1796979610
+        },
+        {
+          "facts": {
+            "ram.used.pct": 95
+          },
+          "now": 1796979700
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 95,
+              "hysteresis": 5
+            }
+          ]
+        },
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Cooldown",
+          "reason": "Fired 10 s ago; cooldown is 60 s.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 95,
+              "hysteresis": 5
+            }
+          ]
+        },
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 95,
+              "hysteresis": 5
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_memory_high_sustained_cooldown_then_fires_again"
+  },
+  {
+    "schema": 1,
+    "name": "engine-hysteresis-fired-below-threshold-after-previous-fire",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "memory.high-sustained",
+        "scope": "memory",
+        "severity": "warning",
+        "enabled": true,
+        "forSeconds": 0,
+        "cooldownSeconds": 60,
+        "when": {
+          "all": [
+            {
+              "fact": "ram.used.pct",
+              "op": "\u003E=",
+              "value": 85,
+              "hysteresis": 5
+            }
+          ]
+        },
+        "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+        "suggestedAction": "open-page"
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "ram.used.pct": 86
+          },
+          "now": 1796979600
+        },
+        {
+          "facts": {
+            "ram.used.pct": 82
+          },
+          "now": 1796979700
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 86,
+              "hysteresis": 5
+            }
+          ]
+        },
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 82,
+              "hysteresis": 5
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_hysteresis_fired_below_threshold_after_previous_fire"
+  },
+  {
+    "schema": 1,
+    "name": "engine-hysteresis-not-matched-below-release-point",
+    "input": {
+      "operation": "evaluate-sequence",
+      "rule": {
+        "id": "memory.high-sustained",
+        "scope": "memory",
+        "severity": "warning",
+        "enabled": true,
+        "forSeconds": 0,
+        "cooldownSeconds": 60,
+        "when": {
+          "all": [
+            {
+              "fact": "ram.used.pct",
+              "op": "\u003E=",
+              "value": 85,
+              "hysteresis": 5
+            }
+          ]
+        },
+        "explain": "Memory use has stayed at or above 85% for 5 minutes.",
+        "suggestedAction": "open-page"
+      },
+      "evaluations": [
+        {
+          "facts": {
+            "ram.used.pct": 86
+          },
+          "now": 1796979600
+        },
+        {
+          "facts": {
+            "ram.used.pct": 79
+          },
+          "now": 1796979700
+        }
+      ]
+    },
+    "expected": {
+      "outcomes": [
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "Fired",
+          "reason": "Memory use has stayed at or above 85% for 5 minutes.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 86,
+              "hysteresis": 5
+            }
+          ]
+        },
+        {
+          "ruleId": "memory.high-sustained",
+          "status": "NotMatched",
+          "reason": "Condition is not met.",
+          "evidence": [
+            {
+              "fact": "ram.used.pct",
+              "operator": "\u003E=",
+              "threshold": 85,
+              "actual": 79,
+              "hysteresis": 5
+            }
+          ]
+        }
+      ]
+    },
+    "source": "Engine_hysteresis_not_matched_below_release_point"
+  }
+]
