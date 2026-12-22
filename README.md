@@ -148,7 +148,7 @@ v1.0.0 is published on [Releases](https://github.com/farmanullah1/FPM/releases) 
 - `SHA256SUMS.txt` — SHA-256 checksums
 - `sbom.cdx.json` — CycloneDX 1.5 SBOM of the resolved NuGet packages; regenerate with
   `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\generate-sbom.ps1`
-- a build-provenance attestation from GitHub Actions
+- no build-provenance attestation is attached to v1.0.0; verify the SHA-256 against `SHA256SUMS.txt`
 
 The owner's clean-machine install/upgrade/uninstall test is still pending (see [Status](#status)).
 
@@ -173,8 +173,10 @@ FPM-Setup-1.0.0.exe /VERYSILENT /TASKS="desktopicon"
 Portable use: unpack `FPM-portable-1.0.0.zip` anywhere and run `FPM.exe`; the bundled `portable.flag` keeps every
 write under `.\Data` and leaves the registry and `%LOCALAPPDATA%\FPM` untouched.
 
-Uninstall from **Settings → Apps → Installed apps** (or `unins000.exe /VERYSILENT` in the install folder). Settings
-and logs under `%LOCALAPPDATA%\FPM` are kept so a reinstall keeps your choices.
+Uninstall from **Settings → Apps → Installed apps** or `unins000.exe` in the install folder. An interactive
+uninstall asks whether to delete `%LOCALAPPDATA%\FPM` (settings, logs and app data); choose **Yes** for a clean slate
+or **No** to keep them. Silent uninstall never deletes them. A legacy `%LOCALAPPDATA%\FarmanullahPCManager` folder
+from older builds is not removed.
 
 Earlier builds were round-tripped per user on the dev PC: silent install, upgrade over the older 3.23.3.0 build (one
 entry, settings kept) and silent uninstall all exited 0. The current v1.0.0 build compiled cleanly (V10-03) and its
@@ -206,8 +208,9 @@ What signing would change: SmartScreen would show the publisher's name and the w
 reputation builds. Until then, the checksum is the guarantee, and a mirror that does not publish one should not be
 used. Never run an FPM build from a third party that you cannot verify this way.
 
-If you build from source yourself, the same checksum recipe proves your build matches a published one. GitHub's
-provenance attestation can be checked with `gh attestation verify FPM-Setup-1.0.0.exe --repo farmanullah1/FPM`.
+If you build from source yourself, the same checksum recipe proves your build matches a published one. v1.0.0 has
+no build-provenance attestation attached, so `gh attestation verify` will not find one; the SHA-256 check against
+`SHA256SUMS.txt` is the verification for this release.
 
 ## Quick start
 

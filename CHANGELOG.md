@@ -5,6 +5,14 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Published v1.0.0 release verified and notes corrected (2026-12-22)**: confirmed the repo description (221 chars)
+  and 20 topics are applied; the published `v1.0.0` release has `FPM-Setup-1.0.0.exe`, `FPM-portable-1.0.0.zip`,
+  `SHA256SUMS.txt` and `sbom.cdx.json`, all downloaded and verified against `SHA256SUMS.txt`. Removed the false
+  `gh attestation verify` claim from the release body and README (the manually uploaded v1.0.0 assets have no
+  build-provenance attestation; API returns none) and clarified the uninstall data prompt and legacy
+  `%LOCALAPPDATA%\FarmanullahPCManager` folder. Recorded that tag `v1.0.0` points at old `main` `6369b51`, not
+  `rust-port` `bc7c8cf` which built the assets; owner decision pending.
+
 - **README reflects the published v1.0.0 release (2026-12-22)**: added `docs/images/banner.png` at the top; the
   "Download and install" section now states v1.0.0 is published on Releases with the exact `FPM-Setup-1.0.0.exe`
   and `FPM-portable-1.0.0.zip` names, update the versioned silent/portable install commands and the

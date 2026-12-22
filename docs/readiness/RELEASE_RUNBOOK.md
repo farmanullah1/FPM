@@ -23,12 +23,30 @@ Every command is run by **you (the owner)**. The agent never pushes `main`, tags
 | 5 | Tag `v1.0.0`, verify draft, publish | The release |
 | 6 | Rollback and later releases | v1.0.x, alpha, engine bundles |
 
-## Current state (2026-12-22)
+## Current state (updated 2026-12-22 after the v1.0.0 publication)
 
-- Remote heads: `main` `6369b51`, `net10` `7b767ba`, `rust-port` (latest), 8 `dependabot/nuget/*`. No remote tags, no releases. `main` is older than `rust-port`; the C# v1.0.0 fixes (V10-LIC-01, V10-03, V10-04, V10-05) are on `rust-port` only. `net10` is an older merged branch.
-- History still has blob `b2b6cc9757aa2b786b35a4f1207663ee9b614077` (`Microsoft PC Manager Installer.exe`), the two UAD files, and 494 old build-output files under `publish/` (~1.0 GB in 2 commits, incl. two old portable zips). Local `.git` is ~1.2 GB.
+- **Already done (outside the original order):** repo description (221 chars) + 20 topics applied; release
+  `v1.0.0` (FPM 1.0.0) published 2026-12-22T09:49:49Z with `FPM-Setup-1.0.0.exe`,
+  `FPM-portable-1.0.0.zip`, `SHA256SUMS.txt`, `sbom.cdx.json` (hashes verified against the local V10-03
+  build). No build-provenance attestation is attached (assets uploaded manually). Tag `v1.0.0` is a
+  lightweight tag on old `main` `6369b51` (still has the UAD files and old `installer.iss`), **not** on
+  `rust-port` `bc7c8cf` that built the assets. The tag push started Release workflow run 51026557427 on
+  `6369b51` (check its result before doing anything else).
+- **Do not reorder the remaining steps:** history rewrite V9-01b is still pending and now must include
+  tag `v1.0.0` and the published release; the owner must decide how to reconcile the tag/main mismatch
+  (never delete or move a published tag without an explicit owner decision; a fix can ship as `v1.0.1`
+  after merging `rust-port` into `main`). The clean-machine V10-03 test is still pending.
+- Remote heads: `main` `6369b51`, `net10` `7b767ba`, `rust-port` (latest), 8 `dependabot/nuget/*`.
+  Remote tags: `v1.0.0` → `6369b51`. Releases: `FPM 1.0.0` (published). `main` is older than `rust-port`;
+  the C# v1.0.0 fixes (V10-LIC-01, V10-03, V10-04, V10-05) are on `rust-port` only. `net10` is an older
+  merged branch.
+- History still has blob `b2b6cc9757aa2b786b35a4f1207663ee9b614077`
+  (`Microsoft PC Manager Installer.exe`), the two UAD files, and 494 old build-output files under
+  `publish/` (~1.0 GB in 2 commits, incl. two old portable zips). Local `.git` is ~1.2 GB.
 - `installer-output/` has the local V10-03 build of 1.0.0; your clean-machine test is pending.
-- The dev PC clone has local-only refs not on GitHub: `main` at `d97d714` (2 commits ahead of `origin/main`), `wip/v10-r0-07`, tag `readiness-baseline-ccdbff4`. After the rewrite use a fresh clone; never push those old refs.
+- The dev PC clone has local-only refs not on GitHub: `main` at `d97d714` (2 commits ahead of
+  `origin/main`), `wip/v10-r0-07`, tag `readiness-baseline-ccdbff4`. After the rewrite use a fresh
+  clone; never push those old refs.
 
 ## 0. History rewrite (V9-01b) - owner only
 
