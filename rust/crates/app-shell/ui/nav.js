@@ -89,6 +89,9 @@
     el.pageSubtitle.textContent = page.subtitle;
     el.pageStatus.textContent = state.refreshLabels[state.currentKey] || 'Not refreshed yet';
     updateSelection();
+    if (typeof S.showFeaturesCard === 'function') {
+      S.showFeaturesCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

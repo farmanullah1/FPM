@@ -171,7 +171,9 @@
   }
 
   function overlayOpen() {
-    return state.paletteOpen || !el.shortcutsOverlay.hidden || !el.helpOverlay.hidden;
+    return state.paletteOpen || !el.shortcutsOverlay.hidden || !el.helpOverlay.hidden ||
+      (typeof S.chooserOpen === 'function' && S.chooserOpen()) ||
+      (typeof S.confirmPending === 'function' && S.confirmPending());
   }
 
   var PRIMARY = { '1': 'home', '2': 'memory', '3': 'protection', '4': 'storage', '5': 'apps', '6': 'toolbox', '7': 'debloat' };
@@ -179,6 +181,17 @@
   function onKeyDown(event) {
     var key = event.key;
     var ctrl = event.ctrlKey && !event.altKey && !event.metaKey;
+
+    if (typeof S.chooserOpen === 'function' && S.chooserOpen()) {
+      return;
+    }
+    if (typeof S.confirmPending === 'function' && S.confirmPending()) {
+      if (key === 'Escape') {
+        event.preventDefault();
+        S.cancelConfirm();
+      }
+      return;
+    }
 
     if (ctrl) {
       if (key.toLowerCase() === 'k') {

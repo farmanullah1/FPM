@@ -12,16 +12,29 @@
     el.root.classList.toggle('reduced', el.reduceMotion.checked);
   }
 
-  function initShell(data) {
+  function applyShellData(data) {
     state.pages = data.pages;
     state.paletteEntries = data.palette;
-    state.shortcuts = data.shortcuts;
-    data.help.forEach(function (topic) {
-      state.helpByKey[topic.key] = topic;
-    });
+    state.features = data.features || [];
+    state.chooserNeeded = data.chooserNeeded === true;
+    if (!state.helpLoaded && data.help) {
+      state.shortcuts = data.shortcuts;
+      data.help.forEach(function (topic) {
+        state.helpByKey[topic.key] = topic;
+      });
+      S.initOverlays(data);
+      state.helpLoaded = true;
+    }
+    if (!S.pageFor(state.currentKey)) {
+      state.currentKey = 'home';
+      state.historyBack = [];
+      state.historyForward = [];
+    }
     S.renderNavigation();
-    S.initOverlays(data);
     S.renderPage();
+    if (typeof S.renderFeatures === 'function') {
+      S.renderFeatures();
+    }
   }
 
   Object.keys(S.themeButtons).forEach(function (key) {
@@ -49,6 +62,7 @@
   el.shortcutsClose.addEventListener('click', S.closeOverlays);
   el.helpClose.addEventListener('click', S.closeOverlays);
   document.addEventListener('keydown', S.onKeyDown);
+  S.applyShellData = applyShellData;
 
   var actions = { minimize: 'minimize_window', maximize: 'toggle_maximize', close: 'close_window' };
   Object.keys(actions).forEach(function (id) {
@@ -63,7 +77,7 @@
     .then(function (results) {
       state.tokens = JSON.parse(results[0]);
       S.applyTokens();
-      initShell(JSON.parse(results[1]));
+      applyShellData(JSON.parse(results[1]));
     })
     .catch(function (err) {
       console.error(err);

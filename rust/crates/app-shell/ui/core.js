@@ -15,6 +15,9 @@
     paletteEntries: [],
     shortcuts: [],
     helpByKey: {},
+    helpLoaded: false,
+    features: [],
+    chooserNeeded: false,
     currentKey: 'home',
     historyBack: [],
     historyForward: [],
@@ -56,9 +59,9 @@
   };
   shell.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  shell.tauriInvoke = function (command) {
+  shell.tauriInvoke = function (command, args) {
     if (window.__TAURI__ && window.__TAURI__.core) {
-      return window.__TAURI__.core.invoke(command);
+      return window.__TAURI__.core.invoke(command, args || {});
     }
     return Promise.reject(new Error('Tauri runtime not available'));
   };

@@ -85,7 +85,7 @@ cd rust && cargo fmt --check && cargo clippy --workspace --exclude mdm-engine --
 ```
 
 ## 7. THE ORDER
-**Current order (v10.3):** V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…07 DONE → **V10-R1-08 in progress** → V10-R1-09…11 → R2 … R7 → VER/REL; then R8/R9. See `FPM_Master_Plan_v10.md` §16/§19 and `AGENT_STATE.md`. The v9 gate table below is historical for C# v1.0.x; do not start new v9 waves unless the owner says so.
+**Current order (v10.3):** V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…08 DONE → **V10-R1-09 in progress** → V10-R1-10…11 → R2 … R7 → VER/REL; then R8/R9. See `FPM_Master_Plan_v10.md` §16/§19 and `AGENT_STATE.md`. The v9 gate table below is historical for C# v1.0.x; do not start new v9 waves unless the owner says so.
 
 ### Historical v9 order (plan §54; full table `FPM_V9_10_FINAL_ORDER.md`)
 Gates are hard stops. ⚑ = the owner runs it.
@@ -112,7 +112,7 @@ Gates are hard stops. ⚑ = the owner runs it.
 
 ## 9. Current position (pointer only)
 - **Live position is kept only in `AGENT_STATE.md`** (v10 §1.2 item 4). Stable truth: all **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented (table below; full matrix in `FEATURE_AUDIT.md` §4).
-- **Active plan:** `FPM_Master_Plan_v10.md` (v10.3). **Current card: V10-R1-08** (feature registry, first-run chooser; Tauri 2 + WebView2). Live state in `AGENT_STATE.md`.
+- **Active plan:** `FPM_Master_Plan_v10.md` (v10.3). **Current card: V10-R1-09** (Appearance page: mode, accent with contrast gate, density, font scale, window defaults; Tauri 2 + WebView2). Live state in `AGENT_STATE.md`.
 - **Known unproven gates:** V9-01b history rewrite is owner-gated; V10-03 clean-machine install/upgrade/uninstall is owner-gated (build proof done); `cargo deny`/`cargo audit`/`gitleaks` were installed and run in V10-02; the vendored clippy baseline is 0 (see `rust/UPSTREAM.md`).
 
 ### Planned, not built (v10 §1.1, checked 2026-12-21)

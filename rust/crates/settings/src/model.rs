@@ -129,6 +129,12 @@ pub struct AppSettings {
     pub downloads_local_api_enabled: bool,
     /// Downloads MCP server feature gate (off by default).
     pub downloads_mcp_enabled: bool,
+    /// Text selection toolbar feature gate (off by default).
+    pub text_selection_toolbar_enabled: bool,
+    /// Explicit feature-registry choices (`fpm-features`), keyed by feature id.
+    pub feature_choices: BTreeMap<String, bool>,
+    /// True after the first-run feature chooser was completed or skipped.
+    pub feature_chooser_seen: bool,
     /// Unknown or future fields preserved verbatim across round trips.
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
@@ -172,6 +178,9 @@ impl Default for AppSettings {
             downloads_torrents_enabled: false,
             downloads_local_api_enabled: false,
             downloads_mcp_enabled: false,
+            text_selection_toolbar_enabled: false,
+            feature_choices: BTreeMap::new(),
+            feature_chooser_seen: false,
             extra: BTreeMap::new(),
         }
     }

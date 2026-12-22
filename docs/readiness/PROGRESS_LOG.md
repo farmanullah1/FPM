@@ -4612,3 +4612,22 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 | Docs gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | 0 errors / 291 warnings; 0 problems; clean (after deleting tauri-build generated `gen/`) |
 
 **Not checked:** page features behind each route (later cards; the page body says they are not built), virtualised 10k-row scroll, scroll inertia/touch, scroll memory, sticky headers, shell strings not yet wired to `fpm-i18n` (R1-10), focus trap cycle inside overlays (Tab stays inside the window only), Urdu/RTL mirroring, forced colours/high contrast, 40 Hz animation timing, release build/signing, GitHub CI for this commit, C# build/tests not rerun (no C# change).
+
+## V10-R1-08 — Feature registry and first-run chooser (DONE 2026-12-22)
+
+| Item | Command / file | Result |
+|---|---|---|
+| Feature crate | `rust/crates/features` (`fpm-features`: `registry.rs`, `state.rs`, `tests/features.rs`) | 13 tests pass; embeds `data/features/registry.json` |
+| Registry validation | `python tools/registry-check.py --repo .` | `OK 64 features, 5 core` |
+| Rust tests | `cargo test -p fpm-features -p fpm-settings` | 13 + 8 tests pass |
+| Leak test | `cargo test -p fpm-features leak` | red on planted Debloat page when both debloat features off; green after `palette_for`/`visible_pages` filter; all-disabled loop stays green |
+| Upgrade test | `cargo test -p fpm-features upgrading_user` | C# legacy choices kept (`AudioGuardEnabled`, `WindowsDebloatEnabled`, `DownloadsVideosEnabled`, `UsageTrackingEnabled`), chooser skipped, legacy fields rewritten and re-read equal |
+| Shell integration | `rust/crates/app-shell/src/shell.rs`, `src/main.rs`, `ui/{feature-rules.js,features.js,core.js,nav.js,overlays.js,main.js,index.html,style.css}` | `shell_data` + `save_features`; chooser overlay; Settings → Features; dependency confirm; hidden pages removed |
+| Features UIA probe | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-features-uia.ps1` (isolated `FPM_DATA_DIR`) | **24/24 PASS**: chooser shown once, saved 64 choices, Minimal hides pages, toggle saves, relaunch no chooser, requirement on confirm/cancel, dependent off confirm + page hides + legacy field false, upgrading C# file keeps choices with no chooser |
+| R1-06 audit re-check | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-uia.ps1` | **8/8 PASS** (Light/Dark × 360/640/1280, Reduce motion, TitleBar) |
+| R1-07 audit re-check | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-keyboard-uia.ps1` | **38/38 PASS** |
+| Rust gates | `cargo fmt --check`; workspace clippy (`--exclude mdm-engine --exclude mdm-labserver`, `-D warnings`); workspace tests (`--locked`) | fmt 0; clippy 0; tests **224 passed, 0 failed** |
+| L35 no-network | `python tools/rust-no-network-test.py` | **13 guarded crates OK** (adds `fpm-features`) |
+| Docs gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | 0 errors / 291 warnings; 0 problems; clean (after deleting tauri-build generated `gen/`) |
+
+**Not checked:** actual page bodies behind routes (later cards), visual screenshots of the chooser/confirm dialogs (UIA only), focus trap inside chooser/confirm dialogs, i18n wiring of new shell strings (R1-10), Urdu/RTL, forced colours, release build/signing, GitHub CI for this commit, C# build/tests not rerun (no C# change).

@@ -1441,8 +1441,11 @@ dependencies = [
 name = "fpm-app-shell"
 version = "0.1.0"
 dependencies = [
+ "fpm-features",
  "fpm-nav",
+ "fpm-settings",
  "fpm-ui",
+ "serde",
  "serde_json",
  "tauri",
  "tauri-build",
@@ -1540,6 +1543,16 @@ name = "fpm-dl-store"
 version = "0.1.0"
 dependencies = [
  "fpm-dl-ipc",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "fpm-features"
+version = "0.1.0"
+dependencies = [
+ "fpm-nav",
+ "fpm-settings",
  "serde",
  "serde_json",
 ]

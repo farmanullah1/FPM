@@ -46,6 +46,13 @@
           <input id="reduce-motion" type="checkbox">
         </div>
       </section>
+
+      <section class="card" id="features-card" aria-labelledby="features-heading" hidden>
+        <h2 id="features-heading">Features</h2>
+        <p class="subtitle">Turn features on or off. Pages of off features are hidden everywhere.</p>
+        <div id="features-groups" class="feature-groups"></div>
+        <p id="features-status" class="status" role="status"></p>
+      </section>
     </main>
   </div>
 
@@ -87,9 +94,41 @@
     </section>
   </div>
 
+  <div id="confirm-overlay" class="overlay" hidden>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirm</h2>
+      <p id="confirm-body" class="subtitle"></p>
+      <ul id="confirm-list" class="confirm-list"></ul>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" type="button">Cancel</button>
+        <button id="confirm-ok" type="button">Turn off</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="chooser-overlay" class="overlay" hidden>
+    <section class="panel chooser-panel" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
+      <p class="eyebrow">Welcome</p>
+      <h2 id="chooser-title">Choose your features</h2>
+      <p class="subtitle">Pick a starting set. You can change any feature later in Settings &rarr; Features.</p>
+      <div class="preset-row" role="group" aria-label="Presets">
+        <button type="button" data-preset="recommended" aria-pressed="true">Recommended</button>
+        <button type="button" data-preset="minimal" aria-pressed="false">Minimal</button>
+        <button type="button" data-preset="everything" aria-pressed="false">Everything</button>
+      </div>
+      <div id="chooser-groups" class="feature-groups"></div>
+      <div class="dialog-actions">
+        <button id="chooser-skip" type="button">Skip</button>
+        <button id="chooser-save" type="button">Save choices</button>
+      </div>
+    </section>
+  </div>
+
   <script src="core.js"></script>
   <script src="nav.js"></script>
   <script src="overlays.js"></script>
+  <script src="feature-rules.js"></script>
+  <script src="features.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
