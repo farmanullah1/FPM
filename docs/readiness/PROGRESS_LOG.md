@@ -4298,6 +4298,14 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **Not checked:** live GitHub Actions run/green for the merged CI workflow (needs `rust-port` push in V10-R0-08); no push was done.
 
 
+### V10-RF-01 — refresh the reference folder (2026-12-22) — DONE
+
+- Step 1: `git check-ignore -v reference` → `.gitignore:99:/reference/`; every `reference/<name>` path is ignored.
+- Step 2: `git status --porcelain` in the three existing clones was empty (no local changes; no stop needed). `git -C <dir> pull --ff-only`: Win11Debloat `4e198921…` → `ec862c44…` (2026-12-21, "Require checksum-verified release for launcher download (#947)"); UAD already up to date at `11f27c67…`; MDM `214b135…` → `384084eb…` (2026-12-22, "Browser add-on: Firefox's very large forms are never sent again empty (#3634)"). `reference/win-debloat-tools` was missing; `git clone --depth 1 https://github.com/LeDragoX/Win-Debloat-Tools reference/win-debloat-tools` → `9de201e0…` (2026-10-29).
+- Step 3: updated `docs/legal/REFERENCE_SNAPSHOTS.md` table and added the refresh record. Licences: Win11Debloat MIT (`LICENSE` unchanged), UAD GPL-3.0 with no "or later", Win-Debloat-Tools MIT, MDM `GPL-3.0-or-later` (Cargo.toml line unchanged; table wording corrected from `GPL-3.0`). Upstream states via GitHub API: Win11Debloat active, UAD not archived but dormant (last commit 2023-04-10), Win-Debloat-Tools archived, MDM active. **No licence change.**
+- Verification: all four reference worktrees clean; repo `git status --short` clean; `git check-ignore -v` passes for all four paths; `git diff --check` clean; `repo-audit.py` 0 errors / 288 warnings (1,583 files); `ignore-check.py` 0 problems (1,381 files). No tracked code, tests, XAML or Rust changed, so no build/test rerun was needed.
+- **Not checked:** nothing under `reference/` was built, run or imported (card Do not); no debloat catalog regeneration; no MDM vendored-code sync (FPM pin stays `0c453708…`, plan §9); GitHub Actions not run for this docs-only commit.
+
 ### V10-LIC-01 — remove the embedded UAD package list (2026-12-22) — DONE
 
 - Confirmed tracked files: `app/src/Core/Assets/android/uad_lists.json` (845,509 B, 2,400 entries) and `app/src/Core/Assets/android/UAD_NOTICE.txt`; no C# loader or test referenced them (`PCManager.Core.csproj` embeds only `fpm_packages.json`; the old `UadList*` types/tests were already removed in V9-93). The standing owner decision (2026-12-21: rebuild UAD features first-party) and the current session's instruction to continue the plan confirmed removal; no release or tag was made.
