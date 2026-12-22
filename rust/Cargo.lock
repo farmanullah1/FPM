@@ -981,6 +981,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-app-shell"
+version = "0.1.0"
+
+[[package]]
 name = "fpm-bench"
 version = "0.1.0"
 dependencies = [
@@ -1109,6 +1113,13 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "fpm-ui"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
 ]
 
 [[package]]
