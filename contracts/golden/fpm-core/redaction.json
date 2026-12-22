@@ -1,0 +1,68 @@
+[
+  {
+    "schema": 1,
+    "name": "redact-text-windows-user-profile",
+    "input": {
+      "value": "Failed reading C:\\Users\\alice\\Documents\\secret.txt"
+    },
+    "expected": {
+      "redacted": "Failed reading %USERPROFILE%\\Documents\\secret.txt"
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  },
+  {
+    "schema": 1,
+    "name": "redact-text-posix-home",
+    "input": {
+      "value": "/home/alice/.config/fpm.log"
+    },
+    "expected": {
+      "redacted": "$HOME/.config/fpm.log"
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  },
+  {
+    "schema": 1,
+    "name": "redact-text-macos-users",
+    "input": {
+      "value": "/Users/alice/Library/Logs/fpm.log"
+    },
+    "expected": {
+      "redacted": "$HOME/Library/Logs/fpm.log"
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  },
+  {
+    "schema": 1,
+    "name": "redact-text-windows-lowercase-drive-mixed-user",
+    "input": {
+      "value": "c:\\users\\Alice\\AppData\\Local\\FPM\\settings.json"
+    },
+    "expected": {
+      "redacted": "%USERPROFILE%\\AppData\\Local\\FPM\\settings.json"
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  },
+  {
+    "schema": 1,
+    "name": "redact-text-multiple-lines",
+    "input": {
+      "value": "line1 C:\\Users\\alice\\a.txt\nline2 /home/alice/b.txt"
+    },
+    "expected": {
+      "redacted": "line1 %USERPROFILE%\\a.txt\nline2 $HOME/b.txt"
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  },
+  {
+    "schema": 1,
+    "name": "redact-text-empty-value",
+    "input": {
+      "value": ""
+    },
+    "expected": {
+      "redacted": ""
+    },
+    "source": "CoreGoldenTests.CrashReportFormatter_redacts_user_folders_in_text"
+  }
+]

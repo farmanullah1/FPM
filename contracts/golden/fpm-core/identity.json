@@ -1,0 +1,123 @@
+[
+  {
+    "schema": 1,
+    "name": "author-info-identity",
+    "input": {
+      "operation": "authorInfo"
+    },
+    "expected": {
+      "name": "Farmanullah A.",
+      "title": "Software Engineer \u00B7 .NET, React.js \u0026 Docker",
+      "portfolio": "https://farmanullah1.github.io/My-Portfolio",
+      "linkedin": "https://linkedin.com/in/farmanullah-ansari",
+      "github": "https://github.com/farmanullah1",
+      "repository": "https://github.com/farmanullah1/FPM",
+      "email": "farmanullahansari999@gmail.com"
+    },
+    "source": "CoreGoldenTests.AuthorInfo_has_expected_identity_and_owner_email"
+  },
+  {
+    "schema": 1,
+    "name": "app-info-identity",
+    "input": {
+      "operation": "appInfo"
+    },
+    "expected": {
+      "productName": "FPM",
+      "productSubtitle": "Windows PC Manager",
+      "appUserModelId": "FPM.Desktop.8A4F2C1E",
+      "singleInstanceMutexName": "Global\\FPM_SingleInstance_8A4F2C1E",
+      "dataFolderName": "FPM",
+      "runValueName": "FPM",
+      "runKeyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "registryRootKey": "Software\\FPM",
+      "legacyDataFolderName": "FarmanullahPCManager",
+      "legacySingleInstanceMutexName": "Global\\FarmanullahPCManager_SingleInstance_8A4F2C1E"
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-0-fpm",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "FPM"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-1-fpm-custom",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "FPM.Custom"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-2-mspcmanager",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "mspcmanager"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-3-mspcmanagerextra",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "MSPCManagerExtra"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-4-explorer",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "explorer"
+    },
+    "expected": {
+      "result": true
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-5-notepad",
+    "input": {
+      "operation": "protectedProcess",
+      "name": "notepad"
+    },
+    "expected": {
+      "result": false
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  },
+  {
+    "schema": 1,
+    "name": "protected-process-6-blank",
+    "input": {
+      "operation": "protectedProcess",
+      "name": ""
+    },
+    "expected": {
+      "result": false
+    },
+    "source": "CoreGoldenTests.AppInfo_has_expected_identity_and_protected_processes"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "schema": 1,
+    "name": "domain-0-ads-example-com",
+    "input": {
+      "domain": "ads.example.com"
+    },
+    "expected": {
+      "valid": true
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-1-upper-example-com",
+    "input": {
+      "domain": "UPPER.EXAMPLE.COM"
+    },
+    "expected": {
+      "valid": true
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-2-a-b-example-co",
+    "input": {
+      "domain": "a-b.example.co"
+    },
+    "expected": {
+      "valid": true
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-3-localhost",
+    "input": {
+      "domain": "localhost"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-4-example-com",
+    "input": {
+      "domain": "*.example.com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-5-https-example-com",
+    "input": {
+      "domain": "https://example.com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-6-bad-example-com",
+    "input": {
+      "domain": "-bad.example.com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-7-bad-example-com",
+    "input": {
+      "domain": "bad-.example.com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-8-a-com",
+    "input": {
+      "domain": "a..com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  },
+  {
+    "schema": 1,
+    "name": "domain-9-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-com",
+    "input": {
+      "domain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+    },
+    "expected": {
+      "valid": false
+    },
+    "source": "CoreGoldenTests.HostsDomainValidator_accepts_valid_and_refuses_invalid_domains"
+  }
+]

@@ -990,6 +990,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-core"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "serde_json",
+]
+
+[[package]]
 name = "fpm-dl-atomic"
 version = "0.1.0"
 
