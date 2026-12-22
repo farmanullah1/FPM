@@ -24,6 +24,9 @@
         S.themeButtons[key].setAttribute('aria-pressed', key === state.mode ? 'true' : 'false');
       });
     }
+    if (typeof S.applyLanguage === 'function') {
+      S.applyLanguage(data.i18n);
+    }
     if (state.tokens) {
       S.applyTokens();
     }
@@ -47,6 +50,9 @@
     }
     if (typeof S.renderAppearance === 'function') {
       S.renderAppearance();
+    }
+    if (typeof S.renderLanguages === 'function') {
+      S.renderLanguages();
     }
   }
 

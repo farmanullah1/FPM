@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Catalog loading, English fallback, placeholders and the live language switch.
 
-use fpm_i18n::{Catalog, Direction, embedded_catalog, is_right_to_left};
+use fpm_i18n::{Catalog, Direction, ReviewState, embedded_catalog, is_right_to_left};
 
 #[test]
-fn embedded_catalog_holds_english_and_urdu() {
+fn embedded_catalog_holds_wave_one_languages() {
     let catalog = embedded_catalog();
-    assert_eq!(catalog.languages(), vec!["en", "ur"]);
+    assert_eq!(catalog.languages(), vec!["en", "hi", "sd", "ur"]);
     assert_eq!(catalog.language(), "en");
     assert!(!catalog.right_to_left());
 }
@@ -16,6 +16,7 @@ fn english_serves_navigation_keys() {
     let catalog = embedded_catalog();
     assert_eq!(catalog.get("Home"), "Home");
     assert_eq!(catalog.get("Settings"), "Settings");
+    assert_eq!(catalog.get("Page_home"), "Home");
 }
 
 #[test]
@@ -23,13 +24,29 @@ fn urdu_values_match_the_csharp_resources() {
     let catalog = embedded_catalog();
     assert_eq!(catalog.text("ur", "Home"), Some("ہوم"));
     assert_eq!(catalog.text("ur", "Settings"), Some("ترتیبات"));
+    assert_eq!(catalog.status("ur", "Home"), ReviewState::Approved);
 }
 
 #[test]
 fn missing_urdu_key_falls_back_to_english() {
     let catalog = embedded_catalog();
-    // Present in English only; the Urdu catalog covers 26 keys.
+    // Present in English only; no draft exists for this C# accessibility key.
     assert_eq!(catalog.get("A11y_Agents_Agents"), "Detected AI agents list");
+    assert_eq!(
+        catalog.status("ur", "A11y_Agents_Agents"),
+        ReviewState::Missing
+    );
+}
+
+#[test]
+fn urdu_draft_supplies_shell_text_until_english_review() {
+    let mut catalog = embedded_catalog();
+    assert_eq!(catalog.status("ur", "Page_process"), ReviewState::Draft);
+    assert_eq!(catalog.text("ur", "Page_process"), None);
+    catalog.set_language("ur");
+    assert_eq!(catalog.get("Page_process"), "پروسیس");
+    // Approved C# text is never replaced by a draft.
+    assert_eq!(catalog.get("Home"), "ہوم");
 }
 
 #[test]
@@ -51,7 +68,19 @@ fn live_switch_changes_every_lookup_without_a_restart() {
     assert_eq!(urdu.direction, Direction::RightToLeft);
     assert_eq!(catalog.get("Home"), "ہوم");
     assert_eq!(catalog.get("Settings"), "ترتیبات");
+    assert_eq!(catalog.get("Page_storage"), "اسٹوریج");
     assert_eq!(catalog.get("A11y_Agents_Agents"), "Detected AI agents list");
+
+    let hindi = catalog.set_language("hi");
+    assert_eq!(hindi.language, "hi");
+    assert!(!hindi.right_to_left);
+    assert_eq!(catalog.get("Page_home"), "होम");
+    assert_eq!(catalog.get("Home"), "Home");
+
+    let sindhi = catalog.set_language("sd");
+    assert_eq!(sindhi.language, "sd");
+    assert!(sindhi.right_to_left);
+    assert_eq!(catalog.get("Page_home"), "هوم");
 
     let english = catalog.set_language("en");
     assert_eq!(english.language, "en");
@@ -141,7 +170,26 @@ fn catalog_loads_a_directory_of_catalogs() {
     catalog
         .add_directory(&directory)
         .expect("data/i18n must load");
-    assert_eq!(catalog.languages(), vec!["en", "ur"]);
+    assert_eq!(catalog.languages(), vec!["en", "hi", "sd", "ur"]);
     catalog.set_language("ur");
     assert_eq!(catalog.get("Home"), "ہوم");
+}
+
+#[test]
+fn drafts_and_shell_catalogs_load_from_disk() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../data/i18n");
+    let mut catalog = Catalog::new();
+    catalog.add_directory(&root).expect("data/i18n must load");
+    catalog
+        .add_json_overlay(
+            "en",
+            &std::fs::read_to_string(root.join("shell/en.json")).expect("shell en"),
+        )
+        .expect("shell overlay");
+    catalog
+        .add_drafts_directory(&root.join("drafts"))
+        .expect("drafts must load");
+    assert_eq!(catalog.status("hi", "Shell_Language"), ReviewState::Draft);
+    catalog.set_language("hi");
+    assert_eq!(catalog.get("Shell_Language"), "भाषा");
 }

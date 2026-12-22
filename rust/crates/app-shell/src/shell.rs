@@ -87,7 +87,8 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
         "help": help,
         "features": features,
         "chooserNeeded": state.chooser_needed(),
-        "appearance": crate::appearance::appearance_json(settings)
+        "appearance": crate::appearance::appearance_json(settings),
+        "i18n": crate::language::language_json(settings)
     })
     .to_string()
 }

@@ -1442,6 +1442,7 @@ name = "fpm-app-shell"
 version = "0.1.0"
 dependencies = [
  "fpm-features",
+ "fpm-i18n",
  "fpm-nav",
  "fpm-settings",
  "fpm-ui",

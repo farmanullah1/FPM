@@ -5,7 +5,7 @@
 | fpm-core | models, errors, paths, redaction, AuthorInfo (added in V10-R1-01) | no | no |
 | fpm-rules | rule engine, strict rule-file loader, overrides, starter rules, golden replay (added in V10-R1-02) | no | no |
 | fpm-settings | versioned settings + migrations, unknown-field preservation, alpha isolation (V10-R1-03); appearance fields: accent, density, font scale, window defaults and last bounds (V10-R1-09) | no | no |
-| fpm-i18n | locale catalogs, English fallback, placeholders, RTL flag, key-parity report (added in V10-R1-04) | no | no |
+| fpm-i18n | locale catalogs, English fallback, placeholders, RTL flag, key-parity report (V10-R1-04); draft side files with `review: "draft"`, review state, coverage report, plural forms, shell string map and wave-1 Hindi/Sindhi catalogs (V10-R1-10) | no | no |
 | fpm-features | feature registry loader/validator (embeds `data/features/registry.json`), legacy C# settings bridge, presets, dependency rules, surface leak detector (§22; added in V10-R1-08) | no | no |
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
 | fpm-alpha | alpha side-by-side identity and one-way v1 data import (V10-R0-09; added in R0) | no | no |

@@ -1,0 +1,47 @@
+{
+  "description": "Shaping strings for wave-1 scripts: joining letters, ligatures, marks, mixed Western digits and bidi-safe punctuation. Rendered in WebView2 with the bundled Noto fonts.",
+  "samples": [
+    {
+      "language": "ur",
+      "label": "Urdu Nastaliq words, ligatures and Western digits",
+      "text": "پاکستان ٹیکنالوجی 2026 — اردو ترجمہ، فائل 12"
+    },
+    {
+      "language": "ur",
+      "label": "Urdu mixed Latin and numbers",
+      "text": "FPM 2.0.0 ورژن میں 19 خصوصیات آن ہیں"
+    },
+    {
+      "language": "sd",
+      "label": "Sindhi Perso-Arabic words and digits",
+      "text": "سنڌي ٻولي 2026 — اسٽوريج ۽ صفائي"
+    },
+    {
+      "language": "hi",
+      "label": "Hindi Devanagari conjuncts, nukta and matras",
+      "text": "हिन्दी भाषा 2026 — क़िताब, कॉम्पैक्ट और सुविधाएँ"
+    }
+  ],
+  "catalog_keys": [
+    {
+      "language": "ur",
+      "key": "Page_home_Sub",
+      "text": "بوسٹ اور صحت"
+    },
+    {
+      "language": "ur",
+      "key": "Shell_FeaturesCount.other",
+      "text": "{0} خصوصیات آن"
+    },
+    {
+      "language": "sd",
+      "key": "Shell_Language",
+      "text": "ٻولي"
+    },
+    {
+      "language": "hi",
+      "key": "Shell_Appearance",
+      "text": "दिखावट"
+    }
+  ]
+}

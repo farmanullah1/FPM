@@ -18,15 +18,20 @@ generator on 2026-12-11 (card V9-00); nothing is from memory.
 | `installer/wizard-large.bmp`, `installer/wizard-small.bmp` | Inno Setup wizard art | **original**, composed from `docs/images/logo.png` (gold gradient + emblem) | © owner, GPL-3.0-or-later | no | 2026-12-11 (created in the v8 compliance round) |
 | `app/src/PCManager/Assets/Brand/author-logo.png`, `docs/branding/author-logo.png` | author badge (owner's FA logo) | owner-made original, resized to **320×180 PNG (35 KB)** from the owner's `farmanullah-readme/assets/logo.png` (2688×1512); no cropping, no retouching | © owner, all rights reserved | no | 2026-12-11 — both files created and opened at that size in this pass (step 4 of card V9-01) |
 
+| `rust/crates/app-shell/ui/fonts/NotoNastaliqUrdu.ttf` | Urdu UI font (card V10-R1-10) | Google Fonts `ofl/notonastaliqurdu`, SHA-256 `98a4787f34eb6fde57fb9a1121a8f216301196ab0da98ea110cad581be8abbcd` | SIL OFL 1.1, licence in `assets/fonts/licenses/OFL-notonastaliqurdu.txt` | no | 2026-12-22 — downloaded from the URL in `assets/fonts/PROVENANCE.md`, opened by `file`, sha256 checked |
+| `rust/crates/app-shell/ui/fonts/NotoNaskhArabic.ttf` | Sindhi + Urdu fallback UI font (card V10-R1-10) | Google Fonts `ofl/notonaskharabic`, SHA-256 `67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f` | SIL OFL 1.1, licence in `assets/fonts/licenses/OFL-notonaskharabic.txt` | no | 2026-12-22 — same method |
+| `rust/crates/app-shell/ui/fonts/NotoSansDevanagari.ttf` | Hindi UI font (card V10-R1-10) | Google Fonts `ofl/notosansdevanagari`, SHA-256 `14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e` | SIL OFL 1.1, licence in `assets/fonts/licenses/OFL-notosansdevanagari.txt` | no | 2026-12-22 — same method |
+
 No Microsoft icon, screenshot, font, sound or artwork is present in the repo or the shipped app; the
 only Microsoft strings are identifiers in the safety lists (`Core/AppInfo.cs`, `Core/Models/
 AppxPackage.cs`, `Core/Processes/CoexistenceMatch.cs`) and the notices that say they are not copied.
 
 ## Fonts and sounds (card V9-01)
 
-- **Fonts:** `FontFamily` in `app/src` names only Windows system fonts — `Segoe UI Variable Text`,
+- **Fonts:** the C# app names only Windows system fonts — `Segoe UI Variable Text`,
   `Segoe UI Variable Display` with `Segoe UI` fallback, and `Consolas` for monospaced values — and
-  bundles **no** font file (`git ls-files` matches no `*.ttf`/`*.otf`/`*.woff2`). Nothing to list.
+  bundles **no** font file. The Rust shell (card V10-R1-10) bundles the three Noto OFL files listed
+  above for Urdu, Sindhi and Hindi, with hashes and licences in `assets/fonts/PROVENANCE.md`.
 - **Sounds:** `git ls-files` matches **no** `*.wav`/`*.mp3`/`*.ogg`; FPM plays only Windows system sounds.
   Re-confirmed 2026-12-20 in V9-12: Audio Guard added no sound or image files, uses the existing
   app notification path with no sound of its own, and `git ls-files` still matches no `*.wav`,
@@ -34,7 +39,7 @@ AppxPackage.cs`, `Core/Processes/CoexistenceMatch.cs`) and the notices that say 
 
 ## Rows still to be created
 
-- Fonts: the app uses the system UI font by name (no font file is bundled) — confirm in V9-01 before
-  the row is written.
+- Fonts: C# uses the system UI font by name; Rust shell fonts are listed above and in
+  `assets/fonts/PROVENANCE.md` (V10-R1-10).
 - Sounds: none found by `git ls-files` for `*.wav`/`*.mp3`; confirm again once Audio Guard lands.
 - Every NuGet and Cargo dependency belongs to `THIRD_PARTY_NOTICES.md` and the SBOM, not here.

@@ -2,17 +2,17 @@
 //! Language catalogs and lookup (port of C# `Localization.AppLocalization`).
 
 use std::borrow::Cow;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fmt;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use crate::direction::{Direction, direction_for, primary_subtag};
-use crate::parity::KeyParity;
+use serde_json::Value;
 
 use crate::ENGLISH;
+use crate::direction::{Direction, direction_for, primary_subtag};
 
-type Table = BTreeMap<String, String>;
+pub(crate) type Table = BTreeMap<String, String>;
 
 /// Catalogue loading or shape error.
 #[derive(Debug)]
@@ -88,10 +88,11 @@ impl LocalizedStrings {
     }
 }
 
-/// Every loaded language catalog plus the active language.
+/// Every loaded language catalog, draft side files and the active language.
 #[derive(Debug, Clone)]
 pub struct Catalog {
-    tables: BTreeMap<String, Table>,
+    pub(crate) tables: BTreeMap<String, Table>,
+    pub(crate) drafts: BTreeMap<String, Table>,
     current: String,
 }
 
@@ -107,6 +108,7 @@ impl Catalog {
     pub fn new() -> Self {
         Self {
             tables: BTreeMap::new(),
+            drafts: BTreeMap::new(),
             current: ENGLISH.to_owned(),
         }
     }
@@ -119,31 +121,23 @@ impl Catalog {
     /// is not a flat object whose values are all strings.
     pub fn add_json(&mut self, language: &str, json: &str) -> Result<(), Error> {
         let tag = resolved_tag(language);
-        let parsed: serde_json::Value =
-            serde_json::from_str(json).map_err(|error| Error::InvalidJson {
-                language: tag.clone(),
-                message: error.to_string(),
-            })?;
-
-        let Some(object) = parsed.as_object() else {
-            return Err(Error::NotTextMap {
-                language: tag,
-                reason: "the document must be a JSON object".to_owned(),
-            });
-        };
-
-        let mut table = Table::new();
-        for (key, value) in object {
-            let Some(text) = value.as_str() else {
-                return Err(Error::NotTextMap {
-                    language: tag,
-                    reason: format!("value for \"{key}\" must be a string"),
-                });
-            };
-            table.insert(key.clone(), text.to_owned());
-        }
-
+        let table = parse_text_map(&tag, json)?;
         self.tables.insert(tag, table);
+        Ok(())
+    }
+
+    /// Merges flat JSON text into an existing language table (or creates it).
+    ///
+    /// Used for the Rust shell's own English strings, which sit beside the C# resources without
+    /// replacing them.
+    ///
+    /// # Errors
+    ///
+    /// Returns the same errors as [`Self::add_json`].
+    pub fn add_json_overlay(&mut self, language: &str, json: &str) -> Result<(), Error> {
+        let tag = resolved_tag(language);
+        let table = parse_text_map(&tag, json)?;
+        self.tables.entry(tag).or_default().extend(table);
         Ok(())
     }
 
@@ -151,9 +145,7 @@ impl Catalog {
     ///
     /// # Errors
     ///
-    /// Returns [`Error::Io`] when the file cannot be read, plus the [`add_json`] errors.
-    ///
-    /// [`add_json`]: Self::add_json
+    /// Returns [`Error::Io`] when the file cannot be read, plus [`Self::add_json`] errors.
     pub fn add_file(&mut self, language: &str, path: &Path) -> Result<(), Error> {
         let text = std::fs::read_to_string(path).map_err(|source| Error::Io {
             path: path.to_path_buf(),
@@ -166,44 +158,16 @@ impl Catalog {
     ///
     /// # Errors
     ///
-    /// Returns [`Error::Io`] when the directory or a file cannot be read, plus the [`add_json`]
+    /// Returns [`Error::Io`] when the directory or a file cannot be read, plus [`Self::add_json`]
     /// errors. Non-JSON files are ignored.
-    ///
-    /// [`add_json`]: Self::add_json
     pub fn add_directory(&mut self, directory: &Path) -> Result<(), Error> {
-        let entries = std::fs::read_dir(directory).map_err(|source| Error::Io {
-            path: directory.to_path_buf(),
-            source,
-        })?;
-        let mut paths = Vec::new();
-        for entry in entries {
-            let entry = entry.map_err(|source| Error::Io {
-                path: directory.to_path_buf(),
-                source,
-            })?;
-            let path = entry.path();
-            if path
-                .extension()
-                .is_some_and(|extension| extension == "json")
-            {
-                paths.push(path);
-            }
-        }
-        paths.sort();
-
-        for path in paths {
-            let Some(tag) = path
-                .file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-            else {
-                continue;
-            };
+        for (tag, path) in json_files(directory)? {
             self.add_file(&tag, &path)?;
         }
         Ok(())
     }
 
-    /// Loaded language tags, sorted, English first when present.
+    /// Loaded language tags, sorted.
     #[must_use]
     pub fn languages(&self) -> Vec<&str> {
         self.tables.keys().map(String::as_str).collect()
@@ -236,10 +200,10 @@ impl Catalog {
         LocalizedStrings::new(&self.current)
     }
 
-    /// Text for `key` in the active language, English fallback, then the key itself.
+    /// Text for `key` in the active language, then active draft, English, then the key itself.
     #[must_use]
     pub fn get<'a>(&'a self, key: &'a str) -> Cow<'a, str> {
-        if let Some(text) = self.text(&self.current, key) {
+        if let Some(text) = self.resolved_text(&self.current, key) {
             return Cow::Borrowed(text);
         }
         if let Some(text) = self.text(ENGLISH, key) {
@@ -248,7 +212,7 @@ impl Catalog {
         Cow::Borrowed(key)
     }
 
-    /// Text for `key` in `language` only, with no fallback.
+    /// Approved text for `key` in `language` only, with no fallback.
     #[must_use]
     pub fn text(&self, language: &str, key: &str) -> Option<&str> {
         self.tables
@@ -256,6 +220,13 @@ impl Catalog {
             .get(key)
             .map(String::as_str)
             .filter(|text| !text.is_empty())
+    }
+
+    /// Approved text, then draft text, for `key` in `language` only (no English fallback).
+    #[must_use]
+    pub fn resolved_text(&self, language: &str, key: &str) -> Option<&str> {
+        self.text(language, key)
+            .or_else(|| self.draft_text(language, key))
     }
 
     /// Text for `key` with `{0}`, `{1}`… replaced by `arguments`.
@@ -271,51 +242,93 @@ impl Catalog {
     #[must_use]
     pub fn format_in(&self, language: &str, key: &str, arguments: &[&str]) -> String {
         let text = self
-            .text(language, key)
+            .resolved_text(language, key)
             .or_else(|| self.text(ENGLISH, key))
             .unwrap_or(key);
         replace_placeholders(text, arguments)
     }
 
-    /// Key-parity report for every language except English.
+    /// Plural form for `key` with `count`: uses `<key>.one` for 1 and `<key>.other` otherwise.
     ///
-    /// `missing` lists English keys the language leaves untranslated (`A11y_…` keys included);
-    /// `extra` lists keys that have no English fallback, which is always a defect.
+    /// Falls back to the base `key` when a plural form is absent. Both `{0}` and `{count}` are
+    /// replaced by the number.
     #[must_use]
-    pub fn parity(&self) -> Vec<KeyParity> {
-        let Some(english) = self.tables.get(ENGLISH) else {
-            return Vec::new();
-        };
-        let english_keys: BTreeSet<&str> = english.keys().map(String::as_str).collect();
-
-        self.tables
-            .iter()
-            .filter(|(language, _)| language.as_str() != ENGLISH)
-            .map(|(language, table)| {
-                let translated_keys: BTreeSet<&str> = table
-                    .iter()
-                    .filter(|(_, text)| !text.is_empty())
-                    .map(|(key, _)| key.as_str())
-                    .collect();
-                let missing: Vec<String> = english_keys
-                    .difference(&translated_keys)
-                    .map(|key| (*key).to_owned())
-                    .collect();
-                let extra: Vec<String> = table
-                    .keys()
-                    .filter(|key| !english.contains_key(*key))
-                    .cloned()
-                    .collect();
-                KeyParity {
-                    language: language.clone(),
-                    total: english_keys.len(),
-                    translated: translated_keys.len(),
-                    missing,
-                    extra,
-                }
-            })
-            .collect()
+    pub fn plural(&self, key: &str, count: u64) -> String {
+        self.plural_in(&self.current, key, count)
     }
+
+    /// Plural form for `key` in `language`, ignoring the active language.
+    #[must_use]
+    pub fn plural_in(&self, language: &str, key: &str, count: u64) -> String {
+        let plural_key = plural_key(key, count);
+        let template = self
+            .resolved_text(language, &plural_key)
+            .or_else(|| self.text(ENGLISH, &plural_key))
+            .or_else(|| self.resolved_text(language, key))
+            .or_else(|| self.text(ENGLISH, key))
+            .unwrap_or(&plural_key);
+        let number = count.to_string();
+        template.replace("{0}", &number).replace("{count}", &number)
+    }
+}
+
+/// Plural key for `key` and `count` (`one` for 1, `other` otherwise).
+#[must_use]
+pub fn plural_key(key: &str, count: u64) -> String {
+    format!("{key}.{}", if count == 1 { "one" } else { "other" })
+}
+
+/// Parses a flat JSON text map, validating every value is a string.
+fn parse_text_map(language: &str, json: &str) -> Result<Table, Error> {
+    let parsed: Value = serde_json::from_str(json).map_err(|error| Error::InvalidJson {
+        language: language.to_owned(),
+        message: error.to_string(),
+    })?;
+    let Some(object) = parsed.as_object() else {
+        return Err(Error::NotTextMap {
+            language: language.to_owned(),
+            reason: "the document must be a JSON object".to_owned(),
+        });
+    };
+    let mut table = Table::new();
+    for (key, value) in object {
+        let Some(text) = value.as_str() else {
+            return Err(Error::NotTextMap {
+                language: language.to_owned(),
+                reason: format!("value for \"{key}\" must be a string"),
+            });
+        };
+        table.insert(key.clone(), text.to_owned());
+    }
+    Ok(table)
+}
+
+/// Sorted `<tag>.json` files in `directory`.
+fn json_files(directory: &Path) -> Result<Vec<(String, PathBuf)>, Error> {
+    let entries = std::fs::read_dir(directory).map_err(|source| Error::Io {
+        path: directory.to_path_buf(),
+        source,
+    })?;
+    let mut files = Vec::new();
+    for entry in entries {
+        let path = entry
+            .map_err(|source| Error::Io {
+                path: directory.to_path_buf(),
+                source,
+            })?
+            .path();
+        if path
+            .extension()
+            .is_some_and(|extension| extension == "json")
+            && let Some(tag) = path
+                .file_stem()
+                .map(|stem| stem.to_string_lossy().into_owned())
+        {
+            files.push((tag, path));
+        }
+    }
+    files.sort();
+    Ok(files)
 }
 
 /// Lower-case primary subtag, or English for a blank tag.

@@ -7,6 +7,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod appearance;
+mod language;
 mod shell;
 
 use fpm_ui::DESIGN_TOKENS_JSON;
@@ -47,6 +48,13 @@ fn save_appearance(request: String) -> Result<String, String> {
     appearance::save_appearance(&request)
 }
 
+/// Save the display language (`request` is JSON `{language}`) and return refreshed shell data.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn set_language(request: String) -> Result<String, String> {
+    language::set_language(&request)
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -81,6 +89,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             save_features,
             check_accent,
             save_appearance,
+            set_language,
             minimize_window,
             toggle_maximize,
             close_window

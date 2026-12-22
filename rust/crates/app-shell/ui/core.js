@@ -26,7 +26,8 @@
     paletteResults: [],
     paletteIndex: -1,
     lastFocus: null,
-    mode: 'system'
+    mode: 'system',
+    i18n: null
   };
   shell.el = {
     root: document.documentElement,
@@ -50,7 +51,8 @@
     helpSummary: byId('help-summary'),
     helpPoints: byId('help-points'),
     helpClose: byId('help-close'),
-    reduceMotion: byId('reduce-motion')
+    reduceMotion: byId('reduce-motion'),
+    draftBanner: byId('draft-banner')
   };
   shell.themeButtons = {
     light: byId('theme-light'),

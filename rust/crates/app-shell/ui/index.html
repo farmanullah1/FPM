@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,112 +10,121 @@
   <header class="titlebar" data-tauri-drag-region>
     <span class="app-title" data-tauri-drag-region>FPM</span>
     <div class="titlebar-nav">
-      <button id="back" type="button" aria-label="Back" title="Back" disabled>&#8249;</button>
-      <button id="forward" type="button" aria-label="Forward" title="Forward" disabled>&#8250;</button>
+      <button id="back" type="button" aria-label="Back" title="Back" data-i18n-aria="Shell_Back" disabled>&#8249;</button>
+      <button id="forward" type="button" aria-label="Forward" title="Forward" data-i18n-aria="Shell_Forward" disabled>&#8250;</button>
     </div>
     <div class="window-controls">
-      <button id="minimize" type="button" aria-label="Minimize" title="Minimize">&#8211;</button>
-      <button id="maximize" type="button" aria-label="Maximize" title="Maximize">&#9633;</button>
-      <button id="close" type="button" aria-label="Close" title="Close">&#10005;</button>
+      <button id="minimize" type="button" aria-label="Minimize" title="Minimize" data-i18n-aria="Shell_Minimize">&#8211;</button>
+      <button id="maximize" type="button" aria-label="Maximize" title="Maximize" data-i18n-aria="Shell_Maximize">&#9633;</button>
+      <button id="close" type="button" aria-label="Close" title="Close" data-i18n-aria="Shell_Close">&#10005;</button>
     </div>
   </header>
 
   <div class="layout">
-    <nav id="rail" class="nav-rail" aria-label="Pages"></nav>
+    <nav id="rail" class="nav-rail" aria-label="Pages" data-i18n-aria="Shell_Pages"></nav>
 
-    <main class="content">
+    <main id="content" class="content">
+      <p id="draft-banner" class="draft-banner" role="status" hidden></p>
       <header class="page-header">
         <h1 id="page-title">Home</h1>
         <p id="page-subtitle" class="subtitle">Boost and health</p>
         <p id="page-status" class="status" role="status">Not refreshed yet</p>
-        <p id="page-note" class="note">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
+        <p id="page-note" class="note" data-i18n="Shell_PageNote">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
-      <section class="card" aria-label="Theme and motion">
-        <h2>Theme and motion</h2>
-        <div class="row">
-          <span id="theme-label">Theme</span>
-          <div class="segmented" role="group" aria-labelledby="theme-label">
-            <button type="button" id="theme-light" aria-pressed="false">Light</button>
-            <button type="button" id="theme-dark" aria-pressed="false">Dark</button>
-            <button type="button" id="theme-system" aria-pressed="true">System</button>
-          </div>
-        </div>
-        <div class="row">
-          <label for="reduce-motion">Reduce motion</label>
-          <input id="reduce-motion" type="checkbox">
-        </div>
+      <section class="card" id="language-card" aria-labelledby="language-heading" hidden>
+        <h2 id="language-heading" data-i18n="Shell_Language">Language</h2>
+        <p class="subtitle" data-i18n="Shell_LanguageIntro">Choose the display language. Draft translations show some English until a native speaker reviews them.</p>
+        <div id="language-options" class="segmented" role="group" aria-label="Display language" data-i18n-aria="Shell_LanguageGroup"></div>
+        <p id="language-status" class="status" role="status"></p>
       </section>
 
       <section class="card" id="appearance-card" aria-labelledby="appearance-heading" hidden>
-        <h2 id="appearance-heading">Appearance</h2>
-        <p class="subtitle">Accent colour, size and window defaults. Changes apply at once.</p>
-        <h3>Accent colour</h3>
+        <h2 id="appearance-heading" data-i18n="Shell_Appearance">Appearance</h2>
+        <p class="subtitle" data-i18n="Shell_AppearanceIntro">Accent colour, size and window defaults. Changes apply at once.</p>
+        <h3 data-i18n="Shell_AccentColour">Accent colour</h3>
         <div id="accent-presets" class="accent-presets" role="group" aria-label="Accent presets"></div>
         <div class="row">
-          <label for="accent-custom">Custom colour</label>
+          <label for="accent-custom" data-i18n="Shell_CustomColour">Custom colour</label>
           <div class="inline-controls">
             <input id="accent-custom" type="text" maxlength="7" placeholder="#F5A300"
                    aria-label="Custom accent colour" autocomplete="off" spellcheck="false">
-            <button id="accent-apply" type="button">Apply colour</button>
+            <button id="accent-apply" type="button" data-i18n="Shell_ApplyColour">Apply colour</button>
           </div>
         </div>
         <p id="accent-contrast" class="status" role="status"></p>
-        <h3>Density</h3>
+        <h3 data-i18n="Shell_Density">Density</h3>
         <div id="density-group" class="segmented" role="group" aria-label="Density">
-          <button type="button" data-density="compact" aria-pressed="false">Compact</button>
-          <button type="button" data-density="standard" aria-pressed="true">Standard</button>
-          <button type="button" data-density="roomy" aria-pressed="false">Roomy</button>
+          <button type="button" data-density="compact" aria-pressed="false" data-i18n="Shell_Compact">Compact</button>
+          <button type="button" data-density="standard" aria-pressed="true" data-i18n="Shell_Standard">Standard</button>
+          <button type="button" data-density="roomy" aria-pressed="false" data-i18n="Shell_Roomy">Roomy</button>
         </div>
         <div class="row">
-          <label for="font-scale">Font scale</label>
+          <label for="font-scale" data-i18n="Shell_FontScale">Font scale</label>
           <div class="inline-controls">
             <input id="font-scale" type="range" min="80" max="150" step="5" value="100">
             <span id="font-scale-value">100%</span>
           </div>
         </div>
-        <h3>Window defaults</h3>
+        <h3 data-i18n="Shell_WindowDefaults">Window defaults</h3>
         <div class="row">
-          <label for="window-width">Window width</label>
+          <label for="window-width" data-i18n="Shell_WindowWidth">Window width</label>
           <input id="window-width" type="number" min="360" max="3840" step="10">
         </div>
         <div class="row">
-          <label for="window-height">Window height</label>
+          <label for="window-height" data-i18n="Shell_WindowHeight">Window height</label>
           <input id="window-height" type="number" min="480" max="2160" step="10">
         </div>
         <div class="row">
-          <label for="window-x">Window X position</label>
+          <label for="window-x" data-i18n="Shell_WindowX">Window X position</label>
           <input id="window-x" type="number" placeholder="Centered">
         </div>
         <div class="row">
-          <label for="window-y">Window Y position</label>
+          <label for="window-y" data-i18n="Shell_WindowY">Window Y position</label>
           <input id="window-y" type="number" placeholder="Centered">
         </div>
         <div class="row">
-          <label for="window-remember">Remember last window size and position</label>
+          <label for="window-remember" data-i18n="Shell_RememberWindow">Remember last window size and position</label>
           <input id="window-remember" type="checkbox">
         </div>
         <div class="row">
-          <label for="window-maximized">Start maximised</label>
+          <label for="window-maximized" data-i18n="Shell_StartMaximised">Start maximised</label>
           <input id="window-maximized" type="checkbox">
         </div>
         <div class="dialog-actions">
-          <button id="appearance-reset" type="button">Reset to default</button>
-          <button id="window-save" type="button">Save window defaults</button>
+          <button id="appearance-reset" type="button" data-i18n="Shell_ResetDefault">Reset to default</button>
+          <button id="window-save" type="button" data-i18n="Shell_SaveWindow">Save window defaults</button>
         </div>
         <p id="appearance-status" class="status" role="status"></p>
       </section>
 
+      <section class="card" aria-label="Theme and motion" data-i18n-aria="Shell_ThemeMotion">
+        <h2 data-i18n="Shell_ThemeMotion">Theme and motion</h2>
+        <div class="row">
+          <span id="theme-label" data-i18n="Shell_Theme">Theme</span>
+          <div class="segmented" role="group" aria-labelledby="theme-label">
+            <button type="button" id="theme-light" aria-pressed="false" data-i18n="Shell_Light">Light</button>
+            <button type="button" id="theme-dark" aria-pressed="false" data-i18n="Shell_Dark">Dark</button>
+            <button type="button" id="theme-system" aria-pressed="true" data-i18n="Shell_System">System</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="reduce-motion" data-i18n="Shell_ReduceMotion">Reduce motion</label>
+          <input id="reduce-motion" type="checkbox">
+        </div>
+      </section>
+
       <section class="card" id="features-card" aria-labelledby="features-heading" hidden>
-        <h2 id="features-heading">Features</h2>
-        <p class="subtitle">Turn features on or off. Pages of off features are hidden everywhere.</p>
+        <h2 id="features-heading" data-i18n="Shell_Features">Features</h2>
+        <p class="subtitle" data-i18n="Shell_FeaturesIntro">Turn features on or off. Pages of off features are hidden everywhere.</p>
+        <p id="features-count" class="status" role="status"></p>
         <div id="features-groups" class="feature-groups"></div>
         <p id="features-status" class="status" role="status"></p>
       </section>
     </main>
   </div>
 
-  <nav id="compact-bar" class="compact-bar" aria-label="Primary pages"></nav>
+  <nav id="compact-bar" class="compact-bar" aria-label="Primary pages" data-i18n-aria="Shell_PrimaryPages"></nav>
 
   <div id="palette-overlay" class="overlay" hidden>
     <section class="panel palette-panel" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -184,11 +193,13 @@
   </div>
 
   <script src="core.js"></script>
+  <script src="i18n.js"></script>
   <script src="nav.js"></script>
   <script src="overlays.js"></script>
   <script src="feature-rules.js"></script>
   <script src="features.js"></script>
   <script src="appearance.js"></script>
+  <script src="language.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

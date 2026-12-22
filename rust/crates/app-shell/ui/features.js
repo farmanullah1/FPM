@@ -9,6 +9,7 @@
   var state = S.state;
 
   var card = document.getElementById('features-card');
+  var countEl = document.getElementById('features-count');
   var settingsGroups = document.getElementById('features-groups');
   var settingsStatus = document.getElementById('features-status');
   var chooserOverlay = document.getElementById('chooser-overlay');
@@ -275,6 +276,14 @@
 
   function renderFeatures() {
     draft = R.buildDraft();
+    if (countEl) {
+      var enabled = state.features.filter(function (feature) {
+        return feature.enabled === true;
+      }).length;
+      countEl.textContent = typeof S.tPlural === 'function'
+        ? S.tPlural('Shell_FeaturesCount', enabled)
+        : enabled + ' features on';
+    }
     if (!preserveStatus) {
       setStatus('');
     }

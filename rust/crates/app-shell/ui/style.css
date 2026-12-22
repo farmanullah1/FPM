@@ -5,6 +5,30 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "FPM Noto Nastaliq Urdu";
+  src: url("fonts/NotoNastaliqUrdu.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FPM Noto Naskh Arabic";
+  src: url("fonts/NotoNaskhArabic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FPM Noto Sans Devanagari";
+  src: url("fonts/NotoSansDevanagari.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 html,
 body {
   margin: 0;
@@ -25,6 +49,25 @@ body {
 button,
 input {
   font: inherit;
+}
+
+html[lang="ur"] body {
+  font-family: "FPM Noto Nastaliq Urdu", "FPM Noto Naskh Arabic", sans-serif;
+  line-height: 1.9;
+}
+
+html[lang="ur"] button,
+html[lang="ur"] input {
+  line-height: 1.7;
+}
+
+html[lang="sd"] body {
+  font-family: "FPM Noto Naskh Arabic", sans-serif;
+  line-height: 1.8;
+}
+
+html[lang="hi"] body {
+  font-family: "FPM Noto Sans Devanagari", sans-serif;
 }
 
 button {
@@ -90,7 +133,12 @@ button[aria-current="page"] {
 .window-controls {
   display: flex;
   gap: var(--space-xs);
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+html[dir="rtl"] #back,
+html[dir="rtl"] #forward {
+  transform: scaleX(-1);
 }
 
 .layout {
@@ -107,12 +155,12 @@ button[aria-current="page"] {
   padding: var(--space-xs);
   gap: 2px;
   background: var(--surface);
-  border-right: var(--hairline) solid var(--border);
+  border-inline-end: var(--hairline) solid var(--border);
   overflow-y: auto;
 }
 
 .nav-rail button {
-  text-align: left;
+  text-align: start;
   border-color: transparent;
   background: transparent;
   padding: var(--space-xs) var(--space-sm);
@@ -172,6 +220,39 @@ button[aria-current="page"] {
   display: flex;
   gap: var(--space-xs);
   flex-wrap: wrap;
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.draft-banner {
+  margin: 0 0 var(--space-sm) 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-inline-start: 3px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: var(--warn-surface);
+  color: var(--text);
+}
+
+.draft-banner[hidden] {
+  display: none;
+}
+
+.draft-badge {
+  font-size: var(--font-caption);
+  font-weight: 400;
+  color: var(--text-secondary);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-xs);
+}
+
+button[aria-pressed="true"] .draft-badge {
+  color: var(--accent-text);
+  border-color: currentColor;
 }
 
 .compact-bar {

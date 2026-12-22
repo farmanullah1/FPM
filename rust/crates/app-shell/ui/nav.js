@@ -24,11 +24,23 @@
     return key === 'memory' ? 'process' : key;
   }
 
+  function t(key, fallback) {
+    return typeof S.t === 'function' ? S.t(key, fallback) : fallback;
+  }
+
+  function pageTitle(page) {
+    return t('Page_' + page.key, page.title);
+  }
+
+  function pageSubtitle(page) {
+    return t('Page_' + page.key + '_Sub', page.subtitle);
+  }
+
   function makeNavButton(page) {
     var button = document.createElement('button');
     button.type = 'button';
-    button.textContent = page.title;
-    button.title = page.subtitle;
+    button.textContent = pageTitle(page);
+    button.title = pageSubtitle(page);
     button.dataset.pageKey = page.key;
     button.addEventListener('click', function () {
       S.navigate(page.key);
@@ -59,8 +71,8 @@
     });
     var allPages = document.createElement('button');
     allPages.type = 'button';
-    allPages.textContent = 'All pages (Ctrl+K)';
-    allPages.title = 'Open the command palette';
+    allPages.textContent = t('Shell_AllPages', 'All pages (Ctrl+K)');
+    allPages.title = t('Shell_OpenPalette', 'Open the command palette');
     allPages.addEventListener('click', function () {
       S.openPalette();
     });
@@ -85,15 +97,19 @@
     if (!page) {
       return;
     }
-    el.pageTitle.textContent = page.title;
-    el.pageSubtitle.textContent = page.subtitle;
-    el.pageStatus.textContent = state.refreshLabels[state.currentKey] || 'Not refreshed yet';
+    el.pageTitle.textContent = pageTitle(page);
+    el.pageSubtitle.textContent = pageSubtitle(page);
+    el.pageStatus.textContent = state.refreshLabels[state.currentKey] ||
+      t('Shell_NotRefreshed', 'Not refreshed yet');
     updateSelection();
     if (typeof S.showFeaturesCard === 'function') {
       S.showFeaturesCard();
     }
     if (typeof S.showAppearanceCard === 'function') {
       S.showAppearanceCard();
+    }
+    if (typeof S.showLanguageCard === 'function') {
+      S.showLanguageCard();
     }
   }
 
