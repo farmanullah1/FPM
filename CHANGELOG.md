@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port core crate `fpm-core`; V10-R1-01 (2026-12-22)**: added the std-only `rust/crates/core` crate (`CoreError`, `AppInfo`/`AuthorInfo` with the owner email from `8cc9ed4`, `DevInstanceOptions`, `AppPaths`, `normalize_path`, redaction and hosts-file content/domain validation). Added C# oracle tests and exported three new golden-vector files (`identity`, `redaction`, `domain-validator`; 25 new vectors, 32 replayed by `fpm-core`). Build **0 / 0**, C# tests **1230 / 1230**, Rust workspace **798 passed / 1 ignored**, fmt/clippy clean, SBOM 413 components, repo gates green. **Not checked:** GitHub CI for this commit, live UI or installer.
+
 - **Published v1.0.0 release verified and notes corrected (2026-12-22)**: confirmed the repo description (221 chars)
   and 20 topics are applied; the published `v1.0.0` release has `FPM-Setup-1.0.0.exe`, `FPM-portable-1.0.0.zip`,
   `SHA256SUMS.txt` and `sbom.cdx.json`, all downloaded and verified against `SHA256SUMS.txt`. Removed the false

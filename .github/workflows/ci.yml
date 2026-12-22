@@ -126,7 +126,7 @@ jobs:
             $oracle = Join-Path $oracle 'contracts/golden'
           }
           Copy-Item -Path (Join-Path $oracle '*') -Destination (Join-Path $env:GITHUB_WORKSPACE 'contracts/golden') -Recurse -Force
-          cargo test -p fpm-golden --locked
+          cargo test -p fpm-golden -p fpm-core --locked
 
   ui-gates:
     name: UI gates (tokens, contrast, icons)
@@ -202,7 +202,7 @@ jobs:
       # Format FPM's own crates only: vendored crates keep upstream formatting
       # (rust/UPSTREAM.md, "Local changes"); they get clippy below and `cargo test`.
       - name: Format
-        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-golden -p fpm-win -p fpm-bench -p fpm-alpha
+        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-golden -p fpm-win -p fpm-bench -p fpm-alpha -p fpm-core
 
       # Law L35: only the allow-listed crates may pull network crates or network features.
       - name: No-network check (L35)

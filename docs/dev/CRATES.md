@@ -2,7 +2,7 @@
 | Crate | Job | Network | unsafe |
 |---|---|---|---|
 | fpm-win | THE ONLY crate allowed unsafe (Win32, COM, registry, pipes, DWM). Audited. | no | yes (only here) |
-| fpm-core | models, errors, paths, redaction, AuthorInfo | no | no |
+| fpm-core | models, errors, paths, redaction, AuthorInfo (added in V10-R1-01) | no | no |
 | fpm-rules | rule engine (JSON schema shared with C#) | no | no |
 | fpm-settings | versioned settings + migrations (reads C# files) | no | no |
 | fpm-features | feature registry, chooser state (§22) | no | no |
