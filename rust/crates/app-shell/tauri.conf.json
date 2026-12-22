@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FPM",
+  "version": "0.1.0",
+  "identifier": "com.farmanullah.fpm",
+  "build": {
+    "frontendDist": "./ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "FPM",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 360,
+        "minHeight": 480,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "icon": ["icons/icon.ico"]
+  }
+}

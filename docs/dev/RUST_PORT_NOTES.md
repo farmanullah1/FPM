@@ -15,16 +15,14 @@ Counts were run on the real tree on 2026-12-22. C# line counts by project (from 
 | `PCManager.ViewModels` | included in app/src | ~part of 24,376 | view-models |
 | `PCManager` (WPF app) | included in app/src | ~part of 24,376 | Views, motion, CLI, FpmWindow, toolbar |
 | `PCManager.Helper` | included in app/src | ~part of 24,376 | elevated typed commands, hive, pipe |
-| `PCManager.Tests` | **3** test files | ~162 lines | very small test count on disk |
+| `PCManager.Tests` (`app/tests/`) | **152** test files | **24,446** lines | `dotnet test` run: **1247 passed** on 2026-12-22 |
 
-**Total C#:** 803 `.cs` files, 24,376 lines (find-based count on 2026-12-22). The plan's stated 98.4k / 708 files was read from a shallow clone on 2026-12-21 and does **not** match the tree on disk today; the real tree is smaller. **Unverified:** whether the on-disk tree is the full repo or a subset. The plan number is the reference; the on-disk number is what this card reports.
-
-**Tests:** 3 test files, ~162 lines on disk. Plan says 941 `[Fact]/[Theory]` tests; that count was read on 2026-12-21 from a different tree snapshot. **Unverified today** — not re-counted this session.
+**Total C# (corrected 2026-12-22 by re-count):** **805** `.cs` files, **107,366** lines = `app/src` 653 files / 82,920 lines + `app/tests` 152 files / 24,446 lines (`find ... | wc -l`; `xargs cat | wc -l`). XAML: 83 files. The earlier figure in this file (803 files / 24,376 lines / 3 test files) was wrong — it did not include the test folder correctly and cut the line count short. The plan's 98.4k / 708 files / 941 tests is close to the measured tree (107.4k / 805 files / **971** `[Fact]`/`[Theory]` attributes, 1247 test cases).
 
 **Native / COM / registry in C# (found on disk 2026-12-22):**
 
 - P/Invoke (`DllImport`) in 20 files: `NativeMethods.cs`, `NativeMethods.Config.cs`, `NativeMethods.Power.cs`, `FpmWindow.cs`, `AppMotionPolicy.cs`, `FrameTimingProbe.cs`, `AudioGuardTray.cs`, `AudioGuardHotkeyService.cs`, `GlobalHotkeyService.cs`, `MonitorIdentity.cs`, `AppIdentity.cs`, `WindowsUserNotificationStateProbe.cs`, `WindowsBatteryProbe.cs`, `VirtualDesktopManagerApi.cs`, `CleanupCli.cs`, `DebloatCli.cs`, `HelperHive.cs`, `PipeEndpoint.cs`, `FloatingToolbarWindow.xaml.cs`, `RegionCaptureWindow.xaml.cs`.
-- Registry access (`RegistryKey`/`HKEY_`) in 50 files — spread across Services, Helper, ViewModels, Core.
+- Registry access (`RegistryKey`/`HKEY_`) in **27** files — spread across Services, Helper, ViewModels, Core (the earlier "50" was not reproduced by `grep -rl "RegistryKey\|HKEY_" app/src --include=*.cs` on 2026-12-22).
 - COM (CoCreateInstance/IMMDevice/IAudioSessionManager) — **0 files matched** on disk with the grep patterns used. Plan says Audio Guard uses COM; verify against C# Audio files in a later card.
 
 **C# data files:**

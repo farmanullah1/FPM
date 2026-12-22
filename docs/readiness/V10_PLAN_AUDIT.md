@@ -1,0 +1,57 @@
+# V10 plan audit (2026-12-22)
+
+Check of `FPM_Master_Plan_v10.md` (v10.3) against the real tree on branch `rust-port`, after earlier
+agents' work. Everything here was read or run on this PC; items not checked are marked.
+
+## 1. Is the plan present and current?
+
+| Check | Evidence | Result |
+|---|---|---|
+| Root plan exists and is v10.3 | `head -6 FPM_Master_Plan_v10.md` | PASS — v10.3, 864 lines, §1–§28 |
+| Root copy matches `New Prompts/FPM_Master_Plan_v10.md` | `diff` | PASS after removing one stray blank line added by an earlier agent |
+| `ORDER.md` / `AGENTS.md` point to v10.3 | read + edit | Fixed stale text: v10.1 → v10.3; duplicate §8 removed; invented placeholder words removed |
+| §19 "Current position" | read + edit | Was stale (said Rust port not started, v1.0.0 not tagged). Updated to the state below |
+| §18 Q-V10-01 row | read + edit | Recorded owner answer: Tauri 2 + WebView2 |
+
+## 2. §28 corrections (v10.3) checked against the repo
+
+| Claim | Check | Result |
+|---|---|---|
+| C1 UAD list removed | `git ls-files \| grep -i "uad_lists\|UAD_NOTICE"` → empty | PASS (`fpm_packages.json` first-party list stays) |
+| C2 Windows catalog schema + file | `contracts/v1/catalog/windows-catalog.schema.json` exists; `data/debloat/windows/catalog.json` validates with `jsonschema` | PASS |
+| C3 Urdu 26 of 1,270 strings | `json` count: `en.json` 1270, `ur.json` 26 | PASS |
+| C4/C11 64 features, every page key claimed | `python tools/registry-check.py --repo .` → `OK 64 features, 5 core` | PASS |
+| C5 Downloads on, update checks off | registry: `tools.downloads default_on=true`; `advanced.update-checks default_on=false`; `advanced.catalog-updates default_on=false` | PASS |
+| C6 data folder + density values | `fpm-core` `LEGACY_DATA_FOLDER_NAME = "FarmanullahPCManager"`; `theme.schema.json` density `compact/standard/roomy` | PASS |
+| C7 no-network gate | `tools/rust-no-network-test.py` exists; see §4 for the run | see §4 |
+| C8 CI workflow for `rust-port` | `.github/workflows/ci-rust-port.yml` exists | PASS (draft; not run on GitHub) |
+| C9 card files exist | `docs/freebuff/v10/cards/` has 79 `.md` files | PASS |
+
+## 3. Mistakes found in earlier agent output (fixed here)
+
+| Where | Mistake | Fix |
+|---|---|---|
+| `.gitignore` | Replaced (169 lines → 2 lines) by a `write_file` call | Restored from `HEAD`; it already had `/rust/fuzz/target/`, `/publish/`, `/artifacts/`, `/installer-output/` |
+| `docs/dev/RUST_PORT_NOTES.md` | "803 `.cs` files / 24,376 lines / 3 test files / ~162 lines"; "registry in 50 files" | Re-measured: 805 `.cs` files / 107,366 lines (653 src + 152 test files), 24,446 test lines, 971 `[Fact]`/`[Theory]`, 1247 tests pass; registry in 27 files |
+| `docs/readiness/FEATURE_AUDIT.md` | A second §4 "Planned, not built" table was inserted near the top; old §4 said `AuthorInfo.Email` is null | Duplicate removed; email line corrected (`farmanullahansari999@gmail.com`, C# `8cc9ed4` and `fpm-core`) |
+| `AGENTS.md` | Invented text about `%APP_ENV%` / `WaitScreen` / `APP_ID` placeholders; said no `v1.0.0` tag | Removed invented text; states tag `v1.0.0` exists (published 2026-12-22) |
+| `ORDER.md` | Duplicate §8 block; v10.1 wording; stale email, branch/tag, gates and next-card lines | Fixed all; live position points to `AGENT_STATE.md` |
+| `rust/crates/ui/src/tokens_loader.rs` | Untracked file referencing removed `ThemeTokens`; not compiled | Replaced by `design.rs` (strict parse of `data/design/tokens.json` + contrast gate), 15 tests pass |
+| `docs/freebuff/v10/cards/` | `V10-R1-06` was partial (egui skeleton on disk, not compiled) | Replaced with a Tauri 2 shell crate (owner's chosen toolkit); see §4 |
+
+## 4. Rust state and gates (2026-12-22)
+
+- Workspace: 21 crates (19 FPM-own + `mdm-engine`, `mdm-labserver`). `fpm-ui` now loads
+  `data/design/tokens.json` (tracked), checks the documented WCAG AA pairs, and has the motion kit.
+  `fpm-app-shell` is a Tauri 2.13.1 app (custom title bar, theme tokens command, reduced motion,
+  `app/src/PCManager/Assets/fpm.ico` as window icon). `cargo check -p fpm-app-shell` result is in
+  `artifacts/v10-r1-06-app-shell-check.log` (not committed).
+- `fpm-ui`: `cargo fmt --check` clean; `cargo clippy -p fpm-ui --all-targets --locked -- -D warnings`
+  exit 0; `cargo test -p fpm-ui` 15 passed.
+- C#: `dotnet build` 0 warnings / 0 errors; `dotnet test` 1247 passed / 0 failed.
+- Skills: all 29 repo skills exist under `docs/readiness/skills/`, including the 10 v10 Rust skills.
+  The account library holds 50 unrelated skills and is full, so per plan §20 the skills are read from
+  the repo; no account install was needed or possible.
+- Multi-agent: this session has only the `researcher-web` agent; no coding sub-agent was available.
+- Not checked: GitHub CI run for this commit, UIA audit of the Tauri window (running app), clean
+  machine, 40 Hz display.

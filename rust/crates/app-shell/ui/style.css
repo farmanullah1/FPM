@@ -1,0 +1,116 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Shell styles. Every colour, size and duration comes from design tokens set by main.js. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--titlebar-height);
+  padding: 0 var(--space-sm);
+  background: var(--surface);
+  border-bottom: var(--hairline) solid var(--border);
+  user-select: none;
+}
+
+.app-title {
+  font-size: var(--font-heading);
+  font-weight: 600;
+}
+
+.window-controls {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease;
+}
+
+button:hover {
+  background: var(--surface-hover);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.shell {
+  padding: var(--space-lg);
+}
+
+h1 {
+  font-size: var(--font-title);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.card {
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  max-width: var(--card-max-width);
+}
+
+.card h2 {
+  font-size: var(--font-heading);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+.segmented {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.reduced *,
+.reduced *::before,
+.reduced *::after {
+  transition: none !important;
+  animation: none !important;
+}

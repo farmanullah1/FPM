@@ -1,13 +1,20 @@
 # ORDER.md — FPM project memory for the coding agent (DeepSeek V4.1 Flash Efficient / FreeBuff)
 
-This file is tracked for handoff (D-085, D-087). It exists because your context is limited and gets reset. **Read it fully at the start of every session, and re-read §1, §5 and §9 every ~30 tool calls and before every commit.** When this file and the plan disagree, `FPM_Master_Plan_v10.md` (v10.1) wins — then tell the owner.
+This file is tracked for handoff (D-085, D-087). It exists because your context is limited and gets reset. **Read it fully at the start of every session, and re-read §1, §5 and §9 every ~30 tool calls and before every commit.** When this file and the plan disagree, `FPM_Master_Plan_v10.md` (v10.3) wins — then tell the owner.
+
+## 0. v10.3 override (2026-12-21) — read this before anything else
+The owner asked for a **full conversion of the app to Rust, first**, then every other feature. This replaces the "no full Rust rewrite" line in §2 and the order in §7 for all **new** work. Full plan: `FPM_Master_Plan_v10.md` (v10.3): §3 order, §15 git workflow, §21–§27 additions.
+- **Order:** V10-R0-01 (`rust-anything`) → V10-00 → V10-LIC-01 → V10-01 → V10-02 → V10-RF-01 → R0 spikes → R1 … R7 → `v2.0.0` → R8 → R9. C# `main` = oracle (fixes only).
+- **Pushes:** non-force pushes to `rust-port` only (see §5). History rewrite V9-01b first.
+- **Owner decisions 2026-12-21:** UAD features are rebuilt first-party (no code copied; GPL-3.0-only upstream); Win11Debloat and Win-Debloat-Tools (MIT) become catalog packs with attribution; the folder merge target is the repo folder (stop rule: no Microsoft files into the repo, plan §27.2); languages English, Urdu, Hindi, Sindhi first, then the regional and global sets.
+- **Every feature is switchable** (plan §22); debloat stays hidden and off by default.
 
 ## 1. Rituals (do these, in this order)
 1. Start of session: read `AGENTS.md` → this file → `FPM_Master_Plan_v10.md` §0–§5, §10, §20 → `AGENT_STATE.md` → the one card in `docs/freebuff/v10/cards/` (create it from the v9 template when missing) → the matching skill files in `docs/readiness/skills/`.
 2. Tell the owner in one sentence what you are about to do.
 3. One card per session. Open every file before editing it. Never invent paths, APIs, versions, licences or file contents — run the command, read the file.
 4. Every ~30 tool calls: re-read §1, §5, §9 here, and write the current card, step and last green build into `AGENT_STATE.md`.
-5. End of card: gates green → PROGRESS_LOG (with what you did **not** check) → CHANGELOG → AGENT_STATE → one conventional commit with the attribution lines your session gives you. **Do not push unless the owner explicitly asks in the session** (Windows handoff push was authorized 2026-12-18). v10.1 allows normal pushes only to `rust-port`, after the §15.1 preconditions.
+5. End of card: gates green → PROGRESS_LOG (with what you did **not** check) → CHANGELOG → AGENT_STATE → one conventional commit with the attribution lines your session gives you. **Do not push unless the owner explicitly asks in the session** (Windows handoff push was authorized 2026-12-18). v10.3 allows normal pushes only to `rust-port`, after the §15.1 preconditions.
 6. If you are unsure whether you may do something, stop and ask (§8). A wrong guess costs more than a question.
 
 ## 2. Who and what
@@ -33,7 +40,7 @@ This file is tracked for handoff (D-085, D-087). It exists because your context 
 | Topic | Decision |
 |---|---|
 | History | Rewrite approved to remove the Microsoft installer blob. **No push until the rewrite is complete and verified.** Owner force-pushes all refs and asks GitHub Support to purge caches. |
-| Email | Show in About/README; value not yet supplied → `AuthorInfo.Email = null` until given |
+| Email | Show in About/README; supplied `farmanullahansari999@gmail.com` (`AuthorInfo.Email` is set in C# and `fpm-core`; About display confirmation Q-V10-10 open) |
 | Audio | Audio Guard (FPM) and the owner's Audio Guardian coexist; MIT audio code may be ported with attribution |
 | Licence | Stay GPL-3.0-or-later |
 | UAD | If its licence is GPL-3.0-only/unclear → **no UAD-derived data**; Android debloat = first-party list + import-your-own-list. Live `Cargo.toml` says `license = "GPL-3.0"` (= only) → assume "only" until V9-03 reads `LICENSE` and headers. |
@@ -44,12 +51,12 @@ This file is tracked for handoff (D-085, D-087). It exists because your context 
 | MDM crates | Adopt engine, ipc, tools, nmhost, torrent, cli, mcp (API/MCP/torrents **off by default**); labserver for tests; `mdm-extract` only if licence clean; defer aria2/debrid/gallery-dl; exclude remote/geo; Android app out of scope |
 | Documents | Inside FPM, full editing for all families |
 | Size | No longer a concern |
-| Branch | `main` is current (.NET 10). `net10` exists locally/remotely at an older merged commit (not a rollback); no `net8` branch; **no remote tags** (a local-only tag `readiness-baseline-ccdbff4` exists); `v1.0.0` and `pre-net10` tags do not exist (checked 2026-12-21; see `docs/readiness/V10_REMOTE_CHECK.md`). v10.1 port branch will be `rust-port` (V10-R0-08). Merge with a **merge commit**, never squash, never force-push `main` |
+| Branch | `main` is current (.NET 10). `net10` exists locally/remotely at an older merged commit (not a rollback); no `net8` branch. Tag `v1.0.0` exists (published 2026-12-22; points at `6369b51`; see `AGENT_STATE.md`); no `pre-net10` tag. Port branch `rust-port` exists (`origin/rust-port`). Merge with a **merge commit**, never squash, never force-push `main` |
 | Agent model | You: short cards, explicit steps, check your own work against the card's "Done when" |
 Everything not answered: `docs/freebuff/v9/OPEN_QUESTIONS.md` defaults apply.
 
 ## 5. Hard rules — NEVER
-- Never push, force-push, tag, merge to main, rename the repo, change signing or GitHub settings unless the owner explicitly asks in the session. The owner normally does these. v10.1: pushes are allowed **only** to `rust-port`, as in v10 §15.1; never push `main` from a port card.
+- Never push, force-push, tag, merge to main, rename the repo, change signing or GitHub settings unless the owner explicitly asks in the session. The owner normally does these. v10.3: pushes are allowed **only** to `rust-port`, as in v10 §15.1; never push `main` from a port card.
 - Never store, print or commit tokens, keys, personal data. Never run downloaded or third-party scripts (including everything in `reference/`).
 - Never touch Microsoft PC Manager, Windows critical processes, protected Android packages.
 - Never use Microsoft code, art, icons, text or trademarks (L12, L18). Every non-original asset goes in `docs/legal/ASSET_PROVENANCE.md`.
@@ -69,16 +76,16 @@ Everything not answered: `docs/freebuff/v9/OPEN_QUESTIONS.md` defaults apply.
 ## 6. Gates (run all, record numbers)
 ```
 dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore         # 0 warnings, 0 errors
-cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false   # last known 1214/1214 on 2026-12-21 after V10-00 placeholder removal (was 1215/1215)
+cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false   # last known 1247/1247 on 2026-12-22
 powershell -NoProfile -File tools/lint-xaml.ps1 -Strict
 powershell -NoProfile -File tools/contrast-check.ps1
 IconGen --check ; i18n lint
 py -3 tools/repo-audit.py ; py -3 tools/ignore-check.py
-cd rust && cargo fmt --check && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings && cargo test --workspace   # cargo deny/audit are not installed yet (V10-02); clippy excludes vendored crates (hole until V10-02 ratchet)
+cd rust && cargo fmt --check && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings && cargo test --workspace && cargo deny check && cargo audit   # vendored crates have their own clippy step (V10-02 ratchet, baseline 0)
 ```
 
 ## 7. THE ORDER
-**Current order (v10.1, 2026-12-21):** V10-R0-01 (`rust-anything`, DONE) → V10-00 → V10-01 → V10-02 → V10-R0-02…08 → R1…R7 → v2.0.0; then R8/R9. See `FPM_Master_Plan_v10.md` §16/§19. The v9 gate table below is historical for C# v1.0.x; do not start new v9 waves unless the owner says so.
+**Current order (v10.3):** V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…05 DONE → **V10-R1-06 in progress** → V10-R1-07…11 → R2 … R7 → VER/REL; then R8/R9. See `FPM_Master_Plan_v10.md` §16/§19 and `AGENT_STATE.md`. The v9 gate table below is historical for C# v1.0.x; do not start new v9 waves unless the owner says so.
 
 ### Historical v9 order (plan §54; full table `FPM_V9_10_FINAL_ORDER.md`)
 Gates are hard stops. ⚑ = the owner runs it.
@@ -105,8 +112,8 @@ Gates are hard stops. ⚑ = the owner runs it.
 
 ## 9. Current position (pointer only)
 - **Live position is kept only in `AGENT_STATE.md`** (v10 §1.2 item 4). Stable truth: all **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented (table below; full matrix in `FEATURE_AUDIT.md` §4).
-- **Active plan:** `FPM_Master_Plan_v10.md` (v10.1). **Next cards:** V10-02, then V10-R0-02…08 (live state in `AGENT_STATE.md`).
-- **Known unproven gates:** no Inno Setup installer built from this tree (`ISCC.exe` absent; V10-03), `cargo deny`/`cargo audit`/`gitleaks` not installed (V10-02), `clippy -D warnings` excludes the two vendored crates until the V10-02 ratchet, and V9-01b history rewrite is owner-gated.
+- **Active plan:** `FPM_Master_Plan_v10.md` (v10.3). **Current card: V10-R1-06** (app shell, tokens, motion; Tauri 2 + WebView2). Live state in `AGENT_STATE.md`.
+- **Known unproven gates:** V9-01b history rewrite is owner-gated; V10-03 clean-machine install/upgrade/uninstall is owner-gated (build proof done); `cargo deny`/`cargo audit`/`gitleaks` were installed and run in V10-02; the vendored clippy baseline is 0 (see `rust/UPSTREAM.md`).
 
 ### Planned, not built (v10 §1.1, checked 2026-12-21)
 | Owner request | Plan card(s) | State in code |

@@ -114,3 +114,63 @@ impl MotionPolicy {
         step * u32::try_from(slot).unwrap_or(u32::MAX)
     }
 }
+
+/// Named duration preset for the shell animation kit.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DurationPreset {
+    /// Micro feedback: hover, press, icon tilt (120 ms).
+    Micro,
+    /// Standard enter/exit for cards, rows and toasts (200 ms).
+    Base,
+    /// Page swap (200 ms).
+    Page,
+    /// Command palette appear (140 ms).
+    Palette,
+    /// Hero animations (splash, boost) (2200 ms).
+    Hero,
+}
+
+impl DurationPreset {
+    /// The duration for this preset when motion is enabled.
+    #[must_use]
+    pub const fn duration(self) -> Duration {
+        match self {
+            Self::Micro => MotionPolicy::MICRO_DURATION,
+            Self::Base => MotionPolicy::STANDARD_DURATION,
+            Self::Page => MotionPolicy::PAGE_DURATION,
+            Self::Palette => MotionPolicy::PALETTE_DURATION,
+            Self::Hero => MotionPolicy::HERO_DURATION,
+        }
+    }
+}
+
+/// Shell-facing motion kit: resolves durations against the current reduced-motion state.
+pub struct MotionKit {
+    reduced: bool,
+}
+
+impl MotionKit {
+    /// Create a new motion kit. `reduced_motion` comes from the OS preference or app setting.
+    #[must_use]
+    pub fn new(reduced_motion: bool) -> Self {
+        Self {
+            reduced: reduced_motion,
+        }
+    }
+
+    /// The duration to use for `preset`, or zero when reduced motion is on.
+    #[must_use]
+    pub fn duration(&self, preset: DurationPreset) -> Duration {
+        if self.reduced {
+            Duration::ZERO
+        } else {
+            preset.duration()
+        }
+    }
+
+    /// Whether the kit is in reduced-motion mode.
+    #[must_use]
+    pub const fn is_reduced(&self) -> bool {
+        self.reduced
+    }
+}

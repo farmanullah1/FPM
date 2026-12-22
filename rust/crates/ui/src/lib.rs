@@ -8,9 +8,11 @@
 #![forbid(unsafe_code)]
 
 mod contrast;
+mod design;
 mod motion;
 mod tokens;
 
 pub use contrast::{ContrastLevel, contrast_ratio, meets_contrast};
-pub use motion::{MotionEnvironment, MotionLevel, MotionPolicy};
-pub use tokens::{ThemeMode, ThemeTokens};
+pub use design::{DESIGN_TOKENS_JSON, DesignError, check_contrast, parse_design_tokens};
+pub use motion::{DurationPreset, MotionEnvironment, MotionKit, MotionLevel, MotionPolicy};
+pub use tokens::{MotionTimings, Radius, Spacing, ThemeMode, TokenPair, Tokens, TypeScale};

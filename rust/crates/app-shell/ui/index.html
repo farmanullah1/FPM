@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FPM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar" data-tauri-drag-region>
+    <span class="app-title" data-tauri-drag-region>FPM</span>
+    <div class="window-controls">
+      <button id="minimize" type="button" aria-label="Minimize" title="Minimize">&#8211;</button>
+      <button id="maximize" type="button" aria-label="Maximize" title="Maximize">&#9633;</button>
+      <button id="close" type="button" aria-label="Close" title="Close">&#10005;</button>
+    </div>
+  </header>
+  <main class="shell">
+    <h1>Farmanullah PC Manager</h1>
+    <p class="subtitle">Rust port shell — Tauri 2 + WebView2</p>
+    <section class="card" aria-label="Appearance">
+      <h2>Appearance</h2>
+      <div class="row">
+        <span id="theme-label">Theme</span>
+        <div class="segmented" role="group" aria-labelledby="theme-label">
+          <button type="button" id="theme-light" aria-pressed="false">Light</button>
+          <button type="button" id="theme-dark" aria-pressed="false">Dark</button>
+          <button type="button" id="theme-system" aria-pressed="true">System</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="reduce-motion">Reduce motion</label>
+        <input id="reduce-motion" type="checkbox">
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

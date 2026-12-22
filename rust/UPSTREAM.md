@@ -1,6 +1,6 @@
 # Vendored upstream code
 
-Two upstream crates are vendored: `mdm-engine` and the test-only `mdm-labserver` (see the table below; measured 2026-12-21 at 67 and 23 Rust files). The rules below were fixed before the first copy (cards V9-80, V9-81).
+Two upstream crates are vendored: `mdm-engine` and the test-only `mdm-labserver` (see the table below; measured 2026-12-21 at 67 and 23 Rust files). The rules below were fixed before the first copy (cards V9-80, V9-81). **Status (V10-00, 2026-12-22):** vendored = `mdm-engine`, `mdm-labserver`; planned, not copied yet = `mdm-torrent`, `mdm-tools`, `mdm-ipc`, and everything in the planned table below them. The full MDM audit is V10-DL-00.
 
 **Clippy ratchet (V10-02, 2026-12-21):** `cargo clippy -p mdm-engine -p mdm-labserver --all-targets --locked -- -D warnings` → **0 warnings** (both crates, rustc 1.100.1 locally with `RUSTUP_TOOLCHAIN=stable`; CI runs the same command on the pinned toolchain). The baseline is 0 and must not rise; a future vendored update that raises it must be fixed or recorded as an explicit owner decision.
 

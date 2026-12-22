@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [package]
 name = "fpm-app-shell"
-description = "FPM Rust port: app shell (placeholder; in-progress skeleton files are on disk but not compiled)"
+description = "FPM Rust port: Tauri 2 app shell (window, title bar, theme tokens, reduced motion)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,12 @@ license.workspace = true
 authors.workspace = true
 publish.workspace = true
 
+[build-dependencies]
+tauri-build = "=2.8.1"
+
 [dependencies]
+tauri = "=2.13.1"
+fpm-ui = { path = "../ui" }
 
 [lints]
 workspace = true

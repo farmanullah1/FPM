@@ -659,7 +659,7 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 ## 18. Owner decisions (defaults apply if you do not answer; earlier Q-IDs in `OPEN_QUESTIONS.md` still apply)
 | ID | Question | Default |
 |---|---|---|
-| Q-V10-01 | UI toolkit for the Rust app — after the spike | highest weighted score; tie → egui |
+| Q-V10-01 | UI toolkit for the Rust app — after the spike | **Answered 2026-12-22: Tauri 2 + WebView2** (spike score 115/150; `docs/dev/UI_FRAMEWORK_SPIKE.md`) |
 | Q-V10-02 | Order: **S3** convert everything first, then all new features (**your 13:00 request**) · **S1** convert, but build new logic in Rust early with a thin C# client · **S2** finish features in C# first, port later | **S3** |
 | Q-V10-03 | Ship the Rust build as `v2.0.0-alpha` pre-releases while C# `v1.0.x` stays the stable line? | yes |
 | Q-V10-04 | Engine/FPM update policy default: Manual / **Notify** / Auto-install-when-idle; first-use consent; allow-list row (§9.5) | Notify after consent |
@@ -683,11 +683,11 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 ---------------------------------------------------------------------------------------------------
 
 ## 19. Current position and next action
-- **v10.2 owner answers (2026-12-21):** UAD = rebuild features first-party; folders = second folder outside the repo, merge into the repo folder (see Q-V10-16 stop rule); languages = both sets, in waves.
-- **Next action for the agent: card V10-R0-01 — run `rust-anything` and write `RUST_PORT_NOTES.md`.** Then V10-00, V10-01, V10-02, then V10-R0-02…08, then the conversion (R1 → R7).
-- **C# `main`:** v1.0.0 is **not tagged**. Owner-gated items: V9-01b history rewrite (force-push + GitHub Support cache purge), V9-26 release dry run, GitHub settings, tag. Only fixes land there.
-- **Rust `rust-port`:** not started; created by V10-R0-08.
-- **Owner:** answer Q-V10-01…15 (defaults apply); supply the email (Q-V10-10); install the tools in Q-V10-11; decide on V9-01b before the first `rust-port` push.
+- **Position as of 2026-12-22 (checked against the repo; details in `docs/readiness/V10_PLAN_AUDIT.md`):**
+  - **C# `main`:** `v1.0.0` tag and release exist (published 2026-12-22; tag points at `6369b51`; see `AGENT_STATE.md`). Owner-gated items remain: V9-01b history rewrite, V9-26 release dry run, GitHub settings, clean-machine test.
+  - **Rust `rust-port`:** branch exists on GitHub (`origin/rust-port` at `0bc3d5d` locally, checked 2026-12-22). Done: V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…05. **In progress: V10-R1-06** (fpm-ui tokens/motion/contrast done; Tauri shell not yet built). Next: finish V10-R1-06 shell, then V10-R1-07…11, R2…R7.
+  - **Owner answers recorded:** Q-V10-01 = Tauri 2 + WebView2; Q-V10-02 = S3; Q-V10-10 email supplied (`farmanullahansari999@gmail.com`).
+- **Next action for the agent:** finish V10-R1-06 (Tauri 2 app shell: window, title bar, tokens, reduced motion; UIA audit Light/Dark at 360/640/1280), then V10-R1-07 navigation/palette, V10-R1-08 feature registry, V10-R1-09…11.
 
 ### Appendix A — one-line edits to existing agent files (card V10-00 applies them)
 - `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.2 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`

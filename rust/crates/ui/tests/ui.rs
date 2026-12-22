@@ -2,7 +2,8 @@
 //! Unit tests for `fpm-ui`.
 
 use fpm_ui::{
-    ContrastLevel, MotionEnvironment, MotionLevel, MotionPolicy, contrast_ratio, meets_contrast,
+    ContrastLevel, DESIGN_TOKENS_JSON, DurationPreset, MotionEnvironment, MotionKit, MotionLevel,
+    MotionPolicy, Tokens, check_contrast, contrast_ratio, meets_contrast, parse_design_tokens,
 };
 
 #[test]
@@ -72,4 +73,57 @@ fn contrast_ratio_black_white_is_21() {
 fn contrast_meets_body() {
     assert!(meets_contrast("#1F1F1F", "#FFFFFF", ContrastLevel::Body));
     assert!(!meets_contrast("#CCCCCC", "#FFFFFF", ContrastLevel::Body));
+}
+
+#[test]
+fn design_tokens_file_matches_solar_gold_defaults() {
+    let parsed = parse_design_tokens(DESIGN_TOKENS_JSON).expect("shipped tokens.json must parse");
+    assert_eq!(parsed, Tokens::solar_gold());
+}
+
+#[test]
+fn design_tokens_pass_the_contrast_gate() {
+    let parsed = parse_design_tokens(DESIGN_TOKENS_JSON).expect("shipped tokens.json must parse");
+    check_contrast(&parsed).expect("documented pairs must meet WCAG AA");
+}
+
+#[test]
+fn design_tokens_reject_a_wrong_schema() {
+    let wrong = DESIGN_TOKENS_JSON.replacen("\"schema\": 1", "\"schema\": 2", 1);
+    assert!(parse_design_tokens(&wrong).is_err());
+}
+
+#[test]
+fn design_tokens_reject_a_bad_colour() {
+    let wrong = DESIGN_TOKENS_JSON.replacen("\"accent\": \"#F5A300\"", "\"accent\": \"gold\"", 1);
+    assert!(parse_design_tokens(&wrong).is_err());
+}
+
+#[test]
+fn design_tokens_reject_unknown_fields() {
+    let wrong = DESIGN_TOKENS_JSON.replacen("\"name\":", "\"extra\": true, \"name\":", 1);
+    assert!(parse_design_tokens(&wrong).is_err());
+}
+
+#[test]
+fn motion_kit_uses_the_preset_when_motion_is_on() {
+    let kit = MotionKit::new(false);
+    assert_eq!(
+        kit.duration(DurationPreset::Micro),
+        MotionPolicy::MICRO_DURATION
+    );
+    assert_eq!(
+        kit.duration(DurationPreset::Hero),
+        MotionPolicy::HERO_DURATION
+    );
+}
+
+#[test]
+fn motion_kit_is_zero_when_reduced() {
+    let kit = MotionKit::new(true);
+    assert!(kit.is_reduced());
+    assert_eq!(
+        kit.duration(DurationPreset::Base),
+        std::time::Duration::ZERO
+    );
 }

@@ -20,7 +20,8 @@
 | fpm-organizer | file organizing, favorites, modes, timeline | no | no |
 | fpm-tools | Toolbox tools (hash, convert, text, image, OCR bridge) | no | no |
 | fpm-update | FPM + engine update client/verifier (§9) | yes | no |
-| fpm-ui | widgets, tokens, motion kit, a11y helpers (framework per §6) | no | no |
+| fpm-ui | theme tokens (loaded from `data/design/tokens.json`), contrast gate, motion kit (V10-R1-06) | no | no |
+| fpm-app-shell | Tauri 2.13.1 app shell: window, custom title bar, theme tokens, reduced motion (V10-R1-06) | no | no |
 | fpm-app | the main binary (shell, pages, tray, toolbar) | no | no |
 | fpm-helper | elevated typed-command helper (bin) | no | no |
 | fpm-dochost | isolated document renderer/editor process (bin) | no | no |

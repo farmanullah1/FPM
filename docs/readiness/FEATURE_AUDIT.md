@@ -1,6 +1,6 @@
 # Feature Audit Matrix (`docs/readiness/FEATURE_AUDIT.md`)
 
-> Scope: §1–§2 audit **existing** features (`0 Not checked` means existing rows are checked or explained; it does not mean missing features are built). §4 lists **Planned, not built** features from v10 §1.1 (added by card V10-00, 2026-12-21).
+> Scope: §1–§2 audit **existing** features (`0 Not checked` means existing rows are checked or explained; it does not mean missing features are built). §4 lists **Planned, not built** features from v10 §1.1 (added by card V10-00, 2026-12-22).
 
 
 
@@ -15,8 +15,6 @@ Generated in card **V9-90** (`FPM_V9_09_ARCHITECTURE_STANDARDS_GIT.md` §49) fro
 
 
 > **Rule:** Never mark `PASS` without direct evidence. Cells not exercised in this run are marked `Not checked` and tracked by fix card **V9-97**. Any page with `> 0` unnamed focusable controls in UIA is marked `FAIL` and tracked by fix card **V9-96**.
-
-
 
 ## 1. Nav rail & top-level surfaces
 
@@ -100,7 +98,7 @@ These owner requests were never written as v9 cards and are not implemented. The
 |---|---|---|
 | Deep Cleaner v2: orphan detection for uninstalled apps, wider scope (Windows, user folders, Program Files), rule/score “AI” | V9-13/14/15 | **Not implemented.** “orphan” appears only in Deep uninstall's per-app leftover scan; `CleanupRuleCatalog` has `Verified`/`Probable` confidence only. No scope tiers, scoring or whole-disk orphan scan. |
 | Process v2: app icons, grouping, insights | V9-16/17 | **Not implemented.** `ProcessViewModel` has no icon, grouping or insight code. |
-| About page with logo, name, email | V9-06 | **Partial.** About shows `Icon3D Key="Logo"`; `AuthorInfo.Email` is still `null` (owner has not supplied it). |
+| About page with logo, name, email | V9-06 | **Partial.** About shows `Icon3D Key="Logo"`; `AuthorInfo.Email` is now set (`farmanullahansari999@gmail.com`; C# `8cc9ed4` and `fpm-core`); owner confirmation for the About display (Q-V10-10) is open. |
 | Maximize hover with several sizes | V9-19/20 | **Not implemented.** `FpmWindow` has only the Snap-Layouts `HTMAXBUTTON` handshake. |
 | Toolbar v2, popups v2, scroll/motion polish | V9-42…45, 07–09 | **Not implemented as planned** (the v8 toolbar exists). |
 | Organizer (favorites, modes, timeline, file organizing) | V9-38…41 | **Models only** (`Core/Organizer/OrganizerModels.cs`); no service or UI. |
