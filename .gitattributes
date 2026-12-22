@@ -28,6 +28,8 @@
 *.yml        text eol=crlf
 *.yaml       text eol=crlf
 *.iss        text eol=crlf
+# Golden vectors are byte-exact contracts: LF in the working tree on every platform (L36).
+contracts/golden/** text eol=lf
 .gitignore   text eol=crlf
 .gitattributes text eol=crlf
 

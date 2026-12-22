@@ -13,6 +13,9 @@ values.
   - `<behaviour>` is one behaviour group (for example `hosts-file-content`).
   - One file holds the vectors for one behaviour group. Keep each file under 400 lines.
   - All files are UTF-8 without BOM, use LF newlines, and end with one newline.
+    `.gitattributes` checks `contracts/golden/**` out with LF on every platform; the CI
+    `golden-diff` job exports the C# oracle, compares it with `contracts/golden` and runs
+    `cargo test -p fpm-golden --locked` on the oracle files (L36).
 
 ## File format
 

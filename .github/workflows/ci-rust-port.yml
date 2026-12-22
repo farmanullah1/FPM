@@ -1,0 +1,43 @@
+# Runs on the long-lived rust-port branch (ci.yml only runs on main and pull requests).
+# Draft: not run yet. Crate names mirror ci.yml; extend them as FPM crates are added.
+name: CI (rust-port)
+on:
+  push:
+    branches: [rust-port]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-rust-port-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rust:
+    name: Rust gates
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain (pinned by rust/rust-toolchain.toml)
+        working-directory: rust
+        run: rustup show active-toolchain
+      - name: Format (FPM crates that already exist)
+        working-directory: rust
+        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic
+      - name: Clippy
+        working-directory: rust
+        run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings
+      - name: Test
+        working-directory: rust
+        run: cargo test --workspace --locked
+      - name: Unsafe only in fpm-win
+        run: python tools/unsafe-check.py --root .
+      - name: No unexpected network crates
+        shell: bash
+        run: cargo metadata --manifest-path rust/Cargo.toml --format-version 1 --locked | python tools/rust-nonetwork-check.py -
+      - name: Feature registry
+        shell: bash
+        run: |
+          python -m pip install jsonschema==4.26.0
+          python tools/registry-check.py --root . --repo .

@@ -1,3 +1,6 @@
+# CI for main (the C# oracle) and rust-port (the Rust build). Installer packaging lives only
+# in release.yml on version tags; this workflow never builds or uploads an installer.
+
 name: CI
 
 on:
@@ -20,10 +23,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up .NET 10
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
 
@@ -39,16 +44,89 @@ jobs:
       - name: Test
         run: dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release --no-build -nodeReuse:false
 
+      # Law L36: the C# build is the oracle. Regenerate the golden vectors from it, fail if the
+      # committed files differ, and upload the oracle output for the Rust golden-vector job.
+      - name: Export golden vectors from the C# oracle
+        shell: powershell
+        env:
+          FPM_EXPORT_GOLDEN: '1'
+        run: |
+          dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj -c Release --no-build -nodeReuse:false --filter "FullyQualifiedName~GoldenVectorExporterTests"
+          if ($LASTEXITCODE -ne 0) { throw "Golden vector export failed ($LASTEXITCODE)." }
+
+      - name: Verify golden vectors match the C# oracle
+        shell: powershell
+        run: |
+          git diff --exit-code -- contracts/golden
+          if ($LASTEXITCODE -ne 0) {
+            throw 'contracts/golden differs from a fresh C# oracle export (L36).'
+          }
+
+      - name: Upload C# oracle golden vectors
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: golden-vectors
+          path: contracts/golden
+          if-no-files-found: error
+
       - name: Generate SBOM
         shell: powershell
         run: .\tools\generate-sbom.ps1
 
       - name: Upload SBOM
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: installer-output/sbom.cdx.json
           if-no-files-found: error
+
+  golden-diff:
+    name: Golden vectors (C# oracle + Rust)
+    needs: build-test
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download C# oracle golden vectors
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: golden-vectors
+          path: golden-oracle
+
+      - name: Compare C# oracle vectors with the committed vectors
+        shell: powershell
+        run: |
+          $oracle = Join-Path $env:GITHUB_WORKSPACE 'golden-oracle'
+          if (-not (Test-Path (Join-Path $oracle 'fpm-core'))) {
+            $nested = Join-Path $oracle 'contracts/golden'
+            if (Test-Path (Join-Path $nested 'fpm-core')) { $oracle = $nested }
+            else { throw 'The golden-vectors artifact does not contain fpm-core/*.json.' }
+          }
+          git diff --no-index --exit-code -- $oracle contracts/golden
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Golden vectors differ between the C# oracle and contracts/golden (L36).'
+          }
+          Write-Host 'C# oracle vectors match contracts/golden.'
+
+      - name: Toolchain (pinned by rust/rust-toolchain.toml)
+        working-directory: rust
+        run: rustup show active-toolchain
+
+      # The Rust loader validates the exact files produced by the C# oracle job (L36).
+      - name: Rust golden-vector gate on the C# oracle vectors
+        working-directory: rust
+        shell: powershell
+        run: |
+          $oracle = Join-Path $env:GITHUB_WORKSPACE 'golden-oracle'
+          if (-not (Test-Path (Join-Path $oracle 'fpm-core'))) {
+            $oracle = Join-Path $oracle 'contracts/golden'
+          }
+          Copy-Item -Path (Join-Path $oracle '*') -Destination (Join-Path $env:GITHUB_WORKSPACE 'contracts/golden') -Recurse -Force
+          cargo test -p fpm-golden --locked
 
   ui-gates:
     name: UI gates (tokens, contrast, icons)
@@ -56,10 +134,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up .NET 10
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
 
@@ -74,10 +154,33 @@ jobs:
       - name: Icon generator check
         run: dotnet run --project tools/IconGen -- --check
 
+  repo-gates:
+    name: Repo gates (audit, ignore, i18n, tool tests)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Localization lint
+        shell: powershell
+        run: .\tools\lint-i18n.ps1
+
+      - name: Repository audit
+        run: python tools/repo-audit.py
+
+      - name: Ignore check
+        run: python tools/ignore-check.py
+
+      - name: Tool tests
+        run: python -m unittest discover -s tools/tests
+
   rust:
     name: Rust (fmt, clippy, test)
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: rust
@@ -112,47 +215,30 @@ jobs:
       - name: Test
         run: cargo test --workspace --locked
 
-      # Law L36: validate committed golden vectors in Rust (C# oracle checked in build-test).
-      - name: Differential golden vectors (L36)
-        run: cargo test -p fpm-golden --locked
+      # Pinned prebuilt binaries (checksum-verified by the action); no cargo-binstall fallback.
+      - name: Install cargo-deny and cargo-audit
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: |
+            cargo-deny@0.22.3
+            cargo-audit@0.23.0
+          fallback: none
 
-      - name: Supply-chain deny and audit
-        shell: powershell
-        run: |
-          if (-not (Get-Command cargo-deny -ErrorAction SilentlyContinue)) {
-            cargo install --locked cargo-deny
-          }
-          if (-not (Get-Command cargo-audit -ErrorAction SilentlyContinue)) {
-            cargo install --locked cargo-audit
-          }
-          cargo deny check
-          cargo audit
+      - name: Dependency policy (cargo deny)
+        run: cargo deny check
 
-      - name: Generate Rust SBOM
+      - name: Security advisories (cargo audit)
+        run: cargo audit
+
+      - name: Rust workspace SBOM
         run: python ../tools/generate-rust-sbom.py
 
       - name: Upload Rust SBOM
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sbom-rust
-          path: installer-output/sbom-rust.cdx.json
+          name: rust-sbom
+          path: installer-output/rust-sbom.cdx.json
           if-no-files-found: error
-
-  repo-gates:
-    name: Repo gates (audit, ignore)
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Repo audit
-        run: python tools/repo-audit.py
-
-      - name: Ignore case check
-        run: python tools/ignore-check.py
 
   secret-scan:
     name: Secret scan (full history)
@@ -160,9 +246,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out (full history)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Scan every commit with gitleaks
         shell: powershell

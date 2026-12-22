@@ -1,6 +1,8 @@
-# FPM Master Plan v10.1 — Rust conversion FIRST, then everything else; verified state; self-updating Downloads engine; skills
+# FPM Master Plan v10.3 — Rust conversion FIRST, then everything else; feature chooser; themes; languages; debloat catalogs; self-updating Downloads engine; skills
 
 Date: 2026-12-21 · Author: Claude (planner) · Executor: FreeBuff / DeepSeek V4.1 Flash Efficient · Owner: Farmanullah A.
+**v10.3 change (2026-12-22): audit against the real repo; §28 corrects v10.2 and wins over earlier sections.**
+**v10.2 change (2026-12-21 23:00, owner request 17:52 and answers): adds §21 gap review, §22 feature registry + first-run chooser, §23 theme studio, §24 languages (English, Urdu, Hindi, Sindhi first), §25 third-party integration (UAD rebuilt first-party; Win11Debloat, Win-Debloat-Tools, MDM), §26 more features, §27 the 57 GB investigation and folder consolidation; 10 new skills; new cards (§16); new questions Q-V10-16…20.**
 **v10.1 change (2026-12-21 13:00, owner request): the order is now (1) run `rust-anything` and convert the whole app to Rust on branch `rust-port`, (2) reach parity and ship v2.0.0, (3) only then build every new feature and the full MDM/update work. §3, §4.2, §16, §18, §19 are rewritten for this order; §20 lists the skill files the agent must use.**
 Precedence: **v10 → v9 (`FPM_Master_Plan_v9.md`, still the detailed spec for every feature it describes) → v8.2 → older.** Where v10 and v9 disagree, v10 wins. Nothing in v10 weakens a law; it adds L30–L36.
 
@@ -73,10 +75,11 @@ I tell you this plainly so the work is planned on reality: **the app is a solid,
 | 6 | Make MDM **update on its own**; Downloads opens with FPM's look, MDM's working code, an update option | §9 (engine update system) |
 | 7 | Detailed plan | §16 cards, §17 prompts |
 | 8 | (13:00) "Update it: `rust-anything` first, convert the app fully to Rust, **then** all other things, and add every skill we should use" | §3, §4.2, §16, §19 reordered; §20 + `docs/readiness/skills/` (10 new skill files) |
+| 9 | (17:52) First-run feature chooser; plain wording; Urdu/Hindi/Sindhi/more languages; theme studio; integrate UAD, Win11Debloat, MDM, Win-Debloat-Tools with auto-update; Rust first; release/README/topics; verify; branch push; merge folders; investigate 57 GB | §21–§27 (this version); your answers: UAD rebuilt first-party, second folder outside the repo, both language sets |
 
 ---------------------------------------------------------------------------------------------------
 
-## 3. Order of work (v10.1): Rust first, then everything else
+## 3. Order of work (v10.2): Rust first, then everything else
 
 | Stage | What | Branch | Ships as |
 |---|---|---|---|
@@ -101,7 +104,7 @@ I tell you this plainly so the work is planned on reality: **the app is a solid,
 5. **No behaviour change during a port card.** Behaviour changes are separate cards (they need an owner-visible reason).
 6. **The oracle stays alive** until §15.4 passes; after the merge the C# tree moves to `legacy/csharp` tag, not deleted from history.
 
-### 4.2 Phases (v10.1 order)
+### 4.2 Phases (v10.2 order)
 | Phase | Content | Exit gate |
 |---|---|---|
 | **R0 Method + spikes** (≤ 2 weeks) | **`rust-anything` first**; truth cards; UI framework scorecard (§6); `fpm-win` unsafe crate + user-only pipe DACL; golden-vector exporter; benchmarks; Rust no-network test; CI | decisions recorded; skeleton window opens with custom chrome, Snap Layouts, DWM corners, AccessKit tree, Urdu string shaped |
@@ -138,6 +141,8 @@ FPM/
 │  │  ├─ fpm-core/          # models, errors, paths, redaction, AuthorInfo
 │  │  ├─ fpm-rules/         # rule engine (JSON schema shared with C#)
 │  │  ├─ fpm-settings/      # versioned settings + migrations (reads C# files)
+│  │  ├─ fpm-features/      # feature registry, chooser state (§22)
+│  │  ├─ fpm-golden/        # shared golden-vector test helpers (L36)
 │  │  ├─ fpm-i18n/          # string tables (Fluent/JSON), RTL helpers
 │  │  ├─ fpm-diag/          # local crash reports, watchdog, redacted logs
 │  │  ├─ fpm-cleanup/       # SafetyGuard, scanner, plan, executor, quarantine, history
@@ -561,12 +566,12 @@ Then: `[OWNER]` PR `rust-port → main` (merge commit); tag `legacy-csharp-1.x` 
 
 ## 16. Cards (IDs `V10-…`; one card = one session; write the card file from `cards/_TEMPLATE.md` when you reach it)
 
-**Execution order of the first cards (v10.1):** V10-R0-01 (`rust-anything`) → V10-00 → V10-01 → V10-02 → V10-R0-02 … R0-08 → R1 … The foundation cards below are cheap truth/safety cards; they do not delay the conversion.
+**Execution order of the first cards (v10.2):** V10-R0-01 (`rust-anything`) → V10-00 → V10-01 → V10-02 → V10-R0-02 … R0-08 → R1 … The foundation cards below are cheap truth/safety cards; they do not delay the conversion.
 
 **Foundation**
 | ID | Goal | Done when |
 |---|---|---|
-| V10-00 | Correct stale docs (§1.2), add "Planned, not built" to FEATURE_AUDIT, fix `UPSTREAM.md`, AGENTS/ORDER pointers to v10.1 and the new skills | docs consistent; repo-audit clean |
+| V10-00 | Correct stale docs (§1.2), add "Planned, not built" to FEATURE_AUDIT, fix `UPSTREAM.md`, AGENTS/ORDER pointers to v10.2 and the new skills | docs consistent; repo-audit clean |
 | V10-01 | Read-only GitHub state: branches, tags, releases, description/topics, CI runs, open PRs (public pages or `gh` if available; else ask owner to paste) | `docs/readiness/V10_REMOTE_CHECK.md`; unknowns listed |
 | V10-02 | Supply-chain gates: install `cargo-deny`, `cargo-audit`, `gitleaks`; clippy ratchet for vendored crates | commands run, numbers recorded |
 | V10-03 | Installer proof for **C# v1.0.x** (Inno Setup installed, silent install/upgrade/uninstall) — so a stable installer exists while the port runs | exit codes + residue audit |
@@ -593,6 +598,30 @@ Then: `[OWNER]` PR `rust-port → main` (merge commit); tag `legacy-csharp-1.x` 
 **R5 Downloads (existing scope):** V10-R5-01 native Downloads page over the existing sidecar (queue, add, progress, browser integration card, MOTW, feature gates) · V10-R5-02 `fpm-dl` supervisor/discovery/restart policy parity · V10-R5-03 native-messaging + extensions parity (six browsers).
 **R6 Shell surfaces (as they exist today):** V10-R6-01 tray + notifications + Jump List + hotkey · -02 floating toolbar (dock, drawer, tuck) · -03 toolbar editor + widgets · -04 popups/toasts/dialogs · -05 onboarding + tour + help.
 **R7 Parity and release → v2.0.0:** V10-R7-01 parity matrix generation (`PARITY.md`) · -02 perf budgets · -03 installer + residue audit from the Rust tree · -04 owner matrix run · -05 `v2.0.0-alpha.N` pre-releases (owner) · -06 merge gate (§15.4) · -07 `v2.0.0` tag (owner).
+
+**v10.2 additions (cards)**
+| ID | Goal | Done when |
+|---|---|---|
+| V10-R0-09 | Alpha side-by-side policy: own AppId/folder/data dir, import a **copy** of v1 data (G1) | alpha install leaves v1 untouched (hash check) |
+| V10-R0-10 | Folder consolidation + size audit (§27): list both folders read-only, run `size-audit.py`, write `docs/FOLDER_MERGE.md`; **stop rule §27.2** | owner approves the list before any copy or delete |
+| V10-RF-01 | `git clone`/`git pull` the four references into `reference/` (git-ignored), record URL/commit/date/licence in `docs/legal/REFERENCE_SNAPSHOTS.md`; never run anything | snapshots file complete; `ignore-check.py` clean |
+| V10-R1-08 | `fpm-features` crate + `data/features/registry.json` + first-run chooser screen + Settings → Features + surface-leak test (§22) | `registry-check.py` OK; leak test red→green |
+| V10-R1-09 | Theme tokens + Appearance page v2.0.0 subset (§23) + contrast gate | schema + contrast tests; Light/Dark × 360/640/1280 screenshots |
+| V10-R1-10 | i18n wave 1: English, Urdu, Hindi, Sindhi catalogs, fonts + provenance, RTL mirroring, live switch (§24) | key-parity test; RTL screenshots; owner approves Urdu strings |
+| V10-R1-11 | `docs/PLAIN_LANGUAGE_STYLE.md` + glossary; review every string against it | style check list in PROGRESS_LOG |
+| V10-DB-00 | Read the four reference repos (data only), build the debloat **parity matrix** (feature → FPM entry) | `docs/DEBLOAT_PARITY.md`, nothing executed |
+| V10-DB-01 | Catalog schema + Windows catalog build tool + dedupe/conflict tests | schema tests; sample pack validates |
+| V10-DB-02 | Win11Debloat pack → typed actions with attribution | each entry detect/apply/revert tested with fake registry |
+| V10-DB-03 | Win-Debloat-Tools pack (one-time) | same |
+| V10-DB-04 | Android: UAD features rebuilt (list, uninstall-for-user, disable, enable, restore, multi-user, multi-device, export/import, log) + own list | fake-adb tests; protected packages refused |
+| V10-DB-05 | Easy mode: presets, review list, Apply, Undo; Advanced mode | UIA audit; plain-wording review |
+| V10-DB-06 | `catalog-sync.yml` + `upstream-watch` report (PR only, alerts for dormant projects) | dry-run PR body in `docs/` |
+| V10-REL-01 | README with **real** screenshots, description, topics (owner applies on GitHub) | links valid |
+| V10-REL-02 | Installer build + `FPM-Setup-x.y.z.exe`, portable zip, SHA256SUMS, release notes draft (owner publishes) | install/upgrade/uninstall evidence |
+| V10-VER-01 | Feature-by-feature verification sweep (§22 registry as the checklist), UI/UX audit, fix list | `docs/readiness/VERIFY_V2.md`; failures become cards |
+| V10-R8-F01…F22 | The 22 more features of §26, one card each after v2.0.0 | per card |
+| V10-TH-01…03 | Theme studio v2.1: icon packs, SVG import (sanitiser + fuzz), `.fpmtheme` | fuzz target; preview-before-apply |
+| V10-I18N-02/03 | Language waves 2 and 3 | key parity; native review |
 
 **— Everything below starts only after v2.0.0 —**
 **R8 Everything else (order as listed; each is its own release train):**
@@ -644,22 +673,29 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 | Q-V10-12 | Documents priority order D1…D6 | D1, D2, D3, D4, D5, D6 |
 | Q-V10-13 | Versioning: C# stays 1.x; Rust build is 2.0 | yes |
 | Q-V10-14 | Keep the Python audit tools and PowerShell UIA audits as gates for the Rust build? | yes |
+| Q-V10-16 | **Blocker for V10-R0-10.** What exactly are the two folders (names, paths) and does either hold files from Microsoft PC Manager 3.23.3.0? Those must not enter the repo | list them read-only first |
+| Q-V10-17 | Urdu: who approves the Urdu, Hindi, Sindhi strings? I can draft; only a native reader can approve | you |
+| Q-V10-18 | Let `catalog-sync` open PRs from Win11Debloat (MIT) automatically each week? | yes (PR only, never merged by itself) |
+| Q-V10-19 | Default view for cleanup/debloat: Simple (one big button) or Advanced | Simple |
+| Q-V10-20 | First-run chooser default preset: Recommended / Minimal / Everything | Recommended |
 | Q-V10-15 | "Helium" browser listed in your MDM summary: is that a real target you use? | check, support only if native-messaging docs exist |
 
 ---------------------------------------------------------------------------------------------------
 
 ## 19. Current position and next action
+- **v10.2 owner answers (2026-12-21):** UAD = rebuild features first-party; folders = second folder outside the repo, merge into the repo folder (see Q-V10-16 stop rule); languages = both sets, in waves.
 - **Next action for the agent: card V10-R0-01 — run `rust-anything` and write `RUST_PORT_NOTES.md`.** Then V10-00, V10-01, V10-02, then V10-R0-02…08, then the conversion (R1 → R7).
 - **C# `main`:** v1.0.0 is **not tagged**. Owner-gated items: V9-01b history rewrite (force-push + GitHub Support cache purge), V9-26 release dry run, GitHub settings, tag. Only fixes land there.
 - **Rust `rust-port`:** not started; created by V10-R0-08.
 - **Owner:** answer Q-V10-01…15 (defaults apply); supply the email (Q-V10-10); install the tools in Q-V10-11; decide on V9-01b before the first `rust-port` push.
 
 ### Appendix A — one-line edits to existing agent files (card V10-00 applies them)
-- `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.1 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`
-- `ORDER.md` §2 and §7: add "v10.1: Rust conversion first on `rust-port` (C# `main` = oracle, fixes only), new features after v2.0.0"; keep §9 as a pointer to `AGENT_STATE.md`.
+- `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.2 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`
+- `ORDER.md` §2 and §7: add "v10.2: Rust conversion first on `rust-port` (C# `main` = oracle, fixes only), new features after v2.0.0"; keep §9 as a pointer to `AGENT_STATE.md`.
 - `ORDER.md` §5: add "pushes are allowed **only** to `rust-port`, as in v10 §15.1".
 - `rust/UPSTREAM.md`: replace "Nothing is vendored yet" by the table's truth.
-- `.gitignore`: keep `/reference/`; add `/artifacts/` if missing (check with `ignore-check.py`).
+- `AGENTS.md` / `ORDER.md`: point to **v10.2**; add "first card V10-R0-01, then V10-00, V10-RF-01"; add the 10 new skills; keep the `rust-port`-only push rule.
+- `.gitignore`: add `/rust/fuzz/target/`, `/artifacts/`, `/installer-output/`, `/publish/` (see §27.1); keep `/reference/`; add `/artifacts/` if missing (check with `ignore-check.py`).
 
 ---------------------------------------------------------------------------------------------------
 
@@ -678,4 +714,150 @@ Read the matching file **before** the first step of any card of that kind. Exist
 | `fpm-rust-testing.md` | every card | test pyramid, proptest, fuzz, criterion, fixtures, no real registry/filesystem damage, UIA audits |
 | `fpm-update-safety.md` | update system, tools manager | manifest, signature, self-test, swap, rollback, consent, allow-list |
 | `fpm-rust-git-release.md` | before any commit/push/CI change | `rust-port` policy, what may be pushed, gates, parity merge, releases |
+| `fpm-rust-downloads-engine.md` | Downloads, MDM engine, tools | vendored-engine rules, network law, consent, tools via update client, disk safety |
+| `fpm-rust-debloat-catalogs.md` | Windows/Android debloat, third-party packs | typed actions, never run scripts, dedupe/conflicts, presets, UAD rebuild, protected packages |
+| `fpm-rust-documents-dochost.md` | Documents | isolated host process, fuzzing, no macros, copy-on-edit |
+| `fpm-i18n-rtl-fonts.md` | languages, RTL | waves, catalogs, draft labelling, fonts + provenance, shaping tests |
+| `fpm-rust-performance.md` | speed/memory | budgets, idle rules, IO, renderer fallback, `+crt-static` |
+| `fpm-supply-chain.md` | dependencies, upstream | licence gate, cargo-deny/audit, snapshots, PR-only sync, secrets |
+| `fpm-installer-packaging.md` | installer/release | Inno, alpha vs stable, manifest, assets, owner publishes |
+| `fpm-feature-registry.md` | chooser, toggles | registry, zero-surface rule, core list, dependencies |
+| `fpm-theme-studio.md` | appearance | tokens, contrast, SVG sanitising, `.fpmtheme` |
+| `fpm-plain-language-ux.md` | any visible text | plain wording, Simple/Advanced, error format |
 | `fpm-rust-agent-workflow.md` | every session | context discipline for DeepSeek, stuck protocol, evidence format |
+
+---------------------------------------------------------------------------------------------------
+
+## 21. Gap review of v10.1 — what was missing or wrong (added 2026-12-21 23:00)
+
+**Mistakes and stale items in the repo docs (fix in V10-00; full list §1.2):** `UPSTREAM.md` says nothing is vendored (≈59k lines of MDM are); `AGENTS` says rollback to `net8`, `ORDER` says `net10`; `cargo deny` and `cargo audit` were never run; vendored crates are excluded from clippy; "all v9 cards DONE" is true only for the 36 card files that exist; no installer has been built from the current tree (Inno Setup is missing); `AuthorInfo.Email` is `null`.
+
+**Gaps I found in my own v10.1 and now close:**
+| # | Gap | Fix |
+|---|---|---|
+| G1 | An alpha build could overwrite or corrupt the stable v1 install and its data | alpha uses its own AppId, folder and data directory, and imports a **copy** of v1 data (card V10-R0-09, skill `fpm-installer-packaging`) |
+| G2 | No fonts plan for Urdu/Sindhi/Hindi/Chinese (Segoe UI may not be bundled) | bundle open fonts (SIL OFL) with provenance (§24) |
+| G3 | Weak PCs (8 GB, HDD) and GPU failures | software-renderer fallback, performance budgets (skill `fpm-rust-performance`) |
+| G4 | The Rust MSVC build might need the VC++ runtime | `+crt-static` |
+| G5 | A Rust panic would close the app with no report | panic hook writes a local, redacted report; `panic = "abort"` is not allowed in the main app |
+| G6 | Helper elevation and manifest unspecified | `asInvoker` app + separate on-demand elevated helper (V10-R4-04) |
+| G7 | Contributors need Rust prerequisites | `CONTRIBUTING.md` section (card V10-04) |
+| G8 | Two of the four reference projects are dormant: UAD (last commit 2023-04-10) and Win-Debloat-Tools (archived) | "upstream watch": alerts, not PRs (§25) |
+| G9 | Third-party scripts would be tempting to run | every tweak becomes a typed action; scripts are data only (skill `fpm-rust-debloat-catalogs`) |
+| G10 | Every feature must be switchable | feature registry + first-run chooser (§22) |
+| G11 | No theme/personalisation or language plan | §23, §24 |
+| G12 | Wording is technical | plain-language style guide + skill `fpm-plain-language-ux` |
+| G13 | Local disk is 57 GB while the repo is about 20 MB | §27 and `tools/size-audit.py` |
+| G14 | "Merge both folders" could pull Microsoft files into the repo | §27.2 stop rule, question Q-V10-16 |
+
+---------------------------------------------------------------------------------------------------
+
+## 22. Feature registry and the first-run chooser (owner request 2026-12-21)
+
+**Goal:** on first launch the user sees **every feature** with a plain one-line description and a switch. A feature that is off is **not visible anywhere**; it can be turned on again in Settings → Features.
+- **Source of truth:** `data/features/registry.json` (this package ships a draft of **40 features**, validated by `registry.schema.json` and by `python tools/registry-check.py`). The Rust crate `fpm-features` loads it; C# `main` is not changed.
+- **Zero surface when off:** no navigation item, command-palette entry, tray/toolbar item, settings page, scheduled job, background thread, network connection or CLI command. A test walks all surfaces for every feature and fails on any leak.
+- **Core features** (cannot be off): Settings, Features, About, Language, Undo/history. They also keep the chooser reachable.
+- **Dependencies:** turning a feature off lists what else will turn off (`requires`), with a plain confirmation; turning one on offers its requirements.
+- **Defaults:** "Recommended" preset turns on safe cleaning, speed and protection features. **Off until chosen:** Windows/Android debloat (hidden), Downloads, Documents, Local AI, services/tasks managers, duplicate finders, context-menu cleaner, catalog updates, CLI. Presets: Recommended · Everything · Minimal · Custom.
+- **Turning off never deletes data.** "Remove its data" is a separate, previewed action.
+- **Where it lands:** R1 (`fpm-features`, V10-R1-08 and the chooser screen) so every later page is built behind a feature id from day one.
+- **Honest limit:** features that exist only in the C# app today (e.g. nothing in Rust) simply appear in the registry when their Rust page lands; the registry may list a feature as `planned` only in docs, never in the UI.
+
+---------------------------------------------------------------------------------------------------
+
+## 23. Theme studio (Settings → Appearance)
+
+Tokens, not colours (skill `fpm-theme-studio`, schema `data/design/theme.schema.json`, default `data/design/default.fpmtheme`, solar-gold).
+| Group | Options | Ships |
+|---|---|---|
+| Mode | Light, Dark, System, High contrast | v2.0.0 |
+| Colour | accent presets + custom picker; contrast check (AA) blocks unreadable pairs | v2.0.0 |
+| Size | density (compact / comfortable / roomy), font scale 80–150 %, corner radius | v2.0.0 |
+| Window | default size and position, remember last, start maximised | v2.0.0 |
+| Motion | full / reduced / off (follows the OS setting) | v2.0.0 |
+| Icons | 3D / flat / outline packs | v2.1 |
+| Your own icons | import SVG (sanitised: no script, no external refs, ≤ 64 KB) | v2.1 |
+| Layout | choose and reorder Home cards | v2.1 |
+| Share | export/import `.fpmtheme` (JSON only, preview before applying, no personal data) | v2.1 |
+- **Very responsive:** layouts work from 360 px to 4K and 150–200 % scaling; verified by the UIA audit matrix.
+- **Live apply, always-visible "Reset to default".**
+
+---------------------------------------------------------------------------------------------------
+
+## 24. Languages (owner chose "both sets")
+
+| Wave | Languages | Direction | When |
+|---|---|---|---|
+| 0 | **English (default)** | LTR | R1 |
+| 1 | **Urdu, Hindi, Sindhi** | RTL, LTR, RTL | by v2.0.0 |
+| 2 | Arabic, Persian, Pashto, Punjabi (Shahmukhi) | RTL | after v2.0.0 |
+| 3 | Spanish, French, German, Portuguese, Russian, Chinese (Simplified), Turkish | LTR | after wave 2 |
+- **Catalogs:** `data/i18n/<tag>.json`, one flat file per language, plural forms, English fallback per key, live switch, no restart.
+- **Honesty:** machine drafts are labelled "Draft translation" until a native reader approves. I can draft Urdu/Hindi/Sindhi/English strings, but **only you can approve** them.
+- **Sindhi:** Perso-Arabic script by default; Devanagari Sindhi is a later separate locale.
+- **Fonts (SIL OFL, with provenance, no Segoe UI):** Noto Naskh Arabic, Noto Nastaliq Urdu, Noto Sans Devanagari, Noto Sans SC subset. Nastaliq needs extra line height.
+- **UI toolkit must pass Urdu shaping and RTL mirroring in the spike (§6).**
+- **Plain wording:** `docs/PLAIN_LANGUAGE_STYLE.md` has the rules and a glossary; new strings are reviewed against it.
+
+---------------------------------------------------------------------------------------------------
+
+## 25. Third-party integration (UAD, Win11Debloat, MDM, Win-Debloat-Tools) — brainstorm and decision
+
+**Facts read on 2026-12-21 (shallow clones, not executed):**
+| Project | Licence | Latest commit | State | How FPM uses it |
+|---|---|---|---|---|
+| Win11Debloat | MIT | `4e19892` (2026-12-20) | active | **Catalog pack** from `Config/Apps.json`, `Features.json`, `DefaultSettings.json`; every item re-expressed as a typed action; attribution kept |
+| Win-Debloat-Tools (LeDragoX) | MIT | `9de201e` (2026-10-29) | **archived** upstream | one-time catalog pack (privacy, services, tasks, features, capabilities, cleanup); no auto-updates; watch for a successor |
+| UAD (0x192) | GPL-3.0, no "or later" | `11f27c6` (2023-04-10) | **dormant** | **owner's decision: rebuild every feature first-party**, own lists; the owner may import UAD's list file; no source copied |
+| MDM | GPL-3.0 | `214b135` (2026-12-21); FPM pin is `0c453708…` (2026-12-11) | active | vendored engine + FPM UI; update through §9 |
+
+**Integration design ("catalog packs"):**
+1. **Pack** = JSON validated by `contracts/v1/catalog/pack.schema.json`: sources (name, licence, commit), entries (id, plain title, plain reason, risk, OS builds, admin, reboot, typed registry or package action, revert, protected flag, source tags).
+2. **Build pipeline (CI, `catalog-sync.yml`):** converts upstream JSON/`.reg` **as data** into the typed model, dedupes, runs the conflict test, writes a **diff report** and opens a **PR**. Nothing is ever pushed or executed.
+3. **Unified Windows catalog:** one list, filter by Apps / Privacy / Speed / Appearance / Services / Gaming; **presets** Safe (default) · Recommended · Gaming · Privacy · Minimal; every tweak has a plain explanation, a dry-run, an undo and an OS-build check.
+4. **Easy mode:** pick a preset → see a short, readable list of changes → "Apply" → restore point and Undo. **Advanced mode:** every entry, with source and exact change.
+5. **Android (UAD features rebuilt):** uninstall-for-user / disable / enable / restore, multi-user, multi-device, selection export/import, action log, descriptions and risk tiers, protected-package refusal in code, optional user-imported UAD list. No platform-tools bundled (owner decision earlier).
+6. **Auto-update ("they update, so do we"):** MIT packs update by PR (`catalog-sync`); MDM engine by §9; the user-facing update flow is the same consent flow (Notify by default). Dormant/archived upstreams produce **alerts** in a monthly `upstream-watch` report, not PRs.
+7. **Never:** run an upstream script, download a list at run time without the signed manifest (L32/L33), copy GPL-3.0-only text, or let an update turn a feature on.
+8. **Debloat stays hidden and off** until Settings → Features turns it on.
+
+---------------------------------------------------------------------------------------------------
+
+## 26. More features (added by me; all go through the registry, default off unless safe, typed actions, no network unless stated)
+1. **Smart clean wizard** (Scan → Review → Clean; Simple/Advanced). 2. **Developer leftovers** (bin, obj, target, node_modules, `__pycache__`, `.gradle` by age, with a project-in-use check). 3. **Similar photos finder**. 4. **Duplicate files** (size → partial hash → full hash). 5. **Leftovers of removed apps** (orphan engine, §12.1). 6. **Right-click menu cleaner**. 7. **Windows services manager** (plain risk labels). 8. **Scheduled-tasks manager**. 9. **Privacy dashboard** (read state, one-click fix). 10. **DNS presets with undo**. 11. **Windows update helper** (pause, status). 12. **Storage sense** (what uses the disk). 13. **Browser cache cleaner** (never passwords/cookies unless chosen). 14. **Health check score** with plain next steps. 15. **Restore-point manager**. 16. **Startup impact timings**. 17. **Battery report** and charge-limit advice. 18. **Screenshot tools**. 19. **App updates** (read-only list first). 20. **Portable mode** (all data beside the exe). 21. **Export "what FPM changed" report** (plain text). 22. **Safe mode toggle** (disables every risky feature at once).
+All 22 appear in the registry as they are built; none is promised for v2.0.0.
+
+---------------------------------------------------------------------------------------------------
+
+## 27. The 57.0 GB question and folder consolidation
+
+### 27.1 Why is the "code" 57 GB?
+- **What I verified:** the **tracked** repo is ≈ 20 MB (app 5.9 MB, `.git` 4.8 MB, rust 2.7 MB, docs 2.4 MB). So the 57 GB is **local files that are not in Git**. I cannot see your PC (it is not linked), so the following are **hypotheses ranked by likelihood**: (1) Rust `target/` folders (386-package workspace; also `rust/fuzz/target`, and `reference/*/target` if a reference was built) — often 5–30 GB; (2) .NET `bin/`/`obj/`, `publish/`, `installer-output/`; (3) `artifacts/` (UIA captures, CSVs, screenshots); (4) `New Prompts/` zips and old plan copies; (5) a local `.git` bloated by the Microsoft installer blob (history rewrite V9-01b fixes the remote; local needs `git gc --prune=now --aggressive` after); (6) the second folder (whatever holds the Microsoft PC Manager 3.23.3.0 files); (7) `%LOCALAPPDATA%\FPM-dev` quarantine and caches; (8) cargo registry/`~/.cargo` (outside the repo).
+- **How to find out in two minutes (safe, read-only):** `python tools/size-audit.py --root <repo>` (top-level sizes, regenerable build output, `.git` size). PowerShell fallback: `Get-ChildItem -Directory | % { "{0,10:N1} GB  {1}" -f ((Get-ChildItem $_ -Recurse -Force -EA 0 | Measure Length -Sum).Sum/1GB), $_.Name } | sort -desc`.
+- **How to delete what is safe:** `python tools/size-audit.py --root <repo> --clean` (dry run), then `--clean --yes` — removes only folders proven regenerable (`bin`/`obj` beside a `*.csproj`, `target` beside `Cargo.toml`, `node_modules` beside `package.json`, `__pycache__`, root `artifacts`/`installer-output`/`publish`/`.vs`/`coverage`). It never touches `.git`, source, symlinks, or anything outside the root. Everything else (zips, the second folder, `.git`) is **listed for you to decide**.
+- **`.gitignore`:** add `/rust/fuzz/target/`, `/rust/**/target/`, `/artifacts/`, `/installer-output/`, `/publish/` (card V10-R0-10 checks with `ignore-check.py`).
+- **Rust prevention:** set `CARGO_TARGET_DIR` outside the repo, or run `cargo sweep`; CI never caches `target` beyond 5 GB.
+
+### 27.2 "Merge both folders into `microsoft-pc-manager-3-23-3-0`"
+- **Your answer:** there are two separate folders, one outside the repo; merge everything into the repo folder, no new Rust folder.
+- **Stop rule (important):** the name `microsoft-pc-manager-3-23-3-0` looks like **Microsoft's own PC Manager files**. FPM may contain **no Microsoft code, art, icons, text or trademarks**, and V9-01b removes a Microsoft installer from history. So card V10-R0-10 first **lists** both folders read-only; if either contains Microsoft files, they are **not** copied into the repo; they stay outside as a local, git-ignored reference or are deleted by you.
+- **Method:** copy, never move; compare by SHA-256; a conflict list goes to `docs/FOLDER_MERGE.md`; the second folder is **not deleted** by the agent; Rust goes under `rust/` (already there), no new top-level folder.
+- **Question for you:** Q-V10-16 (below).
+
+---------------------------------------------------------------------------------------------------
+
+## 28. v10.3 corrections (audit against `main` @ `0c25b81`, 2026-12-22). These win over §1–§27.
+| # | v10.2 was wrong or silent | Correct |
+|---|---|---|
+| C1 | **Missed:** UAD's package list (`app/src/Core/Assets/android/uad_lists.json`, GPL-3.0-only) is still committed in the public GPL-3.0-or-later repo | New card **V10-LIC-01**, before any release or tag; owner confirms; add the paths to the V9-01b history rewrite |
+| C2 | Treated the Windows debloat catalog as new, with a new pack format | It exists (90 tweaks, 161 apps, `tools/debloat_catalog_gen.py`). Schema is now `contracts/v1/catalog/windows-catalog.schema.json` and the real file passes it. §25 "catalog pack" means this catalog. 4 tweaks have no revert actions |
+| C3 | Treated Urdu as new | `Strings.ur.resx` exists with 26 of 1,270 strings. Machine drafts are labelled; partial languages do **not** block v2.0.0 (this replaces "wave 1 by v2.0.0" in §24) |
+| C4 | Feature registry missed existing features (AI-tool cleanup, agents, restore, troubleshoot, app manager, capture, toolbar extras, download sub-features and more) | 64 features; every page key is claimed; `legacy_setting` keeps upgraders' choices; checked by `registry-check.py --repo .` |
+| C5 | Downloads defaulted off (a regression) and update checks defaulted on (breaks the network allow-list) | Downloads on, as today; update checks off until the owner approves an allow-list row (`docs/legal/NETWORK_ALLOWLIST_PROPOSED.md`) |
+| C6 | Data folder written as `%LOCALAPPDATA%\FPM`; density values did not match C# | `%LOCALAPPDATA%\FarmanullahPCManager`; compact / standard / roomy |
+| C7 | The network gate used crate names that do not exist and failed on the real workspace | Fixed; 0 violations on the real `cargo metadata` |
+| C8 | CI would not run on `rust-port` (`ci.yml` runs on `main` and PRs only) | `.github/workflows/ci-rust-port.yml` (draft, not run) |
+| C9 | Most cards had no file | Card files for every step up to v2.0.0 and the debloat cards |
+| C10 | Order conflict: "no new features until parity" vs new R1/DB cards | Built during the port: registry, chooser, theme basics, language framework (V10-R1-08…11). After v2.0.0: DB-01…06 new catalog features, theme studio v2.1, §26 |
+| C11 | §22 said 40 features | 64 (see C4) |

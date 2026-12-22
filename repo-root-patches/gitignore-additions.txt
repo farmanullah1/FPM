@@ -1,0 +1,2 @@
+# Append to .gitignore (card V10-00). Other build folders are already ignored.
+/rust/fuzz/target/

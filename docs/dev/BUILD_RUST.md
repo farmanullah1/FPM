@@ -30,6 +30,15 @@ cargo build --release --offline -p fpm-dl-sidecar
 
 The Windows installer script (`build-installer.ps1`) runs the `3b/6 Rust` stage (`cargo test --offline --workspace` and `cargo build --release --offline -p fpm-dl-sidecar`) and copies `rust/target/release/fpm-downloads.exe` into `publish/app`.
 
-## 4. Optional licence & advisory tools
+## 4. Licence, advisory, SBOM and coverage tools
 
-`rust/deny.toml` configures `cargo-deny` (including `CDLA-Permissive-2.0` for `webpki-root-certs` / `webpki-roots`). `cargo-deny` and `cargo-audit` are run in CI when available; if absent locally, record them as not checked.
+`rust/deny.toml` configures `cargo-deny` (including `CDLA-Permissive-2.0` for `webpki-root-certs` / `webpki-roots`). CI installs pinned `cargo-deny@0.22.3` and `cargo-audit@0.23.0` (checksum-verified, no fallback) and runs `cargo deny check` and `cargo audit`; if absent locally, record them as not checked.
+
+CI also generates the Rust workspace SBOM (card V10-R0-07) from the locked `rust/Cargo.lock` and uploads it as the `rust-sbom` artifact:
+
+```powershell
+python tools/generate-rust-sbom.py
+# default output: installer-output/rust-sbom.cdx.json (CycloneDX 1.5, deterministic)
+```
+
+The `golden-diff` CI job regenerates the golden vectors from the C# oracle, checks that they match `contracts/golden`, uploads them, and runs `cargo test -p fpm-golden --locked` against the oracle files (L36). `.gitattributes` keeps `contracts/golden/**` LF on every platform.
