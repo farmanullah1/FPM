@@ -4586,3 +4586,14 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 | Skills / agents | `docs/readiness/skills/` has 29 files incl. the 10 v10 Rust skills; cloud account library full (50 unrelated skills); the session exposes only `researcher-web` | skills read from repo per plan §20; no coding sub-agent available |
 
 **Not checked:** full `tools/audit-*-uia.ps1` Light/Dark at 360/640/1280 for the Tauri shell (ad-hoc probe only, no theme/width matrix, no keyboard walk, no reduced-motion matrix); running app interactive checks (theme click, window button clicks); `cargo deny check` / `cargo audit` / `gitleaks` rerun for the new Tauri dependency set; GitHub CI run for this commit; `cargo build --release` of the shell; clean machine.
+
+## 2026-12-22 — V10-R1-06 DONE: shell UIA audit Light/Dark at 360/640/1280
+
+| Check | Command / evidence | Result |
+|---|---|---|
+| Audit script | `tools/audit-shell-uia.ps1` (new, tracked; DPI-scaled widths via `GetDpiForWindow`, required named controls, unnamed visible focusables, element bounds, theme pressed state, sampled background brightness, reduced-motion toggle, title-bar buttons) | script runs against `rust/target/debug/fpm-app-shell.exe` |
+| Light/Dark × widths | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-uia.ps1` | **6/6 PASS**: Light 360/640/1280 (width measured 360/640/1280 dip, brightness 250), Dark 360/640/1280 (brightness 18); every row required=True, unnamed=0, outOfBounds=0, themeState=On, responsive=True |
+| Reduced motion | same audit | `Reduce motion` checkbox Off→On→Off PASS |
+| Title bar | same audit | Maximize → IsZoomed True; Maximize again → restored width 1280 dip; Close → process exited = PASS |
+
+Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.log` (git-ignored). **Not checked:** live colour/contrast inside the WebView (contrast gate is Rust tests on `data/design/tokens.json`), Urdu/RTL layout, high-contrast/forced-colours mode, keyboard walk (card V10-R1-07), Minimize button click (hides the window; not exercised), 40 Hz frame timing, release build/code-signing, GitHub CI for this commit.
