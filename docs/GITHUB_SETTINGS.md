@@ -1,8 +1,9 @@
 # GitHub settings for `farmanullah1/FPM` (owner clicks these; the agent only prepares them)
 
 The agent cannot change GitHub settings, tags, releases or descriptions. This file is the
-owner-facing draft (updated by card V10-04 on 2026-12-22; the last read-only snapshot of the live
-repo is in `docs/readiness/V10_REMOTE_CHECK.md`).
+owner-facing draft (updated by card V10-04 and V10-05 on 2026-12-22; the last read-only snapshot
+of the live repo is in `docs/readiness/V10_REMOTE_CHECK.md`). The full ordered owner sequence is
+`docs/readiness/RELEASE_RUNBOOK.md`.
 
 ## Description (≤ 350 characters) — owner applies
 
@@ -42,15 +43,20 @@ gh repo edit farmanullah1/FPM --description "FPM — a local-first PC manager fo
 - [ ] Actions: allow only actions you trust; require approval for first-time contributors
 - [ ] General: enable Discussions (optional); upload `docs/images/social-preview.png` as the social preview (1280×640, composed from FPM's own emblem by `tools/make-social-preview.ps1`)
 
-## Release dry run (card V9-26)
+## Release dry run (card V9-26; fixed by V10-05)
 
-1. Set `Version` in `app/Directory.Build.props` to `0.0.0-test` on a scratch branch and tag it `v0.0.0-test`.
-2. Run **Actions → Release → Run workflow**, tag `v0.0.0-test`, **draft: true**. The job builds, verifies the
-   artifacts, attests provenance and creates a **draft** release; nothing is published.
-3. Check the draft has `FPM-Setup-0.0.0-test.exe`, `FPM-portable-0.0.0-test.zip`, `SHA256SUMS.txt`,
+Full ordered steps are in `docs/readiness/RELEASE_RUNBOOK.md` §1. Short form:
+
+1. On a scratch branch from `rust-port`, set `Version` in `app/Directory.Build.props` to `0.0.1`
+   (numeric `x.y.z`; `build-installer.ps1` rejects `0.0.0-test` and the workflow requires the tag
+   to equal `v` + Version) and add a `## [0.0.1] - <date>` section at the top of `CHANGELOG.md`.
+2. Commit, push the scratch branch, tag it `v0.0.1` and push the tag. A `v*.*.*` tag push now
+   **always creates a draft release** (V10-05); nothing is published. Fallback: **Actions →
+   Release → Run workflow**, tag `v0.0.1`, **draft: true**.
+3. Check the draft has `FPM-Setup-0.0.1.exe`, `FPM-portable-0.0.1.zip`, `SHA256SUMS.txt`,
    `sbom.cdx.json` and a provenance attestation, and that `sha256sum -c SHA256SUMS.txt` passes on the downloads.
-4. Delete the draft and the tag when done. The agent never tags, publishes or changes these settings.
-- [ ] Releases: first release is a **draft**; verify assets and checksums before publishing
+4. Delete the draft, the tag and the scratch branch when done. The agent never tags, publishes or changes these settings.
+- [ ] Releases: tag pushes create a **draft**; verify assets and checksums before publishing
 
 ## Release checklist
-1. Owner creates the tag (never the agent). 2. Workflow builds and uploads `FPM-Setup-<ver>.exe`, the portable zip, `sbom.cdx.json`, `SHA256SUMS.txt`, attestation. 3. Owner verifies the checksum locally, then publishes.
+1. Owner creates the tag (never the agent). 2. Workflow builds and uploads `FPM-Setup-<ver>.exe`, `FPM-portable-<ver>.zip`, `sbom.cdx.json`, `SHA256SUMS.txt`, attestation, as a draft. 3. Owner verifies the checksum locally, then publishes.

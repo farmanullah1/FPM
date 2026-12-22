@@ -1,5 +1,8 @@
 # Release runbook (card V9-95 verifies this against the real repo)
 
+> **Superseded for v1.0.0 (2026-12-22):** follow `docs/readiness/RELEASE_RUNBOOK.md` (card V10-05)
+> instead. This file is kept as the historical `net10` runbook only.
+
 `[AGENT]` = local commands. `[OWNER]` = push, merge, tag, settings. The agent never pushes. Branch name: `net10` (Q-BF).
 Source: plan §51.
 

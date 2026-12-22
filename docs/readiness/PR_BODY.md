@@ -1,8 +1,8 @@
 ## What this PR does
-<!-- one paragraph: Move FPM to .NET 10; Rust download engine; v1.0.0 baseline -->
+<!-- one paragraph: merge rust-port into main - C# v1.0.0 fixes and the Rust port WIP -->
 
 ## Cards included
-<!-- list V9-xx IDs, one line each, with the commit hash -->
+<!-- list card IDs (e.g. V9-xx, V10-xx), one line each, with the commit hash -->
 
 ## Evidence (copy the numbers from PROGRESS_LOG)
 | Gate | Result |
@@ -19,7 +19,7 @@
 <!-- e.g. hardware matrix rows not yet run by the owner, browsers not tested, installer not scanned -->
 
 ## Safety checklist
-- [ ] `git diff --stat origin/main...net10` shows no `reference/`, `rea/`, installers, secrets
+- [ ] `git diff --stat origin/main...rust-port` shows no `reference/`, `rea/`, `installer-output/`, `Screenshots/`, `.exe` or `.zip`
 - [ ] No Microsoft material (provenance table updated)
 - [ ] No new network use outside `docs/legal/NETWORK_ALLOWLIST.md`
 - [ ] Debloat still off by default

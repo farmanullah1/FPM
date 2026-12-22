@@ -1,3 +1,6 @@
+# A pushed v*.*.* tag always creates a draft release: the owner verifies the assets and checksums,
+# then clicks Publish on GitHub. A manual workflow_dispatch can create a draft (draft=true) or
+# publish directly (draft=false).
 name: Release
 
 on:
@@ -32,7 +35,8 @@ jobs:
       attestations: write
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-      DRAFT: ${{ inputs.draft }}
+      # Tag pushes always create a draft; a manual dispatch honours its draft input.
+      DRAFT: ${{ github.event_name == 'push' || inputs.draft == true }}
 
     steps:
       # Every action is pinned to a full commit SHA: a tag can be moved by whoever owns the
@@ -127,7 +131,7 @@ jobs:
             "installer-output\sbom.cdx.json")
           if ($env:DRAFT -eq 'true') {
             $arguments += '--draft'
-            Write-Host 'Dry run: the release is created as a draft and is not published.'
+            Write-Host 'Draft: the release is created as a draft and is not published until you publish it on GitHub.'
           }
           gh @arguments
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)." }

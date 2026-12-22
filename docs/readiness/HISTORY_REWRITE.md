@@ -13,7 +13,7 @@
 | Build + tests from rewritten clone | _fill_ |
 | Tags and branches preserved | _fill_ |
 | Commits dropped (if any) and why | _fill_ |
-| Other suspicious blobs found (asked, not removed) | _fill_ |
+| Other suspicious blobs found (asked, not removed) | Pre-scanned by card V10-05 (2026-12-22, local full history): `publish/` holds 494 old build-output files in 2 commits (not in the current tree, ~1.0 GB), incl. `publish/FPM-portable-3.23.3.0.zip` (666.4 MB, blob `5b2d06322a93…`), `publish/portable/FPM-portable-3.23.3.0.zip` (275.0 MB, blob `9cfb1d1a8bb5…`) and 6 large .NET DLLs (`PresentationFramework.dll`, `System.Windows.Forms.dll`, `System.Private.CoreLib.dll`, `PresentationCore.dll`, `System.Private.Xml.dll`, `System.Windows.Forms.Design.dll`). `docs/readiness/RELEASE_RUNBOOK.md` §0 removes `publish` with the same filter-repo command; record what was actually done. |
 
 ## Owner steps after reading this report (the agent never does these)
 1. `git push --force-with-lease --all` and `git push --force-with-lease --tags`.
