@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/banner.png" alt="FPM banner" width="800"></p>
+
 <p align="center"><img src="docs/images/logo.svg" width="160" alt="FPM emblem"></p>
 
 # FPM
@@ -139,22 +141,22 @@ Some platforms or devices intentionally show **Unavailable** instead of a fabric
 
 ## Download and install
 
-No GitHub release has been published yet. The v1.0.0 setup and portable zip were built locally with Inno Setup
-6.7.3 (V10-03) and their checksums verify; the owner's clean-machine install/upgrade/uninstall test is still pending
-before a release is tagged. When a release is published, it contains:
+v1.0.0 is published on [Releases](https://github.com/farmanullah1/FPM/releases) and contains:
 
-- `FPM-Setup-x.y.z.exe` — x64 Inno Setup installer
-- `FPM-portable-x.y.z.zip` — portable build containing `portable.flag`
+- `FPM-Setup-1.0.0.exe` — x64 Inno Setup installer (built with Inno Setup 6.7.3, V10-03; checksums verified)
+- `FPM-portable-1.0.0.zip` — portable build containing `portable.flag`
 - `SHA256SUMS.txt` — SHA-256 checksums
 - `sbom.cdx.json` — CycloneDX 1.5 SBOM of the resolved NuGet packages; regenerate with
   `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\generate-sbom.ps1`
 - a build-provenance attestation from GitHub Actions
 
-1. Download `FPM-Setup-x.y.z.exe` from [Releases](https://github.com/farmanullah1/FPM/releases).
+The owner's clean-machine install/upgrade/uninstall test is still pending (see [Status](#status)).
+
+1. Download `FPM-Setup-1.0.0.exe` from [Releases](https://github.com/farmanullah1/FPM/releases).
 2. Verify it before running:
 
    ```powershell
-   Get-FileHash .\FPM-Setup-x.y.z.exe -Algorithm SHA256
+   Get-FileHash .\FPM-Setup-1.0.0.exe -Algorithm SHA256
    ```
 
    The hash must match the line for that file in `SHA256SUMS.txt`.
@@ -164,11 +166,11 @@ before a release is tagged. When a release is published, it contains:
 Silent and scripted installs:
 
 ```powershell
-FPM-Setup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER
-FPM-Setup-x.y.z.exe /VERYSILENT /TASKS="desktopicon"
+FPM-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER
+FPM-Setup-1.0.0.exe /VERYSILENT /TASKS="desktopicon"
 ```
 
-Portable use: unpack `FPM-portable-x.y.z.zip` anywhere and run `FPM.exe`; the bundled `portable.flag` keeps every
+Portable use: unpack `FPM-portable-1.0.0.zip` anywhere and run `FPM.exe`; the bundled `portable.flag` keeps every
 write under `.\Data` and leaves the registry and `%LOCALAPPDATA%\FPM` untouched.
 
 Uninstall from **Settings → Apps → Installed apps** (or `unins000.exe /VERYSILENT` in the install folder). Settings
@@ -190,7 +192,7 @@ the proof, and it is the only one you should trust.
 2. Compare them:
 
    ```powershell
-   Get-FileHash .\FPM-Setup-x.y.z.exe -Algorithm SHA256
+   Get-FileHash .\FPM-Setup-1.0.0.exe -Algorithm SHA256
    ```
 
    The `Hash` value must equal the line for that file in `SHA256SUMS.txt`. On Linux or macOS:
@@ -205,7 +207,7 @@ reputation builds. Until then, the checksum is the guarantee, and a mirror that 
 used. Never run an FPM build from a third party that you cannot verify this way.
 
 If you build from source yourself, the same checksum recipe proves your build matches a published one. GitHub's
-provenance attestation can be checked with `gh attestation verify FPM-Setup-x.y.z.exe --repo farmanullah1/FPM`.
+provenance attestation can be checked with `gh attestation verify FPM-Setup-1.0.0.exe --repo farmanullah1/FPM`.
 
 ## Quick start
 
@@ -347,7 +349,7 @@ fresh evidence. Security reports follow [`SECURITY.md`](SECURITY.md), not a publ
 
 ## Roadmap
 
-- Finish the owner's clean-machine install/upgrade/uninstall test and publish the first v1.0.0 release.
+- Confirm the owner's clean-machine install/upgrade/uninstall test for v1.0.0 (still pending).
 - Decide the Rust UI toolkit and continue the port crate by crate with the parity gate; first alpha pre-release after
   a Rust UI and separate alpha installer exist.
 - Sign the installer and `FPM.exe` once a certificate is available.
