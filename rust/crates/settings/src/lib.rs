@@ -14,6 +14,6 @@ mod schema;
 mod store;
 
 pub use error::SettingsError;
-pub use model::{AppSettings, LoadNotice, LoadedSettings, ThemeMode};
+pub use model::{AppSettings, Density, LoadNotice, LoadedSettings, ThemeMode};
 pub use schema::{CURRENT_SCHEMA_VERSION, read_schema_version, try_upgrade_file};
 pub use store::{SETTINGS_FILE_NAME, SettingsStore, SettingsTarget};

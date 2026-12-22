@@ -31,8 +31,8 @@
         <p id="page-note" class="note">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
-      <section class="card" aria-label="Appearance">
-        <h2>Appearance</h2>
+      <section class="card" aria-label="Theme and motion">
+        <h2>Theme and motion</h2>
         <div class="row">
           <span id="theme-label">Theme</span>
           <div class="segmented" role="group" aria-labelledby="theme-label">
@@ -45,6 +45,65 @@
           <label for="reduce-motion">Reduce motion</label>
           <input id="reduce-motion" type="checkbox">
         </div>
+      </section>
+
+      <section class="card" id="appearance-card" aria-labelledby="appearance-heading" hidden>
+        <h2 id="appearance-heading">Appearance</h2>
+        <p class="subtitle">Accent colour, size and window defaults. Changes apply at once.</p>
+        <h3>Accent colour</h3>
+        <div id="accent-presets" class="accent-presets" role="group" aria-label="Accent presets"></div>
+        <div class="row">
+          <label for="accent-custom">Custom colour</label>
+          <div class="inline-controls">
+            <input id="accent-custom" type="text" maxlength="7" placeholder="#F5A300"
+                   aria-label="Custom accent colour" autocomplete="off" spellcheck="false">
+            <button id="accent-apply" type="button">Apply colour</button>
+          </div>
+        </div>
+        <p id="accent-contrast" class="status" role="status"></p>
+        <h3>Density</h3>
+        <div id="density-group" class="segmented" role="group" aria-label="Density">
+          <button type="button" data-density="compact" aria-pressed="false">Compact</button>
+          <button type="button" data-density="standard" aria-pressed="true">Standard</button>
+          <button type="button" data-density="roomy" aria-pressed="false">Roomy</button>
+        </div>
+        <div class="row">
+          <label for="font-scale">Font scale</label>
+          <div class="inline-controls">
+            <input id="font-scale" type="range" min="80" max="150" step="5" value="100">
+            <span id="font-scale-value">100%</span>
+          </div>
+        </div>
+        <h3>Window defaults</h3>
+        <div class="row">
+          <label for="window-width">Window width</label>
+          <input id="window-width" type="number" min="360" max="3840" step="10">
+        </div>
+        <div class="row">
+          <label for="window-height">Window height</label>
+          <input id="window-height" type="number" min="480" max="2160" step="10">
+        </div>
+        <div class="row">
+          <label for="window-x">Window X position</label>
+          <input id="window-x" type="number" placeholder="Centered">
+        </div>
+        <div class="row">
+          <label for="window-y">Window Y position</label>
+          <input id="window-y" type="number" placeholder="Centered">
+        </div>
+        <div class="row">
+          <label for="window-remember">Remember last window size and position</label>
+          <input id="window-remember" type="checkbox">
+        </div>
+        <div class="row">
+          <label for="window-maximized">Start maximised</label>
+          <input id="window-maximized" type="checkbox">
+        </div>
+        <div class="dialog-actions">
+          <button id="appearance-reset" type="button">Reset to default</button>
+          <button id="window-save" type="button">Save window defaults</button>
+        </div>
+        <p id="appearance-status" class="status" role="status"></p>
       </section>
 
       <section class="card" id="features-card" aria-labelledby="features-heading" hidden>
@@ -129,6 +188,7 @@
   <script src="overlays.js"></script>
   <script src="feature-rules.js"></script>
   <script src="features.js"></script>
+  <script src="appearance.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

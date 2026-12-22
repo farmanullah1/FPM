@@ -4,7 +4,7 @@
 | fpm-win | THE ONLY crate allowed unsafe (Win32, COM, registry, pipes, DWM). Audited. | no | yes (only here) |
 | fpm-core | models, errors, paths, redaction, AuthorInfo (added in V10-R1-01) | no | no |
 | fpm-rules | rule engine, strict rule-file loader, overrides, starter rules, golden replay (added in V10-R1-02) | no | no |
-| fpm-settings | versioned settings + migrations, unknown-field preservation, alpha isolation (added in V10-R1-03) | no | no |
+| fpm-settings | versioned settings + migrations, unknown-field preservation, alpha isolation (V10-R1-03); appearance fields: accent, density, font scale, window defaults and last bounds (V10-R1-09) | no | no |
 | fpm-i18n | locale catalogs, English fallback, placeholders, RTL flag, key-parity report (added in V10-R1-04) | no | no |
 | fpm-features | feature registry loader/validator (embeds `data/features/registry.json`), legacy C# settings bridge, presets, dependency rules, surface leak detector (§22; added in V10-R1-08) | no | no |
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
@@ -20,9 +20,9 @@
 | fpm-organizer | file organizing, favorites, modes, timeline | no | no |
 | fpm-tools | Toolbox tools (hash, convert, text, image, OCR bridge) | no | no |
 | fpm-update | FPM + engine update client/verifier (§9) | yes | no |
-| fpm-ui | theme tokens (loaded from `data/design/tokens.json`), contrast gate, motion kit (V10-R1-06) | no | no |
+| fpm-ui | theme tokens (loaded from `data/design/tokens.json`), contrast gate, motion kit (V10-R1-06); accent presets + accent contrast gate, `.fpmtheme` schema loader/validator, density/window rules (V10-R1-09) | no | no |
 | fpm-nav | page keys (C# parity), rail items, palette catalog/filter, history, help topics, shortcut routes (V10-R1-07) | no | no |
-| fpm-app-shell | Tauri 2.13.1 app shell: window, title bar, tokens, motion, navigation rail, palette, help, shortcuts, registry-backed feature visibility, first-run chooser, Settings → Features with dependency confirmation (V10-R1-06, -07, -08) | no | no |
+| fpm-app-shell | Tauri 2.13.1 app shell: window, title bar, tokens, motion, navigation rail, palette, help, shortcuts, registry-backed feature visibility, first-run chooser, Settings → Features with dependency confirmation (V10-R1-06, -07, -08); Appearance page: accent gate, density, font scale, theme mode, window defaults and remember-last bounds (V10-R1-09) | no | no |
 | fpm-app | the main binary (shell, pages, tray, toolbar) | no | no |
 | fpm-helper | elevated typed-command helper (bin) | no | no |
 | fpm-dochost | isolated document renderer/editor process (bin) | no | no |

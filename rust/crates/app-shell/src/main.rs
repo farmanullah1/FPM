@@ -6,9 +6,11 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod appearance;
 mod shell;
 
 use fpm_ui::DESIGN_TOKENS_JSON;
+use tauri::Manager;
 
 /// Return the shipped design tokens JSON for the web front end.
 #[tauri::command]
@@ -28,6 +30,21 @@ fn shell_data() -> Result<String, String> {
 #[allow(clippy::needless_pass_by_value)]
 fn save_features(request: String) -> Result<String, String> {
     shell::save_features(&request)
+}
+
+/// Check an accent colour against the WCAG AA contrast gate.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn check_accent(colour: String) -> String {
+    appearance::check_accent(&colour)
+}
+
+/// Save appearance choices (`request` is JSON with accent, density, font scale, theme and
+/// window defaults) and return the refreshed shell data.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn save_appearance(request: String) -> Result<String, String> {
+    appearance::save_appearance(&request)
 }
 
 /// Minimize the main window.
@@ -62,10 +79,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             design_tokens,
             shell_data,
             save_features,
+            check_accent,
+            save_appearance,
             minimize_window,
             toggle_maximize,
             close_window
         ])
+        .setup(|app| {
+            if let Some(window) = app.get_webview_window("main") {
+                appearance::apply_window_settings(&window);
+            }
+            Ok(())
+        })
+        .on_window_event(|window, event| {
+            if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
+                appearance::remember_window_bounds(window);
+            }
+        })
         .run(tauri::generate_context!())?;
     Ok(())
 }

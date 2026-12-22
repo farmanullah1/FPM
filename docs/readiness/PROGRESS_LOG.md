@@ -4631,3 +4631,19 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 | Docs gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | 0 errors / 291 warnings; 0 problems; clean (after deleting tauri-build generated `gen/`) |
 
 **Not checked:** actual page bodies behind routes (later cards), visual screenshots of the chooser/confirm dialogs (UIA only), focus trap inside chooser/confirm dialogs, i18n wiring of new shell strings (R1-10), Urdu/RTL, forced colours, release build/signing, GitHub CI for this commit, C# build/tests not rerun (no C# change).
+
+## V10-R1-09 — Appearance page (DONE 2026-12-22)
+
+| Item | Command / file | Result |
+|---|---|---|
+| Settings schema | `rust/crates/settings/src/model.rs`, `tests/appearance_settings.rs` | 4 new tests pass: defaults, round trip (C#-compatible `Density` int, `MainWindow*`), C# density/missing fields, name/unknown handling |
+| Theme + contrast logic | `rust/crates/ui/src/appearance.rs`, `theme.rs`, `tests/appearance.rs` | 9 new tests pass: `.fpmtheme` default/schema rules, every preset passes the gate, `#808080` fails with "Hard to read", font scale/density/window rules; `#![forbid(unsafe_code)]` kept |
+| Shell + UI | `rust/crates/app-shell/src/{appearance.rs,shell.rs,main.rs}`, `ui/{appearance.js,core.js,main.js,nav.js,index.html,style.css}` | `appearance_json`, `check_accent`, `save_appearance`; live accent/density/font; window defaults applied at startup and saved on close when remembered; Appearance card on Settings; all JS files < 400 lines |
+| Appearance UIA probe | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-appearance-uia.ps1` (isolated `FPM_DATA_DIR`) | **11/11 PASS**: card controls, default contrast 7.0:1, Ocean blue saved, Roomy Density 2, font scale 125, `#808080` blocked with "Hard to read: contrast ratio 3.8:1 is below 4.5:1." and file unchanged, `#005A9E` saved, window 1000x700 at 20,30 with remember true, Dark Theme 2, Reset to default restores Theme 3 / #F5A300 / Density 0 / 100% / 1100x720 centered |
+| Screenshots | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/screenshot-shell-appearance.ps1` | 6 PNGs in `artifacts/v10-r1-09-appearance-{light,dark}-{360,640,1280}.png`; viewed light-1280, dark-1280, light-360, dark-640 (cards, controls and contrast readout visible); dark-360 and light-640 captured but not viewed |
+| Earlier audits re-check | `tools/audit-shell-uia.ps1`; `tools/audit-shell-keyboard-uia.ps1`; `tools/audit-shell-features-uia.ps1` | R1-06 **8/8 PASS**; R1-07 **38/38 PASS**; R1-08 **24/24 PASS** |
+| Rust gates | `cargo fmt --check`; workspace clippy (`--exclude mdm-engine --exclude mdm-labserver`, `-D warnings`); workspace tests (`--locked`) | fmt 0; clippy 0; tests **237 passed, 0 failed** |
+| L35 no-network | `python tools/rust-no-network-test.py` | **13 guarded crates OK** |
+| Docs gates | `python tools/registry-check.py --repo .`; `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | OK 64 features / 5 core; 0 errors / 291 warnings; 0 problems; clean (after deleting tauri-build generated `gen/`) |
+
+**Not checked:** startup restore of a saved window size/position/maximised state (code compiled; no probe launched a second window with saved bounds), remember-last bounds write on a real Close click (CloseRequested handler compiled; probes kill the process), corner radius/Icons/`.fpmtheme` import-export (v2.1), High-contrast palette, OS scaling beyond the 125% DPI of this PC, focus trap, i18n wiring of new strings (R1-10), Urdu/RTL, forced colours, release build/signing, GitHub CI for this commit, C# build/tests not rerun (no C# change).

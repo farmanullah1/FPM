@@ -92,6 +92,9 @@
     if (typeof S.showFeaturesCard === 'function') {
       S.showFeaturesCard();
     }
+    if (typeof S.showAppearanceCard === 'function') {
+      S.showAppearanceCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

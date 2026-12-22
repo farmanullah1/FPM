@@ -407,3 +407,68 @@ button[aria-current="page"] {
 .chooser-panel {
   max-width: 560px;
 }
+
+.accent-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+}
+
+.accent-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.accent-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  border: var(--hairline) solid var(--border);
+}
+
+.appearance-card h3,
+#appearance-card h3 {
+  font-size: var(--font-body);
+  margin: var(--space-md) 0 var(--space-xs) 0;
+  color: var(--text-secondary);
+}
+
+.inline-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+#accent-custom {
+  width: 96px;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#window-width,
+#window-height,
+#window-x,
+#window-y {
+  width: 96px;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button[aria-pressed="true"]:active:not(:disabled) {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+}

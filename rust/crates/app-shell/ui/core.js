@@ -83,8 +83,11 @@
     var mode = shell.state.mode;
     var resolved = mode === 'dark' || (mode === 'system' && prefersDark) ? 'dark' : 'light';
     var pair = tokens[resolved];
-    shell.setVar('--accent', pair.accent);
-    shell.setVar('--accent-text', tokens.dark.background);
+    var appearance = shell.state.appearance || null;
+    shell.setVar('--accent', appearance ? appearance.accent : pair.accent);
+    shell.setVar('--accent-hover', appearance ? appearance.accentHover : pair.accent);
+    shell.setVar('--accent-active', appearance ? appearance.accentActive : pair.accent);
+    shell.setVar('--accent-text', appearance ? appearance.accentText : tokens.dark.background);
     shell.setVar('--bg', pair.background);
     shell.setVar('--surface', pair.surface);
     shell.setVar('--surface-hover', pair.surface_hover);
@@ -99,19 +102,24 @@
     shell.setVar('--warn-surface', pair.warn_surface);
     shell.setVar('--ok', pair.ok);
     shell.setVar('--ok-surface', pair.ok_surface);
-    shell.setVar('--space-xs', px(tokens.spacing.xs));
-    shell.setVar('--space-sm', px(tokens.spacing.sm));
-    shell.setVar('--space-md', px(tokens.spacing.md));
-    shell.setVar('--space-lg', px(tokens.spacing.lg));
-    shell.setVar('--space-xl', px(tokens.spacing.xl));
+    var density = appearance ? appearance.densityScale : 1;
+    var scale = appearance ? appearance.fontScalePercent / 100 : 1;
+    function scaled(value, factor) {
+      return Math.round(value * factor);
+    }
+    shell.setVar('--space-xs', px(scaled(tokens.spacing.xs, density)));
+    shell.setVar('--space-sm', px(scaled(tokens.spacing.sm, density)));
+    shell.setVar('--space-md', px(scaled(tokens.spacing.md, density)));
+    shell.setVar('--space-lg', px(scaled(tokens.spacing.lg, density)));
+    shell.setVar('--space-xl', px(scaled(tokens.spacing.xl, density)));
     shell.setVar('--radius-sm', px(tokens.radius.sm));
     shell.setVar('--radius-md', px(tokens.radius.md));
     shell.setVar('--radius-lg', px(tokens.radius.lg));
     shell.setVar('--radius-xl', px(tokens.radius.xl));
-    shell.setVar('--font-caption', px(tokens.type.caption));
-    shell.setVar('--font-body', px(tokens.type.body));
-    shell.setVar('--font-heading', px(tokens.type.heading));
-    shell.setVar('--font-title', px(tokens.type.title));
+    shell.setVar('--font-caption', px(scaled(tokens.type.caption, scale)));
+    shell.setVar('--font-body', px(scaled(tokens.type.body, scale)));
+    shell.setVar('--font-heading', px(scaled(tokens.type.heading, scale)));
+    shell.setVar('--font-title', px(scaled(tokens.type.title, scale)));
     shell.setVar('--motion-fast', tokens.motion.fast_ms + 'ms');
     shell.setVar('--motion-base', tokens.motion.base_ms + 'ms');
     shell.setVar('--motion-slow', tokens.motion.slow_ms + 'ms');

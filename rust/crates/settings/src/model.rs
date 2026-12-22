@@ -52,6 +52,62 @@ impl<'de> Deserialize<'de> for ThemeMode {
     }
 }
 
+/// UI spacing density stored in settings (C# `UiDensity`: 0 Standard, 1 Compact, 2 Roomy).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Density {
+    /// Standard spacing (`0`).
+    #[default]
+    Standard = 0,
+    /// Compact spacing (`1`).
+    Compact = 1,
+    /// Roomy spacing (`2`, Rust port v2.0.0).
+    Roomy = 2,
+}
+
+impl Density {
+    /// Lower-case token name (`compact`, `standard`, `roomy`).
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Standard => "standard",
+            Self::Compact => "compact",
+            Self::Roomy => "roomy",
+        }
+    }
+
+    /// Parses a lower-case density name; `None` for an unknown value.
+    #[must_use]
+    pub fn parse(text: &str) -> Option<Self> {
+        match text {
+            "standard" => Some(Self::Standard),
+            "compact" => Some(Self::Compact),
+            "roomy" => Some(Self::Roomy),
+            _ => None,
+        }
+    }
+}
+
+impl Serialize for Density {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_i32(*self as i32)
+    }
+}
+
+impl<'de> Deserialize<'de> for Density {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = Value::deserialize(deserializer)?;
+        match value {
+            Value::Number(num) => match num.as_i64() {
+                Some(1) => Ok(Self::Compact),
+                Some(2) => Ok(Self::Roomy),
+                _ => Ok(Self::Standard),
+            },
+            Value::String(text) => Ok(Self::parse(&text.to_ascii_lowercase()).unwrap_or_default()),
+            _ => Ok(Self::Standard),
+        }
+    }
+}
+
 /// Persistent user settings matching C# `AppSettings` (`PascalCase` JSON keys).
 ///
 /// Any keys not modeled here are stored in [`Self::extra`] and written back unchanged.
@@ -135,6 +191,24 @@ pub struct AppSettings {
     pub feature_choices: BTreeMap<String, bool>,
     /// True after the first-run feature chooser was completed or skipped.
     pub feature_chooser_seen: bool,
+    /// Accent colour as `#RRGGBB` (Appearance page, gate-checked before saving).
+    pub accent_color: String,
+    /// Spacing density (compact, standard, roomy).
+    pub density: Density,
+    /// Font scale percentage (`80..=150`, default `100`).
+    pub font_scale_percent: u16,
+    /// Default/last main-window width in logical pixels.
+    pub main_window_width: f64,
+    /// Default/last main-window height in logical pixels.
+    pub main_window_height: f64,
+    /// Last main-window X position in logical pixels (`None` = centered).
+    pub main_window_left: Option<f64>,
+    /// Last main-window Y position in logical pixels (`None` = centered).
+    pub main_window_top: Option<f64>,
+    /// Start (or last was) maximised.
+    pub main_window_maximized: bool,
+    /// Restore the last window size and position on launch.
+    pub remember_window_position: bool,
     /// Unknown or future fields preserved verbatim across round trips.
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
@@ -181,6 +255,15 @@ impl Default for AppSettings {
             text_selection_toolbar_enabled: false,
             feature_choices: BTreeMap::new(),
             feature_chooser_seen: false,
+            accent_color: "#F5A300".to_owned(),
+            density: Density::Standard,
+            font_scale_percent: 100,
+            main_window_width: 1100.0,
+            main_window_height: 720.0,
+            main_window_left: None,
+            main_window_top: None,
+            main_window_maximized: false,
+            remember_window_position: true,
             extra: BTreeMap::new(),
         }
     }

@@ -86,9 +86,20 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
         "shortcuts": SHORTCUTS,
         "help": help,
         "features": features,
-        "chooserNeeded": state.chooser_needed()
+        "chooserNeeded": state.chooser_needed(),
+        "appearance": crate::appearance::appearance_json(settings)
     })
     .to_string()
+}
+
+/// Shell state for already-loaded settings (used after saving appearance choices).
+///
+/// # Errors
+///
+/// Returns an error when the embedded registry fails validation.
+pub fn state_json_for(settings: &AppSettings) -> Result<String, String> {
+    let registry = registry()?;
+    Ok(state_json(&registry, settings, false))
 }
 
 /// Shell state from disk.

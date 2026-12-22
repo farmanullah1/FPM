@@ -17,6 +17,16 @@
     state.paletteEntries = data.palette;
     state.features = data.features || [];
     state.chooserNeeded = data.chooserNeeded === true;
+    state.appearance = data.appearance || null;
+    if (state.appearance) {
+      state.mode = themeName(state.appearance.themeMode);
+      Object.keys(S.themeButtons).forEach(function (key) {
+        S.themeButtons[key].setAttribute('aria-pressed', key === state.mode ? 'true' : 'false');
+      });
+    }
+    if (state.tokens) {
+      S.applyTokens();
+    }
     if (!state.helpLoaded && data.help) {
       state.shortcuts = data.shortcuts;
       data.help.forEach(function (topic) {
@@ -35,11 +45,33 @@
     if (typeof S.renderFeatures === 'function') {
       S.renderFeatures();
     }
+    if (typeof S.renderAppearance === 'function') {
+      S.renderAppearance();
+    }
+  }
+
+  function themeName(value) {
+    if (value === 1) { return 'light'; }
+    if (value === 2) { return 'dark'; }
+    return 'system';
+  }
+
+  function themeValue(key) {
+    if (key === 'light') { return 1; }
+    if (key === 'dark') { return 2; }
+    return 3;
   }
 
   Object.keys(S.themeButtons).forEach(function (key) {
     S.themeButtons[key].addEventListener('click', function () {
       S.setMode(key);
+      S.tauriInvoke('save_appearance', { request: JSON.stringify({ theme: themeValue(key) }) })
+        .then(function (result) {
+          S.applyShellData(JSON.parse(result));
+        })
+        .catch(function (err) {
+          console.error(err);
+        });
     });
   });
   el.reduceMotion.addEventListener('change', applyMotion);
