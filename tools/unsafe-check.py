@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Law L30: `unsafe` may appear only in rust/crates/fpm-win; every other crate root must forbid it.
+"""Law L30: `unsafe` may appear only in the `fpm-win` crate (rust/crates/win); every other crate root must forbid it.
 
 Usage: python tools/unsafe-check.py [--root REPO] [--allow crate1,crate2]
 Exit 0 = clean, 1 = violations, 2 = usage/layout error.
 Vendored crates (listed in --allow, default: engine,labserver) are reported as warnings only because they are upstream code.
+Crates are matched by their Cargo.toml package name, so a directory name may differ (win = fpm-win).
 """
 import argparse, os, re, sys
+import tomllib
 
 UNSAFE = re.compile(r"\bunsafe\b")
 FORBID = re.compile(r"#!\[\s*forbid\s*\(\s*unsafe_code\s*\)\s*\]")
@@ -46,6 +48,16 @@ def crate_inherits_forbid(cdir, ws_forbids):
     return ws_forbids and bool(re.search(r"\[lints\][^\[]*workspace\s*=\s*true", read(os.path.join(cdir, "Cargo.toml"))))
 
 
+def package_name(cdir, fallback):
+    """Cargo package name from the crate's Cargo.toml (falls back to the directory name)."""
+    try:
+        with open(os.path.join(cdir, "Cargo.toml"), "rb") as fh:
+            name = tomllib.load(fh).get("package", {}).get("name")
+        return name if isinstance(name, str) and name else fallback
+    except (OSError, tomllib.TOMLDecodeError):
+        return fallback
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -62,8 +74,9 @@ def main(argv=None):
         cdir = os.path.join(crates, crate)
         if not os.path.isdir(cdir):
             continue
-        is_win = crate == "fpm-win"
-        is_vendored = crate in vendored
+        name = package_name(cdir, crate)
+        is_win = name == "fpm-win" or crate == "fpm-win"
+        is_vendored = crate in vendored or name in vendored
         for dirpath, _, files in os.walk(cdir):
             for f in files:
                 if not f.endswith(".rs"):

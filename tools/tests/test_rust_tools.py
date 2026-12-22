@@ -31,6 +31,14 @@ class UnsafeCheck(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("WARN", r.stdout)
 
+    def test_fpm_win_is_matched_by_package_name(self):
+        c = os.path.join(self.d, "rust", "crates", "win")
+        write(os.path.join(c, "Cargo.toml"), '[package]\nname = "fpm-win"\nversion = "0.1.0"\n')
+        write(os.path.join(c, "src", "lib.rs"), "#![deny(unsafe_op_in_unsafe_fn)]\npub fn g() { unsafe { } }\n")
+        r = run("unsafe-check.py", "--root", self.d)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("unsafe outside fpm-win", r.stdout)
+
     def test_unsafe_in_normal_crate_fails(self):
         write(os.path.join(self.d, "rust", "crates", "fpm-core", "src", "bad.rs"), "fn x() { unsafe { } }\n")
         r = run("unsafe-check.py", "--root", self.d)
