@@ -76,7 +76,8 @@ and restore-point entries.
 footprint report.
 
 **Debloat (opt-in)** — Windows debloat is a typed catalog port of Win11Debloat behaviour and Android debloat uses a
-typed UAD package catalog over ADB. Both stay **off and invisible** until enabled in Settings → Features.
+typed first-party package catalog over ADB, with an optional UAD list file you can import yourself (never bundled or
+downloaded). Both stay **off and invisible** until enabled in Settings → Features.
 
 **Privacy** — no telemetry, no account, no background polling.
 
@@ -252,7 +253,8 @@ FPM is licensed **GPL-3.0-or-later**; see [`LICENSE`](LICENSE).
 - [Win11Debloat](https://github.com/Raphire/Win11Debloat) (MIT) — the Windows debloat catalog is a typed port of its
   behaviour; no script is executed.
 - [Universal Android Debloater](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation)
-  (GPL-3.0) — reference for the Android package catalog.
+  (GPL-3.0) — earlier reference; no UAD code or list is bundled. FPM rebuilds the features first-party and lets you
+  import a UAD list file yourself.
 - Every third-party component and its licence is listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 All FPM branding and artwork are original. No Microsoft or Google code, icons or branding are redistributed.

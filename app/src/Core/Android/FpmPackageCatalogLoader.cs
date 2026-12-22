@@ -107,7 +107,7 @@ public static class FpmPackageCatalogLoader
 
     private static FpmPackageLoadResult LoadFromJson(string json)
     {
-        if (!FpmPackageParser.TryParse(json, out var catalog, out var error))
+        if (!FpmPackageParser.TryParseAny(json, out var catalog, out var error))
         {
             return new FpmPackageLoadResult(FpmPackageLoadStatus.Invalid, error, null);
         }

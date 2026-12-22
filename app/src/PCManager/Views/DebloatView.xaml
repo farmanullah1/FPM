@@ -447,7 +447,7 @@
                                     <TextBlock Text="{Binding Android.PackageList.DiffText}" Style="{StaticResource CaptionText}"
                                                TextWrapping="Wrap" Margin="{StaticResource Thickness.1}" />
                                     <Button Content="{Binding Path=[Ui_cc8fdf56d5], Source={x:Static loc:LocalizedText.Current}, Mode=OneWay}" Style="{StaticResource PillButton}"
-                                            Command="{Binding Android.PackageList.CheckForUpdatesCommand}"
+                                            Command="{Binding Android.PackageList.PickImportListCommand}"
                                             Margin="{StaticResource Thickness.2}" HorizontalAlignment="Left"
                                             AutomationProperties.Name="{loc:Name Ui_cc8fdf56d5}" />
                                     <TextBlock Text="{Binding Android.PackageList.ChineseOemNote}"

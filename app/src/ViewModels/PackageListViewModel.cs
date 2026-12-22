@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
 using PCManager.Core.Android;
 using PCManager.Services.Android;
 
@@ -19,6 +20,7 @@ public sealed partial class PackageListViewModel : ObservableObject
     {
         _provider = provider;
         ImportListCommand = new AsyncRelayCommand<string>(ImportListAsync, _ => !IsLoading);
+        PickImportListCommand = new AsyncRelayCommand(PickImportListAsync, () => !IsLoading);
     }
 
     public string ChineseOemNote =>
@@ -28,11 +30,13 @@ public sealed partial class PackageListViewModel : ObservableObject
 
     public AsyncRelayCommand<string> ImportListCommand { get; }
 
+    public AsyncRelayCommand PickImportListCommand { get; }
+
     [ObservableProperty]
     private string _statusText = "FPM package list: not loaded.";
 
     [ObservableProperty]
-    private string _infoText = "The built-in list is loaded automatically. Use Import to load a community list you obtained.";
+    private string _infoText = "The built-in first-party list loads automatically. Import a UAD list file you obtained yourself; FPM never bundles or downloads it.";
 
     [ObservableProperty]
     private string _diffText = "No list imported. FPM does not contact any network endpoint automatically.";
@@ -40,7 +44,11 @@ public sealed partial class PackageListViewModel : ObservableObject
     [ObservableProperty]
     private bool _isLoading;
 
-    partial void OnIsLoadingChanged(bool value) => ImportListCommand.NotifyCanExecuteChanged();
+    partial void OnIsLoadingChanged(bool value)
+    {
+        ImportListCommand.NotifyCanExecuteChanged();
+        PickImportListCommand.NotifyCanExecuteChanged();
+    }
 
     public async Task LoadAsync()
     {
@@ -80,6 +88,21 @@ public sealed partial class PackageListViewModel : ObservableObject
         {
             _loading = false;
             IsLoading = false;
+        }
+    }
+
+    private async Task PickImportListAsync()
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Import a UAD list file",
+            Filter = "JSON package list (*.json)|*.json|All files (*.*)|*.*",
+            CheckFileExists = true,
+        };
+
+        if (dialog.ShowDialog() == true)
+        {
+            await ImportListAsync(dialog.FileName);
         }
     }
 

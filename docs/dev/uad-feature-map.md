@@ -1,5 +1,8 @@
 # Universal Android Debloater — feature map
 
+> **Historical reference (updated 2026-12-22, card V10-LIC-01):** no UAD data or code ships in FPM. The tracked `uad_lists.json` and `UAD_NOTICE.txt` were removed; Android debloat uses the first-party `app/src/Core/Assets/android/fpm_packages.json` plus an optional user-imported UAD list file. This map stays as the read-only reference record.
+
+
 Reference read-only tree: `reference/universal-android-debloater`  
 Pinned reference commit: `11f27c671cba278d71296cdef4c5a5dba06add5e` (2023-04-10)  
 License: GPL-3.0 (upstream `LICENSE`); FPM keeps the upstream notice and does not run or bundle

@@ -56,7 +56,8 @@ public sealed class FpmPackageListProviderTests
     [Fact]
     public async Task LoadFromFile_valid_json_returns_catalog_with_imported_source()
     {
-        var provider = new FpmPackageListProvider();
+        var dataDir = Path.Combine(Path.GetTempPath(), "fpm_test_import_" + Guid.NewGuid().ToString("N"));
+        var provider = new FpmPackageListProvider(dataDir);
         var json = """
             {
               "version": "1.0.0",
@@ -85,10 +86,108 @@ public sealed class FpmPackageListProviderTests
             Assert.Single(result.Catalog!.Packages);
             Assert.Equal("com.example.imported", result.Catalog.Packages[0].Id);
             Assert.Equal(FpmPackageListSource.Imported, result.Catalog.Packages[0].Source);
+            Assert.True(File.Exists(provider.ImportedListPath));
+            Assert.Equal(json, File.ReadAllText(provider.ImportedListPath));
         }
         finally
         {
             File.Delete(tempFile);
+            if (Directory.Exists(dataDir))
+            {
+                Directory.Delete(dataDir, true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task LoadFromFile_UAD_array_maps_tiers_dedupes_and_stores_copy()
+    {
+        var dataDir = Path.Combine(Path.GetTempPath(), "fpm_test_uad_" + Guid.NewGuid().ToString("N"));
+        var provider = new FpmPackageListProvider(dataDir);
+        var json = """
+            [
+              { "id": "com.example.a", "list": "Oem", "description": "First", "removal": "Recommended", "labels": ["oem"] },
+              { "id": "com.example.a", "list": "Oem", "description": "Second", "removal": "Recommended" },
+              { "id": "com.example.b", "list": "Aosp", "removal": "Unsafe" }
+            ]
+            """;
+        var tempFile = Path.Combine(Path.GetTempPath(), "fpm_test_uad.json");
+        File.WriteAllText(tempFile, json);
+
+        try
+        {
+            var result = await provider.LoadFromFileAsync(tempFile);
+
+            Assert.Equal(FpmPackageLoadStatus.Ready, result.Status);
+            Assert.NotNull(result.Catalog);
+            Assert.Equal(2, result.Catalog!.Packages.Count);
+            Assert.All(result.Catalog.Packages, p => Assert.Equal(FpmPackageListSource.Imported, p.Source));
+            Assert.Equal("Second", result.Catalog.ById["com.example.a"].Description);
+            Assert.Equal(FpmRemovalTier.Safe, result.Catalog.ById["com.example.a"].Tier);
+            Assert.Equal("No description yet", result.Catalog.ById["com.example.b"].Description);
+            Assert.Equal(FpmRemovalTier.Critical, result.Catalog.ById["com.example.b"].Tier);
+            Assert.True(File.Exists(provider.ImportedListPath));
+            Assert.Equal(json, File.ReadAllText(provider.ImportedListPath));
+            Assert.Contains("saved a copy", result.Message);
+        }
+        finally
+        {
+            File.Delete(tempFile);
+            if (Directory.Exists(dataDir))
+            {
+                Directory.Delete(dataDir, true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task LoadFromFile_UAD_array_invalid_tier_returns_invalid()
+    {
+        var dataDir = Path.Combine(Path.GetTempPath(), "fpm_test_uad_bad_" + Guid.NewGuid().ToString("N"));
+        var provider = new FpmPackageListProvider(dataDir);
+        var tempFile = Path.Combine(Path.GetTempPath(), "fpm_test_uad_bad.json");
+        File.WriteAllText(tempFile, """[{"id":"com.example.c","description":"x","removal":"Bogus"}]""");
+
+        try
+        {
+            var result = await provider.LoadFromFileAsync(tempFile);
+
+            Assert.Equal(FpmPackageLoadStatus.Invalid, result.Status);
+            Assert.Contains("unknown removal tier", result.Message);
+            Assert.False(File.Exists(provider.ImportedListPath));
+        }
+        finally
+        {
+            File.Delete(tempFile);
+            if (Directory.Exists(dataDir))
+            {
+                Directory.Delete(dataDir, true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task LoadFromFile_UAD_array_missing_removal_returns_invalid()
+    {
+        var dataDir = Path.Combine(Path.GetTempPath(), "fpm_test_uad_missing_" + Guid.NewGuid().ToString("N"));
+        var provider = new FpmPackageListProvider(dataDir);
+        var tempFile = Path.Combine(Path.GetTempPath(), "fpm_test_uad_missing.json");
+        File.WriteAllText(tempFile, """[{"id":"com.example.d"}]""");
+
+        try
+        {
+            var result = await provider.LoadFromFileAsync(tempFile);
+
+            Assert.Equal(FpmPackageLoadStatus.Invalid, result.Status);
+            Assert.Contains("removal", result.Message);
+        }
+        finally
+        {
+            File.Delete(tempFile);
+            if (Directory.Exists(dataDir))
+            {
+                Directory.Delete(dataDir, true);
+            }
         }
     }
 

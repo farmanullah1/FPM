@@ -4297,6 +4297,18 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **Verification:** `python -m unittest tools.tests.test_rust_sbom` → **4 passed**; `python tools/generate-rust-sbom.py` → **411 components**, 122,262 bytes, SHA-256 `ee733e029cc371eba99e93eaae7b8383b69c631693e971c558373c7aa4eac7d4` (matches sibling evidence); `git diff --check` clean.
 - **Not checked:** live GitHub Actions run/green for the merged CI workflow (needs `rust-port` push in V10-R0-08); no push was done.
 
+
+### V10-LIC-01 — remove the embedded UAD package list (2026-12-22) — DONE
+
+- Confirmed tracked files: `app/src/Core/Assets/android/uad_lists.json` (845,509 B, 2,400 entries) and `app/src/Core/Assets/android/UAD_NOTICE.txt`; no C# loader or test referenced them (`PCManager.Core.csproj` embeds only `fpm_packages.json`; the old `UadList*` types/tests were already removed in V9-93). The standing owner decision (2026-12-21: rebuild UAD features first-party) and the current session's instruction to continue the plan confirmed removal; no release or tag was made.
+- Removed both files with `git rm`: `git ls-files | grep -i uad_lists` → empty; `git ls-files | grep -i UAD_NOTICE` → empty.
+- First-party list: existing `app/src/Core/Assets/android/fpm_packages.json` (103 entries, first-party, V9-93) stays; `FpmPackageParser` now shows `No description yet` for blank descriptions.
+- User import: `FpmPackageParser.TryParseAny`/`TryParseUadList` accepts a user-picked FPM catalog object or UAD-format JSON array (requires string `id` and `removal`; maps Recommended/Safe→Safe, Advanced→Advanced, Expert→Expert, Unsafe/Critical→Critical, Unlisted→Unlisted; rejects unknown tiers/malformed rows; duplicates last-wins; records SHA-256). `FpmPackageListProvider` (`ImportedListPath`) stores a validated copy only in `%LOCALAPPDATA%\FPM\android\lists\imported-uad-list.json`; no network code was added.
+- UI: Debloat → Android package-list card button now binds `PickImportListCommand` (OpenFileDialog; `Import a UAD list file`), replacing the stale non-existent `CheckForUpdatesCommand` binding; label is `Android package list`; `Strings.resx` values updated; `python tools/resx-to-json.py --repo . --out data/i18n` → `en 1270/1270`, `ur 26/1270`.
+- Docs: both removed paths added to the V9-01b list in `docs/readiness/HISTORY_REWRITE.md`; updated `README.md`, `THIRD_PARTY_NOTICES.md`, `docs/legal/UAD_LICENCE_CHECK.md`, `app/src/Core/Assets/android/README.md`, `docs/dev/uad-feature-map.md` (historical banner), `docs/dev/RUST_PORT_NOTES.md` (R7 resolved).
+- Tests: updated the valid FPM import test to assert the stored copy; added 3 UAD import tests (mapping/dedupe/storage, invalid tier, missing removal). Verification: `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` → **0 warnings / 0 errors**; C# tests **1218 / 1218 passed** (was 1215; +3); `lint-i18n` OK (83 XAML, 1255 keys, 0 literals); `lint-xaml -Strict` OK; `contrast-check` OK; `python -m unittest discover -s tools/tests` **32 passed**; `registry-check.py --root . --repo .` **OK 64 features, 5 core**; `repo-audit.py` **0 errors / 288 warnings** (1,583 files); `ignore-check.py` **0 problems** (1,381 files); `git diff --check` clean.
+- **Not checked:** live UI click-through/file-picker run and UIA audit of the Debloat page; no release or tag; V9-01b history rewrite not run (owner-gated; old blobs stay in history until it runs); GitHub Actions run not observed for the new commit (no push from this session).
+
 ### V10-R0-08 — Create `rust-port` branch, preconditions, and first push (2026-12-21) — PARTIAL (push held for owner)
 
 - Preconditions (§15.1):

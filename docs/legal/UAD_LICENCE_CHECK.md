@@ -1,6 +1,7 @@
 # Universal Android Debloater — licence check
 
 Filled from the files in `reference/universal-android-debloater/` on 2026-12-11 (never from memory).
+Updated 2026-12-22 by card V10-LIC-01.
 
 | Item | Finding |
 |---|---|
@@ -10,28 +11,32 @@ Filled from the files in `reference/universal-android-debloater/` on 2026-12-11 
 | README statement | no licence sentence in `README.md` beyond the licence file reference |
 | Repo/version read | `name = "uad_gui"`, `version = "0.5.1"` |
 
-## Decision (owner, 2026-12-11 — card V9-03)
+## Decision (owner, 2026-12-11 — card V9-03, superseded 2026-12-21/22)
 
-**Ask upstream first; keep the current data gated meanwhile.** Nothing was removed: the embedded
-`uad_lists.json` (2,400 entries, 0.81 MB) and `UadListCatalogLoader` stay, Android debloat stays
-**off by default and hidden until enabled** (v8 L13) and **experimental** until a real device run, and
-no new UAD-derived datum may be added while the question is open. The owner writes to the UAD
-maintainers and the outcome lands here before v1.1.0.
+The first decision was "ask upstream first; keep the current data gated meanwhile". That is
+**superseded**: on 2026-12-21 the owner chose to rebuild UAD's **features** first-party with no UAD
+code or list text copied. Card V9-93 added FPM's own list (`app/src/Core/Assets/android/fpm_packages.json`)
+and its loader/parser/provider, but the old UAD files were still tracked. Card V10-LIC-01 (2026-12-22)
+removed them:
 
-Separately open (not part of the licence question): `Services/Android/PackageListProvider.cs` fetches
-`uad_lists.json` from `raw.githubusercontent.com`, which is a network path outside the L26 allow-list
-(only the Downloads engine, manual update actions and the loopback AI helper may use the network).
-That fetch must move behind an explicit manual update action or be removed before release.
+- `app/src/Core/Assets/android/uad_lists.json` (2,400 entries, 845,509 bytes, from UAD commit `11f27c6`) — **removed**
+- `app/src/Core/Assets/android/UAD_NOTICE.txt` — **removed**
 
-**Reading, not a decision:** the project declares `GPL-3.0` and grants nothing later, so the reading is
-**GPL-3.0-only**. (An earlier revision of this file said `grep -c` found 0 hits; that was wrong — it
-finds the four boilerplate lines above, which is why the quotation matters and the count alone does not.)
-Under the v9 rule (START_HERE §4), "only" means UAD-derived data is **dropped**, not ported with
-attribution. The decision itself belongs to card V9-03: replacing the package lists with a first-party
-set is destructive to a shipped, gated feature, so the owner is asked before anything is removed.
+Both paths are added to the V9-01b history-rewrite list in `docs/readiness/HISTORY_REWRITE.md`, because
+removing them in a new commit does not purge them from Git history.
+
+**Reading, not a decision:** UAD declares `GPL-3.0` and grants nothing later, so the reading is
+**GPL-3.0-only**. FPM is GPL-3.0-or-later. Under the v9 rule (START_HERE §4), "only" means UAD-derived
+data is **dropped**, not ported with attribution. FPM ships no UAD data and no UAD code.
 
 ## What FPM uses today
 
-`app/src/Android/**` loads the UAD **package lists** through `PackageEngine`/`PackageEngineRules`.
-That code predates this check; V9-03 must either replace the list data with an FPM-original set or
-remove the loader, and record which happened. Nothing here is changed by V9-00.
+- Built-in list: `app/src/Core/Assets/android/fpm_packages.json` (FPM first-party, embedded in
+  `PCManager.Core`), loaded by `FpmPackageListProvider` / `FpmPackageCatalogLoader`.
+- Optional import: the user picks a JSON file (FPM catalog format or a UAD-format array) through
+  Debloat → Android → **Import a UAD list file**. `FpmPackageParser.TryParseUadList` validates it;
+  duplicate ids are last-wins, removal tiers map to FPM's ladder (`Recommended` → `Safe`,
+  `Unsafe` → `Critical`), and missing descriptions show `No description yet`. A valid copy is stored
+  only in the user's FPM data folder (`%LOCALAPPDATA%\FPM\android\lists\imported-uad-list.json`).
+- No network fetch path remains: the old `raw.githubusercontent.com` update code was removed in
+  V9-93, and FPM never downloads a package list.

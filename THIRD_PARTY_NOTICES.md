@@ -70,18 +70,15 @@ SOFTWARE.
 
 ### Universal Android Debloater (UAD)
 
-FPM ports UAD's package lists and debloat behaviour to native C#. The shipped data is
-`app/src/Core/Assets/android/uad_lists.json` — **2,400 entries, 0.81 MB**, taken from the reference
-checkout at commit `11f27c6` (`uad_gui` 0.5.1, <https://github.com/0x192/universal-android-debloater>).
-
-UAD declares the bare SPDX identifier `license = "GPL-3.0"` and grants no "or later", so the honest
-reading is **GPL-3.0-only** — which cannot simply be relicensed under FPM's GPL-3.0-or-later. This is
-an **open licensing question** (card V9-03): the owner is asking the UAD maintainers, and meanwhile the
-Android debloat module stays **off by default, hidden until enabled and experimental**, with no new
-UAD-derived data added. See `docs/legal/UAD_LICENCE_CHECK.md` for the exact evidence and the decision. The upstream
-attribution now ships beside the data in `app/src/Core/Assets/android/UAD_NOTICE.txt`; the reference
-file and the embedded copy were compared on 2026-12-11 and are JSON-equal (2,400 entries). Record any
-new upstream commit before changing the data.
+No UAD code, data or list is shipped. An earlier revision embedded
+`app/src/Core/Assets/android/uad_lists.json` (2,400 entries, 0.81 MB) from the reference checkout at
+commit `11f27c6` (`uad_gui` 0.5.1). Card V10-LIC-01 removed `uad_lists.json` and `UAD_NOTICE.txt`
+from the tree on 2026-12-22 because UAD declares the bare SPDX identifier `GPL-3.0` and grants no
+"or later" option, while FPM is GPL-3.0-or-later. The old files remain in Git history until card
+V9-01b rewrites it (see `docs/readiness/HISTORY_REWRITE.md`). Android debloat now uses FPM's own
+first-party list (`app/src/Core/Assets/android/fpm_packages.json`) and accepts a UAD list file only
+when the user picks it; that copy is stored in the user's FPM data folder, is never downloaded and is
+never bundled. See `docs/legal/UAD_LICENCE_CHECK.md` for the licence evidence and decision.
 
 ### Android platform-tools
 

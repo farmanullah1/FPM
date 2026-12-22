@@ -465,7 +465,7 @@
   <data name="Ui_7869061b72" xml:space="preserve"><value>Keep current</value></data>
   <data name="Ui_78b1a724f7" xml:space="preserve"><value>Refresh packages</value></data>
   <data name="Ui_78b2f1c949" xml:space="preserve"><value>End task</value></data>
-  <data name="Ui_78d0ec1ae7" xml:space="preserve"><value>UAD package list</value></data>
+  <data name="Ui_78d0ec1ae7" xml:space="preserve"><value>Android package list</value></data>
   <data name="Ui_78ffe5f063" xml:space="preserve"><value>Downloads filter</value></data>
   <data name="Ui_791faac21f" xml:space="preserve"><value>Offers the selected-text tools after you highlight text. It stays off until you enable it and never monitors the clipboard.</value></data>
   <data name="Ui_792a4fe938" xml:space="preserve"><value>Windows debloat</value></data>
@@ -812,7 +812,7 @@
   <data name="Ui_cc2a839af6" xml:space="preserve"><value>Quarantine instead of delete</value></data>
   <data name="Ui_cc4c937521" xml:space="preserve"><value>What did you expect, and what happened?</value></data>
   <data name="Ui_cc7ae568e4" xml:space="preserve"><value>System file troubleshoot fixes</value></data>
-  <data name="Ui_cc8fdf56d5" xml:space="preserve"><value>Check for list updates</value></data>
+  <data name="Ui_cc8fdf56d5" xml:space="preserve"><value>Import a UAD list file</value></data>
   <data name="Ui_cce7155371" xml:space="preserve"><value>Reload</value></data>
   <data name="Ui_cd25158781" xml:space="preserve"><value>Quick Scan</value></data>
   <data name="Ui_cda216f47c" xml:space="preserve"><value>Open Apps: startup programs</value></data>
