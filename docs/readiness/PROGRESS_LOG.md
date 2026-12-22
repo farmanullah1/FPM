@@ -4288,6 +4288,15 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
 - **Not checked:** true storage-cold/reboot startup or scan; the owner's normal splash path; a real Downloads page (or any real page) with 10,000 rows; Rust startup, idle RAM, real scan against the C# cache roots, scan frame pacing or a real 10,000-row UI scroll (Rust UI does not exist yet); 40 Hz display behaviour (panel now 60 Hz); a new 60-minute soak; identical-input C#/Rust scan comparison; `actionlint` (not installed); CI run on GitHub after this push; owner acceptance for the idle tray miss and the 40 Hz → 60 Hz display fact.
 
 
+### 2026-12-22 — Branch merge, folder consolidation, and v10.3 package import (admin + V10-R0-10 part) — DONE
+
+- **Branches:** fetched all remotes; every local/remote branch (`main`, `net10`, `wip/v10-r0-07`, `origin/main`, `origin/net10`, remaining `origin/dependabot/*`) was already an ancestor of `rust-port` (`9be06b4`). No merge commit was needed; 3 stale merged Dependabot action branches were pruned on fetch.
+- **Pull:** `git pull` on `rust-port` reported no tracking information (`origin/rust-port` did not exist yet). `git pull --no-rebase origin main` → `Already up to date.` A concurrent session/owner commit `d119748` then imported the v10.3 package (147 files) and pushed `origin/rust-port`; `rust-port` now tracks `origin/rust-port`. No push or force-push was done by this session; V9-01b history rewrite is still open.
+- **Folder merge (V10-R0-10 part, owner instruction):** merged `../fpm-v10-r0-07` (worktree `wip/v10-r0-07` at `6369b51`) into the repo folder `microsoft-pc-manager-3-23-3-0`. Sibling work had uncommitted staged V10-R0-07 files; extracted them from its git index and copied/merged the technical files and handoff docs (`.gitattributes`, `.github/workflows/ci.yml`, `contracts/golden/README.md`, `docs/dev/BUILD_RUST.md`, `tools/generate-rust-sbom.py`, `tools/tests/test_rust_sbom.py`, V10-R0-07 entries in `AGENT_STATE.md`/`CHANGELOG.md`/`PROGRESS_LOG.md`). Kept the newer v10.3 short `V10-R0-07.md` card. Did not copy `golden-oracle/`, `.workflow-step-*.ps1`, ignored build output, or an EOL-only `Strings.resx` diff. No Microsoft PC Manager file was present in the sibling folder or copied. Details: `docs/FOLDER_MERGE.md`.
+- **Folder deletion:** `git worktree remove --force ../fpm-v10-r0-07` → folder removed, `git worktree list` shows only the destination folder; branch `wip/v10-r0-07` kept (merged ancestor).
+- **Verification:** `python -m unittest tools.tests.test_rust_sbom` → **4 passed**; `python tools/generate-rust-sbom.py` → **411 components**, 122,262 bytes, SHA-256 `ee733e029cc371eba99e93eaae7b8383b69c631693e971c558373c7aa4eac7d4` (matches sibling evidence); `git diff --check` clean.
+- **Not checked:** live GitHub Actions run/green for the merged CI workflow (needs `rust-port` push in V10-R0-08); no push was done.
+
 ### V10-R0-08 — Create `rust-port` branch, preconditions, and first push (2026-12-21) — PARTIAL (push held for owner)
 
 - Preconditions (§15.1):

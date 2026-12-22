@@ -1,0 +1,845 @@
+{
+  "schema": 1,
+  "features": [
+    {
+      "id": "app.settings",
+      "title": "Settings",
+      "plain_description": "Change how FPM looks and works.",
+      "group": "app",
+      "default_on": true,
+      "core": true,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.features",
+      "title": "Features",
+      "plain_description": "Turn parts of FPM on or off.",
+      "group": "app",
+      "default_on": true,
+      "core": true,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.about",
+      "title": "About",
+      "plain_description": "Version, licence and credits.",
+      "group": "app",
+      "default_on": true,
+      "core": true,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.language",
+      "title": "Language",
+      "plain_description": "Choose your language.",
+      "group": "app",
+      "default_on": true,
+      "core": true,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.undo-log",
+      "title": "Undo and history",
+      "plain_description": "See what FPM changed and undo it.",
+      "group": "app",
+      "default_on": true,
+      "core": true,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.quick",
+      "title": "Quick clean",
+      "plain_description": "Remove temporary files in one click.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.deep",
+      "title": "Deep clean",
+      "plain_description": "Find big leftovers and review them before removing.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.smart-wizard",
+      "title": "Smart clean wizard",
+      "plain_description": "Three steps: scan, review, clean. Easiest way to free space.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.dev-artifacts",
+      "title": "Developer leftovers",
+      "plain_description": "Find old build folders such as bin, obj, target and node_modules.",
+      "group": "clean",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.app-leftovers",
+      "title": "Leftovers of removed apps",
+      "plain_description": "Find folders and settings left behind by apps you uninstalled.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.duplicates",
+      "title": "Duplicate files",
+      "plain_description": "Find copies of the same file so you can keep one.",
+      "group": "clean",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.duplicate-photos",
+      "title": "Similar photos",
+      "plain_description": "Find photos that look almost the same.",
+      "group": "clean",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.big-files",
+      "title": "Big files",
+      "plain_description": "See the largest files and folders.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "files"
+      ]
+    },
+    {
+      "id": "clean.context-menu",
+      "title": "Right-click menu cleaner",
+      "plain_description": "Remove extra items from the right-click menu.",
+      "group": "clean",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "clean.browser",
+      "title": "Browser cleanup",
+      "plain_description": "Clear caches of installed browsers. Passwords are never touched.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.boost",
+      "title": "One-click boost",
+      "plain_description": "Free memory and stop things you do not need right now.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.processes",
+      "title": "Running programs",
+      "plain_description": "See what is using your memory and processor.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "process"
+      ]
+    },
+    {
+      "id": "speed.startup",
+      "title": "Startup apps",
+      "plain_description": "Choose which apps start with Windows.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "startup"
+      ]
+    },
+    {
+      "id": "speed.services",
+      "title": "Background services",
+      "plain_description": "See and change Windows services, with plain warnings.",
+      "group": "speed",
+      "default_on": false,
+      "core": false,
+      "risk": "high",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.tasks",
+      "title": "Scheduled tasks",
+      "plain_description": "See tasks that run on their own.",
+      "group": "speed",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.storage",
+      "title": "Storage sense",
+      "plain_description": "See what uses your disk space.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "storage"
+      ]
+    },
+    {
+      "id": "speed.power",
+      "title": "Power and battery",
+      "plain_description": "Battery health, power plans and temperatures.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.toolbar",
+      "title": "Floating toolbar",
+      "plain_description": "A small bar on your desktop for quick actions.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "protect.health-check",
+      "title": "Health check",
+      "plain_description": "Quick look at problems and what to fix.",
+      "group": "protect",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "protect.privacy",
+      "title": "Privacy dashboard",
+      "plain_description": "See what tracking settings are on and turn them off.",
+      "group": "protect",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "protect.dns",
+      "title": "DNS presets",
+      "plain_description": "Pick a faster or safer DNS with one click and undo.",
+      "group": "protect",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "protect.guards",
+      "title": "Guards",
+      "plain_description": "Rules that watch for problems, such as a full disk, and tell you.",
+      "group": "protect",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "protect.audio-guard",
+      "title": "Audio guard",
+      "plain_description": "Keeps your sound volume and devices from changing by surprise.",
+      "group": "protect",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "AudioGuardEnabled",
+      "pages": [
+        "audio-guard"
+      ]
+    },
+    {
+      "id": "protect.updates",
+      "title": "Windows update helper",
+      "plain_description": "See update status and pause updates for a short time.",
+      "group": "protect",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.toolbox",
+      "title": "Toolbox",
+      "plain_description": "Handy tools in one place.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "toolbox"
+      ]
+    },
+    {
+      "id": "tools.organizer",
+      "title": "File organizer",
+      "plain_description": "Sort a messy folder by type or date. You approve every move.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.downloads",
+      "title": "Downloads",
+      "plain_description": "A download manager for files. Uses the internet only for links you add.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": true,
+      "requires": [],
+      "pages": [
+        "downloads"
+      ]
+    },
+    {
+      "id": "tools.documents",
+      "title": "Documents",
+      "plain_description": "Open and edit PDF, Office and other documents.",
+      "group": "tools",
+      "default_on": false,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.ai-local",
+      "title": "Local AI helper",
+      "plain_description": "Explains results in plain words. Runs on your PC only.",
+      "group": "tools",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.screenshots",
+      "title": "Screenshot tools",
+      "plain_description": "Capture and tidy screenshots.",
+      "group": "tools",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "advanced.debloat-windows",
+      "title": "Windows debloat",
+      "plain_description": "Remove or turn off Windows extras. Hidden until you turn it on.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "high",
+      "needs_admin": true,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "WindowsDebloatEnabled",
+      "pages": [
+        "debloat"
+      ]
+    },
+    {
+      "id": "advanced.debloat-android",
+      "title": "Android debloat",
+      "plain_description": "Remove or disable phone apps over USB. You install Google's ADB tool yourself.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "high",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "AndroidDebloatEnabled",
+      "pages": [
+        "debloat"
+      ]
+    },
+    {
+      "id": "advanced.catalog-updates",
+      "title": "Update debloat lists",
+      "plain_description": "Check for newer lists of apps and tweaks. You approve each update.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": true,
+      "requires": [
+        "advanced.debloat-windows"
+      ]
+    },
+    {
+      "id": "advanced.cli",
+      "title": "Command line",
+      "plain_description": "Use FPM from a terminal.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "advanced.update-checks",
+      "title": "Update checks",
+      "plain_description": "Tell me when FPM or its tools have an update.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": true,
+      "requires": []
+    },
+    {
+      "id": "clean.ai-tools",
+      "title": "AI tool leftovers",
+      "plain_description": "Clean caches left by Antigravity, Freebuff, Omnirush and other developer AI tools.",
+      "group": "clean",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.app-manager",
+      "title": "Apps and uninstall",
+      "plain_description": "See installed apps, uninstall them and remove what they leave behind.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "apps",
+        "deep-uninstall"
+      ]
+    },
+    {
+      "id": "tools.app-updates",
+      "title": "App updates",
+      "plain_description": "See which of your apps have updates.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "app-updates"
+      ]
+    },
+    {
+      "id": "tools.troubleshoot",
+      "title": "Troubleshoot",
+      "plain_description": "Step-by-step fixes for common Windows problems.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "troubleshoot"
+      ]
+    },
+    {
+      "id": "tools.capture-act",
+      "title": "Capture and act",
+      "plain_description": "Select part of the screen and do something with it.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.text-toolbar",
+      "title": "Text selection toolbar",
+      "plain_description": "Show quick actions when you select text.",
+      "group": "tools",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "TextSelectionToolbarEnabled"
+    },
+    {
+      "id": "tools.rules",
+      "title": "Rules and alerts",
+      "plain_description": "Choose what FPM should warn you about.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "tools.downloads-videos",
+      "title": "Video downloads",
+      "plain_description": "Download videos with a helper tool you choose to install.",
+      "group": "media",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": true,
+      "requires": [
+        "tools.downloads"
+      ],
+      "legacy_setting": "DownloadsVideosEnabled"
+    },
+    {
+      "id": "tools.downloads-torrents",
+      "title": "Torrents",
+      "plain_description": "Download torrent files.",
+      "group": "media",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": true,
+      "requires": [
+        "tools.downloads"
+      ],
+      "legacy_setting": "DownloadsTorrentsEnabled"
+    },
+    {
+      "id": "tools.downloads-api",
+      "title": "Download local API",
+      "plain_description": "Let other programs on this PC add downloads.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [
+        "tools.downloads"
+      ],
+      "legacy_setting": "DownloadsLocalApiEnabled"
+    },
+    {
+      "id": "tools.downloads-mcp",
+      "title": "Download MCP server",
+      "plain_description": "Let AI tools on this PC manage downloads.",
+      "group": "advanced",
+      "default_on": false,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [
+        "tools.downloads"
+      ],
+      "legacy_setting": "DownloadsMcpEnabled"
+    },
+    {
+      "id": "speed.memory",
+      "title": "Memory",
+      "plain_description": "See and free up memory.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "low",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "memory"
+      ]
+    },
+    {
+      "id": "speed.boot-time",
+      "title": "Start-up time",
+      "plain_description": "See how long Windows takes to start.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.growth-watch",
+      "title": "Disk growth watch",
+      "plain_description": "See which folders are getting bigger.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.sensors",
+      "title": "Temperatures",
+      "plain_description": "Show CPU and graphics temperature when your PC can report it.",
+      "group": "speed",
+      "default_on": false,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "speed.usage-tracking",
+      "title": "App usage times",
+      "plain_description": "Count how long you use apps. Stays on this PC.",
+      "group": "speed",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "UsageTrackingEnabled"
+    },
+    {
+      "id": "protect.protection",
+      "title": "Protection status",
+      "plain_description": "See whether antivirus and firewall are on.",
+      "group": "protect",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "protection"
+      ]
+    },
+    {
+      "id": "protect.restore",
+      "title": "Restore",
+      "plain_description": "Restore points and putting defaults back.",
+      "group": "protect",
+      "default_on": true,
+      "core": false,
+      "risk": "medium",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "restore"
+      ]
+    },
+    {
+      "id": "tools.agents",
+      "title": "AI agents",
+      "plain_description": "See developer AI agents and how much space they use.",
+      "group": "tools",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "agents"
+      ]
+    },
+    {
+      "id": "app.notifications",
+      "title": "Notifications",
+      "plain_description": "Let FPM tell you about important things.",
+      "group": "app",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.help",
+      "title": "Help and tour",
+      "plain_description": "Help pages, tips and the guided tour.",
+      "group": "app",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    },
+    {
+      "id": "app.feedback",
+      "title": "Feedback",
+      "plain_description": "Write a problem report you can send yourself.",
+      "group": "app",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "pages": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "app.hotkey",
+      "title": "Keyboard shortcut",
+      "plain_description": "Open FPM from anywhere with a shortcut.",
+      "group": "app",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": [],
+      "legacy_setting": "GlobalHotkeyEnabled"
+    },
+    {
+      "id": "app.quiet-mode",
+      "title": "Quiet mode",
+      "plain_description": "Pause notifications at chosen times.",
+      "group": "app",
+      "default_on": true,
+      "core": false,
+      "risk": "none",
+      "needs_admin": false,
+      "needs_network": false,
+      "requires": []
+    }
+  ]
+}

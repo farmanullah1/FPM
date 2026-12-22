@@ -27,6 +27,8 @@ TestResults/
 *.dmp
 *.etl
 /rust/target/
+/rust/fuzz/target/
+/golden-oracle/
 *.rs.bk
 node_modules/
 
@@ -79,6 +81,13 @@ gitleaks-report*.sarif
 !/data/debloat/
 !/data/debloat/windows/
 !/data/debloat/windows/*.json
+# Source data tracked with the v10.3 package (not runtime data).
+!/data/features/
+!/data/features/*.json
+!/data/design/
+!/data/design/*
+!/data/i18n/
+!/data/i18n/*.json
 cleanup_log.txt
 debloat_log.txt
 android_actions.log
@@ -139,6 +148,7 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 *.orig
 *.rej
 *.bak
+.workflow-step-*.ps1
 
 # OS noise
 .DS_Store

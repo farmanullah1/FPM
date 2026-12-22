@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Solar gold",
+  "mode": "system",
+  "accent": "#F5A300",
+  "density": "standard",
+  "font_scale": 1.0,
+  "radius": 10,
+  "motion": "full",
+  "icon_pack": "3d",
+  "window": {
+    "width": 1100,
+    "height": 720,
+    "remember_last": true
+  }
+}

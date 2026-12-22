@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fpm/design/theme.schema.json",
+  "title": "FPM theme (.fpmtheme)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "name",
+    "mode",
+    "accent"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "mode": {
+      "enum": [
+        "light",
+        "dark",
+        "system",
+        "high-contrast"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "surface": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "density": {
+      "enum": [
+        "compact",
+        "standard",
+        "roomy"
+      ]
+    },
+    "font_scale": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.5
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "motion": {
+      "enum": [
+        "full",
+        "reduced",
+        "off"
+      ]
+    },
+    "icon_pack": {
+      "enum": [
+        "3d",
+        "flat",
+        "outline"
+      ]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 360,
+          "maximum": 3840
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 480,
+          "maximum": 2160
+        },
+        "remember_last": {
+          "type": "boolean"
+        }
+      }
+    },
+    "home_cards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "maxItems": 24
+    }
+  }
+}
