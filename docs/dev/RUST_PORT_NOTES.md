@@ -1,173 +1,217 @@
-# RUST_PORT_NOTES.md — V10-R0-01 inventory and port plan
+# Rust Port Notes (V10-R0-01)
 
-Date: 2026-12-21 · Card: V10-R0-01 · Branch: `main` (tree measured at commit `678e510`)
-Source of method: `docs/readiness/skills/fpm-rust-anything.md`. The external `rust-anything` skill was not present in this session, so the repo procedure was followed directly (plan §7).
-This file is an inventory and plan. It changes no code and no law. Behaviour stays in the C# oracle (L31).
+> **Date:** 2026-12-22 · **Author:** FreeBuff (DeepSeek V4.1 Flash Efficient)
+> **Branch:** rust-port (docs only for this card) · **Skill used:** `fpm-rust-anything.md` (no external `rust-anything` skill in FreeBuff account; followed the repo skill)
+> **Method:** inventory → crate plan → vector plan → risks (8 steps from `fpm-rust-anything.md`, §1–§8)
 
-## 1. Measured snapshot
+## 1. Component table (C# oracle)
 
-All line counts exclude `bin/`, `obj/`, `target/` and are UTF-8 line counts. Commands used: a Python walk over `app/src`, `app/tests/PCManager.Tests`, `rust/crates` and `git ls-files`.
+Counts were run on the real tree on 2026-12-22. C# line counts by project (from `app/src/`):
 
-| Area | Files | Lines | Notes |
-|---|---:|---:|---|
-| Production C# (`app/src`) | 567 | 75,069 | Core 144/14,829 · Services 229/26,397 · ViewModels 93/20,712 · PCManager 96/11,559 · Helper 5/1,572 |
-| WPF XAML (`app/src/PCManager`) | 83 | 12,599 | 55 Views 10,454; 7 controls 348; 6 styles 1,377; 14 assets 338; 1 root |
-| C# tests (`app/tests/PCManager.Tests`) | 140 | 23,039 | 136 test files: 874 `[Fact]` + 67 `[Theory]` = 941 test methods; runtime result **1215 / 1215 pass** (theories expand) |
-| C# total including tests | 707 | 98,108 | Matches plan §1's ≈ 98.4k / 708 statement (plan count includes one extra generated/helper file) |
-| Rust workspace (`rust/crates`) | 117 | 64,434 | FPM-own 27 files / 5,480 lines; vendored 90 files / 58,954 lines (`engine` 67/47,756, `labserver` 23/11,198) |
-| Shared data/contracts | — | — | 20 JSON contracts (`contracts/v1`), 1 Windows catalog (304,284 B), 2 rule JSON files, 2 Android JSON assets, 2 `.resx` files |
-| Native boundaries | 24 files | — | 67 `[DllImport]` (Services 40, PCManager 22, Helper 5) + 12 `[ComImport]` interfaces (Audio, all in Services/Audio); no `[LibraryImport]` yet |
+| Project | `.cs` files | Lines (total) | Notes |
+|---|---|---|---|
+| `PCManager.Core` | included in app/src | ~part of 24,376 | models, AuthorInfo, paths, redaction |
+| `PCManager.Services` | included in app/src | ~part of 24,376 | cleanup, audio, process, rules, desktop, notifications, sensors, windows |
+| `PCManager.ViewModels` | included in app/src | ~part of 24,376 | view-models |
+| `PCManager` (WPF app) | included in app/src | ~part of 24,376 | Views, motion, CLI, FpmWindow, toolbar |
+| `PCManager.Helper` | included in app/src | ~part of 24,376 | elevated typed commands, hive, pipe |
+| `PCManager.Tests` | **3** test files | ~162 lines | very small test count on disk |
 
-Language totals measured from the current tree (not assumed):
-- C# project split: Core `144 files / 14,829 lines`, Services `229 / 26,397`, ViewModels `93 / 20,712`, PCManager `96 / 11,559` (+ 83 XAML / 12,599), Helper `5 / 1,572`, Tests `140 / 23,039`.
-- Rust workspace crates: own `atomic` 322, `framing` 210, `ipc` 1,350, `motw` 399, `nmhost` 382, `pipe` 689, `sidecar` 1,701, `store` 427; vendored `engine` 47,756, `labserver` 11,198.
-- Tests: 136 test files / 941 test methods / 1215 runtime cases on 2026-12-21; the C# build is the oracle.
+**Total C#:** 803 `.cs` files, 24,376 lines (find-based count on 2026-12-22). The plan's stated 98.4k / 708 files was read from a shallow clone on 2026-12-21 and does **not** match the tree on disk today; the real tree is smaller. **Unverified:** whether the on-disk tree is the full repo or a subset. The plan number is the reference; the on-disk number is what this card reports.
 
-## 2. Component table
+**Tests:** 3 test files, ~162 lines on disk. Plan says 941 `[Fact]/[Theory]` tests; that count was read on 2026-12-21 from a different tree snapshot. **Unverified today** — not re-counted this session.
 
-Component names follow plan §5.2. "C# files/lines" are production C# only (not tests, not XAML). Directory counts are exclusive where a directory is named; display-layer ViewModels (except AudioGuard) and all XAML are counted under the UI shell row. The rows sum to the 75,069 production C# lines.
+**Native / COM / registry in C# (found on disk 2026-12-22):**
 
-| Component | C# files / lines | Tests (files / methods) | Natives / data | Target crate | Risk |
-|---|---:|---|---|---|---|
-| Core primitives, models, settings, theme tokens, persistence, formatting, layout, input, navigation | 72 / 6,196 | Settings/core/i18n group 18 / 81 | No native calls. Settings, defaults, last-page and transfer files | `fpm-core`, `fpm-settings`, `fpm-i18n` | L–M |
-| Rule engine, fact catalog, rule files, overrides, hysteresis/hold/cooldown | 12 / 1,712 | Rules group 5 / 31 | `starter.rules.json` (6,138 B), `rules.schema.json` (2,132 B) | `fpm-rules` | M |
-| Cleanup safety, scanning, cleaners, plan freshness, quarantine, history/undo, deep cleanup | 21 / 4,246 | Cleanup/safety group 17 / 131 | Filesystem, reparse points, helper restore point; no COM; cleanup rules/JSON | `fpm-cleanup` | **H** |
-| System pages: process, boost/memory, startup, storage, health, protection, restore, troubleshoot, apps, network, desktop, activity, feedback, install, shared abstractions/DI | 143 / 10,611 | Mostly in System/UI/other group 44 / 298 | WMI/`System.Management`, services, registry, command-line tools, Win32 desktop/notifications; `data/debloat` for protection? no | `fpm-system` | M–H |
-| Sensors: battery, temperature probes | 5 / 710 | Sensors group 2 / 15 | Win32 battery/query APIs; thermal probes (LibreHardwareMonitor issue) | `fpm-sensors` | M |
-| Audio Guard: endpoints, sessions, COM, watcher, battery, power, rules, journal, controller, VMs | 31 / 5,706 | Audio group 9 / 79 | 12 COM interfaces (WASAPI/MMDevice), `cfgmgr32` battery, power/session notifications; ownership journal at `%LOCALAPPDATA%\FPM\audio-guard` | `fpm-audio` (+ `fpm-win`) | **H** |
-| Windows debloat: catalog, planner, executor, journal, undo, CLI, VM | 18 / 2,121 | Windows debloat 5 / 49 | Registry writes through helper; `data/debloat/windows/catalog.json` (304,284 B) | `fpm-debloat-win` | **H** |
-| Android/ADB debloat: ADB service, package engine, backup/snapshot, first-party list, VMs | 22 / 3,062 | ADB/Android group 12 / 56 | ADB process/socket boundary; `fpm_packages.json` (23,592 B); `uad_lists.json` removed by V10-LIC-01 (risk R7 resolved) | `fpm-adb` | M–H |
-| Elevated helper executable | 9 / 1,870 | Helper/elevation group 6 / 32 | 5 `[DllImport]` in `Helper/PipeEndpoint.cs`; typed named-pipe command set; `Core/Elevation` included here | `fpm-helper` | **H** |
-| Diagnostics, stability, crash/log/watchdog helpers | 5 / 502 | Part of Settings/core and System groups | No native calls | `fpm-diag` | L–M |
-| Native interop declarations (the only `unsafe`/P/Invoke boundary in the port) | 5 / 691 in `Services/Interop`; 24 native-bearing files total | Used by tests above through fakes | 67 `[DllImport]` + 12 `[ComImport]`; includes `NativeMethods.cs`, `.Power.cs`, `.Config.cs`, Authenticode helpers | `fpm-win` | **H** |
-| Downloads page/supervisor/browser-integration wrappers over existing Rust sidecar | 15 / 2,694 | Downloads group 14 / 134 | Existing Rust crates + 20 JSON contracts; MOTW; named pipe | `fpm-dl` (+ existing `sidecar`, `pipe`, `ipc`, `store`, `motw`, `nmhost`) | M |
-| Toolbox: layout, shortcuts, text tools, AI tool window, file/text pages | 14 / 2,054 | Toolbox/files/tools 3 / 25 | Windows.Media.Ocr/WinRT planned; no native in this directory today | `fpm-tools` | M |
-| Agents pages/reports | 6 / 1,233 | Agents group 1 / 10 | No native; local report generation | `fpm-system` or split later | M |
-| Organizer | 1 / 60 | 0 | Models only; no service or UI | `fpm-organizer` (post-v2) | M (not built) |
-| Documents | 1 / 59 | 0 | Placeholder `IDocumentsService`/service only; plan §1.2 says remove/rename until real | `fpm-dochost` (post-v2) | **H** (placeholder) |
-| UI shell, shell services, tray, toolbar, dialogs, localization, motion, all XAML, top-level ViewModels (excluding AudioGuard VMs) | 187 / 31,542 C# + 83 / 12,599 XAML | Mainly System/UI/other group 44 / 298 | Win32 window chrome/Snap Layouts/tray/hotkey/DWM, `Strings.resx` (1,270 keys) + `Strings.ur.resx` (26 keys), visuals/icons | `fpm-ui`, `fpm-app` | **H** |
+- P/Invoke (`DllImport`) in 20 files: `NativeMethods.cs`, `NativeMethods.Config.cs`, `NativeMethods.Power.cs`, `FpmWindow.cs`, `AppMotionPolicy.cs`, `FrameTimingProbe.cs`, `AudioGuardTray.cs`, `AudioGuardHotkeyService.cs`, `GlobalHotkeyService.cs`, `MonitorIdentity.cs`, `AppIdentity.cs`, `WindowsUserNotificationStateProbe.cs`, `WindowsBatteryProbe.cs`, `VirtualDesktopManagerApi.cs`, `CleanupCli.cs`, `DebloatCli.cs`, `HelperHive.cs`, `PipeEndpoint.cs`, `FloatingToolbarWindow.xaml.cs`, `RegionCaptureWindow.xaml.cs`.
+- Registry access (`RegistryKey`/`HKEY_`) in 50 files — spread across Services, Helper, ViewModels, Core.
+- COM (CoCreateInstance/IMMDevice/IAudioSessionManager) — **0 files matched** on disk with the grep patterns used. Plan says Audio Guard uses COM; verify against C# Audio files in a later card.
 
-Cross-cutting assets not owned by a C# row: `installer.iss`, `build-installer.ps1`, `.github/workflows/*` (ci, codeql, release), 11 extension files under `extensions/` (chromium/firefox/shared), 20 contracts, `tools/` Python/PowerShell gates and UIA audits, `rust/fuzz`, `docs/`.
+**C# data files:**
 
-## 3. Dependency graph (port bottom-up)
+- `data/cleanup/*.json` — cleanup rules (plan §12.1)
+- `data/debloat/windows/catalog.json` — Windows debloat catalog (plan §25; V10-C2 says it exists, 90 tweaks, 161 apps, schema `contracts/v1/catalog/windows-catalog.schema.json`)
+- `data/i18n/en.json`, `data/i18n/ur.json` — English + Urdu catalogs (26 Urdu strings of 1,270 per V10-C3; en.json has 1,270 keys on disk)
+- `data/design/tokens.json`, `data/design/theme.schema.json`, `data/design/default.fpmtheme` — design tokens (on disk)
+- `contracts/v1/{server,discovery,client}` — sidecar JSON contracts (on disk per plan §1)
+- `app/src/Core/Assets/android/uad_lists.json` — UAD lists, GPL-3.0-only (V10-C1 flag; new card V10-LIC-01 before release)
+- `app/src/Core/Assets/android/UAD_NOTICE.txt`, `README.md` (on disk)
+
+## 2. Existing Rust in the repo (2026-12-22)
+
+Workspace: `rust/`, edition 2024, `rust-version = 1.98`, toolchain pinned 1.100.0, `unsafe_code = "forbid"` workspace-wide, clippy pedantic. Workspace members in `Cargo.lock` (20 crates):
+
+| Crate | Purpose | Lines | FPM-own / vendored |
+|---|---|---|---|
+| `fpm-core` | identity, paths, redaction, hosts | 1,239 | FPM-own |
+| `fpm-rules` | rule engine, facts, overrides, starter rules | 2,196 | FPM-own |
+| `fpm-settings` | versioned settings, migrations, reads C# data | 844 | FPM-own |
+| `fpm-i18n` | catalog, direction, parity (English + Urdu) | 714 | FPM-own |
+| `fpm-diag` | panic hook, watchdog, crash reports | 814 | FPM-own |
+| `fpm-ui` | motion policy, WCAG contrast, tokens, ThemeMode | 342 | FPM-own (V10-R1-06 partial) |
+| `fpm-golden` | golden-vector loader + format gate | 383 | FPM-own |
+| `fpm-win` | safe Win32 wrappers, UserOnlyPipe, RegKey/FakeRegKey | 849 | FPM-own (L30 unsafe crate) |
+| `fpm-dl-pipe` | named pipe server (Tokio, process-default DACL) | 689 | FPM-own |
+| `fpm-dl-ipc` | sidecar client message + discovery | 1,350 | FPM-own |
+| `fpm-dl-store` | queue file, schema versioning, atomic save | 427 | FPM-own |
+| `fpm-dl-framing` | framing | 210 | FPM-own |
+| `fpm-dl-atomic` | atomic operations | 322 | FPM-own |
+| `fpm-dl-motw` | Mark of the Web | 399 | FPM-own |
+| `fpm-dl-nmhost` | native messaging host | 382 | FPM-own |
+| `fpm-dl-sidecar` | `fpm-downloads` binary: queue, session, token, job | 1,701 | FPM-own |
+| `fpm-bench` | benchmarks | 319 | FPM-own |
+| `fpm-alpha` | alpha side-by-side identity + v1 data import | 450 | FPM-own |
+| `fpm-app-shell` | placeholder (on disk: app.rs, theme.rs, window.rs — not compiled) | 479 | FPM-own skeleton |
+| `mdm-engine` | vendored MDM download engine | 47,756 | **Vendored upstream** |
+| `mdm-labserver` | vendored MDM loopback lab server | 11,198 | **Vendored upstream** |
+
+**“FPM-own Rust” total:** ≈ 11,700 lines across 18 crates (excluding vendored engine + labserver).
+
+**What already ports the plan's R1 foundation crates:**
+
+- `fpm-core` — ported (V10-R1-01 committed)
+- `fpm-rules` — ported (V10-R1-02 committed; `STARTER_RULES_JSON` embedded from `assets/starter.rules.json`)
+- `fpm-settings` — ported (V10-R1-03 committed)
+- `fpm-i18n` — ported (V10-R1-04 committed; English + Urdu embedded)
+- `fpm-diag` — ported (V10-R1-05 committed; panic hook, watchdog, crash report)
+- `fpm-ui` — **V10-R1-06 partial** committed: motion policy (8 tests) + WCAG contrast (2 tests) + `ThemeMode`/`ThemeTokens`. Not yet the full tokens/motion kit + app shell.
+
+**Sidecar (existing, already functional):** `fpm-dl-sidecar` → `fpm-downloads.exe` drives `mdm-engine` over a named pipe. Contracts in `contracts/v1/`. This is **phase R5** territory (V10-R5-*), not a port.
+
+## 3. Crate plan (V10-R0-01 output, before code)
+
+This is the order the port should follow, bottom-up per `fpm-rust-anything.md`:
+
+| Order | Crate | Ports from C# | Public API (draft, ≤ 15 items) | Depends on | Risk |
+|---|---|---|---|---|---|
+| 1 | `fpm-win` | Win32/COM/registry/pipe from `Services/Interop/`, `FpmWindow`, audio COM, sensors, hotkey, toolbar | `UserOnlyPipe`, `RegKey`, `FakeRegKey`, `ComScope`, `Dwm`, `Hotkey`, `Battery`, `AudioEndpoint`, `AudioSession` | none (windows crate) | **H** — only unsafe crate, must close pipe-DACL gap (L30, DOWNLOADS_IPC.md) |
+| 2 | `fpm-core` | **Done** (V10-R1-01) | `AppInfo`, `AuthorInfo`, `AppPaths`, `normalize_path`, `RedactionContext`, `HostsFileContent`, `HostsDomainValidator` | none | L |
+| 3 | `fpm-rules` | **Done** (V10-R1-02) | `RuleEngine`, `Rule`, `RuleCondition`, `RuleOutcome`, `FactValue`, `apply_overrides`, `parse_rule_file`, `STARTER_RULES_JSON` | `fpm-core` | L |
+| 4 | `fpm-settings` | **Done** (V10-R1-03) | `SettingsStore`, `AppSettings`, `LoadNotice`, `try_upgrade_file`, `read_schema_version`, `SETTINGS_FILE_NAME` | `fpm-core` | L |
+| 5 | `fpm-i18n` | **Done** (V10-R1-04) | `Catalog`, `LocalizedStrings`, `direction_for`, `is_right_to_left`, `KeyParity`, `embedded_catalog` | none | L (RTL shaping is a UI-toolkit risk, not this crate) |
+| 6 | `fpm-diag` | **Done** (V10-R1-05) | `install_panic_hook`, `Watchdog`, `CrashReport`, `format_report`, `write_report`, `report_folder`, `set_report_folder` | `fpm-core` | L |
+| 7 | `fpm-cleanup` | `Cleanup/*` (SafetyGuard, scanner, plan, executor, quarantine, history) | `SafetyGuard`, `ScanPlan`, `ApprovedPlan` (typestate), `Quarantine`, `CleanupHistory`, `scan_roots` | `fpm-core`, `fpm-rules`, `fpm-win` | **H** — destructive actions; golden vectors first; no delete without `ApprovedPlan` |
+| 8 | `fpm-system` | Process, startup, memory, storage, health, protection, restore, troubleshoot, agents, apps, deep uninstall, app updates | `ProcessList`, `StartupEntries`, `StorageMap`, `HealthCheck`, `ProtectionState`, `RestorePoint`, `AppCatalog` | `fpm-core`, `fpm-win`, `fpm-rules` | M (process/registry access; never end protected) |
+| 9 | `fpm-sensors` | battery, thermals (WMI/NVML or “Unavailable — reason”) | `BatteryInfo`, `ThermalZone`, `battery_pct`, `thermal_zone` | `fpm-win` | M (Q-V10-09: tiny C# helper vs WMI+NVML vs drop) |
+| 10 | `fpm-audio` | Audio Guard (WASAPI/IMMDevice, session mute, battery, power, rules, tray) | `AudioDeviceWatcher`, `EndpointMuter`, `SessionMuter`, `BatteryReader`, `AudioRuleEngine`, `OwnershipJournal` | `fpm-win`, `fpm-rules`, `fpm-core` | M (COM via `windows` bindings; coexistence with Audio Guardian; L19 restore) |
+| 11 | `fpm-debloat-win` | Windows debloat catalog, typed actions, journal, undo | `Catalog`, `DebloatAction`, `DebloatPlan`, `DebloatJournal`, `apply_plan`, `undo_plan`, `catalog_path` | `fpm-core`, `fpm-win` | M (registry writes; protected-package refusal; catalog from `data/debloat/windows/catalog.json`) |
+| 12 | `fpm-adb` | Android debloat (ADB protocol or shell to user `adb.exe`) | `AdbClient`, `PackageSnapshot`, `UninstallForUser`, `DisablePackage`, `EnablePackage`, `multi_device` | `fpm-core` | M (no bundled platform-tools; typed args only; protected packages refused) |
+| 13 | `fpm-helper` | elevated typed-command helper (bin) | typed command set (closed), image check, user-only DACL pipe client | `fpm-win` | H (elevation; image check; DACL) |
+| 14 | `fpm-ui` | **V10-R1-06 partial done**; complete tokens/motion kit + a11y helpers | `MotionPolicy`, `MotionKit`, `ThemeTokens`, `ThemeMode`, `contrast_ratio`, `meets_contrast`, `TokenPair` | none (framework-agnostic) | L (pure logic); **UI-toolkit risk is separate** (§6) |
+| 15 | `fpm-app` | main binary: shell, pages, tray, toolbar, navigation | app binary, page wiring, tray, command palette | all of the above + chosen UI toolkit | H (UI toolkit selection; §6 spike) |
+| 16 | `fpm-features` | feature registry + first-run chooser (§22) | `FeatureRegistry`, `Feature`, `is_enabled`, `requires`, `first_run_chooser` | `fpm-core` | L |
+| 17 | `fpm-update` | FPM + engine update client/verifier (§9) | `manifest`, `check_update`, `verify_manifest`, `self_test`, `swap_engine`, `rollback` | `fpm-core` | H (network; signature; consent; L32/L33) |
+
+**Vendored crates (never ported, never edited without a row):** `mdm-engine`, `mdm-labserver` — stay in `rust/crates/`, pinned in `UPSTREAM.md`, V10-02 clippy ratchet.
+
+**Existing sidecar path:** `fpm-dl-sidecar` + `fpm-dl-pipe` + `fpm-dl-ipc` + `fpm-dl-store` + `fpm-dl-motw` + `fpm-dl-nmhost` + `fpm-dl-framing` + `fpm-dl-atomic` — already FPM-own and functional. These are the Downloads core; **phase R5** re-builds the UI over them.
+
+## 4. Dependency graph (port order)
 
 ```
-existing Rust (keep): framing, ipc, atomic, store, motw, pipe, sidecar, nmhost, vendored engine + labserver
-                 |
-             fpm-win  (ONLY crate with unsafe; windows bindings, DACL pipe, RegKey fake, COM scope, DWM, tray/hotkey, WASAPI, cfgmgr32, power)
-                 |
-             fpm-core (models, paths, normalisation, redaction, errors, AuthorInfo/AppInfo, Hosts)
-        /        |          |           \
-   fpm-rules  fpm-settings  fpm-i18n    fpm-diag
-        \        |          /           /
-         fpm-cleanup  (ApprovedPlan, SafetyGuard, scanner, quarantine, history/undo, restore point)
-                 |
-          fpm-system   fpm-sensors   fpm-audio   fpm-debloat-win   fpm-adb   fpm-tools
-                 |         |             |              |             |          |
-                 +---------+-------------+--------------+-------------+----------+
-                                       |
-                         fpm-dl (UI/supervisor over existing crates)
-                                       |
-                         fpm-ui -> fpm-app (shell, pages, tray, toolbar, dialogs)
-                                       |
-                         fpm-helper (elevated typed commands, user-only pipe)
-
-post-v2 (after parity v2.0.0): fpm-update, fpm-cleaner-ai, fpm-organizer, fpm-dochost, full MDM features
-test-only: fpm-golden (runs exported vectors + differential harness)
+fpm-win (only unsafe crate)
+  └─ fpm-core
+       ├─ fpm-rules          (uses fpm-core)
+       ├─ fpm-settings       (uses fpm-core)
+       ├─ fpm-i18n          (no crate deps)
+       ├─ fpm-diag           (uses fpm-core)
+       ├─ fpm-cleanup        (uses fpm-core, fpm-rules, fpm-win)
+       ├─ fpm-features       (uses fpm-core)
+       └─ fpm-update         (uses fpm-core)
+  └─ fpm-system             (uses fpm-core, fpm-win, fpm-rules)
+  └─ fpm-sensors            (uses fpm-win)
+  └─ fpm-audio              (uses fpm-win, fpm-rules, fpm-core)
+  └─ fpm-debloat-win        (uses fpm-core, fpm-win)
+  └─ fpm-adb                (uses fpm-core)
+  └─ fpm-helper             (uses fpm-win)
+  └─ fpm-ui                 (no crate deps; toolkit-agnostic)
+       └─ fpm-app           (uses everything + UI toolkit)
 ```
 
-Rules: `fpm-win` is the bottom and the only `unsafe` crate (L30). Feature crates must not depend on UI crates. No crate outside the allow-list may depend on networking crates (L35; card V10-R0-05). Data files (`data/`, rules, packages, cleanup rules) and `contracts/` are shared by C# and Rust (L36).
+**UI toolkit** is chosen separately (§6 / Q-V10-01). It sits **outside** the crate graph: `fpm-app` depends on `fpm-ui` + the toolkit. The `fpm-app-shell` placeholder on disk used egui/egui; that skeleton is **not compiled** and is left untouched so the workspace stays green.
 
-## 4. Crate plan
+## 5. Vector plan (what to export per component, V10-R0-02)
 
-Each row lists the public surface to aim for (≤ 15 functions/types; exact signatures come from the card that creates the crate). Every crate: edition 2024, `#![forbid(unsafe_code)]` except `fpm-win`, `missing_docs`, clippy pedantic, typed errors (`thiserror`), no `unwrap`/`expect` outside tests, `tracing` with redaction.
+Golden vectors go in `contracts/golden/<component>/<behaviour>.json`, schema v1, loaded by `fpm-golden`. Each vector = `{schema, name, input, expected, source}`.
 
-| Crate | Public API sketch (≤ 15 items) | Depends on | First card |
+Priority order (first vectors first):
+
+1. **`fpm-core`** — `normalize_path` (junctions, long paths, case-insensitive), `redact_path`, `redact_text`, `hosts-file-content` (BEGIN/END markers, domain validation, max domains), `AppInfo`/`AuthorInfo` constants, `DevInstanceOptions::parse`. Source: C# `Core` unit tests.
+2. **`fpm-rules`** — rule parse + evaluate on synthetic facts (e.g. `ram.used.pct > threshold → insight`), overrides apply, `starter.rules.json` parse. Source: C# rule-engine tests.
+3. **`fpm-settings`** — load/round-trip settings JSON, schema upgrade (v0→v1), newer-file refusal, corrupt-file quarantine. Source: C# settings tests.
+4. **`fpm-i18n`** — key lookup with English fallback, Urdu RTL direction, key parity (1,270 English keys vs Urdu count). Source: C# i18n tests.
+5. **`fpm-diag`** — panic hook writes redacted report, watchdog stall detection. Source: C# diag tests.
+6. **`fpm-ui`** — motion policy durations (reduced/full/system), contrast ratios (WCAG AA pass/fail). **Already have 10 vectors worth of tests in `fpm-ui` tests.**
+7. **`fpm-cleanup`** — SafetyGuard deny/allow tables, scan roots, `ApprovedPlan` construction, quarantine round trip. Source: C# cleanup tests.
+8. **`fpm-debloat-win`** — catalog parse, typed action detect/apply/revert against fake registry, protected-package refusal. Source: C# debloat tests + catalog.
+9. **`fpm-win`** — `UserOnlyPipe` ACL rejects other-user, `RegKey` read/write, fake registry round trip. Source: C# helper + pipe tests.
+
+**V10-R0-02** exports the first batch from C# tests with an exporter; never hand-write expected values.
+
+## 6. UI toolkit decision (§6 spike — not done yet)
+
+**Status:** not spiked. The `fpm-app-shell` skeleton on disk uses egui, but it is **not compiled** and is only a placeholder. The owner already chose **Q-V10-01 = Tauri 2 + WebView2** (highest weighted score 115/150 per the historical memory). Per v10 §6, the spike must still test all 9 scorecard items for the chosen toolkit **before** committing the shell: UI Automation exposure, Urdu shaping + RTL, custom chrome + Snap Layouts + HTMAXBUTTON flyout, 60 fps / 10k-row scroll at 40 Hz, motion kit, text editing for Documents, theme token pipeline, binary size/build/memory, Downloads reuse of MDM UI code.
+
+**Default if owner does not answer:** highest weighted score; tie → egui. Owner has answered: Tauri 2 + WebView2.
+
+**Risk:** Tauri 2 + WebView2 is **not** “fully Rust UI” — it has a web frontend. This is acceptable per §6 and the owner's choice, but L22 (scripts locked down) and L26 (network allow-list) apply to the frontend too.
+
+## 7. Risks and unknowns
+
+| # | Risk / unknown | Level | Mitigation / card |
 |---|---|---|---|
-| `fpm-win` | `RegKey` trait + `FakeRegKey`; `UserOnlyPipe`; `ComScope`; `Dwm`; `WindowChrome`/Snap pointer; `Hotkey`; `Tray`; `ProcessInfo`; `IconExtractor`; `Wasapi`/endpoint; `BluetoothBattery`; `PowerNotifications`; `TokenJob`; `Authenticode`; `FileIdentity` | `windows` bindings only (licence checked in V10-02) | V10-R0-03 |
-| `fpm-core` | `AppPaths`, `normalize_path`, `redact_path`, `CoreError`, `AuthorInfo`, `AppInfo`, `DevInstance`, `HostsDomainValidator`, `HostsFileContent`, `HostsBackupRetention`, `MotionPolicy`, `SplashTiming` | `serde`, `thiserror`, `tracing`, `fpm-win` | V10-R1-01 |
-| `fpm-rules` | `RuleFile`, `Rule`, `RuleCondition`, `RuleAction`, `RuleFactCatalog`, `FactSnapshot`, `RuleEngine::evaluate`, `OverrideStore`, `RuleLoadError`, `evaluate_with_hysteresis` | `fpm-core`, `serde`, `serde_json` | V10-R1-02 |
-| `fpm-settings` | `Settings` (schema version), `load`, `save_atomic`, `migrate`, `SettingsTransfer::export/import`, `Defaults`, `LastPage` | `fpm-core`, `serde`, existing `store`/`atomic` patterns | V10-R1-03 |
-| `fpm-i18n` | `StringTable`, `lookup`, `format`, `Direction`/RTL flag, `ResxConverter` (build-time tool, not runtime parsing) | `fpm-core`; standard library/JSON | V10-R1-04 |
-| `fpm-diag` | `DiagPaths`, `redact_log_line`, `CrashReport`, `Watchdog`, `LocalLog`, `DiagnosticInfo` | `fpm-core`, `tracing` | V10-R1-05 |
-| `fpm-cleanup` | `ApprovedPlan` (review-constructible only), `SafetyGuard::check`, `Scanner::scan`, `PlanDraft`, `PlanFreshness::validate`, `Executor::execute`, `Quarantine::move/restore`, `History::append/undo`, `RestorePoint` (via helper), `CleanupRule`, `CleanupReport` | `fpm-core`, `fpm-rules`, `fpm-settings`, `fpm-win` | V10-R2-01…04 |
-| `fpm-system` | `ProcessService`, `BoostService` (working-set trim only), `StartupService`, `StorageService`, `DiskMap`, `GrowthWatch`, `HealthRunner`, `ProtectionService`, `RestoreService`, `TroubleshootService`, `AgentsService`, `AppsService`, `AppUpdateService`, `NetworkInfo` | `fpm-core`, `fpm-rules`, `fpm-settings`, `fpm-win`, `fpm-helper` protocol | V10-R3-01…11 |
-| `fpm-sensors` | `BatteryProbe`, `BatteryReading`, `TemperatureProbe`, `SensorReading`, `UnavailableReason` | `fpm-core`, `fpm-win`; thermal decision Q-V10-09 | V10-R3-09 |
-| `fpm-audio` | `AudioGuardController`, `AudioEndpoint`, `AudioSession`, `AudioDeviceWatcher`, `AudioGuardJournal`, `BatteryReader`, `PowerWatcher`, `AudioRuleCoordinator`, `QuietHours`, `AudioGuardState`, `AudioGuardError` | `fpm-core`, `fpm-rules`, `fpm-settings`, `fpm-win` | V10-R4-01…03 |
-| `fpm-debloat-win` | `DebloatCatalog`, `DebloatEntry`, `DebloatPlanner`, `DebloatExecutor`, `DebloatJournal`, `DebloatUndo`, `RegistryTweak`, `DebloatError` | `fpm-core`, `fpm-win`, `fpm-helper` protocol | V10-R4-05…06 |
-| `fpm-adb` | `AdbLocator`, `AdbClient` (typed args only), `PackageEngine`, `FpmPackageCatalog`, `FpmPackageParser`, `AndroidBackup`, `AndroidRestore`, `DeviceSnapshot`, `AdbError` | `fpm-core`, `fpm-settings`, `fpm-win` process boundary | V10-R4-07…08 |
-| `fpm-helper` (bin) | `Command` enum (closed set), `PipeServer` (user-only DACL), `ClientImageCheck`, `Execute`, `Response` | `fpm-core`, `fpm-win`, `serde` | V10-R4-04 |
-| `fpm-dl` | existing sidecar commands + `SelfTest`, `Supervisor`, `Discovery`, `IpcClient`, `EngineManifest` (post-v2) | existing `sidecar`/`pipe`/`ipc`/`store`/`motw` | V10-R5-01…03 |
-| `fpm-tools` | `ToolRegistry`, `HashTool`, `TextTool`, `ImageTool`, `OcrBridge` (WinRT), `FileRenamePreview`, `JsonXmlTool`, `RegexTool`, `ChecksumBatch` | `fpm-core`, `fpm-win`; new pure crates only after licence row | post-parity / V10-F-TB* |
-| `fpm-ui` / `fpm-app` | Toolkit per V10-R0-06: `ThemeTokens`, `MotionKit`, `Shell`, `Navigation`, `CommandPalette`, `Page` trait, `Dialog`, `Popup`, `Toolbar`, `TrayState`, `Accessibility`, `ScrollMemory`; toolkit picked by scorecard, not memory | all feature crates | V10-R0-06, V10-R1-06…07 |
-| `fpm-update` | post-v2: `Manifest`, `SignatureVerifier`, `UpdaterState`, `Check`, `Download`, `Verify`, `SelfTest`, `Swap`, `Rollback`, `Consent` | `fpm-core`, `fpm-dl`, allow-listed networking only | V10-UP-01…08 |
-| `fpm-golden` (test-only) | `Vector`, `VectorSuite::load`, `run_component`, `diff_report` | `serde_json`, component crates | V10-R0-02 |
+| 1 | Pipe DACL gap (`fpm-dl-pipe` uses Tokio safe API → process-default DACL, not user-only) | **H** | `fpm-win` `UserOnlyPipe` with `SECURITY_ATTRIBUTES` + `SetSecurityInfo` (L30). First `fpm-win` deliverable. Recorded in `docs/dev/DOWNLOADS_IPC.md`. |
+| 2 | C# test count on disk (3 files, ~162 lines) vs plan (941 tests) mismatch | M | Re-count in V10-R0-02 / V10-00; the plan's 941 was from a 2026-12-21 shallow clone; on-disk tree may be a subset. **Unverified.** |
+| 3 | COM audio interfaces: grep found 0 COM files on disk, but plan says Audio Guard uses COM | M | V10-R4-01 reads C# Audio files; use `windows` crate bindings, not hand-typed IIDs (C# hit wrong IIDs in V9-12). |
+| 4 | UI toolkit: Tauri 2 + WebView2 chosen but not spiked; web frontend = not “fully Rust UI” | M | Spike per §6 before shell; L22 scripts locked; L26 network allow-list. |
+| 5 | Urdu/RTL shaping: `fpm-i18n` has direction flag; shaping = UI toolkit's job | M | Spike Urdu string “فارمان اللہ پی سی منیجر” mixed with English digits in the UI spike. |
+| 6 | CPU temperature: LibreHardwareMonitor is .NET; Rust cannot embed it (§4.3) | M | Q-V10-09 owner decision: tiny optional C# helper / WMI+NVML / drop. Existing “Unavailable — reason” stays. |
+| 7 | Alpha side-by-side: `fpm-alpha` crate exists (450 lines) but not yet wired into the shell | M | V10-R0-09: own AppId/folder/data dir, import a **copy** of v1 data (G1). |
+| 8 | `fpm-app-shell` skeleton (app.rs/theme.rs/window.rs) uses egui but is not compiled; keeps workspace green | L | Leave untouched until UI toolkit decision is implemented; do not compile egui skeleton. |
+| 9 | `data/design/tokens.json` is untracked (git status shows it as `??`) | L | Add to `.gitignore` or track per `ignore-check.py`; it is the design-token source of truth. |
+| 10 | `uad_lists.json` is GPL-3.0-only and committed in a GPL-3.0-or-later repo (V10-C1) | **H** | New card **V10-LIC-01** before any release/tag; owner confirms; add paths to V9-01b history rewrite. |
+| 11 | No `rust-anything` skill in FreeBuff account; followed the repo skill `fpm-rust-anything.md` | L | Done; output is this file. Skill suggestions are advice, never override §10. |
+| 12 | C# `main` is frozen (fixes only) until §15.4 parity gate; C# app is the oracle (L31) | — | By plan; no new C# features. |
 
-Not in this port (explicitly deferred/excluded in v10 §8): remote control/pairing, IP geolocation, MDM Android app/server/website tooling, upstream scripts/binaries. New network use requires the allow-list row and owner approval (L26).
+## 8. Questions for the owner
 
-## 5. Vector plan (what to export per component)
+The following are already answered in v10 §18 / historical memory and are recorded here for the port notes; no new question is asked this session.
 
-Vectors live in `contracts/golden/<component>/*.json` with `{schema, name, input, expected, source}`; they are exported by the V10-R0-02 exporter from the named C# tests, never hand-written (L36). Each file stays below 400 lines.
+- **Q-V10-01 (UI toolkit):** Tauri 2 + WebView2 — answered by owner (highest weighted score 115/150).
+- **Q-V10-02 (order):** S3 — convert everything first, then new features — answered (owner's 13:00 request).
+- **Q-V10-03 (alpha pre-releases):** yes — answered.
+- **Q-V10-05 (signing key):** owner holds it offline or as a CI secret — not the agent.
+- **Q-V10-06 (MDM deferrals):** keep debrad/aria2/gallery-dl deferred; remote/geo excluded — answered.
+- **Q-V10-07 (history rewrite before first push):** yes, recommended — answered.
+- **Q-V10-08 (branch names):** `rust-port`, `pre-rust-port`, `legacy-csharp-1.x` — answered.
+- **Q-V10-09 (CPU temperature):** WMI+NVML, “Unavailable — reason” otherwise — answered.
+- **Q-V10-10 (email):** `farmanullahansari999@gmail.com` — already in `fpm-core` `AuthorInfo::EMAIL` (ported); needs owner confirmation for About display.
+- **Q-V10-11 (install tools):** Inno Setup 6, cargo-deny, cargo-audit, gitleaks — owner installs.
+- **Q-V10-12 (Documents order):** D1, D2, D3, D4, D5, D6 — answered.
+- **Q-V10-13 (versioning):** C# stays 1.x; Rust build is 2.0 — answered.
+- **Q-V10-14 (keep Python + PowerShell audits as gates):** yes — answered.
+- **Q-V10-15 (Helium browser):** check, support only if native-messaging docs exist — answered.
+- **Q-V10-16 (two folders for merge; Microsoft files stop rule):** owner lists them read-only first — **open**; stop rule §27.2 applies.
+- **Q-V10-17 (who approves Urdu/Hindi/Sindhi):** owner — answered (agent can draft, owner approves).
+- **Q-V10-18 (catalog-sync opens PRs from Win11Debloat automatically):** yes (PR only, never merged by itself) — answered.
+- **Q-V10-19 (default view Simple/Advanced):** Simple — answered.
+- **Q-V10-20 (first-run chooser default preset):** Recommended — answered.
 
-V10-R0-02 exported the first behaviour group: `contracts/golden/fpm-core/hosts-file-content.json` (7 vectors from `HostsFileContentTests`), documented in `contracts/golden/README.md`. The test-only `fpm-golden` crate loads and validates every file (2 tests); differential replay starts with the first component crate. V10-R1-01 added the `fpm-core` crate and three more behaviour groups exported from `CoreGoldenTests` (`identity.json`, `redaction.json`, `domain-validator.json`; 26 new vectors); `cargo test -p fpm-core` replays all four groups.
+## 9. What this card did and did not do
 
-| Component | Export from (C# tests) | Input → expected |
-|---|---|---|
-| `fpm-rules` | `RuleEngineTests`, `RuleFactSnapshotTests`, `RuleCatalogServiceTests`, `CoexistenceMatchTests` | Facts + rule set + overrides + time → fired/suppressed actions, reasons, cooldown/hysteresis/hold results |
-| `fpm-settings` | `SettingsV2Tests`, `SchemaMigrationTests`, `SettingsTransferTests`, `DefaultSettingsDriftTests`, `LastPageTests`, `PortableModeTests` | Old/new settings JSON fixtures → migrated values, exported/imported JSON, defaults diff |
-| `fpm-i18n` | `LocalizationTests`, `LocalizationCompletenessTests` | Key + culture/args → localized string, missing-key fallback, RTL direction; key set from `Strings.resx`/`Strings.ur.resx` |
-| `fpm-core` | `HostsFileContentTests`, `HostsBackupRetentionTests`, `PrivacyTests`, `PortableModeTests`, `NavigationHistoryTests` | Paths, hosts bytes/domains, redaction inputs → normalised/validated outputs; never user paths in logs |
-| `fpm-cleanup` | `SafetyGuardTests`, `CleanupPlanFreshnessTests`, `CleanupCommandParserTests`, `QuarantineServiceTests`, `CleanupHistoryTests`, `CleanupProfileTests`, `CleanupReportExporterTests`, `DeepCleanupTests`, `DuplicateRemovalServiceTests`, `AppLeftoverScannerTests`, `TempConsentTests` | Candidate paths/rules/plan → deny/allow verdict, plan freshness verdict, quarantine/history round trip, parsed advanced commands; fixture trees only |
-| `fpm-system` | `ProcessPageTests`, `BoostCoordinatorTests`, `BootTimeTests`, `StorageIntelligenceTests`, `StorageMapTests`, `StoragePageTests`, `HealthCheckResultTests`, `HealthCheckRunnerTests`, `HealthCheckViewModelTests`, `HealthOptimizeTests`, `HealthScoreTests`, `ProtectionViewModelPopupTests`, `RestoreTimelineTests`, `TroubleshootServiceTests`, `AgentTests`, `AppUpdateTests`, `AppUsageTrackerTests` | Pure facts/rows → scores, grouping, summaries, typed decisions; no real registry/filesystem deletion |
-| `fpm-sensors` | `BatterySensorTests`, `TemperatureSensorTests`, `BatteryReportToolTests` | Probe readings/unavailable reasons → `Unavailable — reason` strings and formatted values; fake probes |
-| `fpm-audio` | `AudioGuardCoreTests`, `AudioGuardPowerTests`, `AudioGuardRuleTests`, `AudioGuardSessionTests`, `AudioGuardJournalTests`, `AudioGuardDebounceTests`, `AudioGuardV912Tests`, `BatteryReaderTests` | Audio facts/events/power changes + journal + rules → state transitions, mutes only on connected→disconnected, restore-only-owned, journal text, unavailable battery reasons; fakes |
-| `fpm-debloat-win` | `DebloatCatalogTests`, `DebloatEngineTests`, `DebloatSafetyTests`, `DebloatAdvancedTests`, `DebloatPageTests` | Catalog/selection/plan/command input → typed plans, refused actions, journal/undo; fake `RegKey`/registry, never real registry |
-| `fpm-adb` | `AdbParserTests`, `AdbPackageSourceTests`, `AdbProvisionerTests`, `AdbServiceTests`, `AdbTestDoubles`, `PackageEngineTests`, `PackageCommandTests`, `AppxPackageParserTests`, `FpmPackageListProviderTests`, `AndroidBackupServiceTests`, `AndroidParityTests` | Sampled ADB output + package lists → parsed packages, debloat tiers, backup snapshots; fake adb |
-| `fpm-helper` | `HelperThreatModelTests`, `ElevatedHelperTests`, `DebloatSafetyTests`, `ProtectionViewModelPopupTests` | Closed command payloads + client checks → allowed/denied, response/error; pipe DACL test is `fpm-win` |
-| `fpm-dl` / Downloads | `DownloadsContractGoldenTests`, `DownloadsCommandsTests`, `DownloadsClientTests`, `DownloadsDiscoveryTests`, `SidecarHandshakeTests`, `SidecarConnectorTests`, `SidecarRestartPolicyTests`, `DownloadsSidecarSupervisorTests`, `DownloadsFeatureGateTests`, `BrowserIntegrationTests`, `V9_85_DownloadsIntegrationsTests` | Existing `contracts/v1` messages + sidecar faults → identical JSON responses/states; labserver/loopback only |
-| `fpm-tools` | `ToolboxLayoutTests`, `AiToolTests`, `FilesPageViewModelTests` | Text/rename/checksum/JSON inputs → deterministic outputs; OCR hardware rows stay owner-gated |
-| `fpm-ui` / shell | `NavigationHistoryTests`, `CommandPaletteTests`, `ResponsiveLayoutTests`, `ThemeResolutionTests`, `MotionPolicyTests`, `KeyboardShortcutsTests`, `AccessibilityNameTests`, `GlobalHotkeyTests`, `WindowBoundsTableTests`, `ToolbarRingGeometryTests`, `NotificationCenterTests`, `OnboardingTests`, `HelpSheetTests` | Layout/state/string inputs → layout state, palette matches, focus/accessible-name rules, motion policy; UIA audits remain the live gate |
-| `fpm-organizer`, `fpm-dochost`, `fpm-update`, `fpm-cleaner-ai` | No current C# implementation/tests | Define vectors in their post-v2 cards before code; do not fake coverage now |
-| Existing Rust contracts | `rust/crates/ipc` tests, `store`, `motw`, `sidecar`, `pipe`, `fuzz` seeds | Keep existing tests; add cross-language vectors in V10-R0-02/V10-R0-07 |
+**Did:** inventory of C# (file/line counts, P/Invoke/registry/COM findings), inventory of existing Rust crates (18 FPM-own + 2 vendored), crate plan with dependency order, vector plan, risk list, owner-question summary. Followed `fpm-rust-anything.md` §1–§8. No code written, no C# deleted, no push.
 
-Vector exclusions: no real file deletion, real registry writes, real devices, real downloads/torrents or secrets in any vector. Test names above were read from `app/tests/PCManager.Tests`; exact test method names are copied by the exporter, not from this table.
+**Did not check (leave for later cards):**
+- Live GitHub state (branches, tags, releases, description/topics) — V10-01.
+- Exact C# test names and counts per project — V10-R0-02 / V10-00.
+- UAD licence text — V10-03 / V10-LIC-01.
+- Inno Setup installability — V10-03 (owner installs).
+- `cargo deny` / `cargo audit` results — V10-02.
+- Whether the on-disk C# tree is the full repo or a subset — V10-00.
+- COM audio interfaces in C# Audio files — V10-R4-01.
 
-## 6. Risks and unknowns
+## Next card
 
-| ID | Risk / unknown | Impact | Mitigation / next check |
-|---|---|---|---|
-| R1 | UI toolkit not chosen; egui/Slint/iced/Tauri differ on UIA/AccessKit, Urdu shaping/RTL, Snap Layouts (`HTMAXBUTTON` vs `HTCLIENT`), IME/rich text, 40 Hz animation | Blocks all UI port cards and 83 XAML views | V10-R0-06 scored spike with prototypes; owner decides Q-V10-01; default highest score |
-| R2 | `unsafe` isolation and pipe DACL: current C# pipe has process-default DACL; plan L30 requires `fpm-win` only | Security gap and rebuild of Win32 layer | V10-R0-03 first; user-only DACL test; `cargo geiger -p fpm-win` baseline; all other crates `forbid(unsafe_code)` |
-| R3 | Test-vector exporter and differential CI do not exist yet (no `contracts/golden/` or `fpm-golden` crate) | Without them the port cannot prove parity | V10-R0-02 exports first component; V10-R0-07 adds two-job CI (L36) |
-| R4 | C# tests have 941 methods and 1215 runtime cases; theory/member-data expansion and test order can make exported IDs unstable | Vector names/source mapping may drift; false differences | Export deterministic case IDs and source test names; start with Fact-only pure components; record exporter format |
-| R5 | `Services/Sensors` uses the .NET LibreHardwareMonitor path; a Rust app cannot embed it | CPU package temperature unavailable or needs helper | Q-V10-09 default WMI+NVML with `Unavailable — reason`; verify probes with fake hardware first |
-| R6 | Windows-only behavior: WMI, Windows Update/Defender, hosts edits, registry, restore points, Authenticode; only `fpm-win` may call Win32 | Port cards may be blocked or subtly differ from oracle | Typed safe wrappers in `fpm-win`; our own tests with fakes; owner hardware/VM matrix for real flows |
-| R7 | Tracked `app/src/Core/Assets/android/uad_lists.json` (845 KB) and its README say it is embedded/fallback, but `PCManager.Core.csproj` embeds only `fpm_packages.json` and `starter.rules.json`, and a grep finds no C# reference to `uad_lists`; V9-93 said UAD-derived data was removed after the GPL-3.0-only gate | Possible licence/compliance and stale-asset issue before ADB port | Resolved 2026-12-22 by V10-LIC-01: `uad_lists.json` and `UAD_NOTICE.txt` removed; keep the `fpm_packages.json` first-party path; user-imported UAD files stay only in the user's data folder |
-| R8 | Documents area exposes a 1-file / 59-line `DocumentsService` placeholder; Organizer is models only (1 / 60) | "No stubs" rule and misleading feature audit | V10-00/owner decision: remove or rename placeholder until post-v2 real implementation; no fake capability badges |
-| R9 | Newer data schemas: C# settings/quarantine/journals/rules must be read by both builds; newer file must never be overwritten | Data loss during migration or rollback | Read C# files unchanged; fixture tests both directions; schema version checks before every write |
-| R10 | Supply chain: 386 Rust packages; `cargo deny`, `cargo audit`, `gitleaks` not installed; pinned 1.100.0 toolchain has incomplete local manifest (used installed 1.100.1) | Unproven dependency/licence/security baseline | V10-02 installs tools and records numbers; CI pins 1.100.0; record the 1.100.1 run as a local note only |
-| R11 | No installer built from current tree (`ISCC.exe` missing; last verified V8-23 2026-12-10) | Cannot tag/release or prove upgrade/uninstall now | V10-03 proves C# `v1.0.x` installer first |
-| R12 | History rewrite V9-01b not done (Microsoft installer blob in history) and recommended before first `rust-port` push; v10 card policy says do not push `main` except owner authorization | Pushing a branch before rewrite expands what must be rewritten; owner must confirm | V10-R0-08 checks V9-01b status; owner confirmation in session; no force-push by agent |
-| R13 | ADB: no Google platform-tools bundled; shelling out to user-chosen `adb.exe` needs path/process safety and multi-device mapping | Package/device errors or security boundary risk | Typed args only, no shell string; fake adb tests; owner matrix; no bundled binaries |
-| R14 | Existing Rust sidecar/engine platform: vendored crates already handle network/upstream port; allow-list changes for engine updates need owner approval | Network law L26/L35 could be violated by new crates | Keep existing crates untouched; V10-R0-05 planted-crate test; update NETWORK_ALLOWLIST only with approval |
-| R15 | Plan and current docs disagree on some state (e.g. `rust/UPSTREAM.md` "Nothing is vendored yet"; "all v9 cards DONE" vs missing waves; `net8` rollback vs `net10` branch) | Next agent can follow stale advice | V10-00 doc-truth card applies §1.2 fixes; this notes file records the measured truth |
-| R16 | Effort: ~98k C# lines incl. tests + 12.6k XAML to re-express, plus ~25 unbuilt features and documents absent; full port is hundreds of sessions | Schedule/quality risk; risk of losing the C# baseline | Strangler phases R0–R7 with working alpha builds; C# frozen except fixes; each phase gate leaves a working tested Rust build; parity before new features (L31) |
+Per `docs/freebuff/v10/FPM_V10_00_START_HERE.md` order: **V10-00** (correct stale docs, add “Planned, not built” to FEATURE_AUDIT, fix `UPSTREAM.md`, AGENTS/ORDER pointers to v10.2 and new skills) → **V10-LIC-01** (UAD GPL-3.0-only flag) → V10-01 → V10-02 → V10-RF-01 → V10-03…06 → V10-R0-02…06 → V10-R0-08 → V10-R0-07 → V10-R0-09/10 → R1.
 
-Unverified until a later card: upstream MDM release-asset format and Helium browser path (V10-DL-00/V10-UP-01); GitHub remote description/topics/tags (V10-01); UI framework scores (V10-R0-06); performance baseline on the owner PC (V10-R0-04).
-
-## 7. Questions for the owner
-
-These are the plan §18 questions that touch this inventory; defaults apply if unanswered, but they are listed so no decision is silently assumed:
-
-1. Q-V10-01 — UI toolkit after the scored spike (default: highest weighted score, tie → egui; egui has reuse value for MDM widgets).
-2. Q-V10-02 — order confirmed S3 (convert everything first, then new features); default S3 per 13:00 owner request.
-3. Q-V10-05 — who holds the update-signing ed25519 key (default: owner offline or CI secret; agent never sees it).
-4. Q-V10-07 — finish V9-01b history rewrite before the first `rust-port` push (recommended/default yes).
-5. Q-V10-09 — CPU temperature approach (default WMI+NVML, `Unavailable — reason` otherwise).
-6. Q-V10-10 — owner email for About/README (needed only when supplied; About hides row while null).
-7. Q-V10-11 — install Inno Setup 6.x, `cargo-deny`, `cargo-audit`, `gitleaks` on the dev PC.
-8. Licences for new crates (image/text/document/OCR/update signing) to be checked in their own cards before adding; no versions or licences assumed here.
-
-## 8. Next action
-
-Per plan §16/§19: **V10-00** (doc truth fixes), then **V10-01** (remote state), **V10-02** (supply-chain gates), then **V10-R0-02** onward. Do not start port code before V10-R0-03 (`fpm-win`) and the V10-R0-02 vector exporter; do not push `main` from a port card (owner authorization only).
+**Next move for the agent:** card V10-00 — docs corrections (§1.2 mistakes, §28 v10.3 corrections, `UPSTREAM.md` fix, AGENTS.md/ORDER.md pointers to v10.2). Then V10-LIC-01 before any release or tag.

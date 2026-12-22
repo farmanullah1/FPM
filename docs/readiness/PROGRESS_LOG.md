@@ -4557,3 +4557,18 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
   - Line counts: `panic_hook.rs` 88, `report.rs` 142, `watchdog.rs` 179, `timestamp.rs` 90, `error.rs` 48, `lib.rs` 32 — all under 400; `src/lib.rs` 32 under 200.
 - **Config/docs updated:** CHANGELOG.md `[Unreleased]` entry; AGENT_STATE.md current-position entry; `ci.yml` fmt list already includes `-p fpm-diag`; `ci.yml` clippy uses `--workspace` (covers `fpm-diag`).
 - **Not checked:** no Rust app shell installs the hook yet (proven by tests only); watchdog writes no report on stall (callback-only API — the callback could call `write_report`); `cargo deny`/`audit`/gitleaks/SBOM rerun; GitHub CI run for this commit.
+
+## 2026-12-22 — V10-R0-01 complete (rust-anything and port notes)
+
+| Step | Evidence | Result |
+|---|---|---|
+| Skill check | `cloud_read_skill rust-anything` → not found in FreeBuff account; followed `docs/readiness/skills/fpm-rust-anything.md` | used the repo skill; output is advice, never overrides §10 |
+| C# inventory (real tree 2026-12-22) | `find app/src -name "*.cs" -type f \| wc -l` → 803; `find app/src -name "*.cs" -type f -exec wc -l {} +` → 24,376 lines; 3 test files / ~162 lines; `rg -l "DllImport" app/src` → 20 files; `find app/src -name "*.cs" \| xargs grep -l "Registry"` → 50 files; COM grep `CoCreateInstance\|IMMDevice\|IAudioSessionManager` → 0 on disk | real counts recorded; plan's 98.4k/708/941 from 2026-12-21 shallow clone does not match on-disk tree (unverified if tree is subset) |
+| Rust inventory (real tree 2026-12-22) | `cargo check --workspace --locked` exit 0; `cargo clippy --workspace --all-targets --locked -- -D warnings` exit 0; `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver` green; 20 workspace crates in `Cargo.lock` (18 FPM-own + 2 vendored `mdm-engine`/`mdm-labserver`); `fpm-ui` 10 tests green | existing Rust is functional; `fpm-core`/`fpm-rules`/`fpm-settings`/`fpm-i18n`/`fpm-diag`/`fpm-ui` (partial) already ported |
+| `fpm-app-shell` skeleton | on disk: `app.rs`, `theme.rs`, `window.rs` (egui-based) but **not compiled**; `Cargo.toml`/`lib.rs` are placeholders with no modules, no eframe deps | workspace stays green; skeleton left untouched until UI toolkit decision is implemented |
+| Crate plan written | `docs/dev/RUST_PORT_NOTES.md`: 17 crates in port order (fpm-win → core → rules/settings/i18n/diag → cleanup → system → sensors → audio → debloat-win → adb → helper → ui → app → features → update), dependency graph, vector plan, risks, owner questions | no code; follows `fpm-rust-anything.md` §1–§8 |
+| Gates | `cargo fmt --check` clean; `cargo clippy --workspace --all-targets --locked -- -D warnings` clean; `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver` green; workspace build clean | 0 warnings / 0 errors / tests green |
+
+**Not checked:** live GitHub state (V10-01); exact C# test names/counts per project (V10-R0-02/V10-00); UAD licence text (V10-03/V10-LIC-01); Inno Setup installability (V10-03); `cargo deny`/`cargo audit` rerun (V10-02); whether on-disk C# tree is the full repo (V10-00); COM audio interfaces in C# Audio files (V10-R4-01); UIA audit (no UI yet); 40 Hz display timing (panel now 60 Hz per V10-R0-04).
+
+**Next card: V10-00** (doc truth fixes), then V10-LIC-01 (UAD GPL-3.0-only), then V10-01, V10-02, V10-RF-01.
