@@ -998,6 +998,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-diag"
+version = "0.1.0"
+dependencies = [
+ "fpm-core",
+ "tempfile",
+]
+
+[[package]]
 name = "fpm-dl-atomic"
 version = "0.1.0"
 

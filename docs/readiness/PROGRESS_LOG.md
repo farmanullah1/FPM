@@ -4523,3 +4523,20 @@ A live check showed that enabling Audio Guard on a PC with no Bluetooth earphone
   - `cargo test --workspace --locked` → workspace still green
 - **Config/docs updated:** CHANGELOG.md `[Unreleased]` entry; AGENT_STATE.md current-position entry.
 - **Not checked:** Rust UI consuming `fpm-i18n`, live RTL layout audit (360/640/1280), Hindi/Sindhi catalogs, `cargo deny`/`cargo audit`/gitleaks/SBOM rerun, GitHub CI run for this commit.
+
+### V10-R1-05 — fpm-diag (2026-12-22) — DONE
+
+- **Scope (card):** panic hook with local redacted report; watchdog; done when a planted panic writes a redacted file.
+- **Implementation:** `rust/crates/diag` (`fpm-diag`, `#![forbid(unsafe_code)]`, workspace lints, deps `fpm-core`/`serde`/`serde_json` only):
+  - Panic hook: `install_panic_hook(folder)` writes a redacted `crash-YYYYMMDD-HHMMSS-mmm.txt` on every panic (paths/user names redacted via `fpm_core::redact_text`, backtrace captured, previous hook still runs); `set_report_folder`/`report_folder` configure the output directory. Safe to call more than once (installs once).
+  - Report model: `CrashReport` (`source`, `message`, `location`, `backtrace`, `causes`), `format_report` (redacted text), `write_report`/`write_report_with_context` (never overwrites — numeric suffix on same-millisecond collisions), `watchdog_report`.
+  - Watchdog: `Watchdog::start(threshold, interval, callback)` / `start_with_defaults` (2 s/500 ms C# defaults), `heartbeat`, `stall_count`, `last_stall_ms`, `stop`, `threshold`, `poll_interval`, `Stall { millis }`. One stall per missing gap; clean shutdown writes nothing.
+- **Done-when:** `tests/panic_hook.rs::planted_panic_writes_a_redacted_report` — a planted panic produces exactly one redacted report file (user name `farmanullah` → `%USERPROFILE%`, path redacted).
+- **Commands and results:**
+  - `cargo test -p fpm-diag` → **12 passed, 0 failed** (2 timestamp unit + 1 panic_hook + 5 report + 4 watchdog)
+  - `cargo test --workspace --locked` → workspace green
+  - `cargo fmt -p fpm-diag -- --check` → exit 0
+  - `cargo clippy -p fpm-diag --all-targets --locked -- -D warnings` → exit 0
+  - Line counts: `panic_hook.rs` 88, `report.rs` 142, `watchdog.rs` 179, `timestamp.rs` 90, `error.rs` 48, `lib.rs` 32 — all under 400; `src/lib.rs` 32 under 200.
+- **Config/docs updated:** CHANGELOG.md `[Unreleased]` entry; AGENT_STATE.md current-position entry; `ci.yml` fmt list already includes `-p fpm-diag`; `ci.yml` clippy uses `--workspace` (covers `fpm-diag`).
+- **Not checked:** no Rust app shell installs the hook yet (proven by tests only); watchdog writes no report on stall (callback-only API — the callback could call `write_report`); `cargo deny`/`audit`/gitleaks/SBOM rerun; GitHub CI run for this commit.
