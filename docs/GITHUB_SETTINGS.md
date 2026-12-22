@@ -1,17 +1,40 @@
 # GitHub settings for `farmanullah1/FPM` (owner clicks these; the agent only prepares them)
 
-## Description (≤ 350 characters)
-FPM — a free, open-source, privacy-first Windows PC manager: safe cleanup with review & undo, boost, startup and process manager, optional debloat and audio guard. WPF/.NET, GPL-3.0. No telemetry.
+The agent cannot change GitHub settings, tags, releases or descriptions. This file is the
+owner-facing draft (updated by card V10-04 on 2026-12-22; the last read-only snapshot of the live
+repo is in `docs/readiness/V10_REMOTE_CHECK.md`).
 
-## Topics (max 20)
-windows, windows-11, windows-10, pc-manager, system-optimizer, pc-cleaner, disk-cleanup, debloat, startup-manager, process-manager, wpf, dotnet, csharp, fluent-design, desktop-app, open-source, privacy, inno-setup, gpl3, audio-control
+## Description (≤ 350 characters) — owner applies
+
+> FPM — a local-first PC manager for Windows 10/11 in solar gold: safe cleanup with approval and
+> undo, process and startup tools, Audio Guard, opt-in debloat, and a built-in download manager. No
+> telemetry. GPL-3.0-or-later.
+
+Why: the live description (2026-12-21 snapshot) still says ".NET 8 & WPF MVVM" and misses Audio
+Guard, Downloads, opt-in debloat, no telemetry, GPL and the Rust port. This draft replaces it.
+
+## Topics (max 20) — owner applies
+
+`windows` `windows-10` `windows-11` `pc-manager` `system-cleaner` `disk-cleaner`
+`system-optimization` `debloat` `android-debloater` `download-manager` `audio` `tray-app`
+`desktop-app` `privacy` `open-source` `gpl-3` `rust` `wpf` `dotnet` `native-messaging`
+
+That is 20 topics (GitHub's maximum). When the Rust build ships and replaces the C# UI, drop `wpf`
+and `dotnet` and update the README `.NET 10` badge. The live topics on 2026-12-21 were 18 older
+ones missing `gpl-3`, `privacy`, `debloat`, `download-manager`, `native-messaging`, `rust`,
+`audio`, `tray-app`, `system-cleaner`, `android-debloater` and `system-optimization`.
 
 ## Command (run it yourself after reading it)
+
+`gh` is not installed on the dev PC; the owner can run this on a machine that has GitHub CLI or
+apply the description and topics in the GitHub web UI (repository page → About → gear).
+
 ```
-gh repo edit farmanullah1/FPM --description "FPM — a free, open-source, privacy-first Windows PC manager: safe cleanup with review & undo, boost, startup and process manager, optional debloat and audio guard. WPF/.NET, GPL-3.0. No telemetry." --add-topic windows --add-topic windows-11 --add-topic windows-10 --add-topic pc-manager --add-topic system-optimizer --add-topic pc-cleaner --add-topic disk-cleanup --add-topic debloat --add-topic startup-manager --add-topic process-manager --add-topic wpf --add-topic dotnet --add-topic csharp --add-topic fluent-design --add-topic desktop-app --add-topic open-source --add-topic privacy --add-topic inno-setup --add-topic gpl3 --add-topic audio-control
+gh repo edit farmanullah1/FPM --description "FPM — a local-first PC manager for Windows 10/11 in solar gold: safe cleanup with approval and undo, process and startup tools, Audio Guard, opt-in debloat, and a built-in download manager. No telemetry. GPL-3.0-or-later." --add-topic windows,windows-10,windows-11,pc-manager,system-cleaner,disk-cleaner,system-optimization,debloat,android-debloater,download-manager,audio,tray-app,desktop-app,privacy,open-source,gpl-3,rust,wpf,dotnet,native-messaging
 ```
 
 ## Settings checklist (Settings tab)
+
 - [ ] Code security: secret scanning **and** push protection on
 - [ ] Code security: Dependabot alerts and security updates on
 - [ ] Code security: private vulnerability reporting on
