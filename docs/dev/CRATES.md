@@ -5,6 +5,7 @@
 | fpm-core | models, errors, paths, redaction, AuthorInfo (added in V10-R1-01) | no | no |
 | fpm-rules | rule engine, strict rule-file loader, overrides, starter rules, golden replay (added in V10-R1-02) | no | no |
 | fpm-settings | versioned settings + migrations, unknown-field preservation, alpha isolation (added in V10-R1-03) | no | no |
+| fpm-i18n | locale catalogs, English fallback, placeholders, RTL flag, key-parity report (added in V10-R1-04) | no | no |
 | fpm-features | feature registry, chooser state (§22) | no | no |
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
 | fpm-alpha | alpha side-by-side identity and one-way v1 data import (V10-R0-09; added in R0) | no | no |
