@@ -73,8 +73,10 @@ Filename: "{app}\FPM.exe"; Description: "{cm:LaunchProgram,FPM}"; Flags: nowait 
 [UninstallRun]
 Filename: "{app}\FPM.exe"; Parameters: "--exit"; Flags: runhidden waituntilterminated; RunOnceId: "StopFPM"
 ; V9-12: removes the opt-in Audio Guard sign-in value written by FPM itself (HKCU of the signed-in
-; user, so uninstall runs it as the original user and never touches Audio Guardian's entries).
-Filename: "{sys}\reg.exe"; Parameters: "delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v ""FPM-AudioGuard"" /f"; Flags: runhidden waituntilterminated runasoriginaluser; RunOnceId: "RemoveAudioGuardRun"
+; user). Inno Setup 6 does not allow runasoriginaluser in [UninstallRun]; the elevated uninstaller
+; runs reg.exe as the current (same) user, removes only FPM-AudioGuard and never touches Audio
+; Guardian's entries.
+Filename: "{sys}\reg.exe"; Parameters: "delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v ""FPM-AudioGuard"" /f"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveAudioGuardRun"
 
 [Code]
 var
@@ -105,8 +107,8 @@ procedure WriteInstallChoices;
 var
   Choices: String;
 begin
-  Choices := '{"startup": ' + JsonFlag(IsTaskSelected('startup')) +
-             ', "toolbar": ' + JsonFlag(IsTaskSelected('toolbar')) + '}';
+  Choices := '{"startup": ' + JsonFlag(WizardIsTaskSelected('startup')) +
+             ', "toolbar": ' + JsonFlag(WizardIsTaskSelected('toolbar')) + '}';
   SaveStringToFile(ExpandConstant('{app}\install-choices.json'), Choices, False);
 end;
 
@@ -121,7 +123,7 @@ begin
   begin
     WriteInstallChoices;
 
-    if IsTaskSelected('scheduledscan') then
+    if WizardIsTaskSelected('scheduledscan') then
     begin
       TaskCommand := '/TR "' + ExpandConstant('{app}\FPM.exe') + '" --scan';
       Exec('schtasks.exe',
