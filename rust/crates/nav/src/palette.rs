@@ -53,7 +53,11 @@ pub fn default_palette(debloat_enabled: bool, audio_guard_enabled: bool) -> Vec<
         nav("Navigate to Toolbox", "Ctrl+6", PageKeys::TOOLBOX),
     ];
     if debloat_enabled {
-        entries.push(nav("Navigate to Debloat", "Ctrl+7", PageKeys::DEBLOAT));
+        entries.push(nav(
+            "Navigate to Windows extras",
+            "Ctrl+7",
+            PageKeys::DEBLOAT,
+        ));
     }
     if audio_guard_enabled {
         entries.push(nav("Navigate to Audio Guard", "", PageKeys::AUDIO_GUARD));

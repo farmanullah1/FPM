@@ -293,7 +293,7 @@ fn enabling_debloat_shows_the_page_and_palette_entry() {
     assert!(
         palette
             .iter()
-            .any(|entry| entry.title == "Navigate to Debloat")
+            .any(|entry| entry.title == "Navigate to Windows extras")
     );
     let leaks = surface_leaks(
         &registry,

@@ -27,7 +27,7 @@ pub const SHORTCUTS: &[KeyboardShortcutSpec] = &[
     },
     KeyboardShortcutSpec {
         keys: "Ctrl + 1..7",
-        description: "Switch between primary pages (Debloat when enabled)",
+        description: "Switch between primary pages (Windows extras when enabled)",
     },
     KeyboardShortcutSpec {
         keys: "Ctrl + ,",

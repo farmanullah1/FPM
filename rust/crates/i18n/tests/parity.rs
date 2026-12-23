@@ -20,20 +20,20 @@ fn parity_report_covers_every_non_english_catalog() {
     // `cargo test -p fpm-i18n --test parity -- --nocapture` prints this report.
     eprintln!("{}", catalog.coverage_report());
     assert_eq!(urdu.total, 1353);
-    assert_eq!(urdu.translated, 26 + 83);
-    assert_eq!(urdu.draft, 83);
-    assert_eq!(urdu.missing.len(), 1270 - 26);
+    assert_eq!(urdu.translated, 25 + 84);
+    assert_eq!(urdu.draft, 84);
+    assert_eq!(urdu.missing.len(), 1270 - 25 - 1);
     assert!(urdu.extra.is_empty(), "Urdu must not add keys of its own");
     assert_eq!(urdu.percent(), 8);
     assert_eq!(
         urdu.summary(),
-        "ur: 109/1353 strings (8%), 83 draft, 0 keys not in English"
+        "ur: 109/1353 strings (8%), 84 draft, 0 keys not in English"
     );
     assert_eq!(
         catalog.coverage_report(),
         "Language coverage report (1353 English baseline keys)\n\
          en (English): 1353/1353 strings (100%): 1353 approved, 0 draft, 0 English fallback, reviewed\n\
-         ur (Urdu): 109/1353 strings (8%): 26 approved, 83 draft, 1244 English fallback, needs review\n\
+         ur (Urdu): 109/1353 strings (8%): 25 approved, 84 draft, 1244 English fallback, needs review\n\
          hi (Hindi): 83/1353 strings (6%): 0 approved, 83 draft, 1270 English fallback, needs review\n\
          sd (Sindhi): 83/1353 strings (6%): 0 approved, 83 draft, 1270 English fallback, needs review"
     );
@@ -44,7 +44,6 @@ fn every_translated_urdu_key_exists_in_english() {
     let catalog = embedded_catalog();
     let approved = [
         "Apps",
-        "Debloat",
         "Home",
         "Memory",
         "Protection",
@@ -71,7 +70,7 @@ fn every_translated_urdu_key_exists_in_english() {
         "Ui_bbfa773e5a",
     ];
 
-    assert_eq!(approved.len(), 26);
+    assert_eq!(approved.len(), 25);
     for key in approved {
         assert!(
             catalog.text("en", key).is_some(),

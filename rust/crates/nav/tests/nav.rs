@@ -135,10 +135,10 @@ fn unknown_query_returns_no_rows_without_fabricating_commands() {
 #[test]
 fn hidden_features_stay_out_of_the_palette_until_enabled() {
     let default_entries = default_palette(false, false);
-    assert!(!titles(&default_entries).contains(&"Navigate to Debloat"));
+    assert!(!titles(&default_entries).contains(&"Navigate to Windows extras"));
     assert!(!titles(&default_entries).contains(&"Navigate to Audio Guard"));
     let enabled = default_palette(true, true);
-    assert!(titles(&enabled).contains(&"Navigate to Debloat"));
+    assert!(titles(&enabled).contains(&"Navigate to Windows extras"));
     assert!(titles(&enabled).contains(&"Navigate to Audio Guard"));
     assert_eq!(
         default_entries

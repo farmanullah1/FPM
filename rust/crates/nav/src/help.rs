@@ -161,7 +161,7 @@ const TOPICS: &[HelpTopic] = &[
         "The preview surface for AI agents, local caches and the optional Windows Sandbox.",
         [
             "Discovery is read-only and never reads agent configs, tokens or chats.",
-            "Clean cache opens the filtered Deep cleanup review; nothing is deleted here.",
+            "Clean temporary files opens the filtered Deep cleanup review; nothing is deleted here.",
             "Windows Home cannot run Sandbox, and the page says so instead of pretending.",
         ],
     ),
@@ -177,8 +177,8 @@ const TOPICS: &[HelpTopic] = &[
     ),
     topic(
         "debloat",
-        "Debloat",
-        "Windows tweaks and Android packages behind the feature gate.",
+        "Windows extras",
+        "Windows changes and Android packages behind the feature gate.",
         [
             "Both modules are off until enabled in Settings → Features.",
             "Every change is planned and reviewed with its typed action and undo data.",

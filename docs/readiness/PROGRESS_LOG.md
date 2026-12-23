@@ -4669,3 +4669,18 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 | Docs gates | `python tools/registry-check.py --repo .`; `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | OK 64 features / 5 core; 0 errors / 291 warnings; 0 problems; clean (after deleting tauri-build generated `gen/`) |
 
 **Not checked:** native-speaker approval of the 249 draft strings (all remain labelled); dynamic strings outside the 83 shell keys (command palette, help text, feature descriptions and preset names) still fall back to English, so they are not translated yet; shaping has screenshot evidence but no automated glyph-level assertion; Urdu Nastaliq line-height at every DPI, Windows high contrast/forced colours, other OS scales; C# build/tests not rerun (no C# change); GitHub CI for this commit; push (not asked). **Next card:** V10-R1-11.
+
+## V10-R1-11 — Plain-language pass (DONE 2026-12-23)
+
+| Item | Command / file | Result |
+|---|---|---|
+| Owner approval | `docs/readiness/V10_R1_11_PLAIN_LANGUAGE_REVIEW.md` | Owner approved all 65 proposed English changes (30 Group A + 35 Group B) on 2026-12-23 |
+| English catalogs | `data/i18n/en.json` (64 values), `data/i18n/shell/en.json` (`Page_debloat`) | All 65 approved values applied; 1,270 English keys and 83 shell keys unchanged; no extra values changed; two Group A strings (`Ui_04cb7be502`, `Ui_ad798bd54f`) use `Windows extras` for Group B consistency |
+| Registry and Rust labels | `data/features/registry.json`; `rust/crates/nav/src/{keys,help,palette,shortcuts}.rs`; `rust/crates/{nav,features}/tests/*.rs` | Three titles updated (`Windows extras`, `Android extras`, `Update Windows extras lists`); palette/help/status descriptions aligned; internal IDs and page key `debloat` preserved |
+| Translations and drafts | `data/i18n/ur.json`; `data/i18n/drafts/{ur,hi,sd}.json`; `rust/crates/i18n/src/lib.rs`, `tests/{drafts,parity}.rs` | Old approved Urdu `Debloat` removed; Urdu now 25 approved + 84 drafts; `hi`/`sd` 83 drafts; `Page_debloat` drafts updated in `ur`/`hi`/`sd`; tests assert old approved label is absent and draft resolves |
+| Rust shell probes | `tools/audit-shell-features-uia.ps1`; `tools/audit-shell-keyboard-uia.ps1`; `tools/audit-shell-uia.ps1`; `tools/audit-shell-appearance-uia.ps1`; `tools/audit-shell-language-uia.ps1` | R1-08 **24/24 PASS** (labels updated); R1-07 **38/38 PASS** (labels updated); R1-06 **8/8 PASS**; R1-09 **11/11 PASS**; R1-10 **24/24 PASS** |
+| Rust gates | `cargo fmt --check`; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings`; `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | fmt 0; clippy 0; tests **249 passed / 0 failed (68 suites)** |
+| L35 no-network | `python tools/rust-no-network-test.py` | **13 guarded crates OK** |
+| Docs gates | `python tools/registry-check.py --repo .`; `python tools/repo-audit.py`; `python tools/ignore-check.py`; `git diff --check` | OK 64 features / 5 core; 0 errors / 291 warnings; 0 problems; clean (after deleting generated `rust/crates/app-shell/gen/`) |
+
+**Not checked:** native-speaker approval of the changed Urdu/Hindi/Sindhi draft translations (all remain labelled as drafts); locales outside wave 1; C# build/tests (no C# change; C# `main` stays the oracle); fresh visual screenshots of the renamed English labels; Windows high contrast/forced colours and other DPI scales; GitHub CI for this commit; push (not asked). **Next card:** V10-R2-01 (SafetyGuard).

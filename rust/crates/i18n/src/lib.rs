@@ -24,7 +24,7 @@ pub use parity::KeyParity;
 /// The English baseline catalog shipped with the app.
 pub const ENGLISH_JSON: &str = include_str!("../../../../data/i18n/en.json");
 
-/// The Urdu catalog shipped with the app (26 approved C# strings).
+/// The Urdu catalog shipped with the app (25 approved C# strings).
 pub const URDU_JSON: &str = include_str!("../../../../data/i18n/ur.json");
 
 /// The Hindi catalog shipped with the app (approved strings; empty until review).

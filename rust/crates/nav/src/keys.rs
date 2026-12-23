@@ -108,7 +108,7 @@ pub const PAGES: &[PageDef] = &[
     },
     PageDef {
         key: PageKeys::DEBLOAT,
-        title: "Debloat",
+        title: "Windows extras",
         subtitle: "Windows tweaks and apps",
         pinned: false,
         default_visible: false,

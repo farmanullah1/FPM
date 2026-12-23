@@ -164,7 +164,7 @@ try {
     $win = Start-Shell $freshDir
     $chooser = Wait-For { Find-ByName $win 'Choose your features' } 6000
     Add-Row 'first-run-chooser-shown' ($null -ne $chooser) 'fresh data dir shows the chooser'
-    Add-Row 'debloat-hidden-before-choice' ($null -eq (Find-Control $win 'Debloat' 'Button')) 'Recommended default hides Debloat'
+    Add-Row 'debloat-hidden-before-choice' ($null -eq (Find-Control $win 'Windows extras' 'Button')) 'Recommended default hides Windows extras'
     $minimal = Find-Control $win 'Minimal' 'Button'
     [void](Activate $minimal)
     Start-Sleep -Milliseconds 250
@@ -204,33 +204,33 @@ try {
     Add-Row 'choice-kept-deep-clean' ((Get-Checked $deepAgain) -eq $true) 'Deep clean stays on'
 
     # 3. Enabling a feature whose requirement is off asks for confirmation.
-    $catalog = Find-Control $win 'Update debloat lists' 'CheckBox'
+    $catalog = Find-Control $win 'Update Windows extras lists' 'CheckBox'
     [void](Toggle-Check $catalog)
-    $confirmTitle = Wait-For { Find-ByName $win 'Turn on Update debloat lists?' } 3000
-    $confirmHasReq = $null -ne (Find-ByName $win 'Windows debloat')
-    Add-Row 'requirement-confirmation-shown' (($null -ne $confirmTitle) -and $confirmHasReq) 'dialog lists Windows debloat'
+    $confirmTitle = Wait-For { Find-ByName $win 'Turn on Update Windows extras lists?' } 3000
+    $confirmHasReq = $null -ne (Find-ByName $win 'Windows extras')
+    Add-Row 'requirement-confirmation-shown' (($null -ne $confirmTitle) -and $confirmHasReq) 'dialog lists Windows extras'
     [void](Activate (Find-Control $win 'Cancel' 'Button'))
-    $cancelled = Wait-Until { $null -eq (Find-ByName $win 'Turn on Update debloat lists?') } 2500
+    $cancelled = Wait-Until { $null -eq (Find-ByName $win 'Turn on Update Windows extras lists?') } 2500
     $s1 = Read-SettingsFile $freshDir
     $catalogStillOff = $s1 -and $s1.FeatureChoices.'advanced.catalog-updates' -eq $false
     Add-Row 'requirement-cancel-keeps-off' ($cancelled -and $catalogStillOff) 'Cancel leaves both off'
-    [void](Toggle-Check (Find-Control $win 'Update debloat lists' 'CheckBox'))
-    [void](Wait-For { Find-ByName $win 'Turn on Update debloat lists?' } 3000)
+    [void](Toggle-Check (Find-Control $win 'Update Windows extras lists' 'CheckBox'))
+    [void](Wait-For { Find-ByName $win 'Turn on Update Windows extras lists?' } 3000)
     [void](Activate (Find-Control $win 'Turn on' 'Button'))
     $reqOn = Wait-Until { $s = Read-SettingsFile $freshDir; $s -and $s.FeatureChoices.'advanced.catalog-updates' -eq $true -and $s.FeatureChoices.'advanced.debloat-windows' -eq $true } 5000
-    $debloatShown = Wait-Until { $null -ne (Find-Control $win 'Debloat' 'Button') } 3000
-    Add-Row 'requirement-confirm-enables-both' ($reqOn -and $debloatShown) 'Update debloat lists + Windows debloat on; Debloat page shown'
+    $debloatShown = Wait-Until { $null -ne (Find-Control $win 'Windows extras' 'Button') } 3000
+    Add-Row 'requirement-confirm-enables-both' ($reqOn -and $debloatShown) 'Update Windows extras lists + Windows extras on; Windows extras page shown'
 
     # 4. Turning off a feature with enabled dependents asks and turns both off; page hides.
-    $winDebloat = Find-Control $win 'Windows debloat' 'CheckBox'
+    $winDebloat = Find-Control $win 'Windows extras' 'CheckBox'
     [void](Toggle-Check $winDebloat)
-    $offTitle = Wait-For { Find-ByName $win 'Turn off Windows debloat?' } 3000
-    $offHasDep = $null -ne (Find-ByName $win 'Update debloat lists')
-    Add-Row 'dependent-confirmation-shown' (($null -ne $offTitle) -and $offHasDep) 'dialog lists Update debloat lists'
+    $offTitle = Wait-For { Find-ByName $win 'Turn off Windows extras?' } 3000
+    $offHasDep = $null -ne (Find-ByName $win 'Update Windows extras lists')
+    Add-Row 'dependent-confirmation-shown' (($null -ne $offTitle) -and $offHasDep) 'dialog lists Update Windows extras lists'
     [void](Activate (Find-Control $win 'Turn off' 'Button'))
     $offSaved = Wait-Until { $s = Read-SettingsFile $freshDir; $s -and $s.FeatureChoices.'advanced.debloat-windows' -eq $false -and $s.FeatureChoices.'advanced.catalog-updates' -eq $false -and $s.WindowsDebloatEnabled -eq $false } 5000
-    $debloatHidden = Wait-Until { $null -eq (Find-Control $win 'Debloat' 'Button') } 3000
-    Add-Row 'dependent-confirm-turns-off-both' ($offSaved -and $debloatHidden) 'both off, legacy field false, Debloat page hidden'
+    $debloatHidden = Wait-Until { $null -eq (Find-Control $win 'Windows extras' 'Button') } 3000
+    Add-Row 'dependent-confirm-turns-off-both' ($offSaved -and $debloatHidden) 'both off, legacy field false, Windows extras page hidden'
     Stop-Shell $proc
 
     # 5. Upgrading C# file: legacy choices kept, chooser never shown.
@@ -240,15 +240,15 @@ try {
     Start-Sleep -Milliseconds 900
     $legacyChooser = Find-ByName $win 'Choose your features'
     Add-Row 'upgrade-no-chooser' ($null -eq $legacyChooser) 'existing C# settings.json skips the chooser'
-    $hasDebloat = Wait-Until { $null -ne (Find-Control $win 'Debloat' 'Button') } 3000
+    $hasDebloat = Wait-Until { $null -ne (Find-Control $win 'Windows extras' 'Button') } 3000
     $hasAudio = $null -ne (Find-Control $win 'Audio Guard' 'Button')
     $hasDownloads = $null -ne (Find-Control $win 'Downloads' 'Button')
-    Add-Row 'upgrade-legacy-pages-shown' ($hasDebloat -and $hasAudio -and $hasDownloads) 'Debloat, Audio Guard and Downloads pages visible'
+    Add-Row 'upgrade-legacy-pages-shown' ($hasDebloat -and $hasAudio -and $hasDownloads) 'Windows extras, Audio Guard and Downloads pages visible'
     $hasProcess = $null -ne (Find-Control $win 'Process' 'Button')
     Add-Row 'upgrade-default-pages-shown' $hasProcess 'Process page visible from registry default'
     Open-Settings $win
     $legacyChecks = @(
-        @{ Name = 'Windows debloat'; Expected = $true },
+        @{ Name = 'Windows extras'; Expected = $true },
         @{ Name = 'Audio guard'; Expected = $true },
         @{ Name = 'Video downloads'; Expected = $true },
         @{ Name = 'Downloads'; Expected = $true },

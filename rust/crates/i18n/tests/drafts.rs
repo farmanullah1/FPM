@@ -21,7 +21,8 @@ fn draft_side_files_carry_review_draft_and_do_not_touch_approved_text() {
     let catalog = embedded_catalog();
     for language in ["ur", "hi", "sd"] {
         let info = catalog.language_info(language).expect("wave-1 language");
-        assert_eq!(info.draft, 83, "{language} draft count");
+        let drafts = if language == "ur" { 84 } else { 83 };
+        assert_eq!(info.draft, drafts, "{language} draft count");
         assert!(info.needs_review, "{language} must be marked for review");
         assert_eq!(
             catalog.status(language, "Shell_Language"),
@@ -29,7 +30,7 @@ fn draft_side_files_carry_review_draft_and_do_not_touch_approved_text() {
         );
     }
     let urdu = catalog.language_info("ur").expect("urdu");
-    assert_eq!(urdu.approved, 26);
+    assert_eq!(urdu.approved, 25);
     let english = catalog.language_info("en").expect("english");
     assert!(!english.needs_review);
     assert_eq!(english.draft, 0);
@@ -66,12 +67,16 @@ fn approved_urdu_keys_are_not_duplicated_in_the_draft_file() {
         "Storage",
         "Apps",
         "Toolbox",
-        "Debloat",
         "Memory",
     ] {
         assert_eq!(catalog.status("ur", key), ReviewState::Approved);
         assert!(catalog.draft_text("ur", key).is_none());
     }
+    // V10-R1-11 renamed Debloat to Windows extras, so the old approved Urdu label is now a draft.
+    assert_eq!(catalog.status("ur", "Debloat"), ReviewState::Draft);
+    assert!(catalog.text("ur", "Debloat").is_none());
+    assert!(catalog.draft_text("ur", "Debloat").is_some());
+    assert!(catalog.resolved_text("ur", "Debloat").is_some());
 }
 
 #[test]

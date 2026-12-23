@@ -3,7 +3,7 @@
 .SYNOPSIS
     V10-R1-07 keyboard audit for the FPM Rust shell, in Light and Dark:
     tab order, Ctrl+K palette (filter, no-results, arrows, Enter, Esc), Ctrl+/ shortcuts sheet,
-    Ctrl+, Settings, Ctrl+1..7 routes (Debloat hidden), Alt+Left/Right history, F1 help,
+    Ctrl+, Settings, Ctrl+1..7 routes (Windows extras hidden), Alt+Left/Right history, F1 help,
     F5 refresh, and overlay tab walks.
 #>
 param(
@@ -303,7 +303,7 @@ foreach ($theme in @('Light', 'Dark')) {
         $settingsOk = Wait-PageTitle $win 'Settings'
         Add-Row $theme 'CtrlComma_Settings' $settingsOk "page=$(Get-PageTitle $win)"
 
-        # 9. Ctrl+1..6 routes; Ctrl+7 stays put while Debloat is hidden.
+        # 9. Ctrl+1..6 routes; Ctrl+7 stays put while Windows extras is hidden.
         Send-Key '^1' 350
         $homeOk = Wait-PageTitle $win 'Home'
         Add-Row $theme 'Ctrl1_Home' $homeOk "page=$(Get-PageTitle $win)"
@@ -311,8 +311,8 @@ foreach ($theme in @('Light', 'Dark')) {
         $processOk = Wait-PageTitle $win 'Process'
         Add-Row $theme 'Ctrl2_MemoryAlias' $processOk "page=$(Get-PageTitle $win)"
         Send-Key '^7' 350
-        $hiddenOk = ((Get-PageTitle $win) -eq 'Process') -and -not (Find-ByName $win 'Debloat')
-        Add-Row $theme 'Ctrl7_HiddenDebloat' $hiddenOk "page=$(Get-PageTitle $win);debloatRail=$([bool](Find-ByName $win 'Debloat'))"
+        $hiddenOk = ((Get-PageTitle $win) -eq 'Process') -and -not (Find-ByName $win 'Windows extras')
+        Add-Row $theme 'Ctrl7_HiddenDebloat' $hiddenOk "page=$(Get-PageTitle $win);debloatRail=$([bool](Find-ByName $win 'Windows extras'))"
         Send-Key '^6' 350
         $toolboxOk = Wait-PageTitle $win 'Toolbox'
         Add-Row $theme 'Ctrl6_Toolbox' $toolboxOk "page=$(Get-PageTitle $win)"

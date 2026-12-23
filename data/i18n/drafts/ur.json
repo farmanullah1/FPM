@@ -14,7 +14,7 @@
     "Page_storage_Sub": "صفائی اور ڈسکس",
     "Page_apps": "ایپس",
     "Page_apps_Sub": "پروسیسز اور اسٹارٹ اپ",
-    "Page_debloat": "ڈی بلوٹ",
+    "Page_debloat": "ونڈوز کی اضافی چیزیں",
     "Page_debloat_Sub": "ونڈوز ٹویکس اور ایپس",
     "Page_deep-uninstall": "مکمل اَن انسٹال",
     "Page_deep-uninstall_Sub": "اَن انسٹال کریں اور باقی ماندہ فائلیں دیکھیں",
@@ -84,6 +84,7 @@
     "Shell_AllPages": "تمام صفحات (Ctrl+K)",
     "Shell_OpenPalette": "کمانڈ پیلیٹ کھولیں",
     "Shell_NotRefreshed": "ابھی تازہ نہیں کیا گیا",
-    "Shell_PageNote": "Rust ایپ میں اس صفحے کی خصوصیات ابھی نہیں ہیں۔ اس صفحے کی مدد کے لیے F1 دبائیں۔"
+    "Shell_PageNote": "Rust ایپ میں اس صفحے کی خصوصیات ابھی نہیں ہیں۔ اس صفحے کی مدد کے لیے F1 دبائیں۔",
+    "Debloat": "ونڈوز کی اضافی چیزیں"
   }
 }

@@ -445,7 +445,7 @@
     },
     {
       "id": "advanced.debloat-windows",
-      "title": "Windows debloat",
+      "title": "Windows extras",
       "plain_description": "Remove or turn off Windows extras. Hidden until you turn it on.",
       "group": "advanced",
       "default_on": false,
@@ -461,7 +461,7 @@
     },
     {
       "id": "advanced.debloat-android",
-      "title": "Android debloat",
+      "title": "Android extras",
       "plain_description": "Remove or disable phone apps over USB. You install Google's ADB tool yourself.",
       "group": "advanced",
       "default_on": false,
@@ -477,7 +477,7 @@
     },
     {
       "id": "advanced.catalog-updates",
-      "title": "Update debloat lists",
+      "title": "Update Windows extras lists",
       "plain_description": "Check for newer lists of apps and tweaks. You approve each update.",
       "group": "advanced",
       "default_on": false,
