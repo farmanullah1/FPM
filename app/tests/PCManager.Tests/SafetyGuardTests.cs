@@ -114,6 +114,17 @@ public sealed class SafetyGuardTests
         Assert.True(guard.EvaluateRoot(NpmCache, new[] { NpmCache }).Allowed);
     }
 
+    [Fact]
+    public void Refuses_the_apps_own_data_and_legacy_folders()
+    {
+        var guard = new SafetyGuard(new FakeWhitelist());
+        string current = Path.Combine(LocalAppData, "FPM", "quarantine", "item.bin");
+        string legacy = Path.Combine(LocalAppData, "FarmanullahPCManager", "cleanup_history.json");
+
+        Assert.False(guard.Evaluate(current, new[] { Path.Combine(LocalAppData, "FPM") }).Allowed);
+        Assert.False(guard.Evaluate(legacy, new[] { Path.Combine(LocalAppData, "FarmanullahPCManager") }).Allowed);
+    }
+
     private sealed class FakeWhitelist : IWhitelistService
     {
         public List<string> Entries { get; } = new();

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+using PCManager.Core;
 using PCManager.Services.Abstractions;
 
 namespace PCManager.Services.Cleanup;
@@ -143,7 +144,8 @@ public sealed class SafetyGuard : ISafetyGuard
             (ProgramFilesX86, "Program Files (x86)"),
             (Path.Combine(LocalAppData, "Programs"), "installed applications"),
             (Path.Combine(LocalAppData, "Packages"), "Store application state"),
-            (Path.Combine(LocalAppData, "FarmanullahPCManager"), "this app's own data"),
+            (Path.Combine(LocalAppData, AppInfo.DataFolderName), "this app's own data"),
+            (Path.Combine(LocalAppData, AppInfo.LegacyDataFolderName), "this app's legacy data"),
             (Path.Combine(LocalAppData, "Microsoft"), "Microsoft application state"),
             (Path.Combine(RoamingAppData, "Microsoft"), "Microsoft application state"),
             (Path.Combine(ProgramData, "Microsoft"), "Microsoft application state"),

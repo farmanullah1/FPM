@@ -1,0 +1,259 @@
+[
+  {
+    "schema": 1,
+    "name": "allows-a-path-inside-the-rule-root",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache\\_cacache\\content-v2\\sha512\\abcd",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": true,
+      "reason": ""
+    },
+    "source": "SafetyGuardTests.Allows_a_path_inside_the_rule_root"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-a-path-outside-the-rule-root",
+    "input": {
+      "operation": "evaluate",
+      "path": "{WINDOWS}\\System32\\kernel32.dll",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The path is outside the folder this rule is allowed to touch."
+    },
+    "source": "SafetyGuardTests.Refuses_a_path_outside_the_rule_root"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-traversal-that-resolves-outside-the-root",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache\\..\\..\\..\\Windows\\System32\\kernel32.dll",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The path is outside the folder this rule is allowed to touch."
+    },
+    "source": "SafetyGuardTests.Refuses_traversal_that_resolves_outside_the_root"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-a-drive-root",
+    "input": {
+      "operation": "evaluateRoot",
+      "path": "{SYSTEM_DRIVE}",
+      "allowedRoots": [
+        "{SYSTEM_DRIVE}"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The folder is protected by the hard deny-list."
+    },
+    "source": "SafetyGuardTests.Refuses_a_drive_root"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-the-windows-folder",
+    "input": {
+      "operation": "evaluateRoot",
+      "path": "{WINDOWS}",
+      "allowedRoots": [
+        "{WINDOWS}"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The folder is protected by the hard deny-list."
+    },
+    "source": "SafetyGuardTests.Refuses_the_windows_folder_but_allows_named_temp_subtree"
+  },
+  {
+    "schema": 1,
+    "name": "allows-named-windows-temp-subtree",
+    "input": {
+      "operation": "evaluateRoot",
+      "path": "{WINDOWS}\\Temp",
+      "allowedRoots": [
+        "{WINDOWS}\\Temp"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": true,
+      "reason": ""
+    },
+    "source": "SafetyGuardTests.Refuses_the_windows_folder_but_allows_named_temp_subtree"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-credential-like-file",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache\\auth-token.json",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The name looks like settings, credentials or a database."
+    },
+    "source": "SafetyGuardTests.Refuses_files_that_look_like_credentials_or_databases"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-database-like-file",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache\\state.sqlite",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The name looks like settings, credentials or a database."
+    },
+    "source": "SafetyGuardTests.Refuses_files_that_look_like_credentials_or_databases"
+  },
+  {
+    "schema": 1,
+    "name": "whitelist-wins-even-inside-an-allowed-root",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache\\item",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ]
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "This path is on your whitelist."
+    },
+    "source": "SafetyGuardTests.Whitelist_wins_even_inside_an_allowed_root"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-microsoft-state",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\Microsoft\\Windows\\INetCache\\x",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\Microsoft\\Windows\\INetCache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The folder is protected by the hard deny-list."
+    },
+    "source": "SafetyGuardTests.Refuses_microsoft_state_but_allows_the_named_edge_cache_tree"
+  },
+  {
+    "schema": 1,
+    "name": "allows-named-edge-cache-tree",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\Microsoft\\Edge\\User Data\\Default\\Cache\\x",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\Microsoft\\Edge\\User Data\\Default\\Cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": true,
+      "reason": ""
+    },
+    "source": "SafetyGuardTests.Refuses_microsoft_state_but_allows_the_named_edge_cache_tree"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-rule-root-as-deletion-target",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\npm-cache",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "A rule root itself is never deleted, only its contents."
+    },
+    "source": "SafetyGuardTests.Refuses_a_rule_root_as_a_deletion_target_but_accepts_it_for_enumeration"
+  },
+  {
+    "schema": 1,
+    "name": "accepts-rule-root-for-enumeration",
+    "input": {
+      "operation": "evaluateRoot",
+      "path": "{LOCAL_APPDATA}\\npm-cache",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\npm-cache"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": true,
+      "reason": ""
+    },
+    "source": "SafetyGuardTests.Refuses_a_rule_root_as_a_deletion_target_but_accepts_it_for_enumeration"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-fpm-own-data-folder",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\FPM\\quarantine\\item.bin",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\FPM"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The folder is protected by the hard deny-list."
+    },
+    "source": "SafetyGuardTests.Refuses_the_apps_own_data_and_legacy_folders"
+  },
+  {
+    "schema": 1,
+    "name": "refuses-legacy-fpm-data-folder",
+    "input": {
+      "operation": "evaluate",
+      "path": "{LOCAL_APPDATA}\\FarmanullahPCManager\\cleanup_history.json",
+      "allowedRoots": [
+        "{LOCAL_APPDATA}\\FarmanullahPCManager"
+      ],
+      "whitelist": []
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "The folder is protected by the hard deny-list."
+    },
+    "source": "SafetyGuardTests.Refuses_the_apps_own_data_and_legacy_folders"
+  }
+]

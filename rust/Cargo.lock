@@ -1462,6 +1462,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-cleanup"
+version = "0.1.0"
+dependencies = [
+ "fpm-core",
+ "fpm-golden",
+ "proptest",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "fpm-core"
 version = "0.1.0"
 dependencies = [

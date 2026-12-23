@@ -15,7 +15,7 @@ values.
   - All files are UTF-8 without BOM, use LF newlines, and end with one newline.
     `.gitattributes` checks `contracts/golden/**` out with LF on every platform; the CI
     `golden-diff` job exports the C# oracle, compares it with `contracts/golden` and runs
-    `cargo test -p fpm-golden -p fpm-core -p fpm-rules -p fpm-settings --locked` on the oracle
+    `cargo test -p fpm-golden -p fpm-core -p fpm-rules -p fpm-settings -p fpm-cleanup --locked` on the oracle
     files (L36).
 
 ## File format
@@ -63,7 +63,7 @@ file from the C# tests:
 ```bash
 # From the repo root (Git Bash)
 FPM_EXPORT_GOLDEN=1 dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
-  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests"
+  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests"
 ```
 
 ```powershell
@@ -78,7 +78,7 @@ Normal check (no environment variable):
 
 ```bash
 dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
-  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests"
+  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests"
 ```
 
 The test-only Rust crate `fpm-golden` (`rust/crates/golden`) loads every file under
@@ -100,6 +100,7 @@ Currently exported components:
 | `fpm-rules` | `fpm-rules/engine-sequences.json` | 4 | `RuleGoldenTests` |
 | `fpm-rules` | `fpm-rules/engine-matchers.json` | 4 | `RuleGoldenTests` |
 | `fpm-rules` | `fpm-rules/engine-overrides-loader.json` | 5 | `RuleGoldenTests` |
+| `fpm-cleanup` | `fpm-cleanup/safety-guard.json` | 15 | `SafetyGuardGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

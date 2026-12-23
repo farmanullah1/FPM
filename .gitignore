@@ -82,6 +82,8 @@ gitleaks-report*.sarif
 !/data/debloat/windows/
 !/data/debloat/windows/*.json
 # Source data tracked with the v10.3 package (not runtime data).
+!/data/cleanup/
+!/data/cleanup/*.json
 !/data/features/
 !/data/features/*.json
 !/data/design/

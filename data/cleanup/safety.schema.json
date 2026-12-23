@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fpm/cleanup/safety.schema.json",
+  "title": "FPM cleanup safety tables",
+  "description": "Hard deny tables for SafetyGuard. Path templates start with an environment token such as {WINDOWS} or {LOCAL_APPDATA} so no personal machine path is stored in the repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "deniedSubtrees",
+    "deniedExactPaths",
+    "namedAllowedTargets",
+    "deniedSegmentNames",
+    "deniedNameFragments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "deniedSubtrees": {
+      "$ref": "#/$defs/pathTemplates"
+    },
+    "deniedExactPaths": {
+      "$ref": "#/$defs/pathTemplates"
+    },
+    "namedAllowedTargets": {
+      "$ref": "#/$defs/pathTemplates"
+    },
+    "deniedSegmentNames": {
+      "$ref": "#/$defs/lowercaseTexts"
+    },
+    "deniedNameFragments": {
+      "$ref": "#/$defs/lowercaseTexts"
+    }
+  },
+  "$defs": {
+    "pathTemplates": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "pattern": "^\\{(USER_PROFILE|LOCAL_APPDATA|ROAMING_APPDATA|PROGRAM_DATA|WINDOWS|PROGRAM_FILES|PROGRAM_FILES_X86|SYSTEM_DRIVE)\\}(\\\\[^\\\\:*?\"<>|]+)*$"
+      }
+    },
+    "lowercaseTexts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "pattern": "^[a-z0-9_. ]+$"
+      }
+    }
+  }
+}
