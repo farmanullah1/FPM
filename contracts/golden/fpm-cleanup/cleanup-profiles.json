@@ -1,0 +1,246 @@
+[
+  {
+    "schema": 1,
+    "name": "catalog-and-modes",
+    "input": {},
+    "expected": {
+      "profiles": [
+        {
+          "id": "quick",
+          "name": "Quick Clean",
+          "hint": "Safe-tier temporary files and disposable caches only. Caution and Opt-in rows stay unticked.",
+          "kind": "QuickClean"
+        },
+        {
+          "id": "developer",
+          "name": "Developer Clean",
+          "hint": "Developer, IDE and package-manager caches: dev.* and ai.* Safe rows. Caution rows stay unticked.",
+          "kind": "DeveloperClean"
+        },
+        {
+          "id": "ai",
+          "name": "AI Workspace Clean",
+          "hint": "Supported AI IDE/agent caches and logs only. Prompts, chat history, workspace state, models and credentials are never roots.",
+          "kind": "AiWorkspaceClean"
+        },
+        {
+          "id": "browsers",
+          "name": "Browser Clean",
+          "hint": "Edge, Chrome, Brave and Firefox caches only. Cookies, history and sessions are never touched. Close the browser first.",
+          "kind": "BrowserClean"
+        },
+        {
+          "id": "windows",
+          "name": "Windows Clean",
+          "hint": "Safe-tier Windows temp, Update, reports, shader and Recycle Bin rows. Logs and Prefetch stay unticked.",
+          "kind": "WindowsClean"
+        },
+        {
+          "id": "deep",
+          "name": "Deep Review",
+          "hint": "Ticks every Safe and Caution row so every category can be reviewed. Opt-in and running-app rows stay unticked; approval is still required.",
+          "kind": "DeepReview"
+        }
+      ],
+      "modes": [
+        {
+          "id": "one-click",
+          "label": "One-Click",
+          "hint": "Every Safe row across each supported category; Caution and Opt-in rows stay unticked.",
+          "profile": "QuickClean",
+          "isSelectable": true
+        },
+        {
+          "id": "developer",
+          "label": "AI \u0026 Developer",
+          "hint": "AI IDE and developer package caches. Caution rows stay unticked.",
+          "profile": "DeveloperClean",
+          "isSelectable": true
+        },
+        {
+          "id": "browsers",
+          "label": "Browser \u0026 Apps",
+          "hint": "Edge, Chrome, Brave and Firefox caches only; cookies, history and sessions stay.",
+          "profile": "BrowserClean",
+          "isSelectable": true
+        },
+        {
+          "id": "windows",
+          "label": "Windows",
+          "hint": "Windows temp, Update, reports, shader and Recycle Bin rows; logs stay unticked.",
+          "profile": "WindowsClean",
+          "isSelectable": true
+        },
+        {
+          "id": "custom",
+          "label": "Custom",
+          "hint": "Every Safe and Caution row so each one can be reviewed; Opt-in stays unticked.",
+          "profile": "DeepReview",
+          "isSelectable": true
+        },
+        {
+          "id": "from-health-check",
+          "label": "From Health check",
+          "hint": "Only the cards ticked in the health check.",
+          "profile": null,
+          "isSelectable": false
+        }
+      ],
+      "selectableIds": [
+        "one-click",
+        "developer",
+        "browsers",
+        "windows",
+        "custom"
+      ],
+      "oneId": "one-click"
+    },
+    "source": "CleanupLogicTests.Profiles_and_modes_list_the_catalog_in_order"
+  },
+  {
+    "schema": 1,
+    "name": "includes-matrix",
+    "input": {
+      "cases": [
+        {
+          "profile": "QuickClean",
+          "ruleId": "browser.chrome",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "QuickClean",
+          "ruleId": "windows.logs",
+          "tier": "Caution",
+          "isRunning": false
+        },
+        {
+          "profile": "QuickClean",
+          "ruleId": "windows.patchcache",
+          "tier": "OptIn",
+          "isRunning": false
+        },
+        {
+          "profile": "DeveloperClean",
+          "ruleId": "dev.npm",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "DeveloperClean",
+          "ruleId": "ai.cursor",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "DeveloperClean",
+          "ruleId": "dev.pnpm",
+          "tier": "Caution",
+          "isRunning": false
+        },
+        {
+          "profile": "DeveloperClean",
+          "ruleId": "browser.chrome",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "AiWorkspaceClean",
+          "ruleId": "ai.cursor",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "AiWorkspaceClean",
+          "ruleId": "browser.chrome",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "AiWorkspaceClean",
+          "ruleId": "ai.cursor",
+          "tier": "Safe",
+          "isRunning": true
+        },
+        {
+          "profile": "BrowserClean",
+          "ruleId": "browser.firefox",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "BrowserClean",
+          "ruleId": "dev.npm",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "WindowsClean",
+          "ruleId": "windows.update-cache",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "WindowsClean",
+          "ruleId": "windows.logs",
+          "tier": "Caution",
+          "isRunning": false
+        },
+        {
+          "profile": "WindowsClean",
+          "ruleId": "windows.patchcache",
+          "tier": "OptIn",
+          "isRunning": false
+        },
+        {
+          "profile": "WindowsClean",
+          "ruleId": "dev.npm",
+          "tier": "Safe",
+          "isRunning": false
+        },
+        {
+          "profile": "DeepReview",
+          "ruleId": "windows.logs",
+          "tier": "Caution",
+          "isRunning": false
+        },
+        {
+          "profile": "DeepReview",
+          "ruleId": "windows.patchcache",
+          "tier": "OptIn",
+          "isRunning": false
+        },
+        {
+          "profile": "DeepReview",
+          "ruleId": "browser.chrome",
+          "tier": "Safe",
+          "isRunning": true
+        }
+      ]
+    },
+    "expected": {
+      "results": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "source": "CleanupLogicTests.Profile_includes_matrix_matches_profiles"
+  }
+]

@@ -1,0 +1,258 @@
+[
+  {
+    "schema": 1,
+    "name": "empty-environment-keeps-static-rules-only",
+    "input": {
+      "directories": [],
+      "files": [],
+      "debugAttached": false
+    },
+    "expected": {
+      "rules": [
+        {
+          "id": "windows.user-temp",
+          "category": "Windows cleanup",
+          "application": "Windows",
+          "name": "Your temporary files",
+          "description": "Files in your temp folder that have not changed for 24 hours.",
+          "safetyNote": "Open files are skipped. Group policy and installer state are not touched.",
+          "rebuildImpact": "Temporary files are recreated by the programs that need them.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{TEMP}"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 1440,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.system-temp",
+          "category": "Windows cleanup",
+          "application": "Windows",
+          "name": "Windows temporary files",
+          "description": "The machine-wide %WINDIR%\\Temp folder, 24 hours and older.",
+          "safetyNote": "Removing files here usually needs administrator rights; refused files are reported.",
+          "rebuildImpact": "Recreated on demand.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "{WINDOWS}",
+          "action": "DeleteContents",
+          "roots": [
+            "{WINDOWS}\\Temp"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 1440,
+          "requiresElevation": true,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.update-cache",
+          "category": "Windows cleanup",
+          "application": "Windows Update",
+          "name": "Windows Update downloads",
+          "description": "Downloaded update payloads in SoftwareDistribution\\Download.",
+          "safetyNote": "Only the Download folder. Installed updates and update history stay.",
+          "rebuildImpact": "Windows downloads the payload again when an update needs it.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "{WINDOWS}",
+          "action": "DeleteContents",
+          "roots": [
+            "{WINDOWS}\\SoftwareDistribution\\Download"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": true,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.logs",
+          "category": "Windows cleanup",
+          "application": "Windows",
+          "name": "Windows log files",
+          "description": "CBS, DISM and setup logs in %WINDIR%\\Logs.",
+          "safetyNote": "Only the Logs folder. Live event logs are stored elsewhere and are untouched.",
+          "rebuildImpact": "New logs are written as Windows works. Old diagnostics are lost.",
+          "tier": "Caution",
+          "confidence": "Verified",
+          "evidence": "{WINDOWS}",
+          "action": "DeleteContents",
+          "roots": [
+            "{WINDOWS}\\Logs"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": true,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.wer",
+          "category": "Logs \u0026 crash reports",
+          "application": "Windows Error Reporting",
+          "name": "Windows error reports",
+          "description": "Queued and archived crash reports (WER).",
+          "safetyNote": "Only ReportArchive and ReportQueue. No live application data.",
+          "rebuildImpact": "None. Reports are only kept for diagnostics.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{PROGRAM_DATA}\\Microsoft\\Windows\\WER\\ReportArchive",
+            "{PROGRAM_DATA}\\Microsoft\\Windows\\WER\\ReportQueue",
+            "{LOCAL_APPDATA}\\Microsoft\\Windows\\WER\\ReportArchive",
+            "{LOCAL_APPDATA}\\Microsoft\\Windows\\WER\\ReportQueue"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.gpu-cache",
+          "category": "Windows cleanup",
+          "application": "DirectX / GPU drivers",
+          "name": "Shader caches",
+          "description": "DirectX and vendor shader caches.",
+          "safetyNote": "Only D3DSCache, NVIDIA DX/GLCache and AMD DxCache.",
+          "rebuildImpact": "Games and GPU apps rebuild shaders, which can slow the first launch.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{LOCAL_APPDATA}\\D3DSCache",
+            "{LOCAL_APPDATA}\\NVIDIA\\DXCache",
+            "{LOCAL_APPDATA}\\NVIDIA\\GLCache",
+            "{LOCAL_APPDATA}\\AMD\\DxCache"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.prefetch",
+          "category": "Windows cleanup",
+          "application": "Windows",
+          "name": "Prefetch data",
+          "description": "Application launch traces in %WINDIR%\\Prefetch.",
+          "safetyNote": "Needs administrator rights. Windows rebuilds the traces.",
+          "rebuildImpact": "The first launches after cleaning may be slightly slower.",
+          "tier": "Caution",
+          "confidence": "Verified",
+          "evidence": "{WINDOWS}",
+          "action": "DeleteContents",
+          "roots": [
+            "{WINDOWS}\\Prefetch"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": true,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.patchcache",
+          "category": "Windows cleanup",
+          "application": "Windows Installer",
+          "name": "Installer patch cache ($PatchCache$)",
+          "description": "Cached MSP patches under %WINDIR%\\Installer\\$PatchCache$.",
+          "safetyNote": "Needs administrator rights. Repairing or uninstalling an older update may need the patch again.",
+          "rebuildImpact": "Windows may have to re-download a patch during repair or uninstall.",
+          "tier": "OptIn",
+          "confidence": "Verified",
+          "evidence": "{WINDOWS}",
+          "action": "DeleteContents",
+          "roots": [
+            "{WINDOWS}\\Installer\\$PatchCache$"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": true,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "windows.recycle-bin",
+          "category": "Windows cleanup",
+          "application": "Recycle Bin",
+          "name": "Recycle Bin",
+          "description": "Files already in the Recycle Bin.",
+          "safetyNote": "Emptied through the shell API, the same operation as emptying it in Explorer.",
+          "rebuildImpact": "Deleted files cannot be restored after this.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "EmptyRecycleBin",
+          "roots": [],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "downloads.partial-files",
+          "category": "Downloads",
+          "application": "FPM Downloads",
+          "name": "Stale partial download files",
+          "description": ".part and .mdm temp files left in the downloads folder after 48 hours.",
+          "safetyNote": "Only files older than 48 hours with .part or .mdm extensions are touched. Active downloads are never removed.",
+          "rebuildImpact": "The download must be restarted from the engine.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "{USER_PROFILE}\\Downloads\\FPM",
+          "action": "DeleteContents",
+          "roots": [
+            "{USER_PROFILE}\\Downloads\\FPM"
+          ],
+          "extensions": [
+            ".part",
+            ".mdm"
+          ],
+          "minimumAgeMinutes": 2880,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "downloads.old-installers",
+          "category": "Downloads",
+          "application": "FPM Downloads",
+          "name": "Old installers",
+          "description": ".exe and .msi installers in the downloads folder older than 30 days.",
+          "safetyNote": "Only installers older than 30 days are offered. Recently downloaded installers stay.",
+          "rebuildImpact": "The installer must be re-downloaded to reinstall the program.",
+          "tier": "OptIn",
+          "confidence": "Verified",
+          "evidence": "{USER_PROFILE}\\Downloads\\FPM",
+          "action": "DeleteContents",
+          "roots": [
+            "{USER_PROFILE}\\Downloads\\FPM"
+          ],
+          "extensions": [
+            ".exe",
+            ".msi"
+          ],
+          "minimumAgeMinutes": 43200,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        }
+      ],
+      "notes": []
+    },
+    "source": "CleanupCatalogGoldenVectorExporterTests.CleanupCatalogTests.Empty_environment_keeps_static_rules_only"
+  }
+]

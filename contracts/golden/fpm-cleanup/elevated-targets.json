@@ -1,0 +1,111 @@
+[
+  {
+    "schema": 1,
+    "name": "targets-and-lookups",
+    "input": {
+      "windowsFolder": "{WINDOWS}",
+      "ruleIds": [
+        "windows.system-temp",
+        "WINDOWS.UPDATE-CACHE",
+        "windows.unknown",
+        null
+      ]
+    },
+    "expected": {
+      "all": [
+        {
+          "ruleId": "windows.system-temp",
+          "displayName": "Windows temporary files",
+          "roots": [
+            "{WINDOWS}\\Temp"
+          ],
+          "minimumAgeMinutes": 1440,
+          "stopUpdateServices": false
+        },
+        {
+          "ruleId": "windows.update-cache",
+          "displayName": "Windows Update downloads",
+          "roots": [
+            "{WINDOWS}\\SoftwareDistribution\\Download"
+          ],
+          "minimumAgeMinutes": 0,
+          "stopUpdateServices": true
+        },
+        {
+          "ruleId": "windows.logs",
+          "displayName": "Windows log files",
+          "roots": [
+            "{WINDOWS}\\Logs"
+          ],
+          "minimumAgeMinutes": 0,
+          "stopUpdateServices": false
+        },
+        {
+          "ruleId": "windows.prefetch",
+          "displayName": "Prefetch data",
+          "roots": [
+            "{WINDOWS}\\Prefetch"
+          ],
+          "minimumAgeMinutes": 0,
+          "stopUpdateServices": false
+        },
+        {
+          "ruleId": "windows.patchcache",
+          "displayName": "Installer patch cache ($PatchCache$)",
+          "roots": [
+            "{WINDOWS}\\Installer\\$PatchCache$"
+          ],
+          "minimumAgeMinutes": 0,
+          "stopUpdateServices": false
+        }
+      ],
+      "lookups": [
+        {
+          "ruleId": "windows.system-temp",
+          "displayName": "Windows temporary files",
+          "roots": [
+            "{WINDOWS}\\Temp"
+          ],
+          "minimumAgeMinutes": 1440,
+          "stopUpdateServices": false,
+          "found": true,
+          "inputRuleId": "windows.system-temp"
+        },
+        {
+          "ruleId": "windows.update-cache",
+          "displayName": "Windows Update downloads",
+          "roots": [
+            "{WINDOWS}\\SoftwareDistribution\\Download"
+          ],
+          "minimumAgeMinutes": 0,
+          "stopUpdateServices": true,
+          "found": true,
+          "inputRuleId": "WINDOWS.UPDATE-CACHE"
+        },
+        {
+          "ruleId": "windows.system-temp",
+          "displayName": "Windows temporary files",
+          "roots": [
+            "{WINDOWS}\\Temp"
+          ],
+          "minimumAgeMinutes": 1440,
+          "stopUpdateServices": false,
+          "found": false,
+          "inputRuleId": "windows.unknown"
+        },
+        {
+          "ruleId": "windows.system-temp",
+          "displayName": "Windows temporary files",
+          "roots": [
+            "{WINDOWS}\\Temp"
+          ],
+          "minimumAgeMinutes": 1440,
+          "stopUpdateServices": false,
+          "found": false,
+          "inputRuleId": null
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Elevated_targets_are_fixed_and_ordered"
+  }
+]

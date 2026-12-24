@@ -1,20 +1,69 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! FPM cleanup engine (card V10-R2-01: `SafetyGuard`).
+//! FPM cleanup engine (cards V10-R2-01, V10-R2-02).
 //!
 //! The safety guard is the hard runtime veto for every cleanup rule. It is a data-driven
 //! decision over a normalised Windows path: the rule's own roots are the only places it may
 //! touch, and a static table refuses system folders, user document roots, FPM's own data,
-//! credential-like names, reparse points and user-whitelisted paths. The C# build remains the
-//! oracle (L31); deny/allow behaviour is checked with shared golden vectors in
-//! `contracts/golden/fpm-cleanup/safety-guard.json` and property tests for path tricks.
+//! credential-like names, reparse points and user-whitelisted paths.
+//!
+//! The rule catalog, the scanner and the review helpers (profiles, modes, groups, health
+//! handoff, text formatting, elevated targets) are the read-only half of the cleanup chain:
+//! the catalog expands the shared `data/cleanup/rules.json` against the real folders (or a
+//! test probe), and the scanner measures rule roots without deleting, moving or calling any
+//! shell API.
+//!
+//! The C# build remains the oracle (L31); behaviour is checked with shared golden vectors in
+//! `contracts/golden/fpm-cleanup/` and property tests for path tricks. Differences are listed
+//! in `docs/dev/PORT_DIFFERENCES.md`.
 
 #![forbid(unsafe_code)]
 
+mod catalog;
+mod discovery;
+mod elevated;
+mod environment;
 mod error;
+mod format;
+mod groups;
+mod health;
+mod probes;
+mod profiles;
 mod roots;
 mod safety;
+mod scanner;
 mod tables;
+mod text;
+mod validate;
 mod windows_path;
 
+pub use catalog::{Action, Confidence, Rule, RuleCatalog, Tier};
+pub use elevated::{
+    ElevatedCleanTarget, all as elevated_all, get as elevated_get, try_get as elevated_try_get,
+};
+pub use environment::{CatalogRoots, FsProbe, ProcessFs};
 pub use error::Error;
+pub use format::{format_bytes, format_delta};
+pub use groups::{
+    CleanupGroup, CleanupSelection, build_groups, summarize, summarize_all, tier_text,
+};
+pub use health::{
+    ALL_STAGES, HealthCleanupRequest, HealthStage, apply_request as health_apply_request,
+    includes_candidate as health_includes_candidate, includes_row as health_includes_row,
+    is_actionable,
+};
+pub use probes::{NoProcessProbe, NoRecycleBin, ProcessProbe, RecycleBinProbe};
+#[cfg(windows)]
+pub use probes::{WindowsProcessProbe, WindowsRecycleBinProbe};
+pub use profiles::{
+    CleanupMode, CleanupProfile, CleanupProfileKind, ONE_CLICK, apply_mode, find_mode,
+    includes as profile_includes, includes_candidate as profile_includes_candidate, modes,
+    profiles,
+};
 pub use safety::{NoWhitelist, SafetyGuard, SafetyVerdict, Whitelist};
+#[cfg(windows)]
+pub use scanner::scan_system;
+pub use scanner::{Measurement, ScanCandidate, ScanResult, measure, measure_at, scan, scan_at};
+pub use text::{
+    CleanupItemOutcome, DriveMeasurement, confidence_text, display_date, group_digits,
+    is_recycle_action, utc_date,
+};

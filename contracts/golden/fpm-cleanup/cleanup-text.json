@@ -1,0 +1,247 @@
+[
+  {
+    "schema": 1,
+    "name": "candidate-fields-and-text",
+    "input": {
+      "rows": [
+        {
+          "rule": {
+            "id": "windows.logs",
+            "category": "Windows cleanup",
+            "application": "Windows",
+            "name": "Windows log files",
+            "description": "CBS logs.",
+            "safetyNote": "Only the Logs folder.",
+            "rebuildImpact": "New logs are written.",
+            "tier": "Caution",
+            "confidence": "Verified",
+            "evidence": "",
+            "action": "DeleteContents",
+            "roots": [
+              "{WINDOWS}\\Logs"
+            ],
+            "extensions": [],
+            "minimumAgeMinutes": 0,
+            "requiresElevation": true,
+            "requiresAppClosed": false,
+            "processName": null
+          },
+          "roots": [
+            "{WINDOWS}\\Logs"
+          ],
+          "bytes": 2048,
+          "fileCount": 1234,
+          "folderCount": 3,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "rule": {
+            "id": "browser.edge",
+            "category": "Browser \u0026 app cache",
+            "application": "Microsoft Edge",
+            "name": "Microsoft Edge cache",
+            "description": "Cache.",
+            "safetyNote": "Cookies stay.",
+            "rebuildImpact": "Cache refills.",
+            "tier": "Safe",
+            "confidence": "Probable",
+            "evidence": "",
+            "action": "DeleteContents",
+            "roots": [
+              "C:\\Cache\\One",
+              "C:\\Cache\\Two"
+            ],
+            "extensions": [],
+            "minimumAgeMinutes": 0,
+            "requiresElevation": false,
+            "requiresAppClosed": true,
+            "processName": null
+          },
+          "roots": [
+            "C:\\Cache\\One",
+            "C:\\Cache\\Two"
+          ],
+          "bytes": 1536,
+          "fileCount": 2,
+          "folderCount": 0,
+          "isSelected": false,
+          "isRunning": true
+        },
+        {
+          "rule": {
+            "id": "windows.recycle-bin",
+            "category": "Windows cleanup",
+            "application": "Recycle Bin",
+            "name": "Recycle Bin",
+            "description": "Files in the bin.",
+            "safetyNote": "Shell API.",
+            "rebuildImpact": "Cannot be restored.",
+            "tier": "OptIn",
+            "confidence": "Verified",
+            "evidence": "",
+            "action": "EmptyRecycleBin",
+            "roots": [],
+            "extensions": [],
+            "minimumAgeMinutes": 0,
+            "requiresElevation": false,
+            "requiresAppClosed": false,
+            "processName": null
+          },
+          "roots": [],
+          "bytes": 0,
+          "fileCount": 0,
+          "folderCount": 0,
+          "isSelected": false,
+          "isRunning": false
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "title": "Windows log files",
+          "category": "Windows cleanup",
+          "application": "Windows",
+          "tierText": "Caution",
+          "confidenceText": "Verified",
+          "isOptIn": false,
+          "isCaution": true,
+          "sizeText": "2 KB",
+          "pathText": "{WINDOWS}\\Logs",
+          "detailText": "1,234 files \u00B7 3 subfolders \u00B7 Verified identity \u00B7 needs administrator rights",
+          "safetyText": "Only the Logs folder.",
+          "rebuildText": "New logs are written."
+        },
+        {
+          "title": "Microsoft Edge cache",
+          "category": "Browser \u0026 app cache",
+          "application": "Microsoft Edge",
+          "tierText": "Safe",
+          "confidenceText": "Probable",
+          "isOptIn": false,
+          "isCaution": false,
+          "sizeText": "1.5 KB",
+          "pathText": "C:\\Cache\\One\r\nC:\\Cache\\Two",
+          "detailText": "2 files \u00B7 Probable identity \u00B7 application is running",
+          "safetyText": "Cookies stay.",
+          "rebuildText": "Cache refills."
+        },
+        {
+          "title": "Recycle Bin",
+          "category": "Windows cleanup",
+          "application": "Recycle Bin",
+          "tierText": "Opt-in",
+          "confidenceText": "Verified",
+          "isOptIn": true,
+          "isCaution": false,
+          "sizeText": "0 B",
+          "pathText": "Recycle Bin",
+          "detailText": "0 files \u00B7 Verified identity",
+          "safetyText": "Shell API.",
+          "rebuildText": "Cannot be restored."
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Candidate_and_result_text_match_oracle"
+  },
+  {
+    "schema": 1,
+    "name": "scan-result-totals",
+    "input": {
+      "rows": [
+        {
+          "bytes": 2048,
+          "isSelected": true
+        },
+        {
+          "bytes": 1024,
+          "isSelected": true
+        },
+        {
+          "bytes": 0,
+          "isSelected": true
+        },
+        {
+          "bytes": 4096,
+          "isSelected": false
+        }
+      ]
+    },
+    "expected": {
+      "selectedBytes": 3072,
+      "selectableCount": 3,
+      "totalText": "7 KB found \u00B7 3 KB selected",
+      "notes": [
+        "note"
+      ]
+    },
+    "source": "CleanupLogicTests.Candidate_and_result_text_match_oracle"
+  },
+  {
+    "schema": 1,
+    "name": "outcome-and-drive-text",
+    "input": {
+      "outcomes": [
+        "Deleted",
+        "PartiallyDeleted",
+        "Quarantined",
+        "PartiallyQuarantined",
+        "DryRun",
+        "SkippedProtected",
+        "SkippedLocked",
+        "SkippedElevation",
+        "SkippedRunning",
+        "ChangedSinceScan",
+        "Failed"
+      ],
+      "drives": [
+        {
+          "drive": "C:",
+          "freeBefore": 1048576,
+          "freeAfter": 2097152
+        },
+        {
+          "drive": "D:",
+          "freeBefore": 2097152,
+          "freeAfter": 1048576
+        },
+        {
+          "drive": "E:",
+          "freeBefore": 1024,
+          "freeAfter": 1024
+        }
+      ]
+    },
+    "expected": {
+      "outcomeText": [
+        "DELETED",
+        "PARTIAL",
+        "QUARANTINED",
+        "PARTIAL_QUARANTINE",
+        "DRYRUN",
+        "SKIPPED_PROTECTED",
+        "SKIPPED_LOCKED",
+        "SKIPPED_ELEVATION",
+        "SKIPPED_RUNNING",
+        "CHANGED_SINCE_SCAN",
+        "FAILED"
+      ],
+      "drives": [
+        {
+          "delta": 1048576,
+          "text": "C: 1 MB \u2192 2 MB free (\u002B1 MB)"
+        },
+        {
+          "delta": -1048576,
+          "text": "D: 2 MB \u2192 1 MB free (-1 MB)"
+        },
+        {
+          "delta": 0,
+          "text": "E: 1 KB \u2192 1 KB free (\u002B0 B)"
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Outcome_and_drive_text_match_oracle"
+  }
+]

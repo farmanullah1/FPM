@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-/// Error returned when the safety guard cannot load its environment or data table.
+/// Error returned when the safety guard or rule catalog cannot load its environment or data.
 ///
 /// Messages are technical diagnostics only; user-facing text belongs to `fpm-i18n`.
 #[derive(Debug)]
@@ -29,6 +29,16 @@ pub enum Error {
         /// What is wrong with the table.
         reason: String,
     },
+    /// The embedded rule document is not valid JSON.
+    InvalidRulesJson {
+        /// Underlying JSON parser error.
+        source: serde_json::Error,
+    },
+    /// The embedded rule document has an unsupported schema or invalid entry.
+    InvalidRulesData {
+        /// What is wrong with the rule document.
+        reason: String,
+    },
 }
 
 impl fmt::Display for Error {
@@ -46,6 +56,12 @@ impl fmt::Display for Error {
             Self::InvalidSafetyData { reason } => {
                 write!(formatter, "invalid safety table: {reason}")
             }
+            Self::InvalidRulesJson { source } => {
+                write!(formatter, "rule catalog is not valid JSON: {source}")
+            }
+            Self::InvalidRulesData { reason } => {
+                write!(formatter, "invalid rule catalog: {reason}")
+            }
         }
     }
 }
@@ -53,10 +69,11 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            Self::InvalidJson { source } => Some(source),
+            Self::InvalidJson { source } | Self::InvalidRulesJson { source } => Some(source),
             Self::EnvironmentMissing { .. }
             | Self::InvalidEnvironment { .. }
-            | Self::InvalidSafetyData { .. } => None,
+            | Self::InvalidSafetyData { .. }
+            | Self::InvalidRulesData { .. } => None,
         }
     }
 }
@@ -88,6 +105,14 @@ mod tests {
             data.to_string(),
             "invalid safety table: deniedSubtrees must not be empty"
         );
+
+        let rules = Error::InvalidRulesData {
+            reason: "rules must not be empty".to_owned(),
+        };
+        assert_eq!(
+            rules.to_string(),
+            "invalid rule catalog: rules must not be empty"
+        );
     }
 
     #[test]
@@ -100,5 +125,14 @@ mod tests {
                 .starts_with("safety table is not valid JSON: ")
         );
         assert!(std::error::Error::source(&error).is_some());
+
+        let source = serde_json::from_str::<serde_json::Value>("{").expect_err("invalid JSON");
+        let rules = Error::InvalidRulesJson { source };
+        assert!(
+            rules
+                .to_string()
+                .starts_with("rule catalog is not valid JSON: ")
+        );
+        assert!(std::error::Error::source(&rules).is_some());
     }
 }

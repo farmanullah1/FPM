@@ -1,0 +1,239 @@
+[
+  {
+    "schema": 1,
+    "name": "groups-order-and-worst-tier",
+    "input": {
+      "rows": [
+        {
+          "number": 1,
+          "ruleId": "windows.temp",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 2048,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 2,
+          "ruleId": "ai.cache",
+          "category": "AI \u0026 IDE cleanup",
+          "tier": "Safe",
+          "bytes": 4096,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 3,
+          "ruleId": "windows.update",
+          "category": "Windows cleanup",
+          "tier": "Caution",
+          "bytes": 1024,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 4,
+          "ruleId": "browser.edge",
+          "category": "Browser \u0026 app cache",
+          "tier": "Safe",
+          "bytes": 8192,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 5,
+          "ruleId": "misc.unknown",
+          "category": "Other cache",
+          "tier": "Safe",
+          "bytes": 1024,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 6,
+          "ruleId": "windows.zero",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 0,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 7,
+          "ruleId": "logs.crash",
+          "category": "Logs \u0026 crash reports",
+          "tier": "Caution",
+          "bytes": 512,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 8,
+          "ruleId": "dev.cache",
+          "category": "Developer cache",
+          "tier": "Safe",
+          "bytes": 512,
+          "isSelected": false,
+          "isRunning": false
+        }
+      ]
+    },
+    "expected": {
+      "groups": [
+        {
+          "key": "AI \u0026 IDE cleanup",
+          "title": "AI \u0026 IDE",
+          "iconKey": "AiIde",
+          "bytes": 4096,
+          "sizeText": "4 KB",
+          "countText": "1 row",
+          "tier": "Safe",
+          "tierText": "Safe",
+          "rowNumbers": [
+            2
+          ]
+        },
+        {
+          "key": "Developer cache",
+          "title": "Developer",
+          "iconKey": "DevCache",
+          "bytes": 512,
+          "sizeText": "512 B",
+          "countText": "1 row",
+          "tier": "Safe",
+          "tierText": "Safe",
+          "rowNumbers": [
+            8
+          ]
+        },
+        {
+          "key": "Browser \u0026 app cache",
+          "title": "Browser \u0026 apps",
+          "iconKey": "BrowserCache",
+          "bytes": 8192,
+          "sizeText": "8 KB",
+          "countText": "1 row",
+          "tier": "Safe",
+          "tierText": "Safe",
+          "rowNumbers": [
+            4
+          ]
+        },
+        {
+          "key": "Windows cleanup",
+          "title": "Windows",
+          "iconKey": "Temp",
+          "bytes": 3072,
+          "sizeText": "3 KB",
+          "countText": "3 rows",
+          "tier": "Caution",
+          "tierText": "Caution",
+          "rowNumbers": [
+            1,
+            6,
+            3
+          ]
+        },
+        {
+          "key": "Logs \u0026 crash reports",
+          "title": "Logs \u0026 crash",
+          "iconKey": "Logs",
+          "bytes": 512,
+          "sizeText": "512 B",
+          "countText": "1 row",
+          "tier": "Caution",
+          "tierText": "Caution",
+          "rowNumbers": [
+            7
+          ]
+        },
+        {
+          "key": "Other cache",
+          "title": "Other cache",
+          "iconKey": "Cache",
+          "bytes": 1024,
+          "sizeText": "1 KB",
+          "countText": "1 row",
+          "tier": "Safe",
+          "tierText": "Safe",
+          "rowNumbers": [
+            5
+          ]
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Groups_follow_section_order_and_report_worst_tier"
+  },
+  {
+    "schema": 1,
+    "name": "summarize-and-filter",
+    "input": {
+      "rows": [
+        {
+          "number": 1,
+          "ruleId": "a.one",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 2048,
+          "isSelected": true,
+          "isRunning": false
+        },
+        {
+          "number": 2,
+          "ruleId": "a.two",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 1024,
+          "isSelected": true,
+          "isRunning": false
+        },
+        {
+          "number": 3,
+          "ruleId": "a.zero",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 0,
+          "isSelected": true,
+          "isRunning": false
+        },
+        {
+          "number": 4,
+          "ruleId": "a.off",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 4096,
+          "isSelected": false,
+          "isRunning": false
+        }
+      ],
+      "filterRuleIds": [
+        "a.two"
+      ],
+      "emptyRows": []
+    },
+    "expected": {
+      "all": {
+        "count": 2,
+        "bytes": 3072,
+        "sizeText": "3 KB",
+        "summaryText": "2 selected \u00B7 3 KB potential recovery",
+        "isEmpty": false
+      },
+      "filtered": {
+        "count": 1,
+        "bytes": 1024,
+        "sizeText": "1 KB",
+        "summaryText": "1 selected \u00B7 1 KB potential recovery",
+        "isEmpty": false
+      },
+      "empty": {
+        "count": 0,
+        "bytes": 0,
+        "sizeText": "0 B",
+        "summaryText": "Nothing selected",
+        "isEmpty": true
+      }
+    },
+    "source": "CleanupLogicTests.Summarize_returns_selected_rows_and_summary_text"
+  }
+]

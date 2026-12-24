@@ -1,0 +1,155 @@
+[
+  {
+    "schema": 1,
+    "name": "apply-modes",
+    "input": {
+      "rows": [
+        {
+          "number": 0,
+          "ruleId": "windows.temp",
+          "category": "Windows cleanup",
+          "tier": "Safe",
+          "bytes": 100,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 1,
+          "ruleId": "windows.update",
+          "category": "Windows cleanup",
+          "tier": "Caution",
+          "bytes": 200,
+          "isSelected": true,
+          "isRunning": false
+        },
+        {
+          "number": 2,
+          "ruleId": "dev.nuget",
+          "category": "Developer cache",
+          "tier": "Safe",
+          "bytes": 300,
+          "isSelected": true,
+          "isRunning": false
+        },
+        {
+          "number": 3,
+          "ruleId": "browser.chrome",
+          "category": "Browser \u0026 app cache",
+          "tier": "Safe",
+          "bytes": 400,
+          "isSelected": false,
+          "isRunning": false
+        },
+        {
+          "number": 4,
+          "ruleId": "ai.cursor",
+          "category": "AI \u0026 IDE cleanup",
+          "tier": "Safe",
+          "bytes": 500,
+          "isSelected": true,
+          "isRunning": true
+        },
+        {
+          "number": 5,
+          "ruleId": "dev.credentials",
+          "category": "Developer cache",
+          "tier": "OptIn",
+          "bytes": 600,
+          "isSelected": false,
+          "isRunning": false
+        }
+      ],
+      "cases": [
+        {
+          "modeId": "one-click"
+        },
+        {
+          "modeId": "developer"
+        },
+        {
+          "modeId": "browsers"
+        },
+        {
+          "modeId": "windows"
+        },
+        {
+          "modeId": "CUSTOM"
+        },
+        {
+          "modeId": "from-health-check"
+        }
+      ]
+    },
+    "expected": {
+      "results": [
+        {
+          "ticked": 3,
+          "selected": [
+            true,
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 1,
+          "selected": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 1,
+          "selected": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 1,
+          "selected": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 4,
+          "selected": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 3,
+          "selected": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Modes_tick_only_their_profile_rows"
+  }
+]

@@ -111,6 +111,9 @@
     if (typeof S.showLanguageCard === 'function') {
       S.showLanguageCard();
     }
+    if (typeof S.showCleanupCard === 'function') {
+      S.showCleanupCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

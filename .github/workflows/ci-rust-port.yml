@@ -24,7 +24,7 @@ jobs:
         run: rustup show active-toolchain
       - name: Format (FPM crates that already exist)
         working-directory: rust
-        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-alpha -p fpm-core -p fpm-cleanup
+        run: cargo fmt --check -p fpm-dl-framing -p fpm-dl-ipc -p fpm-dl-motw -p fpm-dl-store -p fpm-dl-atomic -p fpm-alpha -p fpm-core -p fpm-win -p fpm-cleanup
       - name: Clippy
         working-directory: rust
         run: cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings

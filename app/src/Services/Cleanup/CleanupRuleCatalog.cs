@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-using System.Diagnostics;
 using PCManager.Core.Elevation;
 using PCManager.Core.Models;
 using PCManager.Services.Abstractions;
@@ -17,22 +16,19 @@ namespace PCManager.Services.Cleanup;
 /// </summary>
 public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
 {
-    private static readonly string LocalAppData =
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+    private readonly CleanupCatalogEnvironment _environment;
 
-    private static readonly string RoamingAppData =
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+    private string LocalAppData => _environment.LocalAppData;
 
-    private static readonly string UserProfile =
-        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    private string RoamingAppData => _environment.RoamingAppData;
 
-    private static readonly string ProgramData =
-        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+    private string UserProfile => _environment.UserProfile;
 
-    private static readonly string WindowsFolder =
-        Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+    private string ProgramData => _environment.ProgramData;
 
-    private static readonly string TempPath = Path.GetTempPath();
+    private string WindowsFolder => _environment.WindowsFolder;
+
+    private string TempPath => _environment.TempPath;
 
     private static readonly TimeSpan TempMinimumAge = TimeSpan.FromHours(24);
 
@@ -52,8 +48,13 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
     private readonly Lazy<IReadOnlyList<CleanupRule>> _rules;
     private readonly Lazy<IReadOnlyList<string>> _notes;
 
-    public CleanupRuleCatalog()
+    public CleanupRuleCatalog() : this(CleanupCatalogEnvironment.FromProcess())
     {
+    }
+
+    internal CleanupRuleCatalog(CleanupCatalogEnvironment environment)
+    {
+        _environment = environment;
         _rules = new Lazy<IReadOnlyList<CleanupRule>>(BuildRules);
         _notes = new Lazy<IReadOnlyList<string>>(BuildNotes);
     }
@@ -62,17 +63,17 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
 
     public IReadOnlyList<string> GetDiscoveryNotes() => _notes.Value;
 
-    private static IReadOnlyList<CleanupRule> BuildRules()
+    private IReadOnlyList<CleanupRule> BuildRules()
     {
         var rules = new List<CleanupRule>();
 
         // Machine-wide rules share their roots and age with the elevated helper. The helper can
         // only ever receive these ids, so the review table and the deletion cannot drift apart.
-        ElevatedCleanTarget systemTemp = ElevatedCleanTargets.Get("windows.system-temp");
-        ElevatedCleanTarget updateCache = ElevatedCleanTargets.Get("windows.update-cache");
-        ElevatedCleanTarget windowsLogs = ElevatedCleanTargets.Get("windows.logs");
-        ElevatedCleanTarget prefetch = ElevatedCleanTargets.Get("windows.prefetch");
-        ElevatedCleanTarget patchCache = ElevatedCleanTargets.Get("windows.patchcache");
+        ElevatedCleanTarget systemTemp = _environment.ElevatedTarget("windows.system-temp");
+        ElevatedCleanTarget updateCache = _environment.ElevatedTarget("windows.update-cache");
+        ElevatedCleanTarget windowsLogs = _environment.ElevatedTarget("windows.logs");
+        ElevatedCleanTarget prefetch = _environment.ElevatedTarget("windows.prefetch");
+        ElevatedCleanTarget patchCache = _environment.ElevatedTarget("windows.patchcache");
 
         // ------------------------- Windows temp & diagnostics -------------------------
         rules.Add(new CleanupRule
@@ -377,7 +378,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         return rules;
     }
 
-    private static void AddBrowser(List<CleanupRule> rules, string id, string name, string processName, string userData)
+    private void AddBrowser(List<CleanupRule> rules, string id, string name, string processName, string userData)
     {
         string[] profiles = DiscoverChildFolders(userData, profile =>
         {
@@ -407,7 +408,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
             {
                 string cache = Path.Combine(profile, cacheName);
 
-                if (Directory.Exists(cache))
+                if (_environment.DirectoryExists(cache))
                 {
                     roots.Add(cache);
                 }
@@ -437,7 +438,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         });
     }
 
-    private static void AddDevRule(
+    private void AddDevRule(
         List<CleanupRule> rules,
         string id,
         string application,
@@ -448,14 +449,14 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         string[] roots,
         string marker)
     {
-        string[] existing = roots.Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        string[] existing = roots.Where(_environment.DirectoryExists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
         if (existing.Length == 0)
         {
             return;
         }
 
-        bool verified = existing.Any(root => Directory.Exists(Path.Combine(root, marker)));
+        bool verified = existing.Any(root => _environment.DirectoryExists(Path.Combine(root, marker)));
 
         rules.Add(new CleanupRule
         {
@@ -473,9 +474,9 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         });
     }
 
-    private static void AddAiApp(List<CleanupRule> rules, string id, string application, string[] knownRoots)
+    private void AddAiApp(List<CleanupRule> rules, string id, string application, string[] knownRoots)
     {
-        string[] roots = knownRoots.Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        string[] roots = knownRoots.Where(_environment.DirectoryExists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
         if (roots.Length == 0)
         {
@@ -490,7 +491,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
             {
                 string candidate = Path.Combine(root, junk);
 
-                if (Directory.Exists(candidate))
+                if (_environment.DirectoryExists(candidate))
                 {
                     caches.Add(candidate);
                 }
@@ -504,8 +505,8 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
 
         // A profile marker is verified evidence that the folder belongs to this application.
         bool verified = roots.Any(root =>
-            File.Exists(Path.Combine(root, "Local State")) ||
-            File.Exists(Path.Combine(root, "Preferences")));
+            _environment.FileExists(Path.Combine(root, "Local State")) ||
+            _environment.FileExists(Path.Combine(root, "Preferences")));
 
         rules.Add(new CleanupRule
         {
@@ -525,18 +526,18 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         });
     }
 
-    private static string[] DiscoverChildFolders(string parent, Func<string, string?> select)
+    private string[] DiscoverChildFolders(string parent, Func<string, string?> select)
     {
         try
         {
-            if (!Directory.Exists(parent))
+            if (!_environment.DirectoryExists(parent))
             {
                 return Array.Empty<string>();
             }
 
-            return Directory.GetDirectories(parent)
+            return _environment.GetDirectories(parent)
                 .Select(select)
-                .Where(path => path is not null && Directory.Exists(path))
+                .Where(path => path is not null && _environment.DirectoryExists(path))
                 .Select(path => path!)
                 .ToArray();
         }
@@ -546,7 +547,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
         }
     }
 
-    private static IReadOnlyList<string> BuildNotes()
+    private IReadOnlyList<string> BuildNotes()
     {
         var notes = new List<string>();
 
@@ -559,11 +560,11 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
             Path.Combine(UserProfile, ".omnirush")
         };
 
-        string[] existing = omnirushRoots.Where(Directory.Exists).ToArray();
+        string[] existing = omnirushRoots.Where(_environment.DirectoryExists).ToArray();
 
         if (existing.Length > 0)
         {
-            bool hasKnownCache = existing.Any(root => AiJunkFolders.Any(junk => Directory.Exists(Path.Combine(root, junk))));
+            bool hasKnownCache = existing.Any(root => AiJunkFolders.Any(junk => _environment.DirectoryExists(Path.Combine(root, junk))));
 
             if (!hasKnownCache)
             {
@@ -571,7 +572,7 @@ public sealed class CleanupRuleCatalog : ICleanupRuleCatalog
             }
         }
 
-        if (Debugger.IsAttached)
+        if (_environment.DebugAttached)
         {
             notes.Add("Debug build: cleanup log is %LOCALAPPDATA%\\FarmanullahPCManager\\logs\\cleanup_log.txt.");
         }

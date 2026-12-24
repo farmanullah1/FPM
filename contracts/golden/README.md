@@ -63,7 +63,7 @@ file from the C# tests:
 ```bash
 # From the repo root (Git Bash)
 FPM_EXPORT_GOLDEN=1 dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
-  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests"
+  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests|FullyQualifiedName~Cleanup"
 ```
 
 ```powershell
@@ -78,7 +78,7 @@ Normal check (no environment variable):
 
 ```bash
 dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj \
-  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests"
+  --filter "FullyQualifiedName~GoldenVectorExporterTests|FullyQualifiedName~CoreGoldenVectorExporterTests|FullyQualifiedName~SafetyGuardGoldenVectorExporterTests|FullyQualifiedName~Cleanup"
 ```
 
 The test-only Rust crate `fpm-golden` (`rust/crates/golden`) loads every file under
@@ -100,7 +100,19 @@ Currently exported components:
 | `fpm-rules` | `fpm-rules/engine-sequences.json` | 4 | `RuleGoldenTests` |
 | `fpm-rules` | `fpm-rules/engine-matchers.json` | 4 | `RuleGoldenTests` |
 | `fpm-rules` | `fpm-rules/engine-overrides-loader.json` | 5 | `RuleGoldenTests` |
-| `fpm-cleanup` | `fpm-cleanup/safety-guard.json` | 15 | `SafetyGuardGoldenVectorExporterTests` |
+| `fpm-cleanup` | `fpm-cleanup/safety-guard.json` | 15 | `SafetyGuardTests` |
+| `fpm-cleanup` | `fpm-cleanup/rule-catalog-empty.json` | 1 | `CleanupCatalogTests` |
+| `fpm-cleanup` | `fpm-cleanup/rule-catalog-browsers-ai.json` | 1 | `CleanupCatalogTests` |
+| `fpm-cleanup` | `fpm-cleanup/rule-catalog-dev-probable.json` | 1 | `CleanupCatalogTests` |
+| `fpm-cleanup` | `fpm-cleanup/scanner-measure.json` | 3 | `CleanupScannerTests` |
+| `fpm-cleanup` | `fpm-cleanup/scanner-scan.json` | 1 | `CleanupScannerTests` |
+| `fpm-cleanup` | `fpm-cleanup/byte-formatter.json` | 1 | `CleanupByteFormatterTests` |
+| `fpm-cleanup` | `fpm-cleanup/cleanup-profiles.json` | 2 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/cleanup-modes.json` | 1 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/cleanup-groups.json` | 2 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/cleanup-health.json` | 2 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/cleanup-text.json` | 3 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/elevated-targets.json` | 1 | `CleanupLogicTests` |
 
 ## Rules for new vectors
 

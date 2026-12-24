@@ -17,6 +17,7 @@ tauri = "=2.13.1"
 fpm-ui = { path = "../ui" }
 fpm-nav = { path = "../nav" }
 fpm-features = { path = "../features" }
+fpm-cleanup = { path = "../cleanup" }
 fpm-settings = { path = "../settings" }
 fpm-i18n = { path = "../i18n" }
 serde = { version = "1.0", features = ["derive"] }

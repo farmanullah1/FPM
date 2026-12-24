@@ -1,0 +1,264 @@
+[
+  {
+    "schema": 1,
+    "name": "scan-filters-orders-and-selects-rows",
+    "input": {
+      "rules": [
+        {
+          "id": "test.safe",
+          "category": "Test cache",
+          "application": "Test app",
+          "name": "test.safe",
+          "description": "Test rule",
+          "safetyNote": "Test safety note",
+          "rebuildImpact": "Test rebuild",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{ROOT}\\safe"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 30,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "test.recycle",
+          "category": "Windows cleanup",
+          "application": "Recycle Bin",
+          "name": "Recycle Bin",
+          "description": "Files already in the Recycle Bin.",
+          "safetyNote": "Emptied through the shell API.",
+          "rebuildImpact": "Deleted files cannot be restored.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "EmptyRecycleBin",
+          "roots": [],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "test.caution",
+          "category": "Test cache",
+          "application": "Test app",
+          "name": "test.caution",
+          "description": "Test rule",
+          "safetyNote": "Test safety note",
+          "rebuildImpact": "Test rebuild",
+          "tier": "Caution",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{ROOT}\\caution"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "test.app-closed",
+          "category": "Browser \u0026 app cache",
+          "application": "Test browser",
+          "name": "Test cache",
+          "description": "Cache while the app is closed.",
+          "safetyNote": "Cache only.",
+          "rebuildImpact": "Cache refills.",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{ROOT}\\appclosed"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": true,
+          "processName": "fpm-no-such-process"
+        },
+        {
+          "id": "test.zero",
+          "category": "Test cache",
+          "application": "Test app",
+          "name": "test.zero",
+          "description": "Test rule",
+          "safetyNote": "Test safety note",
+          "rebuildImpact": "Test rebuild",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{ROOT}\\zero"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 0,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        },
+        {
+          "id": "test.filtered",
+          "category": "Filtered",
+          "application": "Test app",
+          "name": "test.filtered",
+          "description": "Test rule",
+          "safetyNote": "Test safety note",
+          "rebuildImpact": "Test rebuild",
+          "tier": "Safe",
+          "confidence": "Verified",
+          "evidence": "",
+          "action": "DeleteContents",
+          "roots": [
+            "{ROOT}\\blocked",
+            "{ROOT}\\fresh"
+          ],
+          "extensions": [],
+          "minimumAgeMinutes": 60,
+          "requiresElevation": false,
+          "requiresAppClosed": false,
+          "processName": null
+        }
+      ],
+      "files": [
+        {
+          "path": "safe/old.bin",
+          "bytes": 100,
+          "ageMinutes": 120
+        },
+        {
+          "path": "safe/sub/old.log",
+          "bytes": 50,
+          "ageMinutes": 90
+        },
+        {
+          "path": "caution/c.bin",
+          "bytes": 200,
+          "ageMinutes": 120
+        },
+        {
+          "path": "appclosed/a.bin",
+          "bytes": 400,
+          "ageMinutes": 120
+        },
+        {
+          "path": "zero/z.bin",
+          "bytes": 0,
+          "ageMinutes": 120
+        },
+        {
+          "path": "blocked/x.bin",
+          "bytes": 500,
+          "ageMinutes": 120
+        },
+        {
+          "path": "fresh/y.bin",
+          "bytes": 600,
+          "ageMinutes": 5
+        }
+      ],
+      "whitelist": [
+        "{ROOT}\\blocked"
+      ],
+      "recycleBinBytes": 4096,
+      "runningProcesses": []
+    },
+    "expected": {
+      "items": [
+        {
+          "number": 1,
+          "ruleId": "test.safe",
+          "roots": [
+            "{ROOT}\\safe"
+          ],
+          "bytes": 150,
+          "fileCount": 2,
+          "folderCount": 1,
+          "isSelected": true,
+          "isRunning": false,
+          "sizeText": "150 B",
+          "tierText": "Safe",
+          "confidenceText": "Verified",
+          "pathText": "{ROOT}\\safe"
+        },
+        {
+          "number": 2,
+          "ruleId": "test.recycle",
+          "roots": [],
+          "bytes": 4096,
+          "fileCount": 0,
+          "folderCount": 0,
+          "isSelected": true,
+          "isRunning": false,
+          "sizeText": "4 KB",
+          "tierText": "Safe",
+          "confidenceText": "Verified",
+          "pathText": "Recycle Bin"
+        },
+        {
+          "number": 3,
+          "ruleId": "test.caution",
+          "roots": [
+            "{ROOT}\\caution"
+          ],
+          "bytes": 200,
+          "fileCount": 1,
+          "folderCount": 0,
+          "isSelected": false,
+          "isRunning": false,
+          "sizeText": "200 B",
+          "tierText": "Caution",
+          "confidenceText": "Verified",
+          "pathText": "{ROOT}\\caution"
+        },
+        {
+          "number": 4,
+          "ruleId": "test.app-closed",
+          "roots": [
+            "{ROOT}\\appclosed"
+          ],
+          "bytes": 400,
+          "fileCount": 1,
+          "folderCount": 0,
+          "isSelected": true,
+          "isRunning": false,
+          "sizeText": "400 B",
+          "tierText": "Safe",
+          "confidenceText": "Verified",
+          "pathText": "{ROOT}\\appclosed"
+        },
+        {
+          "number": 5,
+          "ruleId": "test.zero",
+          "roots": [
+            "{ROOT}\\zero"
+          ],
+          "bytes": 0,
+          "fileCount": 1,
+          "folderCount": 0,
+          "isSelected": true,
+          "isRunning": false,
+          "sizeText": "0 B",
+          "tierText": "Safe",
+          "confidenceText": "Verified",
+          "pathText": "{ROOT}\\zero"
+        }
+      ],
+      "notes": [],
+      "selectedBytes": 4646,
+      "selectableCount": 4,
+      "totalText": "4.73 KB found \u00B7 4.54 KB selected"
+    },
+    "source": "CleanupScannerTests.Scan_filters_orders_and_selects_rows"
+  }
+]

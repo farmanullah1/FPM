@@ -169,3 +169,6 @@ Desktop.ini
 
 # WPF generates these beside the project during XAML compilation
 *_wpftmp.csproj
+
+# Tauri generates these schema files during build
+/rust/crates/app-shell/gen/

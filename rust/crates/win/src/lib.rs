@@ -18,7 +18,9 @@
 mod error;
 mod pipe;
 mod reg;
+mod system;
 
 pub use error::WinError;
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
+pub use system::{CalendarDate, local_date, process_is_running, recycle_bin_size, utc_date};

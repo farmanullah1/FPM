@@ -1441,6 +1441,7 @@ dependencies = [
 name = "fpm-app-shell"
 version = "0.1.0"
 dependencies = [
+ "fpm-cleanup",
  "fpm-features",
  "fpm-i18n",
  "fpm-nav",
@@ -1467,6 +1468,7 @@ version = "0.1.0"
 dependencies = [
  "fpm-core",
  "fpm-golden",
+ "fpm-win",
  "proptest",
  "serde",
  "serde_json",

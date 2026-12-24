@@ -7,6 +7,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod appearance;
+mod cleanup;
 mod language;
 mod shell;
 
@@ -55,6 +56,12 @@ fn set_language(request: String) -> Result<String, String> {
     language::set_language(&request)
 }
 
+/// Run one read-only cleanup scan for the Storage page and return its JSON rows.
+#[tauri::command]
+fn cleanup_scan() -> Result<String, String> {
+    cleanup::cleanup_scan()
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -90,6 +97,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             check_accent,
             save_appearance,
             set_language,
+            cleanup_scan,
             minimize_window,
             toggle_maximize,
             close_window

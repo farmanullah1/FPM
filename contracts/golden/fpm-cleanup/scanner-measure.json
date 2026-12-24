@@ -1,0 +1,93 @@
+[
+  {
+    "schema": 1,
+    "name": "minimum-age-and-recursion",
+    "input": {
+      "files": [
+        {
+          "path": "old.bin",
+          "bytes": 100,
+          "ageMinutes": 120
+        },
+        {
+          "path": "fresh.bin",
+          "bytes": 50,
+          "ageMinutes": 5
+        },
+        {
+          "path": "sub/older.log",
+          "bytes": 300,
+          "ageMinutes": 200
+        }
+      ],
+      "minimumAgeMinutes": 60,
+      "extensions": []
+    },
+    "expected": {
+      "bytes": 400,
+      "fileCount": 2,
+      "folderCount": 1,
+      "hasOldest": true,
+      "hasNewest": true
+    },
+    "source": "CleanupScannerGoldenVectorExporterTests.CleanupScannerTests.Minimum_age_and_recursion"
+  },
+  {
+    "schema": 1,
+    "name": "extension-filter-keeps-only-matching-old-files",
+    "input": {
+      "files": [
+        {
+          "path": "a.part",
+          "bytes": 10,
+          "ageMinutes": 100
+        },
+        {
+          "path": "b.exe",
+          "bytes": 20,
+          "ageMinutes": 100
+        },
+        {
+          "path": "c.part",
+          "bytes": 40,
+          "ageMinutes": 10
+        },
+        {
+          "path": "sub/d.mdm",
+          "bytes": 7,
+          "ageMinutes": 200
+        }
+      ],
+      "minimumAgeMinutes": 30,
+      "extensions": [
+        ".part",
+        ".mdm"
+      ]
+    },
+    "expected": {
+      "bytes": 17,
+      "fileCount": 2,
+      "folderCount": 1,
+      "hasOldest": true,
+      "hasNewest": true
+    },
+    "source": "CleanupScannerGoldenVectorExporterTests.CleanupScannerTests.Extension_filter_keeps_only_matching_old_files"
+  },
+  {
+    "schema": 1,
+    "name": "empty-root-measures-nothing",
+    "input": {
+      "files": [],
+      "minimumAgeMinutes": 0,
+      "extensions": []
+    },
+    "expected": {
+      "bytes": 0,
+      "fileCount": 0,
+      "folderCount": 0,
+      "hasOldest": false,
+      "hasNewest": false
+    },
+    "source": "CleanupScannerGoldenVectorExporterTests.CleanupScannerTests.Empty_root_measures_nothing"
+  }
+]

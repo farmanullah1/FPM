@@ -1,0 +1,246 @@
+[
+  {
+    "schema": 1,
+    "name": "requests-and-button-text",
+    "input": {
+      "requests": [
+        {
+          "stages": [
+            "Space"
+          ],
+          "cards": 1,
+          "bytes": 2048
+        },
+        {
+          "stages": [],
+          "cards": 0,
+          "bytes": 0
+        },
+        {
+          "stages": [
+            "UsageTraces",
+            "Network"
+          ],
+          "cards": 2,
+          "bytes": 1536
+        },
+        {
+          "stages": [
+            "Space",
+            "UsageTraces"
+          ],
+          "cards": 3,
+          "bytes": 1048576
+        }
+      ]
+    },
+    "expected": {
+      "requests": [
+        {
+          "isEmpty": false,
+          "includesSpace": true,
+          "buttonText": "Optimize now \u00B7 1 \u00B7 2 KB"
+        },
+        {
+          "isEmpty": true,
+          "includesSpace": false,
+          "buttonText": "Optimize now"
+        },
+        {
+          "isEmpty": false,
+          "includesSpace": false,
+          "buttonText": "Optimize now \u00B7 2 \u00B7 1.5 KB"
+        },
+        {
+          "isEmpty": false,
+          "includesSpace": true,
+          "buttonText": "Optimize now \u00B7 3 \u00B7 1 MB"
+        }
+      ],
+      "actionable": {
+        "PcInformation": false,
+        "Network": false,
+        "Space": true,
+        "Apps": false,
+        "UsageTraces": false,
+        "Defaults": false,
+        "Startup": false
+      }
+    },
+    "source": "CleanupLogicTests.Health_request_and_selection_match_oracle"
+  },
+  {
+    "schema": 1,
+    "name": "apply-selection",
+    "input": {
+      "rows": [
+        {
+          "tier": "Safe",
+          "bytes": 2048,
+          "isSelected": false
+        },
+        {
+          "tier": "Caution",
+          "bytes": 1024,
+          "isSelected": false
+        },
+        {
+          "tier": "OptIn",
+          "bytes": 4096,
+          "isSelected": true
+        },
+        {
+          "tier": "Safe",
+          "bytes": 0,
+          "isSelected": false
+        }
+      ],
+      "cases": [
+        {
+          "request": {
+            "stages": [
+              "Space"
+            ],
+            "cards": 1,
+            "bytes": 2048
+          },
+          "rows": [
+            {
+              "tier": "Safe",
+              "bytes": 2048,
+              "isSelected": false
+            },
+            {
+              "tier": "Caution",
+              "bytes": 1024,
+              "isSelected": false
+            },
+            {
+              "tier": "OptIn",
+              "bytes": 4096,
+              "isSelected": true
+            },
+            {
+              "tier": "Safe",
+              "bytes": 0,
+              "isSelected": false
+            }
+          ]
+        },
+        {
+          "request": {
+            "stages": [
+              "UsageTraces"
+            ],
+            "cards": 1,
+            "bytes": 2048
+          },
+          "rows": [
+            {
+              "tier": "Safe",
+              "bytes": 2048,
+              "isSelected": false
+            },
+            {
+              "tier": "Caution",
+              "bytes": 1024,
+              "isSelected": false
+            },
+            {
+              "tier": "OptIn",
+              "bytes": 4096,
+              "isSelected": true
+            },
+            {
+              "tier": "Safe",
+              "bytes": 0,
+              "isSelected": false
+            }
+          ]
+        },
+        {
+          "request": {
+            "stages": [
+              "Space",
+              "Network"
+            ],
+            "cards": 2,
+            "bytes": 4096
+          },
+          "rows": [
+            {
+              "tier": "Safe",
+              "bytes": 2048,
+              "isSelected": false
+            },
+            {
+              "tier": "Caution",
+              "bytes": 1024,
+              "isSelected": false
+            },
+            {
+              "tier": "OptIn",
+              "bytes": 4096,
+              "isSelected": true
+            },
+            {
+              "tier": "Safe",
+              "bytes": 0,
+              "isSelected": false
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "results": [
+        {
+          "ticked": 2,
+          "selected": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "includes": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 0,
+          "selected": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "includes": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "ticked": 2,
+          "selected": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "includes": [
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    "source": "CleanupLogicTests.Health_request_and_selection_match_oracle"
+  }
+]

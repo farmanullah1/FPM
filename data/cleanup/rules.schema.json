@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fpm/cleanup/rules.schema.json",
+  "title": "FPM cleanup rule catalog",
+  "description": "Built-in cleanup rules and discovery configuration. Paths start with an environment token ({USER_PROFILE}, {LOCAL_APPDATA}, {ROAMING_APPDATA}, {PROGRAM_DATA}, {WINDOWS}, {TEMP}) so no personal machine path is stored. {TEMP} resolves to the user temp folder including its trailing separator. Adding a cache is one role row plus tests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "aiJunkFolders",
+    "chromiumCacheFolders",
+    "chromiumProfileFolders",
+    "chromiumProfilePrefixes",
+    "firefoxProfileCacheFolder",
+    "aiProfileMarkers",
+    "omnirushRoots",
+    "omnirushNote",
+    "debugNote",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "aiJunkFolders": {
+      "$ref": "#/$defs/folderNames"
+    },
+    "chromiumCacheFolders": {
+      "$ref": "#/$defs/relativePaths"
+    },
+    "chromiumProfileFolders": {
+      "$ref": "#/$defs/folderNames"
+    },
+    "chromiumProfilePrefixes": {
+      "$ref": "#/$defs/folderNames"
+    },
+    "firefoxProfileCacheFolder": {
+      "$ref": "#/$defs/folderName"
+    },
+    "aiProfileMarkers": {
+      "$ref": "#/$defs/folderNames"
+    },
+    "omnirushRoots": {
+      "$ref": "#/$defs/pathTemplates"
+    },
+    "omnirushNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "debugNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "folderName": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "[\\\\/:*?\"<>|]"
+      }
+    },
+    "folderNames": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/folderName"
+      }
+    },
+    "relativePaths": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[^\\\\/:*?\"<>|]+(\\\\[^\\\\/:*?\"<>|]+)*$"
+      }
+    },
+    "pathTemplate": {
+      "type": "string",
+      "pattern": "^(\\{(USER_PROFILE|LOCAL_APPDATA|ROAMING_APPDATA|PROGRAM_DATA|WINDOWS|TEMP)\\}|\\{(USER_PROFILE|LOCAL_APPDATA|ROAMING_APPDATA|PROGRAM_DATA|WINDOWS)\\}(\\\\[^\\\\/:*?\"<>|]+)+|\\{TEMP\\}NuGetScratch)$"
+    },
+    "pathTemplates": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/pathTemplate"
+      }
+    },
+    "evidenceTemplate": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "$ref": "#/$defs/pathTemplate"
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "discovery",
+        "category",
+        "application",
+        "name",
+        "description",
+        "safetyNote",
+        "rebuildImpact",
+        "tier",
+        "action",
+        "roots",
+        "extensions",
+        "minimumAgeMinutes",
+        "requiresElevation",
+        "requiresAppClosed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+        },
+        "discovery": {
+          "enum": ["static", "recycleBin", "chromiumProfiles", "firefoxProfiles", "existingRoots", "aiAppCaches"]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "safetyNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rebuildImpact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "enum": ["Safe", "Caution", "OptIn"]
+        },
+        "confidence": {
+          "enum": ["Verified", "Probable", "Unverified"]
+        },
+        "action": {
+          "enum": ["DeleteContents", "EmptyRecycleBin"]
+        },
+        "roots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/pathTemplate"
+          }
+        },
+        "extensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\.[a-z0-9]+$"
+          }
+        },
+        "minimumAgeMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 525600
+        },
+        "requiresElevation": {
+          "type": "boolean"
+        },
+        "requiresAppClosed": {
+          "type": "boolean"
+        },
+        "processName": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidenceTemplate"
+        },
+        "marker": {
+          "$ref": "#/$defs/folderName"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "discovery": {
+                "enum": ["static", "recycleBin"]
+              }
+            }
+          },
+          "then": {
+            "required": ["confidence"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery": {
+                "const": "existingRoots"
+              }
+            }
+          },
+          "then": {
+            "required": ["marker"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery": {
+                "enum": ["chromiumProfiles", "firefoxProfiles", "existingRoots", "aiAppCaches"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "DeleteContents"
+              },
+              "confidence": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery": {
+                "const": "recycleBin"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "EmptyRecycleBin"
+              },
+              "roots": {
+                "maxItems": 0
+              },
+              "extensions": {
+                "maxItems": 0
+              },
+              "minimumAgeMinutes": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery": {
+                "enum": ["static", "chromiumProfiles", "firefoxProfiles", "aiAppCaches"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "roots": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

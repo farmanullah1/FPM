@@ -32,6 +32,16 @@
         <p id="page-note" class="note" data-i18n="Shell_PageNote">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
+      <section class="card" id="cleanup-card" aria-labelledby="cleanup-heading" hidden>
+        <h2 id="cleanup-heading">Cleanup scan</h2>
+        <p class="subtitle">Reads temporary files, caches and other cleanable folders. This scan
+          does not delete anything, and removing files is not built in the Rust app yet.</p>
+        <button id="cleanup-scan" type="button">Scan for cleanable files</button>
+        <p id="cleanup-status" class="status" role="status">Not scanned yet</p>
+        <p id="cleanup-notes" class="note" hidden></p>
+        <ul id="cleanup-rows" class="cleanup-rows" aria-label="Cleanup scan results"></ul>
+      </section>
+
       <section class="card" id="language-card" aria-labelledby="language-heading" hidden>
         <h2 id="language-heading" data-i18n="Shell_Language">Language</h2>
         <p class="subtitle" data-i18n="Shell_LanguageIntro">Choose the display language. Draft translations show some English until a native speaker reviews them.</p>
@@ -200,6 +210,7 @@
   <script src="features.js"></script>
   <script src="appearance.js"></script>
   <script src="language.js"></script>
+  <script src="cleanup.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
