@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Storage page cleanup scan (card V10-R2-02): read-only scan of cleanable files. Rows show
-// what was found and how safe it is to remove. Deletion is not built in the Rust app yet, so
-// the page never offers a delete button.
+// Storage page cleanup flow (cards V10-R2-02, V10-R2-03): read-only scan, explicit approval
+// through the command gate ("proceed", "only 1, 2", "keep 1, 2"), review sheet and typed
+// execution. Nothing is deleted before an approved plan exists; a dry run never changes files.
 
 (function () {
   'use strict';
@@ -13,10 +13,22 @@
   var statusEl = document.getElementById('cleanup-status');
   var notesEl = document.getElementById('cleanup-notes');
   var rowsEl = document.getElementById('cleanup-rows');
+  var commandEl = document.getElementById('cleanup-command');
+  var approveButton = document.getElementById('cleanup-approve');
+  var approvalStatusEl = document.getElementById('cleanup-approval-status');
+  var reviewEl = document.getElementById('cleanup-review');
+  var reviewMessageEl = document.getElementById('cleanup-review-message');
+  var reviewListEl = document.getElementById('cleanup-review-list');
+  var dryRunButton = document.getElementById('cleanup-dry-run');
+  var deleteButton = document.getElementById('cleanup-delete');
+  var reportEl = document.getElementById('cleanup-report');
+  var reportSummaryEl = document.getElementById('cleanup-report-summary');
+  var reportListEl = document.getElementById('cleanup-report-list');
   var busy = false;
+  var pendingPlanId = null;
 
-  function setStatus(message) {
-    statusEl.textContent = message;
+  function setStatus(el, message) {
+    el.textContent = message;
   }
 
   function addLine(parent, className, text) {
@@ -26,14 +38,31 @@
     parent.appendChild(line);
   }
 
+  function addBox(parent, className, text) {
+    var box = document.createElement('span');
+    box.className = className;
+    box.textContent = text;
+    parent.appendChild(box);
+  }
+
   function renderRow(row) {
     var item = document.createElement('li');
     item.className = 'cleanup-row';
+    item.dataset.number = String(row.number);
     var head = document.createElement('div');
     head.className = 'cleanup-row-head';
+    var label = document.createElement('label');
+    label.className = 'cleanup-pick';
+    var checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'cleanup-check';
+    checkbox.checked = Boolean(row.isSelected);
+    checkbox.setAttribute('aria-label', 'Include row ' + row.number + ': ' + row.title);
+    label.appendChild(checkbox);
     var title = document.createElement('strong');
-    title.textContent = row.title;
-    head.appendChild(title);
+    title.textContent = row.number + '. ' + row.title;
+    label.appendChild(title);
+    head.appendChild(label);
     var meta = document.createElement('span');
     meta.className = 'cleanup-meta';
     var tags = [row.tierText, row.confidenceText];
@@ -51,13 +80,30 @@
     rowsEl.appendChild(item);
   }
 
-  function renderResult(result) {
+  function selectedNumbers() {
+    return Array.prototype.slice.call(rowsEl.querySelectorAll('.cleanup-check'))
+      .filter(function (box) { return box.checked; })
+      .map(function (box) {
+        return parseInt(box.closest('.cleanup-row').dataset.number, 10);
+      });
+  }
+
+  function resetReview() {
+    pendingPlanId = null;
+    reviewEl.hidden = true;
+    reviewListEl.innerHTML = '';
+    reportEl.hidden = true;
+    reportListEl.innerHTML = '';
+  }
+
+  function renderScanResult(result) {
     rowsEl.innerHTML = '';
+    resetReview();
     if (result.itemCount === 0) {
-      setStatus('Scan complete: no cleanable files found.');
+      setStatus(statusEl, 'Scan complete: no cleanable files found.');
     } else {
       var noun = result.itemCount === 1 ? 'row' : 'rows';
-      setStatus('Scan complete: ' + result.itemCount + ' ' + noun + ' · ' +
+      setStatus(statusEl, 'Scan complete: ' + result.itemCount + ' ' + noun + ' · ' +
         result.totalText + '.');
     }
     var notes = result.notes || [];
@@ -76,18 +122,125 @@
     }
     busy = true;
     scanButton.disabled = true;
-    setStatus('Scanning…');
+    setStatus(statusEl, 'Scanning…');
+    resetReview();
+    setStatus(approvalStatusEl, '');
     S.tauriInvoke('cleanup_scan')
       .then(function (payload) {
         busy = false;
         scanButton.disabled = false;
-        renderResult(JSON.parse(payload));
+        renderScanResult(JSON.parse(payload));
       })
       .catch(function (err) {
         busy = false;
         scanButton.disabled = false;
         rowsEl.innerHTML = '';
-        setStatus(String(err));
+        resetReview();
+        setStatus(statusEl, String(err));
+      });
+  }
+
+  function renderReview(result) {
+    reviewListEl.innerHTML = '';
+    reviewEl.hidden = false;
+    pendingPlanId = result.planId;
+    setStatus(reviewMessageEl, result.message);
+    (result.items || []).forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'cleanup-row';
+      var title = document.createElement('strong');
+      title.textContent = item.number + '. ' + item.title;
+      li.appendChild(title);
+      var meta = document.createElement('p');
+      meta.className = 'cleanup-meta';
+      meta.textContent = item.category + ' · ' + item.sizeText + ' · ' + item.actionText;
+      li.appendChild(meta);
+      addLine(li, 'cleanup-path', item.pathText);
+      reviewListEl.appendChild(li);
+    });
+    dryRunButton.disabled = false;
+    deleteButton.disabled = false;
+  }
+
+  function approve() {
+    if (busy) {
+      return;
+    }
+    busy = true;
+    approveButton.disabled = true;
+    resetReview();
+    setStatus(approvalStatusEl, 'Checking approval…');
+    var request = JSON.stringify({
+      command: commandEl.value,
+      selectedNumbers: selectedNumbers()
+    });
+    S.tauriInvoke('cleanup_approve', { request: request })
+      .then(function (payload) {
+        busy = false;
+        approveButton.disabled = false;
+        var result = JSON.parse(payload);
+        if (result.kind === 'Approved') {
+          setStatus(approvalStatusEl, 'Approved. Review the rows, then run a dry run or delete.');
+          renderReview(result);
+        } else {
+          setStatus(approvalStatusEl, result.message);
+        }
+      })
+      .catch(function (err) {
+        busy = false;
+        approveButton.disabled = false;
+        setStatus(approvalStatusEl, String(err));
+      });
+  }
+
+  function renderReport(report) {
+    reviewEl.hidden = true;
+    pendingPlanId = null;
+    reportEl.hidden = false;
+    reportListEl.innerHTML = '';
+    var heading = report.expired ? 'The approval expired. Nothing was deleted.' : report.summary;
+    setStatus(reportSummaryEl, heading);
+    (report.items || []).forEach(function (row) {
+      var li = document.createElement('li');
+      li.className = 'cleanup-row';
+      var head = document.createElement('div');
+      head.className = 'cleanup-row-head';
+      var title = document.createElement('strong');
+      title.textContent = row.number + '. ' + row.title;
+      head.appendChild(title);
+      addBox(head, 'cleanup-meta', row.outcomeText);
+      li.appendChild(head);
+      addLine(li, 'cleanup-detail', row.message);
+      reportListEl.appendChild(li);
+    });
+    if ((report.driveChanges || []).length > 0) {
+      var drives = document.createElement('p');
+      drives.className = 'cleanup-detail';
+      drives.textContent = 'Measured free space: ' + report.driveChanges.join('; ');
+      reportListEl.appendChild(drives);
+    }
+  }
+
+  function execute(dryRun) {
+    if (busy || !pendingPlanId) {
+      return;
+    }
+    busy = true;
+    dryRunButton.disabled = true;
+    deleteButton.disabled = true;
+    setStatus(reportSummaryEl, dryRun ? 'Running dry run…' : 'Deleting approved files…');
+    reportEl.hidden = false;
+    var request = JSON.stringify({ planId: pendingPlanId, dryRun: dryRun });
+    S.tauriInvoke('cleanup_execute', { request: request })
+      .then(function (payload) {
+        busy = false;
+        renderReport(JSON.parse(payload));
+      })
+      .catch(function (err) {
+        busy = false;
+        dryRunButton.disabled = false;
+        deleteButton.disabled = false;
+        setStatus(reportSummaryEl, String(err));
       });
   }
 
@@ -96,5 +249,8 @@
   }
 
   scanButton.addEventListener('click', scan);
+  approveButton.addEventListener('click', approve);
+  dryRunButton.addEventListener('click', function () { execute(true); });
+  deleteButton.addEventListener('click', function () { execute(false); });
   S.showCleanupCard = showCleanupCard;
 })();

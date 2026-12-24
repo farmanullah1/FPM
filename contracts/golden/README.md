@@ -113,6 +113,10 @@ Currently exported components:
 | `fpm-cleanup` | `fpm-cleanup/cleanup-health.json` | 2 | `CleanupLogicTests` |
 | `fpm-cleanup` | `fpm-cleanup/cleanup-text.json` | 3 | `CleanupLogicTests` |
 | `fpm-cleanup` | `fpm-cleanup/elevated-targets.json` | 1 | `CleanupLogicTests` |
+| `fpm-cleanup` | `fpm-cleanup/plan-approval.json` | 8 | `CleanupCommandParserTests` |
+| `fpm-cleanup` | `fpm-cleanup/plan-clarifications.json` | 12 | `CleanupCommandParserTests` |
+| `fpm-cleanup` | `fpm-cleanup/plan-freshness.json` | 6 | `CleanupCommandParserTests` |
+| `fpm-cleanup` | `fpm-cleanup/report-model.json` | 3 | `CleanupLogicTests` |
 
 ## Rules for new vectors
 

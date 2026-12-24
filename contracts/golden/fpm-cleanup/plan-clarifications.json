@@ -1,0 +1,343 @@
+[
+  {
+    "schema": 1,
+    "name": "remove-1-and-2-is-not-a-command",
+    "input": {
+      "command": "remove 1 and 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "\u0022remove 1 and 2\u0022 is not one of the three approval commands. Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "proceed-please-is-not-a-command",
+    "input": {
+      "command": "proceed please",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "\u0022proceed please\u0022 is not one of the three approval commands. Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-without-numbers",
+    "input": {
+      "command": "only",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "\u0022only\u0022 is not one of the three approval commands. Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-number-above-the-row-count",
+    "input": {
+      "command": "only 9",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "Numbers must be between 1 and 2.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-zero-is-not-a-row",
+    "input": {
+      "command": "only 0",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "Numbers must be between 1 and 2.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-duplicate-number",
+    "input": {
+      "command": "only 1, 1",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "Number 1 appears twice. Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-backwards-range",
+    "input": {
+      "command": "only 3-2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "The range \u00223-2\u0022 is backwards.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "only-with-word-and",
+    "input": {
+      "command": "only 1 and 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "\u0022and\u0022 is not a number. Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "empty-command-lists-the-forms",
+    "input": {
+      "command": "",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "Use \u0022proceed\u0022, \u0022only 1, 2\u0022 or \u0022keep 1, 2\u0022. Ranges such as \u0022only 3-7\u0022 also work.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Unrecognised_or_invalid_commands_produce_no_plan"
+  },
+  {
+    "schema": 1,
+    "name": "proceed-with-nothing-ticked-is-refused",
+    "input": {
+      "command": "proceed",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": false,
+          "tier": "Caution",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": false,
+          "tier": "OptIn",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "Nothing is ticked. Tick the rows you want, or use \u0022only 1, 2\u0022.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Proceed_with_nothing_ticked_is_refused"
+  },
+  {
+    "schema": 1,
+    "name": "empty-scan-is-refused",
+    "input": {
+      "command": "proceed",
+      "rows": []
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "There is nothing to approve. Scan first.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Empty_scan_is_refused_with_clarification"
+  },
+  {
+    "schema": 1,
+    "name": "keep-that-leaves-nothing-is-refused",
+    "input": {
+      "command": "keep 1, 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Clarification",
+      "message": "That command would leave nothing to delete.",
+      "itemNumbers": [],
+      "totalBytes": 0,
+      "totalText": "0 B"
+    },
+    "source": "CleanupCommandParserTests.Keep_that_leaves_nothing_is_refused"
+  }
+]

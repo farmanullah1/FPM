@@ -1,0 +1,141 @@
+[
+  {
+    "schema": 1,
+    "name": "outcome-labels-match-oracle",
+    "input": {
+      "outcomes": [
+        "Deleted",
+        "PartiallyDeleted",
+        "Quarantined",
+        "PartiallyQuarantined",
+        "DryRun",
+        "SkippedProtected",
+        "SkippedLocked",
+        "SkippedElevation",
+        "SkippedRunning",
+        "ChangedSinceScan",
+        "Failed"
+      ]
+    },
+    "expected": {
+      "texts": [
+        "DELETED",
+        "PARTIAL",
+        "QUARANTINED",
+        "PARTIAL_QUARANTINE",
+        "DRYRUN",
+        "SKIPPED_PROTECTED",
+        "SKIPPED_LOCKED",
+        "SKIPPED_ELEVATION",
+        "SKIPPED_RUNNING",
+        "CHANGED_SINCE_SCAN",
+        "FAILED"
+      ]
+    },
+    "source": "CleanupEngineModelsTests.OutcomeText_has_a_label_for_every_outcome"
+  },
+  {
+    "schema": 1,
+    "name": "drive-measurement-texts",
+    "input": {
+      "cases": [
+        {
+          "drive": "C:",
+          "freeBefore": 1000000,
+          "freeAfter": 1012000
+        },
+        {
+          "drive": "C:",
+          "freeBefore": 2000000,
+          "freeAfter": 1999000
+        },
+        {
+          "drive": "D:",
+          "freeBefore": 5000000,
+          "freeAfter": 5000000
+        }
+      ]
+    },
+    "expected": {
+      "results": [
+        {
+          "delta": 12000,
+          "text": "C: 976.56 KB \u2192 988.28 KB free (\u002B11.72 KB)"
+        },
+        {
+          "delta": -1000,
+          "text": "C: 1.91 MB \u2192 1.91 MB free (-1000 B)"
+        },
+        {
+          "delta": 0,
+          "text": "D: 4.77 MB \u2192 4.77 MB free (\u002B0 B)"
+        }
+      ]
+    },
+    "source": "CleanupReportMeasurementTests.The_executor_re_measures_free_space_after_deleting_and_the_report_uses_that_measurement"
+  },
+  {
+    "schema": 1,
+    "name": "report-counts-and-measured-free-space",
+    "input": {
+      "items": [
+        {
+          "outcome": "Deleted"
+        },
+        {
+          "outcome": "PartiallyDeleted"
+        },
+        {
+          "outcome": "Quarantined"
+        },
+        {
+          "outcome": "PartiallyQuarantined"
+        },
+        {
+          "outcome": "DryRun"
+        },
+        {
+          "outcome": "SkippedProtected"
+        },
+        {
+          "outcome": "SkippedLocked"
+        },
+        {
+          "outcome": "SkippedElevation"
+        },
+        {
+          "outcome": "SkippedRunning"
+        },
+        {
+          "outcome": "ChangedSinceScan"
+        },
+        {
+          "outcome": "Failed"
+        }
+      ],
+      "measurements": [
+        {
+          "drive": "C:",
+          "freeBefore": 1000000,
+          "freeAfter": 1012000
+        },
+        {
+          "drive": "C:",
+          "freeBefore": 1012000,
+          "freeAfter": 1010000
+        }
+      ]
+    },
+    "expected": {
+      "deletedItems": 4,
+      "skippedItems": 6,
+      "measuredFreedBytes": 12000,
+      "hasMeasuredFreeSpace": true,
+      "driveChanges": [
+        "C: 976.56 KB \u2192 988.28 KB free (\u002B11.72 KB)",
+        "C: 988.28 KB \u2192 986.33 KB free (-1.95 KB)"
+      ]
+    },
+    "source": "CleanupEngineModelsTests.Report_counts_and_measured_free_space_match_oracle"
+  }
+]

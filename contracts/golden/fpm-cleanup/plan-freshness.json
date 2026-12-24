@@ -1,0 +1,86 @@
+[
+  {
+    "schema": 1,
+    "name": "unchanged-folder-is-fresh",
+    "input": {
+      "expectedBytes": 104857600,
+      "expectedFiles": 1000,
+      "actualBytes": 104857600,
+      "actualFiles": 1000
+    },
+    "expected": {
+      "stale": false
+    },
+    "source": "CleanupPlanFreshnessTests.Unchanged_folder_is_fresh"
+  },
+  {
+    "schema": 1,
+    "name": "ordinary-churn-within-tolerance-is-fresh",
+    "input": {
+      "expectedBytes": 104857600,
+      "expectedFiles": 1000,
+      "actualBytes": 108003328,
+      "actualFiles": 990
+    },
+    "expected": {
+      "stale": false
+    },
+    "source": "CleanupPlanFreshnessTests.Ordinary_churn_within_tolerance_is_fresh"
+  },
+  {
+    "schema": 1,
+    "name": "material-byte-growth-is-stale",
+    "input": {
+      "expectedBytes": 104857600,
+      "expectedFiles": 1000,
+      "actualBytes": 125829120,
+      "actualFiles": 1000
+    },
+    "expected": {
+      "stale": true
+    },
+    "source": "CleanupPlanFreshnessTests.Material_byte_growth_is_stale"
+  },
+  {
+    "schema": 1,
+    "name": "material-file-count-change-is-stale",
+    "input": {
+      "expectedBytes": 104857600,
+      "expectedFiles": 1000,
+      "actualBytes": 104857600,
+      "actualFiles": 1100
+    },
+    "expected": {
+      "stale": true
+    },
+    "source": "CleanupPlanFreshnessTests.Material_file_count_change_is_stale_even_when_size_is_similar"
+  },
+  {
+    "schema": 1,
+    "name": "small-folder-uses-the-minimum-byte-tolerance",
+    "input": {
+      "expectedBytes": 102400,
+      "expectedFiles": 2,
+      "actualBytes": 204800,
+      "actualFiles": 2
+    },
+    "expected": {
+      "stale": true
+    },
+    "source": "CleanupPlanFreshnessTests.Small_folder_uses_the_minimum_byte_tolerance"
+  },
+  {
+    "schema": 1,
+    "name": "zero-baseline-does-not-invalidate-elevated-rows",
+    "input": {
+      "expectedBytes": 0,
+      "expectedFiles": 0,
+      "actualBytes": 5242880,
+      "actualFiles": 12
+    },
+    "expected": {
+      "stale": false
+    },
+    "source": "CleanupPlanFreshnessTests.An_unmeasurable_zero_baseline_does_not_invalidate_elevated_rows"
+  }
+]

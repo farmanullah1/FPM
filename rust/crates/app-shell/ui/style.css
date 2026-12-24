@@ -587,3 +587,32 @@ button[aria-pressed="true"]:active:not(:disabled) {
 .cleanup-path {
   word-break: break-all;
 }
+
+.cleanup-approval,
+.cleanup-review,
+.cleanup-report {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline) solid var(--border);
+}
+
+.cleanup-approval label {
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+#cleanup-command {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.cleanup-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}

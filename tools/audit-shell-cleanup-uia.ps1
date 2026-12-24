@@ -1,14 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
-    V10-R2-02 UIA probe for the FPM Rust shell Storage clean scan with an isolated
-    FPM_DATA_DIR: the cleanup card appears on Storage, the scan button runs a read-only
-    scan, results or the honest empty message appear with names, and no delete action
-    is offered because removal is not built in the Rust app yet.
+    V10-R2-03 UIA probe for the FPM Rust shell Storage cleanup page with an isolated
+    FPM_DATA_DIR: scan, approval gate, review sheet and a dry run on a real scan. The
+    Delete action is never clicked, so the probe does not remove user files.
 #>
 param(
     [string]$ExePath = 'rust/target/debug/fpm-app-shell.exe',
-    [string]$OutCsv = 'artifacts/v10-r2-02-cleanup-uia.csv',
+    [string]$OutCsv = 'artifacts/v10-r2-03-cleanup-uia.csv',
     [int]$ScanTimeoutSeconds = 240
 )
 
@@ -95,6 +94,16 @@ function Wait-For([scriptblock]$Probe, [int]$TimeoutMs = 4000) {
     return $null
 }
 
+function Set-Text($Element, [string]$Text) {
+    if (-not $Element) { return $false }
+    $pat = $null
+    if ($Element.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$pat)) {
+        $pat.SetValue($Text)
+        return $true
+    }
+    return $false
+}
+
 function Activate($Element) {
     if (-not $Element) { return $false }
     $pat = $null
@@ -145,8 +154,8 @@ try {
     $heading = Wait-For { Find-Control $win 'Cleanup scan' 'Text' } 4000
     Add-Row 'cleanup-card-shown' ($null -ne $heading) 'Cleanup scan card appears on Storage'
     $intro = Find-TextContaining $win 'Reads temporary files' 'Text'
-    $introOk = ($null -ne $intro) -and $intro.Current.Name.Contains('does not delete anything')
-    Add-Row 'cleanup-intro-says-read-only' $introOk 'Intro says the scan does not delete and removal is not built'
+    $introOk = ($null -ne $intro) -and $intro.Current.Name.Contains('does not delete anything') -and $intro.Current.Name.Contains('approve a plan')
+    Add-Row 'cleanup-intro-explains-approval' $introOk 'Intro says the scan does not delete and approval is required'
 
     $scanButton = Find-Control $win 'Scan for cleanable files' 'Button'
     $buttonOk = ($null -ne $scanButton) -and $scanButton.Current.IsEnabled
@@ -154,9 +163,9 @@ try {
     $statusBefore = Find-Control $win 'Not scanned yet' 'Text'
     Add-Row 'status-starts-empty' ($null -ne $statusBefore) 'Status says Not scanned yet before scanning'
 
-    $deleteButton = Find-Control $win 'Delete' 'Button'
-    $removeButton = Find-Control $win 'Remove' 'Button'
-    Add-Row 'no-delete-action' (($null -eq $deleteButton) -and ($null -eq $removeButton)) 'No Delete or Remove button is offered'
+    $reviewBefore = Find-ByName $win 'Approved plan'
+    $deleteBefore = Find-Control $win 'Delete approved files' 'Button'
+    Add-Row 'no-delete-before-approval' (($null -eq $reviewBefore) -and ($null -eq $deleteBefore)) 'Approved plan and Delete are hidden before approval'
 
     [void](Activate $scanButton)
     $started = Wait-For {
@@ -204,6 +213,37 @@ try {
 
     $scanAgain = Find-Control $win 'Scan for cleanable files' 'Button'
     Add-Row 'scan-button-enabled-again' (($null -ne $scanAgain) -and $scanAgain.Current.IsEnabled) 'Button is enabled after the scan'
+
+    $command = Find-Control $win 'Approval command' 'Edit'
+    Add-Row 'approval-command-present' ($null -ne $command) 'Approval command box present'
+    [void](Set-Text $command 'nonsense')
+    [void](Activate (Find-Control $win 'Approve plan' 'Button'))
+    $bad = Wait-For { Find-TextContaining $win '"nonsense" is not one of the three approval commands' 'Text' } 3000
+    Add-Row 'unknown-command-clarifies' ($null -ne $bad) 'Unknown command explains the three valid forms'
+
+    if ($itemCount -gt 0) {
+        [void](Set-Text $command 'only 1')
+        [void](Activate (Find-Control $win 'Approve plan' 'Button'))
+        $approved = Wait-For { Find-Control $win 'Approved plan' 'Text' } 4000
+        Add-Row 'approval-shows-review' ($null -ne $approved) 'Approved plan heading appears after only 1'
+        $reviewList = Find-ByName $win 'Approved plan rows'
+        $reviewIsList = ($null -ne $reviewList) -and ($reviewList.Current.ControlType -eq [System.Windows.Automation.ControlType]::List)
+        Add-Row 'review-list-present' $reviewIsList 'Named approved plan list present'
+        $dryRun = Find-Control $win 'Dry run' 'Button'
+        Add-Row 'dry-run-present-enabled' (($null -ne $dryRun) -and $dryRun.Current.IsEnabled) 'Dry run button is enabled after approval'
+        [void](Activate $dryRun)
+        $dry = Wait-For { Find-TextContaining $win 'Dry run:' 'Text' } 8000
+        Add-Row 'dry-run-reports-no-change' ($null -ne $dry) 'Dry run summary starts with Dry run:'
+        $resultList = Find-ByName $win 'Cleanup result rows'
+        $resultIsList = ($null -ne $resultList) -and ($resultList.Current.ControlType -eq [System.Windows.Automation.ControlType]::List)
+        Add-Row 'dry-run-result-list' $resultIsList 'Named result list appears after the dry run'
+    } else {
+        Add-Row 'approval-shows-review' $false 'scan found no rows to approve'
+        Add-Row 'review-list-present' $false 'scan found no rows to approve'
+        Add-Row 'dry-run-present-enabled' $false 'scan found no rows to approve'
+        Add-Row 'dry-run-reports-no-change' $false 'scan found no rows to approve'
+        Add-Row 'dry-run-result-list' $false 'scan found no rows to approve'
+    }
 }
 finally {
     Stop-Shell $script:launched

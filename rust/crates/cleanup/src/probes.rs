@@ -4,6 +4,8 @@
 //! The traits keep golden replay and unit tests deterministic; the Windows implementations
 //! call the typed helpers in `fpm-win`, the only crate allowed `unsafe`.
 
+use crate::executor::{FreeSpaceProbe, RecycleBinControl};
+
 /// Recycle-bin size probe used before the rule pass.
 pub trait RecycleBinProbe {
     /// Size of the Recycle Bin in bytes; zero when it is empty or unavailable.
@@ -47,6 +49,37 @@ pub struct WindowsRecycleBinProbe;
 impl RecycleBinProbe for WindowsRecycleBinProbe {
     fn size(&self) -> u64 {
         fpm_win::recycle_bin_size().unwrap_or(0)
+    }
+}
+
+/// Production Recycle Bin control backed by `SHQueryRecycleBinW` and `SHEmptyRecycleBinW`.
+///
+/// No shell dialog is shown. A failed query reports an empty bin and frees nothing, matching the
+/// C# `RecycleBinService` fallback.
+#[cfg(windows)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct WindowsRecycleBinControl;
+
+#[cfg(windows)]
+impl RecycleBinControl for WindowsRecycleBinControl {
+    fn size(&self) -> u64 {
+        fpm_win::recycle_bin_size().unwrap_or(0)
+    }
+
+    fn empty(&self) -> u64 {
+        fpm_win::empty_recycle_bin().unwrap_or(0)
+    }
+}
+
+/// Production free-space probe backed by `GetDiskFreeSpaceExW`.
+#[cfg(windows)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct WindowsFreeSpaceProbe;
+
+#[cfg(windows)]
+impl FreeSpaceProbe for WindowsFreeSpaceProbe {
+    fn available_free_space(&self, drive: &str) -> Option<u64> {
+        fpm_win::available_free_space(drive).ok()
     }
 }
 

@@ -125,6 +125,37 @@ public sealed class CleanupCommandParserTests
         Assert.Contains("2 item", result.Message);
     }
 
+    [Fact]
+    public void Empty_scan_is_refused_with_clarification()
+    {
+        CleanupCommandResult result = _parser.Parse("proceed", new CleanupScanResult());
+
+        Assert.Equal(CleanupCommandKind.Clarification, result.Kind);
+        Assert.Null(result.Plan);
+    }
+
+    [Fact]
+    public void Keep_that_leaves_nothing_is_refused()
+    {
+        CleanupScanResult scan = Scan((1, true, CleanupTier.Safe), (2, true, CleanupTier.Safe));
+
+        CleanupCommandResult result = _parser.Parse("keep 1, 2", scan);
+
+        Assert.Equal(CleanupCommandKind.Clarification, result.Kind);
+        Assert.Null(result.Plan);
+    }
+
+    [Fact]
+    public void Command_is_trimmed_and_case_insensitive()
+    {
+        CleanupScanResult scan = Scan((1, true, CleanupTier.Safe), (2, true, CleanupTier.Safe));
+
+        CleanupCommandResult result = _parser.Parse("  PROCEED  ", scan);
+
+        Assert.Equal(CleanupCommandKind.Approved, result.Kind);
+        Assert.Equal(new[] { 1, 2 }, result.Plan!.Items.Select(item => item.Number));
+    }
+
     private static CleanupScanResult Scan(params (int Number, bool Selected, CleanupTier Tier)[] rows)
     {
         var items = rows.Select(row => new CleanupCandidate

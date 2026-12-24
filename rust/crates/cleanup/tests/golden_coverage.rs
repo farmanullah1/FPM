@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 
 use common::golden_files;
 
-const EXPECTED_VECTORS: usize = 34;
+const EXPECTED_VECTORS: usize = 63;
 
 #[test]
 fn every_fpm_cleanup_golden_behaviour_is_replayed() {
@@ -31,6 +31,10 @@ fn every_fpm_cleanup_golden_behaviour_is_replayed() {
         ("cleanup-profiles", 2),
         ("cleanup-text", 3),
         ("elevated-targets", 1),
+        ("plan-approval", 8),
+        ("plan-clarifications", 12),
+        ("plan-freshness", 6),
+        ("report-model", 3),
         ("rule-catalog-browsers-ai", 1),
         ("rule-catalog-dev-probable", 1),
         ("rule-catalog-empty", 1),

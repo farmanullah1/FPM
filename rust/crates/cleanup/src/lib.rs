@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! FPM cleanup engine (cards V10-R2-01, V10-R2-02).
+//! FPM cleanup engine (cards V10-R2-01, V10-R2-02, V10-R2-03).
 //!
 //! The safety guard is the hard runtime veto for every cleanup rule. It is a data-driven
 //! decision over a normalised Windows path: the rule's own roots are the only places it may
@@ -18,16 +18,25 @@
 
 #![forbid(unsafe_code)]
 
+mod approval;
 mod catalog;
+mod delete_contents;
 mod discovery;
 mod elevated;
 mod environment;
 mod error;
+mod execute_item;
+mod executor;
+mod executor_report;
 mod format;
+mod freshness;
 mod groups;
 mod health;
+mod log;
+mod plan;
 mod probes;
 mod profiles;
+mod report;
 mod roots;
 mod safety;
 mod scanner;
@@ -36,13 +45,23 @@ mod text;
 mod validate;
 mod windows_path;
 
+pub use approval::{
+    ApprovalKind, ApprovalResult, ApprovedPlan, parse as parse_approval,
+    parse_at as parse_approval_at,
+};
 pub use catalog::{Action, Confidence, Rule, RuleCatalog, Tier};
 pub use elevated::{
     ElevatedCleanTarget, all as elevated_all, get as elevated_get, try_get as elevated_try_get,
 };
 pub use environment::{CatalogRoots, FsProbe, ProcessFs};
 pub use error::Error;
+pub use executor::{
+    CleanupLog, ElevatedCleaner, ElevationOutcome, Executor, FreeSpaceProbe, MissingElevatedHelper,
+    NoFreeSpaceProbe, NoRecycleBinControl, NullLog, RecycleBinControl,
+};
+pub use executor_report::drive_root;
 pub use format::{format_bytes, format_delta};
+pub use freshness::is_stale as is_plan_stale;
 pub use groups::{
     CleanupGroup, CleanupSelection, build_groups, summarize, summarize_all, tier_text,
 };
@@ -51,14 +70,19 @@ pub use health::{
     includes_candidate as health_includes_candidate, includes_row as health_includes_row,
     is_actionable,
 };
+pub use log::{FileCleanupLog, LOG_FILE_NAME, log_folder, timestamp as log_timestamp};
+pub use plan::{CleanupPlan, CleanupPlanItem};
 pub use probes::{NoProcessProbe, NoRecycleBin, ProcessProbe, RecycleBinProbe};
 #[cfg(windows)]
-pub use probes::{WindowsProcessProbe, WindowsRecycleBinProbe};
+pub use probes::{
+    WindowsFreeSpaceProbe, WindowsProcessProbe, WindowsRecycleBinControl, WindowsRecycleBinProbe,
+};
 pub use profiles::{
     CleanupMode, CleanupProfile, CleanupProfileKind, ONE_CLICK, apply_mode, find_mode,
     includes as profile_includes, includes_candidate as profile_includes_candidate, modes,
     profiles,
 };
+pub use report::{CleanupItemResult, CleanupReport};
 pub use safety::{NoWhitelist, SafetyGuard, SafetyVerdict, Whitelist};
 #[cfg(windows)]
 pub use scanner::scan_system;

@@ -10,7 +10,7 @@
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
 | fpm-alpha | alpha side-by-side identity and one-way v1 data import (V10-R0-09; added in R0) | no | no |
 | fpm-diag | local redacted crash reports, panic hook, heartbeat watchdog (added in V10-R1-05) | no | no |
-| fpm-cleanup | SafetyGuard hard deny tables (`data/cleanup/safety.json`), lexical Windows path hardening and reparse-point veto (V10-R2-01); rule catalog (`data/cleanup/rules.json` + schema), read-only scanner with `fpm-win` recycle-bin/process probes, review profiles/modes/groups/health/text and elevated targets (V10-R2-02); plan, executor, quarantine, history planned | no | no |
+| fpm-cleanup | SafetyGuard hard deny tables (`data/cleanup/safety.json`), lexical Windows path hardening and reparse-point veto (V10-R2-01); rule catalog (`data/cleanup/rules.json` + schema), read-only scanner with `fpm-win` recycle-bin/process probes, review profiles/modes/groups/health/text and elevated targets (V10-R2-02); approved plan typestate, approval parser, executor with safety re-check, logging, dry run and drive report (V10-R2-03); quarantine, history and undo planned (V10-R2-04) | no | no |
 | fpm-cleaner-ai | scoring/orphan engine (rules + weights, no network) | no | no |
 | fpm-system | process, startup, memory, storage, health, protection, restore | no | no |
 | fpm-sensors | battery, thermals (typed Unavailable reasons) | no | no |
@@ -22,7 +22,7 @@
 | fpm-update | FPM + engine update client/verifier (§9) | yes | no |
 | fpm-ui | theme tokens (loaded from `data/design/tokens.json`), contrast gate, motion kit (V10-R1-06); accent presets + accent contrast gate, `.fpmtheme` schema loader/validator, density/window rules (V10-R1-09) | no | no |
 | fpm-nav | page keys (C# parity), rail items, palette catalog/filter, history, help topics, shortcut routes (V10-R1-07) | no | no |
-| fpm-app-shell | Tauri 2.13.1 app shell: window, title bar, tokens, motion, navigation rail, palette, help, shortcuts, registry-backed feature visibility, first-run chooser, Settings → Features with dependency confirmation (V10-R1-06, -07, -08); Appearance page: accent gate, density, font scale, theme mode, window defaults and remember-last bounds (V10-R1-09) | no | no |
+| fpm-app-shell | Tauri 2.13.1 app shell: window, title bar, tokens, motion, navigation rail, palette, help, shortcuts, registry-backed feature visibility, first-run chooser, Settings → Features with dependency confirmation (V10-R1-06, -07, -08); Appearance page: accent gate, density, font scale, theme mode, window defaults and remember-last bounds (V10-R1-09); Storage cleanup page: scan, approval command, review sheet and dry run (V10-R2-02, -03) | no | no |
 | fpm-app | the main binary (shell, pages, tray, toolbar) | no | no |
 | fpm-helper | elevated typed-command helper (bin) | no | no |
 | fpm-dochost | isolated document renderer/editor process (bin) | no | no |

@@ -1,0 +1,318 @@
+[
+  {
+    "schema": 1,
+    "name": "proceed-approves-only-ticked-rows",
+    "input": {
+      "command": "proceed",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": false,
+          "tier": "Caution",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 2048
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 2 item(s), 3 KB.",
+      "itemNumbers": [
+        1,
+        3
+      ],
+      "totalBytes": 3072,
+      "totalText": "3 KB"
+    },
+    "source": "CleanupCommandParserTests.Proceed_approves_only_ticked_rows"
+  },
+  {
+    "schema": 1,
+    "name": "only-accepts-comma-separated-numbers",
+    "input": {
+      "command": "only 1, 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 2 item(s), 2 KB.",
+      "itemNumbers": [
+        1,
+        2
+      ],
+      "totalBytes": 2048,
+      "totalText": "2 KB"
+    },
+    "source": "CleanupCommandParserTests.Only_accepts_comma_separated_numbers"
+  },
+  {
+    "schema": 1,
+    "name": "only-accepts-ranges",
+    "input": {
+      "command": "only 3-7",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 4,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 5,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 6,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 7,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 5 item(s), 5 KB.",
+      "itemNumbers": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "totalBytes": 5120,
+      "totalText": "5 KB"
+    },
+    "source": "CleanupCommandParserTests.Only_accepts_ranges"
+  },
+  {
+    "schema": 1,
+    "name": "keep-removes-listed-rows-from-plan",
+    "input": {
+      "command": "keep 1, 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 1 item(s), 1 KB.",
+      "itemNumbers": [
+        3
+      ],
+      "totalBytes": 1024,
+      "totalText": "1 KB"
+    },
+    "source": "CleanupCommandParserTests.Keep_removes_the_listed_rows_from_the_plan"
+  },
+  {
+    "schema": 1,
+    "name": "keep-does-not-add-unticked-opt-in-rows",
+    "input": {
+      "command": "keep 1",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": false,
+          "tier": "OptIn",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 1 item(s), 1 KB.",
+      "itemNumbers": [
+        3
+      ],
+      "totalBytes": 1024,
+      "totalText": "1 KB"
+    },
+    "source": "CleanupCommandParserTests.Keep_does_not_add_unticked_opt_in_rows"
+  },
+  {
+    "schema": 1,
+    "name": "only-can-explicitly-choose-an-opt-in-row",
+    "input": {
+      "command": "only 2",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": false,
+          "tier": "OptIn",
+          "bytes": 2048
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 1 item(s), 2 KB.",
+      "itemNumbers": [
+        2
+      ],
+      "totalBytes": 2048,
+      "totalText": "2 KB"
+    },
+    "source": "CleanupCommandParserTests.Only_can_explicitly_choose_an_opt_in_row"
+  },
+  {
+    "schema": 1,
+    "name": "command-is-trimmed-and-case-insensitive",
+    "input": {
+      "command": "  PROCEED  ",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 3,
+          "isSelected": false,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 2 item(s), 2 KB.",
+      "itemNumbers": [
+        1,
+        2
+      ],
+      "totalBytes": 2048,
+      "totalText": "2 KB"
+    },
+    "source": "CleanupCommandParserTests.Command_is_trimmed_and_case_insensitive"
+  },
+  {
+    "schema": 1,
+    "name": "approval-message-states-count-and-size",
+    "input": {
+      "command": "proceed",
+      "rows": [
+        {
+          "number": 1,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        },
+        {
+          "number": 2,
+          "isSelected": true,
+          "tier": "Safe",
+          "bytes": 1024
+        }
+      ]
+    },
+    "expected": {
+      "kind": "Approved",
+      "message": "You are about to delete 2 item(s), 2 KB.",
+      "itemNumbers": [
+        1,
+        2
+      ],
+      "totalBytes": 2048,
+      "totalText": "2 KB"
+    },
+    "source": "CleanupCommandParserTests.Approval_message_states_count_and_size"
+  }
+]

@@ -3,7 +3,7 @@
 //! enumerates rule roots, reads lengths and timestamps and never deletes, moves or calls a
 //! shell API.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use crate::catalog::{Action, Confidence, Rule, RuleCatalog, Tier};
@@ -282,13 +282,15 @@ where
     }
 }
 
-struct FileEntry {
-    name: String,
-    len: u64,
-    modified: SystemTime,
+/// One file found while walking a rule root; shared by the scanner and the executor.
+pub(crate) struct FileEntry {
+    pub(crate) path: PathBuf,
+    pub(crate) name: String,
+    pub(crate) len: u64,
+    pub(crate) modified: SystemTime,
 }
 
-fn collect_files(root: &str) -> Vec<FileEntry> {
+pub(crate) fn collect_files(root: &str) -> Vec<FileEntry> {
     let mut out = Vec::new();
     let mut stack = vec![std::path::PathBuf::from(root)];
     while let Some(directory) = stack.pop() {
@@ -321,6 +323,7 @@ fn collect_files(root: &str) -> Vec<FileEntry> {
                 continue;
             };
             out.push(FileEntry {
+                path: entry.path(),
                 name: entry.file_name().to_string_lossy().into_owned(),
                 len: metadata.len(),
                 modified,
@@ -345,26 +348,26 @@ fn count_top_level_subfolders(root: &str) -> u32 {
 }
 
 #[cfg(windows)]
-fn is_reparse(metadata: &std::fs::Metadata) -> bool {
+pub(crate) fn is_reparse(metadata: &std::fs::Metadata) -> bool {
     use std::os::windows::fs::MetadataExt;
 
     (metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0
 }
 
 #[cfg(not(windows))]
-fn is_reparse(metadata: &std::fs::Metadata) -> bool {
+pub(crate) fn is_reparse(metadata: &std::fs::Metadata) -> bool {
     metadata.file_type().is_symlink()
 }
 
 #[cfg(windows)]
-fn is_system(metadata: &std::fs::Metadata) -> bool {
+pub(crate) fn is_system(metadata: &std::fs::Metadata) -> bool {
     use std::os::windows::fs::MetadataExt;
 
     (metadata.file_attributes() & FILE_ATTRIBUTE_SYSTEM) != 0
 }
 
 #[cfg(not(windows))]
-fn is_system(_metadata: &std::fs::Metadata) -> bool {
+pub(crate) fn is_system(_metadata: &std::fs::Metadata) -> bool {
     false
 }
 

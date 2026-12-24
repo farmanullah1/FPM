@@ -34,12 +34,40 @@
 
       <section class="card" id="cleanup-card" aria-labelledby="cleanup-heading" hidden>
         <h2 id="cleanup-heading">Cleanup scan</h2>
-        <p class="subtitle">Reads temporary files, caches and other cleanable folders. This scan
-          does not delete anything, and removing files is not built in the Rust app yet.</p>
+        <p class="subtitle">Reads temporary files, caches and other cleanable folders. The scan
+          does not delete anything. Files are removed only after you approve a plan; a dry run
+          still changes nothing.</p>
         <button id="cleanup-scan" type="button">Scan for cleanable files</button>
         <p id="cleanup-status" class="status" role="status">Not scanned yet</p>
         <p id="cleanup-notes" class="note" hidden></p>
         <ul id="cleanup-rows" class="cleanup-rows" aria-label="Cleanup scan results"></ul>
+        <div class="cleanup-approval">
+          <label for="cleanup-command">Approval command</label>
+          <div class="inline-controls">
+            <input id="cleanup-command" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="proceed, only 1, 2 or keep 1, 2"
+                   aria-label="Approval command">
+            <button id="cleanup-approve" type="button">Approve plan</button>
+          </div>
+          <p id="cleanup-approval-status" class="status" role="status"></p>
+          <p class="note">Type <strong>proceed</strong> for the ticked rows, or <strong>only 1, 2</strong> /
+            <strong>keep 1, 2</strong> to pick rows. Ranges such as <strong>only 3-7</strong> also work.
+            Opt-in rows are never added unless you name them with only.</p>
+        </div>
+        <div id="cleanup-review" class="cleanup-review" hidden>
+          <h3>Approved plan</h3>
+          <p id="cleanup-review-message" class="status" role="status"></p>
+          <ul id="cleanup-review-list" class="cleanup-rows" aria-label="Approved plan rows"></ul>
+          <div class="inline-controls">
+            <button id="cleanup-dry-run" type="button">Dry run</button>
+            <button id="cleanup-delete" type="button">Delete approved files</button>
+          </div>
+        </div>
+        <div id="cleanup-report" class="cleanup-report" hidden>
+          <h3>Result</h3>
+          <p id="cleanup-report-summary" class="status" role="status"></p>
+          <ul id="cleanup-report-list" class="cleanup-rows" aria-label="Cleanup result rows"></ul>
+        </div>
       </section>
 
       <section class="card" id="language-card" aria-labelledby="language-heading" hidden>

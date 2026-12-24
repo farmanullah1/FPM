@@ -34,3 +34,28 @@ vector.
   (14/14 PASS, including a real scan of 13 rows) but was not viewed in Light/Dark screenshots
   at 360/460/640/1280; other locales fall back to English for the new strings; the Deep cleanup
   window, plan/approval/executor, quarantine and history remain for V10-R2-03/V10-R2-05.
+
+## fpm-cleanup (card V10-R2-03)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Approval typestate | `CleanupCommandParser` returns `CleanupPlan`; the executor accepts the plan object | `ApprovedPlan` has a private field, and only `approval::parse`/`parse_at` construct it; `Executor::execute` accepts only `ApprovedPlan` | The compiler now enforces the rule that nothing deletes without explicit approval; approval and clarification vectors replay the oracle texts |
+| Plan id and lifetime | `CleanupPlan` uses a generated id and a 15-minute lifetime | Plan id is the approval time in hex plus a process-local counter; lifetime is 15 minutes | Fields are opaque to the UI; `plan_props` and `plan-freshness` cover uniqueness and the exact lifetime |
+| Quarantine | The C# executor can move files to quarantine and reports quarantined bytes/files | R2-03 deletes approved files and reports quarantine fields as 0 | Quarantine, history and undo are card V10-R2-04; the report model keeps the fields so the C# JSON shape is stable |
+| Elevated rows | `IElevationService` runs the typed helper when it is installed | `MissingElevatedHelper` is the only production cleaner; elevated rows are skipped with the C# message for a missing helper | The typed helper is not built yet; the Rust app never claims an elevated clean happened |
+| Recycle Bin | `IRecycleBinService` queries and empties the bin | `WindowsRecycleBinControl` calls `SHQueryRecycleBinW`/`SHEmptyRecycleBinW` through `fpm-win`; failures report 0 | FFI stays in `fpm-win`; unit tests use `FakeRecycleBin`; the live empty path was not run by the page probe |
+| Free space | C# measures drive free space around the run | `WindowsFreeSpaceProbe` calls `GetDiskFreeSpaceExW` through `fpm-win`; unavailable drives are omitted | Same before/after text shape; unit tests use a sequence probe |
+| Read-only attribute | C# clears the Windows ReadOnly attribute before deleting | Rust clears the read-only permission bit, then calls `fs::remove_file` | Cleanup stays in safe Rust; the lint allows this one Windows semantic |
+| Plan expiry | The C# executor refuses an expired plan | `execute_at` logs `PLAN_EXPIRED` and returns an expired report with no item results | Same 15-minute cutoff; `plan-freshness` and the executor tests cover it |
+| Page surface | C# Deep cleanup opens a full review/execute window | The Tauri Storage card keeps the scan, approval box, review sheet, dry run and Delete on one page | One page for this card; screenshots were not captured |
+| Live Delete in UIA | C# tests use temp folders | The page probe stops after a dry run and never clicks Delete | The probe must not remove real user files; deletion is covered by temp-dir executor tests |
+
+## Not checked in V10-R2-03
+
+- The real Delete button was not clicked on the page because the scan targets real user folders;
+  deletion was tested only inside `tempfile` directories.
+- The live Recycle Bin empty action and live running-process checks were not forced against open apps.
+- The elevated helper is not present, so elevated rows were proven only with fakes and a missing helper.
+- Quarantine, history, undo and restore point are not built (V10-R2-04).
+- The page was not viewed in Light/Dark screenshots at 360/460/640/1280; other locales fall back
+  to English for the new strings.

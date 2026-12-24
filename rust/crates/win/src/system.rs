@@ -11,12 +11,15 @@ use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use windows::Win32::Foundation::{FILETIME, HANDLE, SYSTEMTIME};
-use windows::Win32::Storage::FileSystem::FileTimeToLocalFileTime;
+use windows::Win32::Storage::FileSystem::{FileTimeToLocalFileTime, GetDiskFreeSpaceExW};
 use windows::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
 };
 use windows::Win32::System::Time::FileTimeToSystemTime;
-use windows::Win32::UI::Shell::{SHQUERYRBINFO, SHQueryRecycleBinW};
+use windows::Win32::UI::Shell::{
+    SHERB_NOCONFIRMATION, SHERB_NOPROGRESSUI, SHERB_NOSOUND, SHEmptyRecycleBinW, SHQUERYRBINFO,
+    SHQueryRecycleBinW,
+};
 use windows::core::PCWSTR;
 
 use crate::error::WinError;
@@ -106,6 +109,71 @@ pub fn recycle_bin_size() -> Result<u64, WinError> {
     // is initialised to the struct's size, and the call writes only into `info`.
     unsafe { SHQueryRecycleBinW(PCWSTR::null(), &raw mut info) }?;
     u64::try_from(info.i64Size).map_err(|_| WinError::InvalidData)
+}
+
+/// Empties the Recycle Bin without confirmation, progress UI or sound, mirroring the C#
+/// `RecycleBinService.Empty` fallback: the size difference is the only trusted number.
+///
+/// No shell dialog is shown and no path is passed, so all drives are emptied like the C# call.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the size queries before and after cannot be read. A shell error
+/// code is ignored when the measured size still went down, exactly like the C# service.
+pub fn empty_recycle_bin() -> Result<u64, WinError> {
+    let before = recycle_bin_size().unwrap_or(0);
+    let flags = SHERB_NOCONFIRMATION | SHERB_NOPROGRESSUI | SHERB_NOSOUND;
+    // SAFETY: a null window handle and a null root path ask the shell to empty every drive
+    // without a dialog; the call writes nothing to caller memory.
+    let result = unsafe { SHEmptyRecycleBinW(None, PCWSTR::null(), flags) };
+    let after = recycle_bin_size()?;
+    let freed = before.saturating_sub(after);
+    if result.is_ok() || freed > 0 {
+        Ok(freed)
+    } else {
+        Ok(0)
+    }
+}
+
+/// Available free space on the drive that contains `path`, in bytes.
+///
+/// Mirrors the C# `DriveFreeSpaceProbe`: a missing or disconnected drive returns an error so the
+/// caller can omit that drive instead of inventing a number.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the path cannot be converted to UTF-16 or the disk query fails.
+pub fn available_free_space(path: &str) -> Result<u64, WinError> {
+    let wide = wide_vec(path);
+    let mut available = 0_u64;
+    // SAFETY: `wide` is a valid NUL-terminated UTF-16 string and `available` is a valid writable
+    // u64 on the stack; the optional total-size pointers are left null as the API allows.
+    unsafe { GetDiskFreeSpaceExW(PCWSTR(wide.as_ptr()), Some(&raw mut available), None, None) }?;
+    Ok(available)
+}
+
+/// Local date and time as `yyyy-MM-dd HH:mm:ss`, matching the C# cleanup log timestamp.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the time cannot be represented as a Windows `FILETIME` or the time
+/// conversion fails.
+pub fn local_timestamp(time: SystemTime) -> Result<String, WinError> {
+    let utc = system_time_to_filetime(time)?;
+    let mut local = FILETIME::default();
+    // SAFETY: `utc` is a valid FILETIME and `local` is a valid writable FILETIME on the stack.
+    unsafe { FileTimeToLocalFileTime(&raw const utc, &raw mut local) }?;
+    let mut system = SYSTEMTIME::default();
+    // SAFETY: `local` is a valid FILETIME and `system` is a valid writable SYSTEMTIME.
+    unsafe { FileTimeToSystemTime(&raw const local, &raw mut system) }?;
+    Ok(format!(
+        "{:04}-{:02}-{:02} {:02}:{:02}:{:02}",
+        system.wYear, system.wMonth, system.wDay, system.wHour, system.wMinute, system.wSecond
+    ))
+}
+
+fn wide_vec(text: &str) -> Vec<u16> {
+    text.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
 /// Calendar date of `time` in UTC.

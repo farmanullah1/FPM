@@ -58,8 +58,29 @@ fn set_language(request: String) -> Result<String, String> {
 
 /// Run one read-only cleanup scan for the Storage page and return its JSON rows.
 #[tauri::command]
-fn cleanup_scan() -> Result<String, String> {
-    cleanup::cleanup_scan()
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_scan(state: tauri::State<'_, cleanup::CleanupState>) -> Result<String, String> {
+    cleanup::cleanup_scan(&state)
+}
+
+/// Parse an approval command for the Storage page review sheet.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_approve(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_approve(&state, &request)
+}
+
+/// Execute a pending approved plan as a dry run or for real.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_execute(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_execute(&state, &request)
 }
 
 /// Minimize the main window.
@@ -90,6 +111,7 @@ fn close_window(window: tauri::Window) -> Result<(), String> {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
+        .manage(cleanup::CleanupState::default())
         .invoke_handler(tauri::generate_handler![
             design_tokens,
             shell_data,
@@ -98,6 +120,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             save_appearance,
             set_language,
             cleanup_scan,
+            cleanup_approve,
+            cleanup_execute,
             minimize_window,
             toggle_maximize,
             close_window
