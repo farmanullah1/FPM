@@ -21,6 +21,7 @@ vector.
 | Missing Recycle Bin rule | `rules.First(rule => rule.Action == EmptyRecycleBin)` throws when no such rule exists and the bin is non-empty | `scan_at` adds the Recycle Bin row only when a matching rule exists | The shipped catalog always contains `windows.recycle-bin`; the Rust path fails closed instead of panicking on a custom catalog |
 | Running-process probe | `Process.GetProcessesByName`; any failure returns "not running" | `WindowsProcessProbe` uses the ToolHelp snapshot helper in `fpm-win`; failure returns "not running" | Same fallback; FFI stays in `fpm-win` (L30) |
 | Recycle Bin size | `ICleanupRecycleBinService.GetSize()`; any failure returns 0 | `WindowsRecycleBinProbe` uses `SHQueryRecycleBinW` via `fpm-win`; failure returns 0 | Same fallback |
+| Storage page cleanup surface | C# Deep cleanup has a full review/plan/execute window; Storage links to it | The Tauri Storage page offers a read-only **Cleanup scan** card (`cleanup_scan`, `ui/cleanup.js`); no delete/plan/executor in this card | R2-02 delivers scanning and review only; removal needs `ApprovedPlan` and the executor in later cards (L20 safety chain) |
 | Validation | Catalog constants are fixed in code | `data/cleanup/rules.json` is validated on every load against the schema rules (schema version, unique ids, token templates, discovery-specific requirements) | Fails closed if the shipped data file is edited incorrectly |
 
 ## Not checked in V10-R2-02
@@ -29,5 +30,7 @@ vector.
   against live applications in this card (unit and golden vectors use probes/fakes).
 - Browser, developer-cache and AI-cache discovery was verified against synthetic folder trees
   (golden vectors and temp-dir tests), not against every installed application.
-- The Deep cleanup window and Storage page UIA audit is deferred to **V10-R2-05** (the page
-  itself); V10-R2-02 delivers the scanner and review logic without adding a page.
+- The Storage page Cleanup scan card was verified with `tools/audit-shell-cleanup-uia.ps1`
+  (14/14 PASS, including a real scan of 13 rows) but was not viewed in Light/Dark screenshots
+  at 360/460/640/1280; other locales fall back to English for the new strings; the Deep cleanup
+  window, plan/approval/executor, quarantine and history remain for V10-R2-03/V10-R2-05.
