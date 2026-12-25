@@ -20,6 +20,7 @@
 
 mod approval;
 mod catalog;
+mod datetime;
 mod delete_contents;
 mod discovery;
 mod elevated;
@@ -32,16 +33,24 @@ mod format;
 mod freshness;
 mod groups;
 mod health;
+mod history;
+mod json_list;
 mod log;
 mod plan;
 mod probes;
 mod profiles;
+mod quarantine;
+mod quarantine_fs;
+mod quarantine_models;
+mod quarantine_ops;
 mod report;
+mod restore_point;
 mod roots;
 mod safety;
 mod scanner;
 mod tables;
 mod text;
+mod undo;
 mod validate;
 mod windows_path;
 
@@ -50,6 +59,7 @@ pub use approval::{
     parse_at as parse_approval_at,
 };
 pub use catalog::{Action, Confidence, Rule, RuleCatalog, Tier};
+pub use datetime::{format_local_minute, format_utc_time, parse_utc_time};
 pub use elevated::{
     ElevatedCleanTarget, all as elevated_all, get as elevated_get, try_get as elevated_try_get,
 };
@@ -57,7 +67,7 @@ pub use environment::{CatalogRoots, FsProbe, ProcessFs};
 pub use error::Error;
 pub use executor::{
     CleanupLog, ElevatedCleaner, ElevationOutcome, Executor, FreeSpaceProbe, MissingElevatedHelper,
-    NoFreeSpaceProbe, NoRecycleBinControl, NullLog, RecycleBinControl,
+    NoFreeSpaceProbe, NoRecycleBinControl, NullLog, QuarantineStore, RecycleBinControl,
 };
 pub use executor_report::drive_root;
 pub use format::{format_bytes, format_delta};
@@ -70,6 +80,7 @@ pub use health::{
     includes_candidate as health_includes_candidate, includes_row as health_includes_row,
     is_actionable,
 };
+pub use history::{CleanupHistoryEntry, CleanupHistoryService, HistoryNotice};
 pub use log::{FileCleanupLog, LOG_FILE_NAME, log_folder, timestamp as log_timestamp};
 pub use plan::{CleanupPlan, CleanupPlanItem};
 pub use probes::{NoProcessProbe, NoRecycleBin, ProcessProbe, RecycleBinProbe};
@@ -82,7 +93,13 @@ pub use profiles::{
     includes as profile_includes, includes_candidate as profile_includes_candidate, modes,
     profiles,
 };
+pub use quarantine::{QuarantinePolicy, QuarantineService};
+pub use quarantine_models::{
+    OperationResult, QuarantineEntry, QuarantineFileResult, QuarantinePurgeResult,
+    QuarantineRefusalKind,
+};
 pub use report::{CleanupItemResult, CleanupReport};
+pub use restore_point::{MissingRestorePointHelper, RestorePointInfo, RestorePointService};
 pub use safety::{NoWhitelist, SafetyGuard, SafetyVerdict, Whitelist};
 #[cfg(windows)]
 pub use scanner::scan_system;
@@ -90,4 +107,8 @@ pub use scanner::{Measurement, ScanCandidate, ScanResult, measure, measure_at, s
 pub use text::{
     CleanupItemOutcome, DriveMeasurement, confidence_text, display_date, group_digits,
     is_recycle_action, utc_date,
+};
+pub use undo::{
+    RECYCLE_BIN_NOTE, RESTORE_INSTRUCTIONS, UndoCenterState, UndoEntry, UndoTarget, build_timeline,
+    build_undo_center, restore_many_message, undo_target,
 };

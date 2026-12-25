@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Execution report model (card V10-R2-03), mirroring C# `CleanupItemResult` and
-//! `CleanupReport`.
+//! Execution report model (card V10-R2-03, quarantine fields V10-R2-04), mirroring C#
+//! `CleanupItemResult` and `CleanupReport`.
 
 use std::time::{Duration, SystemTime};
 
+use crate::quarantine_models::QuarantineEntry;
 use crate::text::{CleanupItemOutcome, DriveMeasurement};
 
 /// Per-item execution result; mirrors C# `CleanupItemResult`.
@@ -21,9 +22,9 @@ pub struct CleanupItemResult {
     pub bytes_remaining: u64,
     /// Files removed in this run.
     pub files_deleted: u32,
-    /// Files moved to quarantine in this run (quarantine arrives in V10-R2-04).
+    /// Files moved to quarantine in this run.
     pub files_quarantined: u32,
-    /// Bytes moved to quarantine in this run (quarantine arrives in V10-R2-04).
+    /// Bytes moved to quarantine in this run.
     pub bytes_quarantined: u64,
     /// Files skipped in this run.
     pub files_skipped: u32,
@@ -84,6 +85,8 @@ pub struct CleanupReport {
     pub drive_changes: Vec<String>,
     /// Free-space measurements before and after the run.
     pub drive_measurements: Vec<DriveMeasurement>,
+    /// Quarantine entries this run created, in execution order.
+    pub quarantine_entries: Vec<QuarantineEntry>,
     /// Human-readable summary.
     pub summary: String,
 }

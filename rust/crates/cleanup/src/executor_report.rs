@@ -26,6 +26,7 @@ pub(crate) fn expired_report(
         completed_utc: now,
         drive_changes: Vec::new(),
         drive_measurements: Vec::new(),
+        quarantine_entries: Vec::new(),
         summary: "The approval expired after 15 minutes. Nothing was deleted. Scan again and approve a fresh plan.".to_owned(),
     }
 }
@@ -34,6 +35,7 @@ pub(crate) fn expired_report(
 pub(crate) fn build_summary(
     results: &[CleanupItemResult],
     dry_run: bool,
+    quarantine: bool,
     plan: &crate::plan::CleanupPlan,
     bytes_deleted: u64,
     files_deleted: u32,
@@ -45,6 +47,11 @@ pub(crate) fn build_summary(
 ) -> String {
     let total = plan.total_text();
     if dry_run {
+        if quarantine {
+            return format!(
+                "Dry run: {item_count} item(s), {total} would be moved to quarantine or permanently removed. Nothing was changed."
+            );
+        }
         return format!(
             "Dry run: {item_count} item(s), {total} would be removed. Nothing was deleted."
         );

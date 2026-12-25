@@ -114,6 +114,9 @@
     if (typeof S.showCleanupCard === 'function') {
       S.showCleanupCard();
     }
+    if (typeof S.showUndoCard === 'function') {
+      S.showUndoCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

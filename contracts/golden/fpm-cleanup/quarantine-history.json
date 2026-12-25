@@ -1,0 +1,133 @@
+[
+  {
+    "schema": 1,
+    "name": "quarantine-entry-labels",
+    "input": {
+      "entries": [
+        {
+          "id": "one",
+          "originalPath": "C:\\Temp\\cache.bin",
+          "storedPath": "files\\one-cache.bin",
+          "sha256": "239F59ED55E737C77147CF55AD0C1B030B6D7EE748A7426952F9B852D5A935E5",
+          "bytes": 7,
+          "ruleId": "rule.dev.npm",
+          "reason": "npm cache"
+        },
+        {
+          "id": "two",
+          "originalPath": "C:\\Temp\\big.iso",
+          "storedPath": "files\\two-big.iso",
+          "sha256": "",
+          "bytes": 7340032,
+          "ruleId": "rule",
+          "reason": "large file"
+        }
+      ]
+    },
+    "expected": {
+      "labels": [
+        {
+          "name": "cache.bin",
+          "sizeText": "7 B",
+          "hashText": "239F59ED55E737C77147CF55AD0C1B030B6D7EE748A7426952F9B852D5A935E5"
+        },
+        {
+          "name": "big.iso",
+          "sizeText": "7 MB",
+          "hashText": "not hashed"
+        }
+      ]
+    },
+    "source": "QuarantineServiceTests.Quarantine_moves_the_file_and_records_it_in_the_manifest"
+  },
+  {
+    "schema": 1,
+    "name": "quarantine-purge-messages",
+    "input": {
+      "cases": [
+        {
+          "entriesRemoved": 0,
+          "bytesRemoved": 0
+        },
+        {
+          "entriesRemoved": 1,
+          "bytesRemoved": 7
+        },
+        {
+          "entriesRemoved": 3,
+          "bytesRemoved": 7340032
+        }
+      ]
+    },
+    "expected": {
+      "messages": [
+        "Nothing in the quarantine passed the retention or size limit.",
+        "Removed 1 quarantined file(s), 7 B.",
+        "Removed 3 quarantined file(s), 7 MB."
+      ]
+    },
+    "source": "QuarantineModels.PurgeResult.Message"
+  },
+  {
+    "schema": 1,
+    "name": "history-entry-labels",
+    "input": {
+      "entries": [
+        {
+          "planId": "plan-one",
+          "dryRun": false,
+          "bytesDeleted": 4096,
+          "filesDeleted": 3,
+          "filesSkipped": 0
+        },
+        {
+          "planId": "plan-two",
+          "dryRun": true,
+          "bytesDeleted": 0,
+          "filesDeleted": 12,
+          "filesSkipped": 4
+        }
+      ]
+    },
+    "expected": {
+      "labels": [
+        {
+          "sizeText": "4 KB",
+          "modeText": "cleaned",
+          "displayTail": "cleaned \u00B7 4 KB \u00B7 3 file(s)"
+        },
+        {
+          "sizeText": "0 B",
+          "modeText": "dry run",
+          "displayTail": "dry run \u00B7 0 B \u00B7 12 file(s) \u00B7 4 skipped"
+        }
+      ]
+    },
+    "source": "CleanupHistoryTests.Completed_runs_are_kept_newest_first"
+  },
+  {
+    "schema": 1,
+    "name": "restore-point-display-text",
+    "input": {
+      "points": [
+        {
+          "sequenceNumber": 7,
+          "description": "Farmanullah PC Manager cleanup",
+          "createdLocal": "2026-12-24T08:30:00"
+        },
+        {
+          "sequenceNumber": 12,
+          "description": "Checkpoint",
+          "createdLocal": "2026-01-02T23:59:00"
+        }
+      ]
+    },
+    "expected": {
+      "texts": [
+        "2026-12-24 08:30 \u00B7 Farmanullah PC Manager cleanup",
+        "2026-01-02 23:59 \u00B7 Checkpoint"
+      ]
+    },
+    "source": "RestorePointInfo.DisplayText"
+  }
+]

@@ -59,3 +59,25 @@ vector.
 - Quarantine, history, undo and restore point are not built (V10-R2-04).
 - The page was not viewed in Light/Dark screenshots at 360/460/640/1280; other locales fall back
   to English for the new strings.
+
+## fpm-cleanup (card V10-R2-04)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Undo Center host | C# hosts the Undo Center in Settings → Cleanup | The Tauri Undo Center card lives on the Storage page beside the cleanup cards | Same feature id and page key `storage`; the cleanup cards are already on that page; no navigation route was added |
+| Restore point helper | `IRestorePointService` calls the elevated helper that runs `Checkpoint-Computer` | Production uses `MissingRestorePointHelper`: `is_available()` is false and `create()` returns `The elevated helper is not available.` | The typed Rust helper is not built yet; the app never claims a restore point exists, matching the C# missing-helper message |
+| History recording | `StorageViewModel` adds a history row for every non-expired report | `CleanupHistoryService::add` is called for every non-expired report from the shell | Same rule; expired plans are refused and not recorded |
+| Golden vectors for dates | Quarantine/history/undo texts include local-time fields | Golden vectors cover deterministic labels, purge messages, entry labels and restore-point display text only | Local timezone output cannot be a stable vector; local-time helpers are covered by Rust unit tests and `datetime` formatting |
+| Page UIA audit | C# UI tests cover the Undo Center | No UIA probe was added or run for the Undo Center in this card; logic is covered by `quarantine`, `history`, `undo_center`, `executor/quarantine` and `quarantine_history_golden` tests | The page was not viewed or clicked; real Delete/restore through the page was not run (temp-dir tests only) |
+
+## Not checked in V10-R2-04
+
+- The Undo Center page card was not viewed in Light/Dark screenshots at 360/460/640/1280 and no UIA
+  probe was run for it.
+- No live Delete then Restore was done through the page; the round-trip is proven by
+  `delete_then_undo_round_trip_restores_bytes_and_timestamps` and
+  `quarantined_run_moves_files_and_undo_restores_bytes_and_timestamps` in temp directories.
+- Restore-point creation through the elevated helper was not run because the helper is absent;
+  the missing-helper error is the only production path.
+- Local-timezone display strings are not part of the golden vectors (deterministic vectors only).
+- Other locales fall back to English for the new strings; GitHub CI was not run; push was not done.

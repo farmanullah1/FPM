@@ -8,9 +8,9 @@
 use std::sync::{Mutex, MutexGuard};
 
 use fpm_cleanup::{
-    ApprovalKind, ApprovedPlan, CleanupItemResult, CleanupLog, CleanupReport, Executor,
-    FileCleanupLog, MissingElevatedHelper, NoWhitelist, RuleCatalog, SafetyGuard, ScanResult,
-    scan_system,
+    ApprovalKind, ApprovedPlan, CleanupHistoryService, CleanupItemResult, CleanupLog,
+    CleanupReport, Executor, FileCleanupLog, MissingElevatedHelper, NoWhitelist, QuarantinePolicy,
+    QuarantineService, RuleCatalog, SafetyGuard, ScanResult, scan_system,
 };
 use serde_json::{Value, json};
 
@@ -134,6 +134,10 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
         .get("dryRun")
         .and_then(Value::as_bool)
         .unwrap_or(false);
+    let quarantine_requested = request
+        .get("quarantine")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
 
     let plan = {
         let mut session = state.lock()?;
@@ -153,8 +157,11 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
         return Err("The approval is no longer valid. Scan and approve again.".to_owned());
     };
 
+    let store = crate::shell::settings_store();
+    let settings = store.load().settings;
+    let data_dir = store.data_dir();
     let guard = SafetyGuard::new(NoWhitelist).map_err(|err| format!("Unavailable: {err}"))?;
-    let log_folder = fpm_cleanup::log_folder(&crate::shell::settings_store().data_dir());
+    let log_folder = fpm_cleanup::log_folder(&data_dir);
     let mut log = FileCleanupLog::new(log_folder);
     #[cfg(windows)]
     let (recycle, processes, free_space) = (
@@ -173,8 +180,21 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
         &free_space,
         &elevation,
     );
-    let report = executor.execute(&plan, dry_run);
+    let report = if quarantine_requested {
+        let service = QuarantineService::new(&data_dir);
+        let policy = QuarantinePolicy {
+            retention_days: u32::try_from(settings.quarantine_retention_days.max(0))
+                .unwrap_or(u32::MAX),
+            max_bytes: u64::try_from(settings.quarantine_max_bytes.max(0)).unwrap_or(u64::MAX),
+        };
+        executor.execute_with_quarantine(&plan, dry_run, &service, policy)
+    } else {
+        executor.execute(&plan, dry_run)
+    };
     log.write_line("SHELL_EXECUTE_DONE");
+    if !report.expired {
+        let _ = CleanupHistoryService::with_data_dir(&data_dir).add(&report);
+    }
     Ok(report_json(&report))
 }
 
@@ -256,6 +276,19 @@ fn scan_row_json(row: &fpm_cleanup::ScanCandidate) -> Value {
 
 fn report_json(report: &CleanupReport) -> String {
     let items: Vec<Value> = report.items.iter().map(result_row_json).collect();
+    let quarantine: Vec<Value> = report
+        .quarantine_entries
+        .iter()
+        .map(|entry| {
+            json!({
+                "id": entry.id,
+                "name": entry.name(),
+                "originalPath": entry.original_path,
+                "sizeText": entry.size_text(),
+                "detailText": entry.detail_text(),
+            })
+        })
+        .collect();
     json!({
         "planId": report.plan_id,
         "summary": report.summary,
@@ -264,10 +297,14 @@ fn report_json(report: &CleanupReport) -> String {
         "estimatedBytes": report.estimated_bytes,
         "bytesDeleted": report.bytes_deleted,
         "filesDeleted": report.files_deleted,
+        "bytesQuarantined": report.bytes_quarantined,
+        "filesQuarantined": report.files_quarantined,
         "filesSkipped": report.files_skipped,
         "measuredFreedBytes": report.measured_freed_bytes(),
         "hasMeasuredFreeSpace": report.has_measured_free_space(),
         "driveChanges": report.drive_changes,
+        "quarantineEntries": quarantine,
+        "canUndoQuarantine": !report.quarantine_entries.is_empty(),
         "items": items,
     })
     .to_string()

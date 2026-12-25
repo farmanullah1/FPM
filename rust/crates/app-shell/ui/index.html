@@ -38,6 +38,11 @@
           does not delete anything. Files are removed only after you approve a plan; a dry run
           still changes nothing.</p>
         <button id="cleanup-scan" type="button">Scan for cleanable files</button>
+        <div class="row">
+          <label for="cleanup-quarantine">Move files to quarantine so they can be restored</label>
+          <input id="cleanup-quarantine" type="checkbox" checked>
+        </div>
+        <p class="note">Delete removes approved files permanently. Quarantine keeps a restorable copy until the retention policy removes it.</p>
         <p id="cleanup-status" class="status" role="status">Not scanned yet</p>
         <p id="cleanup-notes" class="note" hidden></p>
         <ul id="cleanup-rows" class="cleanup-rows" aria-label="Cleanup scan results"></ul>
@@ -67,7 +72,41 @@
           <h3>Result</h3>
           <p id="cleanup-report-summary" class="status" role="status"></p>
           <ul id="cleanup-report-list" class="cleanup-rows" aria-label="Cleanup result rows"></ul>
+          <div class="inline-controls">
+            <button id="cleanup-undo-quarantine" type="button" hidden>Undo quarantine</button>
+          </div>
+          <p id="cleanup-undo-status" class="status" role="status"></p>
         </div>
+      </section>
+
+      <section class="card" id="undo-card" aria-labelledby="undo-heading" hidden>
+        <h2 id="undo-heading">Undo Center</h2>
+        <p class="subtitle">Shows what FPM can give back: quarantined files, protected paths,
+          recent cleanup runs, the Recycle Bin size and the restore timeline.</p>
+        <button id="undo-refresh" type="button">Refresh Undo Center</button>
+        <p id="undo-status" class="status" role="status"></p>
+        <h3>Quarantine</h3>
+        <p id="undo-quarantine-summary" class="status" role="status"></p>
+        <ul id="undo-quarantine-list" class="cleanup-rows" aria-label="Quarantined files"></ul>
+        <p class="note">Restore puts a quarantined file back at its original path and refuses to
+          overwrite a file that already exists there. This card removes nothing: quarantined files
+          leave only through the retention policy.</p>
+        <h3>Protected paths</h3>
+        <p id="undo-protected-summary" class="status"></p>
+        <ul id="undo-protected-list" class="cleanup-rows" aria-label="Protected paths"></ul>
+        <h3>Recent cleanup runs</h3>
+        <p id="undo-history-summary" class="status"></p>
+        <ul id="undo-history-list" class="cleanup-rows" aria-label="Recent cleanup runs"></ul>
+        <h3>Recycle Bin</h3>
+        <p id="undo-recycle-summary" class="status"></p>
+        <p class="note">Windows owns the Recycle Bin item list, so FPM shows its size instead of
+          copying a list it cannot verify.</p>
+        <h3>Restore point</h3>
+        <p id="undo-restore-point-text" class="status"></p>
+        <button id="undo-restore-point-create" type="button">Request a restore point</button>
+        <p id="undo-restore-point-status" class="status" role="status"></p>
+        <h3>Restore timeline</h3>
+        <ul id="undo-timeline-list" class="cleanup-rows" aria-label="Restore timeline"></ul>
       </section>
 
       <section class="card" id="language-card" aria-labelledby="language-heading" hidden>
@@ -239,6 +278,7 @@
   <script src="appearance.js"></script>
   <script src="language.js"></script>
   <script src="cleanup.js"></script>
+  <script src="undo.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

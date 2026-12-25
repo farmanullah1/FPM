@@ -10,6 +10,7 @@ mod appearance;
 mod cleanup;
 mod language;
 mod shell;
+mod undo;
 
 use fpm_ui::DESIGN_TOKENS_JSON;
 use tauri::Manager;
@@ -83,6 +84,32 @@ fn cleanup_execute(
     cleanup::cleanup_execute(&state, &request)
 }
 
+/// Return the Undo Center, quarantine and restore-point payload.
+#[tauri::command]
+fn cleanup_overview() -> String {
+    undo::cleanup_overview()
+}
+
+/// Restore one quarantined file to its original path.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn quarantine_restore(request: String) -> Result<String, String> {
+    undo::quarantine_restore(&request)
+}
+
+/// Restore every file a cleanup run moved to quarantine.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn quarantine_restore_many(request: String) -> Result<String, String> {
+    undo::quarantine_restore_many(&request)
+}
+
+/// Request a System Restore point through the elevated helper.
+#[tauri::command]
+fn restore_point_create() -> Result<String, String> {
+    undo::restore_point_create()
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -122,6 +149,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cleanup_scan,
             cleanup_approve,
             cleanup_execute,
+            cleanup_overview,
+            quarantine_restore,
+            quarantine_restore_many,
+            restore_point_create,
             minimize_window,
             toggle_maximize,
             close_window

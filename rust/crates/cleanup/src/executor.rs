@@ -13,9 +13,25 @@ use crate::executor_report::{build_summary, drive_root, expired_report};
 use crate::log::timestamp;
 use crate::plan::CleanupPlanItem;
 use crate::probes::ProcessProbe;
+use crate::quarantine::QuarantinePolicy;
+use crate::quarantine_models::{QuarantineEntry, QuarantineFileResult, QuarantinePurgeResult};
 use crate::report::CleanupReport;
 use crate::safety::{SafetyGuard, Whitelist};
 use crate::text::{CleanupItemOutcome, DriveMeasurement};
+
+/// Quarantine operations the executor needs; implemented by [`crate::QuarantineService`].
+pub trait QuarantineStore {
+    /// Moves `paths` into quarantine and returns one result per distinct path.
+    fn quarantine_files(
+        &self,
+        paths: &[String],
+        rule_id: &str,
+        reason: &str,
+    ) -> Vec<QuarantineFileResult>;
+
+    /// Applies the retention and size policy before a quarantined run.
+    fn purge(&self, policy: QuarantinePolicy) -> QuarantinePurgeResult;
+}
 
 /// Append-only audit log used by the executor; mirrors C# `ICleanupLog`.
 pub trait CleanupLog {
@@ -186,11 +202,45 @@ where
     }
 
     /// Runs `plan` as of `now`; mirrors C# `CleanupExecutor.Execute`.
-    #[allow(clippy::too_many_lines)]
     pub fn execute_at(
         &mut self,
         plan: &ApprovedPlan,
         dry_run: bool,
+        now: SystemTime,
+    ) -> CleanupReport {
+        self.execute_core(plan, dry_run, None, now)
+    }
+
+    /// Runs `plan` with the current clock, moving files to `store` instead of deleting them.
+    /// The retention and size policy is applied before the run unless this is a dry run.
+    pub fn execute_with_quarantine(
+        &mut self,
+        plan: &ApprovedPlan,
+        dry_run: bool,
+        store: &dyn QuarantineStore,
+        policy: QuarantinePolicy,
+    ) -> CleanupReport {
+        self.execute_core(plan, dry_run, Some((store, policy)), SystemTime::now())
+    }
+
+    /// Runs `plan` as of `now` in quarantine mode.
+    pub fn execute_with_quarantine_at(
+        &mut self,
+        plan: &ApprovedPlan,
+        dry_run: bool,
+        store: &dyn QuarantineStore,
+        policy: QuarantinePolicy,
+        now: SystemTime,
+    ) -> CleanupReport {
+        self.execute_core(plan, dry_run, Some((store, policy)), now)
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn execute_core(
+        &mut self,
+        plan: &ApprovedPlan,
+        dry_run: bool,
+        quarantine: Option<(&dyn QuarantineStore, QuarantinePolicy)>,
         now: SystemTime,
     ) -> CleanupReport {
         let plan = plan.plan();
@@ -201,6 +251,23 @@ where
                 plan.plan_id
             ));
             return expired_report(plan, dry_run, now);
+        }
+
+        if let Some((store, policy)) = quarantine
+            && !dry_run
+        {
+            // Apply the user's retention and size policy before adding more files.
+            let purge = store.purge(policy);
+            if purge.entries_removed > 0 {
+                self.log.write_line(&format!(
+                    "{}\tQUARANTINE_PURGE\t{} file(s)\t{}",
+                    timestamp(now),
+                    purge.entries_removed,
+                    crate::format::format_bytes(
+                        i64::try_from(purge.bytes_removed).unwrap_or(i64::MAX)
+                    )
+                ));
+            }
         }
 
         let started = Instant::now();
@@ -216,8 +283,10 @@ where
         ));
 
         let mut results = Vec::with_capacity(plan.items.len());
+        let mut quarantine_entries: Vec<QuarantineEntry> = Vec::new();
+        let store = quarantine.map(|(store, _)| store);
         for item in &plan.items {
-            results.push(self.execute_item(item, dry_run, now));
+            results.push(self.execute_item(item, dry_run, store, now, &mut quarantine_entries));
         }
 
         let duration = started.elapsed();
@@ -268,6 +337,7 @@ where
         let summary = build_summary(
             &results,
             dry_run,
+            store.is_some(),
             plan,
             bytes_deleted,
             files_deleted,
@@ -293,6 +363,7 @@ where
             completed_utc: now,
             drive_changes,
             drive_measurements,
+            quarantine_entries,
             summary,
         }
     }

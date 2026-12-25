@@ -23,5 +23,8 @@ fpm-i18n = { path = "../i18n" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
+[target.'cfg(windows)'.dependencies]
+fpm-win = { path = "../win" }
+
 [lints]
 workspace = true

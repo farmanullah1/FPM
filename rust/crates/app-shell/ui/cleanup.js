@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Storage page cleanup flow (cards V10-R2-02, V10-R2-03): read-only scan, explicit approval
-// through the command gate ("proceed", "only 1, 2", "keep 1, 2"), review sheet and typed
-// execution. Nothing is deleted before an approved plan exists; a dry run never changes files.
+// Storage page cleanup flow (cards V10-R2-02, V10-R2-03, V10-R2-04): read-only scan, explicit
+// approval through the command gate ("proceed", "only 1, 2", "keep 1, 2"), review sheet and
+// typed execution with optional quarantine. Nothing is deleted before an approved plan exists;
+// a dry run never changes files; quarantined files can be restored.
 
 (function () {
   'use strict';
@@ -16,6 +17,7 @@
   var commandEl = document.getElementById('cleanup-command');
   var approveButton = document.getElementById('cleanup-approve');
   var approvalStatusEl = document.getElementById('cleanup-approval-status');
+  var quarantineToggle = document.getElementById('cleanup-quarantine');
   var reviewEl = document.getElementById('cleanup-review');
   var reviewMessageEl = document.getElementById('cleanup-review-message');
   var reviewListEl = document.getElementById('cleanup-review-list');
@@ -24,8 +26,11 @@
   var reportEl = document.getElementById('cleanup-report');
   var reportSummaryEl = document.getElementById('cleanup-report-summary');
   var reportListEl = document.getElementById('cleanup-report-list');
+  var undoButton = document.getElementById('cleanup-undo-quarantine');
+  var undoStatusEl = document.getElementById('cleanup-undo-status');
   var busy = false;
   var pendingPlanId = null;
+  var reportEntryIds = [];
 
   function setStatus(el, message) {
     el.textContent = message;
@@ -90,10 +95,14 @@
 
   function resetReview() {
     pendingPlanId = null;
+    reportEntryIds = [];
     reviewEl.hidden = true;
     reviewListEl.innerHTML = '';
     reportEl.hidden = true;
     reportListEl.innerHTML = '';
+    undoButton.hidden = true;
+    undoButton.textContent = 'Undo quarantine';
+    setStatus(undoStatusEl, '');
   }
 
   function renderScanResult(result) {
@@ -219,6 +228,27 @@
       drives.textContent = 'Measured free space: ' + report.driveChanges.join('; ');
       reportListEl.appendChild(drives);
     }
+    (report.quarantineEntries || []).forEach(function (entry) {
+      var li = document.createElement('li');
+      li.className = 'cleanup-row';
+      var head = document.createElement('div');
+      head.className = 'cleanup-row-head';
+      var title = document.createElement('strong');
+      title.textContent = 'Quarantined: ' + entry.name;
+      head.appendChild(title);
+      addBox(head, 'cleanup-meta', entry.sizeText);
+      li.appendChild(head);
+      addLine(li, 'cleanup-path', entry.originalPath);
+      reportListEl.appendChild(li);
+    });
+    reportEntryIds = (report.quarantineEntries || []).map(function (entry) {
+      return entry.id;
+    });
+    var canUndo = report.canUndoQuarantine === true && !report.dryRun && !report.expired;
+    undoButton.hidden = !canUndo;
+    undoButton.textContent = 'Undo quarantine (' + reportEntryIds.length + ')';
+    undoButton.disabled = false;
+    setStatus(undoStatusEl, '');
   }
 
   function execute(dryRun) {
@@ -228,19 +258,53 @@
     busy = true;
     dryRunButton.disabled = true;
     deleteButton.disabled = true;
-    setStatus(reportSummaryEl, dryRun ? 'Running dry run…' : 'Deleting approved files…');
+    setStatus(reportSummaryEl, dryRun ? 'Running dry run…' : 'Cleaning approved files…');
     reportEl.hidden = false;
-    var request = JSON.stringify({ planId: pendingPlanId, dryRun: dryRun });
+    var request = JSON.stringify({
+      planId: pendingPlanId,
+      dryRun: dryRun,
+      quarantine: Boolean(quarantineToggle.checked)
+    });
     S.tauriInvoke('cleanup_execute', { request: request })
       .then(function (payload) {
         busy = false;
         renderReport(JSON.parse(payload));
+        if (typeof S.refreshUndoCenter === 'function' && state.currentKey === 'storage') {
+          S.refreshUndoCenter();
+        }
       })
       .catch(function (err) {
         busy = false;
         dryRunButton.disabled = false;
         deleteButton.disabled = false;
         setStatus(reportSummaryEl, String(err));
+      });
+  }
+
+  function undoQuarantine() {
+    if (reportEntryIds.length === 0) {
+      return;
+    }
+    undoButton.disabled = true;
+    setStatus(undoStatusEl, 'Restoring quarantined files…');
+    var request = JSON.stringify({ entryIds: reportEntryIds.slice() });
+    S.tauriInvoke('quarantine_restore_many', { request: request })
+      .then(function (payload) {
+        var result = JSON.parse(payload);
+        setStatus(undoStatusEl, result.message);
+        if (result.success) {
+          reportEntryIds = [];
+          undoButton.hidden = true;
+        } else {
+          undoButton.disabled = false;
+        }
+        if (typeof S.refreshUndoCenter === 'function') {
+          S.refreshUndoCenter();
+        }
+      })
+      .catch(function (err) {
+        undoButton.disabled = false;
+        setStatus(undoStatusEl, 'The file could not be restored: ' + String(err));
       });
   }
 
@@ -252,5 +316,6 @@
   approveButton.addEventListener('click', approve);
   dryRunButton.addEventListener('click', function () { execute(true); });
   deleteButton.addEventListener('click', function () { execute(false); });
+  undoButton.addEventListener('click', undoQuarantine);
   S.showCleanupCard = showCleanupCard;
 })();

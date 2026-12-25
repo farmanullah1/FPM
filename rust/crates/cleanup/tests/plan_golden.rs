@@ -151,6 +151,7 @@ fn report_model_vectors_match_oracle() {
                     completed_utc: std::time::SystemTime::UNIX_EPOCH,
                     drive_changes: drive_changes.clone(),
                     drive_measurements: measurements,
+                    quarantine_entries: Vec::new(),
                     summary: "summary".to_owned(),
                 };
                 json!({
