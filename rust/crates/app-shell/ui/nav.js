@@ -117,6 +117,9 @@
     if (typeof S.showUndoCard === 'function') {
       S.showUndoCard();
     }
+    if (typeof S.showProcessCard === 'function') {
+      S.showProcessCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

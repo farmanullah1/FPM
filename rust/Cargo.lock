@@ -1446,6 +1446,7 @@ dependencies = [
  "fpm-i18n",
  "fpm-nav",
  "fpm-settings",
+ "fpm-system",
  "fpm-ui",
  "fpm-win",
  "serde",
@@ -1614,6 +1615,16 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "fpm-system"
+version = "0.1.0"
+dependencies = [
+ "fpm-core",
+ "fpm-golden",
+ "fpm-win",
+ "serde_json",
 ]
 
 [[package]]

@@ -17,11 +17,15 @@
 
 mod error;
 mod pipe;
+mod process;
 mod reg;
 mod system;
 
 pub use error::WinError;
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
+pub use process::{
+    CloseResult, ProcessSnapshotEntry, process_snapshot, request_close_process, terminate_process,
+};
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
 pub use system::{
     CalendarDate, available_free_space, empty_recycle_bin, local_date, local_timestamp,

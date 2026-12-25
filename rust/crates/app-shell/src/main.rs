@@ -10,6 +10,7 @@ mod appearance;
 mod cleanup;
 mod cleanup_json;
 mod language;
+mod process;
 mod shell;
 mod undo;
 
@@ -131,6 +132,50 @@ fn restore_point_create() -> Result<String, String> {
     undo::restore_point_create()
 }
 
+/// Refresh the Process page lists and summary.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn process_refresh(state: tauri::State<'_, process::ProcessState>) -> Result<String, String> {
+    process::process_refresh(&state)
+}
+
+/// Apply search and sort to the held Process page lists.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn process_query(
+    state: tauri::State<'_, process::ProcessState>,
+    request: String,
+) -> Result<String, String> {
+    process::process_query(&state, &request)
+}
+
+/// Ask one app to close; returns whether the second End task confirm is needed.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn process_end(
+    state: tauri::State<'_, process::ProcessState>,
+    request: String,
+) -> Result<String, String> {
+    process::process_end(&state, &request)
+}
+
+/// Terminate one app after the explicit second confirm.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn process_confirm(
+    state: tauri::State<'_, process::ProcessState>,
+    request: String,
+) -> Result<String, String> {
+    process::process_confirm(&state, &request)
+}
+
+/// Keep the app running and clear the End task confirm.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn process_cancel(state: tauri::State<'_, process::ProcessState>) -> Result<String, String> {
+    process::process_cancel(&state)
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -160,6 +205,7 @@ fn close_window(window: tauri::Window) -> Result<(), String> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
         .manage(cleanup::CleanupState::default())
+        .manage(process::ProcessState::default())
         .invoke_handler(tauri::generate_handler![
             design_tokens,
             shell_data,
@@ -176,6 +222,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             quarantine_restore,
             quarantine_restore_many,
             restore_point_create,
+            process_refresh,
+            process_query,
+            process_end,
+            process_confirm,
+            process_cancel,
             minimize_window,
             toggle_maximize,
             close_window

@@ -8,12 +8,14 @@
 
 #![forbid(unsafe_code)]
 
+mod bytes;
 mod error;
 mod hosts;
 mod identity;
 mod paths;
 mod redact;
 
+pub use bytes::{format_bytes, format_delta};
 pub use error::CoreError;
 pub use hosts::{
     BEGIN_MARKER, END_MARKER, HostsDomainValidator, HostsFileContent, MAX_DOMAINS_PER_REQUEST,

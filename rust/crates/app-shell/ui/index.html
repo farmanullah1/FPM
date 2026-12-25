@@ -32,6 +32,47 @@
         <p id="page-note" class="note" data-i18n="Shell_PageNote">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
+      <section class="card" id="process-card" aria-labelledby="process-heading" hidden>
+        <h2 id="process-heading">Process</h2>
+        <p class="subtitle">End apps you don't need to free memory</p>
+        <div class="segmented" role="group" aria-label="Process tabs">
+          <button id="process-tab-apps" type="button" aria-pressed="true" aria-label="Apps tab">Apps</button>
+          <button id="process-tab-background" type="button" aria-pressed="false" aria-label="Background tab">Background</button>
+        </div>
+        <p><button id="process-refresh" type="button">Refresh processes</button></p>
+        <p id="process-status" class="status" role="status">Not refreshed yet</p>
+        <div id="process-apps-panel">
+          <p id="process-summary" class="status">Reading running applications&#8230;</p>
+          <div class="inline-controls">
+            <input id="process-search" type="text" placeholder="Search by name"
+                   aria-label="Search processes" autocomplete="off" spellcheck="false">
+            <select id="process-sort" aria-label="Sort processes">
+              <option value="Memory">Memory</option>
+              <option value="CPU">CPU</option>
+              <option value="Name">Name</option>
+            </select>
+          </div>
+          <h3>End these apps if needed</h3>
+          <ul id="process-suggested" class="cleanup-rows" aria-label="Suggested apps to end"></ul>
+          <p id="process-suggested-empty" class="empty" hidden>No suggested app matches this search</p>
+          <h3>All apps</h3>
+          <ul id="process-all" class="cleanup-rows" aria-label="All running apps"></ul>
+          <p id="process-apps-empty" class="empty" hidden>No running app matches this search</p>
+        </div>
+        <div id="process-background-panel" hidden>
+          <p class="note">Processes running without a window. System processes are never listed here.</p>
+          <ul id="process-background" class="cleanup-rows" aria-label="Background processes"></ul>
+          <p id="process-background-empty" class="empty" hidden>No background process matches this search</p>
+        </div>
+        <div id="process-confirm" class="cleanup-approval" hidden>
+          <p id="process-confirm-prompt" class="status" role="status"></p>
+          <div class="inline-controls">
+            <button id="process-keep" type="button">Keep the app running</button>
+            <button id="process-end-confirm" type="button">End task</button>
+          </div>
+        </div>
+      </section>
+
       <section class="card" id="cleanup-card" aria-labelledby="cleanup-heading" hidden>
         <h2 id="cleanup-heading">Cleanup scan</h2>
         <p class="subtitle">Reads temporary files, caches and other cleanable folders. The scan
@@ -285,6 +326,7 @@
   <script src="features.js"></script>
   <script src="appearance.js"></script>
   <script src="language.js"></script>
+  <script src="process.js"></script>
   <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>
   <script src="undo.js"></script>

@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Guards the `fpm-system` golden-vector inventory so no behaviour file is skipped silently.
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use fpm_golden::load_golden_dir;
+
+#[test]
+fn every_fpm_system_golden_behaviour_is_replayed() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("..")
+        .join("contracts")
+        .join("golden");
+    let files = load_golden_dir(root).expect("golden load");
+    let mut actual: BTreeMap<String, usize> = BTreeMap::new();
+    for file in files {
+        if file.component == "fpm-system" {
+            actual.insert(file.behaviour, file.vectors.len());
+        }
+    }
+    let expected = BTreeMap::from([("process".to_owned(), 2_usize)]);
+    assert_eq!(actual, expected, "fpm-system golden behaviour inventory");
+}

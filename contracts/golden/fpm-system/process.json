@@ -1,0 +1,240 @@
+[
+  {
+    "schema": 1,
+    "name": "process-list",
+    "input": {
+      "rows": [
+        {
+          "processId": 1,
+          "name": "chrome",
+          "memoryBytes": 900,
+          "cpuPercent": 2.5,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 2,
+          "name": "svchost",
+          "memoryBytes": 700,
+          "cpuPercent": 0.4,
+          "isSystem": true,
+          "hasMainWindow": false
+        },
+        {
+          "processId": 3,
+          "name": "teams",
+          "memoryBytes": 400,
+          "cpuPercent": 5,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 4,
+          "name": "OneDrive",
+          "memoryBytes": 300,
+          "cpuPercent": 0.1,
+          "isSystem": false,
+          "hasMainWindow": false
+        },
+        {
+          "processId": 5,
+          "name": "code",
+          "memoryBytes": 1200,
+          "cpuPercent": 30,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 6,
+          "name": "chromedriver",
+          "memoryBytes": 100,
+          "cpuPercent": 1,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 7,
+          "name": "alpha",
+          "memoryBytes": 400,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 8,
+          "name": "zzz",
+          "memoryBytes": 50,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 9,
+          "name": "mmm",
+          "memoryBytes": 25,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 10,
+          "name": "aaa",
+          "memoryBytes": 25,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 11,
+          "name": "bbb",
+          "memoryBytes": 10,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 12,
+          "name": "ccc",
+          "memoryBytes": 5,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        },
+        {
+          "processId": 13,
+          "name": "ddd",
+          "memoryBytes": 1,
+          "cpuPercent": 0,
+          "isSystem": false,
+          "hasMainWindow": true
+        }
+      ],
+      "search": "chrom",
+      "sort": {
+        "cpu": "CPU",
+        "name": "Name",
+        "memory": "Memory"
+      }
+    },
+    "expected": {
+      "foregroundNames": [
+        "code",
+        "chrome",
+        "alpha",
+        "teams",
+        "chromedriver",
+        "zzz",
+        "aaa",
+        "mmm",
+        "bbb",
+        "ccc",
+        "ddd"
+      ],
+      "backgroundNames": [
+        "OneDrive"
+      ],
+      "suggestedCount": 8,
+      "suggestedNames": [
+        "code",
+        "chrome",
+        "alpha",
+        "teams",
+        "chromedriver",
+        "zzz",
+        "aaa",
+        "mmm"
+      ],
+      "searchMemoryNames": [
+        "chrome",
+        "chromedriver"
+      ],
+      "cpuOrderNames": [
+        "code",
+        "teams",
+        "chrome",
+        "chromedriver",
+        "aaa",
+        "alpha",
+        "bbb",
+        "ccc",
+        "ddd",
+        "mmm",
+        "zzz"
+      ],
+      "nameOrderNames": [
+        "aaa",
+        "alpha",
+        "bbb",
+        "ccc",
+        "chrome",
+        "chromedriver",
+        "code",
+        "ddd",
+        "mmm",
+        "teams",
+        "zzz"
+      ],
+      "memoryOrderNames": [
+        "code",
+        "chrome",
+        "alpha",
+        "teams",
+        "chromedriver",
+        "zzz",
+        "aaa",
+        "mmm",
+        "bbb",
+        "ccc",
+        "ddd"
+      ],
+      "twoAppsFootprint": "2 apps \u00B7 2 MB in use",
+      "oneAppFootprint": "1 app \u00B7 1 MB in use",
+      "systemWithWindowIsNotUserApp": false,
+      "windowedIsNotBackground": false,
+      "suggestedCountValue": 8
+    },
+    "source": "ProcessPageTests.Apps_are_non_system_windowed_processes_and_background_ones_have_no_window"
+  },
+  {
+    "schema": 1,
+    "name": "process-texts",
+    "input": {
+      "row": {
+        "processId": 7,
+        "name": "editor",
+        "memoryBytes": 1000000,
+        "cpuPercent": 2.5
+      },
+      "closeExits": true,
+      "confirmEnds": true,
+      "tabs": {
+        "apps": "apps",
+        "background": "background",
+        "memory": "memory"
+      }
+    },
+    "expected": {
+      "iconKey": "Process",
+      "pidText": "PID 7",
+      "memoryLine": "PID 7 \u00B7 Memory usage: 976.56 KB",
+      "cpuText": "2.5%",
+      "memoryText": "976.56 KB",
+      "sortOptions": [
+        "Memory",
+        "CPU",
+        "Name"
+      ],
+      "stillRunningStatus": "editor is still running after the close request.",
+      "needsConfirm": true,
+      "endPrompt": "editor is still running. Ending the task closes it without saving.",
+      "cancelStatus": "The app was left running.",
+      "needsConfirmAfterCancel": false,
+      "endedStatus": "editor (PID 7) was ended.",
+      "summary": "1 app \u00B7 976.56 KB in use",
+      "closedStatus": "editor closed itself.",
+      "needsConfirmAfterClose": false,
+      "initialSummary": "Reading running applications\u2026"
+    },
+    "source": "ProcessPageTests.An_app_that_ignores_the_close_asks_once_before_the_task_ends"
+  }
+]

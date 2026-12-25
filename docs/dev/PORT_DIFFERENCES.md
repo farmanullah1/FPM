@@ -82,6 +82,34 @@ vector.
 - Local-timezone display strings are not part of the golden vectors (deterministic vectors only).
 - Other locales fall back to English for the new strings; GitHub CI was not run; push was not done.
 
+## fpm-system (card V10-R3-01)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Memory tab | Process page hosts Apps, Background and Memory tabs | Apps and Background tabs are on the Process page; the Memory tab button is absent | The Memory page is card V10-R3-03 (Boost/Memory). The `memory` route still resolves to the Process page (nav alias). No stub Memory view is shown |
+| Main-window detection | `Process.MainWindowHandle` is non-zero when the process owns a main window | `fpm-win` enumerates visible top-level unowned windows with `EnumWindows` and maps the first window per process id | Same Apps/Background split and the same oracle limit of eight suggested apps; verified live (6 apps, ~303 MB; 145 background rows) |
+| Table API | `Process.GetProcesses`, `TotalProcessorTime`, `WorkingSet64`, `SessionId` | `ToolHelp` snapshot plus `OpenProcess`, `GetProcessTimes`, `K32GetProcessMemoryInfo`, `ProcessIdToSessionId` | CPU percent uses the same cumulative delta, clamp to 0..100 and one-decimal rounding; rows sorted by CPU then memory like the oracle |
+| End step one | `CloseMainWindow` + bounded wait (5 s from the view model) | `PostMessageW(WM_CLOSE)` to the main window, wait clamped to 250..=30 000 ms, 5 s from the shell | Never terminates. A no-window process or a still-running app returns failure and opens the second confirm bar, matching the observed oracle behaviour; the prompt and status texts match `process-texts` vectors |
+| End step two | `Process.Kill(entireProcessTree: false)` after the explicit confirm | `TerminateProcess` through `OpenProcess(PROCESS_TERMINATE)` after the explicit confirm, guarded by the same refusal rules | The probe never clicks `End task`; the confirm step is covered by fake-backend tests only. The real wrapper is not exercised live |
+| Protected-process refusals | `ProcessManager.Refuse`: pid <= 4 or critical name, own process, `AppInfo` protected list, session 0 | Same checks, order and texts in `fpm_system::refusal`, applied before any Win32 action | Refusal copy cannot be exported as a golden vector without a live protected process; covered by Rust tests (`process_logic.rs`). `fpm-core` identity vectors still cover the protected-name list |
+| System rows | Apps/Background filter out `IsSystem` (session 0, critical names, protected list) | Same `is_system` rule from the snapshot; system processes never appear in either list and have no End button | Checked live: process list showed no protected row and only non-system rows were counted |
+| Sort and search | Search box and sort combo live in the Apps tab; search matches name substring case-insensitively; summary keeps all apps | Same controls in the Apps panel (native `select` and text input); `process_query` reuses the held snapshot without rescanning | Search empty state shows `No running app matches this search`; the summary still reports all apps, like the oracle |
+| Page host | In-app page with back arrow and Pop-out | In-app Process page card in the Tauri shell rail | Same feature id and page key `process`; no pop-out window in the shell yet |
+| Result metadata | Row template shows name, PID + memory and CPU chip | Same three items plus the End button | Publisher, signature and impact fields exist in the model with the oracle defaults but are not shown in either row template |
+
+## Not checked in V10-R3-01
+
+- The Memory tab is not on the page (card V10-R3-03). No pop-out window, no app icons or grouping
+  (Process v2, V10-F-PR1).
+- `End task` (terminate) was not clicked on the page; the probe cancels the confirm bar and the child
+  process stays alive. The real terminate wrapper is covered only by compilation, not by a live kill.
+- The page probe ran in the default theme at the default window size; it was not viewed in Light/Dark
+  screenshots at 360/460/640/1280.
+- Sort changes through the native select were not driven by the probe (the control is present); sort
+  order is covered by the `process-list` vector.
+- Other locales fall back to English for the new strings; `cargo geiger` count for `fpm-win` was not
+  captured in this card (timed out); GitHub CI was not run; push was not done.
+
 ## fpm-cleanup (card V10-R2-05)
 
 | Area | C# oracle | Rust port | Why / proof |

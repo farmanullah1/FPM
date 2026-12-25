@@ -611,6 +611,16 @@ button[aria-pressed="true"]:active:not(:disabled) {
   border-radius: var(--radius-sm);
 }
 
+#process-search,
+#process-sort {
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
 .cleanup-pick {
   display: inline-flex;
   align-items: center;

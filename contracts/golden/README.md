@@ -15,7 +15,7 @@ values.
   - All files are UTF-8 without BOM, use LF newlines, and end with one newline.
     `.gitattributes` checks `contracts/golden/**` out with LF on every platform; the CI
     `golden-diff` job exports the C# oracle, compares it with `contracts/golden` and runs
-    `cargo test -p fpm-golden -p fpm-core -p fpm-rules -p fpm-settings -p fpm-cleanup --locked` on the oracle
+    `cargo test -p fpm-golden -p fpm-core -p fpm-rules -p fpm-settings -p fpm-cleanup -p fpm-system --locked` on the oracle
     files (L36).
 
 ## File format
@@ -119,6 +119,7 @@ Currently exported components:
 | `fpm-cleanup` | `fpm-cleanup/report-model.json` | 3 | `CleanupLogicTests` |
 | `fpm-cleanup` | `fpm-cleanup/quarantine-history.json` | 4 | `CleanupQuarantineGoldenVectorExporterTests` |
 | `fpm-cleanup` | `fpm-cleanup/deep-cleanup-window.json` | 2 | `DeepCleanupGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/process.json` | 2 | `ProcessGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 
