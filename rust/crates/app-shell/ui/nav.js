@@ -120,6 +120,9 @@
     if (typeof S.showProcessCard === 'function') {
       S.showProcessCard();
     }
+    if (typeof S.showStartupCard === 'function') {
+      S.showStartupCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

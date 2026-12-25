@@ -1,0 +1,193 @@
+[
+  {
+    "schema": 1,
+    "name": "startup-rows",
+    "input": {
+      "apps": [
+        {
+          "id": "run:HKCU:One",
+          "name": "One",
+          "source": "RegistryCurrentUser",
+          "isEnabled": true,
+          "isSystem": false
+        },
+        {
+          "id": "run:HKLM:Two",
+          "name": "Two",
+          "source": "RegistryLocalMachine",
+          "isEnabled": false,
+          "isSystem": false
+        },
+        {
+          "id": "folder:HKCU:Three",
+          "name": "Three",
+          "source": "StartupFolder",
+          "isEnabled": true,
+          "isSystem": false
+        },
+        {
+          "id": "task:\\:Task",
+          "name": "Task",
+          "source": "TaskScheduler",
+          "isEnabled": true,
+          "isSystem": true
+        },
+        {
+          "id": "folder:HKLM:Four",
+          "name": "Four",
+          "source": "StartupFolder",
+          "isEnabled": false,
+          "isSystem": false
+        }
+      ]
+    },
+    "expected": {
+      "rows": [
+        {
+          "sourceText": "User registry (Run)",
+          "publisherText": "Publisher: Unavailable",
+          "signatureText": "Signature: Unverified",
+          "impactText": "Startup impact: Impact not measured",
+          "canToggle": true
+        },
+        {
+          "sourceText": "System registry (Run)",
+          "publisherText": "Publisher: Unavailable",
+          "signatureText": "Signature: Unverified",
+          "impactText": "Startup impact: Impact not measured",
+          "canToggle": true
+        },
+        {
+          "sourceText": "Startup folder",
+          "publisherText": "Publisher: Unavailable",
+          "signatureText": "Signature: Unverified",
+          "impactText": "Startup impact: Impact not measured",
+          "canToggle": true
+        },
+        {
+          "sourceText": "Task Scheduler",
+          "publisherText": "Publisher: Unavailable",
+          "signatureText": "Signature: Unverified",
+          "impactText": "Startup impact: Impact not measured",
+          "canToggle": false
+        },
+        {
+          "sourceText": "Startup folder",
+          "publisherText": "Publisher: Unavailable",
+          "signatureText": "Signature: Unverified",
+          "impactText": "Startup impact: Impact not measured",
+          "canToggle": true
+        }
+      ],
+      "toggleEnabledMessage": "One will start with Windows.",
+      "toggleDisabledMessage": "Two will not start with Windows.",
+      "undoText": "Undo: One",
+      "undoDoneStatus": "Undid the change to One.",
+      "baselineStatus": "New baseline set. Entries added after this point are marked New.",
+      "approvedEven": true,
+      "approvedOdd": false,
+      "approvedMissing": true,
+      "folderEnabledName": "MyApp",
+      "folderEnabledIsEnabled": true,
+      "folderDisabledName": "MyApp",
+      "folderDisabledIsEnabled": false,
+      "folderIgnored": false
+    },
+    "source": "StartupGoldenVectorExporterTests.RowsVector"
+  },
+  {
+    "schema": 1,
+    "name": "startup-page",
+    "input": {
+      "apps": [
+        {
+          "id": "run:HKCU:One",
+          "name": "One",
+          "source": "RegistryCurrentUser",
+          "isEnabled": true,
+          "isSystem": false
+        },
+        {
+          "id": "run:HKLM:Two",
+          "name": "Two",
+          "source": "RegistryLocalMachine",
+          "isEnabled": false,
+          "isSystem": false
+        },
+        {
+          "id": "folder:HKCU:Three",
+          "name": "Three",
+          "source": "StartupFolder",
+          "isEnabled": true,
+          "isSystem": false
+        },
+        {
+          "id": "task:\\:Task",
+          "name": "Task",
+          "source": "TaskScheduler",
+          "isEnabled": true,
+          "isSystem": true
+        },
+        {
+          "id": "folder:HKLM:Four",
+          "name": "Four",
+          "source": "StartupFolder",
+          "isEnabled": false,
+          "isSystem": false
+        }
+      ],
+      "baselineIds": [
+        "run:HKCU:One"
+      ],
+      "bootSamples": [
+        {
+          "timestamp": "2026-11-29 08:00",
+          "bootMilliseconds": 25000
+        }
+      ]
+    },
+    "expected": {
+      "filters": [
+        "All",
+        "Enabled",
+        "Disabled",
+        "New"
+      ],
+      "allNames": [
+        "One",
+        "Two",
+        "Three",
+        "Task",
+        "Four"
+      ],
+      "enabledNames": [
+        "One",
+        "Three",
+        "Task"
+      ],
+      "disabledNames": [
+        "Two",
+        "Four"
+      ],
+      "newNames": [
+        "Two",
+        "Three",
+        "Task",
+        "Four"
+      ],
+      "newWithoutBaselineCount": 0,
+      "headerText": "3 apps start with Windows \u00B7 Last boot 25.0 s \u00B7 2026-11-29 08:00",
+      "initialHeaderText": "Reading startup apps\u2026",
+      "enabledCount": 3,
+      "totalCount": 5,
+      "baselineIds": [
+        "run:HKCU:One",
+        "run:HKLM:Two",
+        "folder:HKCU:Three",
+        "task:\\:Task",
+        "folder:HKLM:Four"
+      ]
+    },
+    "source": "StartupGoldenVectorExporterTests.PageVector"
+  }
+]

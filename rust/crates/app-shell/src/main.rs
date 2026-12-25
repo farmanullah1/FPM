@@ -12,6 +12,7 @@ mod cleanup_json;
 mod language;
 mod process;
 mod shell;
+mod startup;
 mod undo;
 
 use fpm_ui::DESIGN_TOKENS_JSON;
@@ -176,6 +177,37 @@ fn process_cancel(state: tauri::State<'_, process::ProcessState>) -> Result<Stri
     process::process_cancel(&state)
 }
 
+/// Refresh the Startup page list, header and boot-time card.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn startup_refresh(state: tauri::State<'_, startup::StartupState>) -> Result<String, String> {
+    startup::startup_refresh(&state)
+}
+
+/// Apply one filter to the held Startup page list.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn startup_filter(
+    state: tauri::State<'_, startup::StartupState>,
+    request: String,
+) -> Result<String, String> {
+    startup::startup_filter(&state, &request)
+}
+
+/// Record the current startup entries as the baseline.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn startup_set_baseline(state: tauri::State<'_, startup::StartupState>) -> Result<String, String> {
+    startup::startup_set_baseline(&state)
+}
+
+/// Re-read Windows boot diagnostics events for the boot-time card.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn startup_refresh_boot(state: tauri::State<'_, startup::StartupState>) -> Result<String, String> {
+    startup::startup_refresh_boot(&state)
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -206,6 +238,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
         .manage(cleanup::CleanupState::default())
         .manage(process::ProcessState::default())
+        .manage(startup::StartupState::default())
         .invoke_handler(tauri::generate_handler![
             design_tokens,
             shell_data,
@@ -227,6 +260,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             process_end,
             process_confirm,
             process_cancel,
+            startup_refresh,
+            startup_filter,
+            startup_set_baseline,
+            startup_refresh_boot,
             minimize_window,
             toggle_maximize,
             close_window

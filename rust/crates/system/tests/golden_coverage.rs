@@ -21,6 +21,10 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
             actual.insert(file.behaviour, file.vectors.len());
         }
     }
-    let expected = BTreeMap::from([("process".to_owned(), 2_usize)]);
+    let expected = BTreeMap::from([
+        ("boot-time".to_owned(), 2_usize),
+        ("process".to_owned(), 2_usize),
+        ("startup".to_owned(), 2_usize),
+    ]);
     assert_eq!(actual, expected, "fpm-system golden behaviour inventory");
 }

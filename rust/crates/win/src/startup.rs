@@ -1,0 +1,219 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Read-only registry helpers for the Startup page (card V10-R3-02).
+//!
+//! Enumerates string values under a Run key and reads the 12-byte `StartupApproved` blob.
+//! There are no write functions here: startup writers go through the reviewed plan executor
+//! (card V10-R4-05), so this page only reports what Windows has recorded.
+
+use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS};
+use windows::Win32::System::Registry::{
+    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_BINARY, REG_EXPAND_SZ, REG_SZ,
+    REG_VALUE_TYPE, RegCloseKey, RegEnumValueW, RegOpenKeyExW, RegQueryValueExW,
+};
+
+use crate::error::WinError;
+use crate::reg::RegHive;
+
+struct Key(HKEY);
+
+impl Drop for Key {
+    fn drop(&mut self) {
+        // SAFETY: `Key` only holds a handle returned by RegOpenKeyExW that has not been closed.
+        unsafe {
+            let _ = RegCloseKey(self.0);
+        }
+    }
+}
+
+fn wide(text: &str) -> Vec<u16> {
+    text.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+fn open(hive: RegHive, subkey: &str) -> Result<Option<Key>, WinError> {
+    let root = match hive {
+        RegHive::CurrentUser => HKEY_CURRENT_USER,
+        RegHive::LocalMachine => HKEY_LOCAL_MACHINE,
+        _ => return Err(WinError::InvalidData),
+    };
+    let path = wide(subkey);
+    let mut handle = HKEY::default();
+    // SAFETY: `path` is a NUL-terminated UTF-16 string and `handle` is a valid writable out slot.
+    let status = unsafe {
+        RegOpenKeyExW(
+            root,
+            windows::core::PCWSTR(path.as_ptr()),
+            None,
+            KEY_READ,
+            &raw mut handle,
+        )
+    };
+    if status == ERROR_FILE_NOT_FOUND {
+        return Ok(None);
+    }
+    if status != ERROR_SUCCESS {
+        return Err(WinError::Os(status.0));
+    }
+    Ok(Some(Key(handle)))
+}
+
+fn query_value(key: &Key, name: &str) -> Result<Option<(REG_VALUE_TYPE, Vec<u8>)>, WinError> {
+    let name_wide = wide(name);
+    let mut kind = REG_VALUE_TYPE::default();
+    let mut size = 0_u32;
+    // SAFETY: first call asks for the type and byte size only; data pointer is null and size is a
+    // valid writable u32.
+    let status = unsafe {
+        RegQueryValueExW(
+            key.0,
+            windows::core::PCWSTR(name_wide.as_ptr()),
+            None,
+            Some(&raw mut kind),
+            None,
+            Some(&raw mut size),
+        )
+    };
+    if status == ERROR_FILE_NOT_FOUND {
+        return Ok(None);
+    }
+    if status != ERROR_SUCCESS {
+        return Err(WinError::Os(status.0));
+    }
+    let mut data = vec![0_u8; usize::try_from(size).map_err(|_| WinError::InvalidData)?];
+    // SAFETY: `data` has `size` bytes and `size` is a valid in/out length.
+    let status = unsafe {
+        RegQueryValueExW(
+            key.0,
+            windows::core::PCWSTR(name_wide.as_ptr()),
+            None,
+            Some(&raw mut kind),
+            Some(data.as_mut_ptr()),
+            Some(&raw mut size),
+        )
+    };
+    if status == ERROR_FILE_NOT_FOUND {
+        return Ok(None);
+    }
+    if status != ERROR_SUCCESS {
+        return Err(WinError::Os(status.0));
+    }
+    data.truncate(usize::try_from(size).map_err(|_| WinError::InvalidData)?);
+    Ok(Some((kind, data)))
+}
+
+fn decode_wide(bytes: &[u8]) -> String {
+    let mut units: Vec<u16> = Vec::with_capacity(bytes.len() / 2);
+    let mut index = 0;
+    while index + 1 < bytes.len() {
+        units.push(u16::from_le_bytes([bytes[index], bytes[index + 1]]));
+        index += 2;
+    }
+    let end = units
+        .iter()
+        .position(|&unit| unit == 0)
+        .unwrap_or(units.len());
+    String::from_utf16_lossy(&units[..end])
+}
+
+/// Reads one string value; a missing key or value is `Ok(None)`.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key cannot be opened, the read fails, or the value has another
+/// type.
+pub fn registry_string(
+    hive: RegHive,
+    subkey: &str,
+    name: &str,
+) -> Result<Option<String>, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(None);
+    };
+    let Some((kind, data)) = query_value(&key, name)? else {
+        return Ok(None);
+    };
+    if kind != REG_SZ && kind != REG_EXPAND_SZ {
+        return Err(WinError::WrongValueType);
+    }
+    Ok(Some(decode_wide(&data)))
+}
+
+/// Lists the non-empty string values under a key, in Windows enumeration order. A missing key is
+/// an empty list.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key cannot be enumerated.
+pub fn registry_string_values(
+    hive: RegHive,
+    subkey: &str,
+) -> Result<Vec<(String, String)>, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(Vec::new());
+    };
+    let mut names = Vec::new();
+    let mut index = 0_u32;
+    loop {
+        let mut buffer = vec![0_u16; 16_384];
+        let mut length = u32::try_from(buffer.len()).map_err(|_| WinError::InvalidData)?;
+        // SAFETY: `buffer` and `length` are valid for the call; the API writes the name and length.
+        let status = unsafe {
+            RegEnumValueW(
+                key.0,
+                index,
+                Some(windows::core::PWSTR(buffer.as_mut_ptr())),
+                &raw mut length,
+                None,
+                None,
+                None,
+                None,
+            )
+        };
+        if status == ERROR_NO_MORE_ITEMS {
+            break;
+        }
+        if status != ERROR_SUCCESS {
+            return Err(WinError::Os(status.0));
+        }
+        let name = String::from_utf16_lossy(&buffer[..usize::try_from(length).unwrap_or(0)]);
+        if !name.trim().is_empty() {
+            names.push(name);
+        }
+        index += 1;
+    }
+    let mut values = Vec::new();
+    for name in names {
+        match query_value(&key, &name)? {
+            Some((kind, data)) if kind == REG_SZ || kind == REG_EXPAND_SZ => {
+                let text = decode_wide(&data);
+                if !text.trim().is_empty() {
+                    values.push((name, text));
+                }
+            }
+            _ => {}
+        }
+    }
+    Ok(values)
+}
+
+/// Reads the first byte of a `REG_BINARY` value, or `None` when the key or value is missing or
+/// has another type (matching the C# `GetValue(...) is byte[]` fallback to enabled).
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key cannot be opened or the read fails.
+pub fn registry_binary_first_byte(
+    hive: RegHive,
+    subkey: &str,
+    name: &str,
+) -> Result<Option<u8>, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(None);
+    };
+    let Some((kind, data)) = query_value(&key, name)? else {
+        return Ok(None);
+    };
+    if kind != REG_BINARY {
+        return Ok(None);
+    }
+    Ok(data.first().copied())
+}

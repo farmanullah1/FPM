@@ -1,0 +1,125 @@
+[
+  {
+    "schema": 1,
+    "name": "boot-time-analysis",
+    "input": {
+      "samples": [
+        {
+          "timestamp": "2026-11-20 08:00",
+          "bootMilliseconds": 21000
+        },
+        {
+          "timestamp": "2026-11-28 08:00",
+          "bootMilliseconds": 0
+        },
+        {
+          "timestamp": "2026-11-27 08:00",
+          "bootMilliseconds": 25500
+        },
+        {
+          "timestamp": "2026-11-29 08:00",
+          "bootMilliseconds": 23000
+        },
+        {
+          "timestamp": "2026-11-26 08:00",
+          "bootMilliseconds": 30000
+        }
+      ],
+      "maximum": 2,
+      "error": "Windows did not expose boot diagnostics events: access denied",
+      "trendCasesMilliseconds": [
+        [
+          30000,
+          20000,
+          22000
+        ],
+        [
+          15000,
+          20000,
+          22000
+        ],
+        [
+          21020,
+          21000,
+          21000
+        ],
+        [
+          25000
+        ]
+      ]
+    },
+    "expected": {
+      "orderedAvailability": "Measured",
+      "orderedCount": 2,
+      "orderedLastSeconds": 23,
+      "orderedSampleTexts": [
+        {
+          "timestampText": "2026-11-29 08:00",
+          "secondsText": "23.0 s"
+        },
+        {
+          "timestampText": "2026-11-27 08:00",
+          "secondsText": "25.5 s"
+        }
+      ],
+      "orderedMessage": "2 boot measurement(s) from Windows diagnostics events.",
+      "emptyAvailability": "NoEvents",
+      "emptyMessage": "Windows has not recorded a boot diagnostics event (ID 100) on this PC yet.",
+      "emptyLastBootText": "No boot measurement available.",
+      "emptyAverageText": "No average yet.",
+      "emptyTrendText": "First measured boot; no comparison yet.",
+      "unavailableAvailability": "Unavailable",
+      "unavailableMessage": "Windows did not expose boot diagnostics events: access denied",
+      "slowerTrendText": "9.0 s slower than the earlier boot average.",
+      "fasterTrendText": "6.0 s faster than the earlier boot average.",
+      "matchedTrendText": "The last boot matched the earlier boots.",
+      "singleTrendText": "First measured boot; no comparison yet."
+    },
+    "source": "BootTimeTests.Analysis_orders_newest_first_drops_invalid_samples_and_caps_the_history"
+  },
+  {
+    "schema": 1,
+    "name": "boot-time-texts",
+    "input": {
+      "samples": [
+        {
+          "timestamp": "2026-11-20 08:00",
+          "bootMilliseconds": 21000
+        },
+        {
+          "timestamp": "2026-11-29 08:00",
+          "bootMilliseconds": 25000
+        }
+      ],
+      "failureMessage": "access denied"
+    },
+    "expected": {
+      "availabilityMeasured": "Measured",
+      "statusMeasured": "2 boot measurement(s) from Windows diagnostics events.",
+      "lastBootMeasured": "Last boot 25.0 s \u00B7 2026-11-29 08:00",
+      "averageMeasured": "Average 23.0 s over the last 2 boot(s).",
+      "trendMeasured": "4.0 s slower than the earlier boot average.",
+      "sourceText": "Measured from Windows diagnostics events (ID 100). Per-app startup impact is not measured, so none is shown.",
+      "hasSamplesMeasured": true,
+      "samples": [
+        {
+          "timestampText": "2026-11-29 08:00",
+          "secondsText": "25.0 s"
+        },
+        {
+          "timestampText": "2026-11-20 08:00",
+          "secondsText": "21.0 s"
+        }
+      ],
+      "availabilityNoEvents": "Nothing recorded yet",
+      "statusNoEvents": "Windows has not recorded a boot diagnostics event (ID 100) on this PC yet.",
+      "lastBootNoEvents": "No boot measurement available.",
+      "averageNoEvents": "No average yet.",
+      "trendNoEvents": "First measured boot; no comparison yet.",
+      "availabilityUnavailable": "Unavailable",
+      "statusUnavailable": "Boot time could not be read: access denied",
+      "hasSamplesUnavailable": false
+    },
+    "source": "BootTimeTests.Refresh_fills_the_samples_and_the_measured_state"
+  }
+]

@@ -32,6 +32,37 @@
         <p id="page-note" class="note" data-i18n="Shell_PageNote">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
+      <section class="card" id="startup-card" aria-labelledby="startup-heading" hidden>
+        <h2 id="startup-heading">Startup</h2>
+        <p id="startup-subtitle" class="subtitle">Reading startup apps&#8230;</p>
+        <div class="inline-controls">
+          <button id="startup-refresh" type="button">Refresh startup apps</button>
+          <select id="startup-filter" aria-label="Filter startup apps" disabled>
+            <option value="All">All</option>
+            <option value="Enabled">Enabled</option>
+            <option value="Disabled">Disabled</option>
+            <option value="New">New</option>
+          </select>
+          <button id="startup-baseline" type="button" disabled>Set baseline</button>
+        </div>
+        <p id="startup-status" class="status" role="status">Not refreshed yet</p>
+        <ul id="startup-apps" class="cleanup-rows" aria-label="Startup apps"></ul>
+        <p id="startup-empty" class="empty" hidden>No startup entry matches this filter</p>
+        <p id="startup-note" class="note"></p>
+      </section>
+
+      <section class="card" id="boot-time-card" aria-labelledby="boot-time-heading" hidden>
+        <h2 id="boot-time-heading">Boot time</h2>
+        <button id="boot-refresh" type="button">Refresh boot time</button>
+        <p id="boot-status" class="status" role="status"></p>
+        <p id="boot-last" class="status"></p>
+        <p id="boot-availability" class="status"></p>
+        <p id="boot-average" class="note"></p>
+        <p id="boot-trend" class="note"></p>
+        <ul id="boot-samples" class="cleanup-rows" aria-label="Boot samples"></ul>
+        <p id="boot-source" class="note"></p>
+      </section>
+
       <section class="card" id="process-card" aria-labelledby="process-heading" hidden>
         <h2 id="process-heading">Process</h2>
         <p class="subtitle">End apps you don't need to free memory</p>
@@ -327,6 +358,7 @@
   <script src="appearance.js"></script>
   <script src="language.js"></script>
   <script src="process.js"></script>
+  <script src="startup.js"></script>
   <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>
   <script src="undo.js"></script>

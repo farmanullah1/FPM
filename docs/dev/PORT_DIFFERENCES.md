@@ -110,6 +110,33 @@ vector.
 - Other locales fall back to English for the new strings; `cargo geiger` count for `fpm-win` was not
   captured in this card (timed out); GitHub CI was not run; push was not done.
 
+## fpm-system (card V10-R3-02)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Startup toggle writes | Checkbox toggles write `StartupApproved` bytes, rename Startup shortcuts or run `Enable/Disable-ScheduledTask`, with inline Undo and a startup-change journal | The Startup page is read-only: it shows Enabled/Disabled badges, the source label and a note that turning entries on or off is not available in the Rust build yet. No toggle, Undo bar or journal is shown | `fpm-win`'s registry surface is read-only by project rule: startup writers must go through the reviewed plan executor (card V10-R4-05). No stub button or fake state is shown. Texts for toggles and undo are ported and covered by `startup.json` for when the writer lands |
+| Task Scheduler source | `StartupManager.GetScheduledTasks` reads all tasks through a PowerShell script and marks `\Microsoft\` tasks as system/untoggleable | Only the Run/RunOnce keys (HKCU and HKLM, including `WOW6432Node`) and the per-user/all-users Startup folders are read; scheduled tasks are not listed | The fixed-argument process use and the Microsoft task filtering belong with the V10-R4-05 plan executor; the golden vectors still cover `TaskScheduler` row labels and `IsSystem` from the oracle |
+| Registry reads | .NET `RegistryKey` enumeration plus `StartupApproved` binary byte 0 even/odd check | `fpm-win` safe read-only helpers (`RegOpenKeyExW`, `RegEnumValueW`, `RegQueryValueExW`) with the same rule: missing/empty blob or even byte 0 means enabled, odd means disabled | No registry write API exists in `fpm-win`; unsafe blocks stay inside `fpm-win` with `SAFETY` comments |
+| Startup row order | `OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)` | Lower-case ordinal sort by name, the same as the other Rust lists | Avoids locale-dependent ordering in vectors and on mixed-language machines; one entry per source is shown, and the difference is recorded here |
+| Startup settings baseline | `StartupBaselineInitialized` and `StartupBaselineIds` saved on first refresh or Set baseline | Same settings keys in `fpm-settings` (PascalCase), saved to the isolated `FPM_DATA_DIR` in tests and audits; `New` compares against those ids | C# and Rust settings files can read each other's baseline fields; unknown fields are preserved |
+| Boot time source | `WindowsBootTimeReader` uses `EventLogReader` against `Microsoft-Windows-Diagnostics-Performance/Operational`, event ID 100, `BootTime` data | Fixed-argument `wevtutil qe <log> /q:*[System[(EventID=100)]] /f:xml /rd:true /c:20` with a 15 s timeout, parsed by the pure `parse_boot_events` parser, then local `yyyy-MM-dd HH:mm` timestamps | No free-form script or user input; same event, same messages, same measured-only rule. On the dev PC the log returns `Access is denied.` and the page shows `Unavailable` with `Windows did not expose boot diagnostics events: Access is denied.` as the oracle does on a restricted log |
+| Boot card host | `BootTimeViewModel` is a property of `StartupPageViewModel` and the `BootTimeView` user control shows it | The same startup and boot-time content is shown as two cards on the Startup page (`#startup-card`, `#boot-time-card`); no Pop-out window | Same feature id `speed.startup` and page key `startup`; no stub or placeholder card |
+| Open Windows startup settings | `OpenSettingsCommand` launches `ms-settings:startupapps` | Not on the Rust page yet | The shell has no URI launcher wrapper; listed here so the missing button is not mistaken for a bug |
+| Filter control | WPF `ComboBox` bound to `Filters` | Native `select` with the same `All`, `Enabled`, `Disabled`, `New` options | Filter rules and baseline behavior match `startup.json`; the UIA probe checks the control is present and enabled, but does not drive the native select |
+
+## Not checked in V10-R3-02
+
+- Turning startup entries on or off, the inline Undo bar and the startup-change journal are not on the
+  page (writes wait for V10-R4-05). Scheduled task rows are not listed.
+- The boot measured state was not seen live on this PC because Windows refuses event log access here;
+  the page showed the honest `Unavailable` state. Measured, no-events and trend texts are covered by
+  `boot-time.json` vectors and Rust tests.
+- The UIA probe does not drive the native filter `select` (the control is present and enabled); filter
+  and baseline rules are covered by `startup.json` and Rust tests.
+- The page was not viewed in Light/Dark screenshots at 360/460/640/1280.
+- Other locales fall back to English for the new strings; `cargo geiger` count was not captured again;
+  GitHub CI was not run; push was not done.
+
 ## fpm-cleanup (card V10-R2-05)
 
 | Area | C# oracle | Rust port | Why / proof |

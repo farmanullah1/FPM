@@ -209,6 +209,10 @@ pub struct AppSettings {
     pub main_window_maximized: bool,
     /// Restore the last window size and position on launch.
     pub remember_window_position: bool,
+    /// True after the Startup page recorded its first startup-entry baseline.
+    pub startup_baseline_initialized: bool,
+    /// Startup entry ids recorded in the baseline; entries added later are marked New.
+    pub startup_baseline_ids: Vec<String>,
     /// Unknown or future fields preserved verbatim across round trips.
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
@@ -264,6 +268,8 @@ impl Default for AppSettings {
             main_window_top: None,
             main_window_maximized: false,
             remember_window_position: true,
+            startup_baseline_initialized: false,
+            startup_baseline_ids: Vec::new(),
             extra: BTreeMap::new(),
         }
     }

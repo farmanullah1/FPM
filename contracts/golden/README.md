@@ -120,6 +120,8 @@ Currently exported components:
 | `fpm-cleanup` | `fpm-cleanup/quarantine-history.json` | 4 | `CleanupQuarantineGoldenVectorExporterTests` |
 | `fpm-cleanup` | `fpm-cleanup/deep-cleanup-window.json` | 2 | `DeepCleanupGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/process.json` | 2 | `ProcessGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/startup.json` | 2 | `StartupGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/boot-time.json` | 2 | `BootTimeGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 
