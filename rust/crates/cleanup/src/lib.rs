@@ -21,6 +21,7 @@
 mod approval;
 mod catalog;
 mod datetime;
+mod deep_cleanup;
 mod delete_contents;
 mod discovery;
 mod elevated;
@@ -60,6 +61,13 @@ pub use approval::{
 };
 pub use catalog::{Action, Confidence, Rule, RuleCatalog, Tier};
 pub use datetime::{format_local_minute, format_utc_time, parse_utc_time};
+pub use deep_cleanup::{
+    REVIEW_CANCEL_HINT, STEP_LABELS, StepView, confirm_button_text, delete_button_text,
+    drive_chip_text, expand_text, from_health_check_text, group_selected_text, method_for,
+    method_note, mode_message, path_summary, report_drive_text, report_freed_text,
+    report_row_detail, report_skipped_text, report_text, review_headline, review_tier_text,
+    scan_measured_text, scan_nothing_text, steps, undo_button_text, undo_summary_text, why_text,
+};
 pub use elevated::{
     ElevatedCleanTarget, all as elevated_all, get as elevated_get, try_get as elevated_try_get,
 };

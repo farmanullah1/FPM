@@ -81,3 +81,26 @@ vector.
   the missing-helper error is the only production path.
 - Local-timezone display strings are not part of the golden vectors (deterministic vectors only).
 - Other locales fall back to English for the new strings; GitHub CI was not run; push was not done.
+
+## fpm-cleanup (card V10-R2-05)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Deep cleanup host | C# opens a `DeepCleanupView` window with Cleanup/Advanced tabs; Advanced hosts the Cleanup Center | The Tauri Storage page hosts the cleanup card (five-step flow, mode chooser, review sheet, report) and the Undo Center card; no separate window or Advanced tab | Same feature id and page key `storage`; one page avoids a second copy of the Cleanup Center. Text and step logic match the C# oracle vectors `deep-cleanup-window.json` |
+| Grouped category headers | C# shows collapsible category groups with a tri-state group checkbox | The page lists rows flat; `build_groups` and group labels exist in `fpm-cleanup` and are replayed by the R2-02 group vectors and R2-05 label vectors | The UIA probe counts one named result list; grouping can be added without changing the data model |
+| Report export | C# exports Markdown/CSV to the reports folder and opens the folder | Not on the Tauri page yet; report labels (`freedText`, `skippedText`, `driveText`, `reportText`, row details) match the oracle | Export is file writing outside the cleanup chain and belongs to a later Storage card |
+| Open/copy path, drive chip | Row has Open folder/Copy path buttons and the header shows a drive chip | Not on the Tauri page yet; `path_summary`, `why_text`, `drive_chip_text` are ported and covered by vectors | The shell has no folder-opener/CLI launcher wrapper yet; the drive chip needs total/used drive data from a later Storage card |
+| Health-check and agent handoffs | `OpenFromHealthCheck` and `OpenFromAgentCache` pre-tick or filter rows | `from_health_check_text` is ported; no handoff route enters the page yet | Those callers (Health check, Agents) are later cards (R3-05, R3-08); no fake handoff is shown |
+| Mode chooser | Default One-Click ticks Safe rows after the scan | The page shows the selectable modes and applies them on click through `cleanup_apply_mode`; the initial tick comes from the scanner selection | Same mode rules and messages (`mode_message`); the probe clicks Custom and sees the ticked count |
+| Quarantine checkbox default | Review sheet defaults to quarantine on | Page checkbox is checked by default and the review sheet shows `Quarantine (restorable)` or `Delete permanently` per row | Matches the oracle default (`CleanupQuarantineByDefault`) |
+
+## Not checked in V10-R2-05
+
+- The grouped collapsible category headers, Markdown/CSV report export, open/copy path, drive chip and
+  health-check/agent handoff routes are not on the Tauri page (listed above as differences).
+- The page probe was run once in Light/default theme at the default window size; it was not viewed in
+  Light/Dark screenshots at 360/460/640/1280.
+- The Delete button was not clicked; deletion/quarantine remains covered by temp-dir tests.
+- `cargo test` flake fix: `quarantine_policy_is_applied_before_a_real_run` now uses a quarantine root
+  outside the scanned temp root and a fixed old manifest timestamp; the test ran 6 times green.
+- Other locales fall back to English for the new strings; GitHub CI was not run; push was not done.

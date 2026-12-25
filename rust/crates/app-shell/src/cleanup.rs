@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Storage page cleanup flow (cards V10-R2-02, V10-R2-03): read-only scan, explicit approval
-//! through the command gate, review sheet data and typed execution through the executor.
+//! Storage page cleanup flow (cards V10-R2-02 … V10-R2-05): read-only scan, mode chooser,
+//! explicit approval through the command gate, review sheet data and typed execution through
+//! the executor.
 //!
 //! The shell holds the last scan and at most one pending approved plan. The executor accepts
 //! only `fpm_cleanup::ApprovedPlan`, which the approval parser is the only constructor of.
@@ -8,11 +9,16 @@
 use std::sync::{Mutex, MutexGuard};
 
 use fpm_cleanup::{
-    ApprovalKind, ApprovedPlan, CleanupHistoryService, CleanupItemResult, CleanupLog,
-    CleanupReport, Executor, FileCleanupLog, MissingElevatedHelper, NoWhitelist, QuarantinePolicy,
-    QuarantineService, RuleCatalog, SafetyGuard, ScanResult, scan_system,
+    ApprovalKind, ApprovedPlan, CleanupHistoryService, CleanupLog, Executor, FileCleanupLog,
+    MissingElevatedHelper, NoWhitelist, QuarantinePolicy, QuarantineService, RuleCatalog,
+    SafetyGuard, ScanResult, apply_mode, delete_button_text, find_mode, mode_message, scan_system,
+    summarize_all,
 };
 use serde_json::{Value, json};
+
+use crate::cleanup_json::{
+    approved_json, clarification_json, report_json, scan_json, scan_row_json,
+};
 
 #[cfg(not(windows))]
 use fpm_cleanup::{NoFreeSpaceProbe, NoProcessProbe, NoRecycleBinControl};
@@ -60,6 +66,73 @@ pub fn cleanup_scan(state: &CleanupState) -> Result<String, String> {
     Ok(payload)
 }
 
+/// Applies one mode preset to the held scan and returns the updated rows and selection text.
+///
+/// `request` is JSON `{modeId}`.
+///
+/// # Errors
+///
+/// Returns a message when no scan is held, the mode is unknown or the request JSON is invalid.
+pub fn cleanup_apply_mode(state: &CleanupState, request: &str) -> Result<String, String> {
+    let request: Value =
+        serde_json::from_str(request).map_err(|err| format!("Invalid mode request: {err}"))?;
+    let mode_id = request
+        .get("modeId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let Some(mode) = find_mode(Some(mode_id)).filter(|mode| mode.is_selectable) else {
+        return Err("That cleanup mode is not available.".to_owned());
+    };
+    let mut session = state.lock()?;
+    let Some(scan) = session.scan.as_mut() else {
+        return Err("There is nothing to select. Scan first.".to_owned());
+    };
+    let ticked = apply_mode(&mode, &mut scan.items);
+    let rows: Vec<Value> = scan.items.iter().map(scan_row_json).collect();
+    let selection = summarize_all(&scan.items);
+    Ok(json!({
+        "modeId": mode.id,
+        "statusMessage": mode_message(mode.label, ticked),
+        "rows": rows,
+        "selectionText": selection.summary_text(),
+        "deleteButtonText": delete_button_text(selection.count, &selection.size_text()),
+    })
+    .to_string())
+}
+
+/// Summarizes the ticked rows for the sticky bar without changing the scan.
+///
+/// `request` is JSON `{selectedNumbers}`.
+///
+/// # Errors
+///
+/// Returns a message when no scan is held or the request JSON is invalid.
+pub fn cleanup_selection(state: &CleanupState, request: &str) -> Result<String, String> {
+    let request: Value =
+        serde_json::from_str(request).map_err(|err| format!("Invalid selection request: {err}"))?;
+    let selected: Vec<usize> = match request.get("selectedNumbers").and_then(Value::as_array) {
+        Some(numbers) => numbers
+            .iter()
+            .filter_map(Value::as_u64)
+            .filter_map(|value| usize::try_from(value).ok())
+            .collect(),
+        None => Vec::new(),
+    };
+    let mut session = state.lock()?;
+    let Some(scan) = session.scan.as_mut() else {
+        return Err("There is nothing to select. Scan first.".to_owned());
+    };
+    for row in &mut scan.items {
+        row.is_selected = selected.contains(&row.number);
+    }
+    let selection = summarize_all(&scan.items);
+    Ok(json!({
+        "selectionText": selection.summary_text(),
+        "deleteButtonText": delete_button_text(selection.count, &selection.size_text()),
+    })
+    .to_string())
+}
+
 /// Parses an approval command against the last scan and remembers the approved plan.
 ///
 /// `request` is JSON `{command, selectedNumbers}` where optional `selectedNumbers` replaces the
@@ -80,11 +153,9 @@ pub fn cleanup_approve(state: &CleanupState, request: &str) -> Result<String, St
 
     let mut session = state.lock()?;
     let Some(scan) = session.scan.as_mut() else {
-        return Ok(json!({
-            "kind": "Clarification",
-            "message": "There is nothing to approve. Scan first.",
-        })
-        .to_string());
+        return Ok(clarification_json(
+            "There is nothing to approve. Scan first.",
+        ));
     };
     if let Some(numbers) = request.get("selectedNumbers").and_then(Value::as_array) {
         let selected: Vec<usize> = numbers
@@ -198,131 +269,15 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
     Ok(report_json(&report))
 }
 
-fn clarification_json(message: &str) -> String {
-    json!({ "kind": "Clarification", "message": message }).to_string()
-}
-
-fn approved_json(plan: &ApprovedPlan, message: &str) -> String {
-    let plan = plan.plan();
-    let items: Vec<Value> = plan
-        .items
-        .iter()
-        .map(|item| {
-            json!({
-                "number": item.number,
-                "ruleId": item.rule_id,
-                "title": item.name,
-                "category": item.category,
-                "roots": item.roots,
-                "pathText": if item.roots.is_empty() { "Recycle Bin".to_owned() } else { item.roots.join(" | ") },
-                "bytes": item.bytes,
-                "sizeText": fpm_cleanup::format_bytes(i64::try_from(item.bytes).unwrap_or(i64::MAX)),
-                "tier": serde_json::to_value(item.tier).unwrap_or(Value::Null),
-                "action": serde_json::to_value(item.action).unwrap_or(Value::Null),
-                "actionText": match item.action {
-                    fpm_cleanup::Action::EmptyRecycleBin => "Empty the Recycle Bin",
-                    fpm_cleanup::Action::DeleteContents => "Delete old files inside the folders",
-                },
-            })
-        })
-        .collect();
-    json!({
-        "kind": "Approved",
-        "message": message,
-        "planId": plan.plan_id,
-        "items": items,
-        "totalBytes": plan.total_bytes(),
-        "totalText": plan.total_text(),
-    })
-    .to_string()
-}
-
-fn scan_json(result: &ScanResult) -> String {
-    let rows: Vec<Value> = result.items.iter().map(scan_row_json).collect();
-    json!({
-        "rows": rows,
-        "notes": result.notes,
-        "totalText": result.total_text(),
-        "selectedBytes": result.selected_bytes(),
-        "selectableCount": result.selectable_count(),
-        "itemCount": result.items.len(),
-    })
-    .to_string()
-}
-
-fn scan_row_json(row: &fpm_cleanup::ScanCandidate) -> Value {
-    json!({
-        "number": row.number,
-        "ruleId": row.rule.id,
-        "title": row.title(),
-        "category": row.rule.category,
-        "application": row.rule.application,
-        "tierText": row.tier_text(),
-        "confidenceText": row.confidence_text(),
-        "isOptIn": row.is_opt_in(),
-        "isCaution": row.is_caution(),
-        "sizeText": row.size_text(),
-        "detailText": row.detail_text(),
-        "pathText": row.path_text(),
-        "safetyText": row.safety_text(),
-        "rebuildText": row.rebuild_text(),
-        "isSelected": row.is_selected,
-        "isRunning": row.is_running,
-        "bytes": row.bytes,
-        "fileCount": row.file_count,
-        "folderCount": row.folder_count,
-    })
-}
-
-fn report_json(report: &CleanupReport) -> String {
-    let items: Vec<Value> = report.items.iter().map(result_row_json).collect();
-    let quarantine: Vec<Value> = report
-        .quarantine_entries
-        .iter()
-        .map(|entry| {
-            json!({
-                "id": entry.id,
-                "name": entry.name(),
-                "originalPath": entry.original_path,
-                "sizeText": entry.size_text(),
-                "detailText": entry.detail_text(),
-            })
-        })
-        .collect();
-    json!({
-        "planId": report.plan_id,
-        "summary": report.summary,
-        "dryRun": report.dry_run,
-        "expired": report.expired,
-        "estimatedBytes": report.estimated_bytes,
-        "bytesDeleted": report.bytes_deleted,
-        "filesDeleted": report.files_deleted,
-        "bytesQuarantined": report.bytes_quarantined,
-        "filesQuarantined": report.files_quarantined,
-        "filesSkipped": report.files_skipped,
-        "measuredFreedBytes": report.measured_freed_bytes(),
-        "hasMeasuredFreeSpace": report.has_measured_free_space(),
-        "driveChanges": report.drive_changes,
-        "quarantineEntries": quarantine,
-        "canUndoQuarantine": !report.quarantine_entries.is_empty(),
-        "items": items,
-    })
-    .to_string()
-}
-
-fn result_row_json(row: &CleanupItemResult) -> Value {
-    json!({
-        "number": row.number,
-        "title": row.name,
-        "pathText": row.path_text,
-        "outcomeText": row.outcome_text(),
-        "message": row.message,
-        "bytesDeleted": row.bytes_deleted,
-        "filesDeleted": row.files_deleted,
-        "filesSkipped": row.files_skipped,
-        "bytesRemaining": row.bytes_remaining,
-        "sizeText": fpm_cleanup::format_bytes(i64::try_from(row.bytes_deleted).unwrap_or(i64::MAX)),
-    })
+/// Known selectable mode ids, used by tests to prove the page list stays in sync.
+#[cfg(test)]
+#[must_use]
+pub fn selectable_mode_ids() -> Vec<&'static str> {
+    fpm_cleanup::modes()
+        .into_iter()
+        .filter(|mode| mode.is_selectable)
+        .map(|mode| mode.id)
+        .collect()
 }
 
 #[cfg(test)]
@@ -344,5 +299,21 @@ mod tests {
         let error =
             super::cleanup_execute(&state, r#"{"planId":"x","dryRun":true}"#).expect_err("refused");
         assert!(error.contains("no longer valid"));
+    }
+
+    #[test]
+    fn selectable_modes_match_the_deep_cleanup_chooser() {
+        assert_eq!(
+            super::selectable_mode_ids(),
+            vec!["one-click", "developer", "browsers", "windows", "custom"]
+        );
+    }
+
+    #[test]
+    fn apply_mode_before_scan_is_refused() {
+        let state = CleanupState::default();
+        let error =
+            super::cleanup_apply_mode(&state, r#"{"modeId":"one-click"}"#).expect_err("refused");
+        assert!(error.contains("Scan first"));
     }
 }

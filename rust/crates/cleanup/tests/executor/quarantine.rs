@@ -131,13 +131,25 @@ fn quarantine_policy_is_applied_before_a_real_run() {
     let root = dir.path().to_string_lossy().into_owned();
     let file = dir.path().join("a.tmp");
     old_file(&file, 64);
-    let data = dir.path().join("data");
-    let service = QuarantineService::with_root(data.join("quarantine"));
+    let data = tempdir().expect("data temp");
+    let service = QuarantineService::with_root(data.path().join("quarantine"));
     let previous = dir.path().join("previous.tmp");
     old_file(&previous, 32);
     let moved =
         service.quarantine_files(&[previous.to_string_lossy().into_owned()], "rule", "reason");
     assert!(moved[0].entry.is_some());
+    // A zero-day retention purges entries older than the purge tick. Move the recorded time
+    // well into the past so the purge result does not depend on clock resolution.
+    let manifest = service.manifest_path();
+    let mut json: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&manifest).expect("manifest")).expect("json");
+    json["entries"][0]["QuarantinedUtc"] =
+        serde_json::Value::String("2000-01-01T00:00:00Z".to_owned());
+    fs::write(
+        &manifest,
+        serde_json::to_string(&json).expect("manifest json"),
+    )
+    .expect("write manifest");
 
     let rows = vec![row(
         1,

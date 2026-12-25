@@ -37,7 +37,9 @@
         <p class="subtitle">Reads temporary files, caches and other cleanable folders. The scan
           does not delete anything. Files are removed only after you approve a plan; a dry run
           still changes nothing.</p>
+        <ol id="cleanup-steps" class="cleanup-steps" aria-label="Cleanup steps"></ol>
         <button id="cleanup-scan" type="button">Scan for cleanable files</button>
+        <div id="cleanup-modes" class="segmented" role="group" aria-label="Cleanup modes"></div>
         <div class="row">
           <label for="cleanup-quarantine">Move files to quarantine so they can be restored</label>
           <input id="cleanup-quarantine" type="checkbox" checked>
@@ -45,6 +47,7 @@
         <p class="note">Delete removes approved files permanently. Quarantine keeps a restorable copy until the retention policy removes it.</p>
         <p id="cleanup-status" class="status" role="status">Not scanned yet</p>
         <p id="cleanup-notes" class="note" hidden></p>
+        <p id="cleanup-selection" class="status" role="status"></p>
         <ul id="cleanup-rows" class="cleanup-rows" aria-label="Cleanup scan results"></ul>
         <div class="cleanup-approval">
           <label for="cleanup-command">Approval command</label>
@@ -61,7 +64,10 @@
         </div>
         <div id="cleanup-review" class="cleanup-review" hidden>
           <h3>Approved plan</h3>
+          <p id="cleanup-review-headline" class="status"></p>
           <p id="cleanup-review-message" class="status" role="status"></p>
+          <p id="cleanup-review-tier" class="note"></p>
+          <p id="cleanup-review-method" class="note"></p>
           <ul id="cleanup-review-list" class="cleanup-rows" aria-label="Approved plan rows"></ul>
           <div class="inline-controls">
             <button id="cleanup-dry-run" type="button">Dry run</button>
@@ -71,6 +77,8 @@
         <div id="cleanup-report" class="cleanup-report" hidden>
           <h3>Result</h3>
           <p id="cleanup-report-summary" class="status" role="status"></p>
+          <p id="cleanup-report-freed" class="status" role="status"></p>
+          <p id="cleanup-report-drive" class="note"></p>
           <ul id="cleanup-report-list" class="cleanup-rows" aria-label="Cleanup result rows"></ul>
           <div class="inline-controls">
             <button id="cleanup-undo-quarantine" type="button" hidden>Undo quarantine</button>
@@ -277,6 +285,7 @@
   <script src="features.js"></script>
   <script src="appearance.js"></script>
   <script src="language.js"></script>
+  <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>
   <script src="undo.js"></script>
   <script src="main.js"></script>

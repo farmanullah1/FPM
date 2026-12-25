@@ -1,0 +1,277 @@
+[
+  {
+    "schema": 1,
+    "name": "deep-cleanup-window",
+    "input": {
+      "modeCases": [
+        {
+          "label": "One-Click",
+          "ticked": 2
+        },
+        {
+          "label": "Windows",
+          "ticked": 2
+        },
+        {
+          "label": "Browser \u0026 Apps",
+          "ticked": 0
+        },
+        {
+          "label": "Custom",
+          "ticked": 3
+        }
+      ],
+      "selection": {
+        "count": 3,
+        "bytes": 600
+      },
+      "review": {
+        "count": 3,
+        "bytes": 600,
+        "caution": 1,
+        "optIn": 0,
+        "quarantine": true,
+        "isRecycleBin": false
+      },
+      "reviewRows": [
+        {
+          "number": 1,
+          "name": "Row 1",
+          "category": "Windows cleanup",
+          "sizeBytes": 100,
+          "tier": "Safe"
+        },
+        {
+          "number": 2,
+          "name": "Row 2",
+          "category": "Windows cleanup",
+          "sizeBytes": 200,
+          "tier": "Caution"
+        },
+        {
+          "number": 3,
+          "name": "Row 3",
+          "category": "Windows cleanup",
+          "sizeBytes": 300,
+          "tier": "Safe"
+        }
+      ],
+      "stepsCurrent": 2,
+      "pathCases": [
+        {
+          "kind": "recycleBin",
+          "roots": []
+        },
+        {
+          "kind": "single",
+          "roots": [
+            "C:\\Cache\\three"
+          ]
+        },
+        {
+          "kind": "many",
+          "roots": [
+            "C:\\Cache\\one",
+            "C:\\Cache\\two",
+            "C:\\Cache\\three"
+          ]
+        }
+      ],
+      "healthCards": 3,
+      "groupCase": {
+        "selected": 3,
+        "total": 3
+      },
+      "toggles": {
+        "whyVisible": false,
+        "expanded": true
+      },
+      "scanEmpty": true
+    },
+    "expected": {
+      "modeMessages": [
+        "\u0022One-Click\u0022 ticked 2 row(s). Review them; nothing is deleted until you confirm.",
+        "\u0022Windows\u0022 ticked 2 row(s). Review them; nothing is deleted until you confirm.",
+        "\u0022Browser \u0026 Apps\u0022 matched no measured row. Nothing is ticked.",
+        "\u0022Custom\u0022 ticked 3 row(s). Review them; nothing is deleted until you confirm."
+      ],
+      "selectionText": "3 selected \u00B7 600 B potential recovery",
+      "deleteButtonText": "Delete selected (3 \u00B7 600 B)",
+      "reviewHeadline": "You are about to delete 3 items, 600 B",
+      "reviewTierText": "1 caution row(s) and 0 opt-in row(s) in this plan. Files are removed from the measured roots only; the safety guard re-checks every path.",
+      "confirmButtonText": "Confirm \u00B7 delete 3 item(s), 600 B",
+      "methodNote": "Files are moved to FPM\u0027s quarantine, so they can be restored until it is purged.",
+      "reviewRows": [
+        {
+          "numberText": "#1",
+          "name": "Row 1",
+          "category": "Windows cleanup",
+          "sizeText": "100 B",
+          "tierText": "Safe",
+          "methodText": "Quarantine (restorable)"
+        },
+        {
+          "numberText": "#2",
+          "name": "Row 2",
+          "category": "Windows cleanup",
+          "sizeText": "200 B",
+          "tierText": "Caution",
+          "methodText": "Quarantine (restorable)"
+        },
+        {
+          "numberText": "#3",
+          "name": "Row 3",
+          "category": "Windows cleanup",
+          "sizeText": "300 B",
+          "tierText": "Safe",
+          "methodText": "Quarantine (restorable)"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Scan",
+          "current": false,
+          "done": true
+        },
+        {
+          "label": "Review",
+          "current": false,
+          "done": true
+        },
+        {
+          "label": "Confirm",
+          "current": true,
+          "done": false
+        },
+        {
+          "label": "Clean",
+          "current": false,
+          "done": false
+        },
+        {
+          "label": "Report",
+          "current": false,
+          "done": false
+        }
+      ],
+      "cancelHint": "Review cancelled. The ticked rows are unchanged; scan again to refresh sizes.",
+      "cancelStepIsReview": true,
+      "pathSummaries": [
+        "Recycle Bin",
+        "C:\\Cache\\three",
+        "C:\\Cache\\one  \u002B2 more"
+      ],
+      "healthCheckText": "From Health check \u00B7 3 cards ticked",
+      "groupSelectedText": "3 of 3 ticked",
+      "expandText": "Hide",
+      "whyText": "Why is it safe?",
+      "driveChipText": "No fixed drive reported",
+      "emptyScanText": "Nothing measurable was found in the supported roots."
+    },
+    "source": "DeepCleanupTests.Opening_the_window_scans_and_ticks_the_safe_rows"
+  },
+  {
+    "schema": 1,
+    "name": "deep-cleanup-report",
+    "input": {
+      "items": [
+        {
+          "number": 1,
+          "name": "Row 1",
+          "outcomeText": "DELETED",
+          "deletedBytes": 1536,
+          "deletedFiles": 2,
+          "quarantinedBytes": 0,
+          "quarantinedFiles": 0,
+          "message": "Removed.",
+          "isSkipped": false
+        },
+        {
+          "number": 2,
+          "name": "Row 2",
+          "outcomeText": "QUARANTINED",
+          "deletedBytes": 0,
+          "deletedFiles": 0,
+          "quarantinedBytes": 8,
+          "quarantinedFiles": 1,
+          "message": "Moved to quarantine.",
+          "isSkipped": false
+        },
+        {
+          "number": 3,
+          "name": "Row 3",
+          "outcomeText": "SKIPPED_PROTECTED",
+          "deletedBytes": 0,
+          "deletedFiles": 0,
+          "quarantinedBytes": 0,
+          "quarantinedFiles": 0,
+          "message": "Skipped: protected root.",
+          "isSkipped": true
+        }
+      ],
+      "driveMeasurements": [
+        {
+          "drive": "C:",
+          "freeBefore": 1000,
+          "freeAfter": 2536
+        }
+      ],
+      "freedCases": [
+        {
+          "hasMeasured": true,
+          "deletedBytes": 1536,
+          "measuredBytes": 1536
+        },
+        {
+          "hasMeasured": false,
+          "deletedBytes": 512,
+          "measuredBytes": 0
+        }
+      ],
+      "skippedCount": 1,
+      "undo": {
+        "count": 1,
+        "beforeCompleted": false,
+        "afterCompleted": true,
+        "restored": 1,
+        "total": 1
+      },
+      "summary": "Cleaned 1 items, released 1.5 KB."
+    },
+    "expected": {
+      "reportRows": [
+        {
+          "numberText": "#1",
+          "name": "Row 1",
+          "outcomeText": "DELETED",
+          "detailText": "1.5 KB removed \u00B7 2 file(s)",
+          "isSkipped": false
+        },
+        {
+          "numberText": "#2",
+          "name": "Row 2",
+          "outcomeText": "QUARANTINED",
+          "detailText": "8 B quarantined \u00B7 1 file(s)",
+          "isSkipped": false
+        },
+        {
+          "numberText": "#3",
+          "name": "Row 3",
+          "outcomeText": "SKIPPED_PROTECTED",
+          "detailText": "Skipped: protected root.",
+          "isSkipped": true
+        }
+      ],
+      "reportFreedText": "1.5 KB",
+      "reportSkippedText": "1 skipped",
+      "reportDriveText": "C: 1000 B \u2192 2.48 KB free (\u002B1.5 KB)",
+      "reportText": "Cleaned 1 items, released 1.5 KB.",
+      "undoBeforeText": "Undo quarantine (1)",
+      "runStatus": "Restored 1 quarantined file(s) to their original locations.",
+      "undoAfterText": "Quarantine restored",
+      "unmeasuredFreedText": "512 B (file total; drive not re-measured)",
+      "unmeasuredDriveText": "Drive free space was not re-measured."
+    },
+    "source": "DeepCleanupTests.Exporting_the_report_writes_the_measured_report_to_the_reports_folder"
+  }
+]

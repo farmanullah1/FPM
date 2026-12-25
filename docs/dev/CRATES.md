@@ -10,7 +10,7 @@
 | fpm-golden | shared golden-vector test helpers (L36) | no | no |
 | fpm-alpha | alpha side-by-side identity and one-way v1 data import (V10-R0-09; added in R0) | no | no |
 | fpm-diag | local redacted crash reports, panic hook, heartbeat watchdog (added in V10-R1-05) | no | no |
-| fpm-cleanup | SafetyGuard hard deny tables (`data/cleanup/safety.json`), lexical Windows path hardening and reparse-point veto (V10-R2-01); rule catalog (`data/cleanup/rules.json` + schema), read-only scanner with `fpm-win` recycle-bin/process probes, review profiles/modes/groups/health/text and elevated targets (V10-R2-02); approved plan typestate, approval parser, executor with safety re-check, logging, dry run and drive report (V10-R2-03); quarantine, append-only history, Undo Center state/timeline, restore-point models and quarantine-aware executor (V10-R2-04) | no | no |
+| fpm-cleanup | SafetyGuard hard deny tables (`data/cleanup/safety.json`), lexical Windows path hardening and reparse-point veto (V10-R2-01); rule catalog (`data/cleanup/rules.json` + schema), read-only scanner with `fpm-win` recycle-bin/process probes, review profiles/modes/groups/health/text and elevated targets (V10-R2-02); approved plan typestate, approval parser, executor with safety re-check, logging, dry run and drive report (V10-R2-03); quarantine, append-only history, Undo Center state/timeline, restore-point models and quarantine-aware executor (V10-R2-04); Deep cleanup window step/text logic (V10-R2-05) | no | no |
 | fpm-cleaner-ai | scoring/orphan engine (rules + weights, no network) | no | no |
 | fpm-system | process, startup, memory, storage, health, protection, restore | no | no |
 | fpm-sensors | battery, thermals (typed Unavailable reasons) | no | no |

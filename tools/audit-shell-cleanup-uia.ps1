@@ -77,7 +77,7 @@ function Find-TextContaining($Window, [string]$Prefix, [string]$TypeName) {
         [System.Windows.Automation.AutomationElement]::ControlTypeProperty, $type)
     foreach ($el in $Window.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
         $name = $el.Current.Name
-        if ($name -and $name.StartsWith($Prefix, [System.StringComparison]::Ordinal)) {
+        if ($name -and $name.IndexOf($Prefix, [System.StringComparison]::Ordinal) -ge 0) {
             return $el
         }
     }
@@ -109,6 +109,10 @@ function Activate($Element) {
     $pat = $null
     if ($Element.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat)) {
         $pat.Invoke()
+        return $true
+    }
+    if ($Element.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$pat)) {
+        $pat.Toggle()
         return $true
     }
     return $false
@@ -221,11 +225,35 @@ try {
     $bad = Wait-For { Find-TextContaining $win '"nonsense" is not one of the three approval commands' 'Text' } 3000
     Add-Row 'unknown-command-clarifies' ($null -ne $bad) 'Unknown command explains the three valid forms'
 
+    $stepsList = Find-ByName $win 'Cleanup steps'
+    $stepsCount = -1
+    if ($null -ne $stepsList) {
+        $stepsCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+            [System.Windows.Automation.ControlType]::ListItem)
+        $stepsCount = $stepsList.FindAll([System.Windows.Automation.TreeScope]::Children, $stepsCond).Count
+    }
+    Add-Row 'five-step-header-present' ($stepsCount -eq 5) "steps=$stepsCount"
+    $modeOneClick = Find-Control $win 'One-Click' 'Button'
+    $modeCustom = Find-Control $win 'Custom' 'Button'
+    Add-Row 'mode-chooser-present' (($null -ne $modeOneClick) -and ($null -ne $modeCustom)) 'One-Click and Custom mode buttons present'
     if ($itemCount -gt 0) {
+        [void](Activate $modeCustom)
+        $modeNote = Wait-For { Find-TextContaining $win '"Custom" ticked' 'Text' } 4000
+        Add-Row 'mode-applies-and-explains' ($null -ne $modeNote) 'Custom mode reports how many rows it ticked'
+        $sel = Wait-For { Find-TextContaining $win 'potential recovery' 'Text' } 3000
+        Add-Row 'selection-summary-shown' ($null -ne $sel) 'Selection summary reports ticked count and size'
+
         [void](Set-Text $command 'only 1')
         [void](Activate (Find-Control $win 'Approve plan' 'Button'))
         $approved = Wait-For { Find-Control $win 'Approved plan' 'Text' } 4000
         Add-Row 'approval-shows-review' ($null -ne $approved) 'Approved plan heading appears after only 1'
+        $headline = Find-TextContaining $win 'You are about to delete 1 item' 'Text'
+        Add-Row 'review-headline-shows-count' ($null -ne $headline) 'Review headline names one item and its size'
+        $tierNote = Find-TextContaining $win 'safety guard re-checks every path' 'Text'
+        Add-Row 'review-tier-note-present' ($null -ne $tierNote) 'Review sheet states caution/opt-in counts and safety guard'
+        $methodNote = Find-TextContaining $win 'Files are moved to FPM' 'Text'
+        Add-Row 'review-method-note-present' ($null -ne $methodNote) 'Review sheet states the quarantine method'
         $reviewList = Find-ByName $win 'Approved plan rows'
         $reviewIsList = ($null -ne $reviewList) -and ($reviewList.Current.ControlType -eq [System.Windows.Automation.ControlType]::List)
         Add-Row 'review-list-present' $reviewIsList 'Named approved plan list present'
@@ -234,10 +262,21 @@ try {
         [void](Activate $dryRun)
         $dry = Wait-For { Find-TextContaining $win 'Dry run:' 'Text' } 8000
         Add-Row 'dry-run-reports-no-change' ($null -ne $dry) 'Dry run summary starts with Dry run:'
+        $freed = Find-TextContaining $win 'Space released:' 'Text'
+        Add-Row 'report-freed-and-skipped-lines' ($null -ne $freed) 'Report shows the freed-space and skipped lines'
         $resultList = Find-ByName $win 'Cleanup result rows'
         $resultIsList = ($null -ne $resultList) -and ($resultList.Current.ControlType -eq [System.Windows.Automation.ControlType]::List)
         Add-Row 'dry-run-result-list' $resultIsList 'Named result list appears after the dry run'
+        $driveLine = Find-TextContaining $win 'free ' 'Text'
+        Add-Row 'report-drive-line-present' ($null -ne $driveLine) 'Report shows the measured or not-measured drive line'
     } else {
+        Add-Row 'mode-applies-and-explains' $false 'scan found no rows to apply a mode'
+        Add-Row 'selection-summary-shown' $false 'scan found no rows for a selection summary'
+        Add-Row 'review-headline-shows-count' $false 'scan found no rows to approve'
+        Add-Row 'review-tier-note-present' $false 'scan found no rows to approve'
+        Add-Row 'review-method-note-present' $false 'scan found no rows to approve'
+        Add-Row 'report-freed-and-skipped-lines' $false 'scan found no rows to approve'
+        Add-Row 'report-drive-line-present' $false 'scan found no rows to approve'
         Add-Row 'approval-shows-review' $false 'scan found no rows to approve'
         Add-Row 'review-list-present' $false 'scan found no rows to approve'
         Add-Row 'dry-run-present-enabled' $false 'scan found no rows to approve'

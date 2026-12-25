@@ -8,6 +8,7 @@
 
 mod appearance;
 mod cleanup;
+mod cleanup_json;
 mod language;
 mod shell;
 mod undo;
@@ -62,6 +63,26 @@ fn set_language(request: String) -> Result<String, String> {
 #[allow(clippy::needless_pass_by_value)]
 fn cleanup_scan(state: tauri::State<'_, cleanup::CleanupState>) -> Result<String, String> {
     cleanup::cleanup_scan(&state)
+}
+
+/// Apply one Deep cleanup mode preset to the held scan.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_apply_mode(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_apply_mode(&state, &request)
+}
+
+/// Summarize the ticked rows for the Storage page sticky bar.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_selection(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_selection(&state, &request)
 }
 
 /// Parse an approval command for the Storage page review sheet.
@@ -147,6 +168,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             save_appearance,
             set_language,
             cleanup_scan,
+            cleanup_apply_mode,
+            cleanup_selection,
             cleanup_approve,
             cleanup_execute,
             cleanup_overview,

@@ -112,7 +112,7 @@ Gates are hard stops. ⚑ = the owner runs it.
 
 ## 9. Current position (pointer only)
 - **Live position is kept only in `AGENT_STATE.md`** (v10 §1.2 item 4). Stable truth: all **written** v9 cards (36 files in `docs/freebuff/v9/cards/`) are DONE; later v9 waves were never written and are NOT implemented (table below; full matrix in `FEATURE_AUDIT.md` §4).
-- **Active plan:** `FPM_Master_Plan_v10.md` (v10.3). **Current card: V10-R2-05** (Deep cleanup window and Storage; V10-R2-04 Quarantine, history, undo, restore point is DONE). Live state in `AGENT_STATE.md`.
+- **Active plan:** `FPM_Master_Plan_v10.md` (v10.3). **Current card: V10-R3-01** (Process (basic); V10-R2-05 Deep cleanup window and Storage is DONE). Live state in `AGENT_STATE.md`.
 - **Known unproven gates:** V9-01b history rewrite is owner-gated; V10-03 clean-machine install/upgrade/uninstall is owner-gated (build proof done); `cargo deny`/`cargo audit`/`gitleaks` were installed and run in V10-02; the vendored clippy baseline is 0 (see `rust/UPSTREAM.md`).
 
 ### Planned, not built (v10 §1.1, checked 2026-12-21)

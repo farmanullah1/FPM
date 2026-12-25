@@ -118,6 +118,7 @@ Currently exported components:
 | `fpm-cleanup` | `fpm-cleanup/plan-freshness.json` | 6 | `CleanupCommandParserTests` |
 | `fpm-cleanup` | `fpm-cleanup/report-model.json` | 3 | `CleanupLogicTests` |
 | `fpm-cleanup` | `fpm-cleanup/quarantine-history.json` | 4 | `CleanupQuarantineGoldenVectorExporterTests` |
+| `fpm-cleanup` | `fpm-cleanup/deep-cleanup-window.json` | 2 | `DeepCleanupGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

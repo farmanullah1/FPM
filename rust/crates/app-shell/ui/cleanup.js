@@ -1,88 +1,98 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Storage page cleanup flow (cards V10-R2-02, V10-R2-03, V10-R2-04): read-only scan, explicit
-// approval through the command gate ("proceed", "only 1, 2", "keep 1, 2"), review sheet and
-// typed execution with optional quarantine. Nothing is deleted before an approved plan exists;
-// a dry run never changes files; quarantined files can be restored.
+// Storage page cleanup flow (cards V10-R2-02 … V10-R2-05): read-only scan, mode chooser,
+// five-step header, live selection summary, explicit approval through the command gate
+// ("proceed", "only 1, 2", "keep 1, 2"), review sheet and typed execution with optional
+// quarantine. Nothing is deleted before an approved plan exists; a dry run never changes
+// files; quarantined files can be restored.
 
 (function () {
   'use strict';
 
   var S = window.FpmShell;
+  var V = window.FpmCleanupView;
   var state = S.state;
   var card = document.getElementById('cleanup-card');
   var scanButton = document.getElementById('cleanup-scan');
   var statusEl = document.getElementById('cleanup-status');
   var notesEl = document.getElementById('cleanup-notes');
+  var stepsEl = document.getElementById('cleanup-steps');
+  var modesEl = document.getElementById('cleanup-modes');
+  var selectionEl = document.getElementById('cleanup-selection');
   var rowsEl = document.getElementById('cleanup-rows');
   var commandEl = document.getElementById('cleanup-command');
   var approveButton = document.getElementById('cleanup-approve');
   var approvalStatusEl = document.getElementById('cleanup-approval-status');
   var quarantineToggle = document.getElementById('cleanup-quarantine');
   var reviewEl = document.getElementById('cleanup-review');
+  var reviewHeadlineEl = document.getElementById('cleanup-review-headline');
   var reviewMessageEl = document.getElementById('cleanup-review-message');
+  var reviewTierEl = document.getElementById('cleanup-review-tier');
+  var reviewMethodEl = document.getElementById('cleanup-review-method');
   var reviewListEl = document.getElementById('cleanup-review-list');
   var dryRunButton = document.getElementById('cleanup-dry-run');
   var deleteButton = document.getElementById('cleanup-delete');
   var reportEl = document.getElementById('cleanup-report');
   var reportSummaryEl = document.getElementById('cleanup-report-summary');
+  var reportFreedEl = document.getElementById('cleanup-report-freed');
+  var reportDriveEl = document.getElementById('cleanup-report-drive');
   var reportListEl = document.getElementById('cleanup-report-list');
   var undoButton = document.getElementById('cleanup-undo-quarantine');
   var undoStatusEl = document.getElementById('cleanup-undo-status');
   var busy = false;
   var pendingPlanId = null;
+  var reviewResult = null;
   var reportEntryIds = [];
+  var undoRestoredText = 'Quarantine restored';
 
   function setStatus(el, message) {
     el.textContent = message;
   }
 
-  function addLine(parent, className, text) {
-    var line = document.createElement('p');
-    line.className = className;
-    line.textContent = text;
-    parent.appendChild(line);
+  function setStep(index) {
+    Array.prototype.slice.call(stepsEl.children).forEach(function (item, position) {
+      item.classList.toggle('done', position < index);
+      item.classList.toggle('current', position === index);
+      if (position === index) {
+        item.setAttribute('aria-current', 'step');
+      } else {
+        item.removeAttribute('aria-current');
+      }
+    });
   }
 
-  function addBox(parent, className, text) {
-    var box = document.createElement('span');
-    box.className = className;
-    box.textContent = text;
-    parent.appendChild(box);
+  function setActiveMode(modeId) {
+    Array.prototype.slice.call(modesEl.querySelectorAll('button')).forEach(function (button) {
+      button.setAttribute('aria-pressed', button.dataset.mode === modeId ? 'true' : 'false');
+    });
   }
 
-  function renderRow(row) {
-    var item = document.createElement('li');
-    item.className = 'cleanup-row';
-    item.dataset.number = String(row.number);
-    var head = document.createElement('div');
-    head.className = 'cleanup-row-head';
-    var label = document.createElement('label');
-    label.className = 'cleanup-pick';
-    var checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.className = 'cleanup-check';
-    checkbox.checked = Boolean(row.isSelected);
-    checkbox.setAttribute('aria-label', 'Include row ' + row.number + ': ' + row.title);
-    label.appendChild(checkbox);
-    var title = document.createElement('strong');
-    title.textContent = row.number + '. ' + row.title;
-    label.appendChild(title);
-    head.appendChild(label);
-    var meta = document.createElement('span');
-    meta.className = 'cleanup-meta';
-    var tags = [row.tierText, row.confidenceText];
-    if (row.isRunning) {
-      tags.push('Running');
+  function applyMode(modeId) {
+    if (busy) {
+      return;
     }
-    meta.textContent = row.sizeText + ' · ' + tags.join(' · ');
-    head.appendChild(meta);
-    item.appendChild(head);
-    addLine(item, 'cleanup-detail', row.detailText);
-    if (row.pathText) {
-      addLine(item, 'cleanup-path', row.pathText);
-    }
-    addLine(item, 'cleanup-safety', row.safetyText + ' ' + row.rebuildText);
-    rowsEl.appendChild(item);
+    busy = true;
+    S.tauriInvoke('cleanup_apply_mode', { request: JSON.stringify({ modeId: modeId }) })
+      .then(function (payload) {
+        busy = false;
+        var result = JSON.parse(payload);
+        (result.rows || []).forEach(function (row) {
+          var li = rowsEl.querySelector('.cleanup-row[data-number="' + row.number + '"]');
+          if (li) {
+            var box = li.querySelector('.cleanup-check');
+            if (box) {
+              box.checked = Boolean(row.isSelected);
+            }
+          }
+        });
+        setActiveMode(result.modeId);
+        setStatus(statusEl, result.statusMessage);
+        setStatus(selectionEl, result.selectionText);
+        resetReview();
+      })
+      .catch(function (err) {
+        busy = false;
+        setStatus(statusEl, String(err));
+      });
   }
 
   function selectedNumbers() {
@@ -93,8 +103,24 @@
       });
   }
 
+  function updateSelection() {
+    if (rowsEl.children.length === 0) {
+      return;
+    }
+    var request = JSON.stringify({ selectedNumbers: selectedNumbers() });
+    S.tauriInvoke('cleanup_selection', { request: request })
+      .then(function (payload) {
+        var result = JSON.parse(payload);
+        setStatus(selectionEl, result.selectionText);
+      })
+      .catch(function () {
+        // The scan is gone; the next scan will restore the summary.
+      });
+  }
+
   function resetReview() {
     pendingPlanId = null;
+    reviewResult = null;
     reportEntryIds = [];
     reviewEl.hidden = true;
     reviewListEl.innerHTML = '';
@@ -108,6 +134,11 @@
   function renderScanResult(result) {
     rowsEl.innerHTML = '';
     resetReview();
+    V.renderSteps(stepsEl, result.steps);
+    V.renderModes(modesEl, result.modes, applyMode);
+    setActiveMode(null);
+    setStatus(selectionEl, result.selectionText || '');
+    setStep(1);
     if (result.itemCount === 0) {
       setStatus(statusEl, 'Scan complete: no cleanable files found.');
     } else {
@@ -122,7 +153,9 @@
     } else {
       notesEl.hidden = true;
     }
-    (result.rows || []).forEach(renderRow);
+    (result.rows || []).forEach(function (row) {
+      V.renderRow(rowsEl, row);
+    });
   }
 
   function scan() {
@@ -149,24 +182,29 @@
       });
   }
 
+  function applyReviewMethods() {
+    if (!reviewResult) {
+      return;
+    }
+    var quarantine = Boolean(quarantineToggle.checked);
+    setStatus(reviewMethodEl, quarantine
+      ? reviewResult.methodNoteQuarantine : reviewResult.methodNoteDelete);
+    Array.prototype.slice.call(reviewListEl.querySelectorAll('.cleanup-review-method'))
+      .forEach(function (el) {
+        el.textContent = quarantine ? el.dataset.quarantine : el.dataset.delete;
+      });
+  }
+
   function renderReview(result) {
-    reviewListEl.innerHTML = '';
     reviewEl.hidden = false;
     pendingPlanId = result.planId;
+    reviewResult = result;
+    setStatus(reviewHeadlineEl, result.headline || '');
     setStatus(reviewMessageEl, result.message);
-    (result.items || []).forEach(function (item) {
-      var li = document.createElement('li');
-      li.className = 'cleanup-row';
-      var title = document.createElement('strong');
-      title.textContent = item.number + '. ' + item.title;
-      li.appendChild(title);
-      var meta = document.createElement('p');
-      meta.className = 'cleanup-meta';
-      meta.textContent = item.category + ' · ' + item.sizeText + ' · ' + item.actionText;
-      li.appendChild(meta);
-      addLine(li, 'cleanup-path', item.pathText);
-      reviewListEl.appendChild(li);
-    });
+    setStatus(reviewTierEl, result.tierText || '');
+    V.renderReviewList(reviewListEl, result.items);
+    applyReviewMethods();
+    setStep(2);
     dryRunButton.disabled = false;
     deleteButton.disabled = false;
   }
@@ -205,50 +243,24 @@
   function renderReport(report) {
     reviewEl.hidden = true;
     pendingPlanId = null;
+    reviewResult = null;
     reportEl.hidden = false;
-    reportListEl.innerHTML = '';
     var heading = report.expired ? 'The approval expired. Nothing was deleted.' : report.summary;
     setStatus(reportSummaryEl, heading);
-    (report.items || []).forEach(function (row) {
-      var li = document.createElement('li');
-      li.className = 'cleanup-row';
-      var head = document.createElement('div');
-      head.className = 'cleanup-row-head';
-      var title = document.createElement('strong');
-      title.textContent = row.number + '. ' + row.title;
-      head.appendChild(title);
-      addBox(head, 'cleanup-meta', row.outcomeText);
-      li.appendChild(head);
-      addLine(li, 'cleanup-detail', row.message);
-      reportListEl.appendChild(li);
-    });
-    if ((report.driveChanges || []).length > 0) {
-      var drives = document.createElement('p');
-      drives.className = 'cleanup-detail';
-      drives.textContent = 'Measured free space: ' + report.driveChanges.join('; ');
-      reportListEl.appendChild(drives);
-    }
-    (report.quarantineEntries || []).forEach(function (entry) {
-      var li = document.createElement('li');
-      li.className = 'cleanup-row';
-      var head = document.createElement('div');
-      head.className = 'cleanup-row-head';
-      var title = document.createElement('strong');
-      title.textContent = 'Quarantined: ' + entry.name;
-      head.appendChild(title);
-      addBox(head, 'cleanup-meta', entry.sizeText);
-      li.appendChild(head);
-      addLine(li, 'cleanup-path', entry.originalPath);
-      reportListEl.appendChild(li);
-    });
+    setStatus(reportFreedEl, 'Space released: ' + (report.freedText || '') + ' · ' +
+      (report.skippedText || ''));
+    setStatus(reportDriveEl, report.driveText || '');
+    V.renderReportList(reportListEl, report);
     reportEntryIds = (report.quarantineEntries || []).map(function (entry) {
       return entry.id;
     });
     var canUndo = report.canUndoQuarantine === true && !report.dryRun && !report.expired;
     undoButton.hidden = !canUndo;
-    undoButton.textContent = 'Undo quarantine (' + reportEntryIds.length + ')';
+    undoButton.textContent = report.undoText || ('Undo quarantine (' + reportEntryIds.length + ')');
+    undoRestoredText = report.undoRestoredText || 'Quarantine restored';
     undoButton.disabled = false;
     setStatus(undoStatusEl, '');
+    setStep(4);
   }
 
   function execute(dryRun) {
@@ -260,6 +272,7 @@
     deleteButton.disabled = true;
     setStatus(reportSummaryEl, dryRun ? 'Running dry run…' : 'Cleaning approved files…');
     reportEl.hidden = false;
+    setStep(3);
     var request = JSON.stringify({
       planId: pendingPlanId,
       dryRun: dryRun,
@@ -295,6 +308,7 @@
         if (result.success) {
           reportEntryIds = [];
           undoButton.hidden = true;
+          undoButton.textContent = undoRestoredText;
         } else {
           undoButton.disabled = false;
         }
@@ -312,6 +326,12 @@
     card.hidden = state.currentKey !== 'storage';
   }
 
+  rowsEl.addEventListener('change', function (event) {
+    if (event.target && event.target.classList.contains('cleanup-check')) {
+      updateSelection();
+    }
+  });
+  quarantineToggle.addEventListener('change', applyReviewMethods);
   scanButton.addEventListener('click', scan);
   approveButton.addEventListener('click', approve);
   dryRunButton.addEventListener('click', function () { execute(true); });
