@@ -2,6 +2,8 @@
 //! Memory page and relief texts ported from C# `MemoryViewModel` and `MemoryView` (card
 //! V10-R3-03). Kept separate from the page state so each file stays under the line limit.
 
+use std::fmt::Write as _;
+
 use fpm_core::format_bytes;
 
 use crate::memory::{MemorySnapshot, delta_bytes};
@@ -60,7 +62,7 @@ pub fn relief_confirm_message(names: &[String]) -> String {
     let shown: Vec<&str> = names.iter().take(5).map(String::as_str).collect();
     let mut app_list = shown.join(", ");
     if names.len() > 5 {
-        app_list.push_str(&format!(" and {} more", names.len() - 5));
+        let _ = write!(app_list, " and {} more", names.len() - 5);
     }
     format!(
         "Are you sure you want to close {} application(s) ({app_list})?\n\nPlease save any unsaved work in these applications before proceeding.",

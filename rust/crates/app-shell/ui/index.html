@@ -32,6 +32,47 @@
         <p id="page-note" class="note" data-i18n="Shell_PageNote">The Rust app does not have this page's features yet. Press F1 for help about this page.</p>
       </header>
 
+      <section class="card" id="boost-card" aria-labelledby="boost-heading" hidden>
+        <div class="row">
+          <h2 id="boost-heading">PC boost</h2>
+          <label for="boost-smart" id="boost-smart-label">Smart boost</label>
+          <input id="boost-smart" type="checkbox">
+        </div>
+        <p id="boost-status" class="status" role="status">0 KB of temporary files released so far.</p>
+        <p id="boost-smart-message" class="note"></p>
+        <div class="boost-tiles">
+          <div class="boost-tile">
+            <strong id="boost-memory-value">Unavailable</strong>
+            <span id="boost-memory-label" class="cleanup-meta">Memory usage</span>
+            <progress id="boost-memory-bar" max="100" value="0" aria-label="Memory load"></progress>
+          </div>
+          <div class="boost-tile">
+            <strong id="boost-temp-value">0 B</strong>
+            <span id="boost-temp-label" class="cleanup-meta">Temporary files</span>
+          </div>
+        </div>
+        <div id="boost-consent" class="cleanup-approval" hidden>
+          <h3 id="boost-consent-title">Temporary-file consent</h3>
+          <p id="boost-consent-text" class="status" role="status"></p>
+          <div class="row">
+            <label for="boost-remember" id="boost-remember-label">Don't ask again for safe temp files</label>
+            <input id="boost-remember" type="checkbox">
+          </div>
+          <div class="inline-controls">
+            <button id="boost-allow" type="button">Release safe temp files</button>
+            <button id="boost-skip" type="button">Skip temp files this time</button>
+            <button id="boost-cancel" type="button">Cancel Boost consent</button>
+          </div>
+        </div>
+        <div class="inline-controls">
+          <button id="boost-button" type="button">Boost</button>
+        </div>
+        <p id="boost-result-line" class="note">Nothing has been optimised yet.</p>
+        <p id="boost-result-detail" class="note" hidden></p>
+        <p id="boost-notice" class="status" role="status"></p>
+        <p id="boost-choice" class="note"></p>
+      </section>
+
       <section class="card" id="startup-card" aria-labelledby="startup-heading" hidden>
         <h2 id="startup-heading">Startup</h2>
         <p id="startup-subtitle" class="subtitle">Reading startup apps&#8230;</p>
@@ -69,6 +110,7 @@
         <div class="segmented" role="group" aria-label="Process tabs">
           <button id="process-tab-apps" type="button" aria-pressed="true" aria-label="Apps tab">Apps</button>
           <button id="process-tab-background" type="button" aria-pressed="false" aria-label="Background tab">Background</button>
+          <button id="process-tab-memory" type="button" aria-pressed="false" aria-label="Memory tab">Memory</button>
         </div>
         <p><button id="process-refresh" type="button">Refresh processes</button></p>
         <p id="process-status" class="status" role="status">Not refreshed yet</p>
@@ -100,6 +142,43 @@
           <div class="inline-controls">
             <button id="process-keep" type="button">Keep the app running</button>
             <button id="process-end-confirm" type="button">End task</button>
+          </div>
+        </div>
+        <div id="memory-panel" hidden>
+          <h2 id="memory-title">Memory Care</h2>
+          <p id="memory-subtitle" class="subtitle">Real diagnostics, memory pressure metrics, and non-destructive per-application relief.</p>
+          <p><button id="memory-refresh" type="button">Refresh</button></p>
+          <p id="memory-status" class="status" role="status"></p>
+          <h3 id="memory-system-heading">System Memory</h3>
+          <p id="memory-total" class="cleanup-meta">-</p>
+          <progress id="memory-load-bar" max="100" value="0" aria-label="Memory load"></progress>
+          <p id="memory-available" class="cleanup-meta">-</p>
+          <p id="memory-commit" class="cleanup-meta">-</p>
+          <p class="cleanup-meta"><span id="memory-pressure-label">Pressure Level:</span>
+            <strong id="memory-pressure">Healthy</strong></p>
+          <p id="memory-pressure-description" class="note"></p>
+          <p id="memory-relief-report" class="status" role="status" hidden></p>
+          <h3 id="memory-relief-heading">Applications &amp; Memory Relief</h3>
+          <p id="memory-relief-subtitle" class="subtitle">Select user applications to close gracefully. Saves unsaved work first.</p>
+          <div class="inline-controls">
+            <button id="memory-select-safe" type="button">Select Safe</button>
+            <button id="memory-clear" type="button">Clear</button>
+            <button id="memory-close" type="button">Close Selected</button>
+          </div>
+          <div class="memory-columns" aria-hidden="true">
+            <span id="memory-col-working" title="Working set (physical RAM used)">Working set</span>
+            <span id="memory-col-private" title="Private committed bytes">Private bytes</span>
+          </div>
+          <ul id="memory-rows" class="cleanup-rows" aria-label="Applications and memory relief"></ul>
+          <p id="memory-empty" class="empty" hidden>No applications with a window are listed.</p>
+          <p id="memory-note" class="note">System and security processes are protected and cannot be closed.</p>
+          <div id="memory-confirm" class="cleanup-approval" hidden>
+            <h3 id="memory-confirm-title">Close Selected Applications</h3>
+            <p id="memory-confirm-message" class="status" role="status"></p>
+            <div class="inline-controls">
+              <button id="memory-confirm-cancel" type="button">Cancel</button>
+              <button id="memory-confirm-ok" type="button">Close applications</button>
+            </div>
           </div>
         </div>
       </section>
@@ -358,6 +437,8 @@
   <script src="appearance.js"></script>
   <script src="language.js"></script>
   <script src="process.js"></script>
+  <script src="boost.js"></script>
+  <script src="memory.js"></script>
   <script src="startup.js"></script>
   <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>

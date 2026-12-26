@@ -122,6 +122,11 @@ Currently exported components:
 | `fpm-system` | `fpm-system/process.json` | 2 | `ProcessGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/startup.json` | 2 | `StartupGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/boot-time.json` | 2 | `BootTimeGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/memory.json` | 3 | `MemoryGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/boost-texts.json` | 1 | `BoostGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/boost-visual.json` | 1 | `BoostGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/boost-consent.json` | 1 | `BoostGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/boost-runs.json` | 1 | `BoostGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

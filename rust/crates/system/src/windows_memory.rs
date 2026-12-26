@@ -45,7 +45,7 @@ fn to_i64(value: u64) -> i64 {
 ///
 /// # Errors
 ///
-/// Returns an error text when the ToolHelp process snapshot cannot be read.
+/// Returns an error text when the `ToolHelp` process snapshot cannot be read.
 pub fn eligible_processes(own_pid: u32) -> Result<Vec<ProcessMemoryItem>, String> {
     let entries = fpm_win::memory_process_snapshot().map_err(|error| error.to_string())?;
     Ok(entries
@@ -80,13 +80,13 @@ pub fn execute_relief_plan(plan: &MemoryReliefPlan, own_pid: u32) -> MemoryRelie
             summary: EMPTY_PLAN_SUMMARY.to_owned(),
         };
     }
-    let entries: HashMap<u32, MemoryProcessEntry> = fpm_win::memory_process_snapshot()
-        .map(|list| {
-            list.into_iter()
-                .map(|entry| (entry.process_id, entry))
-                .collect()
-        })
-        .unwrap_or_default();
+    let entries: HashMap<u32, MemoryProcessEntry> = match fpm_win::memory_process_snapshot() {
+        Ok(list) => list
+            .into_iter()
+            .map(|entry| (entry.process_id, entry))
+            .collect(),
+        Err(_) => HashMap::new(),
+    };
     let mut attempted = 0_u32;
     let mut succeeded = 0_u32;
     let mut failed = 0_u32;

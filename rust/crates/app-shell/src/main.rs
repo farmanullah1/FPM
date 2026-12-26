@@ -7,9 +7,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod appearance;
+mod boost;
 mod cleanup;
 mod cleanup_json;
 mod language;
+mod memory;
 mod process;
 mod shell;
 mod startup;
@@ -208,6 +210,85 @@ fn startup_refresh_boot(state: tauri::State<'_, startup::StartupState>) -> Resul
     startup::startup_refresh_boot(&state)
 }
 
+/// Return the Home PC boost card state (tiles, Smart boost, consent and status texts).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn boost_state(state: tauri::State<'_, boost::BoostState>) -> Result<String, String> {
+    boost::boost_state(&state)
+}
+
+/// Handle a Boost press: open the inline temp consent or run Boost.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn boost_press(state: tauri::State<'_, boost::BoostState>) -> Result<String, String> {
+    boost::boost_press(&state)
+}
+
+/// Apply the inline temporary-file consent answer and run Boost.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn boost_decide(
+    state: tauri::State<'_, boost::BoostState>,
+    request: String,
+) -> Result<String, String> {
+    boost::boost_decide(&state, &request)
+}
+
+/// Save the Smart boost toggle.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn boost_set_smart(
+    state: tauri::State<'_, boost::BoostState>,
+    request: String,
+) -> Result<String, String> {
+    boost::boost_set_smart(&state, &request)
+}
+
+/// Cancel the open inline temporary-file consent without running Boost.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn boost_cancel_consent(state: tauri::State<'_, boost::BoostState>) -> Result<String, String> {
+    boost::boost_cancel_consent(&state)
+}
+
+/// Refresh the Memory tab (snapshot and eligible process rows).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn memory_refresh(state: tauri::State<'_, memory::MemoryState>) -> Result<String, String> {
+    memory::memory_refresh(&state)
+}
+
+/// Select all safe rows, clear, or toggle one Memory row.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn memory_select(
+    state: tauri::State<'_, memory::MemoryState>,
+    request: String,
+) -> Result<String, String> {
+    memory::memory_select(&state, &request)
+}
+
+/// Ask for the explicit confirmation to close the ticked Memory rows.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn memory_close_selected(state: tauri::State<'_, memory::MemoryState>) -> Result<String, String> {
+    memory::memory_close_selected(&state)
+}
+
+/// Execute the confirmed Memory relief plan.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn memory_confirm(state: tauri::State<'_, memory::MemoryState>) -> Result<String, String> {
+    memory::memory_confirm(&state)
+}
+
+/// Cancel the pending Memory relief plan.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn memory_cancel(state: tauri::State<'_, memory::MemoryState>) -> Result<String, String> {
+    memory::memory_cancel(&state)
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -236,7 +317,9 @@ fn close_window(window: tauri::Window) -> Result<(), String> {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
+        .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
+        .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
         .manage(startup::StartupState::default())
         .invoke_handler(tauri::generate_handler![
@@ -264,6 +347,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             startup_filter,
             startup_set_baseline,
             startup_refresh_boot,
+            boost_state,
+            boost_press,
+            boost_decide,
+            boost_set_smart,
+            boost_cancel_consent,
+            memory_refresh,
+            memory_select,
+            memory_close_selected,
+            memory_confirm,
+            memory_cancel,
             minimize_window,
             toggle_maximize,
             close_window

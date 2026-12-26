@@ -76,7 +76,9 @@ pub use startup::{
     impact_text, publisher_text, refresh_error, signature_text, source_text, toggle_message,
     undo_done_status, undo_text,
 };
-pub use temp_clean::{clean_safe_user_temp, clean_temp_roots};
+pub use temp_clean::{
+    clean_safe_user_temp, clean_temp_roots, measure_temp_roots, reclaimable_temp_bytes,
+};
 
 #[cfg(windows)]
 pub use windows::WindowsProcessBackend;

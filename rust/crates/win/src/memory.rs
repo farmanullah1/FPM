@@ -2,7 +2,7 @@
 //! Safe Windows memory wrappers for Boost and Memory (card V10-R3-03).
 //!
 //! `GlobalMemoryStatusEx` for physical and commit totals, per-process private bytes and working
-//! sets from a ToolHelp snapshot, `SetProcessWorkingSetSizeEx(-1, -1)` to trim a working set
+//! sets from a `ToolHelp` snapshot, `SetProcessWorkingSetSizeEx(-1, -1)` to trim a working set
 //! (the same call Task Manager's "Empty working set" uses), and a terminate-with-wait helper
 //! for the confirmed memory-relief fallback. Refusal rules live in `fpm-system`.
 
@@ -84,7 +84,7 @@ pub fn memory_status() -> Result<MemoryStatus, WinError> {
 ///
 /// # Errors
 ///
-/// Returns [`WinError`] when the ToolHelp snapshot cannot be read.
+/// Returns [`WinError`] when the `ToolHelp` snapshot cannot be read.
 pub fn memory_process_snapshot() -> Result<Vec<MemoryProcessEntry>, WinError> {
     Ok(process_snapshot()?
         .into_iter()

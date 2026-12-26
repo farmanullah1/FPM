@@ -108,6 +108,53 @@ impl<'de> Deserialize<'de> for Density {
     }
 }
 
+/// How Boost treats temporary files, matching C# `TempConsentChoice` (`Ask=0`, `SafeOnly=1`,
+/// `Never=2`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum BoostTempConsent {
+    /// Ask inline on the next Boost that could release files (`0`).
+    #[default]
+    Ask = 0,
+    /// Release Safe-tier user temp files without asking (`1`).
+    SafeOnly = 1,
+    /// Never release temporary files from Boost (`2`).
+    Never = 2,
+}
+
+impl BoostTempConsent {
+    /// Parses a C# enum name; `None` for an unknown value.
+    #[must_use]
+    pub fn parse(text: &str) -> Option<Self> {
+        match text {
+            "Ask" => Some(Self::Ask),
+            "SafeOnly" => Some(Self::SafeOnly),
+            "Never" => Some(Self::Never),
+            _ => None,
+        }
+    }
+}
+
+impl Serialize for BoostTempConsent {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_i32(*self as i32)
+    }
+}
+
+impl<'de> Deserialize<'de> for BoostTempConsent {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = Value::deserialize(deserializer)?;
+        match value {
+            Value::Number(num) => match num.as_i64() {
+                Some(1) => Ok(Self::SafeOnly),
+                Some(2) => Ok(Self::Never),
+                _ => Ok(Self::Ask),
+            },
+            Value::String(text) => Ok(Self::parse(&text).unwrap_or_default()),
+            _ => Ok(Self::Ask),
+        }
+    }
+}
+
 /// Persistent user settings matching C# `AppSettings` (`PascalCase` JSON keys).
 ///
 /// Any keys not modeled here are stored in [`Self::extra`] and written back unchanged.
@@ -127,6 +174,8 @@ pub struct AppSettings {
     pub start_with_windows: bool,
     /// Automatically trim memory when load passes the threshold.
     pub smart_boost_enabled: bool,
+    /// How Boost treats temporary files after the first inline answer.
+    pub boost_temp_consent: BoostTempConsent,
     /// Memory load percentage that triggers Smart Boost.
     pub smart_boost_threshold_percent: i32,
     /// Show the always-on-top floating toolbar pill.
@@ -227,6 +276,7 @@ impl Default for AppSettings {
             large_file_threshold_bytes: 100 * 1024 * 1024,
             start_with_windows: false,
             smart_boost_enabled: true,
+            boost_temp_consent: BoostTempConsent::Ask,
             smart_boost_threshold_percent: 75,
             show_floating_toolbar: false,
             show_home_tips: true,

@@ -626,3 +626,46 @@ button[aria-pressed="true"]:active:not(:disabled) {
   align-items: center;
   gap: var(--space-xs);
 }
+
+.boost-tiles {
+  display: flex;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.boost-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.boost-tile strong {
+  font-size: var(--font-heading);
+  color: var(--text);
+}
+
+.memory-row-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.memory-columns {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+}
+
+#boost-button[data-fill="Complete"] {
+  border-color: var(--accent);
+}
+
+#boost-button[data-phase="Failed"] {
+  border-color: var(--danger);
+  background: var(--danger-surface);
+}

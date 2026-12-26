@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Process page (card V10-R3-01): Apps · Background tabs, live refresh, search/sort and the
-// graceful-close-then-confirm End flow. Memory tab lands when the Memory page exists (R3-03).
+// graceful-close-then-confirm End flow. The Memory tab hosts the Memory Care panel (R3-03).
 
 (function () {
   'use strict';
@@ -19,8 +19,13 @@
     tab = next;
     byId('process-tab-apps').setAttribute('aria-pressed', next === 'apps' ? 'true' : 'false');
     byId('process-tab-background').setAttribute('aria-pressed', next === 'background' ? 'true' : 'false');
+    byId('process-tab-memory').setAttribute('aria-pressed', next === 'memory' ? 'true' : 'false');
     byId('process-apps-panel').hidden = next !== 'apps';
     byId('process-background-panel').hidden = next !== 'background';
+    byId('memory-panel').hidden = next !== 'memory';
+    if (next === 'memory' && typeof S.onMemoryTabShown === 'function') {
+      S.onMemoryTabShown();
+    }
   }
 
   function rowElement(row) {
@@ -171,6 +176,7 @@
   byId('process-refresh').addEventListener('click', refresh);
   byId('process-tab-apps').addEventListener('click', function () { setTab('apps'); });
   byId('process-tab-background').addEventListener('click', function () { setTab('background'); });
+  byId('process-tab-memory').addEventListener('click', function () { setTab('memory'); });
   byId('process-search').addEventListener('input', query);
   byId('process-sort').addEventListener('change', query);
   byId('process-keep').addEventListener('click', keepRunning);

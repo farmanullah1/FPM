@@ -101,6 +101,7 @@ fn processes(value: &Value) -> Vec<ProcessMemoryItem> {
 }
 
 #[test]
+#[allow(clippy::too_many_lines)]
 fn memory_metrics_vector_matches_the_oracle() {
     let file = golden_file();
     let vector = vector(&file, "memory-metrics");

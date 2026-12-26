@@ -4,8 +4,8 @@
 use std::fs;
 
 use fpm_settings::{
-    AppSettings, CURRENT_SCHEMA_VERSION, LoadNotice, SettingsError, SettingsStore, SettingsTarget,
-    ThemeMode, try_upgrade_file,
+    AppSettings, BoostTempConsent, CURRENT_SCHEMA_VERSION, LoadNotice, SettingsError,
+    SettingsStore, SettingsTarget, ThemeMode, try_upgrade_file,
 };
 use serde_json::json;
 use tempfile::TempDir;
@@ -191,4 +191,52 @@ fn alpha_writes_only_to_its_own_folder() {
         legacy_raw
     );
     assert_eq!(alpha.load().settings.smart_boost_threshold_percent, 88);
+}
+
+#[test]
+fn boost_temp_consent_matches_the_csharp_numeric_values() {
+    let tmp = TempDir::new().unwrap();
+    let store = SettingsStore::new(SettingsTarget::Custom {
+        dir: tmp.path().to_path_buf(),
+    });
+    let mut settings = AppSettings::default();
+    assert_eq!(settings.boost_temp_consent, BoostTempConsent::Ask);
+    settings.boost_temp_consent = BoostTempConsent::SafeOnly;
+    store.save(&settings).unwrap();
+    assert!(
+        fs::read_to_string(store.settings_path())
+            .unwrap()
+            .contains("\"BoostTempConsent\": 1")
+    );
+    assert_eq!(
+        store.load().settings.boost_temp_consent,
+        BoostTempConsent::SafeOnly
+    );
+    fs::write(
+        store.settings_path(),
+        r#"{"SchemaVersion":1,"BoostTempConsent":2}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        store.load().settings.boost_temp_consent,
+        BoostTempConsent::Never
+    );
+    fs::write(
+        store.settings_path(),
+        r#"{"SchemaVersion":1,"BoostTempConsent":"SafeOnly"}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        store.load().settings.boost_temp_consent,
+        BoostTempConsent::SafeOnly
+    );
+    fs::write(
+        store.settings_path(),
+        r#"{"SchemaVersion":1,"BoostTempConsent":99}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        store.load().settings.boost_temp_consent,
+        BoostTempConsent::Ask
+    );
 }

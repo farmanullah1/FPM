@@ -152,6 +152,7 @@ impl BoostFillMode {
 }
 
 /// Visual state for the Boost button, matching C# `BoostVisual`.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, PartialEq)]
 pub struct BoostVisual {
     /// Fill mode.

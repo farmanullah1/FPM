@@ -159,3 +159,31 @@ vector.
 - `cargo test` flake fix: `quarantine_policy_is_applied_before_a_real_run` now uses a quarantine root
   outside the scanned temp root and a fixed old manifest timestamp; the test ran 6 times green.
 - Other locales fall back to English for the new strings; GitHub CI was not run; push was not done.
+
+## fpm-system (card V10-R3-03)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Boost cancel control | `BoostButton` shows a cancel control while `Measuring` or `Working` and cancels the run | The Home boost card passes `showCancel` in its visual payload, but no cancel button is drawn: `boost_press` / `boost_decide` run Boost synchronously inside the command, so a cancel press cannot reach the running state | The run is bounded (working-set trim over the process list plus an optional safe temp clean) and the probe finishes a real Boost in one command call. Text and visual rules match `boost-visual.json` and `boost-runs.json` |
+| Smart Boost automatic trigger | A timer on Home fires an automatic Boost when load is at or above the threshold, at most once per minute, with `allowTemp: false` | The Smart boost checkbox saves `SmartBoostEnabled` and shows the oracle on/off status text (`Smart Boost on - memory is trimmed automatically above N%` / `Smart Boost off.`), but no background timer fires an automatic run in the Rust shell yet | The coordinator already accepts `BoostTrigger::Automatic` and is covered by the `automatic` run in `boost-runs.json`; the timer belongs with the shell's background scheduler. The toggle is a real persisted setting, not a stub |
+| Temporary-file consent | Inline panel on the PC boost card; `GetReclaimableBytes` covers user temp, legacy user temp and machine temp; `CleanSafeUserTemp` deletes only user temp files older than 48 h | Same flow: `boost_press` asks inline when the standing choice is `Ask` and something is reclaimable; Allow/Skip with optional "Don't ask again" persist `BoostTempConsent` (`Ask=0`, `SafeOnly=1`, `Never=2`); `reclaimable_temp_bytes` measures all three roots and `clean_safe_user_temp` deletes only user temp files older than 48 h | The probe answers the consent with "Skip temp files this time", so no temp file is deleted by the audit. The settings field round-trips with the C# numeric values (`store_tests.rs`) |
+| Temp-file consent question size | `ByteFormatter.Format(GetReclaimableBytes())` uses the same all-roots measurement | Same measurement; the question text matches `consent_question` in `boost-texts.json` | Kept the oracle measurement even though the delete step is safe-tier only |
+| Memory page host | C# has `PageKeys.Memory`; `MemoryView` is hosted in the Process page Memory tab and the `memory` route lands on it | The Memory Care panel is the third tab (Apps · Background · Memory) on the Process page; the legacy `memory` route still normalizes to the Process page with the previously open tab (the R3-01 alias is unchanged) | Same feature id `speed.memory` and page key surface; the probe checks the tab, real snapshot and rows |
+| Close confirmation | `IUserConfirmationService.Confirm` shows a modal dialog with Cancel/OK | Inline confirm bar inside the Memory tab with the same title (`Close Selected Applications`), the same message (`relief_confirm_message`) and Cancel / Close applications buttons | The probe cancels the bar and checks `The selected applications were not closed.`; the confirmed close never ran in the audit |
+| Memory relief execution | Graceful close first, then terminate; report shows load before/after and available-memory increase | `execute_relief_plan` in `fpm-system` uses `WM_CLOSE` first (3 s wait) and `TerminateProcess` as the fallback after the explicit confirm, guarded by the same protected-process rules; the report text matches `memory.json` | The probe never confirms, so the real close wrapper is covered only by the `fpm-win` unit tests and compilation, not by a live close |
+| Home page other tiles | Home also shows battery, temperature, health score, tips, clean-everything and the storage chip | The Rust Home page hosts only the PC boost card (memory load, temporary files, Smart boost, consent, Boost, result lines) | Those tiles belong to later cards (Health/Storage/Process v2); no fake tiles are shown |
+| Memory status after relief | `RelieveSelectedAsync` leaves `StatusMessage` at `Closing selected applications safely...` after `RefreshAsync` succeeds and shows `ReliefReportText` | Same status and report text as the oracle; the page also shows the report line after the relief | Parity kept; the status wording is the oracle's |
+
+## Not checked in V10-R3-03
+
+- The Memory `Close Selected` confirm was never accepted in the UI probe, so closing a real app
+  through the page (graceful close then terminate) is not verified live; only the temp-dir and
+  compile-level paths cover it.
+- The Boost temp-file Allow path (`Release safe temp files`) and a remembered consent were not
+  clicked in the probe; the probe always chose "Skip temp files this time". Safe temp deletion is
+  covered by `temp_clean.rs` tests on a temp folder.
+- The Smart Boost automatic trigger is not in the shell yet (recorded above).
+- The cancel control during a Boost run is not drawn (recorded above).
+- The page was not viewed in Light/Dark screenshots at 360/460/640/1280.
+- Other locales fall back to English for the new strings; `cargo geiger` count not captured again;
+  GitHub CI was not run; push was not done.

@@ -123,6 +123,9 @@
     if (typeof S.showStartupCard === 'function') {
       S.showStartupCard();
     }
+    if (typeof S.showBoostCard === 'function') {
+      S.showBoostCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

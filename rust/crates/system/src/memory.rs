@@ -6,8 +6,8 @@
 use fpm_core::{AppInfo, format_bytes, format_delta};
 
 use crate::memory_texts::{
-    COMPLETED_STATUS, DEFAULT_PRESSURE_DESCRIPTION, HEALTHY_DESCRIPTION,
-    HIGH_DESCRIPTION, MODERATE_DESCRIPTION, NONE_STATUS, REFRESH_FAILED_STATUS, relief_report_text,
+    COMPLETED_STATUS, DEFAULT_PRESSURE_DESCRIPTION, HEALTHY_DESCRIPTION, HIGH_DESCRIPTION,
+    MODERATE_DESCRIPTION, NONE_STATUS, REFRESH_FAILED_STATUS, relief_report_text,
 };
 
 /// Memory pressure buckets, matching C# `MemoryPressureLevel`.
@@ -238,14 +238,16 @@ impl MemoryPage {
         );
         self.load_percent = snapshot.load_percent;
         let pressure = pressure_for_load(snapshot.load_percent);
-        self.pressure_text = pressure.text().to_owned();
-        self.pressure_description = pressure.description().to_owned();
+        pressure.text().clone_into(&mut self.pressure_text);
+        pressure
+            .description()
+            .clone_into(&mut self.pressure_description);
     }
 
     /// Replaces the process rows sorted by working set descending, clearing selection.
     pub fn load_processes(&mut self, items: &[ProcessMemoryItem]) {
         let mut sorted = items.to_vec();
-        sorted.sort_by(|left, right| right.working_set_bytes.cmp(&left.working_set_bytes));
+        sorted.sort_by_key(|row| std::cmp::Reverse(row.working_set_bytes));
         self.rows = sorted
             .into_iter()
             .map(|item| MemoryRow {
@@ -264,7 +266,7 @@ impl MemoryPage {
 
     /// Records the refresh failure status, matching `RefreshAsync` catch.
     pub fn refresh_failed(&mut self) {
-        self.status_message = REFRESH_FAILED_STATUS.to_owned();
+        REFRESH_FAILED_STATUS.clone_into(&mut self.status_message);
         self.is_busy = false;
     }
 
@@ -315,7 +317,7 @@ impl MemoryPage {
             .map(|row| row.item.process_id)
             .collect();
         if ids.is_empty() {
-            self.status_message = NONE_STATUS.to_owned();
+            NONE_STATUS.clone_into(&mut self.status_message);
             return None;
         }
         Some(MemoryReliefPlan {
@@ -327,7 +329,7 @@ impl MemoryPage {
     /// Marks the page busy with the oracle relief status.
     pub fn begin_relief(&mut self) {
         self.is_busy = true;
-        self.status_message = COMPLETED_STATUS.to_owned();
+        COMPLETED_STATUS.clone_into(&mut self.status_message);
     }
 
     /// Stores the relief report and clears the busy flag.
