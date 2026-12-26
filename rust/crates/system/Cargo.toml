@@ -11,6 +11,7 @@ publish.workspace = true
 
 [dependencies]
 fpm-core = { path = "../core" }
+fpm-ui = { path = "../ui" }
 
 [target.'cfg(windows)'.dependencies]
 fpm-win = { path = "../win" }

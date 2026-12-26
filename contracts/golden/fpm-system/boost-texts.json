@@ -1,0 +1,35 @@
+[
+  {
+    "schema": 1,
+    "name": "boost-texts",
+    "input": {},
+    "expected": {
+      "idleLabel": "Boost",
+      "busyLabel": "Optimizing\u2026",
+      "resultLabel": "Boosted",
+      "errorLabel": "Couldn\u0027t boost \u2014 see details",
+      "cancelledLabel": "Boost",
+      "errorCompactLabel": "Boost failed",
+      "initialBoostStatus": "0 KB of temporary files released so far.",
+      "initialResultText": "Nothing has been optimised yet.",
+      "smartOn": "Smart Boost on - memory is trimmed automatically above 75%.",
+      "smartOff": "Smart Boost off.",
+      "statusCancelled": "Boost cancelled.",
+      "statusFailed": "Boost failed \u2014 nothing was trimmed.",
+      "statusComplete": "Boost complete.",
+      "statusAutomaticComplete": "Smart Boost finished.",
+      "consentRememberLabel": "Don\u0027t ask again for safe temp files",
+      "consentTitle": "Temporary-file consent",
+      "consentAllowLabel": "Release safe temp files",
+      "consentSkipLabel": "Skip temp files this time",
+      "consentCancelLabel": "Cancel Boost consent",
+      "smartToggleLabel": "Smart boost",
+      "smartToggleTooltip": "Trim memory automatically when usage crosses the threshold",
+      "boostButtonTooltip": "Trim process working sets and release safe temporary files when allowed",
+      "cardTitle": "PC boost",
+      "memoryUsageLabel": "Memory usage",
+      "tempFilesLabel": "Temporary files"
+    },
+    "source": "BoostVisualPolicy and HomeViewModel"
+  }
+]

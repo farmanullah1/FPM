@@ -1,0 +1,115 @@
+[
+  {
+    "schema": 1,
+    "name": "boost-consent",
+    "input": {
+      "choices": [
+        "Ask",
+        "SafeOnly",
+        "Never"
+      ],
+      "plan": [
+        {
+          "choice": "Ask",
+          "reclaimableBytes": 100
+        },
+        {
+          "choice": "Ask",
+          "reclaimableBytes": 0
+        },
+        {
+          "choice": "SafeOnly",
+          "reclaimableBytes": 100
+        },
+        {
+          "choice": "Never",
+          "reclaimableBytes": 100
+        }
+      ],
+      "remember": [
+        {
+          "current": "Ask",
+          "allowed": true,
+          "remember": true
+        },
+        {
+          "current": "Ask",
+          "allowed": false,
+          "remember": true
+        },
+        {
+          "current": "SafeOnly",
+          "allowed": true,
+          "remember": false
+        }
+      ],
+      "allowsTempCleanup": {
+        "manualAllowed": true,
+        "manualDenied": false,
+        "automaticAllowed": false
+      }
+    },
+    "expected": {
+      "plans": [
+        {
+          "choice": "Ask",
+          "reclaimableBytes": 100,
+          "ask": true,
+          "allowTemp": false
+        },
+        {
+          "choice": "Ask",
+          "reclaimableBytes": 0,
+          "ask": false,
+          "allowTemp": false
+        },
+        {
+          "choice": "SafeOnly",
+          "reclaimableBytes": 100,
+          "ask": false,
+          "allowTemp": true
+        },
+        {
+          "choice": "Never",
+          "reclaimableBytes": 100,
+          "ask": false,
+          "allowTemp": false
+        }
+      ],
+      "remembers": [
+        "SafeOnly",
+        "Never",
+        "SafeOnly"
+      ],
+      "labels": {
+        "Ask": "Ask each time",
+        "SafeOnly": "Release safe temp files without asking",
+        "Never": "Never release temp files"
+      },
+      "shouldAsk": {
+        "Ask": true,
+        "SafeOnly": false,
+        "Never": false
+      },
+      "allowsTemp": {
+        "Ask": false,
+        "SafeOnly": true,
+        "Never": false
+      },
+      "allowsTempCleanup": {
+        "manualAllowed": true,
+        "manualDenied": false,
+        "automaticAllowed": false
+      },
+      "isBusy": {
+        "idle": false,
+        "measuring": true,
+        "working": true,
+        "completed": false,
+        "failed": false
+      },
+      "settleDelaySeconds": 2
+    },
+    "source": "TempConsentPolicy"
+  }
+]

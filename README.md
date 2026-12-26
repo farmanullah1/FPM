@@ -412,6 +412,7 @@ All FPM branding and artwork are original. No Microsoft or Google code, icons or
 
 ## Disclaimer
 
+
 FPM is not affiliated with, endorsed by, or supported by Microsoft or Google. Windows and Microsoft PC Manager are
 trademarks of Microsoft Corporation; Android is a trademark of Google LLC. Use FPM at your own risk: it changes
 system state only after your explicit confirmation and keeps an undo path, but you remain responsible for the

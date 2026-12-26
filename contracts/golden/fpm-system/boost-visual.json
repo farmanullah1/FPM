@@ -1,0 +1,222 @@
+[
+  {
+    "schema": 1,
+    "name": "boost-visual",
+    "input": {
+      "cases": [
+        {
+          "name": "measuringHalf",
+          "phase": "Measuring",
+          "progress": 0.5,
+          "motion": "Full",
+          "cancelled": false
+        },
+        {
+          "name": "workingNoDenominator",
+          "phase": "Working",
+          "progress": null,
+          "motion": "Full",
+          "cancelled": false
+        },
+        {
+          "name": "workingReducedProgress",
+          "phase": "Working",
+          "progress": 0.25,
+          "motion": "Reduced",
+          "cancelled": false
+        },
+        {
+          "name": "workingNoneMotion",
+          "phase": "Working",
+          "progress": 0.5,
+          "motion": "None",
+          "cancelled": false
+        },
+        {
+          "name": "completedFull",
+          "phase": "Completed",
+          "progress": null,
+          "motion": "Full",
+          "cancelled": false
+        },
+        {
+          "name": "completedReduced",
+          "phase": "Completed",
+          "progress": 0,
+          "motion": "Reduced",
+          "cancelled": false
+        },
+        {
+          "name": "completedNone",
+          "phase": "Completed",
+          "progress": 0,
+          "motion": "None",
+          "cancelled": false
+        },
+        {
+          "name": "failedFull",
+          "phase": "Failed",
+          "progress": null,
+          "motion": "Full",
+          "cancelled": false
+        },
+        {
+          "name": "idleFull",
+          "phase": "Idle",
+          "progress": null,
+          "motion": "Full",
+          "cancelled": false
+        },
+        {
+          "name": "idleCancelled",
+          "phase": "Idle",
+          "progress": null,
+          "motion": "Full",
+          "cancelled": true
+        },
+        {
+          "name": "idleReduced",
+          "phase": "Idle",
+          "progress": 0,
+          "motion": "Reduced",
+          "cancelled": false
+        }
+      ]
+    },
+    "expected": {
+      "measuringHalf": {
+        "fill": "Determinate",
+        "showRocket": true,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": true,
+        "label": "Optimizing\u2026",
+        "compactLabel": "Optimizing\u2026",
+        "progress": 0.5,
+        "isBusy": true
+      },
+      "workingNoDenominator": {
+        "fill": "Indeterminate",
+        "showRocket": true,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": true,
+        "label": "Optimizing\u2026",
+        "compactLabel": "Optimizing\u2026",
+        "progress": 0,
+        "isBusy": true
+      },
+      "workingReducedProgress": {
+        "fill": "Determinate",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": true,
+        "label": "Optimizing\u2026",
+        "compactLabel": "Optimizing\u2026",
+        "progress": 0.25,
+        "isBusy": true
+      },
+      "workingNoneMotion": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": true,
+        "label": "Boost",
+        "compactLabel": "Boost",
+        "progress": 0.5,
+        "isBusy": false
+      },
+      "completedFull": {
+        "fill": "Complete",
+        "showRocket": true,
+        "rocketLeaving": true,
+        "showCheck": true,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boosted",
+        "compactLabel": "Boosted",
+        "progress": 1,
+        "isBusy": false
+      },
+      "completedReduced": {
+        "fill": "Complete",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": true,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boosted",
+        "compactLabel": "Boosted",
+        "progress": 1,
+        "isBusy": false
+      },
+      "completedNone": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boosted",
+        "compactLabel": "Boosted",
+        "progress": 1,
+        "isBusy": false
+      },
+      "failedFull": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": true,
+        "showCancel": false,
+        "label": "Couldn\u0027t boost \u2014 see details",
+        "compactLabel": "Boost failed",
+        "progress": 0,
+        "isBusy": false
+      },
+      "idleFull": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boost",
+        "compactLabel": "Boost",
+        "progress": 0,
+        "isBusy": false
+      },
+      "idleCancelled": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boost",
+        "compactLabel": "Boost",
+        "progress": 0,
+        "isBusy": false
+      },
+      "idleReduced": {
+        "fill": "None",
+        "showRocket": false,
+        "rocketLeaving": false,
+        "showCheck": false,
+        "shake": false,
+        "showCancel": false,
+        "label": "Boost",
+        "compactLabel": "Boost",
+        "progress": 0,
+        "isBusy": false
+      }
+    },
+    "source": "BoostVisualPolicyTests"
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "schema": 1,
+    "name": "boost-runs",
+    "input": {
+      "before": {
+        "loadPercent": 60,
+        "availableBytes": 6442450944
+      },
+      "after": {
+        "loadPercent": 40,
+        "availableBytes": 10737418240
+      },
+      "workingSetsTrimmed": 12,
+      "tempBytes": 3145728
+    },
+    "expected": {
+      "manual": {
+        "phase": "Completed",
+        "headline": "3 MB of temporary files were released \u00B7 memory 60% \u2192 40%",
+        "resultText": "3 MB of temporary files were released \u00B7 memory 60% \u2192 40%",
+        "tempFreedBytes": 3145728,
+        "wasCancelled": false,
+        "isBusy": false,
+        "trimCalls": 1,
+        "tempCalls": 1,
+        "workingSetsTrimmed": 12,
+        "availableDeltaText": "\u002B4 GB"
+      },
+      "automatic": {
+        "phase": "Completed",
+        "headline": "No temporary files were released \u00B7 memory 60% \u2192 40%",
+        "resultText": "0 B of temporary files were released \u00B7 memory 60% \u2192 40%",
+        "tempFreedBytes": 0,
+        "wasCancelled": false,
+        "isBusy": false,
+        "trimCalls": 1,
+        "tempCalls": 0,
+        "workingSetsTrimmed": 12,
+        "availableDeltaText": "\u002B4 GB"
+      },
+      "declined": {
+        "phase": "Completed",
+        "headline": "No temporary files were released \u00B7 memory 60% \u2192 40%",
+        "resultText": "0 B of temporary files were released \u00B7 memory 60% \u2192 40%",
+        "tempFreedBytes": 0,
+        "wasCancelled": false,
+        "isBusy": false,
+        "trimCalls": 1,
+        "tempCalls": 0,
+        "workingSetsTrimmed": 12,
+        "availableDeltaText": "\u002B4 GB"
+      },
+      "failing": {
+        "phase": "Failed",
+        "headline": "Boost failed: trim exploded",
+        "resultText": "",
+        "tempFreedBytes": 0,
+        "wasCancelled": false,
+        "isBusy": false,
+        "trimCalls": 1,
+        "tempCalls": 0,
+        "workingSetsTrimmed": 0,
+        "availableDeltaText": ""
+      },
+      "cancelled": {
+        "phase": "Idle",
+        "headline": "Boost cancelled.",
+        "resultText": "",
+        "tempFreedBytes": 0,
+        "wasCancelled": true,
+        "isBusy": false,
+        "trimCalls": 1,
+        "tempCalls": 0,
+        "workingSetsTrimmed": 0,
+        "availableDeltaText": ""
+      }
+    },
+    "source": "BoostCoordinator"
+  }
+]

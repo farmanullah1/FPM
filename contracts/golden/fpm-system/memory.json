@@ -1,0 +1,298 @@
+[
+  {
+    "schema": 1,
+    "name": "memory-metrics",
+    "input": {
+      "snapshots": [
+        {
+          "name": "healthy",
+          "loadPercent": 50,
+          "availableBytes": 8000000000,
+          "committedBytes": 10000000000,
+          "commitLimitBytes": 20000000000,
+          "totalPhysicalBytes": 16000000000
+        },
+        {
+          "name": "moderate",
+          "loadPercent": 70,
+          "availableBytes": 4000000000,
+          "committedBytes": 10000000000,
+          "commitLimitBytes": 20000000000,
+          "totalPhysicalBytes": 16000000000
+        },
+        {
+          "name": "moderate72",
+          "loadPercent": 72,
+          "availableBytes": 4000000000,
+          "committedBytes": 10000000000,
+          "commitLimitBytes": 20000000000,
+          "totalPhysicalBytes": 16000000000
+        },
+        {
+          "name": "high",
+          "loadPercent": 85,
+          "availableBytes": 2000000000,
+          "committedBytes": 10000000000,
+          "commitLimitBytes": 20000000000,
+          "totalPhysicalBytes": 16000000000
+        }
+      ],
+      "processes": [
+        {
+          "processId": 4,
+          "processName": "System",
+          "workingSetBytes": 500000000,
+          "privateBytes": 500000000,
+          "isProtected": true,
+          "canRelieve": false
+        },
+        {
+          "processId": 200,
+          "processName": "AppB",
+          "workingSetBytes": 300000000,
+          "privateBytes": 250000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 100,
+          "processName": "AppA",
+          "workingSetBytes": 200000000,
+          "privateBytes": 150000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 300,
+          "processName": "Bg",
+          "workingSetBytes": 100000000,
+          "privateBytes": 80000000,
+          "isProtected": false,
+          "canRelieve": false
+        }
+      ]
+    },
+    "expected": {
+      "initial": {
+        "totalPhysicalText": "-",
+        "availablePhysicalText": "-",
+        "commitChargeText": "-",
+        "pressureText": "Healthy",
+        "pressureDescription": "Memory load is within safe operational limits."
+      },
+      "healthy": {
+        "totalPhysicalText": "14.9 GB installed",
+        "availablePhysicalText": "7.45 GB available (50% used)",
+        "commitChargeText": "9.31 GB / 18.63 GB committed",
+        "pressureText": "Healthy",
+        "pressureDescription": "Memory load is within optimal limits. No action needed.",
+        "loadPercent": 50
+      },
+      "moderate": {
+        "pressureText": "Moderate Pressure",
+        "pressureDescription": "Memory load is above 70%. Applications are operating normally."
+      },
+      "moderateAt72": "Moderate Pressure",
+      "high": {
+        "pressureText": "High Pressure",
+        "pressureDescription": "System memory usage exceeds 85%. Consider closing heavy background applications."
+      },
+      "processOrder": [
+        "System",
+        "AppB",
+        "AppA",
+        "Bg"
+      ],
+      "rows": [
+        {
+          "processName": "System",
+          "processId": 4,
+          "workingSetText": "476.84 MB",
+          "privateBytesText": "476.84 MB",
+          "canRelieve": false,
+          "isProtected": true
+        },
+        {
+          "processName": "AppB",
+          "processId": 200,
+          "workingSetText": "286.1 MB",
+          "privateBytesText": "238.42 MB",
+          "canRelieve": true,
+          "isProtected": false
+        },
+        {
+          "processName": "AppA",
+          "processId": 100,
+          "workingSetText": "190.73 MB",
+          "privateBytesText": "143.05 MB",
+          "canRelieve": true,
+          "isProtected": false
+        },
+        {
+          "processName": "Bg",
+          "processId": 300,
+          "workingSetText": "95.37 MB",
+          "privateBytesText": "76.29 MB",
+          "canRelieve": false,
+          "isProtected": false
+        }
+      ],
+      "selectedAfterSafe": [
+        "AppB",
+        "AppA"
+      ],
+      "selectedAfterClear": 0
+    },
+    "source": "MemoryViewModelTests"
+  },
+  {
+    "schema": 1,
+    "name": "memory-relief",
+    "input": {
+      "processes": [
+        {
+          "processId": 4,
+          "processName": "System",
+          "workingSetBytes": 500000000,
+          "privateBytes": 500000000,
+          "isProtected": true,
+          "canRelieve": false
+        },
+        {
+          "processId": 200,
+          "processName": "AppB",
+          "workingSetBytes": 300000000,
+          "privateBytes": 250000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 100,
+          "processName": "AppA",
+          "workingSetBytes": 200000000,
+          "privateBytes": 150000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 300,
+          "processName": "Bg",
+          "workingSetBytes": 100000000,
+          "privateBytes": 80000000,
+          "isProtected": false,
+          "canRelieve": false
+        }
+      ],
+      "manyProcesses": [
+        {
+          "processId": 101,
+          "processName": "App1",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 102,
+          "processName": "App2",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 103,
+          "processName": "App3",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 104,
+          "processName": "App4",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 105,
+          "processName": "App5",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 106,
+          "processName": "App6",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        },
+        {
+          "processId": 107,
+          "processName": "App7",
+          "workingSetBytes": 10000000,
+          "privateBytes": 5000000,
+          "isProtected": false,
+          "canRelieve": true
+        }
+      ],
+      "before": {
+        "loadPercent": 50,
+        "availableBytes": 8000000000
+      },
+      "after": {
+        "loadPercent": 46,
+        "availableBytes": 8500000000
+      },
+      "shrinkAfter": {
+        "loadPercent": 45,
+        "availableBytes": 7900000000
+      }
+    },
+    "expected": {
+      "noneStatus": "No eligible applications selected to close.",
+      "confirmTitle": "Close Selected Applications",
+      "confirmMessage": "Are you sure you want to close 2 application(s) (AppB, AppA)?\n\nPlease save any unsaved work in these applications before proceeding.",
+      "reportText": "Relief complete: Closed 2 app(s). Memory load changed from 50% to 46%. Observed available memory increase: 476.84 MB.",
+      "hasReport": true,
+      "completedStatus": "Closing selected applications safely...",
+      "planCount": 2,
+      "gracefulFirst": true,
+      "manyConfirmMessage": "Are you sure you want to close 7 application(s) (App1, App2, App3, App4, App5 and 2 more)?\n\nPlease save any unsaved work in these applications before proceeding.",
+      "shrinkReportText": "Relief complete: Closed 2 app(s). Memory load changed from 50% to 45%. Observed available memory increase: 0 B."
+    },
+    "source": "MemoryViewModelTests.Relieve"
+  },
+  {
+    "schema": 1,
+    "name": "memory-texts",
+    "input": {},
+    "expected": {
+      "pageTitle": "Memory Care",
+      "pageSubtitle": "Real diagnostics, memory pressure metrics, and non-destructive per-application relief.",
+      "refreshLabel": "Refresh",
+      "systemMemoryHeading": "System Memory",
+      "pressureLabel": "Pressure Level:",
+      "reliefHeading": "Applications \u0026 Memory Relief",
+      "reliefSubtitle": "Select user applications to close gracefully. Saves unsaved work first.",
+      "selectSafeLabel": "Select Safe",
+      "clearLabel": "Clear",
+      "closeSelectedLabel": "Close Selected",
+      "workingSetTooltip": "Working set (physical RAM used)",
+      "privateBytesTooltip": "Private committed bytes",
+      "protectedNote": "System and security processes are protected and cannot be closed.",
+      "busyStatus": "Closing selected applications safely...",
+      "refreshFailedStatus": "Failed to refresh memory diagnostics.",
+      "defaultPressureDescription": "Memory load is within safe operational limits.",
+      "healthyDescription": "Memory load is within optimal limits. No action needed.",
+      "moderateDescription": "Memory load is above 70%. Applications are operating normally.",
+      "highDescription": "System memory usage exceeds 85%. Consider closing heavy background applications."
+    },
+    "source": "MemoryViewModel and MemoryView"
+  }
+]

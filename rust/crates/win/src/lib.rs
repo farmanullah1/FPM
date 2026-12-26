@@ -16,6 +16,7 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 mod error;
+mod memory;
 mod pipe;
 mod process;
 mod reg;
@@ -23,6 +24,10 @@ mod startup;
 mod system;
 
 pub use error::WinError;
+pub use memory::{
+    MemoryProcessEntry, MemoryStatus, memory_process_snapshot, memory_status,
+    terminate_process_and_wait, trim_working_set,
+};
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
 pub use process::{
     CloseResult, ProcessSnapshotEntry, process_snapshot, request_close_process, terminate_process,
