@@ -15,6 +15,7 @@
 #![cfg(windows)]
 #![deny(unsafe_op_in_unsafe_fn)]
 
+mod drives;
 mod error;
 mod memory;
 mod pipe;
@@ -23,6 +24,7 @@ mod reg;
 mod startup;
 mod system;
 
+pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
 pub use memory::{
     MemoryProcessEntry, MemoryStatus, memory_process_snapshot, memory_status,

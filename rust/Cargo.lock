@@ -1626,7 +1626,9 @@ dependencies = [
  "fpm-golden",
  "fpm-ui",
  "fpm-win",
+ "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]

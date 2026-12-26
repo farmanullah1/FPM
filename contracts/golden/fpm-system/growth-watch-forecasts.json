@@ -1,0 +1,377 @@
+[
+  {
+    "schema": 1,
+    "name": "growth-watch-forecasts",
+    "input": {
+      "cases": [
+        {
+          "name": "budgetExceeded",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 42949672960
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 64424509440
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 53687091200
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 42949672960
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 50
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "noMinimum",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 91268055040
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 96636764160
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 94489280512
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 92341796864
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 91268055040
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 0,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "unusualSpike",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 104152956928
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-24T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 107174182400
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 106974182400
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 106774182400
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 104226698752
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "normalDay",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 106300440576
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 107174182400
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 106974182400
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 106774182400
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "mediumConfidenceForecast",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 64424509440
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 73014444032
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 69793218560
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 66571993088
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 64424509440
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "budgetAndBelowMinimum",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 8589934592
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 12884901888
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 10737418240
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 8589934592
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 50
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "zeroTotalVolume",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 0
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 0
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 0
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 0
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        }
+      ],
+      "confidenceCases": [
+        {
+          "name": "lowFewSamples",
+          "samples": 3,
+          "spanDays": 1,
+          "r2": 0.99
+        },
+        {
+          "name": "medium",
+          "samples": 4,
+          "spanDays": 2,
+          "r2": 0.6
+        },
+        {
+          "name": "high",
+          "samples": 7,
+          "spanDays": 3,
+          "r2": 0.85
+        },
+        {
+          "name": "lowWeakFit",
+          "samples": 7,
+          "spanDays": 3,
+          "r2": 0.4
+        },
+        {
+          "name": "mediumBoundary",
+          "samples": 4,
+          "spanDays": 2,
+          "r2": 0.5
+        },
+        {
+          "name": "highShortSpan",
+          "samples": 7,
+          "spanDays": 2.9,
+          "r2": 0.95
+        },
+        {
+          "name": "mediumShortSpan",
+          "samples": 4,
+          "spanDays": 1.9,
+          "r2": 0.95
+        }
+      ]
+    },
+    "expected": {
+      "cases": {
+        "budgetExceeded": {
+          "availability": "Forecast",
+          "confidence": "Low",
+          "sampleCount": 3,
+          "lowSpaceDate": "2026-12-02",
+          "message": "At -10 GB/day the 10 GB minimum arrives around 2026-12-02 (3 days).",
+          "changeText": "-10 GB/day",
+          "confidenceText": "Low confidence",
+          "freeText": "40 GB",
+          "usedText": "80 GB",
+          "alerts": [
+            "C:\\: used space 80 GB is above the 50 GB budget."
+          ],
+          "hasAlerts": true
+        },
+        "noMinimum": {
+          "availability": "Stable",
+          "confidence": "Medium",
+          "sampleCount": 4,
+          "lowSpaceDate": null,
+          "message": "Free space is changing at -1.7 GB/day, but no minimum is set, so FPM does not forecast a low-space date.",
+          "changeText": "-1.7 GB/day",
+          "confidenceText": "Medium confidence",
+          "freeText": "85 GB",
+          "usedText": "35 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "unusualSpike": {
+          "availability": "Forecast",
+          "confidence": "Medium",
+          "sampleCount": 5,
+          "lowSpaceDate": "2027-04-18",
+          "message": "At -638.48 MB/day the 10 GB minimum arrives around 2027-04-18 (139.5 days).",
+          "changeText": "-638.48 MB/day",
+          "confidenceText": "Medium confidence",
+          "freeText": "97 GB",
+          "usedText": "23 GB",
+          "alerts": [
+            "C:\\: free space fell 2.37 GB in the last day, well above the 190.73 MB/day baseline. Review recent downloads or app caches; FPM makes no change."
+          ],
+          "hasAlerts": true
+        },
+        "normalDay": {
+          "availability": "Forecast",
+          "confidence": "Medium",
+          "sampleCount": 4,
+          "lowSpaceDate": "2028-03-21",
+          "message": "At -190.73 MB/day the 10 GB minimum arrives around 2028-03-21 (477.8 days).",
+          "changeText": "-190.73 MB/day",
+          "confidenceText": "Medium confidence",
+          "freeText": "99 GB",
+          "usedText": "21 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "mediumConfidenceForecast": {
+          "availability": "Forecast",
+          "confidence": "Medium",
+          "sampleCount": 4,
+          "lowSpaceDate": "2026-12-18",
+          "message": "At -2.7 GB/day the 10 GB minimum arrives around 2026-12-18 (18.5 days).",
+          "changeText": "-2.7 GB/day",
+          "confidenceText": "Medium confidence",
+          "freeText": "60 GB",
+          "usedText": "60 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "budgetAndBelowMinimum": {
+          "availability": "BelowThreshold",
+          "confidence": "Low",
+          "sampleCount": 3,
+          "lowSpaceDate": "2026-11-29",
+          "message": "Free space is below the configured minimum now.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "Low confidence",
+          "freeText": "8 GB",
+          "usedText": "112 GB",
+          "alerts": [
+            "C:\\: used space 112 GB is above the 50 GB budget.",
+            "C:\\: free space 8 GB is already at or below the 10 GB minimum."
+          ],
+          "hasAlerts": true
+        },
+        "zeroTotalVolume": {
+          "availability": "BelowThreshold",
+          "confidence": "Low",
+          "sampleCount": 3,
+          "lowSpaceDate": "2026-11-29",
+          "message": "Free space is below the configured minimum now.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "Low confidence",
+          "freeText": "0 B",
+          "usedText": "120 GB",
+          "alerts": [
+            "C:\\: free space 0 B is already at or below the 10 GB minimum."
+          ],
+          "hasAlerts": true
+        }
+      },
+      "confidence": {
+        "lowFewSamples": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "lowWeakFit": "Low",
+        "mediumBoundary": "Medium",
+        "highShortSpan": "Medium",
+        "mediumShortSpan": "Low"
+      }
+    },
+    "source": "GrowthForecastCalculator"
+  }
+]

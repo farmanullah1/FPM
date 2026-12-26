@@ -126,6 +126,12 @@
     if (typeof S.showBoostCard === 'function') {
       S.showBoostCard();
     }
+    if (typeof S.showDiskCard === 'function') {
+      S.showDiskCard();
+    }
+    if (typeof S.showFilesCard === 'function') {
+      S.showFilesCard();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

@@ -1,0 +1,226 @@
+[
+  {
+    "schema": 1,
+    "name": "files-ordering",
+    "input": {
+      "items": [
+        {
+          "name": "Alpha.mp4",
+          "path": "C:\\Users\\A\\Videos\\Alpha.mp4",
+          "sizeBytes": 500,
+          "lastWriteUtc": "2026-08-15T12:00:00Z",
+          "category": "Video",
+          "detailText": "Video folder",
+          "isInstaller": false,
+          "isExtracted": false
+        },
+        {
+          "name": "alpha.zip",
+          "path": "C:\\Users\\A\\Downloads\\alpha.zip",
+          "sizeBytes": 500,
+          "lastWriteUtc": "2026-11-25T12:00:00Z",
+          "category": "Archive",
+          "detailText": "Archive folder",
+          "isInstaller": false,
+          "isExtracted": true
+        },
+        {
+          "name": "Beta.iso",
+          "path": "D:\\Images\\Beta.iso",
+          "sizeBytes": 100,
+          "lastWriteUtc": "2026-11-29T12:00:00Z",
+          "category": "DiskImage",
+          "detailText": "Disk image",
+          "isInstaller": false,
+          "isExtracted": false
+        },
+        {
+          "name": "setup.exe",
+          "path": "C:\\Downloads\\setup.exe",
+          "sizeBytes": 900,
+          "lastWriteUtc": "2026-10-01T12:00:00Z",
+          "category": "Installer",
+          "detailText": "Installer",
+          "isInstaller": true,
+          "isExtracted": false
+        },
+        {
+          "name": "notes.txt",
+          "path": "C:\\Users\\A\\Documents\\notes.txt",
+          "sizeBytes": 100,
+          "lastWriteUtc": "2026-05-01T12:00:00Z",
+          "category": "Other",
+          "detailText": "Notes",
+          "isInstaller": false,
+          "isExtracted": false
+        }
+      ],
+      "sorts": [
+        {
+          "name": "size",
+          "sort": "Size"
+        },
+        {
+          "name": "name",
+          "sort": "Name"
+        },
+        {
+          "name": "modified",
+          "sort": "Modified"
+        },
+        {
+          "name": "location",
+          "sort": "Location"
+        }
+      ],
+      "filters": [
+        {
+          "name": "all",
+          "filter": "All",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "older30",
+          "filter": "OlderThan30Days",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "older90",
+          "filter": "OlderThan90Days",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "older180",
+          "filter": "OlderThan180Days",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "installers",
+          "filter": "Installers",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "extracted",
+          "filter": "ExtractedArchives",
+          "nowUtc": "2026-11-29T12:00:00Z"
+        }
+      ],
+      "largeFilters": [
+        {
+          "name": "video",
+          "category": "Video",
+          "sort": "Size"
+        },
+        {
+          "name": "archive",
+          "category": "Archive",
+          "sort": "Size"
+        },
+        {
+          "name": "installer",
+          "category": "Installer",
+          "sort": "Size"
+        },
+        {
+          "name": "diskImage",
+          "category": "DiskImage",
+          "sort": "Size"
+        },
+        {
+          "name": "other",
+          "category": "Other",
+          "sort": "Size"
+        },
+        {
+          "name": "allByName",
+          "category": "All",
+          "sort": "Name"
+        }
+      ]
+    },
+    "expected": {
+      "sorts": {
+        "size": [
+          "setup.exe",
+          "Alpha.mp4",
+          "alpha.zip",
+          "Beta.iso",
+          "notes.txt"
+        ],
+        "name": [
+          "Alpha.mp4",
+          "alpha.zip",
+          "Beta.iso",
+          "notes.txt",
+          "setup.exe"
+        ],
+        "modified": [
+          "Beta.iso",
+          "alpha.zip",
+          "setup.exe",
+          "Alpha.mp4",
+          "notes.txt"
+        ],
+        "location": [
+          "setup.exe",
+          "notes.txt",
+          "alpha.zip",
+          "Alpha.mp4",
+          "Beta.iso"
+        ]
+      },
+      "filters": {
+        "all": [
+          "Alpha.mp4",
+          "alpha.zip",
+          "Beta.iso",
+          "setup.exe",
+          "notes.txt"
+        ],
+        "older30": [
+          "Alpha.mp4",
+          "setup.exe",
+          "notes.txt"
+        ],
+        "older90": [
+          "Alpha.mp4",
+          "notes.txt"
+        ],
+        "older180": [
+          "notes.txt"
+        ],
+        "installers": [
+          "setup.exe"
+        ],
+        "extracted": [
+          "alpha.zip"
+        ]
+      },
+      "largeFilters": {
+        "video": [
+          "Alpha.mp4"
+        ],
+        "archive": [
+          "alpha.zip"
+        ],
+        "installer": [
+          "setup.exe"
+        ],
+        "diskImage": [
+          "Beta.iso"
+        ],
+        "other": [
+          "notes.txt"
+        ],
+        "allByName": [
+          "Alpha.mp4",
+          "alpha.zip",
+          "Beta.iso",
+          "notes.txt",
+          "setup.exe"
+        ]
+      }
+    },
+    "source": "FilesPageOrdering\u002BFilesClassifier"
+  }
+]

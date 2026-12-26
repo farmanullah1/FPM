@@ -15,6 +15,16 @@ use serde_json::{Value, json};
 /// Data directory override for isolated tests and audits (never touches real user settings).
 const DATA_DIR_ENV: &str = "FPM_DATA_DIR";
 
+/// FPM data folder: `FPM_DATA_DIR` when set, otherwise `%LOCALAPPDATA%\FarmanullahPCManager`.
+pub fn data_dir() -> PathBuf {
+    if let Some(dir) = std::env::var_os(DATA_DIR_ENV).filter(|value| !value.is_empty()) {
+        return PathBuf::from(dir);
+    }
+    let local_app_data =
+        std::env::var_os("LOCALAPPDATA").map_or_else(std::env::temp_dir, PathBuf::from);
+    local_app_data.join("FarmanullahPCManager")
+}
+
 /// Builds the settings store: `FPM_DATA_DIR` when set, otherwise the C# user-data folder
 /// (`%LOCALAPPDATA%\FarmanullahPCManager`) so an upgrading user's choices are read.
 pub fn settings_store() -> SettingsStore {

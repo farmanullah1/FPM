@@ -1,0 +1,184 @@
+[
+  {
+    "schema": 1,
+    "name": "files-rules",
+    "input": {
+      "classify": [
+        "C:\\a\\clip.MP4",
+        "b.mkv",
+        "c.zip",
+        "d.7z",
+        "e.tar.gz",
+        "g.exe",
+        "h.msi",
+        "i.msixbundle",
+        "j.iso",
+        "k.vhdx",
+        "l.png",
+        "m",
+        "C:\\a.b\\file"
+      ],
+      "extracted": [
+        {
+          "path": "C:\\Dl\\setup.zip",
+          "directories": [
+            "C:\\Dl\\setup"
+          ]
+        },
+        {
+          "path": "C:\\Dl\\setup.tar.gz",
+          "directories": [
+            "C:\\Dl\\setup.tar"
+          ]
+        },
+        {
+          "path": "C:\\Dl\\plain.zip",
+          "directories": [
+            "C:\\Other\\plain"
+          ]
+        },
+        {
+          "path": "C:\\Dl\\text.zip.txt",
+          "directories": [
+            "C:\\Dl\\text.zip"
+          ]
+        }
+      ],
+      "keepRule": {
+        "group": {
+          "fileSize": 2000000,
+          "paths": [
+            "C:\\Users\\A\\Videos\\a.mp4",
+            "D:\\Backup\\a.mp4",
+            "C:\\Users\\A\\Downloads\\a.mp4"
+          ],
+          "keepPath": "C:\\Users\\A\\Videos\\a.mp4"
+        },
+        "lastWrites": {
+          "C:\\Users\\A\\Videos\\a.mp4": "2026-11-20T12:00:00Z",
+          "D:\\Backup\\a.mp4": "2026-11-25T12:00:00Z",
+          "C:\\Users\\A\\Downloads\\a.mp4": "2026-11-15T12:00:00Z"
+        },
+        "cases": [
+          {
+            "name": "oldest",
+            "rule": "Oldest",
+            "preferredFolder": null,
+            "withClock": true
+          },
+          {
+            "name": "newest",
+            "rule": "Newest",
+            "preferredFolder": null,
+            "withClock": true
+          },
+          {
+            "name": "inFolderBackup",
+            "rule": "InFolder",
+            "preferredFolder": "D:\\Backup",
+            "withClock": true
+          },
+          {
+            "name": "inFolderDownloads",
+            "rule": "InFolder",
+            "preferredFolder": "C:\\Users\\A\\Downloads\\",
+            "withClock": true
+          },
+          {
+            "name": "inFolderMissing",
+            "rule": "InFolder",
+            "preferredFolder": "E:\\Nowhere",
+            "withClock": true
+          },
+          {
+            "name": "oldestNoClock",
+            "rule": "Oldest",
+            "preferredFolder": null,
+            "withClock": false
+          },
+          {
+            "name": "emptyGroup",
+            "rule": "Oldest",
+            "preferredFolder": null,
+            "withClock": true
+          }
+        ]
+      },
+      "timestampUtc": "2026-11-29T12:00:00Z"
+    },
+    "expected": {
+      "classify": {
+        "C:\\a\\clip.MP4": "Video",
+        "b.mkv": "Video",
+        "c.zip": "Archive",
+        "d.7z": "Archive",
+        "e.tar.gz": "Archive",
+        "g.exe": "Installer",
+        "h.msi": "Installer",
+        "i.msixbundle": "Installer",
+        "j.iso": "DiskImage",
+        "k.vhdx": "DiskImage",
+        "l.png": "Other",
+        "m": "Other",
+        "C:\\a.b\\file": "Other"
+      },
+      "extracted": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "keepRules": {
+        "oldest": "C:\\Users\\A\\Downloads\\a.mp4",
+        "newest": "D:\\Backup\\a.mp4",
+        "inFolderBackup": "D:\\Backup\\a.mp4",
+        "inFolderDownloads": "C:\\Users\\A\\Downloads\\a.mp4",
+        "inFolderMissing": "C:\\Users\\A\\Videos\\a.mp4",
+        "oldestNoClock": "C:\\Users\\A\\Videos\\a.mp4",
+        "emptyGroup": "X"
+      },
+      "duplicateGroup": {
+        "wasteBytes": 4000000,
+        "sizeText": "1.91 MB",
+        "wasteText": "3.81 MB",
+        "countText": "3 copies",
+        "displayName": "a.mp4",
+        "keepText": "Keep C:\\Users\\A\\Videos\\a.mp4",
+        "extraPaths": [
+          "D:\\Backup\\a.mp4",
+          "C:\\Users\\A\\Downloads\\a.mp4"
+        ]
+      },
+      "summaries": {
+        "threshold10Mb": "\u003E 10 MB",
+        "threshold100Mb": "\u003E 100 MB",
+        "threshold500Mb": "\u003E 500 MB",
+        "threshold1Gb": "\u003E 1 GB",
+        "downloadsEmpty": "No files found in Downloads.",
+        "downloadsThree": "3 files \u00B7 5 MB",
+        "largeEmpty": "No files \u003E 100 MB found.",
+        "largeTwo": "2 files \u00B7 3 MB",
+        "duplicatesEmpty": "No duplicate files were found.",
+        "duplicatesTwo": "2 duplicate sets \u00B7 4 MB wasted",
+        "selectionEmpty": "Nothing selected",
+        "selectionTwo": "2 selected \u00B7 3 MB",
+        "recycleZero": "Move to Recycle Bin",
+        "recycleTwo": "Move to Recycle Bin (2 \u00B7 2 MB)",
+        "reviewHeadline": "Move 2 item(s) (3 MB) to the Recycle Bin",
+        "reviewDuplicateLine": "a.mp4: recycle 2 extra(s) \u00B7 keep C:\\Users\\A\\Videos\\a.mp4",
+        "reviewFileLine": "Beta.iso (100 B) \u2014 D:\\Images\\Beta.iso",
+        "recycleStatusClean": "Moved 2 item(s) (2 MB) to the Recycle Bin.",
+        "recycleStatusSkipped": "Moved 1 item(s) (1 MB) to the Recycle Bin; 1 skipped."
+      },
+      "details": {
+        "modifiedText": "2026-11-29 17:00",
+        "automationName": "Beta.iso, 100 B, 2026-11-29 17:00",
+        "locationText": "D:\\Images",
+        "downloadsPlain": "Modified 2026-11-29 17:00",
+        "downloadsExtracted": "Modified 2026-11-29 17:00 \u00B7 Extracted folder exists (suggestion)",
+        "largeDetail": "D:\\Images \u00B7 modified 2026-11-29 17:00"
+      }
+    },
+    "source": "FilesClassifier\u002BDuplicateGroup"
+  }
+]

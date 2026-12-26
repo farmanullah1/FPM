@@ -27,9 +27,16 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
         ("boost-texts".to_owned(), 1_usize),
         ("boost-visual".to_owned(), 1_usize),
         ("boot-time".to_owned(), 2_usize),
+        ("files-ordering".to_owned(), 1_usize),
+        ("files-rules".to_owned(), 1_usize),
+        ("growth-watch".to_owned(), 1_usize),
+        ("growth-watch-forecasts".to_owned(), 1_usize),
+        ("growth-watch-texts".to_owned(), 1_usize),
         ("memory".to_owned(), 3_usize),
         ("process".to_owned(), 2_usize),
         ("startup".to_owned(), 2_usize),
+        ("storage-map".to_owned(), 1_usize),
+        ("storage-map-texts".to_owned(), 1_usize),
     ]);
     assert_eq!(actual, expected, "fpm-system golden behaviour inventory");
 }

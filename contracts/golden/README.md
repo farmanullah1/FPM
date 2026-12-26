@@ -127,6 +127,13 @@ Currently exported components:
 | `fpm-system` | `fpm-system/boost-visual.json` | 1 | `BoostGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/boost-consent.json` | 1 | `BoostGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/boost-runs.json` | 1 | `BoostGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/growth-watch.json` | 1 | `GrowthWatchGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/growth-watch-forecasts.json` | 1 | `GrowthWatchGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/growth-watch-texts.json` | 1 | `GrowthWatchGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/storage-map.json` | 1 | `StorageMapGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/storage-map-texts.json` | 1 | `StorageMapGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/files-rules.json` | 1 | `FilesPageGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/files-ordering.json` | 1 | `FilesPageGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

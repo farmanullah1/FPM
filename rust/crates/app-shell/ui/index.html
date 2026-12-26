@@ -104,6 +104,145 @@
         <p id="boot-source" class="note"></p>
       </section>
 
+      <section class="card" id="disk-card" aria-labelledby="disk-heading" hidden>
+        <h2 id="disk-heading">Disk analysis</h2>
+        <div class="segmented" role="group" aria-label="Disk analysis tabs">
+          <button id="disk-tab-map" type="button" aria-pressed="true" aria-label="Disk analysis Map tab">Map</button>
+          <button id="disk-tab-treemap" type="button" aria-pressed="false" aria-label="Disk analysis Treemap tab">Treemap</button>
+          <button id="disk-tab-growth" type="button" aria-pressed="false" aria-label="Disk analysis Growth tab">Growth</button>
+          <button id="disk-tab-health" type="button" aria-pressed="false" aria-label="Disk analysis Drive health tab">Drive health</button>
+        </div>
+
+        <div id="disk-panel-map">
+          <h3>Storage map</h3>
+          <p class="note">Top folders by measured size. Read-only: nothing here deletes, moves or opens file contents.</p>
+          <div class="inline-controls">
+            <button id="disk-map-up" type="button" aria-label="Go to the parent folder" disabled>Up</button>
+            <button id="disk-map-scan" type="button" aria-label="Measure folder sizes">Scan folders</button>
+            <button id="disk-map-open" type="button" aria-label="Open this folder in Explorer">Explorer</button>
+            <input id="disk-map-filter" type="text" placeholder="Filter folders" aria-label="Filter storage map folders" autocomplete="off" spellcheck="false">
+          </div>
+          <p id="disk-map-path" class="cleanup-meta"></p>
+          <p id="disk-map-status" class="status" role="status"></p>
+          <p id="disk-map-summary" class="note"></p>
+          <ul id="disk-map-list" class="cleanup-rows" aria-label="Storage folders list"></ul>
+          <p id="disk-map-empty" class="empty" hidden></p>
+        </div>
+
+        <div id="disk-panel-treemap" hidden>
+          <div class="inline-controls">
+            <button id="disk-treemap-measure" type="button" aria-label="Measure treemap folders">Measure</button>
+          </div>
+          <p id="disk-treemap-status" class="status" role="status">Choose Treemap to measure the current folders.</p>
+          <div id="disk-treemap-list" class="treemap-list" aria-label="Folder size breakdown"></div>
+        </div>
+
+        <div id="disk-panel-growth" hidden>
+          <h3>Growth watch</h3>
+          <p class="note">Snapshots are FPM's own free-space readings, stored in the data folder. Alerts are text only — nothing is deleted or changed from this card.</p>
+          <div class="inline-controls">
+            <button id="growth-refresh" type="button">Refresh</button>
+            <label for="growth-paused">Pause snapshot recording</label>
+            <input id="growth-paused" type="checkbox" aria-label="Pause snapshot recording">
+            <select id="growth-retention" aria-label="Keep snapshots for thirty days">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+              <option value="0">Unlimited</option>
+            </select>
+            <button id="growth-export" type="button" aria-label="Export growth history">Export</button>
+            <button id="growth-open-export" type="button" aria-label="Open growth export folder">Open exports</button>
+            <button id="growth-clear" type="button" aria-label="Clear growth history">Clear history</button>
+          </div>
+          <div id="growth-clear-panel" class="cleanup-approval" hidden>
+            <h4 id="growth-clear-title">Clear growth history?</h4>
+            <p id="growth-clear-body" class="note"></p>
+            <div class="inline-controls">
+              <button id="growth-clear-confirm" type="button">Clear history</button>
+              <button id="growth-clear-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+          <p id="growth-status" class="status" role="status"></p>
+          <p id="growth-snapshot" class="status"></p>
+          <ul id="growth-volumes" class="cleanup-rows" aria-label="Growth watch volumes"></ul>
+          <p id="growth-alerts" class="note"></p>
+          <fieldset class="growth-limits">
+            <legend>Limits for the selected volume</legend>
+            <div class="inline-controls">
+              <label for="growth-volume">Volume for limits</label>
+              <select id="growth-volume"></select>
+              <label for="growth-minimum">Minimum free GB</label>
+              <input id="growth-minimum" type="text" inputmode="decimal" value="10" aria-label="Minimum free gigabytes">
+              <label for="growth-budget">Used budget GB</label>
+              <input id="growth-budget" type="text" inputmode="decimal" value="0" aria-label="Used space budget gigabytes">
+              <button id="growth-apply" type="button" aria-label="Apply volume limits">Apply</button>
+            </div>
+          </fieldset>
+          <p id="growth-export-folder" class="note">Exports stay in the data folder.</p>
+        </div>
+
+        <div id="disk-panel-health" hidden>
+          <div class="inline-controls">
+            <button id="disk-health-refresh" type="button" aria-label="Refresh physical drive health">Refresh</button>
+          </div>
+          <p id="disk-health-status" class="status" role="status"></p>
+          <ul id="disk-health-list" class="cleanup-rows" aria-label="Drives list"></ul>
+        </div>
+      </section>
+
+      <section class="card" id="files-card" aria-labelledby="files-heading" hidden>
+        <h2 id="files-heading">Files</h2>
+        <div class="segmented" role="group" aria-label="Files tabs">
+          <button id="files-tab-downloads" type="button" aria-pressed="true" aria-label="Downloads tab">Downloads</button>
+          <button id="files-tab-large" type="button" aria-pressed="false" aria-label="Large files tab">Large files</button>
+          <button id="files-tab-duplicates" type="button" aria-pressed="false" aria-label="Duplicates tab">Duplicates</button>
+        </div>
+        <div class="inline-controls">
+          <button id="files-scan" type="button">Scan</button>
+          <label for="files-scan-path">Folder or drive to scan</label>
+          <input id="files-scan-path" type="text" aria-label="Large files scan path" autocomplete="off" spellcheck="false">
+          <button id="files-clear" type="button" aria-label="Clear file selection" disabled>Clear</button>
+          <button id="files-review-button" type="button" aria-label="Move selected files to the Recycle Bin" disabled>Move selected to Recycle Bin</button>
+        </div>
+        <p id="files-status" class="status" role="status">Choose a tab to scan Downloads, Large files, or Duplicates.</p>
+        <div id="files-panel-downloads">
+          <div class="inline-controls">
+            <label for="files-downloads-filter">Downloads filter</label>
+            <select id="files-downloads-filter" aria-label="Downloads filter"></select>
+          </div>
+          <p id="files-downloads-summary" class="note">Not scanned yet.</p>
+          <ul id="files-downloads-list" class="cleanup-rows" aria-label="Downloads list"></ul>
+        </div>
+        <div id="files-panel-large" hidden>
+          <div class="inline-controls" id="files-threshold-chips" role="group" aria-label="Large file size threshold"></div>
+          <div class="inline-controls">
+            <select id="files-category" aria-label="Large file type filter"></select>
+            <select id="files-sort" aria-label="Large file sort"></select>
+          </div>
+          <p id="files-large-summary" class="note">Not scanned yet.</p>
+          <ul id="files-large-list" class="cleanup-rows" aria-label="Large files list"></ul>
+        </div>
+        <div id="files-panel-duplicates" hidden>
+          <div class="inline-controls">
+            <select id="files-keep-rule" aria-label="Duplicate keep rule"></select>
+            <label for="files-preferred-folder">Preferred keep folder</label>
+            <input id="files-preferred-folder" type="text" aria-label="Preferred folder when keeping copies in folder" autocomplete="off" spellcheck="false">
+          </div>
+          <p id="files-duplicates-summary" class="note">Not scanned yet.</p>
+          <ul id="files-duplicates-list" class="cleanup-rows" aria-label="Duplicate groups list"></ul>
+        </div>
+        <div id="files-review" class="cleanup-approval" hidden>
+          <h3 id="files-review-headline"></h3>
+          <ul id="files-review-lines" class="cleanup-rows" aria-label="Review preview list"></ul>
+          <div class="inline-controls">
+            <button id="files-review-cancel" type="button" aria-label="Cancel recycle review">Cancel</button>
+            <button id="files-review-confirm" type="button" aria-label="Confirm move to Recycle Bin">Move selected to Recycle Bin</button>
+          </div>
+        </div>
+        <p id="files-selection" class="note">Nothing selected</p>
+        <p id="files-note" class="note">Recycle Bin only — nothing is permanently deleted; at least one copy of every duplicate is always kept.</p>
+      </section>
+
       <section class="card" id="process-card" aria-labelledby="process-heading" hidden>
         <h2 id="process-heading">Process</h2>
         <p class="subtitle">End apps you don't need to free memory</p>
@@ -440,6 +579,9 @@
   <script src="boost.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
+  <script src="disk.js"></script>
+  <script src="growth.js"></script>
+  <script src="files.js"></script>
   <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>
   <script src="undo.js"></script>

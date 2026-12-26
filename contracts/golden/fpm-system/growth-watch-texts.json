@@ -1,0 +1,20 @@
+[
+  {
+    "schema": 1,
+    "name": "growth-watch-texts",
+    "input": {},
+    "expected": {
+      "minimumSamples": 3,
+      "minimumSpanDays": 1,
+      "unusualGrowthFloorBytes": 536870912,
+      "baselineFloorBytes": 67108864,
+      "format10": "10",
+      "format105": "10.5",
+      "format095": "1",
+      "format01": "0 B",
+      "format1024": "1 KB",
+      "format1500": "1.5 MB"
+    },
+    "source": "GrowthForecastCalculator"
+  }
+]

@@ -1,0 +1,316 @@
+[
+  {
+    "schema": 1,
+    "name": "growth-watch",
+    "input": {
+      "cases": [
+        {
+          "name": "noPoints",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 107374182400
+          },
+          "points": [],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "onePoint",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 107374182400
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 107374182400
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "twoPoints",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 96636764160
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 96636764160
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "enoughWithinDay",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 107374182400
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-27T21:36:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-28T02:24:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-28T07:12:00Z",
+              "freeBytes": 106300440576
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 106300440576
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "flatStable",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 107374182400
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 107374182400
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "steadyDeclineForecast",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 96636764160
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-19T12:00:00Z",
+              "freeBytes": 107374182400
+            },
+            {
+              "capturedUtc": "2026-11-20T12:00:00Z",
+              "freeBytes": 106300440576
+            },
+            {
+              "capturedUtc": "2026-11-21T12:00:00Z",
+              "freeBytes": 105226698752
+            },
+            {
+              "capturedUtc": "2026-11-22T12:00:00Z",
+              "freeBytes": 104152956928
+            },
+            {
+              "capturedUtc": "2026-11-23T12:00:00Z",
+              "freeBytes": 103079215104
+            },
+            {
+              "capturedUtc": "2026-11-24T12:00:00Z",
+              "freeBytes": 102005473280
+            },
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 100931731456
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 99857989632
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 98784247808
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 97710505984
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        },
+        {
+          "name": "belowMinimum",
+          "current": {
+            "name": "C:\\",
+            "totalBytes": 128849018880,
+            "freeBytes": 5368709120
+          },
+          "points": [
+            {
+              "capturedUtc": "2026-11-24T12:00:00Z",
+              "freeBytes": 9663676416
+            },
+            {
+              "capturedUtc": "2026-11-25T12:00:00Z",
+              "freeBytes": 8589934592
+            },
+            {
+              "capturedUtc": "2026-11-26T12:00:00Z",
+              "freeBytes": 7516192768
+            },
+            {
+              "capturedUtc": "2026-11-27T12:00:00Z",
+              "freeBytes": 6442450944
+            },
+            {
+              "capturedUtc": "2026-11-28T12:00:00Z",
+              "freeBytes": 5368709120
+            }
+          ],
+          "limits": {
+            "minimumFreeGb": 10,
+            "budgetUsedGb": 0
+          },
+          "nowUtc": "2026-11-29T12:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "cases": {
+        "noPoints": {
+          "availability": "NoSnapshot",
+          "confidence": "None",
+          "sampleCount": 0,
+          "lowSpaceDate": null,
+          "message": "No snapshot has been stored for this volume yet. FPM records one when the page opens, at most every six hours.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "No forecast",
+          "freeText": "100 GB",
+          "usedText": "20 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "onePoint": {
+          "availability": "NoSnapshot",
+          "confidence": "None",
+          "sampleCount": 1,
+          "lowSpaceDate": null,
+          "message": "No snapshot has been stored for this volume yet. FPM records one when the page opens, at most every six hours.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "No forecast",
+          "freeText": "100 GB",
+          "usedText": "20 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "twoPoints": {
+          "availability": "NotEnoughData",
+          "confidence": "None",
+          "sampleCount": 2,
+          "lowSpaceDate": null,
+          "message": "2 snapshot(s) so far; a forecast needs 3 over at least one day.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "No forecast",
+          "freeText": "90 GB",
+          "usedText": "30 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "enoughWithinDay": {
+          "availability": "NotEnoughData",
+          "confidence": "None",
+          "sampleCount": 4,
+          "lowSpaceDate": null,
+          "message": "4 snapshot(s) so far; a forecast needs 3 over at least one day.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "No forecast",
+          "freeText": "100 GB",
+          "usedText": "20 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "flatStable": {
+          "availability": "Stable",
+          "confidence": "Low",
+          "sampleCount": 4,
+          "lowSpaceDate": null,
+          "message": "Free space is holding steady (\u002B0 B/day).",
+          "changeText": "\u002B0 B/day",
+          "confidenceText": "Low confidence",
+          "freeText": "100 GB",
+          "usedText": "20 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "steadyDeclineForecast": {
+          "availability": "Forecast",
+          "confidence": "High",
+          "sampleCount": 10,
+          "lowSpaceDate": "2027-02-17",
+          "message": "At -1 GB/day the 10 GB minimum arrives around 2027-02-17 (80 days).",
+          "changeText": "-1 GB/day",
+          "confidenceText": "High confidence",
+          "freeText": "90 GB",
+          "usedText": "30 GB",
+          "alerts": [],
+          "hasAlerts": false
+        },
+        "belowMinimum": {
+          "availability": "BelowThreshold",
+          "confidence": "Medium",
+          "sampleCount": 5,
+          "lowSpaceDate": "2026-11-29",
+          "message": "Free space is below the configured minimum now.",
+          "changeText": "Waiting for more snapshots",
+          "confidenceText": "Medium confidence",
+          "freeText": "5 GB",
+          "usedText": "115 GB",
+          "alerts": [
+            "C:\\: free space 5 GB is already at or below the 10 GB minimum."
+          ],
+          "hasAlerts": true
+        }
+      }
+    },
+    "source": "GrowthForecastCalculator"
+  }
+]

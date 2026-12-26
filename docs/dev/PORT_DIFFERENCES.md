@@ -187,3 +187,25 @@ vector.
 - The page was not viewed in Light/Dark screenshots at 360/460/640/1280.
 - Other locales fall back to English for the new strings; `cargo geiger` count not captured again;
   GitHub CI was not run; push was not done.
+
+## fpm-system (card V10-R3-04)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Recycle Bin move | `FilesPageViewModel.RecycleSelectedAsync` moves selected files (and duplicate extras) to the Recycle Bin through the Windows shell | The review preview, headline and confirm button are real; confirming calls `files_recycle`, which changes nothing and sets the status to `Recycling files is unavailable in the Rust build; nothing was changed.` | The Rust Recycle Bin move wrapper is not built yet (it belongs with the reviewed cleanup action chain); the button does not pretend to move files. The UIA probe confirms the large test file is still on disk after Confirm |
+| Drive health source | `StorageIntelligenceService` queries physical disks (`Get-PhysicalDisk` through a PowerShell/storage query) for model, media, bus, health, operational status and size | `read_drive_health` builds one row per fixed drive from `GetDriveTypeW == DRIVE_FIXED` and `GetDiskFreeSpaceExW`: model is the volume label or `Local Disk (C:)`, media `Fixed Drive`, bus `Local`, health `Healthy`, status `OK`, size from the drive total | No PowerShell script or WMI query in the Rust shell; the row is the honest fixed-drive fallback with the oracle model/fields. Real disk health is not claimed |
+| TRIM state | Oracle reads the physical disk TRIM support field | Fixed-argument `fsutil.exe behavior query DisableDeleteNotify` with a 5 s read timeout: `= 0` → `TRIM: Enabled`, `= 1` → `TRIM: Disabled`, anything else or failure → `TRIM: N/A` | No free-form script; on the dev PC the command printed neither value, so the page showed `TRIM: N/A` (honest unavailable state, not a fake Enabled) |
+| Growth clear confirmation | Modal confirmation dialog (`Clear growth history?`) | Inline confirmation panel (`#growth-clear-panel`) with the same oracle title and body texts and Clear history / Cancel buttons | The shell has no modal dialog; the action still needs the explicit second click. Texts match `growth-watch-texts.json` |
+| Treemap view | `DiskAnalysisView` treemap is drawn as a rectangle treemap canvas | Proportional breakdown list of the same top-level folders with size, percentage bar and drive percent from `disk_treemap_measure`; no canvas drawing | Same measurement and numbers (`storage-map.json`, `storage-map-texts.json`); the list is accessible to UIA and keyboard |
+| Low-space date | Forecast date formatted in local time (`yyyy-MM-dd`) | `low_space_date` is the local calendar date from the local-time formatter applied to the forecast epoch seconds | Matches C# on the same PC time zone; golden vectors were exported from the C# oracle on this PC and pass in Rust |
+| Scan execution | Storage, growth, health and file scans run as async tasks | Tauri commands run the scans synchronously on the command worker; the UI shows the oracle scanning/measuring status line while waiting | Same scans and caps (`LARGE_FILE_CAP` 400,000 files, `DUPLICATE_FILE_CAP` 80,000, top 200 large files, top 100 duplicate groups); no cancellation token yet |
+| Files page session | View model keeps the open tab, filters and selection in memory | Shell `FilesState` keeps the same tab, filters, sort, keep rule, scan path, preferred folder and ticks; tab clicks call `files_set_options { tab }` without rescanning | Same tab keys (`downloads`, `large`, `duplicates`) and summaries; scans stay explicit |
+| Duplicate thumbnails | Duplicate row shows a local thumbnail for image copies | `thumbnailPath` is computed in the row model but the page shows the text rows only | No image preview on the page yet; paths, keep rule, extras and summaries match `files-rules.json` and `files-ordering.json` |
+
+## Not checked in V10-R3-04
+
+- The Recycle Bin move is deferred; `files_recycle` was confirmed in the probe only to report the honest unavailable message and leave the file on disk.
+- Drive health used the fixed-drive fallback, not a live `Get-PhysicalDisk` query; TRIM showed `N/A` on this PC because `fsutil` printed no value.
+- Large-file and duplicate scans were run in the probe on a synthetic temp folder (110 MB file plus two 2 MB duplicates); real Downloads and C:\ top folders were scanned read-only for the map/treemap.
+- Growth history export was verified to write a JSON file in the isolated data folder; real multi-day forecasts and alerts are covered by `growth-watch*.json` vectors and Rust tests, not by waiting for real snapshots.
+- The pages were not viewed in Light/Dark screenshots at 360/460/640/1280; other locales fall back to English for the new strings; `cargo geiger` count was not captured; GitHub CI was not run; push was not done.

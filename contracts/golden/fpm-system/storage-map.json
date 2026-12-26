@@ -1,0 +1,396 @@
+[
+  {
+    "schema": 1,
+    "name": "storage-map",
+    "input": {
+      "startPath": "C:\\Users\\Admin",
+      "responses": {
+        "C:\\Users\\Admin": [
+          {
+            "name": "Downloads",
+            "fullPath": "C:\\Users\\Admin\\Downloads",
+            "bytes": 20000000,
+            "category": "Other",
+            "percentOfDrive": 50
+          },
+          {
+            "name": "Documents",
+            "fullPath": "C:\\Users\\Admin\\Documents",
+            "bytes": 5000000,
+            "category": "Personal",
+            "percentOfDrive": 12.5
+          },
+          {
+            "name": "Pictures",
+            "fullPath": "C:\\Users\\Admin\\Pictures",
+            "bytes": 1000000,
+            "category": "Other",
+            "percentOfDrive": 2.5
+          },
+          {
+            "name": "Broken",
+            "fullPath": "C:\\Users\\Admin\\Broken",
+            "bytes": 3000000,
+            "category": "Other",
+            "percentOfDrive": 7.5
+          },
+          {
+            "name": "Empty",
+            "fullPath": "C:\\Users\\Admin\\Empty",
+            "bytes": 4000000,
+            "category": "Other",
+            "percentOfDrive": 10
+          }
+        ],
+        "C:\\Users\\Admin\\Documents": [
+          {
+            "name": "Reports",
+            "fullPath": "C:\\Users\\Admin\\Documents\\Reports",
+            "bytes": 2000000,
+            "category": "Other",
+            "percentOfDrive": 5
+          }
+        ],
+        "C:\\Users\\Admin\\Empty": [],
+        "C:\\Users": [],
+        "C:\\": []
+      },
+      "failRoots": [
+        "C:\\Users\\Admin\\Broken"
+      ],
+      "steps": [
+        {
+          "action": "scan"
+        },
+        {
+          "action": "query",
+          "value": "doc"
+        },
+        {
+          "action": "query",
+          "value": "zzz"
+        },
+        {
+          "action": "query",
+          "value": "  "
+        },
+        {
+          "action": "query",
+          "value": "down"
+        },
+        {
+          "action": "drillDown",
+          "path": "C:\\Users\\Admin\\Documents"
+        },
+        {
+          "action": "goUp"
+        },
+        {
+          "action": "query",
+          "value": "USERS"
+        },
+        {
+          "action": "drillDown",
+          "path": "C:\\Users\\Admin\\Broken"
+        },
+        {
+          "action": "query",
+          "value": "anything"
+        },
+        {
+          "action": "goUp"
+        },
+        {
+          "action": "drillDown",
+          "path": "C:\\Users\\Admin\\Empty"
+        },
+        {
+          "action": "goUp"
+        },
+        {
+          "action": "goUp"
+        },
+        {
+          "action": "goUp"
+        }
+      ]
+    },
+    "expected": {
+      "snapshots": [
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "doc",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Documents"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022doc\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "zzz",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022zzz\u0022.",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "  ",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "down",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022down\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin\\Documents",
+          "parentPath": "C:\\Users\\Admin",
+          "canGoUp": true,
+          "query": "",
+          "folders": [
+            "Reports"
+          ],
+          "visible": [
+            "Reports"
+          ],
+          "summaryText": "1 folder(s) measured under C:\\Users\\Admin\\Documents, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "USERS",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022USERS\u0022.",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\Users\\Admin\\Broken",
+          "parentPath": "C:\\Users\\Admin",
+          "canGoUp": true,
+          "query": "",
+          "folders": [],
+          "visible": [],
+          "summaryText": "Measurement failed; no sizes are shown.",
+          "statusMessage": "Storage map measurement failed.",
+          "emptyText": "Folder sizes could not be measured: boom",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\Users\\Admin\\Broken",
+          "parentPath": "C:\\Users\\Admin",
+          "canGoUp": true,
+          "query": "anything",
+          "folders": [],
+          "visible": [],
+          "summaryText": "Measurement failed; no sizes are shown.",
+          "statusMessage": "Storage map measurement failed.",
+          "emptyText": "Folder sizes could not be measured: boom",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users\\Admin\\Empty",
+          "parentPath": "C:\\Users\\Admin",
+          "canGoUp": true,
+          "query": "",
+          "folders": [],
+          "visible": [],
+          "summaryText": "No folders with a measurable size under C:\\Users\\Admin\\Empty.",
+          "statusMessage": "Nothing was measured; no sizes are shown.",
+          "emptyText": "No folder with a measurable size was found under C:\\Users\\Admin\\Empty.",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\Users\\Admin",
+          "parentPath": "C:\\Users",
+          "canGoUp": true,
+          "query": "",
+          "folders": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "visible": [
+            "Downloads",
+            "Documents",
+            "Empty",
+            "Broken",
+            "Pictures"
+          ],
+          "summaryText": "5 folder(s) measured under C:\\Users\\Admin, largest first.",
+          "statusMessage": "Sizes come from file metadata. Nothing was changed.",
+          "emptyText": "No folder name matches \u0022\u0022.",
+          "hasFolders": true
+        },
+        {
+          "currentPath": "C:\\Users",
+          "parentPath": "C:\\",
+          "canGoUp": true,
+          "query": "",
+          "folders": [],
+          "visible": [],
+          "summaryText": "No folders with a measurable size under C:\\Users.",
+          "statusMessage": "Nothing was measured; no sizes are shown.",
+          "emptyText": "No folder with a measurable size was found under C:\\Users.",
+          "hasFolders": false
+        },
+        {
+          "currentPath": "C:\\",
+          "parentPath": "",
+          "canGoUp": false,
+          "query": "",
+          "folders": [],
+          "visible": [],
+          "summaryText": "No folders with a measurable size under C:\\.",
+          "statusMessage": "Nothing was measured; no sizes are shown.",
+          "emptyText": "No folder with a measurable size was found under C:\\.",
+          "hasFolders": false
+        }
+      ]
+    },
+    "source": "StorageMapViewModel"
+  }
+]

@@ -10,6 +10,10 @@ mod appearance;
 mod boost;
 mod cleanup;
 mod cleanup_json;
+mod disk;
+mod disk_growth;
+mod files;
+mod files_state;
 mod language;
 mod memory;
 mod process;
@@ -289,6 +293,237 @@ fn memory_cancel(state: tauri::State<'_, memory::MemoryState>) -> Result<String,
     memory::memory_cancel(&state)
 }
 
+/// Return the Disk analysis card state (map, treemap, growth and drive health).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_state(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk::disk_state(&state)
+}
+
+/// Measure the Storage map folders under the current path.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_map_scan(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk::disk_map_scan(&state)
+}
+
+/// Drill into one measured Storage map folder.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_map_drill(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk::disk_map_drill(&state, &request)
+}
+
+/// Move the Storage map one folder up.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_map_up(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk::disk_map_up(&state)
+}
+
+/// Filter the measured Storage map folders by name.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_map_query(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk::disk_map_query(&state, &request)
+}
+
+/// Open one measured Storage map folder in Explorer.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_map_open(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk::disk_map_open(&state, &request)
+}
+
+/// Measure the treemap folders under the current path.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_treemap_measure(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk::disk_treemap_measure(&state)
+}
+
+/// Refresh the Growth watch report (optionally recording a snapshot).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_refresh(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk_growth::disk_growth_refresh(&state, &request)
+}
+
+/// Select the Growth watch volume whose limits are edited.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_select(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk_growth::disk_growth_select(&state, &request)
+}
+
+/// Pause or resume Growth watch snapshot recording.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_set_paused(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk_growth::disk_growth_set_paused(&state, &request)
+}
+
+/// Save the Growth watch snapshot retention.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_set_retention(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk_growth::disk_growth_set_retention(&state, &request)
+}
+
+/// Save the Growth watch volume limits.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_set_limits(
+    state: tauri::State<'_, disk::DiskState>,
+    request: String,
+) -> Result<String, String> {
+    disk_growth::disk_growth_set_limits(&state, &request)
+}
+
+/// Clear the stored Growth watch snapshots.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_clear_history(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk_growth::disk_growth_clear_history(&state)
+}
+
+/// Export the Growth watch history to the data folder's exports directory.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_export(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk_growth::disk_growth_export(&state)
+}
+
+/// Open the Growth watch export folder (exporting first when needed).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_growth_open_export(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk_growth::disk_growth_open_export(&state)
+}
+
+/// Refresh the Disk analysis Drive health rows.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn disk_health_refresh(state: tauri::State<'_, disk::DiskState>) -> Result<String, String> {
+    disk::disk_health_refresh(&state)
+}
+
+/// Return the Files page state (scans, filters, selection and review).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_state(state: tauri::State<'_, files::FilesState>) -> Result<String, String> {
+    files::files_state(&state)
+}
+
+/// Run the scan of one Files tab.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_scan(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_scan(&state, &request)
+}
+
+/// Set a large-file threshold chip and scan Large files.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_scan_large(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_scan_large(&state, &request)
+}
+
+/// Update Files page filters, sort, keep rule or scan path.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_set_options(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_set_options(&state, &request)
+}
+
+/// Tick or untick one file row.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_toggle_file(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_toggle_file(&state, &request)
+}
+
+/// Tick or untick one duplicate group row.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_toggle_group(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_toggle_group(&state, &request)
+}
+
+/// Clear every Files page tick and close the review panel.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_clear_selection(state: tauri::State<'_, files::FilesState>) -> Result<String, String> {
+    files::files_clear_selection(&state)
+}
+
+/// Open the review preview for the current Files page selection.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_review(state: tauri::State<'_, files::FilesState>) -> Result<String, String> {
+    files::files_review(&state)
+}
+
+/// Close the Files page review panel.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_cancel_review(state: tauri::State<'_, files::FilesState>) -> Result<String, String> {
+    files::files_cancel_review(&state)
+}
+
+/// Confirm the review. Recycling is deferred in the Rust build and changes nothing.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_recycle(state: tauri::State<'_, files::FilesState>) -> Result<String, String> {
+    files::files_recycle(&state)
+}
+
+/// Open the folder that holds a Files page row.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn files_open_location(
+    state: tauri::State<'_, files::FilesState>,
+    request: String,
+) -> Result<String, String> {
+    files::files_open_location(&state, &request)
+}
+
 /// Minimize the main window.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -319,6 +554,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
         .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
+        .manage(disk::DiskState::default())
+        .manage(files::FilesState::default())
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
         .manage(startup::StartupState::default())
@@ -357,6 +594,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             memory_close_selected,
             memory_confirm,
             memory_cancel,
+            disk_state,
+            disk_map_scan,
+            disk_map_drill,
+            disk_map_up,
+            disk_map_query,
+            disk_map_open,
+            disk_treemap_measure,
+            disk_growth_refresh,
+            disk_growth_select,
+            disk_growth_set_paused,
+            disk_growth_set_retention,
+            disk_growth_set_limits,
+            disk_growth_clear_history,
+            disk_growth_export,
+            disk_growth_open_export,
+            disk_health_refresh,
+            files_state,
+            files_scan,
+            files_scan_large,
+            files_set_options,
+            files_toggle_file,
+            files_toggle_group,
+            files_clear_selection,
+            files_review,
+            files_cancel_review,
+            files_recycle,
+            files_open_location,
             minimize_window,
             toggle_maximize,
             close_window

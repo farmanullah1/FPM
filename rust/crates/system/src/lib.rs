@@ -16,12 +16,23 @@
 mod boost;
 mod boost_coordinator;
 mod boot_time;
+mod drive_health;
+mod files_logic;
+mod files_ordering;
+mod files_rules;
+mod files_scan;
+mod growth_calc;
+mod growth_models;
+mod growth_service;
 mod list;
+mod local_time;
 mod manager;
 mod memory;
 mod memory_texts;
 mod model;
 mod startup;
+mod storage_map;
+mod storage_map_measure;
 mod temp_clean;
 #[cfg(windows)]
 mod windows;
@@ -31,6 +42,8 @@ mod windows_boot_time;
 mod windows_memory;
 #[cfg(windows)]
 mod windows_startup;
+#[cfg(windows)]
+mod windows_storage;
 
 pub use boost::{
     BOOST_BUTTON_TOOLTIP, BUSY_LABEL, BoostFillMode, BoostPhase, BoostPolicy, BoostTrigger,
@@ -80,6 +93,51 @@ pub use temp_clean::{
     clean_safe_user_temp, clean_temp_roots, measure_temp_roots, reclaimable_temp_bytes,
 };
 
+pub use drive_health::{
+    DISK_TABS, DriveHealthInfo, GROWTH_CLEAR_BODY, GROWTH_CLEAR_TITLE, GROWTH_HISTORY_CLEARED,
+    GROWTH_INITIAL_SNAPSHOT, GROWTH_LIMITS_INVALID, GROWTH_NO_ALERTS, GROWTH_PAUSED,
+    GROWTH_REFRESHED, GROWTH_RESUMED, GROWTH_RETENTION_UNLIMITED, HEALTH_FAILED, HEALTH_NONE,
+    HEALTH_READING, HEALTH_UNAVAILABLE, TREEMAP_EMPTY, TREEMAP_FAILED, TREEMAP_INITIAL,
+    TREEMAP_MEASURING, TREEMAP_UNAVAILABLE, TRIM_DISABLED, TRIM_ENABLED, TRIM_NOT_AVAILABLE,
+    growth_export_failed, growth_export_folder_unavailable, growth_exported, growth_limits_saved,
+    growth_refresh_failed, growth_retention_days, growth_unavailable, health_reported,
+    treemap_measured,
+};
+pub use files_logic::{DuplicateGroup, FileItem, format_selection_summary, select_keep_path};
+pub use files_ordering::{
+    DEFAULT_THRESHOLD_BYTES, DOWNLOADS_COMPLETE, DUPLICATE_MIN_BYTES, DUPLICATES_COMPLETE,
+    DuplicateGroupRow, INITIAL_STATUS, LARGE_COMPLETE, NOT_SCANNED, SCANNING_DOWNLOADS,
+    SCANNING_DUPLICATES, display_file_name, downloads_detail, downloads_failed_text,
+    downloads_summary, duplicate_review_lines, duplicate_selection, duplicates_failed_text,
+    duplicates_summary, file_review_lines, filter_downloads, filter_large_files, large_detail,
+    large_failed_text, large_summary, large_threshold_text, order_downloads, recycle_button_text,
+    recycle_failed_status, recycle_status, review_headline, scanning_large_text, selection_summary,
+    sort_large_files,
+};
+pub use files_rules::{
+    DownloadsFilter, DuplicateKeepRule, FilesTab, LargeFileCategory, LargeFileSort,
+    classify_large_file, extension, file_name, file_stem, has_extracted_sibling, is_archive,
+    is_image_file, is_installer, parent_dir,
+};
+pub use files_scan::{
+    DUPLICATE_FILE_CAP, DUPLICATE_GROUP_LIMIT, LARGE_FILE_CAP, LARGE_RESULT_LIMIT, find_duplicates,
+    scan_downloads, scan_large_files, unix_secs,
+};
+pub use growth_calc::{
+    analyze, change_text, confidence_for, format_iso_utc, format_one_decimal, parse_iso_utc,
+};
+pub use growth_models::{
+    BASELINE_FLOOR_BYTES, ForecastConfidence, GrowthAvailability, GrowthWatchSettings,
+    GrowthWatchStateDoc, MINIMUM_SAMPLES, MINIMUM_SPAN_DAYS, SECONDS_PER_DAY,
+    STABLE_TOLERANCE_BYTES, SnapshotRetention, StorageGrowthReport, StorageSnapshotDoc,
+    UNUSUAL_GROWTH_FLOOR_BYTES, VolumeGrowthRow, VolumeLimits, VolumePoint, VolumeSnapshot,
+};
+pub use growth_service::{GrowthWatchService, SNAPSHOT_INTERVAL_SECONDS};
+pub use storage_map::{
+    INITIAL_EMPTY_TEXT, INITIAL_SUMMARY_TEXT, StorageFolderItem, StorageMapState, TOP_FOLDER_COUNT,
+    classify_folder, default_root, measuring_status, normalise_path, parent_path, path_root,
+};
+pub use storage_map_measure::{MEASURE_DEPTH, measure_storage_map, percent_of_drive};
 #[cfg(windows)]
 pub use windows::WindowsProcessBackend;
 #[cfg(windows)]
@@ -91,3 +149,7 @@ pub use windows_memory::{
 };
 #[cfg(windows)]
 pub use windows_startup::read_startup_apps;
+#[cfg(windows)]
+pub use windows_storage::{
+    directory_exists, fixed_drive_snapshots, measure_storage, read_drive_health, trim_enabled,
+};

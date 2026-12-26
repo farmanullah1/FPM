@@ -669,3 +669,36 @@ button[aria-pressed="true"]:active:not(:disabled) {
   border-color: var(--danger);
   background: var(--danger-surface);
 }
+
+.growth-limits {
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  margin: var(--space-sm) 0;
+}
+
+.treemap-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.treemap-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.treemap-track {
+  height: 8px;
+  overflow: hidden;
+  background: var(--surface-hover);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.treemap-bar {
+  height: 100%;
+  background: var(--accent);
+}

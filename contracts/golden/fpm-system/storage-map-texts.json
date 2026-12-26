@@ -1,0 +1,34 @@
+[
+  {
+    "schema": 1,
+    "name": "storage-map-texts",
+    "input": {},
+    "expected": {
+      "initialEmptyText": "Choose Scan folders to measure the largest folders under this path.",
+      "initialSummaryText": "No folder sizes measured yet.",
+      "treemapInitial": "Choose Treemap to measure the current folders.",
+      "treemapMeasuring": "Measuring folder sizes\u2026",
+      "treemapEmpty": "No measurable folders under the selected path.",
+      "treemapFailed": "The treemap could not be measured.",
+      "treemapUnavailable": "Storage intelligence is unavailable.",
+      "treemapMeasured2": "2 measured folder(s).",
+      "healthReading": "Reading physical drive health\u2026",
+      "healthNone": "No physical drive health data was reported.",
+      "healthFailed": "Physical drive health could not be read.",
+      "healthUnavailable": "Drive health service is unavailable.",
+      "healthReported2": "2 physical drive(s) reported.",
+      "systemCategories": {
+        "windows": "System",
+        "recovery": "System",
+        "$recycle.bin": "System",
+        "system volume information": "System",
+        "Program Files": "Apps",
+        "Program Files (x86)": "Apps",
+        "ProgramData": "Apps",
+        "Users": "Personal",
+        "Temp": "Other"
+      }
+    },
+    "source": "StorageMapViewModel"
+  }
+]
