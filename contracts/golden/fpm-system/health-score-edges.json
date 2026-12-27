@@ -1,0 +1,199 @@
+[
+  {
+    "schema": 1,
+    "name": "health-score-edges",
+    "input": {
+      "cases": [
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": null,
+          "driveTotalBytes": null,
+          "driveName": "the system drive",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": null,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": null,
+          "quarantineFileCount": 0,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": "2025-10-25T12:00:00Z",
+          "cleanupRunCount": 1,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": null,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": null,
+          "temperatureUnavailableReason": null
+        },
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": null,
+          "driveTotalBytes": null,
+          "driveName": "the system drive",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": 71,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": null,
+          "quarantineFileCount": 0,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": null,
+          "cleanupRunCount": 0,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": null,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": null,
+          "temperatureUnavailableReason": null
+        }
+      ]
+    },
+    "expected": {
+      "cases": {
+        "staleCleanup": {
+          "isScored": true,
+          "score": 90,
+          "bandWord": "Good",
+          "scoreText": "90",
+          "summaryText": "90/100 \u00B7 Good",
+          "message": "1 of 6 checks answered; 10 point(s) deducted.",
+          "deductionTotal": 10,
+          "hasDeductions": true,
+          "availableCount": 1,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No drive reading was available.",
+              "unavailableReason": "No drive reading was available."
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No memory reading was available.",
+              "unavailableReason": "No memory reading was available."
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: The quarantine list could not be read.",
+              "unavailableReason": "The quarantine list could not be read."
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 10,
+              "deductionText": "-10 point(s)",
+              "explanation": "Last cleanup was 400 days ago, past the 30-day line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No boot diagnostics event was readable.",
+              "unavailableReason": "No boot diagnostics event was readable."
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No temperature sensor exposed a reading.",
+              "unavailableReason": "No temperature sensor exposed a reading."
+            }
+          ]
+        },
+        "barelyOverMemory": {
+          "isScored": true,
+          "score": 99,
+          "bandWord": "Good",
+          "scoreText": "99",
+          "summaryText": "99/100 \u00B7 Good",
+          "message": "1 of 6 checks answered; 1 point(s) deducted.",
+          "deductionTotal": 1,
+          "hasDeductions": true,
+          "availableCount": 1,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No drive reading was available.",
+              "unavailableReason": "No drive reading was available."
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": true,
+              "deduction": 1,
+              "deductionText": "-1 point(s)",
+              "explanation": "71% of RAM in use.",
+              "unavailableReason": null
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: The quarantine list could not be read.",
+              "unavailableReason": "The quarantine list could not be read."
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No cleanup run recorded yet, so there is nothing to judge.",
+              "unavailableReason": "No cleanup run recorded yet, so there is nothing to judge."
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No boot diagnostics event was readable.",
+              "unavailableReason": "No boot diagnostics event was readable."
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No temperature sensor exposed a reading.",
+              "unavailableReason": "No temperature sensor exposed a reading."
+            }
+          ]
+        }
+      }
+    },
+    "source": "HealthScoreModels"
+  }
+]

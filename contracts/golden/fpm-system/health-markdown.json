@@ -1,0 +1,206 @@
+[
+  {
+    "schema": 1,
+    "name": "health-markdown",
+    "input": {
+      "reports": [
+        {
+          "name": "complete",
+          "completed": true,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\ \u00B7 8 GB RAM, 40% in use",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Internet connection is active and responsive. \u00B7 Ethernet \u00B7 internet reachable",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Done",
+              "detail": "1 MB across 12 candidate(s) (safe 1 MB \u00B7 caution 0 B)",
+              "bytes": 1048576,
+              "items": 12
+            },
+            {
+              "stage": "Apps",
+              "outcome": "Done",
+              "detail": "42 app(s) installed \u00B7 largest SecretApp (30 MB)",
+              "bytes": 31457280,
+              "items": 42
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "Done",
+              "detail": "5 recent item(s) \u00B7 2 jump-list entr(ies) \u00B7 1 Run dialog entr(ies)",
+              "bytes": null,
+              "items": 8
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "Done",
+              "detail": "No drift | all good\nsecond line",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "Done",
+              "detail": "5 of 20 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+              "bytes": null,
+              "items": 5
+            }
+          ]
+        },
+        {
+          "name": "degraded",
+          "completed": true,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "1 drive(s) \u00B7 8% free on C:\\",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Local network is connected, but internet endpoints failed to respond. \u00B7 Ethernet \u00B7 no internet",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Done",
+              "detail": "0 B across 0 candidate(s) (safe 0 B \u00B7 caution 0 B)",
+              "bytes": 0,
+              "items": 0
+            },
+            {
+              "stage": "Apps",
+              "outcome": "Done",
+              "detail": "0 app(s) installed; no size was reported by the registry.",
+              "bytes": null,
+              "items": 0
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "Done",
+              "detail": "0 recent item(s) \u00B7 0 jump-list entr(ies) \u00B7 0 Run dialog entr(ies)",
+              "bytes": null,
+              "items": 0
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "Unavailable",
+              "detail": "The default-settings drift check is not in this build yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "Done",
+              "detail": "0 of 0 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+              "bytes": null,
+              "items": 0
+            }
+          ]
+        },
+        {
+          "name": "cancelled",
+          "completed": false,
+          "cancelled": true,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Cancelled",
+              "detail": "Stopped \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Apps",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            }
+          ]
+        }
+      ],
+      "markdowns": [
+        {
+          "name": "complete90",
+          "report": "complete",
+          "score": 90,
+          "checkedAt": "2026-12-02T09:30:00"
+        },
+        {
+          "name": "degradedNoScore",
+          "report": "degraded",
+          "score": null,
+          "checkedAt": "2026-12-02T09:30:00"
+        },
+        {
+          "name": "cancelled70",
+          "report": "cancelled",
+          "score": 70,
+          "checkedAt": "2026-12-03T14:05:00"
+        }
+      ]
+    },
+    "expected": {
+      "markdowns": {
+        "complete90": "# FPM health check\r\n\r\n- Verdict: Your PC is in good shape (Good shape)\r\n- Checked: 2026-12-02 09:30\r\n- Health score: 90/100 (Good)\r\n\r\n## The seven checks\r\n\r\n| Check | Result | Detail |\r\n| --- | --- | --- |\r\n| PC information | Done | 2 drive(s) \u00B7 50% free on C:\\ \u00B7 8 GB RAM, 40% in use |\r\n| Network check | Done | Internet connection is active and responsive. \u00B7 Ethernet \u00B7 internet reachable |\r\n| Space cleanup | Done | 1 MB across 12 candidate(s) (safe 1 MB \u00B7 caution 0 B) |\r\n| App review | Done | Installed app count and sizes were read locally; names are not exported. |\r\n| Usage traces | Done | 5 recent item(s) \u00B7 2 jump-list entr(ies) \u00B7 1 Run dialog entr(ies) |\r\n| Default settings | Done | No drift \\| all good second line |\r\n| Startup | Done | 5 of 20 startup entr(ies) enabled; measured impact arrives with the Startup page. |\r\n\r\n## How FPM checks your PC\r\n\r\nEvery check is read-only. FPM reads the same system sources the pages use, reports each stage separately, and marks a stage Unavailable with its reason when the source cannot be read. Cancelling leaves the report explicitly incomplete.\r\n",
+        "degradedNoScore": "# FPM health check\r\n\r\n- Verdict: A few things need attention (Fair)\r\n- Checked: 2026-12-02 09:30\r\n- Health score: unavailable\r\n\r\n## The seven checks\r\n\r\n| Check | Result | Detail |\r\n| --- | --- | --- |\r\n| PC information | Done | 1 drive(s) \u00B7 8% free on C:\\ |\r\n| Network check | Done | Local network is connected, but internet endpoints failed to respond. \u00B7 Ethernet \u00B7 no internet |\r\n| Space cleanup | Done | 0 B across 0 candidate(s) (safe 0 B \u00B7 caution 0 B) |\r\n| App review | Done | Installed app count and sizes were read locally; names are not exported. |\r\n| Usage traces | Done | 0 recent item(s) \u00B7 0 jump-list entr(ies) \u00B7 0 Run dialog entr(ies) |\r\n| Default settings | Unavailable | The default-settings drift check is not in this build yet. |\r\n| Startup | Done | 0 of 0 startup entr(ies) enabled; measured impact arrives with the Startup page. |\r\n\r\n## How FPM checks your PC\r\n\r\nEvery check is read-only. FPM reads the same system sources the pages use, reports each stage separately, and marks a stage Unavailable with its reason when the source cannot be read. Cancelling leaves the report explicitly incomplete.\r\n",
+        "cancelled70": "# FPM health check\r\n\r\n- Verdict: Check incomplete (Incomplete)\r\n- Checked: 2026-12-03 14:05\r\n- Health score: 70/100 (Fair)\r\n\r\n## The seven checks\r\n\r\n| Check | Result | Detail |\r\n| --- | --- | --- |\r\n| PC information | Done | 2 drive(s) \u00B7 50% free on C:\\ |\r\n| Network check | Cancelled | Stopped \u2014 the check was cancelled. |\r\n| Space cleanup | NotRun | Not checked \u2014 the check was cancelled. |\r\n| App review | NotRun | Installed app count and sizes were read locally; names are not exported. |\r\n| Usage traces | NotRun | Not checked \u2014 the check was cancelled. |\r\n| Default settings | NotRun | Not checked \u2014 the check was cancelled. |\r\n| Startup | NotRun | Not checked \u2014 the check was cancelled. |\r\n\r\n## How FPM checks your PC\r\n\r\nEvery check is read-only. FPM reads the same system sources the pages use, reports each stage separately, and marks a stage Unavailable with its reason when the source cannot be read. Cancelling leaves the report explicitly incomplete.\r\n"
+      }
+    },
+    "source": "HealthCheckMarkdown"
+  }
+]

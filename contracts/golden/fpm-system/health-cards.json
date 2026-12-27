@@ -1,0 +1,271 @@
+[
+  {
+    "schema": 1,
+    "name": "health-cards",
+    "input": {
+      "reports": [
+        {
+          "name": "complete",
+          "completed": true,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\ \u00B7 8 GB RAM, 40% in use",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Internet connection is active and responsive. \u00B7 Ethernet \u00B7 internet reachable",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Done",
+              "detail": "1 MB across 12 candidate(s) (safe 1 MB \u00B7 caution 0 B)",
+              "bytes": 1048576,
+              "items": 12
+            },
+            {
+              "stage": "Apps",
+              "outcome": "Done",
+              "detail": "42 app(s) installed \u00B7 largest SecretApp (30 MB)",
+              "bytes": 31457280,
+              "items": 42
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "Done",
+              "detail": "5 recent item(s) \u00B7 2 jump-list entr(ies) \u00B7 1 Run dialog entr(ies)",
+              "bytes": null,
+              "items": 8
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "Done",
+              "detail": "No drift | all good\nsecond line",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "Done",
+              "detail": "5 of 20 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+              "bytes": null,
+              "items": 5
+            }
+          ]
+        },
+        {
+          "name": "degraded",
+          "completed": true,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "1 drive(s) \u00B7 8% free on C:\\",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Local network is connected, but internet endpoints failed to respond. \u00B7 Ethernet \u00B7 no internet",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Done",
+              "detail": "0 B across 0 candidate(s) (safe 0 B \u00B7 caution 0 B)",
+              "bytes": 0,
+              "items": 0
+            },
+            {
+              "stage": "Apps",
+              "outcome": "Done",
+              "detail": "0 app(s) installed; no size was reported by the registry.",
+              "bytes": null,
+              "items": 0
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "Done",
+              "detail": "0 recent item(s) \u00B7 0 jump-list entr(ies) \u00B7 0 Run dialog entr(ies)",
+              "bytes": null,
+              "items": 0
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "Unavailable",
+              "detail": "The default-settings drift check is not in this build yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "Done",
+              "detail": "0 of 0 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+              "bytes": null,
+              "items": 0
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "cards": {
+        "complete": [
+          {
+            "stage": "PcInformation",
+            "title": "PC information read",
+            "subtitle": "2 drive(s) \u00B7 50% free on C:\\ \u00B7 8 GB RAM, 40% in use",
+            "iconKey": "Cpu",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Network",
+            "title": "Network is healthy",
+            "subtitle": "Internet connection is active and responsive. \u00B7 Ethernet \u00B7 internet reachable",
+            "iconKey": "Network",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Space",
+            "title": "1 MB can be freed",
+            "subtitle": "12 cleanup candidate(s) measured (safe and caution).",
+            "iconKey": "DeepCleanup",
+            "isProblem": true,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 1048576
+          },
+          {
+            "stage": "Apps",
+            "title": "42 app(s) installed",
+            "subtitle": "Installed sizes were read; stale-app suggestions arrive with the Apps page (V8-11).",
+            "iconKey": "ProcessList",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "UsageTraces",
+            "title": "8 usage trace(s) found",
+            "subtitle": "Recent items, jump lists and Run dialog history; review before changing.",
+            "iconKey": "History",
+            "isProblem": true,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Defaults",
+            "title": "Default settings",
+            "subtitle": "No drift | all good\nsecond line",
+            "iconKey": "Settings",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Startup",
+            "title": "5 startup entr(ies) enabled",
+            "subtitle": "5 of 20 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+            "iconKey": "Startup",
+            "isProblem": true,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          }
+        ],
+        "degraded": [
+          {
+            "stage": "PcInformation",
+            "title": "PC information read",
+            "subtitle": "1 drive(s) \u00B7 8% free on C:\\",
+            "iconKey": "Cpu",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Network",
+            "title": "Network needs a look",
+            "subtitle": "Local network is connected, but internet endpoints failed to respond. \u00B7 Ethernet \u00B7 no internet",
+            "iconKey": "Network",
+            "isProblem": true,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Space",
+            "title": "0 B can be freed",
+            "subtitle": "0 cleanup candidate(s) measured (safe and caution).",
+            "iconKey": "DeepCleanup",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Apps",
+            "title": "0 app(s) installed",
+            "subtitle": "Installed sizes were read; stale-app suggestions arrive with the Apps page (V8-11).",
+            "iconKey": "ProcessList",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "UsageTraces",
+            "title": "0 usage trace(s) found",
+            "subtitle": "Recent items, jump lists and Run dialog history; review before changing.",
+            "iconKey": "History",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Defaults",
+            "title": "Default settings",
+            "subtitle": "The default-settings drift check is not in this build yet.",
+            "iconKey": "Settings",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Startup",
+            "title": "0 startup entr(ies) enabled",
+            "subtitle": "0 of 0 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+            "iconKey": "Startup",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": false,
+            "bytes": 0
+          }
+        ]
+      }
+    },
+    "source": "HealthResultCard"
+  }
+]

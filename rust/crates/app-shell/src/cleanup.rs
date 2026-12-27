@@ -100,6 +100,32 @@ pub fn cleanup_apply_mode(state: &CleanupState, request: &str) -> Result<String,
     .to_string())
 }
 
+/// Applies a health-check cleanup handoff to the held scan and returns the ticked rows.
+///
+/// `request` is the `HealthCleanupRequest` JSON (`{stages, cards, bytes}`).
+///
+/// # Errors
+///
+/// Returns a message when no scan is held, the request JSON is invalid or the lock fails.
+pub fn cleanup_apply_health_request(state: &CleanupState, request: &str) -> Result<String, String> {
+    let request: fpm_cleanup::HealthCleanupRequest = serde_json::from_str(request)
+        .map_err(|err| format!("Invalid health cleanup request: {err}"))?;
+    let mut session = state.lock()?;
+    let Some(scan) = session.scan.as_mut() else {
+        return Err("There is nothing to select. Scan first.".to_owned());
+    };
+    let ticked = fpm_cleanup::health_apply_request(&request, &mut scan.items);
+    let rows: Vec<Value> = scan.items.iter().map(scan_row_json).collect();
+    let selection = summarize_all(&scan.items);
+    Ok(json!({
+        "statusMessage": format!("Health check selection applied: {ticked} row(s) ticked."),
+        "rows": rows,
+        "selectionText": selection.summary_text(),
+        "deleteButtonText": delete_button_text(selection.count, &selection.size_text()),
+    })
+    .to_string())
+}
+
 /// Summarizes the ticked rows for the sticky bar without changing the scan.
 ///
 /// `request` is JSON `{selectedNumbers}`.

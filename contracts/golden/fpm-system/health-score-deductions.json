@@ -1,0 +1,199 @@
+[
+  {
+    "schema": 1,
+    "name": "health-score-deductions",
+    "input": {
+      "cases": [
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": 50,
+          "driveTotalBytes": 1000,
+          "driveName": "C:",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": 85,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": 536870912,
+          "quarantineFileCount": 1,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": "2026-09-30T12:00:00Z",
+          "cleanupRunCount": 1,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": 90,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": 85,
+          "temperatureUnavailableReason": null
+        },
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": 1,
+          "driveTotalBytes": 3,
+          "driveName": "C:",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": 75.5,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": 1048,
+          "quarantineFileCount": 2,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": "2026-10-29T12:00:00Z",
+          "cleanupRunCount": 1,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": 72.34,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": 79.94,
+          "temperatureUnavailableReason": null
+        }
+      ]
+    },
+    "expected": {
+      "cases": {
+        "deductions": {
+          "isScored": true,
+          "score": 53,
+          "bandWord": "Needs attention",
+          "scoreText": "53",
+          "summaryText": "53/100 \u00B7 Needs attention",
+          "message": "6 of 6 checks answered; 47 point(s) deducted.",
+          "deductionTotal": 47,
+          "hasDeductions": true,
+          "availableCount": 6,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": true,
+              "deduction": 17,
+              "deductionText": "-17 point(s)",
+              "explanation": "5.0% free on C: is below the 15% comfort line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": true,
+              "deduction": 10,
+              "deductionText": "-10 point(s)",
+              "explanation": "85% of RAM in use.",
+              "unavailableReason": null
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 5,
+              "deductionText": "-5 point(s)",
+              "explanation": "1 file(s), 512 MB, waiting to be restored or purged.",
+              "unavailableReason": null
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 5,
+              "deductionText": "-5 point(s)",
+              "explanation": "Last cleanup was 60 days ago, past the 30-day line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 8,
+              "deductionText": "-8 point(s)",
+              "explanation": "Last boot took 90.0 s, above the 60 s line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": true,
+              "deduction": 2,
+              "deductionText": "-2 point(s)",
+              "explanation": "85.0 \u00B0C reported, at or above the 80 \u00B0C line.",
+              "unavailableReason": null
+            }
+          ]
+        },
+        "rounding": {
+          "isScored": true,
+          "score": 90,
+          "bandWord": "Good",
+          "scoreText": "90",
+          "summaryText": "90/100 \u00B7 Good",
+          "message": "6 of 6 checks answered; 10 point(s) deducted.",
+          "deductionTotal": 10,
+          "hasDeductions": true,
+          "availableCount": 6,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "33.3% free on C:; no deduction at 15% or more.",
+              "unavailableReason": null
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": true,
+              "deduction": 4,
+              "deductionText": "-4 point(s)",
+              "explanation": "76% of RAM in use.",
+              "unavailableReason": null
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 1,
+              "deductionText": "-1 point(s)",
+              "explanation": "2 file(s), 1.02 KB, waiting to be restored or purged.",
+              "unavailableReason": null
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 1,
+              "deductionText": "-1 point(s)",
+              "explanation": "Last cleanup was 31 days ago, past the 30-day line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 4,
+              "deductionText": "-4 point(s)",
+              "explanation": "Last boot took 72.3 s, above the 60 s line.",
+              "unavailableReason": null
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "79.9 \u00B0C reported.",
+              "unavailableReason": null
+            }
+          ]
+        }
+      }
+    },
+    "source": "HealthScoreModels"
+  }
+]

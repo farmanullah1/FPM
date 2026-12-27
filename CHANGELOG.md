@@ -189,3 +189,17 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 - **Windows reinstall handoff verification; V9-97 / D-087 (2026-12-17)**: verified all 82 `New Prompts/**/*.md` and 52 `docs/freebuff/` files are tracked, support-package files are in their repo paths, and 0 untracked non-ignored files remain. Updated `.gitignore` (tracked handoff list in the header, added `*.7z`, kept references/screenshots/artifacts/installers/prompt zips and the Microsoft installer blob ignored) and `.gitattributes` (final v9 rules). Fresh checks: build **0 / 0**, tests **1123 / 1123**, XAML lint 0, contrast PASS, i18n 82 files/1177 keys/0 literals, IconGen 113/213 up to date, repo-audit 0 errors, ignore-check 0 problems, audit tool tests 4 / 4. Live UI: `smoke.ps1` 3 / 3, `a11y-smoke` pass, `audit-features-uia` **32 / 32**, `audit-reduced-motion-uia` **32 / 32**, `audit-dialogs-uia` **92 / 92**, `audit-popups-uia` **18 / 18**; feature and reduced-motion audits now wait 800 ms after page selection so transitions settle. Evidence: `docs/readiness/HANDOFF_VERIFICATION.md`. Not checked: owner-only hardware/GitHub/history steps, destructive/network/elevated flows, remaining V9-97 cells, Rust gates and installer rebuild.
 
 - **Protection empty state audit; V9-97 (2026-12-17)**: added `tools/audit-protection-empty-uia.ps1`; **2 / 2** rows pass in Light and Dark (`artifacts/v9-97-protection-empty-uia.csv`): after `Refresh status`, no quick scan running and the four not-run prompts are visible (quick scan, pop-up scan, network diagnostics, speed test). `FEATURE_AUDIT.md` Protection Empty/Unavailable cell now PASS. Repo-audit 0 errors, ignore-check 0 problems, audit tool tests 4 / 4.
+
+
+## V10-R3-05 — Health check and score (2026-12-27)
+
+- Added the Home **Health score** card and **Health check** card in the Rust shell.
+- Added the seven-stage health check runner, stage checklist, verdict, result cards, report
+  summary and Markdown export to `<data_dir>/exports/`.
+- Added the deterministic six-factor health score with band words and factor explanations.
+- Added read-only shell readers for PC information, Space cleanup scan, installed apps, usage
+  traces, startup, quarantine and cleanup history; Network and Default settings report
+  Unavailable with honest reasons.
+- Added `health_state`, `health_run`, `health_score_refresh`, `health_toggle_card`,
+  `health_optimize` and `health_export_markdown` shell commands plus the Space cleanup handoff.
+- Added C# golden exporters and nine `fpm-system` health golden vectors.

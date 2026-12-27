@@ -35,7 +35,10 @@ pub use process::{
     CloseResult, ProcessSnapshotEntry, process_snapshot, request_close_process, terminate_process,
 };
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
-pub use startup::{registry_binary_first_byte, registry_string, registry_string_values};
+pub use startup::{
+    registry_binary_first_byte, registry_dword, registry_string, registry_string_values,
+    registry_subkeys,
+};
 pub use system::{
     CalendarDate, available_free_space, empty_recycle_bin, local_date, local_timestamp,
     process_is_running, recycle_bin_size, utc_date,

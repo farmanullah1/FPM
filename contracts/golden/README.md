@@ -146,3 +146,15 @@ Currently exported components:
    secrets. Use synthetic fixtures only.
 6. Do not relax or delete a vector to make Rust pass. Log a difference in
    `docs/dev/PORT_DIFFERENCES.md` and decide it there (L36).
+
+
+## Card V10-R3-05 health vectors
+
+The health check and score vectors live under `contracts/golden/fpm-system/`:
+`health-check.json`, `health-cards.json`, `health-cards-stopped.json`, `health-verdicts.json`,
+`health-markdown.json`, `health-score.json`, `health-score-deductions.json`,
+`health-score-unavailable.json` and `health-score-edges.json` (9 files / 1 vector each, 9
+behaviours total). They come from `HealthCheckGoldenVectorExporterTests` and
+`HealthScoreGoldenVectorExporterTests` in `app/tests/PCManager.Tests/`. The score files split
+the eight cases and band checks across four files to stay under the 400-line file limit; the
+Rust `health_score_golden` test replays all four.

@@ -1,0 +1,271 @@
+[
+  {
+    "schema": 1,
+    "name": "health-cards-stopped",
+    "input": {
+      "reports": [
+        {
+          "name": "cancelled",
+          "completed": false,
+          "cancelled": true,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Cancelled",
+              "detail": "Stopped \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Apps",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            }
+          ]
+        },
+        {
+          "name": "stopped",
+          "completed": false,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "Measured.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Measured.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Pending",
+              "detail": "Not checked yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Apps",
+              "outcome": "NotRun",
+              "detail": "Not checked yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "NotRun",
+              "detail": "Not checked yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "NotRun",
+              "detail": "Not checked yet.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "NotRun",
+              "detail": "Not checked yet.",
+              "bytes": null,
+              "items": null
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "cards": {
+        "cancelled": [
+          {
+            "stage": "PcInformation",
+            "title": "PC information read",
+            "subtitle": "2 drive(s) \u00B7 50% free on C:\\",
+            "iconKey": "Cpu",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Network",
+            "title": "Network check",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "Network",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Space",
+            "title": "Space cleanup",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "DeepCleanup",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Apps",
+            "title": "App review",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "ProcessList",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "UsageTraces",
+            "title": "Usage traces",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "History",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Defaults",
+            "title": "Default settings",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "Settings",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Startup",
+            "title": "Startup",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "Startup",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          }
+        ],
+        "stopped": [
+          {
+            "stage": "PcInformation",
+            "title": "PC information read",
+            "subtitle": "Measured.",
+            "iconKey": "Cpu",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Network",
+            "title": "Network is healthy",
+            "subtitle": "Measured.",
+            "iconKey": "Network",
+            "isProblem": false,
+            "isUnavailable": false,
+            "isHealthy": true,
+            "bytes": 0
+          },
+          {
+            "stage": "Space",
+            "title": "Space cleanup",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "DeepCleanup",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Apps",
+            "title": "App review",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "ProcessList",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "UsageTraces",
+            "title": "Usage traces",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "History",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Defaults",
+            "title": "Default settings",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "Settings",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          },
+          {
+            "stage": "Startup",
+            "title": "Startup",
+            "subtitle": "Not checked \u2014 the run ended before this stage.",
+            "iconKey": "Startup",
+            "isProblem": false,
+            "isUnavailable": true,
+            "isHealthy": false,
+            "bytes": 0
+          }
+        ]
+      }
+    },
+    "source": "HealthResultCard"
+  }
+]

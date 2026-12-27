@@ -73,6 +73,48 @@
         <p id="boost-choice" class="note"></p>
       </section>
 
+      <section class="card" id="health-score-card" aria-labelledby="health-score-heading" hidden>
+        <div class="row">
+          <h2 id="health-score-heading">Health score</h2>
+          <strong id="health-score-value" class="health-score-value">--</strong>
+        </div>
+        <p id="health-score-band" class="status">Health score unavailable</p>
+        <p id="health-score-summary" class="note"></p>
+        <p id="health-score-message" class="note"></p>
+        <ul id="health-score-factors" class="cleanup-rows" aria-label="Health score factors"></ul>
+        <div class="inline-controls">
+          <button id="health-score-refresh" type="button">Refresh score</button>
+        </div>
+        <p id="health-score-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="health-check-card" aria-labelledby="health-check-heading" hidden>
+        <h2 id="health-check-heading">Health check</h2>
+        <p class="subtitle">Seven read-only checks. Every stage is reported separately and marks
+          Unavailable with its reason when a source cannot be read.</p>
+        <p id="health-check-previous" class="note"></p>
+        <div class="inline-controls">
+          <button id="health-check-run" type="button">Run health check</button>
+          <button id="health-check-optimize" type="button" disabled>Optimize now</button>
+          <button id="health-check-export" type="button" disabled>Export report</button>
+        </div>
+        <p id="health-check-status" class="status" role="status">Not checked yet.</p>
+        <p class="note">The check runs synchronously on this press and cannot be cancelled midway.
+          Network and Default settings report Unavailable in this build.</p>
+        <ul id="health-check-stages" class="cleanup-rows" aria-label="Health check stages"></ul>
+        <div id="health-check-verdict" hidden>
+          <h3 id="health-check-verdict-title"></h3>
+          <p id="health-check-verdict-subtitle" class="status" role="status"></p>
+          <p id="health-check-verdict-badge" class="note"></p>
+        </div>
+        <ul id="health-check-cards" class="cleanup-rows" aria-label="Health check result cards"></ul>
+        <div id="health-check-report" hidden>
+          <h3>Report</h3>
+          <p id="health-check-report-summary" class="status" role="status"></p>
+          <p id="health-check-export-status" class="status" role="status"></p>
+        </div>
+      </section>
+
       <section class="card" id="startup-card" aria-labelledby="startup-heading" hidden>
         <h2 id="startup-heading">Startup</h2>
         <p id="startup-subtitle" class="subtitle">Reading startup apps&#8230;</p>
@@ -577,6 +619,7 @@
   <script src="language.js"></script>
   <script src="process.js"></script>
   <script src="boost.js"></script>
+  <script src="health.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
   <script src="disk.js"></script>

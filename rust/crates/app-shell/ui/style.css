@@ -702,3 +702,8 @@ button[aria-pressed="true"]:active:not(:disabled) {
   height: 100%;
   background: var(--accent);
 }
+
+.health-score-value { font-size: 1.8em; font-weight: 700; }
+.health-stage-done { border-left: 4px solid var(--ok); padding-left: var(--space-sm); }
+.health-stage-unavailable, .health-stage-stopped { border-left: 4px solid var(--warn); padding-left: var(--space-sm); }
+.health-verdict-badge { display: inline-block; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 8px; }

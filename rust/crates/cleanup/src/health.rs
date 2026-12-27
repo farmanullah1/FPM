@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Health-check cleanup handoff, ported from C# `HealthCleanupSelection.cs` (card V10-R2-02).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::catalog::Tier;
 use crate::format::format_bytes;
 use crate::scanner::ScanCandidate;
 
 /// Health-check stage names; mirrors C# `PCManager.Core.Health.HealthStage`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 pub enum HealthStage {
     /// PC information card.
     PcInformation,
@@ -54,7 +54,7 @@ impl HealthStage {
 }
 
 /// The cards ticked in the health check, handed to the cleanup window as a selection.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 pub struct HealthCleanupRequest {
     /// Ticked stages.
     pub stages: Vec<HealthStage>,

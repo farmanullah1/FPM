@@ -262,6 +262,12 @@ pub struct AppSettings {
     pub startup_baseline_initialized: bool,
     /// Startup entry ids recorded in the baseline; entries added later are marked New.
     pub startup_baseline_ids: Vec<String>,
+    /// UTC timestamp of the last completed health check (ISO 8601), when one finished.
+    pub last_health_check_utc: Option<String>,
+    /// Verdict title of the last completed health check.
+    pub last_health_check_title: String,
+    /// Verdict badge/status of the last completed health check.
+    pub last_health_check_status: String,
     /// Unknown or future fields preserved verbatim across round trips.
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
@@ -320,6 +326,9 @@ impl Default for AppSettings {
             remember_window_position: true,
             startup_baseline_initialized: false,
             startup_baseline_ids: Vec::new(),
+            last_health_check_utc: None,
+            last_health_check_title: String::new(),
+            last_health_check_status: String::new(),
             extra: BTreeMap::new(),
         }
     }

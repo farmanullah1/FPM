@@ -172,6 +172,27 @@
         busy = false;
         scanButton.disabled = false;
         renderScanResult(JSON.parse(payload));
+        var pending = S.healthCleanupRequest;
+        if (pending) {
+          S.healthCleanupRequest = null;
+          S.tauriInvoke('cleanup_apply_health_request', { request: pending })
+            .then(function (healthPayload) {
+              var result = JSON.parse(healthPayload);
+              (result.rows || []).forEach(function (row) {
+                var li = rowsEl.querySelector('.cleanup-row[data-number="' + row.number + '"]');
+                if (li) {
+                  var box = li.querySelector('.cleanup-check');
+                  if (box) { box.checked = Boolean(row.isSelected); }
+                }
+              });
+              setStatus(statusEl, result.statusMessage);
+              setStatus(selectionEl, result.selectionText || '');
+              resetReview();
+            })
+            .catch(function (err) {
+              setStatus(statusEl, String(err));
+            });
+        }
       })
       .catch(function (err) {
         busy = false;
@@ -324,6 +345,9 @@
 
   function showCleanupCard() {
     card.hidden = state.currentKey !== 'storage';
+    if (!card.hidden && S.healthCleanupRequest && !busy) {
+      scan();
+    }
   }
 
   rowsEl.addEventListener('change', function (event) {

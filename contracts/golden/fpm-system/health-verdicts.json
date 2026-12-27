@@ -1,0 +1,246 @@
+[
+  {
+    "schema": 1,
+    "name": "health-verdicts",
+    "input": {
+      "reports": [
+        {
+          "name": "complete",
+          "completed": true,
+          "cancelled": false,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\ \u00B7 8 GB RAM, 40% in use",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Done",
+              "detail": "Internet connection is active and responsive. \u00B7 Ethernet \u00B7 internet reachable",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "Done",
+              "detail": "1 MB across 12 candidate(s) (safe 1 MB \u00B7 caution 0 B)",
+              "bytes": 1048576,
+              "items": 12
+            },
+            {
+              "stage": "Apps",
+              "outcome": "Done",
+              "detail": "42 app(s) installed \u00B7 largest SecretApp (30 MB)",
+              "bytes": 31457280,
+              "items": 42
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "Done",
+              "detail": "5 recent item(s) \u00B7 2 jump-list entr(ies) \u00B7 1 Run dialog entr(ies)",
+              "bytes": null,
+              "items": 8
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "Done",
+              "detail": "No drift | all good\nsecond line",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "Done",
+              "detail": "5 of 20 startup entr(ies) enabled; measured impact arrives with the Startup page.",
+              "bytes": null,
+              "items": 5
+            }
+          ]
+        },
+        {
+          "name": "cancelled",
+          "completed": false,
+          "cancelled": true,
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "outcome": "Done",
+              "detail": "2 drive(s) \u00B7 50% free on C:\\",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Network",
+              "outcome": "Cancelled",
+              "detail": "Stopped \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Space",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Apps",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "UsageTraces",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Defaults",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            },
+            {
+              "stage": "Startup",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled.",
+              "bytes": null,
+              "items": null
+            }
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "name": "incompleteWins",
+          "report": "cancelled",
+          "score": 95,
+          "problemCards": 0
+        },
+        {
+          "name": "good90",
+          "report": "complete",
+          "score": 90,
+          "problemCards": 0
+        },
+        {
+          "name": "good85",
+          "report": "complete",
+          "score": 85,
+          "problemCards": 0
+        },
+        {
+          "name": "attention84",
+          "report": "complete",
+          "score": 84,
+          "problemCards": 0
+        },
+        {
+          "name": "attention70",
+          "report": "complete",
+          "score": 70,
+          "problemCards": 0
+        },
+        {
+          "name": "needs50",
+          "report": "complete",
+          "score": 50,
+          "problemCards": 0
+        },
+        {
+          "name": "poor30",
+          "report": "complete",
+          "score": 30,
+          "problemCards": 0
+        },
+        {
+          "name": "noScoreProblems",
+          "report": "complete",
+          "score": null,
+          "problemCards": 2
+        },
+        {
+          "name": "noScoreClean",
+          "report": "complete",
+          "score": null,
+          "problemCards": 0
+        }
+      ]
+    },
+    "expected": {
+      "verdicts": {
+        "incompleteWins": {
+          "level": "Incomplete",
+          "title": "Check incomplete",
+          "subtitle": "Check cancelled after 1 of 7 stages \u2014 incomplete.",
+          "badgeWord": "Incomplete",
+          "showsAttentionBadge": false
+        },
+        "good90": {
+          "level": "Good",
+          "title": "Your PC is in good shape",
+          "subtitle": "The score found no major issue; the cards show what can be tidied.",
+          "badgeWord": "Good shape",
+          "showsAttentionBadge": false
+        },
+        "good85": {
+          "level": "Good",
+          "title": "Your PC is in good shape",
+          "subtitle": "The score found no major issue; the cards show what can be tidied.",
+          "badgeWord": "Good shape",
+          "showsAttentionBadge": false
+        },
+        "attention84": {
+          "level": "Attention",
+          "title": "A few things need attention",
+          "subtitle": "The checks found a few items worth reviewing.",
+          "badgeWord": "Fair",
+          "showsAttentionBadge": true
+        },
+        "attention70": {
+          "level": "Attention",
+          "title": "A few things need attention",
+          "subtitle": "The checks found a few items worth reviewing.",
+          "badgeWord": "Fair",
+          "showsAttentionBadge": true
+        },
+        "needs50": {
+          "level": "NeedsAttention",
+          "title": "Needs attention",
+          "subtitle": "Several checks found something worth fixing.",
+          "badgeWord": "Needs attention",
+          "showsAttentionBadge": true
+        },
+        "poor30": {
+          "level": "NeedsAttention",
+          "title": "Needs attention",
+          "subtitle": "The score shows several deductions worth reviewing.",
+          "badgeWord": "Poor",
+          "showsAttentionBadge": true
+        },
+        "noScoreProblems": {
+          "level": "Attention",
+          "title": "A few things need attention",
+          "subtitle": "The checks found items worth reviewing.",
+          "badgeWord": "Fair",
+          "showsAttentionBadge": true
+        },
+        "noScoreClean": {
+          "level": "Good",
+          "title": "Your PC is in good shape",
+          "subtitle": "Every check answered; no score reading was available.",
+          "badgeWord": "Good shape",
+          "showsAttentionBadge": false
+        }
+      }
+    },
+    "source": "HealthVerdict"
+  }
+]

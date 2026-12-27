@@ -14,6 +14,10 @@ mod disk;
 mod disk_growth;
 mod files;
 mod files_state;
+mod health;
+mod health_data;
+mod health_json;
+mod health_win;
 mod language;
 mod memory;
 mod process;
@@ -81,6 +85,61 @@ fn cleanup_apply_mode(
     request: String,
 ) -> Result<String, String> {
     cleanup::cleanup_apply_mode(&state, &request)
+}
+
+/// Apply a health-check cleanup handoff (`{stages, cards, bytes}`) to the held Storage scan.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_apply_health_request(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_apply_health_request(&state, &request)
+}
+
+/// Return the Home health check and health score card payload.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_state(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health::health_state(&state)
+}
+
+/// Run the seven health checks synchronously and return the report payload.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_run(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health::health_run(&state)
+}
+
+/// Refresh only the health score from live readings.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_score_refresh(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health::health_score_refresh(&state)
+}
+
+/// Tick or untick the Space health card (`{stage, ticked}`).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_toggle_card(
+    state: tauri::State<'_, health::HealthState>,
+    request: String,
+) -> Result<String, String> {
+    health::health_toggle_card(&state, &request)
+}
+
+/// Return the Storage cleanup handoff for the current ticked health cards.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_optimize(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health::health_optimize(&state)
+}
+
+/// Write the Markdown health report to the data directory exports folder.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_export_markdown(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health::health_export_markdown(&state)
 }
 
 /// Summarize the ticked rows for the Storage page sticky bar.
@@ -556,6 +615,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(cleanup::CleanupState::default())
         .manage(disk::DiskState::default())
         .manage(files::FilesState::default())
+        .manage(health::HealthState::default())
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
         .manage(startup::StartupState::default())
@@ -568,6 +628,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             set_language,
             cleanup_scan,
             cleanup_apply_mode,
+            cleanup_apply_health_request,
+            health_state,
+            health_run,
+            health_score_refresh,
+            health_toggle_card,
+            health_optimize,
+            health_export_markdown,
             cleanup_selection,
             cleanup_approve,
             cleanup_execute,

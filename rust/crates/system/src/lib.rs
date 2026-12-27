@@ -24,6 +24,15 @@ mod files_scan;
 mod growth_calc;
 mod growth_models;
 mod growth_service;
+mod health_cards;
+mod health_check;
+mod health_factors;
+mod health_markdown;
+mod health_models;
+mod health_score;
+mod health_texts;
+mod health_verdict;
+mod health_view;
 mod list;
 mod local_time;
 mod manager;
@@ -133,6 +142,27 @@ pub use growth_models::{
     UNUSUAL_GROWTH_FLOOR_BYTES, VolumeGrowthRow, VolumeLimits, VolumePoint, VolumeSnapshot,
 };
 pub use growth_service::{GrowthWatchService, SNAPSHOT_INTERVAL_SECONDS};
+pub use health_cards::{HealthResultCard, build_cards as build_health_cards};
+pub use health_check::{CHECK_TEXTS, HealthCheckProbe, HealthCheckRunner, ProbeResult};
+pub use health_markdown::build_markdown as build_health_markdown;
+pub use health_models::{
+    HealthCheckOutcome, HealthCheckReport, HealthCheckStageResult, HealthStage,
+};
+pub use health_score::{HealthFactor, HealthScoreCalculator, HealthScoreInputs, HealthScoreReport};
+pub use health_texts::{
+    PcDriveReading, PcInformationInput, PcMemoryReading, SCORE_FAILED_PREFIX,
+    SCORE_REFRESHED_STATUS, SCORE_UNAVAILABLE_BAND, SCORE_UNAVAILABLE_MESSAGE, apps_stage,
+    defaults_stage, defaults_unavailable, export_file_stamp, local_minute_of_timestamp,
+    network_stage, pc_information_stage, previous_check_text, relative_check_time, space_stage,
+    startup_stage, usage_traces_stage, usage_traces_unavailable,
+};
+pub use health_verdict::{HealthVerdict, HealthVerdictLevel};
+pub use health_view::{
+    APPS_CARD_SUBTITLE, CANCELLED_DETAIL, COULD_NOT_CHECK_PREFIX, HealthCheckRing,
+    HealthChipPosition, HealthRailItem, INITIAL_DETAIL, INITIAL_SUBTITLE, INITIAL_TITLE,
+    NOT_CHECKED_CARD_SUBTITLE, NOT_RUN_DETAIL, SCANNING_DETAIL, StageWords,
+    USAGE_TRACES_CARD_SUBTITLE, chip_positions, progress_text, rail_items, stage_words,
+};
 pub use storage_map::{
     INITIAL_EMPTY_TEXT, INITIAL_SUMMARY_TEXT, StorageFolderItem, StorageMapState, TOP_FOLDER_COUNT,
     classify_folder, default_root, measuring_status, normalise_path, parent_path, path_root,

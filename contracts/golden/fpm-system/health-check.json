@@ -1,0 +1,273 @@
+[
+  {
+    "schema": 1,
+    "name": "health-check",
+    "input": {
+      "outcomes": [
+        "Pending",
+        "Running",
+        "Done",
+        "Unavailable",
+        "Cancelled",
+        "NotRun"
+      ],
+      "runnerScenarios": [
+        "isolatedFailure",
+        "cancelledMidway"
+      ]
+    },
+    "expected": {
+      "ordered": [
+        "PcInformation",
+        "Network",
+        "Space",
+        "Apps",
+        "UsageTraces",
+        "Defaults",
+        "Startup"
+      ],
+      "titles": {
+        "PcInformation": "PC information",
+        "Network": "Network check",
+        "Space": "Space cleanup",
+        "Apps": "App review",
+        "UsageTraces": "Usage traces",
+        "Defaults": "Default settings",
+        "Startup": "Startup"
+      },
+      "shortTitles": {
+        "PcInformation": "PC info",
+        "Network": "Network",
+        "Space": "Space",
+        "Apps": "Apps",
+        "UsageTraces": "Traces",
+        "Defaults": "Defaults",
+        "Startup": "Startup"
+      },
+      "orderOf": {
+        "PcInformation": 0,
+        "Network": 1,
+        "Space": 2,
+        "Apps": 3,
+        "UsageTraces": 4,
+        "Defaults": 5,
+        "Startup": 6
+      },
+      "stageWords": {
+        "Pending": {
+          "statusWord": "Waiting",
+          "outcomeWord": "\u2022",
+          "isPending": true,
+          "isRunning": false,
+          "isDone": false,
+          "isUnavailable": false,
+          "isStopped": false,
+          "isAnswered": false
+        },
+        "Running": {
+          "statusWord": "Scanning\u2026",
+          "outcomeWord": "\u2026",
+          "isPending": false,
+          "isRunning": true,
+          "isDone": false,
+          "isUnavailable": false,
+          "isStopped": false,
+          "isAnswered": false
+        },
+        "Done": {
+          "statusWord": "Normal",
+          "outcomeWord": "\u2713",
+          "isPending": false,
+          "isRunning": false,
+          "isDone": true,
+          "isUnavailable": false,
+          "isStopped": false,
+          "isAnswered": true
+        },
+        "Unavailable": {
+          "statusWord": "Unavailable",
+          "outcomeWord": "!",
+          "isPending": false,
+          "isRunning": false,
+          "isDone": false,
+          "isUnavailable": true,
+          "isStopped": false,
+          "isAnswered": true
+        },
+        "Cancelled": {
+          "statusWord": "Stopped",
+          "outcomeWord": "\u2013",
+          "isPending": false,
+          "isRunning": false,
+          "isDone": false,
+          "isUnavailable": false,
+          "isStopped": true,
+          "isAnswered": false
+        },
+        "NotRun": {
+          "statusWord": "Not run",
+          "outcomeWord": "\u2013",
+          "isPending": false,
+          "isRunning": false,
+          "isDone": false,
+          "isUnavailable": false,
+          "isStopped": true,
+          "isAnswered": false
+        }
+      },
+      "resultOutcomeWords": {
+        "Pending": "",
+        "Running": "\u2026",
+        "Done": "\u2713",
+        "Unavailable": "!",
+        "Cancelled": "\u2013",
+        "NotRun": "\u2013"
+      },
+      "reports": {
+        "completedAll": {
+          "isIncomplete": false,
+          "answeredCount": 7,
+          "summaryText": "Checked 7 of 7 stages.",
+          "completed": true,
+          "cancelled": false
+        },
+        "completedUnavailable": {
+          "isIncomplete": false,
+          "answeredCount": 7,
+          "summaryText": "Checked 7 of 7 stages.",
+          "completed": true,
+          "cancelled": false
+        },
+        "cancelledPartial": {
+          "isIncomplete": true,
+          "answeredCount": 0,
+          "summaryText": "Check cancelled after 0 of 7 stages \u2014 incomplete.",
+          "completed": false,
+          "cancelled": true
+        },
+        "stoppedPartial": {
+          "isIncomplete": true,
+          "answeredCount": 0,
+          "summaryText": "Check stopped after 0 of 7 stages \u2014 incomplete.",
+          "completed": false,
+          "cancelled": false
+        }
+      },
+      "runner": {
+        "isolatedFailure": {
+          "completed": true,
+          "cancelled": false,
+          "isIncomplete": false,
+          "answeredCount": 3,
+          "summaryText": "Checked 3 of 3 stages.",
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "title": "PC information",
+              "outcome": "Unavailable",
+              "detail": "Could not check: boom"
+            },
+            {
+              "stage": "Space",
+              "title": "Space cleanup",
+              "outcome": "Done",
+              "detail": "Measured."
+            },
+            {
+              "stage": "Startup",
+              "title": "Startup",
+              "outcome": "Done",
+              "detail": "Measured."
+            }
+          ],
+          "progress": [
+            "PcInformation:Running:Scanning\u2026",
+            "PcInformation:Unavailable:Could not check: boom",
+            "Space:Running:Scanning\u2026",
+            "Space:Done:Measured.",
+            "Startup:Running:Scanning\u2026",
+            "Startup:Done:Measured."
+          ]
+        },
+        "cancelledMidway": {
+          "completed": false,
+          "cancelled": true,
+          "isIncomplete": true,
+          "answeredCount": 0,
+          "summaryText": "Check cancelled after 0 of 3 stages \u2014 incomplete.",
+          "stages": [
+            {
+              "stage": "PcInformation",
+              "title": "PC information",
+              "outcome": "Cancelled",
+              "detail": "Stopped \u2014 the check was cancelled."
+            },
+            {
+              "stage": "Network",
+              "title": "Network check",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled."
+            },
+            {
+              "stage": "Space",
+              "title": "Space cleanup",
+              "outcome": "NotRun",
+              "detail": "Not checked \u2014 the check was cancelled."
+            }
+          ]
+        }
+      },
+      "ring": {
+        "canvasWidth": 440,
+        "canvasHeight": 196,
+        "centreX": 220,
+        "centreY": 100,
+        "chips": [
+          {
+            "stage": "PcInformation",
+            "shortTitle": "PC info",
+            "left": 172,
+            "top": 9
+          },
+          {
+            "stage": "Network",
+            "shortTitle": "Network",
+            "left": 306.47768879324707,
+            "top": 38.36931597244668
+          },
+          {
+            "stage": "Space",
+            "shortTitle": "Space",
+            "left": 339.68569211436017,
+            "top": 104.36042489775053
+          },
+          {
+            "stage": "Apps",
+            "shortTitle": "Apps",
+            "left": 246.61641144149746,
+            "top": 157.27810294515783
+          },
+          {
+            "stage": "UsageTraces",
+            "shortTitle": "Traces",
+            "left": 97.38358855850254,
+            "top": 157.27810294515783
+          },
+          {
+            "stage": "Defaults",
+            "shortTitle": "Defaults",
+            "left": 4.314307885639863,
+            "top": 104.36042489775056
+          },
+          {
+            "stage": "Startup",
+            "shortTitle": "Startup",
+            "left": 37.52231120675293,
+            "top": 38.36931597244668
+          }
+        ]
+      }
+    },
+    "source": "HealthCheckModels, HealthCheckRunner and HealthCheckStageItem"
+  }
+]

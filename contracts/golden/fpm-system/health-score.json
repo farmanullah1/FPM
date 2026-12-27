@@ -1,0 +1,219 @@
+[
+  {
+    "schema": 1,
+    "name": "health-score",
+    "input": {
+      "cases": [
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": 500,
+          "driveTotalBytes": 1000,
+          "driveName": "C:",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": 40,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": 0,
+          "quarantineFileCount": 0,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": null,
+          "cleanupRunCount": 0,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": null,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": 55,
+          "temperatureUnavailableReason": null
+        },
+        {
+          "nowUtc": "2026-11-29T12:00:00Z",
+          "driveFreeBytes": 150,
+          "driveTotalBytes": 1000,
+          "driveName": "C:",
+          "driveUnavailableReason": null,
+          "memoryUsedPercent": 70,
+          "memoryUnavailableReason": null,
+          "quarantineBytes": 0,
+          "quarantineFileCount": 0,
+          "quarantineUnavailableReason": null,
+          "lastCleanupUtc": "2026-10-30T12:00:00Z",
+          "cleanupRunCount": 1,
+          "cleanupUnavailableReason": null,
+          "lastBootSeconds": 60,
+          "bootUnavailableReason": null,
+          "temperatureCelsius": 80,
+          "temperatureUnavailableReason": null
+        }
+      ],
+      "bandScores": [
+        100,
+        85,
+        84,
+        70,
+        69,
+        50,
+        49,
+        0
+      ]
+    },
+    "expected": {
+      "cases": {
+        "healthy": {
+          "isScored": true,
+          "score": 100,
+          "bandWord": "Good",
+          "scoreText": "100",
+          "summaryText": "100/100 \u00B7 Good",
+          "message": "4 of 6 checks answered; no deductions.",
+          "deductionTotal": 0,
+          "hasDeductions": false,
+          "availableCount": 4,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "50.0% free on C:; no deduction at 15% or more.",
+              "unavailableReason": null
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "40% of RAM in use; no deduction at 70% or less.",
+              "unavailableReason": null
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "Quarantine is empty.",
+              "unavailableReason": null
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No cleanup run recorded yet, so there is nothing to judge.",
+              "unavailableReason": "No cleanup run recorded yet, so there is nothing to judge."
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": false,
+              "deduction": 0,
+              "deductionText": "Unavailable",
+              "explanation": "Unavailable: No boot diagnostics event was readable.",
+              "unavailableReason": "No boot diagnostics event was readable."
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "55.0 \u00B0C reported.",
+              "unavailableReason": null
+            }
+          ]
+        },
+        "thresholds": {
+          "isScored": true,
+          "score": 100,
+          "bandWord": "Good",
+          "scoreText": "100",
+          "summaryText": "100/100 \u00B7 Good",
+          "message": "6 of 6 checks answered; no deductions.",
+          "deductionTotal": 0,
+          "hasDeductions": false,
+          "availableCount": 6,
+          "factors": [
+            {
+              "key": "disk",
+              "label": "Drive space",
+              "maximumDeduction": 25,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "15.0% free on C:; no deduction at 15% or more.",
+              "unavailableReason": null
+            },
+            {
+              "key": "memory",
+              "label": "Memory pressure",
+              "maximumDeduction": 20,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "70% of RAM in use; no deduction at 70% or less.",
+              "unavailableReason": null
+            },
+            {
+              "key": "quarantine",
+              "label": "Quarantine backlog",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "Quarantine is empty.",
+              "unavailableReason": null
+            },
+            {
+              "key": "cleanup",
+              "label": "Cleanup recency",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "Last cleanup was 30 day(s) ago.",
+              "unavailableReason": null
+            },
+            {
+              "key": "boot",
+              "label": "Boot time",
+              "maximumDeduction": 10,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "Last boot took 60.0 s.",
+              "unavailableReason": null
+            },
+            {
+              "key": "temperature",
+              "label": "Thermal zone",
+              "maximumDeduction": 5,
+              "isAvailable": true,
+              "deduction": 0,
+              "deductionText": "No deduction",
+              "explanation": "80.0 \u00B0C reported, at or above the 80 \u00B0C line.",
+              "unavailableReason": null
+            }
+          ]
+        }
+      },
+      "bands": {
+        "100": "Good",
+        "85": "Good",
+        "84": "Fair",
+        "70": "Fair",
+        "69": "Needs attention",
+        "50": "Needs attention",
+        "49": "Poor",
+        "0": "Poor"
+      }
+    },
+    "source": "HealthScoreModels"
+  }
+]

@@ -7,8 +7,9 @@
 
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS};
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_BINARY, REG_EXPAND_SZ, REG_SZ,
-    REG_VALUE_TYPE, RegCloseKey, RegEnumValueW, RegOpenKeyExW, RegQueryValueExW,
+    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_BINARY, REG_DWORD, REG_EXPAND_SZ,
+    REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
+    RegQueryValueExW,
 };
 
 use crate::error::WinError;
@@ -216,4 +217,70 @@ pub fn registry_binary_first_byte(
         return Ok(None);
     }
     Ok(data.first().copied())
+}
+
+/// Lists the immediate subkey names under a registry key in Windows enumeration order.
+/// A missing key returns an empty list.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key exists but cannot be enumerated.
+pub fn registry_subkeys(hive: RegHive, subkey: &str) -> Result<Vec<String>, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(Vec::new());
+    };
+    let mut names = Vec::new();
+    let mut index = 0_u32;
+    loop {
+        let mut buffer = vec![0_u16; 512];
+        let mut length = u32::try_from(buffer.len()).map_err(|_| WinError::InvalidData)?;
+        // SAFETY: `buffer` and `length` are valid for the call; Windows writes the subkey name.
+        let status = unsafe {
+            RegEnumKeyExW(
+                key.0,
+                index,
+                Some(windows::core::PWSTR(buffer.as_mut_ptr())),
+                &raw mut length,
+                None,
+                None,
+                None,
+                None,
+            )
+        };
+        if status == ERROR_NO_MORE_ITEMS {
+            break;
+        }
+        if status != ERROR_SUCCESS {
+            return Err(WinError::Os(status.0));
+        }
+        names.push(String::from_utf16_lossy(
+            &buffer[..usize::try_from(length).unwrap_or(0)],
+        ));
+        index += 1;
+    }
+    Ok(names)
+}
+
+/// Reads a `REG_DWORD` value; a missing key or value is `Ok(None)`.
+///
+/// # Errors
+///
+/// Returns [`WinError::WrongValueType`] when the value has another type, or another
+/// [`WinError`] when the read fails.
+pub fn registry_dword(hive: RegHive, subkey: &str, name: &str) -> Result<Option<u32>, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(None);
+    };
+    let Some((kind, data)) = query_value(&key, name)? else {
+        return Ok(None);
+    };
+    if kind != REG_DWORD {
+        return Err(WinError::WrongValueType);
+    }
+    if data.len() < 4 {
+        return Err(WinError::InvalidData);
+    }
+    Ok(Some(u32::from_le_bytes([
+        data[0], data[1], data[2], data[3],
+    ])))
 }
