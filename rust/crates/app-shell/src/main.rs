@@ -21,6 +21,11 @@ mod health_win;
 mod language;
 mod memory;
 mod process;
+mod protection;
+mod protection_commands;
+mod protection_more;
+mod protection_popup;
+mod protection_win;
 mod shell;
 mod startup;
 mod undo;
@@ -609,6 +614,7 @@ fn close_window(window: tauri::Window) -> Result<(), String> {
     window.close().map_err(|err| err.to_string())
 }
 
+#[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
         .manage(boost::BoostState::default())
@@ -618,6 +624,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(health::HealthState::default())
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
+        .manage(protection::ProtectionState::default())
         .manage(startup::StartupState::default())
         .invoke_handler(tauri::generate_handler![
             design_tokens,
@@ -651,6 +658,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             startup_filter,
             startup_set_baseline,
             startup_refresh_boot,
+            protection_commands::protection_state,
+            protection_commands::protection_refresh,
+            protection_commands::protection_quick_scan,
+            protection_commands::protection_popup_scan,
+            protection_commands::protection_popup_allow,
+            protection_commands::protection_popup_revoke,
+            protection_commands::protection_popup_clear_history,
+            protection_commands::protection_hosts_apply,
+            protection_commands::protection_hosts_remove,
+            protection_commands::protection_network_diagnostics,
+            protection_commands::protection_flush_dns,
+            protection_commands::protection_speed_test,
+            protection_commands::protection_action,
             boost_state,
             boost_press,
             boost_decide,

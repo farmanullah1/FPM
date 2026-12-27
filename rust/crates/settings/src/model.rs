@@ -268,6 +268,8 @@ pub struct AppSettings {
     pub last_health_check_title: String,
     /// Verdict badge/status of the last completed health check.
     pub last_health_check_status: String,
+    /// Speed-test endpoint URL (`NetworkSpeedTestService` validation).
+    pub speed_test_endpoint: String,
     /// Unknown or future fields preserved verbatim across round trips.
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
@@ -329,6 +331,7 @@ impl Default for AppSettings {
             last_health_check_utc: None,
             last_health_check_title: String::new(),
             last_health_check_status: String::new(),
+            speed_test_endpoint: "https://speed.cloudflare.com/__down?bytes=10000000".to_owned(),
             extra: BTreeMap::new(),
         }
     }

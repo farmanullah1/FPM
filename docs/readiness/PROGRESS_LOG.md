@@ -4864,3 +4864,22 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 | Docs | `docs/dev/PORT_DIFFERENCES.md`, `docs/dev/CRATES.md`, `contracts/golden/README.md`, `AGENT_STATE.md`, `ORDER.md`, `AGENTS.md`, `CHANGELOG.md` | R3-05 differences (Home-hosted cards, Network/Defaults Unavailable, temperature omitted, sync run without cancel, exports folder instead of Save dialog, registry apps source, card placement) and evidence recorded; next card V10-R3-06 |
 
 **Not checked:** real light/dark screenshots at 360/460/640/1280, other locales fall back to English, accepted cleanup execution after health handoff (only the ticked selection handoff was exercised; delete/approve flow is covered by V10-R2 cards), live thermal sensor readings (no wrapper), live network diagnostics (not allowed under L26), giant app registry lists beyond this PC, `cargo geiger` count not captured, GitHub CI, push (not asked). **Next card:** V10-R3-06 (Protection).
+
+## V10-R3-06 — Protection (DONE 2026-12-27)
+
+| Item | Command / file | Result |
+|---|---|---|
+| C# oracle read | `ProtectionViewModel.cs`, `ProtectionView.xaml`, protection/hosts/network/repair/popup services and popup tests | Status banner, Defender/Update texts, quick scan, pop-up grouping/history, hosts validation, network/speed and repair actions captured |
+| Golden vectors | `ProtectionGoldenVectorExporterTests.cs`; `contracts/golden/fpm-system/{protection,protection-popups}.json` | C# exporter tests **2/2 passed**; Rust protection golden tests and popup golden test pass; **53 files / 154 vectors** in the fpm-system golden set |
+| Rust logic | `rust/crates/system/src/{protection.rs,protection_popup.rs}` and tests | Defender/Update/banner, hosts/speed validation, quick-scan history and pop-up grouping/history pure logic |
+| Windows / shell | `rust/crates/win` read-only/process helpers; `rust/crates/app-shell/src/protection*.rs`, settings endpoint field and Protection UI | Live status, fixed scan/settings commands, pop-up allow/history and honest unavailable hosts/network/speed states |
+| UIA audit | `tools/audit-shell-protection-uia.ps1` | **20/20 PASS**; live refresh/banner/Defender/Update, popup scan/clear, hosts validation/helper unavailable, DNS flush, speed validation/unavailable and hosts hash unchanged |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; Protection exporter filter | C# build **0 warnings / 0 errors**; exporter tests **2/2 passed** |
+| Rust gates | `cargo fmt --check`; `cargo clippy -p fpm-system -p fpm-app-shell --all-targets --locked -- -D warnings`; `cargo test -p fpm-system --locked`; UIA | fmt 0; targeted clippy 0; `fpm-system` protection vectors and full crate tests pass; UIA 20/20 |
+| Repo gates | `python tools/repo-audit.py`; `python tools/ignore-check.py` | repo-audit result 0 errors / warnings as reported in the tool output; ignore-check **0 problems** after removing generated Tauri `gen/` |
+
+**Not checked:** real Defender quick scan and cancellation, real hosts apply/remove, real taskbar repair,
+network diagnostics and download speed test (L26), Light/Dark screenshots at 360/460/640/1280,
+other locales, `cargo geiger`, GitHub CI and push (not asked). Full workspace test reached
+vendored MDM e2e and had one 5-second timing assertion fail; the isolated rerun passed 1/1 in
+2.16 seconds. **Next card:** V10-R3-07 (Restore and Troubleshoot).

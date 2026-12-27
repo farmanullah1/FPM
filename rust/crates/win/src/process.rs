@@ -23,8 +23,9 @@ use windows::Win32::System::Threading::{
     PROCESS_TERMINATE, WaitForSingleObject,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GW_OWNER, GetWindow, GetWindowThreadProcessId, IsWindowVisible, PostMessageW,
-    WM_CLOSE,
+    EnumWindows, GW_OWNER, GWL_EXSTYLE, GetWindow, GetWindowLongW, GetWindowTextLengthW,
+    GetWindowTextW, GetWindowThreadProcessId, IsWindowVisible, PostMessageW, WM_CLOSE,
+    WS_EX_TOOLWINDOW,
 };
 use windows::core::BOOL;
 
@@ -45,6 +46,17 @@ pub struct ProcessSnapshotEntry {
     pub session_id: u32,
     /// True when the process owns a visible top-level window.
     pub has_main_window: bool,
+}
+
+/// One visible top-level window from another process (popup scan, card V10-R3-06).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PopupWindowInfo {
+    /// Owner process id.
+    pub process_id: u32,
+    /// Owner process name without `.exe`.
+    pub process_name: String,
+    /// Window title, trimmed and truncated to 120 characters.
+    pub title: String,
 }
 
 /// What happened when the process's window was asked to close.
@@ -237,6 +249,74 @@ pub fn terminate_process(process_id: u32) -> Result<(), WinError> {
     Ok(())
 }
 
+/// Enumerates visible, titled, non-tool top-level windows owned by other processes
+/// (`PopupMonitorService.CollectWindow`). Windows whose process cannot be resolved are skipped.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when window enumeration or the process snapshot fails.
+pub fn popup_windows(own_pid: u32) -> Result<Vec<PopupWindowInfo>, WinError> {
+    let mut collected: Vec<(u32, String)> = Vec::new();
+    let mut state = (own_pid, &mut collected);
+    // SAFETY: the callback state lives for the duration of the EnumWindows call and the
+    // callback appends only while that call runs.
+    unsafe {
+        EnumWindows(Some(enum_popup_window), LPARAM((&raw mut state) as isize))?;
+    }
+    let collected = std::mem::take(&mut *state.1);
+    let names: HashMap<u32, String> = process_snapshot()?
+        .into_iter()
+        .map(|entry| (entry.process_id, entry.name))
+        .collect();
+    Ok(collected
+        .into_iter()
+        .filter_map(|(process_id, title)| {
+            names.get(&process_id).map(|name| PopupWindowInfo {
+                process_id,
+                process_name: name.clone(),
+                title,
+            })
+        })
+        .collect())
+}
+
+unsafe extern "system" fn enum_popup_window(window: HWND, lparam: LPARAM) -> BOOL {
+    // SAFETY: `lparam` points to the live `(own_pid, Vec)` tuple owned by `popup_windows` for the
+    // duration of the EnumWindows call.
+    let (own_pid, collected) = unsafe { &mut *(lparam.0 as *mut (u32, &mut Vec<(u32, String)>)) };
+    // SAFETY: `window` is a top-level window handle supplied by EnumWindows.
+    if !unsafe { IsWindowVisible(window) }.as_bool() {
+        return BOOL(1);
+    }
+    let length = unsafe { GetWindowTextLengthW(window) };
+    if length <= 0 {
+        return BOOL(1);
+    }
+    // SAFETY: `window` is valid and GWL_EXSTYLE reads its extended style bits.
+    let extended_style = unsafe { GetWindowLongW(window, GWL_EXSTYLE) };
+    if extended_style & WS_EX_TOOLWINDOW.0.cast_signed() != 0 {
+        return BOOL(1);
+    }
+    let mut process_id = 0_u32;
+    // SAFETY: `window` is valid and the out pointer is a valid u32.
+    unsafe { GetWindowThreadProcessId(window, Some(&raw mut process_id)) };
+    if process_id == 0 || process_id == *own_pid {
+        return BOOL(1);
+    }
+    let capacity = usize::try_from(length).unwrap_or(0).saturating_add(1);
+    let mut buffer = vec![0_u16; capacity];
+    // SAFETY: `buffer` has `capacity` u16 slots and `window` is valid.
+    let copied = unsafe { GetWindowTextW(window, &mut buffer) };
+    let copied = usize::try_from(copied).unwrap_or(0).min(buffer.len());
+    let title = String::from_utf16_lossy(&buffer[..copied]);
+    let trimmed = title.trim();
+    if !trimmed.is_empty() {
+        let truncated: String = trimmed.chars().take(120).collect();
+        collected.push((process_id, truncated));
+    }
+    BOOL(1)
+}
+
 fn visible_windows_by_process() -> Result<HashMap<u32, HWND>, WinError> {
     let mut collected: Vec<(u32, HWND)> = Vec::new();
     let data = &raw mut collected;
@@ -296,13 +376,26 @@ fn wide_string(buffer: &[u16]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{CloseResult, process_snapshot, request_close_process, strip_exe_suffix};
+    use super::{
+        CloseResult, popup_windows, process_snapshot, request_close_process, strip_exe_suffix,
+    };
 
     #[test]
     fn strips_exe_suffix_case_insensitively() {
         assert_eq!(strip_exe_suffix("notepad.exe"), "notepad");
         assert_eq!(strip_exe_suffix("FPM.EXE"), "FPM");
         assert_eq!(strip_exe_suffix("System"), "System");
+    }
+
+    #[test]
+    fn popup_scan_returns_without_own_windows() {
+        let windows = popup_windows(std::process::id()).expect("popup scan");
+        assert!(
+            windows
+                .iter()
+                .all(|window| window.process_id != std::process::id())
+        );
+        assert!(windows.iter().all(|window| !window.title.is_empty()));
     }
 
     #[test]

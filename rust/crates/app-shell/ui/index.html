@@ -115,6 +115,77 @@
         </div>
       </section>
 
+      <section class="card" id="protection-card" aria-labelledby="protection-heading" hidden>
+        <div class="row">
+          <h2 id="protection-heading">Protection</h2>
+          <button id="protection-refresh" type="button">Refresh status</button>
+        </div>
+        <div id="protection-banner" hidden>
+          <h3 id="protection-banner-title"></h3>
+          <p id="protection-banner-detail" class="status"></p>
+          <button id="protection-banner-action" type="button"></button>
+        </div>
+        <p id="protection-status" class="status" role="status">Not checked yet.</p>
+
+        <h3>Windows Defender</h3>
+        <p id="protection-defender-detail" class="note"></p>
+        <div class="inline-controls">
+          <button id="protection-quick-scan" type="button">Start quick scan</button>
+          <button id="protection-quick-cancel" type="button" disabled>Cancel scan</button>
+        </div>
+        <p id="protection-quick-status" class="status" role="status"></p>
+        <p id="protection-quick-elapsed" class="note"></p>
+        <ul id="protection-quick-history" class="cleanup-rows" aria-label="Quick scan history"></ul>
+
+        <h3>Windows Update</h3>
+        <p id="protection-update-detail" class="note"></p>
+        <button id="protection-check-updates" type="button">Check updates</button>
+
+        <h3>App pop-ups</h3>
+        <p id="protection-popup-summary" class="status" role="status">Scan to list apps that currently own visible windows.</p>
+        <div class="inline-controls">
+          <button id="protection-popup-scan" type="button">Scan pop-ups</button>
+          <button id="protection-popup-settings" type="button">Pop-up settings</button>
+          <button id="protection-popup-clear" type="button">Clear history</button>
+        </div>
+        <ul id="protection-popup-list" class="cleanup-rows" aria-label="Popup apps"></ul>
+        <div id="protection-allowed-wrap" hidden>
+          <h4>Allowed apps</h4>
+          <ul id="protection-allowed-list" class="cleanup-rows" aria-label="Allowed popup apps"></ul>
+        </div>
+
+        <h3>Hosts file</h3>
+        <p id="protection-hosts-path" class="note"></p>
+        <label for="protection-hosts-input">Domains to block</label>
+        <input id="protection-hosts-input" type="text" aria-label="Domains to block">
+        <div class="inline-controls">
+          <button id="protection-hosts-apply" type="button">Apply hosts block</button>
+          <button id="protection-hosts-remove" type="button">Remove hosts block</button>
+        </div>
+        <p id="protection-hosts-status" class="status" role="status"></p>
+
+        <h3>Network and speed</h3>
+        <p id="protection-network-summary" class="status" role="status"></p>
+        <div class="inline-controls">
+          <button id="protection-network-diag" type="button">Run network diagnostics</button>
+          <button id="protection-flush-dns" type="button">Flush DNS</button>
+        </div>
+        <label for="protection-speed-endpoint">Speed-test endpoint</label>
+        <input id="protection-speed-endpoint" type="text" aria-label="Speed-test endpoint">
+        <div class="inline-controls">
+          <button id="protection-speed-test" type="button">Run speed test</button>
+        </div>
+        <p id="protection-speed-result" class="status" role="status"></p>
+
+        <h3>Browser and taskbar</h3>
+        <p id="protection-browser-name" class="note"></p>
+        <div class="inline-controls">
+          <button id="protection-browser-settings" type="button">Default apps / browser</button>
+          <button id="protection-restore-apps" type="button">Restore default apps</button>
+          <button id="protection-taskbar" type="button">Repair taskbar</button>
+        </div>
+      </section>
+
       <section class="card" id="startup-card" aria-labelledby="startup-heading" hidden>
         <h2 id="startup-heading">Startup</h2>
         <p id="startup-subtitle" class="subtitle">Reading startup apps&#8230;</p>
@@ -620,6 +691,7 @@
   <script src="process.js"></script>
   <script src="boost.js"></script>
   <script src="health.js"></script>
+  <script src="protection.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
   <script src="disk.js"></script>

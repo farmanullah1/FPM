@@ -1,0 +1,72 @@
+[
+  {
+    "schema": 1,
+    "name": "protection-popups",
+    "input": {
+      "startMessage": "Windows Defender Quick Scan has been initiated in the background.",
+      "cancelMessage": "Windows Defender scan cancellation was requested.",
+      "startCalls": 7,
+      "seenCounts": [
+        1,
+        2
+      ]
+    },
+    "expected": {
+      "quickScan": {
+        "startStatus": "Windows Defender Quick Scan has been initiated in the background.",
+        "startMessageStatus": "Windows Defender Quick Scan has been initiated in the background.",
+        "historyAfterStart": 1,
+        "historyCapped": 5,
+        "cancelStatus": "Windows Defender scan cancellation was requested.",
+        "runningAfterCancel": false,
+        "historyAfterCancel": 5,
+        "startCalls": 7,
+        "cancelCalls": 1
+      },
+      "popups": {
+        "initialSummary": "Scan to list apps that currently own visible windows.",
+        "initialAllowed": [
+          "acrobat"
+        ],
+        "scanned": [
+          {
+            "processName": "notepad",
+            "windowTitle": "Untitled - Notepad",
+            "processId": 42,
+            "windowCount": 2,
+            "isAllowed": false,
+            "seenCount": 1,
+            "seenLabel": "First sighting"
+          },
+          {
+            "processName": "chrome",
+            "windowTitle": "Example - Chrome",
+            "processId": 43,
+            "windowCount": 1,
+            "isAllowed": false,
+            "seenCount": 2,
+            "seenLabel": "Seen 2\u00D7 in 30 days"
+          }
+        ],
+        "scanSummary": "2 app(s) own visible windows. Allowed apps stay in the list but are ignored; select Allowed again to revoke.",
+        "hasResults": true,
+        "allowSummary": "2 app(s) own visible windows. Allowed apps stay in the list but are ignored; select Allowed again to revoke.",
+        "notepadAllowed": true,
+        "allowedAfterAllow": [
+          "acrobat",
+          "notepad"
+        ],
+        "revokeSummary": "acrobat was removed from the allow list and will be listed again.",
+        "allowedAfterRevoke": [
+          "notepad"
+        ],
+        "hasAllowed": true,
+        "clearSummary": "Local 30-day sighting history cleared. Scan again to start a fresh count.",
+        "clearStatus": "Cleared the local pop-up sighting history.",
+        "hasAfterClear": false,
+        "sourceCountAfterClear": 0
+      }
+    },
+    "source": "ProtectionViewModel quick scan and popup monitor presentation"
+  }
+]

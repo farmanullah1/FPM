@@ -211,6 +211,28 @@ vector.
 - The pages were not viewed in Light/Dark screenshots at 360/460/640/1280; other locales fall back to English for the new strings; `cargo geiger` count was not captured; GitHub CI was not run; push was not done.
 
 
+## fpm-system / fpm-app-shell (card V10-R3-06)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Protection host | `ProtectionViewModel` hosts Defender, Windows Update, pop-up, hosts, network, speed and repair actions | The Rust Protection page hosts the same feature id and page key with live status/repair controls and honest unavailable states | Golden vectors cover banner, hosts, speed and pop-up logic; the 20-check UIA audit passed |
+| Defender and Windows Update | C# reads WMI/SecurityCenter2 and Windows Update service/reboot state | Rust reads `MSFT_MpComputerStatus`, falls back to `SecurityCenter2`, queries `wuauserv` and three pending-reboot registry locations | Read-only Windows probes stay in `fpm-win` or fixed PowerShell/`sc.exe` commands; live UI showed Defender healthy and a pending reboot |
+| Quick virus scan | C# starts/cancels Defender quick scan asynchronously | Rust dispatches fixed `Start-MpScan -ScanType QuickScan`/`Stop-MpScan` commands and tracks a bounded elapsed timer/history | No real quick scan was started by the UIA probe; the golden vector covers start/cancel status and history |
+| Pop-up scan | C# enumerates visible top-level windows and stores a 30-day allow/history set | Rust enumerates visible windows in `fpm-win`, groups and sorts sources, and persists allow/history JSON under the isolated data folder | Golden and live UIA cover grouping, allow/revoke, clear history and the live 4-app scan |
+| Hosts block | C# validates domains and applies/removes entries through an elevated helper | Rust validates exact domain and 100-item rules, but apply/remove report the elevated helper is unavailable | The UIA probe validates bad input and confirms the hosts file SHA-256 stays unchanged |
+| Network and speed | C# offers network diagnostics and a download-based speed test | Rust reports network diagnostics unavailable under L26 and validates a saved endpoint but does not download it | Network and speed actions do not use the network in the Rust build |
+| Settings/repair actions | C# opens Windows Settings and restarts Explorer | Rust opens fixed `ms-settings:*` URIs and restarts Explorer through a fixed command | The UIA probe does not open real Settings or restart Explorer; taskbar repair is implemented as a fixed command |
+
+## Not checked in V10-R3-06
+
+- Live Defender quick scan start/cancel, real host-file apply/remove and taskbar/Explorer restart
+  were not clicked by the UIA probe. Golden vectors cover the presentation logic and the hosts
+  file hash remained unchanged.
+- Live network diagnostics and the download-based speed test were not run under L26.
+- Light/Dark screenshots at 360/460/640/1280 and native-language/RTL review were not checked.
+- `cargo geiger`, GitHub CI and push were not checked.
+
+
 ## fpm-system / fpm-app-shell (card V10-R3-05)
 
 | Area | C# oracle | Rust port | Why / proof |

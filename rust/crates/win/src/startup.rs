@@ -8,7 +8,7 @@
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS};
 use windows::Win32::System::Registry::{
     HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_BINARY, REG_DWORD, REG_EXPAND_SZ,
-    REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
+    REG_MULTI_SZ, REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
     RegQueryValueExW,
 };
 
@@ -283,4 +283,36 @@ pub fn registry_dword(hive: RegHive, subkey: &str, name: &str) -> Result<Option<
     Ok(Some(u32::from_le_bytes([
         data[0], data[1], data[2], data[3],
     ])))
+}
+
+/// True when `subkey` exists under `hive` (`RegistryKey.OpenSubKey` non-null check).
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key cannot be opened.
+pub fn registry_key_exists(hive: RegHive, subkey: &str) -> Result<bool, WinError> {
+    Ok(open(hive, subkey)?.is_some())
+}
+
+/// True when a `REG_MULTI_SZ` value exists and holds at least one non-empty string
+/// (`PendingFileRenameOperations` check in `WindowsUpdateStatusService`).
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key or value cannot be read.
+pub fn registry_multi_string_present(
+    hive: RegHive,
+    subkey: &str,
+    name: &str,
+) -> Result<bool, WinError> {
+    let Some(key) = open(hive, subkey)? else {
+        return Ok(false);
+    };
+    let Some((kind, data)) = query_value(&key, name)? else {
+        return Ok(false);
+    };
+    if kind != REG_MULTI_SZ {
+        return Ok(false);
+    }
+    Ok(!decode_wide(&data).is_empty())
 }

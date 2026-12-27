@@ -10,9 +10,7 @@
 //! `contracts/golden/fpm-system/`. The Win32 process wrapper lives in `fpm-win`; the manager here
 //! holds the refusal rules, CPU sampling and the end/close flow so the shell can use a fake
 //! backend in tests.
-
 #![forbid(unsafe_code)]
-
 mod boost;
 mod boost_coordinator;
 mod boot_time;
@@ -39,6 +37,9 @@ mod manager;
 mod memory;
 mod memory_texts;
 mod model;
+mod protection;
+mod protection_actions;
+mod protection_popup;
 mod startup;
 mod storage_map;
 mod storage_map_measure;
@@ -53,7 +54,6 @@ mod windows_memory;
 mod windows_startup;
 #[cfg(windows)]
 mod windows_storage;
-
 pub use boost::{
     BOOST_BUTTON_TOOLTIP, BUSY_LABEL, BoostFillMode, BoostPhase, BoostPolicy, BoostTrigger,
     BoostVisual, CANCELLED_LABEL, CARD_TITLE, CONSENT_ALLOW_LABEL, CONSENT_CANCEL_LABEL,
@@ -69,39 +69,6 @@ pub use boot_time::{
     BOOT_EVENT_LABEL, BootPerformanceSample, BootTimeAvailability, BootTimeReport, HISTORY_DEPTH,
     RawBootEvent, SOURCE_TEXT, build_report, parse_boot_events, parse_iso_utc_seconds,
 };
-pub use list::{
-    SUGGESTED_COUNT, background, filter_and_sort, footprint_text, foreground, is_background,
-    is_user_app, suggested,
-};
-pub use manager::{
-    CANCEL_STATUS, CloseOutcome, CpuSampler, EndOutcome, INITIAL_SUMMARY, ProcessBackend,
-    ProcessManager, ProcessSample, REFUSAL_SESSION_ZERO, TerminateOutcome, close_result_message,
-    end_prompt, end_result_message, refusal, sort_tie_key,
-};
-pub use memory::{
-    MemoryPage, MemoryPressureLevel, MemoryReliefPlan, MemoryReliefResult, MemoryRow,
-    MemorySnapshot, MemoryTrimResult, ProcessMemoryItem, delta_bytes, is_protected_process,
-    pressure_for_load,
-};
-pub use memory_texts::{
-    CLEAR_LABEL, CLOSE_SELECTED_LABEL, COMPLETED_STATUS, CONFIRM_TITLE,
-    DEFAULT_PRESSURE_DESCRIPTION, EMPTY_PLAN_SUMMARY, HEALTHY_DESCRIPTION, HIGH_DESCRIPTION,
-    MODERATE_DESCRIPTION, NONE_STATUS, PAGE_SUBTITLE, PAGE_TITLE, PRESSURE_LABEL,
-    PRIVATE_BYTES_TOOLTIP, PROTECTED_NOTE, REFRESH_FAILED_STATUS, REFRESH_LABEL, RELIEF_HEADING,
-    RELIEF_SUBTITLE, SELECT_SAFE_LABEL, SYSTEM_MEMORY_HEADING, WORKING_SET_TOOLTIP,
-    relief_confirm_message, relief_report_text, relief_summary,
-};
-pub use model::{ICON_KEY, ProcessInfo, ROW_TEXT_SORT_OPTIONS, Tabs};
-pub use startup::{
-    FILTERS, INITIAL_HEADER, READ_ONLY_NOTE, StartupApp, StartupSource, approved_enabled,
-    baseline_ids, baseline_status, can_toggle, filter_apps, folder_entry_name, header_text,
-    impact_text, publisher_text, refresh_error, signature_text, source_text, toggle_message,
-    undo_done_status, undo_text,
-};
-pub use temp_clean::{
-    clean_safe_user_temp, clean_temp_roots, measure_temp_roots, reclaimable_temp_bytes,
-};
-
 pub use drive_health::{
     DISK_TABS, DriveHealthInfo, GROWTH_CLEAR_BODY, GROWTH_CLEAR_TITLE, GROWTH_HISTORY_CLEARED,
     GROWTH_INITIAL_SNAPSHOT, GROWTH_LIMITS_INVALID, GROWTH_NO_ALERTS, GROWTH_PAUSED,
@@ -163,11 +130,59 @@ pub use health_view::{
     NOT_CHECKED_CARD_SUBTITLE, NOT_RUN_DETAIL, SCANNING_DETAIL, StageWords,
     USAGE_TRACES_CARD_SUBTITLE, chip_positions, progress_text, rail_items, stage_words,
 };
+pub use list::{
+    SUGGESTED_COUNT, background, filter_and_sort, footprint_text, foreground, is_background,
+    is_user_app, suggested,
+};
+pub use manager::{
+    CANCEL_STATUS, CloseOutcome, CpuSampler, EndOutcome, INITIAL_SUMMARY, ProcessBackend,
+    ProcessManager, ProcessSample, REFUSAL_SESSION_ZERO, TerminateOutcome, close_result_message,
+    end_prompt, end_result_message, refusal, sort_tie_key,
+};
+pub use memory::{
+    MemoryPage, MemoryPressureLevel, MemoryReliefPlan, MemoryReliefResult, MemoryRow,
+    MemorySnapshot, MemoryTrimResult, ProcessMemoryItem, delta_bytes, is_protected_process,
+    pressure_for_load,
+};
+pub use memory_texts::{
+    CLEAR_LABEL, CLOSE_SELECTED_LABEL, COMPLETED_STATUS, CONFIRM_TITLE,
+    DEFAULT_PRESSURE_DESCRIPTION, EMPTY_PLAN_SUMMARY, HEALTHY_DESCRIPTION, HIGH_DESCRIPTION,
+    MODERATE_DESCRIPTION, NONE_STATUS, PAGE_SUBTITLE, PAGE_TITLE, PRESSURE_LABEL,
+    PRIVATE_BYTES_TOOLTIP, PROTECTED_NOTE, REFRESH_FAILED_STATUS, REFRESH_LABEL, RELIEF_HEADING,
+    RELIEF_SUBTITLE, SELECT_SAFE_LABEL, SYSTEM_MEMORY_HEADING, WORKING_SET_TOOLTIP,
+    relief_confirm_message, relief_report_text, relief_summary,
+};
+pub use model::{ICON_KEY, ProcessInfo, ROW_TEXT_SORT_OPTIONS, Tabs};
+pub use protection::{
+    DEFENDER_UNAVAILABLE, DNS_FLUSH_OK, DNS_FLUSHING, DefenderStatus, HOSTS_APPLY_UNAVAILABLE,
+    HostsFileState, MAX_HOSTS_DOMAINS, NETWORK_DIAGNOSTICS_UNAVAILABLE, ProtectionBanner,
+    QUICK_SCAN_CANCELLED, QUICK_SCAN_CANCELLING, QUICK_SCAN_DISPATCHED, QUICK_SCAN_HISTORY_LIMIT,
+    QUICK_SCAN_STARTED, QUICK_SCAN_STARTING, SPEED_TEST_UNAVAILABLE, UpdateStatus, checked_status,
+    describe_defender, dns_flush_failed, extract_command_executable, friendly_browser_name,
+    hosts_state_detail, parse_hosts_domains, protection_banner, push_quick_scan_history,
+    quick_scan_elapsed, quick_scan_error, quick_scan_history_line, update_status_text,
+    validate_speed_endpoint,
+};
+pub use protection_popup::{
+    POPUP_CLEAR_STATUS, POPUP_CLEAR_SUMMARY, POPUP_EMPTY_SUMMARY, POPUP_INITIAL_SUMMARY,
+    POPUP_SCANNING_SUMMARY, POPUP_UNAVAILABLE_SUMMARY, PopupSourceInfo, PopupWindow,
+    group_popup_sources, history_count, is_ignored_popup_process, popup_revoke_status,
+    popup_scan_summary, popup_toggle_status, record_sightings, seen_label, sorted_allowed,
+};
+pub use startup::{
+    FILTERS, INITIAL_HEADER, READ_ONLY_NOTE, StartupApp, StartupSource, approved_enabled,
+    baseline_ids, baseline_status, can_toggle, filter_apps, folder_entry_name, header_text,
+    impact_text, publisher_text, refresh_error, signature_text, source_text, toggle_message,
+    undo_done_status, undo_text,
+};
 pub use storage_map::{
     INITIAL_EMPTY_TEXT, INITIAL_SUMMARY_TEXT, StorageFolderItem, StorageMapState, TOP_FOLDER_COUNT,
     classify_folder, default_root, measuring_status, normalise_path, parent_path, path_root,
 };
 pub use storage_map_measure::{MEASURE_DEPTH, measure_storage_map, percent_of_drive};
+pub use temp_clean::{
+    clean_safe_user_temp, clean_temp_roots, measure_temp_roots, reclaimable_temp_bytes,
+};
 #[cfg(windows)]
 pub use windows::WindowsProcessBackend;
 #[cfg(windows)]
