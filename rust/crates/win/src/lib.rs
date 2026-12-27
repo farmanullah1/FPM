@@ -23,6 +23,7 @@ mod process;
 mod reg;
 mod startup;
 mod system;
+mod version;
 
 pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
@@ -44,3 +45,4 @@ pub use system::{
     CalendarDate, available_free_space, empty_recycle_bin, local_date, local_timestamp,
     process_is_running, recycle_bin_size, utc_date,
 };
+pub use version::file_version;

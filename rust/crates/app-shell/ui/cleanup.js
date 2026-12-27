@@ -158,6 +158,26 @@
     });
   }
 
+  function applyHandoff(command, request) {
+    S.tauriInvoke(command, { request: request })
+      .then(function (handoffPayload) {
+        var result = JSON.parse(handoffPayload);
+        (result.rows || []).forEach(function (row) {
+          var li = rowsEl.querySelector('.cleanup-row[data-number="' + row.number + '"]');
+          if (li) {
+            var box = li.querySelector('.cleanup-check');
+            if (box) { box.checked = Boolean(row.isSelected); }
+          }
+        });
+        setStatus(statusEl, result.statusMessage);
+        setStatus(selectionEl, result.selectionText || '');
+        resetReview();
+      })
+      .catch(function (err) {
+        setStatus(statusEl, String(err));
+      });
+  }
+
   function scan() {
     if (busy) {
       return;
@@ -175,23 +195,12 @@
         var pending = S.healthCleanupRequest;
         if (pending) {
           S.healthCleanupRequest = null;
-          S.tauriInvoke('cleanup_apply_health_request', { request: pending })
-            .then(function (healthPayload) {
-              var result = JSON.parse(healthPayload);
-              (result.rows || []).forEach(function (row) {
-                var li = rowsEl.querySelector('.cleanup-row[data-number="' + row.number + '"]');
-                if (li) {
-                  var box = li.querySelector('.cleanup-check');
-                  if (box) { box.checked = Boolean(row.isSelected); }
-                }
-              });
-              setStatus(statusEl, result.statusMessage);
-              setStatus(selectionEl, result.selectionText || '');
-              resetReview();
-            })
-            .catch(function (err) {
-              setStatus(statusEl, String(err));
-            });
+          applyHandoff('cleanup_apply_health_request', pending);
+        }
+        var agentPending = S.agentCleanupRequest;
+        if (agentPending) {
+          S.agentCleanupRequest = null;
+          applyHandoff('cleanup_apply_agent_request', agentPending);
         }
       })
       .catch(function (err) {

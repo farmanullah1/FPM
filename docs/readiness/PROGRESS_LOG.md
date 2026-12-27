@@ -4909,3 +4909,32 @@ FPM readiness is a local read-only check; troubleshoot runs synchronously.
 diagnostics (L26), elevated-helper commands, full C# test suite, Light/Dark screenshots at
 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push (not asked). **Next card:**
 V10-R3-08 (Agents).
+
+## V10-R3-08 — Agents (DONE 2026-12-27)
+
+| Item | Command / file | Result |
+|---|---|---|
+| `fpm-system` Agents logic | `rust/crates/system/src/agents_catalog.rs`, `agents_sandbox.rs`, `agents_models.rs`, `agents_page.rs` | Ten-entry catalog, path redaction/template expansion, startup matching, budget rule, Sandbox policy and `.wsb` XML, footprint models/report, page texts, netstat parser and redacted Markdown |
+| `fpm-win` version reader | `rust/crates/win/src/version.rs` | `file_version` reads Win32 version resources; every `unsafe` block has a `// SAFETY:` comment |
+| Shell discovery and commands | `rust/crates/app-shell/src/agents_data.rs`, `agents.rs`, `agents_actions.rs`, `main.rs` | Read-only discovery (catalog locations, process names, startup rows, folder sizes, netstat listening ports, registry edition, Sandbox executable); `agents_state`, `agents_refresh`, `agents_set_cache_budget`, `agents_clean_cache`, `agents_enable_sandbox`, `agents_create_sandbox`, `agents_run_in_sandbox`, `agents_export_footprint`, `agents_open_windows_features`, `agents_open_sandbox_folder`; `cleanup_apply_agent_request` in `cleanup.rs` |
+| Shell UI | `rust/crates/app-shell/ui/agents.js`, `index.html`, `nav.js`, `cleanup.js` | Agents card with Sandbox guidance/actions, installed agent rows, cache budget select, footprint sections, export status; Storage applies the agent cache handoff |
+| Golden vectors | `contracts/golden/fpm-system/agents-{catalog,sandbox,models,report}.json` from `app/tests/PCManager.Tests/AgentGoldenVectorExporterTests.cs` (+ `.Helpers.cs`) | 4 files / 4 vectors kept under 400 lines each; C# exporter export **1 passed**, normal compare **1 passed** |
+| Rust replay | `rust/crates/system/tests/agents_golden.rs`; `golden_coverage.rs` | 4 replay tests pass; `agents-*` expected 1 vector each |
+| C# gates | `dotnet build tests/PCManager.Tests/PCManager.Tests.csproj -nodeReuse:false -m:1 --no-restore`; full `dotnet test ... --no-build -nodeReuse:false` | Build 0 warnings / 0 errors; tests **1313 passed / 0 failed** |
+| Rust gates | `cargo fmt --all -- --check`; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked --offline -- -D warnings`; `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked --offline` | fmt 0; clippy 0; workspace test exit 0 |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-agents-uia.ps1` | **30/30 PASS** (`artifacts/v10-r3-08-agents-uia.csv`): loaded status, heading, Sandbox status/reason/guidance/options/edition, disabled Home action, Open Windows Features, Sandbox folder, restart note, budget label/select/text/alert, installed rows, disabled Run in sandbox, footprint heading/note/summary/privacy note/ports/folders/startup headings, export button/status/file/redacted report, refresh |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 299 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 15 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-08): Sandbox enable reports the missing
+elevated helper and uses an inline confirm; Create/Run are disabled on Windows Home and use the
+C# reason/guidance; cache handoff navigates to Storage and ticks matching rule rows after a scan
+instead of a C# filter view; Markdown export writes to the app data folder instead of a Save dialog;
+folder measurement skips symlink entries while C# skips all reparse points; Open Windows Features
+and Sandbox folder open fixed Windows programs when clicked.
+
+**Not checked:** live Sandbox enable/create/run (this PC is Windows Home; the action is disabled and
+the helper is absent), Open Windows Features and Sandbox folder clicks (not clicked to avoid
+launching external windows), Clean temporary files handoff (not clicked; rule-row ticking is
+covered by code and C# tests only), live Sandbox behavior on Pro/Enterprise, Light/Dark screenshots
+at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push (not asked). **Next card:**
+V10-R3-09 (Sensors).

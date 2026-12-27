@@ -223,7 +223,7 @@ vector.
 | Network and speed | C# offers network diagnostics and a download-based speed test | Rust reports network diagnostics unavailable under L26 and validates a saved endpoint but does not download it | Network and speed actions do not use the network in the Rust build |
 | Quick scan timing | C# awaits the Defender script on a background task and shows `Initiating Windows Defender Quick Scan...` with the Cancel button enabled while running | The Tauri command runs the fixed `Start-MpScan`/`Stop-MpScan` PowerShell call synchronously and returns the final status, so the intermediate initiating/cancelling labels and live elapsed timer are not observable; the history line format (`HH:mm · message`, 5 entries) matches | The script is bounded to 10/30 s and the pure quick-scan state/history is covered by `protection-popups.json`; Cancel is present but disabled outside a run |
 | Pop-up allow/revoke | C# re-enumerates visible windows after toggling an allow entry | The Rust page updates the allow list and the current rows immediately (`Allowed`/`Allow`); the next Scan pop-ups applies the new allow list | One fewer live window enumeration per toggle; grouping, allow labels, summaries and 30-day history match `protection-popups.json` |
-| Local pop-up files | C# stores the allow list and 30-day history under `%LOCALAPPDATA%\\FPM` with ISO timestamps | Rust stores `popup-allow.json` (compatible string array) and `popup-history.json` (Unix seconds per app) under the shell data folder (`FPM_DATA_DIR` in audits) | Existing allow-list JSON is compatible; a C# history file is not imported and starts a fresh 30-day count |
+| Local pop-up files | C# stores the allow list and 30-day history under `%LOCALAPPDATA%\FPM` with ISO timestamps | Rust stores `popup-allow.json` (compatible string array) and `popup-history.json` (Unix seconds per app) under the shell data folder (`FPM_DATA_DIR` in audits) | Existing allow-list JSON is compatible; a C# history file is not imported and starts a fresh 30-day count |
 | Speed-test endpoint save | C# saves a valid endpoint on each text edit | The Rust page saves the validated endpoint when Run speed test is clicked (invalid input is kept in the textbox and reported in the result line) | The endpoint is still persisted in settings; a valid edit is not saved until the run button is used |
 | Settings/repair actions | C# opens Windows Settings and restarts Explorer | Rust opens fixed `ms-settings:*` URIs and restarts Explorer through a fixed command | The UIA probe does not open real Settings or restart Explorer; taskbar repair is implemented as a fixed command |
 
@@ -272,5 +272,26 @@ vector.
   network diagnostics (L26), and elevated-helper fixes were not clicked by the UIA probe.
 - Restore-point creation succeeded/failed only through the honest missing-helper path.
 - Full C# test suite was not rerun (the exporter test passed export 1/1 and normal compare 1/1).
+- Light/Dark screenshots at 360/460/640/1280, native-language/RTL review, `cargo geiger`, GitHub CI
+  and push were not checked.
+
+## fpm-system / fpm-app-shell (card V10-R3-08)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Sandbox feature enable | C# confirms through the dialog service and runs `EnableSandboxFeature` through the typed elevated helper | The Rust page shows an inline `Enable Windows Sandbox?` confirm; Confirm calls `agents_enable_sandbox`, which returns `Windows Sandbox could not be enabled: The elevated helper is not built in the Rust app yet.`; Cancel reports `Cancelled before enabling Windows Sandbox.` | No Rust elevated helper yet; the gap is stated honestly. On this Windows Home PC `Enable Windows Sandbox` is hidden because the state is `HomeEdition` |
+| Sandbox create/run | C# writes a `.wsb` under the app data sandboxes folder and starts `WindowsSandbox.exe` after confirmation | The Rust page shows the same confirmation text inline; `agents_create_sandbox`/`agents_run_in_sandbox` return the Sandbox reason plus guidance when unavailable (Home), otherwise write the .wsb with the C# options and start `WindowsSandbox.exe`; buttons are disabled when the sandbox is unavailable | This PC is Windows Home, so the available-edition path was not clicked by the UIA audit; the `.wsb` XML builder matches the C# golden vector exactly |
+| Cache clean handoff | C# opens Deep cleanup filtered to the agent cache rule/path via the window service | `agents_clean_cache` returns a Storage navigation request; `cleanup.js` scans and `cleanup_apply_agent_request` clears other ticks and ticks rows whose rule id matches; normal review, approval and execution gates still apply | The Rust Storage page has no filter text box; rule-row ticking is the closest safe equivalent. Not clicked by the UIA audit |
+| Footprint export | C# shows a `SaveFileDialog` and writes the redacted Markdown to the chosen path | Rust writes `agent-footprint-{local timestamp}.md` under `FPM_DATA_DIR` (or `%LOCALAPPDATA%\FarmanullahPCManager`) and reports the full path in the status line | No Tauri dialog plugin is installed; the UIA audit verified the exported file title, table and privacy line inside the isolated data folder |
+| Folder size measurement | C# enumerates recursively with `AttributesToSkip = ReparsePoint` and caps at 250,000 files per root | Rust walks the fixed roots, skips symlink entries and caps at 250,000 files per root | A junction that Rust does not classify as a symlink could be followed; catalog roots are fixed app locations and no junction was present in the audit |
+| Sandbox folder/features buttons | C# launches `optionalfeatures.exe` and opens the sandboxes folder through the launcher | Rust starts fixed `optionalfeatures.exe` and `explorer.exe <data folder>\sandboxes` and returns the C# status texts | The UIA audit checks the buttons exist but does not click them, to avoid opening external windows |
+
+## Not checked in V10-R3-08
+
+- Live Sandbox enable/create/run, Open Windows Features, Sandbox folder and Clean temporary files
+  were not clicked by the UIA probe. This PC is Windows Home, so the sandbox action is disabled and
+  the elevated helper is absent.
+- The export save-location difference (app data folder instead of a Save dialog) was checked only
+  in the isolated data folder.
 - Light/Dark screenshots at 360/460/640/1280, native-language/RTL review, `cargo geiger`, GitHub CI
   and push were not checked.

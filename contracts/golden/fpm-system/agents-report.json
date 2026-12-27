@@ -1,0 +1,52 @@
+[
+  {
+    "schema": 1,
+    "name": "agents-report",
+    "input": {
+      "area": "report"
+    },
+    "expected": {
+      "agentFootprintReport": [
+        {
+          "measuredUtc": "2026-01-15T09:30:00Z",
+          "edition": "Core",
+          "totalBytes": 0,
+          "totalText": "0 B",
+          "measuredText": "Measured 2026-01-15 14:30"
+        },
+        {
+          "measuredUtc": "2026-01-15T09:30:00Z",
+          "edition": "Professional",
+          "totalBytes": 0,
+          "totalText": "0 B",
+          "measuredText": "Measured 2026-01-15 14:30"
+        },
+        {
+          "measuredUtc": "0001-01-01T00:00:00Z",
+          "edition": "Unavailable",
+          "totalBytes": 0,
+          "totalText": "0 B",
+          "measuredText": "Not measured"
+        }
+      ],
+      "agentDiscoveryResult": [
+        {
+          "installedCount": 1,
+          "runningCount": 0,
+          "cacheBytes": 536870912
+        },
+        {
+          "installedCount": 0,
+          "runningCount": 0,
+          "cacheBytes": 0
+        },
+        {
+          "installedCount": 3,
+          "runningCount": 2,
+          "cacheBytes": 3758096384
+        }
+      ]
+    },
+    "source": "AgentCatalog, AgentModels, SandboxPolicy"
+  }
+]

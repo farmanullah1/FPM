@@ -22,6 +22,10 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
         }
     }
     let expected = BTreeMap::from([
+        ("agents-catalog".to_owned(), 1_usize),
+        ("agents-models".to_owned(), 1_usize),
+        ("agents-report".to_owned(), 1_usize),
+        ("agents-sandbox".to_owned(), 1_usize),
         ("boost-consent".to_owned(), 1_usize),
         ("boost-runs".to_owned(), 1_usize),
         ("boost-texts".to_owned(), 1_usize),

@@ -1,0 +1,270 @@
+[
+  {
+    "schema": 1,
+    "name": "agents-catalog",
+    "input": {
+      "area": "catalog"
+    },
+    "expected": {
+      "catalog": [
+        {
+          "Id": "antigravity",
+          "Name": "Antigravity",
+          "Category": "Ide",
+          "CacheRuleId": "ai.antigravity",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Antigravity\\Antigravity.exe"
+          ],
+          "ProcessNames": [
+            "Antigravity"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Antigravity",
+            "%USERPROFILE%\\.antigravity",
+            "%USERPROFILE%\\.antigravity-ide"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Antigravity"
+          ]
+        },
+        {
+          "Id": "freebuff",
+          "Name": "Freebuff",
+          "Category": "Agent",
+          "CacheRuleId": "ai.freebuff",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Freebuff\\Freebuff.exe",
+            "%USERPROFILE%\\AppData\\Local\\Freebuff\\Freebuff.exe"
+          ],
+          "ProcessNames": [
+            "Freebuff",
+            "freebuff"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Freebuff",
+            "%USERPROFILE%\\.freebuff"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Freebuff"
+          ]
+        },
+        {
+          "Id": "omnirush",
+          "Name": "Omnirush",
+          "Category": "Agent",
+          "CacheRuleId": "",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Omnirush\\Omnirush.exe",
+            "%USERPROFILE%\\AppData\\Local\\Programs\\omnirush\\omnirush.exe"
+          ],
+          "ProcessNames": [
+            "Omnirush",
+            "omnirush"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Omnirush",
+            "%USERPROFILE%\\AppData\\Roaming\\omnirush",
+            "%USERPROFILE%\\.omnirush"
+          ],
+          "CacheRoots": []
+        },
+        {
+          "Id": "cursor",
+          "Name": "Cursor",
+          "Category": "Ide",
+          "CacheRuleId": "ai.cursor",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\cursor\\Cursor.exe",
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Cursor\\Cursor.exe"
+          ],
+          "ProcessNames": [
+            "Cursor"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Cursor",
+            "%USERPROFILE%\\.cursor"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Cursor"
+          ]
+        },
+        {
+          "Id": "vscode",
+          "Name": "Visual Studio Code",
+          "Category": "Ide",
+          "CacheRuleId": "ai.vscode",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+            "%PROGRAMFILES%\\Microsoft VS Code\\Code.exe"
+          ],
+          "ProcessNames": [
+            "Code"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Code",
+            "%USERPROFILE%\\AppData\\Roaming\\Code - Insiders"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Code",
+            "%USERPROFILE%\\AppData\\Roaming\\Code - Insiders"
+          ]
+        },
+        {
+          "Id": "windsurf",
+          "Name": "Windsurf",
+          "Category": "Ide",
+          "CacheRuleId": "ai.windsurf",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Windsurf\\Windsurf.exe"
+          ],
+          "ProcessNames": [
+            "Windsurf"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Windsurf",
+            "%USERPROFILE%\\.windsurf"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Windsurf"
+          ]
+        },
+        {
+          "Id": "claude",
+          "Name": "Claude",
+          "Category": "DesktopAssistant",
+          "CacheRuleId": "",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\AnthropicClaude\\claude.exe",
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Claude\\Claude.exe"
+          ],
+          "ProcessNames": [
+            "claude",
+            "Claude"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\Claude"
+          ],
+          "CacheRoots": []
+        },
+        {
+          "Id": "chatgpt",
+          "Name": "ChatGPT",
+          "Category": "DesktopAssistant",
+          "CacheRuleId": "",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\ChatGPT\\ChatGPT.exe"
+          ],
+          "ProcessNames": [
+            "ChatGPT"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\AppData\\Roaming\\ChatGPT"
+          ],
+          "CacheRoots": []
+        },
+        {
+          "Id": "ollama",
+          "Name": "Ollama",
+          "Category": "LocalModel",
+          "CacheRuleId": "",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Ollama\\ollama app.exe",
+            "%USERPROFILE%\\AppData\\Local\\Programs\\Ollama\\ollama.exe"
+          ],
+          "ProcessNames": [
+            "ollama app",
+            "ollama"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\.ollama\\models",
+            "%USERPROFILE%\\AppData\\Local\\Ollama"
+          ],
+          "CacheRoots": [
+            "%USERPROFILE%\\AppData\\Local\\Ollama"
+          ]
+        },
+        {
+          "Id": "lmstudio",
+          "Name": "LM Studio",
+          "Category": "LocalModel",
+          "CacheRuleId": "",
+          "ExecutablePaths": [
+            "%USERPROFILE%\\AppData\\Local\\Programs\\LM Studio\\LM Studio.exe"
+          ],
+          "ProcessNames": [
+            "LM Studio"
+          ],
+          "DataRoots": [
+            "%USERPROFILE%\\.lmstudio\\models",
+            "%USERPROFILE%\\.cache\\lm-studio\\models"
+          ],
+          "CacheRoots": []
+        }
+      ],
+      "matchesStartup": [
+        {
+          "agentId": "cursor",
+          "startupName": "Cursor",
+          "startupCommand": "C:\\Users\\person\\AppData\\Local\\Programs\\cursor\\Cursor.exe --startup",
+          "matches": true,
+          "expected": true
+        },
+        {
+          "agentId": "cursor",
+          "startupName": "Unrelated label",
+          "startupCommand": "C:\\Users\\person\\AppData\\Local\\Programs\\cursor\\Cursor.exe",
+          "matches": true,
+          "expected": true
+        },
+        {
+          "agentId": "cursor",
+          "startupName": "Spotify",
+          "startupCommand": "C:\\Users\\person\\AppData\\Roaming\\Spotify\\Spotify.exe",
+          "matches": false,
+          "expected": false
+        }
+      ],
+      "agentForStartup": [
+        {
+          "startupName": "Cursor",
+          "startupCommand": "C:\\Users\\person\\AppData\\Local\\Programs\\cursor\\Cursor.exe",
+          "agentId": "cursor",
+          "expected": "cursor"
+        },
+        {
+          "startupName": "Spotify",
+          "startupCommand": "C:\\Users\\person\\AppData\\Roaming\\Spotify\\Spotify.exe",
+          "agentId": "",
+          "expected": ""
+        }
+      ],
+      "isOverBudget": [
+        {
+          "cacheBytes": 3221225472,
+          "budgetBytes": 2147483648,
+          "overBudget": true,
+          "expected": true
+        },
+        {
+          "cacheBytes": 1073741824,
+          "budgetBytes": 2147483648,
+          "overBudget": false,
+          "expected": false
+        },
+        {
+          "cacheBytes": 2147483648,
+          "budgetBytes": 2147483648,
+          "overBudget": false,
+          "expected": false
+        },
+        {
+          "cacheBytes": 0,
+          "budgetBytes": 0,
+          "overBudget": false,
+          "expected": false
+        }
+      ]
+    },
+    "source": "AgentCatalog, AgentModels, SandboxPolicy"
+  }
+]

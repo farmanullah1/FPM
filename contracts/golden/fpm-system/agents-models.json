@@ -1,0 +1,145 @@
+[
+  {
+    "schema": 1,
+    "name": "agents-models",
+    "input": {
+      "area": "models"
+    },
+    "expected": {
+      "redactPath": [
+        {
+          "path": "C:\\Users\\person\\agent-config",
+          "redacted": "C:\\Users\\person\\agent-config"
+        },
+        {
+          "path": "C:\\Users\\person\\AppData\\Local\\Programs\\cursor\\cache",
+          "redacted": "C:\\Users\\person\\AppData\\Local\\Programs\\cursor\\cache"
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft VS Code\\Code.exe",
+          "redacted": "%PROGRAMFILES%\\Microsoft VS Code\\Code.exe"
+        },
+        {
+          "path": "",
+          "redacted": "Unavailable"
+        }
+      ],
+      "aiAgentInfo": [
+        {
+          "id": "cursor",
+          "name": "Cursor",
+          "category": "Ide",
+          "isInstalled": true,
+          "versionText": "1.2.3",
+          "isRunning": true,
+          "processCount": 1,
+          "cacheBytes": 3221225472,
+          "cacheRuleId": "ai.cursor",
+          "startupCount": 1,
+          "categoryText": "AI IDE",
+          "versionDisplay": "1.2.3",
+          "runningText": "Running \u00B7 1 process",
+          "cacheText": "3 GB",
+          "startupText": "1 startup entry",
+          "statusText": "Running \u00B7 1 process",
+          "canCleanCache": true
+        },
+        {
+          "id": "cursor",
+          "name": "Cursor",
+          "category": "Ide",
+          "isInstalled": false,
+          "versionText": "1.2.3",
+          "isRunning": false,
+          "processCount": 0,
+          "cacheBytes": 0,
+          "cacheRuleId": "",
+          "startupCount": 0,
+          "categoryText": "AI IDE",
+          "versionDisplay": "Not installed",
+          "runningText": "Not installed",
+          "cacheText": "Unavailable",
+          "startupText": "Unavailable",
+          "statusText": "Not installed",
+          "canCleanCache": false
+        },
+        {
+          "id": "ollama",
+          "name": "Ollama",
+          "category": "LocalModel",
+          "isInstalled": true,
+          "versionText": "0.5.0",
+          "isRunning": true,
+          "processCount": 2,
+          "cacheBytes": 536870912,
+          "cacheRuleId": "",
+          "startupCount": 0,
+          "categoryText": "Local model",
+          "versionDisplay": "0.5.0",
+          "runningText": "Running \u00B7 2 processes",
+          "cacheText": "512 MB",
+          "startupText": "No startup entry",
+          "statusText": "Running \u00B7 2 processes",
+          "canCleanCache": false
+        }
+      ],
+      "agentStartupFootprint": [
+        {
+          "agent": "Cursor",
+          "name": "Cursor",
+          "kind": "Startup entry",
+          "isEnabled": true,
+          "source": "HKCU Run",
+          "displayText": "Cursor \u00B7 Cursor \u00B7 HKCU Run \u00B7 enabled"
+        },
+        {
+          "agent": "Spotify",
+          "name": "Spotify",
+          "kind": "Task",
+          "isEnabled": false,
+          "source": "HKLM Run",
+          "displayText": "Spotify \u00B7 Spotify \u00B7 HKLM Run \u00B7 disabled"
+        }
+      ],
+      "agentFolderFootprint": [
+        {
+          "agent": "Cursor",
+          "path": "C:\\Users\\person\\.cursor\\cache",
+          "bytes": 4096,
+          "isCache": true,
+          "sizeText": "4 KB",
+          "kindText": "Cache folder",
+          "redactedPath": "C:\\Users\\person\\.cursor\\cache",
+          "automationName": "Cursor Cache folder 4 KB C:\\Users\\person\\.cursor\\cache"
+        },
+        {
+          "agent": "Cursor",
+          "path": "C:\\Users\\person\\agent-config",
+          "bytes": 8192,
+          "isCache": false,
+          "sizeText": "8 KB",
+          "kindText": "Data folder",
+          "redactedPath": "C:\\Users\\person\\agent-config",
+          "automationName": "Cursor Data folder 8 KB C:\\Users\\person\\agent-config"
+        }
+      ],
+      "agentPortFootprint": [
+        {
+          "port": 11434,
+          "protocol": "TCP",
+          "processName": "ollama",
+          "processId": 1234,
+          "displayText": "TCP 11434 \u00B7 ollama (PID 1234)"
+        },
+        {
+          "port": 8080,
+          "protocol": "TCP",
+          "processName": "Code",
+          "processId": 9999,
+          "displayText": "TCP 8080 \u00B7 Code (PID 9999)"
+        }
+      ]
+    },
+    "source": "AgentCatalog, AgentModels, SandboxPolicy"
+  }
+]

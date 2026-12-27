@@ -138,6 +138,9 @@
     if (typeof S.showTroubleshootCards === 'function') {
       S.showTroubleshootCards();
     }
+    if (typeof S.showAgentsCards === 'function') {
+      S.showAgentsCards();
+    }
     if (typeof S.showDiskCard === 'function') {
       S.showDiskCard();
     }

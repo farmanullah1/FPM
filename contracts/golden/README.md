@@ -135,6 +135,10 @@ Currently exported components:
 | `fpm-system` | `fpm-system/files-rules.json` | 1 | `FilesPageGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/files-ordering.json` | 1 | `FilesPageGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/restore-troubleshoot.json` | 1 | `RestoreTroubleshootGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/agents-catalog.json` | 1 | `AgentGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/agents-sandbox.json` | 1 | `AgentGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/agents-models.json` | 1 | `AgentGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/agents-report.json` | 1 | `AgentGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

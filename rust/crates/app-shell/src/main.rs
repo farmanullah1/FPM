@@ -6,6 +6,9 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod agents;
+mod agents_actions;
+mod agents_data;
 mod appearance;
 mod boost;
 mod cleanup;
@@ -649,9 +652,99 @@ fn troubleshoot_run(request: String) -> String {
     restore_troubleshoot::troubleshoot_run(&request)
 }
 
+/// Return the cached Agents page payload.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_state(state: tauri::State<'_, agents::AgentsState>) -> Result<String, String> {
+    agents::agents_state(&state)
+}
+
+/// Re-run read-only agent discovery and return the refreshed payload.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_refresh(state: tauri::State<'_, agents::AgentsState>) -> Result<String, String> {
+    agents::agents_refresh(&state)
+}
+
+/// Save the recommendation-only cache budget (`request` JSON `{gb}`).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_set_cache_budget(
+    state: tauri::State<'_, agents::AgentsState>,
+    request: String,
+) -> Result<String, String> {
+    agents::agents_set_cache_budget(&state, &request)
+}
+
+/// Open the Deep cleanup handoff for one agent cache (`request` JSON `{id}`).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_clean_cache(
+    state: tauri::State<'_, agents::AgentsState>,
+    request: String,
+) -> Result<String, String> {
+    agents::agents_clean_cache(&state, &request)
+}
+
+/// Report the missing elevated helper for enabling Windows Sandbox.
+#[tauri::command]
+fn agents_enable_sandbox() -> String {
+    agents_actions::agents_enable_sandbox()
+}
+
+/// Create a `.wsb` for the first installed agent and ask Windows Sandbox to start it.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_create_sandbox(
+    state: tauri::State<'_, agents::AgentsState>,
+    request: String,
+) -> Result<String, String> {
+    agents_actions::agents_create_sandbox(&state, &request)
+}
+
+/// Create a `.wsb` for one installed agent and ask Windows Sandbox to start it.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_run_in_sandbox(
+    state: tauri::State<'_, agents::AgentsState>,
+    request: String,
+) -> Result<String, String> {
+    agents_actions::agents_run_in_sandbox(&state, &request)
+}
+
+/// Write the redacted agent footprint Markdown report to the app data folder.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn agents_export_footprint(state: tauri::State<'_, agents::AgentsState>) -> Result<String, String> {
+    agents_actions::agents_export_footprint(&state)
+}
+
+/// Open Windows Features so Windows Sandbox can be ticked manually.
+#[tauri::command]
+fn agents_open_windows_features() -> String {
+    agents_actions::agents_open_windows_features()
+}
+
+/// Open the sandbox configuration folder.
+#[tauri::command]
+fn agents_open_sandbox_folder() -> String {
+    agents_actions::agents_open_sandbox_folder()
+}
+
+/// Applies an Agents cache handoff to the held Storage scan.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn cleanup_apply_agent_request(
+    state: tauri::State<'_, cleanup::CleanupState>,
+    request: String,
+) -> Result<String, String> {
+    cleanup::cleanup_apply_agent_request(&state, &request)
+}
+
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
+        .manage(agents::AgentsState::default())
         .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
         .manage(disk::DiskState::default())
@@ -671,6 +764,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cleanup_scan,
             cleanup_apply_mode,
             cleanup_apply_health_request,
+            cleanup_apply_agent_request,
             health_state,
             health_run,
             health_score_refresh,
@@ -750,7 +844,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             restore_action,
             troubleshoot_state,
             troubleshoot_select,
-            troubleshoot_run
+            troubleshoot_run,
+            agents_state,
+            agents_refresh,
+            agents_set_cache_budget,
+            agents_clean_cache,
+            agents_enable_sandbox,
+            agents_create_sandbox,
+            agents_run_in_sandbox,
+            agents_export_footprint,
+            agents_open_windows_features,
+            agents_open_sandbox_folder
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {

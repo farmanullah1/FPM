@@ -1,0 +1,80 @@
+[
+  {
+    "schema": 1,
+    "name": "agents-sandbox",
+    "input": {
+      "area": "sandbox"
+    },
+    "expected": {
+      "sandboxPolicy": [
+        {
+          "edition": "Core",
+          "sandboxExecutableExists": false,
+          "state": "HomeEdition",
+          "isAvailable": false,
+          "statusText": "Not available on Windows Home",
+          "reason": "Windows Sandbox is not available on Windows Home. FPM will not pretend to deploy one.",
+          "guidance": "Use a disposable virtual machine for risky agent work, or move to Windows Pro, Enterprise or Education. FPM does not enable Windows features or restart the PC."
+        },
+        {
+          "edition": "Professional",
+          "sandboxExecutableExists": false,
+          "state": "FeatureOff",
+          "isAvailable": false,
+          "statusText": "Windows Sandbox feature is off",
+          "reason": "Windows Sandbox is supported by this edition, but its optional feature is off.",
+          "guidance": "FPM can enable the optional feature with your confirmation, or open Windows Features for a manual tick. Either way, restart Windows before using the sandbox."
+        },
+        {
+          "edition": "Professional",
+          "sandboxExecutableExists": true,
+          "state": "Available",
+          "isAvailable": true,
+          "statusText": "Windows Sandbox is available",
+          "reason": "Windows Sandbox is enabled; FPM can generate a read-only .wsb and launch it.",
+          "guidance": "The sandbox uses a disposable Windows environment. Mapped host folders are read-only by default."
+        },
+        {
+          "edition": "",
+          "sandboxExecutableExists": false,
+          "state": "Unknown",
+          "isAvailable": false,
+          "statusText": "Windows Sandbox status could not be verified",
+          "reason": "Windows did not expose its edition, so FPM cannot verify Windows Sandbox.",
+          "guidance": "Open Windows Features to check whether Windows Sandbox is available on this PC."
+        }
+      ],
+      "buildSandboxConfiguration": [
+        {
+          "options": {
+            "readOnlyFolders": true,
+            "networking": false,
+            "clipboard": false,
+            "videoGpu": false,
+            "folders": [
+              {
+                "hostFolder": "C:\\AgentData",
+                "sandboxFolder": "C:\\Users\\WDAGUtilityAccount\\Desktop\\Data",
+                "readOnly": true
+              }
+            ],
+            "launchCommand": "cmd.exe /c start \u0022\u0022 \u0022C:\\Users\\WDAGUtilityAccount\\Desktop\\Agent\\Agent.exe\u0022"
+          },
+          "result": "\u003CConfiguration\u003E\r\n  \u003CVGpu\u003EDisable\u003C/VGpu\u003E\r\n  \u003CNetworking\u003EDisable\u003C/Networking\u003E\r\n  \u003CClipboardRedirection\u003EDisable\u003C/ClipboardRedirection\u003E\r\n  \u003CMappedFolders\u003E\r\n    \u003CMappedFolder\u003E\r\n      \u003CHostFolder\u003EC:\\AgentData\u003C/HostFolder\u003E\r\n      \u003CSandboxFolder\u003EC:\\Users\\WDAGUtilityAccount\\Desktop\\Data\u003C/SandboxFolder\u003E\r\n      \u003CReadOnly\u003Etrue\u003C/ReadOnly\u003E\r\n    \u003C/MappedFolder\u003E\r\n  \u003C/MappedFolders\u003E\r\n  \u003CLogonCommand\u003E\r\n    \u003CCommand\u003Ecmd.exe /c start \u0022\u0022 \u0022C:\\Users\\WDAGUtilityAccount\\Desktop\\Agent\\Agent.exe\u0022\u003C/Command\u003E\r\n  \u003C/LogonCommand\u003E\r\n\u003C/Configuration\u003E"
+        },
+        {
+          "options": {
+            "readOnlyFolders": true,
+            "networking": false,
+            "clipboard": false,
+            "videoGpu": false,
+            "folders": [],
+            "launchCommand": ""
+          },
+          "result": "\u003CConfiguration\u003E\r\n  \u003CVGpu\u003EDisable\u003C/VGpu\u003E\r\n  \u003CNetworking\u003EDisable\u003C/Networking\u003E\r\n  \u003CClipboardRedirection\u003EDisable\u003C/ClipboardRedirection\u003E\r\n  \u003CMappedFolders /\u003E\r\n\u003C/Configuration\u003E"
+        }
+      ]
+    },
+    "source": "AgentCatalog, AgentModels, SandboxPolicy"
+  }
+]

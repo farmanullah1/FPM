@@ -677,6 +677,71 @@
         </div>
       </section>
 
+      <section class="card" id="agents-card" aria-labelledby="agents-heading" hidden>
+        <div class="row">
+          <h2 id="agents-heading">Agent management</h2>
+          <button id="agents-refresh" type="button">Refresh</button>
+        </div>
+        <p id="agents-status" class="status" role="status">Measuring the installed agents and IDEs…</p>
+        <h3>Agent Security Sandbox</h3>
+        <p id="agents-sandbox-status" class="status"></p>
+        <p id="agents-sandbox-reason" class="note"></p>
+        <p id="agents-sandbox-guidance" class="note"></p>
+        <p id="agents-sandbox-options" class="note"></p>
+        <p id="agents-edition" class="note"></p>
+        <div class="inline-controls">
+          <button id="agents-create-sandbox" type="button">Create sandbox and deploy</button>
+          <button id="agents-enable-sandbox" type="button" hidden>Enable Windows Sandbox</button>
+          <button id="agents-open-features" type="button">Open Windows Features</button>
+          <button id="agents-open-folder" type="button">Sandbox folder</button>
+          <span id="agents-restart-note" class="note">Restart Windows after enabling the optional feature.</span>
+        </div>
+        <div id="agents-enable-confirm" hidden>
+          <p>Enable Windows Sandbox?</p>
+          <p class="note">FPM will ask Windows to enable the Containers-DisposableClientVM optional feature with DISM. Windows will request administrator permission. The command does not restart Windows; you must restart before the sandbox can run.</p>
+          <div class="inline-controls">
+            <button id="agents-enable-cancel" type="button">Cancel</button>
+            <button id="agents-enable-confirm-yes" type="button">Confirm</button>
+          </div>
+        </div>
+        <div id="agents-deploy-confirm" hidden>
+          <p id="agents-deploy-confirm-title">Create a Windows Sandbox for this agent?</p>
+          <p id="agents-deploy-confirm-body" class="note"></p>
+          <div class="inline-controls">
+            <button id="agents-deploy-cancel" type="button">Cancel</button>
+            <button id="agents-deploy-confirm-yes" type="button">Confirm</button>
+          </div>
+        </div>
+        <h3>Detected AI agents &amp; IDEs</h3>
+        <p id="agents-summary" class="note"></p>
+        <p class="note">Version, running state, supported temporary files and startup state come from this PC. Nothing is started, stopped or removed here.</p>
+        <div class="inline-controls">
+          <label for="agents-budget">Temporary files budget (GB)</label>
+          <select id="agents-budget" aria-label="Space for agent temporary files in gigabytes"></select>
+        </div>
+        <p id="agents-cache-budget" class="note"></p>
+        <p id="agents-cache-alert" class="note"></p>
+        <div id="agents-empty" hidden>
+          <p><strong>No supported agents detected</strong></p>
+          <p id="agents-empty-text" class="note"></p>
+          <button id="agents-refresh-empty" type="button">Refresh discovery</button>
+        </div>
+        <ul id="agents-list" class="cleanup-rows" aria-label="Detected AI agents list"></ul>
+        <h3>Agent footprint report</h3>
+        <p class="note">Read-only: startup entries, scheduled tasks, folder sizes and listening-port ownership.</p>
+        <p id="agents-footprint-summary" class="note"></p>
+        <button id="agents-export" type="button">Export redacted Markdown</button>
+        <h4>Starts with Windows</h4>
+        <ul id="agents-startup-list" class="cleanup-rows" aria-label="Agent startup entries list"></ul>
+        <h4>Scheduled tasks owned by agents</h4>
+        <ul id="agents-tasks-list" class="cleanup-rows" aria-label="Agent scheduled tasks list"></ul>
+        <h4>Folders they write to (sizes only)</h4>
+        <ul id="agents-folders-list" class="cleanup-rows" aria-label="Agent folders list"></ul>
+        <h4>Local listening ports owned by agent processes</h4>
+        <ul id="agents-ports-list" class="cleanup-rows" aria-label="Agent ports list"></ul>
+        <ul id="agents-notes-list" class="cleanup-rows" aria-label="Agent notes list"></ul>
+      </section>
+
       <section class="card" id="features-card" aria-labelledby="features-heading" hidden>
         <h2 id="features-heading" data-i18n="Shell_Features">Features</h2>
         <p class="subtitle" data-i18n="Shell_FeaturesIntro">Turn features on or off. Pages of off features are hidden everywhere.</p>
@@ -769,6 +834,7 @@
   <script src="protection.js"></script>
   <script src="restore.js"></script>
   <script src="troubleshoot.js"></script>
+  <script src="agents.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
   <script src="disk.js"></script>

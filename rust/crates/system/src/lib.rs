@@ -11,6 +11,10 @@
 //! holds the refusal rules, CPU sampling and the end/close flow so the shell can use a fake
 //! backend in tests.
 #![forbid(unsafe_code)]
+mod agents_catalog;
+mod agents_models;
+mod agents_page;
+mod agents_sandbox;
 mod boost;
 mod boost_coordinator;
 mod boot_time;
@@ -56,6 +60,24 @@ mod windows_memory;
 mod windows_startup;
 #[cfg(windows)]
 mod windows_storage;
+pub use agents_catalog::{
+    AgentCategory, AiAgentDefinition, CACHE_BUDGET_OPTIONS, DEFAULT_CACHE_BUDGET_BYTES,
+    RedactionRoots, agent_for_startup, catalog as agent_catalog, expand_definition, expand_path,
+    find as find_agent, is_over_budget, matches_startup, redact_path,
+};
+pub use agents_models::{
+    AgentDiscoveryResult, AgentFolderFootprint, AgentFootprintReport, AgentPortFootprint,
+    AgentStartupFootprint, AiAgentInfo,
+};
+pub use agents_page::{
+    ListeningPort, build_markdown, cache_alert_text, cache_budget_bytes, cache_budget_gb,
+    cache_budget_text, empty_text, footprint_summary, parse_listening_ports, parse_utc_seconds,
+    summary_text,
+};
+pub use agents_sandbox::{
+    SandboxAvailability, SandboxAvailabilityState, SandboxMappedFolder, SandboxOptions,
+    build_sandbox_configuration, evaluate_sandbox,
+};
 pub use boost::{
     BOOST_BUTTON_TOOLTIP, BUSY_LABEL, BoostFillMode, BoostPhase, BoostPolicy, BoostTrigger,
     BoostVisual, CANCELLED_LABEL, CARD_TITLE, CONSENT_ALLOW_LABEL, CONSENT_CANCEL_LABEL,

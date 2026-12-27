@@ -126,6 +126,45 @@ pub fn cleanup_apply_health_request(state: &CleanupState, request: &str) -> Resu
     .to_string())
 }
 
+/// Applies an Agents cache handoff to the held scan and returns the ticked rows.
+///
+/// `request` is JSON `{RuleId, Application, CachePath}` from the Agents page. Only rows whose
+/// rule id matches are ticked; approval and execution still run through the normal cleanup gate.
+///
+/// # Errors
+///
+/// Returns a message when no scan is held, the request JSON is invalid or the lock fails.
+pub fn cleanup_apply_agent_request(state: &CleanupState, request: &str) -> Result<String, String> {
+    let request: Value = serde_json::from_str(request)
+        .map_err(|err| format!("Invalid agent cleanup request: {err}"))?;
+    let rule_id = request
+        .get("ruleId")
+        .or_else(|| request.get("RuleId"))
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let mut session = state.lock()?;
+    let Some(scan) = session.scan.as_mut() else {
+        return Err("There is nothing to select. Scan first.".to_owned());
+    };
+    let mut ticked = 0_usize;
+    for row in &mut scan.items {
+        let matches = !rule_id.is_empty() && row.rule.id.eq_ignore_ascii_case(rule_id);
+        row.is_selected = matches;
+        if matches {
+            ticked += 1;
+        }
+    }
+    let rows: Vec<Value> = scan.items.iter().map(scan_row_json).collect();
+    let selection = summarize_all(&scan.items);
+    Ok(json!({
+        "statusMessage": format!("Agent cache selection applied: {ticked} row(s) ticked."),
+        "rows": rows,
+        "selectionText": selection.summary_text(),
+        "deleteButtonText": delete_button_text(selection.count, &selection.size_text()),
+    })
+    .to_string())
+}
+
 /// Summarizes the ticked rows for the sticky bar without changing the scan.
 ///
 /// `request` is JSON `{selectedNumbers}`.
