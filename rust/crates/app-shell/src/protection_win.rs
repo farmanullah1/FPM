@@ -212,8 +212,7 @@ pub fn read_browser_name() -> String {
             "ProgId",
         ) {
             Ok(Some(value)) if !value.trim().is_empty() => value,
-            Ok(_) => return "Not configured".to_owned(),
-            Err(_) => return "Not detected".to_owned(),
+            Ok(_) | Err(_) => return "Not configured".to_owned(),
         };
         let command = fpm_win::registry_string(
             RegHive::ClassesRoot,

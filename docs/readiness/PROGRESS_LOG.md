@@ -4871,11 +4871,11 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 |---|---|---|
 | C# oracle read | `ProtectionViewModel.cs`, `ProtectionView.xaml`, protection/hosts/network/repair/popup services and popup tests | Status banner, Defender/Update texts, quick scan, pop-up grouping/history, hosts validation, network/speed and repair actions captured |
 | Golden vectors | `ProtectionGoldenVectorExporterTests.cs`; `contracts/golden/fpm-system/{protection,protection-popups}.json` | C# exporter tests **2/2 passed**; Rust protection golden tests and popup golden test pass; **53 files / 154 vectors** in the fpm-system golden set |
-| Rust logic | `rust/crates/system/src/{protection.rs,protection_popup.rs}` and tests | Defender/Update/banner, hosts/speed validation, quick-scan history and pop-up grouping/history pure logic |
+| Rust logic | `rust/crates/system/src/{protection.rs,protection_actions.rs,protection_popup.rs}` and tests | Defender/Update/banner, hosts/speed validation, quick-scan history and pop-up grouping/history pure logic |
 | Windows / shell | `rust/crates/win` read-only/process helpers; `rust/crates/app-shell/src/protection*.rs`, settings endpoint field and Protection UI | Live status, fixed scan/settings commands, pop-up allow/history and honest unavailable hosts/network/speed states |
-| UIA audit | `tools/audit-shell-protection-uia.ps1` | **20/20 PASS**; live refresh/banner/Defender/Update, popup scan/clear, hosts validation/helper unavailable, DNS flush, speed validation/unavailable and hosts hash unchanged |
+| UIA audit | `tools/audit-shell-protection-uia.ps1` | **21/21 PASS** (re-run 2026-12-27: `Checked at HH:mm.`, live refresh/banner/Defender/Update, popup scan/clear, hosts validation/helper unavailable, DNS flush, speed validation/unavailable and hosts hash unchanged) |
 | C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; Protection exporter filter | C# build **0 warnings / 0 errors**; exporter tests **2/2 passed** |
-| Rust gates | `cargo fmt --check`; `cargo clippy -p fpm-system -p fpm-app-shell --all-targets --locked -- -D warnings`; `cargo test -p fpm-system --locked`; UIA | fmt 0; targeted clippy 0; `fpm-system` protection vectors and full crate tests pass; UIA 20/20 |
+| Rust gates | `cargo fmt --check`; `cargo clippy -p fpm-system -p fpm-app-shell --all-targets --locked -- -D warnings`; `cargo test -p fpm-system --locked`; UIA | fmt 0; targeted clippy 0; `fpm-system` protection vectors and full crate tests pass; UIA 21/21 |
 | Repo gates | `python tools/repo-audit.py`; `python tools/ignore-check.py` | repo-audit result 0 errors / warnings as reported in the tool output; ignore-check **0 problems** after removing generated Tauri `gen/` |
 
 **Not checked:** real Defender quick scan and cancellation, real hosts apply/remove, real taskbar repair,

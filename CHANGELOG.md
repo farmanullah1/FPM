@@ -10,7 +10,7 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
   pop-up grouping/allow/history, hosts validation, DNS flush, network/speed unavailable states
   and fixed Windows repair actions. Exported C# protection vectors and replayed them in Rust.
   C# build 0/0 and Protection exporter tests **2/2** pass; targeted Rust fmt/clippy and
-  `fpm-system` tests pass; Protection UIA **20/20 PASS** with the hosts file SHA-256 unchanged.
+  `fpm-system` tests pass; Protection UIA **21/21 PASS** with the hosts file SHA-256 unchanged.
   One full-workspace vendored MDM timing assertion failed initially and passed on isolated rerun
   (1/1). Recorded differences and not-checked items in `docs/dev/PORT_DIFFERENCES.md`.
 

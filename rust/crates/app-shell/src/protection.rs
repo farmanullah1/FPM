@@ -13,7 +13,7 @@ use fpm_system::{
     DefenderStatus, HostsFileState, NETWORK_DIAGNOSTICS_UNAVAILABLE, POPUP_INITIAL_SUMMARY,
     ProtectionBanner, QUICK_SCAN_CANCELLING, QUICK_SCAN_STARTING, UpdateStatus, checked_status,
     hosts_state_detail, protection_banner, push_quick_scan_history, quick_scan_elapsed,
-    quick_scan_error, quick_scan_history_line, sorted_allowed,
+    quick_scan_history_line, sorted_allowed,
 };
 
 use crate::protection_win;
@@ -73,6 +73,7 @@ pub(crate) fn local_hour_minute() -> String {
         fpm_win::local_timestamp(SystemTime::now())
             .ok()
             .and_then(|stamp| fpm_system::local_minute_of_timestamp(&stamp))
+            .and_then(|minute| minute.split_once(' ').map(|(_, time)| time.to_owned()))
             .unwrap_or_default()
     }
     #[cfg(not(windows))]
@@ -139,6 +140,19 @@ pub(crate) fn save_speed_endpoint(endpoint: &str) {
 pub(crate) fn payload(session: &mut Session) -> String {
     if session.speed_endpoint.is_empty() {
         session.speed_endpoint = load_speed_endpoint();
+    }
+    if session.quick_status.is_empty() {
+        "No quick scan has been requested.".clone_into(&mut session.quick_status);
+    }
+    if session.speed_result.is_empty() {
+        "Not run yet. The test downloads from the endpoint above."
+            .clone_into(&mut session.speed_result);
+    }
+    if session.defender_detail.is_empty() {
+        "Checking...".clone_into(&mut session.defender_detail);
+    }
+    if session.update_detail.is_empty() {
+        "Checking...".clone_into(&mut session.update_detail);
     }
     let elapsed = session
         .quick_started
@@ -236,9 +250,6 @@ pub fn protection_state(state: &ProtectionState) -> Result<String, String> {
     if session.status_message.is_empty() {
         "Not checked yet.".clone_into(&mut session.status_message);
     }
-    if session.quick_elapsed.is_empty() {
-        session.quick_elapsed = quick_scan_elapsed(0);
-    }
     if session.network_summary.is_empty() {
         NETWORK_DIAGNOSTICS_UNAVAILABLE.clone_into(&mut session.network_summary);
     }
@@ -311,8 +322,12 @@ fn quick_scan_cancel(session: &mut Session) {
             );
         }
         Err(error) => {
-            session.quick_status = quick_scan_error(&error);
-            session.status_message = session.quick_status.clone();
+            session.quick_status.clone_from(&error);
+            session.status_message.clone_from(&error);
+            push_quick_scan_history(
+                &mut session.quick_history,
+                quick_scan_history_line(&local_hour_minute(), &error),
+            );
         }
     }
     session.quick_running = false;

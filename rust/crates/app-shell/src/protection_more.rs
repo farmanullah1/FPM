@@ -95,7 +95,7 @@ pub fn protection_speed_test(state: &ProtectionState, request: &str) -> Result<S
         }
         Err(error) => {
             session.speed_result.clone_from(&error);
-            session.status_message = error;
+            "Speed test failed.".clone_into(&mut session.status_message);
         }
     }
     Ok(payload(&mut session))
