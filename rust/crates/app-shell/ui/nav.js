@@ -132,6 +132,12 @@
     if (typeof S.showProtectionCards === 'function') {
       S.showProtectionCards();
     }
+    if (typeof S.showRestoreCards === 'function') {
+      S.showRestoreCards();
+    }
+    if (typeof S.showTroubleshootCards === 'function') {
+      S.showTroubleshootCards();
+    }
     if (typeof S.showDiskCard === 'function') {
       S.showDiskCard();
     }

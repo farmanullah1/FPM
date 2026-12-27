@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port card V10-R3-07 DONE (2026-12-27) — Restore and Troubleshoot**: `fpm-system` adds the Restore timeline/default-settings helpers and Troubleshoot category catalog, validators and result texts; `fpm-app-shell` adds `restore_state`, `restore_action`, `troubleshoot_state`, `troubleshoot_select` and `troubleshoot_run`, plus the Restore page (Default settings rows with honest `Baseline unavailable`, restore points/System Protection status, create-restore-point confirm/cancel and missing-helper failure, Undo timeline filters) and Troubleshoot page (category buttons, fix list, preview/confirm, Cancel and result line). C# exporter `RestoreTroubleshootGoldenVectorExporterTests` exported `contracts/golden/fpm-system/restore-troubleshoot.json` (1 vector: 13 fixes, 8 validators, 3 timeline entries, result constants) and replays in two Rust tests. Gates: C# exporter export 1/1 and normal compare 1/1; fmt/clippy clean; workspace Rust tests pass; `tools/audit-shell-restore-troubleshoot-uia.ps1` **26/26 PASS**; registry-check 64/5; repo-audit 0 errors / 299 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 15 guarded crates. Differences recorded in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-07). Next card: V10-R3-08 (Agents).
+
 - **Rust port card V10-R3-06 DONE (2026-12-27) — Protection**: added the Rust Protection page
   pure logic and shell surface for Defender status, Windows Update, quick-scan start/cancel,
   pop-up grouping/allow/history, hosts validation, DNS flush, network/speed unavailable states

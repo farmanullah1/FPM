@@ -1,0 +1,254 @@
+[
+  {
+    "schema": 1,
+    "name": "restore-troubleshoot",
+    "input": {
+      "category": "Internet",
+      "timelineType": "Cleanup",
+      "timelineDate": "Last 7 days"
+    },
+    "expected": {
+      "catalog": [
+        {
+          "Id": "network-diagnose",
+          "Category": "Internet",
+          "Title": "Diagnose network",
+          "Explanation": "Tests the active adapter, gateway, DNS and public internet endpoints.",
+          "Preview": "Run read-only network diagnostics. No network settings are changed.",
+          "RequiresElevation": false,
+          "HelperCommand": null,
+          "Action": null,
+          "ServiceName": null,
+          "Volume": null
+        },
+        {
+          "Id": "network-flush-dns",
+          "Category": "Internet",
+          "Title": "Flush DNS",
+          "Explanation": "Clears the local DNS resolver cache.",
+          "Preview": "Run ipconfig /flushdns through the existing network diagnostic service.",
+          "RequiresElevation": false,
+          "HelperCommand": null,
+          "Action": null,
+          "ServiceName": null,
+          "Volume": null
+        },
+        {
+          "Id": "update-restart-services",
+          "Category": "Windows Update",
+          "Title": "Restart Windows Update services",
+          "Explanation": "Restarts wuauserv and bits only.",
+          "Preview": "Restart the two allow-listed Windows Update services through the elevated helper.",
+          "RequiresElevation": true,
+          "HelperCommand": "RestartService",
+          "Action": "",
+          "ServiceName": "wuauserv",
+          "Volume": ""
+        },
+        {
+          "Id": "taskbar-restart-explorer",
+          "Category": "Taskbar",
+          "Title": "Restart Explorer",
+          "Explanation": "Restarts the Windows shell to rebuild the taskbar and Start experience.",
+          "Preview": "Run the existing taskbar repair that restarts explorer.exe.",
+          "RequiresElevation": false,
+          "HelperCommand": null,
+          "Action": null,
+          "ServiceName": null,
+          "Volume": null
+        },
+        {
+          "Id": "sfc-verify",
+          "Category": "System files",
+          "Title": "Check system files",
+          "Explanation": "Runs SFC verify-only to report missing or changed protected files.",
+          "Preview": "Run sfc.exe /verifyonly through the elevated helper.",
+          "RequiresElevation": true,
+          "HelperCommand": "RunSfc",
+          "Action": "VerifyOnly",
+          "ServiceName": "",
+          "Volume": ""
+        },
+        {
+          "Id": "sfc-repair",
+          "Category": "System files",
+          "Title": "Repair system files",
+          "Explanation": "Runs SFC scan now to repair protected system files.",
+          "Preview": "Run sfc.exe /scannow through the elevated helper.",
+          "RequiresElevation": true,
+          "HelperCommand": "RunSfc",
+          "Action": "ScanNow",
+          "ServiceName": "",
+          "Volume": ""
+        },
+        {
+          "Id": "dism-scan",
+          "Category": "System files",
+          "Title": "Scan component store",
+          "Explanation": "Checks the Windows component store for corruption.",
+          "Preview": "Run dism.exe /Online /Cleanup-Image /ScanHealth.",
+          "RequiresElevation": true,
+          "HelperCommand": "RunDism",
+          "Action": "ScanHealth",
+          "ServiceName": "",
+          "Volume": ""
+        },
+        {
+          "Id": "dism-restore",
+          "Category": "System files",
+          "Title": "Restore component store",
+          "Explanation": "Runs DISM RestoreHealth. This can take a long time.",
+          "Preview": "Run dism.exe /Online /Cleanup-Image /RestoreHealth.",
+          "RequiresElevation": true,
+          "HelperCommand": "RunDism",
+          "Action": "RestoreHealth",
+          "ServiceName": "",
+          "Volume": ""
+        },
+        {
+          "Id": "audio-restart",
+          "Category": "Audio",
+          "Title": "Restart audio service",
+          "Explanation": "Restarts audiosrv only.",
+          "Preview": "Restart the allow-listed audiosrv service.",
+          "RequiresElevation": true,
+          "HelperCommand": "RestartService",
+          "Action": "",
+          "ServiceName": "audiosrv",
+          "Volume": ""
+        },
+        {
+          "Id": "bluetooth-restart",
+          "Category": "Bluetooth",
+          "Title": "Restart Bluetooth service",
+          "Explanation": "Restarts bthserv only.",
+          "Preview": "Restart the allow-listed bthserv service.",
+          "RequiresElevation": true,
+          "HelperCommand": "RestartService",
+          "Action": "",
+          "ServiceName": "bthserv",
+          "Volume": ""
+        },
+        {
+          "Id": "printer-restart",
+          "Category": "Printer",
+          "Title": "Restart print spooler",
+          "Explanation": "Restarts Spooler only.",
+          "Preview": "Restart the allow-listed spooler service.",
+          "RequiresElevation": true,
+          "HelperCommand": "RestartService",
+          "Action": "",
+          "ServiceName": "Spooler",
+          "Volume": ""
+        },
+        {
+          "Id": "disk-chkdsk",
+          "Category": "Disk",
+          "Title": "Scan system drive",
+          "Explanation": "Runs the online read-only CHKDSK scan mode.",
+          "Preview": "Run chkdsk.exe C:\\ /scan. No /f or /r fix is included.",
+          "RequiresElevation": true,
+          "HelperCommand": "ChkdskScan",
+          "Action": "",
+          "ServiceName": "",
+          "Volume": "C:"
+        },
+        {
+          "Id": "fpm-readiness",
+          "Category": "FPM",
+          "Title": "Check FPM readiness",
+          "Explanation": "Checks helper, logs, rule packs and storage thresholds.",
+          "Preview": "Run the read-only maintenance readiness check.",
+          "RequiresElevation": false,
+          "HelperCommand": null,
+          "Action": null,
+          "ServiceName": null,
+          "Volume": null
+        }
+      ],
+      "validators": [
+        {
+          "ok": true,
+          "action": "VerifyOnly",
+          "service": "",
+          "volume": ""
+        },
+        {
+          "ok": true,
+          "action": "ScanNow",
+          "service": "",
+          "volume": ""
+        },
+        {
+          "ok": false,
+          "action": "",
+          "service": "",
+          "volume": ""
+        },
+        {
+          "ok": true,
+          "action": "RestoreHealth",
+          "service": "",
+          "volume": ""
+        },
+        {
+          "ok": true,
+          "action": "",
+          "service": "wuauserv",
+          "volume": ""
+        },
+        {
+          "ok": false,
+          "action": "",
+          "service": "",
+          "volume": ""
+        },
+        {
+          "ok": true,
+          "action": "",
+          "service": "",
+          "volume": "C:"
+        },
+        {
+          "ok": false,
+          "action": "",
+          "service": "",
+          "volume": ""
+        }
+      ],
+      "timeline": [
+        {
+          "Id": "quarantine:q1",
+          "Type": "Cleanup",
+          "Title": "cache.bin",
+          "UndoAvailable": true,
+          "ActionText": "Restore",
+          "Reason": ""
+        },
+        {
+          "Id": "cleanup:p1",
+          "Type": "Cleanup",
+          "Title": "Cleanup run",
+          "UndoAvailable": false,
+          "ActionText": "View report",
+          "Reason": "The report can be reviewed, but permanent deletions are not reversible."
+        },
+        {
+          "Id": "restore-point:last",
+          "Type": "Restore point",
+          "Title": "FPM restore point request",
+          "UndoAvailable": false,
+          "ActionText": "Open System Protection",
+          "Reason": "Windows owns the restore-point list."
+        }
+      ],
+      "cancel": "Fix cancelled. Nothing was run.",
+      "preview": "Choose a category, then review one fix.",
+      "runPrefix": "Running ",
+      "declined": "SKIPPED_ELEVATION",
+      "verified": "Verified",
+      "failed": "Failed"
+    },
+    "source": "TroubleshootCatalog, TroubleshootCommandValidator and Restore timeline"
+  }
+]

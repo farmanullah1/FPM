@@ -8,7 +8,7 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::time::SystemTime;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use fpm_cleanup::{
     CleanupHistoryService, MissingRestorePointHelper, QuarantineService, RestorePointService,
@@ -120,6 +120,12 @@ pub fn cleanup_overview() -> String {
                 "title": row.title,
                 "detail": row.detail,
                 "occurredText": format_local_minute(row.occurred_utc),
+                "occurredUnix": row
+                    .occurred_utc
+                    .duration_since(UNIX_EPOCH)
+                    .ok()
+                    .and_then(|duration| i64::try_from(duration.as_secs()).ok())
+                    .unwrap_or(0),
                 "undoAvailable": row.undo_available,
                 "actionText": row.action_text,
                 "reason": row.reason,

@@ -26,6 +26,7 @@ mod protection_commands;
 mod protection_more;
 mod protection_popup;
 mod protection_win;
+mod restore_troubleshoot;
 mod shell;
 mod startup;
 mod undo;
@@ -614,6 +615,40 @@ fn close_window(window: tauri::Window) -> Result<(), String> {
     window.close().map_err(|err| err.to_string())
 }
 
+/// Return the Restore page payload.
+#[tauri::command]
+fn restore_state() -> String {
+    restore_troubleshoot::restore_state()
+}
+
+/// Run one Restore page action (`request` JSON `{action}`).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn restore_action(request: String) -> String {
+    restore_troubleshoot::restore_action(&request)
+}
+
+/// Return the Troubleshoot catalog payload for one category.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn troubleshoot_state(category: String) -> String {
+    restore_troubleshoot::troubleshoot_state(&category)
+}
+
+/// Select one Troubleshoot fix and return its confirmation preview.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn troubleshoot_select(request: String) -> String {
+    restore_troubleshoot::troubleshoot_select(&request)
+}
+
+/// Run one approved direct action or report an elevated-helper unavailable state.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn troubleshoot_run(request: String) -> String {
+    restore_troubleshoot::troubleshoot_run(&request)
+}
+
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
@@ -710,7 +745,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             files_open_location,
             minimize_window,
             toggle_maximize,
-            close_window
+            close_window,
+            restore_state,
+            restore_action,
+            troubleshoot_state,
+            troubleshoot_select,
+            troubleshoot_run
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {

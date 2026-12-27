@@ -134,6 +134,7 @@ Currently exported components:
 | `fpm-system` | `fpm-system/storage-map-texts.json` | 1 | `StorageMapGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/files-rules.json` | 1 | `FilesPageGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/files-ordering.json` | 1 | `FilesPageGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/restore-troubleshoot.json` | 1 | `RestoreTroubleshootGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 

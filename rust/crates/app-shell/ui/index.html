@@ -115,6 +115,81 @@
         </div>
       </section>
 
+      <section class="card" id="restore-card" aria-labelledby="restore-heading" hidden>
+        <div class="row">
+          <h2 id="restore-heading">Restore</h2>
+          <button id="restore-refresh" type="button">Refresh</button>
+        </div>
+        <div class="inline-controls">
+          <button id="restore-tab-defaults" type="button" aria-pressed="true">Default settings</button>
+          <button id="restore-tab-timeline" type="button" aria-pressed="false">Undo &amp; recovery</button>
+        </div>
+        <p id="restore-status" class="status" role="status">Not loaded.</p>
+        <div id="restore-defaults-panel">
+          <h3>These default settings were changed</h3>
+          <p id="restore-recommendation" class="status"></p>
+          <p id="restore-summary" class="note"></p>
+          <p id="restore-changed" class="note"></p>
+          <ul id="restore-defaults-list" class="cleanup-rows" aria-label="Default settings list"></ul>
+        </div>
+        <div id="restore-timeline-panel" hidden>
+          <label for="restore-timeline-filter">Restore timeline filter</label>
+          <select id="restore-timeline-filter" aria-label="Restore timeline filter"></select>
+          <label for="restore-timeline-date">Restore timeline date filter</label>
+          <select id="restore-timeline-date" aria-label="Restore timeline date filter"></select>
+          <p id="restore-timeline-summary" class="status" role="status"></p>
+          <ul id="restore-timeline-list" class="cleanup-rows" aria-label="Activity timeline list"></ul>
+        </div>
+        <div id="restore-points-wrap">
+          <h3>Restore points</h3>
+          <p id="restore-last-point" class="note"></p>
+          <p id="restore-point-status" class="status" role="status"></p>
+          <p id="restore-protection-off" class="note" hidden>System Protection is off. Turn it on in System Protection settings before relying on restore points.</p>
+          <ul id="restore-points-list" class="cleanup-rows" aria-label="Restore points list"></ul>
+          <div class="inline-controls">
+            <button id="restore-create-point" type="button">Create restore point now</button>
+            <button id="restore-open-protection" type="button">Open System Protection</button>
+            <button id="restore-open-restore" type="button">Open System Restore</button>
+          </div>
+          <div id="restore-confirm" hidden>
+            <p>Create a restore point?</p>
+            <p class="note">Windows will ask for administrator approval. FPM only requests the restore point; Windows creates it.</p>
+            <div class="inline-controls">
+              <button id="restore-confirm-no" type="button">Cancel</button>
+              <button id="restore-confirm-yes" type="button">Confirm</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="troubleshoot-card" aria-labelledby="troubleshoot-heading" hidden>
+        <div class="row">
+          <h2 id="troubleshoot-heading">Troubleshoot</h2>
+          <button id="troubleshoot-refresh" type="button">Refresh</button>
+        </div>
+        <div id="troubleshoot-categories" class="inline-controls" role="group" aria-label="Troubleshoot categories">
+          <button type="button" data-category="Internet" aria-pressed="true">Internet</button>
+          <button type="button" data-category="Windows Update" aria-pressed="false">Windows Update</button>
+          <button type="button" data-category="Taskbar" aria-pressed="false">Taskbar</button>
+          <button type="button" data-category="System files" aria-pressed="false">System files</button>
+          <button type="button" data-category="Audio" aria-pressed="false">Devices</button>
+          <button type="button" data-category="Disk" aria-pressed="false">Disk</button>
+          <button type="button" data-category="FPM" aria-pressed="false">FPM</button>
+        </div>
+        <p id="troubleshoot-status" class="status" role="status">Choose a fix to see exactly what it will run.</p>
+        <ul id="troubleshoot-fixes" class="cleanup-rows" aria-label="Troubleshoot fixes list"></ul>
+        <div id="troubleshoot-confirm" hidden>
+          <h3 id="troubleshoot-selected-title">Choose a fix</h3>
+          <p id="troubleshoot-selected-explanation" class="note">Choose a category, then review one fix.</p>
+          <p id="troubleshoot-selected-preview" class="note">No fix is selected.</p>
+          <div class="inline-controls">
+            <button id="troubleshoot-cancel" type="button">Cancel</button>
+            <button id="troubleshoot-confirm-run" type="button">Confirm and run</button>
+          </div>
+        </div>
+        <p id="troubleshoot-result" class="status" role="status">No troubleshoot action has been run.</p>
+      </section>
+
       <section class="card" id="protection-card" aria-labelledby="protection-heading" hidden>
         <div class="row">
           <h2 id="protection-heading">Protection</h2>
@@ -692,6 +767,8 @@
   <script src="boost.js"></script>
   <script src="health.js"></script>
   <script src="protection.js"></script>
+  <script src="restore.js"></script>
+  <script src="troubleshoot.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
   <script src="disk.js"></script>

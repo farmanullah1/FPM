@@ -45,6 +45,7 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
         ("process".to_owned(), 2_usize),
         ("protection".to_owned(), 1_usize),
         ("protection-popups".to_owned(), 1_usize),
+        ("restore-troubleshoot".to_owned(), 1_usize),
         ("startup".to_owned(), 2_usize),
         ("storage-map".to_owned(), 1_usize),
         ("storage-map-texts".to_owned(), 1_usize),

@@ -40,10 +40,12 @@ mod model;
 mod protection;
 mod protection_actions;
 mod protection_popup;
+mod restore;
 mod startup;
 mod storage_map;
 mod storage_map_measure;
 mod temp_clean;
+mod troubleshoot;
 #[cfg(windows)]
 mod windows;
 #[cfg(windows)]
@@ -169,6 +171,10 @@ pub use protection_popup::{
     group_popup_sources, history_count, is_ignored_popup_process, popup_revoke_status,
     popup_scan_summary, popup_toggle_status, record_sightings, seen_label, sorted_allowed,
 };
+pub use restore::{
+    RestoreTimelineEntry, TIMELINE_DATE_FILTERS, TIMELINE_TYPES, changed_rows_text,
+    default_settings_summary, filter_timeline, recommendation_text,
+};
 pub use startup::{
     FILTERS, INITIAL_HEADER, READ_ONLY_NOTE, StartupApp, StartupSource, approved_enabled,
     baseline_ids, baseline_status, can_toggle, filter_apps, folder_entry_name, header_text,
@@ -182,6 +188,12 @@ pub use storage_map::{
 pub use storage_map_measure::{MEASURE_DEPTH, measure_storage_map, percent_of_drive};
 pub use temp_clean::{
     clean_safe_user_temp, clean_temp_roots, measure_temp_roots, reclaimable_temp_bytes,
+};
+pub use troubleshoot::{
+    TROUBLESHOOT_CANCELLED, TROUBLESHOOT_FAILED_PREFIX, TROUBLESHOOT_PREVIEW_HINT,
+    TROUBLESHOOT_RUNNING_PREFIX, TROUBLESHOOT_SKIPPED_ELEVATION, TROUBLESHOOT_VERIFIED_PREFIX,
+    TroubleshootCategory, TroubleshootFix, ValidatedCommand, catalog, find_fix, fixes_for,
+    validate_command, validate_service, validate_typed_action, validate_volume,
 };
 #[cfg(windows)]
 pub use windows::WindowsProcessBackend;

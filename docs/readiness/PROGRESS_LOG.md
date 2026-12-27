@@ -4882,4 +4882,30 @@ Evidence: `artifacts/v10-r1-06-shell-uia.csv`, `artifacts/v10-r1-06-shell-uia.lo
 network diagnostics and download speed test (L26), Light/Dark screenshots at 360/460/640/1280,
 other locales, `cargo geiger`, GitHub CI and push (not asked). Full workspace test reached
 vendored MDM e2e and had one 5-second timing assertion fail; the isolated rerun passed 1/1 in
-2.16 seconds. **Next card:** V10-R3-07 (Restore and Troubleshoot).
+2.16 seconds.
+
+## V10-R3-07 — Restore and Troubleshoot (DONE 2026-12-27)
+
+| Item | Command / file | Result |
+|---|---|---|
+| `fpm-system` restore logic | `rust/crates/system/src/restore.rs` | `RestoreTimelineEntry`, timeline filters, `filter_timeline`, `default_settings_summary`, `changed_rows_text`, `recommendation_text` |
+| `fpm-system` troubleshoot logic | `rust/crates/system/src/troubleshoot.rs` | Categories, 13-fix `catalog`, `find_fix`, `fixes_for`, validators, result prefixes and `validate_command` |
+| `fpm-system` lib wiring | `rust/crates/system/src/lib.rs` | Both modules exported |
+| Shell commands | `rust/crates/app-shell/src/restore_troubleshoot.rs` | `restore_state`, `restore_action`, `troubleshoot_state`, `troubleshoot_select`, `troubleshoot_run`; registered in `main.rs`; timeline rows add `occurredUnix` in `undo.rs` |
+| Shell UI | `rust/crates/app-shell/ui/restore.js`, `troubleshoot.js`, `index.html`, `nav.js` | Restore card (tabs, 8 default rows, restore points, create confirm/cancel/missing-helper, timeline filters) and Troubleshoot card (7 categories, fix list, preview/confirm, Cancel, result line) |
+| Golden vector | `contracts/golden/fpm-system/restore-troubleshoot.json` from `app/tests/PCManager.Tests/RestoreTroubleshootGoldenVectorExporterTests.cs` | 1 vector: 13 catalog fixes, 8 validators, 3 timeline entries, C# result/cancel/preview constants; C# exporter export **1 passed**, normal compare **1 passed** |
+| Rust replay | `rust/crates/system/tests/restore_troubleshoot_golden.rs`; `golden_coverage.rs` | Two replay tests pass; `restore-troubleshoot` expected 1 vector |
+| Rust gates | `cargo fmt --all -- --check`; `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked --offline -- -D warnings`; `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked --offline` | fmt 0; clippy 0; all workspace test suites pass |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-restore-troubleshoot-uia.ps1` | **26/26 PASS** (`artifacts/v10-r3-07-restore-troubleshoot-uia.csv`): restore load/summary/changed/recommendation, 8 rows, disabled action, last point, System Protection status, timeline tab/filters/empty state, tab back, create confirm, cancel, missing-helper failure, refresh; Troubleshoot Internet fixes, Flush DNS listed, hint, System files filter, FPM filter, preview, Confirm and run, Cancel, FPM readiness result, refresh |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 299 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 15 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-07): default-settings baselines are
+honestly `Unavailable`; restore-point list is empty and creation reports the missing elevated
+helper; Devices opens Audio only while Bluetooth/Printer catalogs exist without header buttons;
+network diagnostics reports Unavailable under L26; elevated fixes return `SKIPPED_ELEVATION`;
+FPM readiness is a local read-only check; troubleshoot runs synchronously.
+
+**Not checked:** live System Protection/Restore opening, live DNS flush/Explorer restart, network
+diagnostics (L26), elevated-helper commands, full C# test suite, Light/Dark screenshots at
+360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push (not asked). **Next card:**
+V10-R3-08 (Agents).
