@@ -126,6 +126,9 @@
     if (typeof S.showBoostCard === 'function') {
       S.showBoostCard();
     }
+    if (typeof S.showSensorsCard === 'function') {
+      S.showSensorsCard();
+    }
     if (typeof S.showHealthCards === 'function') {
       S.showHealthCards();
     }

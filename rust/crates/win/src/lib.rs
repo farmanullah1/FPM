@@ -19,6 +19,7 @@ mod drives;
 mod error;
 mod memory;
 mod pipe;
+mod power;
 mod process;
 mod reg;
 mod startup;
@@ -32,6 +33,7 @@ pub use memory::{
     terminate_process_and_wait, trim_working_set,
 };
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
+pub use power::{PowerStatus, power_status};
 pub use process::{
     CloseResult, PopupWindowInfo, ProcessSnapshotEntry, popup_windows, process_snapshot,
     request_close_process, terminate_process,

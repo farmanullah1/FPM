@@ -30,6 +30,8 @@ mod protection_more;
 mod protection_popup;
 mod protection_win;
 mod restore_troubleshoot;
+mod sensors;
+mod sensors_data;
 mod shell;
 mod startup;
 mod undo;
@@ -731,6 +733,30 @@ fn agents_open_sandbox_folder() -> String {
     agents_actions::agents_open_sandbox_folder()
 }
 
+/// Return the cached battery and temperature readings, or sample now on first use.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn sensors_state(state: tauri::State<'_, sensors::SensorsState>) -> Result<String, String> {
+    sensors::sensors_state(&state)
+}
+
+/// Sample the battery and temperature probes again and return the fresh payload.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn sensors_refresh(state: tauri::State<'_, sensors::SensorsState>) -> Result<String, String> {
+    sensors::sensors_refresh(&state)
+}
+
+/// Save the Celsius/Fahrenheit choice (`request` JSON `{fahrenheit}`) and return fresh state.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn sensors_set_unit(
+    state: tauri::State<'_, sensors::SensorsState>,
+    request: String,
+) -> Result<String, String> {
+    sensors::sensors_set_unit(&state, &request)
+}
+
 /// Applies an Agents cache handoff to the held Storage scan.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -752,6 +778,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(health::HealthState::default())
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
+        .manage(sensors::SensorsState::default())
         .manage(protection::ProtectionState::default())
         .manage(startup::StartupState::default())
         .invoke_handler(tauri::generate_handler![
@@ -854,7 +881,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             agents_run_in_sandbox,
             agents_export_footprint,
             agents_open_windows_features,
-            agents_open_sandbox_folder
+            agents_open_sandbox_folder,
+            sensors_state,
+            sensors_refresh,
+            sensors_set_unit
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {

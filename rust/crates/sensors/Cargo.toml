@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "fpm-sensors"
+description = "FPM Rust port: battery and temperature sensors pure logic (V10-R3-09)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+fpm-golden = { path = "../golden" }
+serde_json = "1.0"
+
+[lints]
+workspace = true

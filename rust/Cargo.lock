@@ -1446,6 +1446,7 @@ dependencies = [
  "fpm-features",
  "fpm-i18n",
  "fpm-nav",
+ "fpm-sensors",
  "fpm-settings",
  "fpm-system",
  "fpm-ui",
@@ -1600,6 +1601,14 @@ dependencies = [
 
 [[package]]
 name = "fpm-rules"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "serde_json",
+]
+
+[[package]]
+name = "fpm-sensors"
 version = "0.1.0"
 dependencies = [
  "fpm-golden",

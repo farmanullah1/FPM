@@ -52,6 +52,47 @@ impl<'de> Deserialize<'de> for ThemeMode {
     }
 }
 
+/// Temperature display unit stored in settings (C# `TemperatureUnit`: 0 Celsius, 1 Fahrenheit).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum TemperatureUnit {
+    /// Degrees Celsius (`0`).
+    #[default]
+    Celsius = 0,
+    /// Degrees Fahrenheit (`1`).
+    Fahrenheit = 1,
+}
+
+impl TemperatureUnit {
+    /// Returns true when Fahrenheit is selected.
+    #[must_use]
+    pub const fn is_fahrenheit(self) -> bool {
+        matches!(self, Self::Fahrenheit)
+    }
+}
+
+impl Serialize for TemperatureUnit {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_i32(*self as i32)
+    }
+}
+
+impl<'de> Deserialize<'de> for TemperatureUnit {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = Value::deserialize(deserializer)?;
+        match value {
+            Value::Number(num) => Ok(match num.as_i64() {
+                Some(1) => Self::Fahrenheit,
+                _ => Self::Celsius,
+            }),
+            Value::String(text) => Ok(match text.to_ascii_lowercase().as_str() {
+                "fahrenheit" | "f" => Self::Fahrenheit,
+                _ => Self::Celsius,
+            }),
+            _ => Ok(Self::Celsius),
+        }
+    }
+}
+
 /// UI spacing density stored in settings (C# `UiDensity`: 0 Standard, 1 Compact, 2 Roomy).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Density {
@@ -214,6 +255,8 @@ pub struct AppSettings {
     pub usage_tracking_enabled: bool,
     /// Reduced-motion preference.
     pub reduce_motion: bool,
+    /// Temperature display unit (°C or °F).
+    pub temperature_unit: TemperatureUnit,
     /// Global hotkey toggle.
     pub global_hotkey_enabled: bool,
     /// Show startup splash screen.
@@ -304,6 +347,7 @@ impl Default for AppSettings {
             language: "en".to_owned(),
             usage_tracking_enabled: true,
             reduce_motion: false,
+            temperature_unit: TemperatureUnit::Celsius,
             global_hotkey_enabled: true,
             show_splash: true,
             onboarding_completed: true,

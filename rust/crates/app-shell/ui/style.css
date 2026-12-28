@@ -707,3 +707,25 @@ button[aria-pressed="true"]:active:not(:disabled) {
 .health-stage-done { border-left: 4px solid var(--ok); padding-left: var(--space-sm); }
 .health-stage-unavailable, .health-stage-stopped { border-left: 4px solid var(--warn); padding-left: var(--space-sm); }
 .health-verdict-badge { display: inline-block; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 8px; }
+
+.sensors-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.sensor-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 220px;
+}
+
+.sensor-value {
+  font-size: var(--font-heading);
+  color: var(--text);
+}
+
+.sensor-value[data-severity="Warm"] { color: var(--warn); }
+.sensor-value[data-severity="Hot"] { color: var(--danger); }

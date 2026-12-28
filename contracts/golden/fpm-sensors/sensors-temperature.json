@@ -1,0 +1,288 @@
+[
+  {
+    "schema": 1,
+    "name": "sensors-temperature",
+    "input": {
+      "area": "temperature"
+    },
+    "expected": {
+      "sampledAt": "14:30:05",
+      "conversions": [
+        {
+          "raw": 3000,
+          "celsius": 26.850000000000023
+        },
+        {
+          "raw": 3200,
+          "celsius": 46.85000000000002
+        },
+        {
+          "raw": 0,
+          "celsius": -273.15
+        }
+      ],
+      "formats": [
+        {
+          "celsius": 62.4,
+          "unit": "Celsius",
+          "text": "62 \u00B0C"
+        },
+        {
+          "celsius": 62.4,
+          "unit": "Fahrenheit",
+          "text": "144 \u00B0F"
+        },
+        {
+          "celsius": null,
+          "unit": "Celsius",
+          "text": "Unavailable"
+        },
+        {
+          "celsius": null,
+          "unit": "Fahrenheit",
+          "text": "Unavailable"
+        }
+      ],
+      "severities": [
+        {
+          "celsius": 69.9,
+          "severity": "Normal",
+          "label": "Normal"
+        },
+        {
+          "celsius": 70,
+          "severity": "Warm",
+          "label": "Warm"
+        },
+        {
+          "celsius": 84.9,
+          "severity": "Warm",
+          "label": "Warm"
+        },
+        {
+          "celsius": 85,
+          "severity": "Hot",
+          "label": "Hot"
+        },
+        {
+          "celsius": null,
+          "severity": "Normal",
+          "label": "Normal"
+        }
+      ],
+      "cases": [
+        {
+          "name": "acpi-system-zone",
+          "input": {
+            "unit": "Celsius",
+            "status": "Ok",
+            "reason": "",
+            "readings": [
+              {
+                "name": "System thermal zone",
+                "celsius": 46.85,
+                "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)"
+              }
+            ]
+          },
+          "expected": {
+            "count": 1,
+            "status": "Ok",
+            "reason": "",
+            "name": "System thermal zone",
+            "celsius": 46.85,
+            "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)",
+            "available": true,
+            "valueText": "47 \u00B0C",
+            "label": "System thermal zone",
+            "statusText": "Normal",
+            "severity": "Normal",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "System thermal zone\n47 \u00B0C \u00B7 Normal\nSource: ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature 47 \u00B0C, System thermal zone"
+          }
+        },
+        {
+          "name": "gpu-fahrenheit",
+          "input": {
+            "unit": "Fahrenheit",
+            "status": "Ok",
+            "reason": "",
+            "readings": [
+              {
+                "name": "GPU",
+                "celsius": 64,
+                "source": "NVIDIA NVML"
+              }
+            ]
+          },
+          "expected": {
+            "count": 1,
+            "status": "Ok",
+            "reason": "",
+            "name": "GPU",
+            "celsius": 64,
+            "source": "NVIDIA NVML",
+            "available": true,
+            "valueText": "147 \u00B0F",
+            "label": "GPU",
+            "statusText": "Normal",
+            "severity": "Normal",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "GPU\n147 \u00B0F \u00B7 Normal\nSource: NVIDIA NVML\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature 147 \u00B0F, GPU"
+          }
+        },
+        {
+          "name": "warm-zone",
+          "input": {
+            "unit": "Celsius",
+            "status": "Ok",
+            "reason": "",
+            "readings": [
+              {
+                "name": "System thermal zone",
+                "celsius": 72,
+                "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)"
+              }
+            ]
+          },
+          "expected": {
+            "count": 1,
+            "status": "Ok",
+            "reason": "",
+            "name": "System thermal zone",
+            "celsius": 72,
+            "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)",
+            "available": true,
+            "valueText": "72 \u00B0C",
+            "label": "System thermal zone",
+            "statusText": "Warm",
+            "severity": "Warm",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "System thermal zone\n72 \u00B0C \u00B7 Warm\nSource: ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature 72 \u00B0C, System thermal zone"
+          }
+        },
+        {
+          "name": "hot-zone",
+          "input": {
+            "unit": "Celsius",
+            "status": "Ok",
+            "reason": "",
+            "readings": [
+              {
+                "name": "GPU",
+                "celsius": 90,
+                "source": "NVIDIA NVML"
+              }
+            ]
+          },
+          "expected": {
+            "count": 1,
+            "status": "Ok",
+            "reason": "",
+            "name": "GPU",
+            "celsius": 90,
+            "source": "NVIDIA NVML",
+            "available": true,
+            "valueText": "90 \u00B0C",
+            "label": "GPU",
+            "statusText": "Hot",
+            "severity": "Hot",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "GPU\n90 \u00B0C \u00B7 Hot\nSource: NVIDIA NVML\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature 90 \u00B0C, GPU"
+          }
+        },
+        {
+          "name": "needs-permission",
+          "input": {
+            "unit": "Celsius",
+            "status": "NeedsPermission",
+            "reason": "Windows blocks thermal zone access; hardware sensors need administrator rights",
+            "readings": []
+          },
+          "expected": {
+            "count": 1,
+            "status": "NeedsPermission",
+            "reason": "Windows blocks thermal zone access; hardware sensors need administrator rights",
+            "name": "System thermal zone",
+            "celsius": null,
+            "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)",
+            "available": false,
+            "valueText": "Unavailable",
+            "label": "System thermal zone",
+            "statusText": "Windows blocks thermal zone access; hardware sensors need administrator rights",
+            "severity": "Normal",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "System thermal zone\nUnavailable \u00B7 Windows blocks thermal zone access; hardware sensors need administrator rights\nSource: ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature Unavailable, System thermal zone"
+          }
+        },
+        {
+          "name": "no-zone",
+          "input": {
+            "unit": "Celsius",
+            "status": "Unavailable",
+            "reason": "Windows exposes no ACPI thermal zone",
+            "readings": []
+          },
+          "expected": {
+            "count": 1,
+            "status": "Unavailable",
+            "reason": "Windows exposes no ACPI thermal zone",
+            "name": "System thermal zone",
+            "celsius": null,
+            "source": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)",
+            "available": false,
+            "valueText": "Unavailable",
+            "label": "System thermal zone",
+            "statusText": "Windows exposes no ACPI thermal zone",
+            "severity": "Normal",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "System thermal zone\nUnavailable \u00B7 Windows exposes no ACPI thermal zone\nSource: ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)\nSampled 14:30:05\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature Unavailable, System thermal zone"
+          }
+        },
+        {
+          "name": "empty-ok-readings",
+          "input": {
+            "unit": "Celsius",
+            "status": "Ok",
+            "reason": "",
+            "readings": []
+          },
+          "expected": {
+            "count": 0,
+            "status": "Unavailable",
+            "reason": "",
+            "name": "",
+            "celsius": null,
+            "source": "",
+            "available": false,
+            "valueText": "Unavailable",
+            "label": "System thermal zone",
+            "statusText": "Unavailable",
+            "severity": "Normal",
+            "sampledText": "Sampled 00:00:00",
+            "tooltip": "System thermal zone\nUnavailable \u00B7 Unavailable\nSource: \nSampled 00:00:00\nSystem thermal zone (ACPI) is not a CPU temperature",
+            "automationName": "Temperature Unavailable, System thermal zone"
+          }
+        }
+      ],
+      "constants": {
+        "unavailable": "Unavailable",
+        "systemZoneName": "System thermal zone",
+        "gpuName": "GPU",
+        "systemZoneSource": "ACPI thermal zone (root\\WMI MSAcpi_ThermalZoneTemperature)",
+        "nvmlSource": "NVIDIA NVML",
+        "noZoneReason": "Windows exposes no ACPI thermal zone",
+        "needsAdminReason": "Windows blocks thermal zone access; hardware sensors need administrator rights",
+        "noNvmlReason": "NVIDIA NVML is not present on this machine",
+        "cpuNotClaimed": "System thermal zone (ACPI) is not a CPU temperature"
+      }
+    },
+    "source": "SensorService, BatteryText, TemperatureText, WindowsTemperatureProbe"
+  }
+]

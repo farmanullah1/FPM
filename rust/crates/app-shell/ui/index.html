@@ -73,6 +73,32 @@
         <p id="boost-choice" class="note"></p>
       </section>
 
+
+      <section class="card" id="sensors-card" aria-labelledby="sensors-heading" hidden>
+        <div class="row">
+          <h2 id="sensors-heading">Battery and temperature</h2>
+          <button id="sensors-refresh" type="button">Refresh sensors</button>
+        </div>
+        <p id="sensors-status" class="status" role="status">Not sampled yet.</p>
+        <div class="sensors-tiles">
+          <div id="sensors-battery" class="sensor-tile" role="group" aria-label="Battery" hidden>
+            <strong id="sensors-battery-percent" class="sensor-value">Unavailable</strong>
+            <span id="sensors-battery-detail" class="cleanup-meta">Unavailable</span>
+            <span id="sensors-battery-time" class="cleanup-meta">Unavailable</span>
+            <span id="sensors-battery-health" class="cleanup-meta">Health Unavailable</span>
+            <span id="sensors-battery-sampled" class="cleanup-meta"></span>
+          </div>
+          <div id="sensors-temperature" class="sensor-tile" role="group" aria-label="Temperature">
+            <strong id="sensors-temp-value" class="sensor-value" data-severity="Normal">Unavailable</strong>
+            <span id="sensors-temp-label" class="cleanup-meta">System thermal zone</span>
+            <span id="sensors-temp-status" class="cleanup-meta">Unavailable</span>
+            <span id="sensors-temp-sampled" class="cleanup-meta"></span>
+            <p id="sensors-temp-note" class="note">System thermal zone (ACPI) is not a CPU temperature</p>
+            <p id="sensors-temp-hardware" class="note" hidden></p>
+          </div>
+        </div>
+      </section>
+
       <section class="card" id="health-score-card" aria-labelledby="health-score-heading" hidden>
         <div class="row">
           <h2 id="health-score-heading">Health score</h2>
@@ -654,6 +680,11 @@
           <label for="window-maximized" data-i18n="Shell_StartMaximised">Start maximised</label>
           <input id="window-maximized" type="checkbox">
         </div>
+        <div class="row">
+          <label for="temperature-fahrenheit">Show Fahrenheit (°F)</label>
+          <input id="temperature-fahrenheit" type="checkbox">
+        </div>
+        <p class="note">ACPI thermal zones need administrator rights on many machines. FPM never labels a zone reading as a CPU temperature.</p>
         <div class="dialog-actions">
           <button id="appearance-reset" type="button" data-i18n="Shell_ResetDefault">Reset to default</button>
           <button id="window-save" type="button" data-i18n="Shell_SaveWindow">Save window defaults</button>
@@ -830,6 +861,7 @@
   <script src="language.js"></script>
   <script src="process.js"></script>
   <script src="boost.js"></script>
+  <script src="sensors.js"></script>
   <script src="health.js"></script>
   <script src="protection.js"></script>
   <script src="restore.js"></script>

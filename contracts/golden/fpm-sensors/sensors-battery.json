@@ -1,0 +1,301 @@
+[
+  {
+    "schema": 1,
+    "name": "sensors-battery",
+    "input": {
+      "area": "battery"
+    },
+    "expected": {
+      "sampledAt": "14:30:05",
+      "cases": [
+        {
+          "name": "no-battery",
+          "input": {
+            "hasBattery": false,
+            "acOnline": null,
+            "charging": false,
+            "percent": null,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": null,
+            "remainingMilliwattHours": null,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": null
+          },
+          "expected": {
+            "status": "Unavailable",
+            "reason": "No battery detected",
+            "hasBattery": false,
+            "percent": null,
+            "powerLine": "Unknown",
+            "charging": false,
+            "timeRemainingSeconds": null,
+            "timeEstimated": false,
+            "healthPercent": null,
+            "source": "GetSystemPowerStatus",
+            "percentText": "Unavailable",
+            "detailText": "No battery detected",
+            "timeText": "Unavailable",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "No battery detected\nTime: Unavailable\nHealth: Unavailable\nSource: GetSystemPowerStatus\nSampled 14:30:05",
+            "automationName": "Battery Unavailable, No battery detected"
+          }
+        },
+        {
+          "name": "ac-percent-only",
+          "input": {
+            "hasBattery": true,
+            "acOnline": true,
+            "charging": false,
+            "percent": 87,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": null,
+            "remainingMilliwattHours": null,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": null
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 87,
+            "powerLine": "Online",
+            "charging": false,
+            "timeRemainingSeconds": null,
+            "timeEstimated": false,
+            "healthPercent": null,
+            "source": "GetSystemPowerStatus",
+            "percentText": "87%",
+            "detailText": "On AC power",
+            "timeText": "On AC power",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On AC power\nTime: On AC power\nHealth: Unavailable\nSource: GetSystemPowerStatus\nSampled 14:30:05",
+            "automationName": "Battery 87%, On AC power"
+          }
+        },
+        {
+          "name": "discharge-os-time",
+          "input": {
+            "hasBattery": true,
+            "acOnline": false,
+            "charging": false,
+            "percent": 47,
+            "lifeRemainingSeconds": 7800,
+            "rateMilliwatts": null,
+            "remainingMilliwattHours": null,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": null
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 47,
+            "powerLine": "Offline",
+            "charging": false,
+            "timeRemainingSeconds": 7800,
+            "timeEstimated": false,
+            "healthPercent": null,
+            "source": "GetSystemPowerStatus",
+            "percentText": "47%",
+            "detailText": "On battery",
+            "timeText": "2 h 10 m",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On battery\nTime: 2 h 10 m\nHealth: Unavailable\nSource: GetSystemPowerStatus\nSampled 14:30:05",
+            "automationName": "Battery 47%, On battery"
+          }
+        },
+        {
+          "name": "discharge-estimated",
+          "input": {
+            "hasBattery": true,
+            "acOnline": false,
+            "charging": false,
+            "percent": 50,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": 10000,
+            "remainingMilliwattHours": 20000,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": null
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 50,
+            "powerLine": "Offline",
+            "charging": false,
+            "timeRemainingSeconds": 7200,
+            "timeEstimated": true,
+            "healthPercent": null,
+            "source": "GetSystemPowerStatus",
+            "percentText": "50%",
+            "detailText": "On battery",
+            "timeText": "2 h 00 m (estimated)",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On battery\nTime: 2 h 00 m (estimated)\nHealth: Unavailable\nSource: GetSystemPowerStatus\nSampled 14:30:05",
+            "automationName": "Battery 50%, On battery"
+          }
+        },
+        {
+          "name": "charging-estimated",
+          "input": {
+            "hasBattery": true,
+            "acOnline": true,
+            "charging": true,
+            "percent": 50,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": 15000,
+            "remainingMilliwattHours": 15000,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": 30000
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 50,
+            "powerLine": "Online",
+            "charging": true,
+            "timeRemainingSeconds": 3600,
+            "timeEstimated": true,
+            "healthPercent": null,
+            "source": "root\\WMI battery classes",
+            "percentText": "50%",
+            "detailText": "On AC power",
+            "timeText": "1 h 00 m (estimated)",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On AC power\nTime: 1 h 00 m (estimated)\nHealth: Unavailable\nSource: root\\WMI battery classes\nSampled 14:30:05",
+            "automationName": "Battery 50%, On AC power"
+          }
+        },
+        {
+          "name": "health-capacity",
+          "input": {
+            "hasBattery": true,
+            "acOnline": true,
+            "charging": false,
+            "percent": 100,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": null,
+            "remainingMilliwattHours": null,
+            "designedMilliwattHours": 40000,
+            "fullChargedMilliwattHours": 30844
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 100,
+            "powerLine": "Online",
+            "charging": false,
+            "timeRemainingSeconds": null,
+            "timeEstimated": false,
+            "healthPercent": 77.11,
+            "source": "root\\WMI battery classes",
+            "percentText": "100%",
+            "detailText": "On AC power",
+            "timeText": "Fully charged",
+            "healthText": "77%",
+            "healthBadgeText": "Health 77%",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On AC power\nTime: Fully charged\nHealth: 77%\nSource: root\\WMI battery classes\nSampled 14:30:05",
+            "automationName": "Battery 100%, On AC power"
+          }
+        },
+        {
+          "name": "fully-charged-estimate",
+          "input": {
+            "hasBattery": true,
+            "acOnline": true,
+            "charging": false,
+            "percent": 100,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": 10000,
+            "remainingMilliwattHours": 30000,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": 30000
+          },
+          "expected": {
+            "status": "Ok",
+            "reason": "",
+            "hasBattery": true,
+            "percent": 100,
+            "powerLine": "Online",
+            "charging": false,
+            "timeRemainingSeconds": null,
+            "timeEstimated": false,
+            "healthPercent": null,
+            "source": "root\\WMI battery classes",
+            "percentText": "100%",
+            "detailText": "On AC power",
+            "timeText": "Fully charged",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "On AC power\nTime: Fully charged\nHealth: Unavailable\nSource: root\\WMI battery classes\nSampled 14:30:05",
+            "automationName": "Battery 100%, On AC power"
+          }
+        },
+        {
+          "name": "missing-everything",
+          "input": {
+            "hasBattery": true,
+            "acOnline": null,
+            "charging": false,
+            "percent": null,
+            "lifeRemainingSeconds": null,
+            "rateMilliwatts": null,
+            "remainingMilliwattHours": null,
+            "designedMilliwattHours": null,
+            "fullChargedMilliwattHours": null
+          },
+          "expected": {
+            "status": "Unavailable",
+            "reason": "Windows did not report a battery state",
+            "hasBattery": true,
+            "percent": null,
+            "powerLine": "Unknown",
+            "charging": false,
+            "timeRemainingSeconds": null,
+            "timeEstimated": false,
+            "healthPercent": null,
+            "source": "GetSystemPowerStatus",
+            "percentText": "Unavailable",
+            "detailText": "Windows did not report a battery state",
+            "timeText": "Unavailable",
+            "healthText": "Unavailable",
+            "healthBadgeText": "Health Unavailable",
+            "sampledText": "Sampled 14:30:05",
+            "tooltip": "Windows did not report a battery state\nTime: Unavailable\nHealth: Unavailable\nSource: GetSystemPowerStatus\nSampled 14:30:05",
+            "automationName": "Battery Unavailable, Windows did not report a battery state"
+          }
+        }
+      ],
+      "constants": {
+        "noBattery": "No battery detected",
+        "unavailable": "Unavailable",
+        "calculating": "Calculating\u2026",
+        "onAc": "On AC power",
+        "fullyCharged": "Fully charged",
+        "charging": "Charging",
+        "onBattery": "On battery",
+        "estimatedSuffix": " (estimated)",
+        "healthLabel": "Health",
+        "powerStatusSource": "GetSystemPowerStatus",
+        "wmiSource": "root\\WMI battery classes",
+        "unknownReason": "Windows did not report a battery state"
+      }
+    },
+    "source": "SensorService, BatteryText, TemperatureText, WindowsTemperatureProbe"
+  }
+]

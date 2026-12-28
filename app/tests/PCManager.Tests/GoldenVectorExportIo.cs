@@ -19,9 +19,9 @@ internal static class GoldenVectorExportIo
         return Normalize(vectors.ToJsonString(new JsonSerializerOptions { WriteIndented = true })) + "\n";
     }
 
-    internal static void ExportOrCompare(string fileName, string generated)
+    internal static void ExportOrCompare(string fileName, string generated, string component = "fpm-system")
     {
-        string directory = GoldenDirectory();
+        string directory = GoldenDirectory(component);
         string path = Path.Combine(directory, fileName);
         if (Environment.GetEnvironmentVariable("FPM_EXPORT_GOLDEN") == "1")
         {
@@ -36,14 +36,14 @@ internal static class GoldenVectorExportIo
 
     private static string Normalize(string text) => text.Replace("\r\n", "\n", StringComparison.Ordinal);
 
-    private static string GoldenDirectory()
+    private static string GoldenDirectory(string component)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory is not null)
         {
             if (Directory.Exists(Path.Combine(directory.FullName, "contracts", "v1")))
             {
-                return Path.Combine(directory.FullName, "contracts", "golden", "fpm-system");
+                return Path.Combine(directory.FullName, "contracts", "golden", component);
             }
             directory = directory.Parent;
         }
