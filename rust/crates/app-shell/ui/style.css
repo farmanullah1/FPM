@@ -729,3 +729,15 @@ button[aria-pressed="true"]:active:not(:disabled) {
 
 .sensor-value[data-severity="Warm"] { color: var(--warn); }
 .sensor-value[data-severity="Hot"] { color: var(--danger); }
+
+.feedback-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  font-size: var(--font-caption);
+  max-height: 220px;
+  overflow: auto;
+}

@@ -104,3 +104,28 @@ GitHub CI, push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-09).
 leftover Clean (registry-key delete and folder recycle not built), Light/Dark screenshots at
 360/460/640/1280, other locales, `cargo geiger`, GitHub CI, push. Differences are in
 `docs/dev/PORT_DIFFERENCES.md` (V10-R3-10).
+
+## 5. Card evidence — V10-R3-11 Settings, feedback, help, tips, privacy (2026-12-28)
+
+| Command | Result |
+|---|---|
+| `cd rust && cargo test -p fpm-system --test settings_help_golden --test golden_coverage --locked` | 4 passed + 1 passed (0 failed) |
+| `cd rust && cargo fmt --all -- --check` | exit 0 |
+| `cd rust && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` | exit 0, 0 warnings |
+| `cd rust && cargo build -p fpm-app-shell --locked` | exit 0 |
+| `cd rust && cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | 119 suites, 469 passed, 0 failed |
+| `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | 0 warnings / 0 errors |
+| `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | 1324 passed / 0 failed |
+| `FPM_EXPORT_GOLDEN=1 dotnet test ... --filter "FullyQualifiedName~SettingsHelpGoldenVectorExporterTests"` | 4 exported / 4 passed; normal compare 4/4 |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-settings-uia.ps1` | **35/35 PASS** (`artifacts/v10-r3-11-settings-uia.csv`); home tips first/next/hide, settings search 1 match and none-match, sections and policy texts, Smart Boost toggle, privacy report 8 locations with real temp root, About 0.1.0, Help sheet topic, Feedback preview and saved bundle file |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-apps-uia.ps1` | re-run **23/23 PASS** after making the script ASCII-only (repo-audit rule) |
+| `python tools/registry-check.py --repo .` | OK 64 features, 5 core |
+| `python tools/repo-audit.py` | 0 errors / 302 warnings |
+| `python tools/ignore-check.py` | 0 problems (after removing generated `rust/crates/app-shell/gen/`) |
+| `python tools/unsafe-check.py` | errors 0 / 11 vendored warnings |
+| `python tools/rust-no-network-test.py` | L35 OK 16 guarded crates |
+
+**Not checked:** Start with Windows write, quiet mode, floating toolbar, guided tour, readiness check,
+Features reset (not built); Open GitHub issue browser launch and the data/log folder open buttons;
+a real screenshot attach; Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`,
+GitHub CI, push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-11).

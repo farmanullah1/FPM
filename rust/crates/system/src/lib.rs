@@ -25,6 +25,7 @@ mod boost_coordinator;
 mod boot_time;
 mod deep_uninstall;
 mod drive_health;
+mod feedback;
 mod files_logic;
 mod files_ordering;
 mod files_rules;
@@ -41,16 +42,19 @@ mod health_score;
 mod health_texts;
 mod health_verdict;
 mod health_view;
+mod home_tips;
 mod list;
 mod local_time;
 mod manager;
 mod memory;
 mod memory_texts;
 mod model;
+mod privacy;
 mod protection;
 mod protection_actions;
 mod protection_popup;
 mod restore;
+mod settings_sections;
 mod startup;
 mod storage_map;
 mod storage_map_measure;
@@ -276,6 +280,22 @@ pub use deep_uninstall::{
     format_day, install_location_text, installed_matches, installed_read_failed, installed_summary,
     last_used_text, parse_install_date, rarely_used_reason, sort_from_label, sort_installed_apps,
     store_matches, store_read_failed, store_summary, usage_hint, version_text,
+};
+pub use feedback::{
+    ALLOWED_SCREENSHOT_EXTENSIONS, DiagnosticInput, FeedbackDraft, MAXIMUM_ISSUE_BODY_LENGTH,
+    MAXIMUM_SCREENSHOT_BYTES, NEW_ISSUE_URL, NO_BUNDLE, PROBLEM_TYPES, REPORT_ISSUE_HINT,
+    REPOSITORY, SCREENSHOT_ATTACHED, SCREENSHOT_HINT, SCREENSHOT_REJECTED, SCREENSHOT_REMOVED,
+    build_bundle_markdown, build_diagnostic_summary, build_issue_body, build_issue_title,
+    build_issue_url, is_supported_screenshot_extension, screenshot_detail,
+};
+pub use home_tips::{HOME_TIPS, HomeTip, next_index as next_tip_index};
+pub use privacy::{
+    DataLocation, DataLocationStatus, INSTALLED_MODE_REASON, INSTALLED_MODE_TEXT, NETWORK_TEXT,
+    NOT_STORED_TEXT, PrivacyReport, describe_locations, format_n0,
+};
+pub use settings_sections::{
+    SECTIONS as SETTINGS_SECTIONS, SettingsSection, find_section, matches as section_matches,
+    reset_status as section_reset_status,
 };
 pub use uninstall_ops::{
     CONFIRM_TITLE as UNINSTALL_CONFIRM_TITLE, INSTALL_FOLDER_UNAVAILABLE, NO_STARTUP_MATCHES,

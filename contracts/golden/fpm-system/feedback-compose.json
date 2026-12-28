@@ -1,0 +1,100 @@
+[
+  {
+    "schema": 1,
+    "name": "feedback-compose",
+    "input": {
+      "area": "feedback-compose"
+    },
+    "expected": {
+      "repository": "https://github.com/farmanullah1/FPM",
+      "newIssueUrl": "https://github.com/farmanullah1/FPM/issues/new",
+      "problemTypes": [
+        "Bug or crash",
+        "Wrong or confusing result",
+        "Performance or responsiveness",
+        "Feature request",
+        "Other"
+      ],
+      "maximumIssueBodyLength": 6000,
+      "maximumScreenshotBytes": 20971520,
+      "allowedExtensions": [
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp"
+      ],
+      "reportIssueHint": "Open GitHub issue prepares the title and body from this form. You review it on GitHub and submit yourself.",
+      "screenshotHint": "Optional PNG, JPEG or WebP up to 20 MB. FPM copies it into the local bundle; it is not uploaded.",
+      "diagnosticAvailable": "FPM version: 2.0.0\r\nCommit: abc1234\r\nChannel: Release\r\nRuntime: .NET 10.0.16 \u00B7 X64 \u00B7 X64\r\nWindows: Microsoft Windows 10.0.19045\r\nPrivacy: no user name, local path, settings value, token or document is included.\r\nCPU: 4.5 %\r\nWorking set: 120 MB\r\nPrivate bytes: 80 MB\r\nThreads: 12\r\nHandles: 345\r\nManaged heap: 55 MB\r\nUptime: 1 h 5 min\r\nGC: Gen0 3 \u00B7 Gen1 1 \u00B7 Gen2 0\r\nSampled 15:00:00.",
+      "diagnosticUnavailable": "FPM version: 2.0.0\r\nCommit: Unavailable\r\nChannel: Debug\r\nRuntime: .NET 10.0.16 \u00B7 X64 \u00B7 X64\r\nWindows: Microsoft Windows 10.0.19045\r\nPrivacy: no user name, local path, settings value, token or document is included.\r\nFPM counters: Unavailable \u2014 FPM could not read its own counters: denied",
+      "bundleMarkdown": "# FPM feedback\r\n\r\n- Created: 2026-12-09 18:30:00 \u002B05:00\r\n- Problem type: Bug or crash\r\n- Summary:   Scan list is empty  \r\n\r\n## Description\r\n\r\nI pressed Scan and the list stayed empty.\r\n\r\n## Redacted diagnostic summary\r\n\r\nFPM version: 2.0.0\r\nCommit: abc1234\r\nChannel: Release\r\nRuntime: .NET 10.0.16 \u00B7 X64 \u00B7 X64\r\nWindows: Microsoft Windows 10.0.19045\r\nPrivacy: no user name, local path, settings value, token or document is included.\r\nCPU: 4.5 %\r\nWorking set: 120 MB\r\nPrivate bytes: 80 MB\r\nThreads: 12\r\nHandles: 345\r\nManaged heap: 55 MB\r\nUptime: 1 h 5 min\r\nGC: Gen0 3 \u00B7 Gen1 1 \u00B7 Gen2 0\r\nSampled 15:00:00.\r\n\r\n## Screenshot\r\n\r\nAttached in this folder: shot.png\r\n\r\n## Sharing\r\n\r\nNothing in this folder was uploaded. Open an issue at https://github.com/farmanullah1/FPM/issues and attach this file yourself if you choose.",
+      "bundleMarkdownNoDiagnostics": "# FPM feedback\r\n\r\n- Created: 2026-12-09 18:30:00 \u002B05:00\r\n- Problem type: Bug or crash\r\n- Summary:   Scan list is empty  \r\n\r\n## Description\r\n\r\nI pressed Scan and the list stayed empty.\r\n\r\n## Sharing\r\n\r\nNothing in this folder was uploaded. Open an issue at https://github.com/farmanullah1/FPM/issues and attach this file yourself if you choose.",
+      "issueTitle": "[Bug or crash] Scan list is empty",
+      "issueBody": "I pressed Scan and the list stayed empty.\r\n\r\n### Redacted diagnostic summary\r\n\u0060\u0060\u0060\r\nFPM version: 2.0.0\r\nCommit: abc1234\r\nChannel: Release\r\nRuntime: .NET 10.0.16 \u00B7 X64 \u00B7 X64\r\nWindows: Microsoft Windows 10.0.19045\r\nPrivacy: no user name, local path, settings value, token or document is included.\r\nCPU: 4.5 %\r\nWorking set: 120 MB\r\nPrivate bytes: 80 MB\r\nThreads: 12\r\nHandles: 345\r\nManaged heap: 55 MB\r\nUptime: 1 h 5 min\r\nGC: Gen0 3 \u00B7 Gen1 1 \u00B7 Gen2 0\r\nSampled 15:00:00.\r\n\u0060\u0060\u0060\r\n\r\nA screenshot was saved locally as \u0060shot.png\u0060. Attach it to this issue yourself if it is safe to share.\r\n\r\nCreated from FPM\u0027s local Feedback page. Nothing was uploaded automatically.",
+      "issueBodyNoScreenshot": "I pressed Scan and the list stayed empty.\r\n\r\n### Redacted diagnostic summary\r\n\u0060\u0060\u0060\r\nFPM version: 2.0.0\r\nCommit: abc1234\r\nChannel: Release\r\nRuntime: .NET 10.0.16 \u00B7 X64 \u00B7 X64\r\nWindows: Microsoft Windows 10.0.19045\r\nPrivacy: no user name, local path, settings value, token or document is included.\r\nCPU: 4.5 %\r\nWorking set: 120 MB\r\nPrivate bytes: 80 MB\r\nThreads: 12\r\nHandles: 345\r\nManaged heap: 55 MB\r\nUptime: 1 h 5 min\r\nGC: Gen0 3 \u00B7 Gen1 1 \u00B7 Gen2 0\r\nSampled 15:00:00.\r\n\u0060\u0060\u0060\r\n\r\nCreated from FPM\u0027s local Feedback page. Nothing was uploaded automatically.",
+      "issueBodyLong": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word\n\n[Body shortened by FPM to fit the issue URL.]",
+      "issueUrl": "https://github.com/farmanullah1/FPM/issues/new?title=%5BBug%20or%20crash%5D%20Scan%20list%20is%20empty\u0026body=I%20pressed%20Scan%20and%20the%20list%20stayed%20empty.%0D%0A%0D%0A%23%23%23%20Redacted%20diagnostic%20summary%0D%0A%60%60%60%0D%0AFPM%20version%3A%202.0.0%0D%0ACommit%3A%20abc1234%0D%0AChannel%3A%20Release%0D%0ARuntime%3A%20.NET%2010.0.16%20%C2%B7%20X64%20%C2%B7%20X64%0D%0AWindows%3A%20Microsoft%20Windows%2010.0.19045%0D%0APrivacy%3A%20no%20user%20name%2C%20local%20path%2C%20settings%20value%2C%20token%20or%20document%20is%20included.%0D%0ACPU%3A%204.5%20%25%0D%0AWorking%20set%3A%20120%20MB%0D%0APrivate%20bytes%3A%2080%20MB%0D%0AThreads%3A%2012%0D%0AHandles%3A%20345%0D%0AManaged%20heap%3A%2055%20MB%0D%0AUptime%3A%201%20h%205%20min%0D%0AGC%3A%20Gen0%203%20%C2%B7%20Gen1%201%20%C2%B7%20Gen2%200%0D%0ASampled%2015%3A00%3A00.%0D%0A%60%60%60%0D%0A%0D%0ACreated%20from%20FPM%27s%20local%20Feedback%20page.%20Nothing%20was%20uploaded%20automatically.",
+      "screenshotDetails": [
+        "No screenshot attached.",
+        "shot.png \u00B7 2.0 KB",
+        "shot.png \u00B7 size unavailable"
+      ],
+      "screenshotExtensions": [
+        {
+          "name": "shot.PNG",
+          "supported": true
+        },
+        {
+          "name": "shot.jpeg",
+          "supported": true
+        },
+        {
+          "name": "shot.webp",
+          "supported": true
+        },
+        {
+          "name": "shot.gif",
+          "supported": false
+        }
+      ],
+      "availableInput": {
+        "version": "2.0.0",
+        "commit": "abc1234",
+        "channel": "Release",
+        "runtime": ".NET 10.0.16 \u00B7 X64 \u00B7 X64",
+        "windows": "Microsoft Windows 10.0.19045",
+        "available": true,
+        "unavailableReason": "",
+        "cpuText": "4.5 %",
+        "workingSetText": "120 MB",
+        "privateText": "80 MB",
+        "threadsText": "12",
+        "handlesText": "345",
+        "heapText": "55 MB",
+        "uptimeText": "1 h 5 min",
+        "collectionsText": "Gen0 3 \u00B7 Gen1 1 \u00B7 Gen2 0",
+        "sampledText": "Sampled 15:00:00."
+      },
+      "unavailableInput": {
+        "version": "2.0.0",
+        "commit": "Unavailable",
+        "channel": "Debug",
+        "runtime": ".NET 10.0.16 \u00B7 X64 \u00B7 X64",
+        "windows": "Microsoft Windows 10.0.19045",
+        "available": false,
+        "unavailableReason": "FPM could not read its own counters: denied",
+        "cpuText": "Unavailable",
+        "workingSetText": "Unavailable",
+        "privateText": "Unavailable",
+        "threadsText": "Unavailable",
+        "handlesText": "Unavailable",
+        "heapText": "Unavailable",
+        "uptimeText": "Unavailable",
+        "collectionsText": "Unavailable",
+        "sampledText": "Not sampled yet."
+      },
+      "createdLocal": "2026-12-09 18:30:00 \u002B05:00"
+    },
+    "source": "PCManager.Tests.SettingsHelpGoldenVectorExporterTests.FeedbackComposerTests.BuildIssueBody"
+  }
+]

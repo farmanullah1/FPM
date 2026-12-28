@@ -147,6 +147,10 @@ Currently exported components:
 | `fpm-system` | `fpm-system/appx.json` | 1 | `AppsGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/app-leftovers.json` | 1 | `AppsGoldenVectorExporterTests` |
 | `fpm-system` | `fpm-system/app-usage.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/settings-sections.json` | 1 | `SettingsHelpGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/home-tips.json` | 1 | `SettingsHelpGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/feedback-compose.json` | 1 | `SettingsHelpGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/privacy-report.json` | 1 | `SettingsHelpGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 
@@ -179,3 +183,12 @@ The Apps hub, Deep uninstall, App updates, Appx, app leftovers and app usage vec
 `appx.json`, `app-leftovers.json`, `app-usage.json` (6 files / 1 vector each, 6 behaviours total,
 totals 66 files / 167 vectors). They come from `AppsGoldenVectorExporterTests` in
 `app/tests/PCManager.Tests/` and replay in `rust/crates/system/tests/apps_golden.rs`.
+
+## Card V10-R3-11 settings, tips, feedback and privacy vectors
+
+The Settings section catalog, Home tips, Feedback composer and Privacy report vectors live under
+`contracts/golden/fpm-system/`: `settings-sections.json`, `home-tips.json`, `feedback-compose.json`,
+`privacy-report.json` (4 files / 1 vector each, 4 behaviours total, totals 70 files / 171 vectors).
+They come from `SettingsHelpGoldenVectorExporterTests` in `app/tests/PCManager.Tests/` and replay
+in `rust/crates/system/tests/settings_help_golden.rs`. The Feedback vectors use CRLF line endings
+because the C# oracle uses `StringBuilder.AppendLine` on Windows.

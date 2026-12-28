@@ -1,0 +1,88 @@
+[
+  {
+    "schema": 1,
+    "name": "home-tips",
+    "input": {
+      "area": "home-tips"
+    },
+    "expected": {
+      "tips": [
+        {
+          "title": "Switch between open windows",
+          "body": "Win \u002B Tab shows every open window and virtual desktop; Win \u002B Ctrl \u002B Left/Right moves between desktops.",
+          "linkText": "More tips \u203A",
+          "action": "tips"
+        },
+        {
+          "title": "Scan once, clean once",
+          "body": "One-Click Cleanup reviews every supported category before anything is removed, and the report keeps the bytes it measured.",
+          "linkText": "Open Deep cleanup \u203A",
+          "action": "storage"
+        },
+        {
+          "title": "Trim what starts with Windows",
+          "body": "Every startup entry stays reversible: turning one off is logged, and Undo puts it back.",
+          "linkText": "Open Startup \u203A",
+          "action": "startup"
+        },
+        {
+          "title": "Check before you trust a number",
+          "body": "Health check runs seven read-only stages and says Unavailable with a reason when Windows will not answer.",
+          "linkText": "Run Health check \u203A",
+          "action": "home"
+        },
+        {
+          "title": "Keep an eye on the drive",
+          "body": "Storage shows the used and free split per drive, and Disk analysis explains what filled it.",
+          "linkText": "Open Storage \u203A",
+          "action": "storage"
+        },
+        {
+          "title": "Find the big files first",
+          "body": "Files sorts large files by size, finds duplicates by full SHA-256, and never deletes the last copy of anything.",
+          "linkText": "Open Files \u203A",
+          "action": "files"
+        },
+        {
+          "title": "Watch memory from the desktop",
+          "body": "The desktop toolbar shows a live memory ring and upload/download rates without leaving your work.",
+          "linkText": "Set up the toolbar \u203A",
+          "action": "toolbox"
+        },
+        {
+          "title": "Learn the shortcuts",
+          "body": "Ctrl\u002BK opens the command palette, Ctrl\u002B/ lists every shortcut, and F1 explains the page you are on.",
+          "linkText": "Open the shortcut map \u203A",
+          "action": "shortcuts"
+        },
+        {
+          "title": "Debloat stays off until you say so",
+          "body": "Windows and Android debloat are hidden by default; enable them in Settings \u2192 Features when you want them.",
+          "linkText": "Read more tips \u203A",
+          "action": "tips"
+        },
+        {
+          "title": "Nothing leaves this PC",
+          "body": "FPM has no telemetry and no account. Settings, logs and cleanup evidence stay under %LOCALAPPDATA%\\FPM.",
+          "linkText": "More tips \u203A",
+          "action": "tips"
+        },
+        {
+          "title": "Quarantine before delete",
+          "body": "When quarantine is on, removed files go to a restorable store first, so a wrong pick is not permanent.",
+          "linkText": "Open Deep cleanup \u203A",
+          "action": "storage"
+        },
+        {
+          "title": "Portable when you need it",
+          "body": "A portable.flag beside FPM.exe (or --portable) keeps every write under .\\Data and leaves the registry alone.",
+          "linkText": "More tips \u203A",
+          "action": "tips"
+        }
+      ],
+      "showOnHomeByDefault": true,
+      "nextAfterLast": 0
+    },
+    "source": "PCManager.Tests.SettingsHelpGoldenVectorExporterTests.HomeTipsTests.Catalog_has_twelve_tips"
+  }
+]

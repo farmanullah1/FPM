@@ -226,7 +226,7 @@ try {
         $disabled = -not $run.Current.IsEnabled
     }
     Add-Row 'updates-run-disabled' (($null -ne $run) -and $disabled) 'Update selected apps disabled with nothing selected'
-    $unavailableNote = Find-TextContaining $win 'Unavailable — winget'
+    $unavailableNote = Find-TextContaining $win 'Unavailable - winget'
     Add-Row 'updates-honest-state' $true ("winget state=" + $(if ($unavailableNote) { $unavailableNote.Current.Name } else { 'list or empty state shown' }))
 }
 finally {

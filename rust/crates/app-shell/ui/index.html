@@ -74,6 +74,19 @@
       </section>
 
 
+      <section class="card" id="tips-card" aria-labelledby="tips-heading" hidden>
+        <div class="card-head">
+          <h2 id="tips-heading">Tip</h2>
+          <button id="tips-close" type="button" aria-label="Hide tips on Home">Hide tips</button>
+        </div>
+        <h3 id="tips-title"></h3>
+        <p id="tips-body" class="subtitle"></p>
+        <div class="dialog-actions">
+          <button id="tips-link" type="button"></button>
+          <button id="tips-next" type="button">Next tip</button>
+        </div>
+      </section>
+
       <section class="card" id="sensors-card" aria-labelledby="sensors-heading" hidden>
         <div class="row">
           <h2 id="sensors-heading">Battery and temperature</h2>
@@ -621,14 +634,23 @@
         <ul id="undo-timeline-list" class="cleanup-rows" aria-label="Restore timeline"></ul>
       </section>
 
-      <section class="card" id="language-card" aria-labelledby="language-heading" hidden>
+      <section class="card" id="settings-search-card" aria-labelledby="settings-search-heading" hidden>
+        <h2 id="settings-search-heading">Find a setting</h2>
+        <div class="row">
+          <label for="settings-search">Search settings</label>
+          <input id="settings-search" type="search" placeholder="Type words, for example quarantine" autocomplete="off">
+        </div>
+        <p id="settings-search-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="language-card" data-section="general" aria-labelledby="language-heading" hidden>
         <h2 id="language-heading" data-i18n="Shell_Language">Language</h2>
         <p class="subtitle" data-i18n="Shell_LanguageIntro">Choose the display language. Draft translations show some English until a native speaker reviews them.</p>
         <div id="language-options" class="segmented" role="group" aria-label="Display language" data-i18n-aria="Shell_LanguageGroup"></div>
         <p id="language-status" class="status" role="status"></p>
       </section>
 
-      <section class="card" id="appearance-card" aria-labelledby="appearance-heading" hidden>
+      <section class="card" id="appearance-card" data-section="appearance" aria-labelledby="appearance-heading" hidden>
         <h2 id="appearance-heading" data-i18n="Shell_Appearance">Appearance</h2>
         <p class="subtitle" data-i18n="Shell_AppearanceIntro">Accent colour, size and window defaults. Changes apply at once.</p>
         <h3 data-i18n="Shell_AccentColour">Accent colour</h3>
@@ -692,7 +714,7 @@
         <p id="appearance-status" class="status" role="status"></p>
       </section>
 
-      <section class="card" aria-label="Theme and motion" data-i18n-aria="Shell_ThemeMotion">
+      <section class="card" data-section="appearance" aria-label="Theme and motion" data-i18n-aria="Shell_ThemeMotion">
         <h2 data-i18n="Shell_ThemeMotion">Theme and motion</h2>
         <div class="row">
           <span id="theme-label" data-i18n="Shell_Theme">Theme</span>
@@ -706,6 +728,206 @@
           <label for="reduce-motion" data-i18n="Shell_ReduceMotion">Reduce motion</label>
           <input id="reduce-motion" type="checkbox">
         </div>
+      </section>
+
+      <section class="card" id="settings-general-card" data-section="general" aria-labelledby="settings-general-heading" hidden>
+        <div class="card-head">
+          <h2 id="settings-general-heading">General</h2>
+          <button type="button" data-reset-section="general">Reset section</button>
+        </div>
+        <div class="row">
+          <label for="settings-remember-last">Remember last page</label>
+          <input id="settings-remember-last" type="checkbox" data-setting="rememberLastPage" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-restore-toolbar">Restore toolbar at sign-in</label>
+          <input id="settings-restore-toolbar" type="checkbox" data-setting="restoreToolbarAtSignIn" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-show-splash">Show splash screen</label>
+          <input id="settings-show-splash" type="checkbox" data-setting="showSplash" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-close-tray">Close button sends FPM to the tray</label>
+          <input id="settings-close-tray" type="checkbox" data-setting="closeToTray" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-home-tips">Show tips on Home</label>
+          <input id="settings-home-tips" type="checkbox" data-setting="showHomeTips" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-start-windows">Start with Windows</label>
+          <input id="settings-start-windows" type="checkbox" disabled>
+        </div>
+        <p class="note">Start with Windows is not built in the Rust shell yet: the Run key write is not ported, so this box is read-only.</p>
+      </section>
+
+      <section class="card" id="settings-performance-card" data-section="performance" aria-labelledby="settings-performance-heading" hidden>
+        <div class="card-head">
+          <h2 id="settings-performance-heading">Performance</h2>
+          <button type="button" data-reset-section="performance">Reset section</button>
+        </div>
+        <div class="row">
+          <label for="settings-smart-boost">Smart Boost</label>
+          <input id="settings-smart-boost" type="checkbox" data-setting="smartBoostEnabled" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-smart-threshold">Trim memory above %</label>
+          <input id="settings-smart-threshold" type="number" min="50" max="95" step="1" data-setting="smartBoostThreshold" data-kind="int">
+        </div>
+        <p id="settings-threshold-text" class="note"></p>
+        <div class="row">
+          <label for="settings-temp-consent">Temporary files during Boost</label>
+          <select id="settings-temp-consent" data-setting="boostTempConsent" data-kind="consent" aria-label="Temporary files during Boost">
+            <option value="Ask">Ask every time</option>
+            <option value="SafeOnly">Safe temp files only</option>
+            <option value="Never">Never</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="settings-usage-tracking">Local usage tracking</label>
+          <input id="settings-usage-tracking" type="checkbox" data-setting="usageTrackingEnabled" data-kind="bool">
+        </div>
+      </section>
+
+      <section class="card" id="settings-toolbar-card" data-section="desktop-toolbar" aria-labelledby="settings-toolbar-heading" hidden>
+        <div class="card-head">
+          <h2 id="settings-toolbar-heading">Desktop toolbar</h2>
+          <button type="button" data-reset-section="desktop-toolbar">Reset section</button>
+        </div>
+        <div class="row">
+          <label for="settings-floating-toolbar">Show desktop toolbar</label>
+          <input id="settings-floating-toolbar" type="checkbox" data-setting="showFloatingToolbar" data-kind="bool">
+        </div>
+        <p class="note">The floating desktop toolbar is not built in the Rust shell yet; this preference is saved for parity.</p>
+        <div class="row">
+          <label for="settings-toolbar-desktops">Toolbar follows virtual desktops</label>
+          <input id="settings-toolbar-desktops" type="checkbox" data-setting="toolbarFollowDesktops" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-main-desktops">Main window follows virtual desktops</label>
+          <input id="settings-main-desktops" type="checkbox" data-setting="mainWindowFollowDesktops" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-hotkey">Global hotkey</label>
+          <input id="settings-hotkey" type="checkbox" data-setting="globalHotkeyEnabled" data-kind="bool">
+        </div>
+      </section>
+
+      <section class="card" id="settings-cleanup-card" data-section="cleanup" aria-labelledby="settings-cleanup-heading" hidden>
+        <div class="card-head">
+          <h2 id="settings-cleanup-heading">Cleanup</h2>
+          <button type="button" data-reset-section="cleanup">Reset section</button>
+        </div>
+        <div class="row">
+          <label for="settings-quarantine-default">Quarantine instead of delete</label>
+          <input id="settings-quarantine-default" type="checkbox" data-setting="cleanupQuarantineByDefault" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-restore-point">Create a restore point before cleanup</label>
+          <input id="settings-restore-point" type="checkbox" data-setting="cleanupCreateRestorePoint" data-kind="bool">
+        </div>
+        <div class="row">
+          <label for="settings-retention-days">Quarantine retention (days)</label>
+          <input id="settings-retention-days" type="number" min="1" max="365" step="1" data-setting="quarantineRetentionDays" data-kind="int">
+        </div>
+        <div class="row">
+          <label for="settings-quarantine-gb">Quarantine size limit (GB)</label>
+          <input id="settings-quarantine-gb" type="number" min="1" max="100" step="1" data-kind="gb">
+        </div>
+        <p id="settings-quarantine-text" class="note"></p>
+      </section>
+
+      <section class="card" id="settings-notifications-card" data-section="notifications" aria-labelledby="settings-notifications-heading" hidden>
+        <h2 id="settings-notifications-heading">Notifications</h2>
+        <p class="note">Quiet mode and notification switches are not in the Rust settings file yet. FPM shows no tray notifications or toasts in this build.</p>
+      </section>
+
+      <section class="card" id="settings-privacy-card" data-section="privacy" aria-labelledby="settings-privacy-heading" hidden>
+        <div class="card-head">
+          <h2 id="settings-privacy-heading">Privacy &amp; data</h2>
+          <button type="button" data-reset-section="privacy">Reset section</button>
+        </div>
+        <div class="dialog-actions">
+          <button id="privacy-refresh" type="button">Refresh report</button>
+          <button id="privacy-open-data" type="button">Open data folder</button>
+        </div>
+        <p id="privacy-root" class="note"></p>
+        <p id="privacy-mode" class="note"></p>
+        <p id="privacy-count" class="status" role="status"></p>
+        <ul id="privacy-locations" class="cleanup-rows" aria-label="FPM data locations"></ul>
+        <h3>Network</h3>
+        <p id="privacy-network" class="subtitle"></p>
+        <h3>Never stored</h3>
+        <p id="privacy-not-stored" class="subtitle"></p>
+      </section>
+
+      <section class="card" id="settings-help-card" data-section="help" aria-labelledby="settings-help-heading" hidden>
+        <h2 id="settings-help-heading">Help</h2>
+        <div class="dialog-actions">
+          <button id="help-open-current" type="button">Open help for this page</button>
+          <button id="help-open-shortcuts" type="button">Show keyboard shortcuts</button>
+          <button id="help-open-data" type="button">Open data folder</button>
+          <button id="help-open-logs" type="button">Open log folder</button>
+        </div>
+        <p id="help-status" class="status" role="status"></p>
+        <p class="note">The guided tour and readiness check are not built in the Rust shell yet. Page help (F1) and the shortcut map (Ctrl+/) are real.</p>
+      </section>
+
+      <section class="card" id="settings-about-card" data-section="about" aria-labelledby="settings-about-heading" hidden>
+        <h2 id="settings-about-heading">About &amp; data</h2>
+        <p id="about-version" class="subtitle"></p>
+        <p id="about-commit" class="note"></p>
+        <p id="about-build-date" class="note"></p>
+        <p id="about-channel" class="note"></p>
+        <p id="about-licence" class="note"></p>
+        <p id="about-email" class="note"></p>
+        <p id="about-repository" class="note"></p>
+        <div class="dialog-actions">
+          <button type="button" data-about-link="repository">Repository</button>
+          <button type="button" data-about-link="licence">Licence</button>
+          <button type="button" data-about-link="notices">Third-party notices</button>
+          <button type="button" data-about-link="releases">Releases</button>
+          <button type="button" data-about-link="issues">Issues</button>
+          <button id="about-feedback" type="button">Feedback page</button>
+        </div>
+        <p id="about-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="feedback-card" aria-labelledby="feedback-heading" hidden>
+        <h2 id="feedback-heading">Feedback</h2>
+        <p class="subtitle">A local form and a redacted diagnostic preview. FPM writes a Markdown bundle under its data folder; nothing is uploaded.</p>
+        <p id="feedback-report-hint" class="note"></p>
+        <div class="row">
+          <label for="feedback-problem">Problem type</label>
+          <select id="feedback-problem" aria-label="Problem type"></select>
+        </div>
+        <div class="row">
+          <label for="feedback-summary">Summary</label>
+          <input id="feedback-summary" type="text" maxlength="200" autocomplete="off">
+        </div>
+        <div class="row">
+          <label for="feedback-description">What happened</label>
+          <textarea id="feedback-description" rows="4"></textarea>
+        </div>
+        <div class="row">
+          <label for="feedback-diagnostics">Include redacted diagnostic summary</label>
+          <input id="feedback-diagnostics" type="checkbox" checked>
+        </div>
+        <h3>Redacted diagnostic preview</h3>
+        <pre id="feedback-preview" class="feedback-preview" aria-label="Redacted diagnostic preview"></pre>
+        <div class="row">
+          <label for="feedback-screenshot">Screenshot path (optional)</label>
+          <input id="feedback-screenshot" type="text" autocomplete="off" spellcheck="false">
+        </div>
+        <p id="feedback-screenshot-hint" class="note"></p>
+        <p id="feedback-screenshot-text" class="status" role="status"></p>
+        <div class="dialog-actions">
+          <button id="feedback-save" type="button" disabled>Save local bundle</button>
+          <button id="feedback-issue" type="button" disabled>Open GitHub issue</button>
+        </div>
+        <p id="feedback-status" class="status" role="status"></p>
+        <p id="feedback-bundle" class="note"></p>
       </section>
 
       <section class="card" id="apps-hub-card" aria-labelledby="apps-hub-heading" hidden>
@@ -832,7 +1054,7 @@
         <ul id="agents-notes-list" class="cleanup-rows" aria-label="Agent notes list"></ul>
       </section>
 
-      <section class="card" id="features-card" aria-labelledby="features-heading" hidden>
+      <section class="card" id="features-card" data-section="features" aria-labelledby="features-heading" hidden>
         <h2 id="features-heading" data-i18n="Shell_Features">Features</h2>
         <p class="subtitle" data-i18n="Shell_FeaturesIntro">Turn features on or off. Pages of off features are hidden everywhere.</p>
         <p id="features-count" class="status" role="status"></p>
@@ -918,6 +1140,8 @@
   <script src="features.js"></script>
   <script src="appearance.js"></script>
   <script src="language.js"></script>
+  <script src="settings.js"></script>
+  <script src="feedback.js"></script>
   <script src="process.js"></script>
   <script src="boost.js"></script>
   <script src="sensors.js"></script>

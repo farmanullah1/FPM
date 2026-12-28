@@ -1,0 +1,110 @@
+[
+  {
+    "schema": 1,
+    "name": "privacy-report",
+    "input": {
+      "area": "privacy-report"
+    },
+    "expected": {
+      "dataRoot": "C:\\Data",
+      "modeText": "Installed mode",
+      "modeReason": "No portable.flag or --portable was found, so FPM keeps its per-user data folder.",
+      "locations": [
+        {
+          "key": "data",
+          "label": "Data folder",
+          "path": "C:\\Data",
+          "isFolder": true,
+          "retention": "Holds everything below. Delete it only after closing FPM.",
+          "detail": "The root FPM resolves at startup; portable mode points this beside the executable."
+        },
+        {
+          "key": "settings",
+          "label": "Settings",
+          "path": "C:\\Data\\settings.json",
+          "isFolder": false,
+          "retention": "Kept until you replace it through Export/Import or reset FPM.",
+          "detail": "Appearance, Smart Boost, quarantine retention, quiet hours and other preferences."
+        },
+        {
+          "key": "logs",
+          "label": "Logs",
+          "path": "C:\\Data\\logs",
+          "isFolder": true,
+          "retention": "One file per day (app-yyyyMMdd.log), 2 MB cap per file, not pruned automatically.",
+          "detail": "Messages and exception text only \u2014 never file contents, tokens or environment values."
+        },
+        {
+          "key": "history",
+          "label": "Cleanup history",
+          "path": "C:\\Data\\cleanup_history.json",
+          "isFolder": false,
+          "retention": "Newest 50 runs; older entries drop off as new runs are recorded.",
+          "detail": "Measured totals per completed run, used by the history list and Health Score."
+        },
+        {
+          "key": "reports",
+          "label": "Cleanup reports",
+          "path": "C:\\Data\\reports",
+          "isFolder": true,
+          "retention": "One Markdown or CSV file per export; kept until you delete it.",
+          "detail": "Human-readable copies of the same measured report the app shows."
+        },
+        {
+          "key": "quarantine",
+          "label": "Quarantine",
+          "path": "C:\\Data\\quarantine",
+          "isFolder": true,
+          "retention": "Retention 7 days and a 2 GB cap, applied when cleanup runs.",
+          "detail": "Files moved out of the way instead of deleted; restore them from the Undo Center."
+        },
+        {
+          "key": "whitelist",
+          "label": "Protected paths",
+          "path": "C:\\Data\\whitelist.json",
+          "isFolder": false,
+          "retention": "Kept until you remove a path.",
+          "detail": "Folders scans skip and the safety guard refuses."
+        },
+        {
+          "key": "growth",
+          "label": "Growth snapshots",
+          "path": "C:\\Data\\storage\\growth.json",
+          "isFolder": false,
+          "retention": "Snapshots kept for 30 days; at most one every six hours.",
+          "detail": "Free-space readings per volume used for the Growth Watch forecast."
+        }
+      ],
+      "networkText": "No request is made at launch or in the background. The only network calls are ones you start: the download speed test, the Android package-list update and the optional ADB download.",
+      "notStoredText": "FPM stores no telemetry, no file contents, no clipboard or keystroke history and no account. Export files stay in the data folder above.",
+      "locationCountText": "8 location(s) listed.",
+      "statusTexts": [
+        {
+          "case": "missing",
+          "size": "Not created yet",
+          "exists": "Not created yet"
+        },
+        {
+          "case": "folder",
+          "size": "2 KB in 1,234 file(s)",
+          "exists": "On disk"
+        },
+        {
+          "case": "file",
+          "size": "2 KB",
+          "exists": "On disk"
+        },
+        {
+          "case": "denied",
+          "size": "Unavailable",
+          "exists": "Unavailable"
+        },
+        {
+          "case": "n0",
+          "text": "1,234,567"
+        }
+      ]
+    },
+    "source": "PCManager.Tests.SettingsHelpGoldenVectorExporterTests.PrivacyDataServiceTests.Inspect_lists_the_real_data_paths"
+  }
+]

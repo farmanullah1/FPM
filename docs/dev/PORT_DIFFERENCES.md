@@ -333,3 +333,27 @@ vector.
   confirmation-gated; not run destructively).
 - Leftover Clean (registry key delete and folder recycle), not built.
 - Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.
+
+## fpm-system / fpm-app-shell (card V10-R3-11)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Start with Windows | General toggle writes the HKCU Run value | Read-only disabled checkbox that shows the saved value; the note says the Run key write is not ported | `fpm-win` registry helpers are read-only; a typed writer needs the plan executor card |
+| Notifications and quiet mode | Quiet mode, quiet hours, full-screen preference and per-type switches | The Notifications section says quiet mode and notification switches are not in the Rust settings file yet and that the shell shows no tray notifications | The Rust settings model has no quiet-mode fields yet |
+| Desktop toolbar | Floating toolbar window with follow-desktops and a global hotkey | The four preferences are saved; the section says the floating toolbar is not built in the Rust shell | Toolbar window not ported |
+| Features reset | Reset section turns off debloat, downloads features and the text selection toolbar | Reset for Features is refused with a message that points to the Features card | Feature choices live in the Features card and need dependency handling |
+| Feedback page | Native screenshot picker; Open GitHub issue saves the bundle then opens the browser URL | Typed screenshot path is validated and copied into the same folder; Open GitHub issue saves the bundle then opens the URL through `explorer.exe` | No native picker binding; the audit checked Save bundle and the file contents but did not click Open GitHub issue |
+| Diagnostic preview | Real .NET counters, runtime and Windows description | Preview reports FPM process counters Unavailable with the reason "FPM process counters are not measured in the Rust build.", the runtime as Rust, and Windows description Unavailable | No Rust counter sampler yet; the privacy line and structure match the oracle |
+| Help section | Guided tour, readiness check, data and log folder open, links | Help sheet (F1), shortcut map (Ctrl+/), open data folder and open log folder with fixed targets | Tour and readiness services not ported |
+| Privacy & data | Real path list with sizes plus clear logs/growth/history and settings export/import | Same eight C# location descriptors with real sizes and file counts, network and never-stored texts; clear and export/import actions not built | The clear/export flows were not in this card |
+| About | Real assembly version, commit, build date, channel and links | Real app-shell version, executable build date, Debug/Release channel, commit "Unavailable", email and fixed links | No commit stamp in the Rust build |
+
+## Not checked in V10-R3-11
+
+- Start with Windows write, quiet mode, floating toolbar, guided tour, readiness check and Features reset
+  (not built).
+- The Open GitHub issue browser launch and the Open data folder / Open log folder buttons (the audit
+  checked the buttons exist but did not click them).
+- Screenshot attach with a real image file (path validation and copy code exist; the audit did not set a
+  screenshot path).
+- Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.

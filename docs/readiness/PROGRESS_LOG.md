@@ -4985,3 +4985,23 @@ registry backup export only); desktop uninstall, Store removal and winget upgrad
 confirmation-gated and were not run destructively. **Not checked:** those three real actions,
 leftover Clean, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and
 push. **Next card:** V10-R3-11 (Settings, feedback, help, tips, privacy).
+
+## V10-R3-11 Settings, feedback, help, tips, privacy (2026-12-28)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-system`: `settings_sections.rs`, `home_tips.rs`, `feedback.rs`, `privacy.rs` |
+| Golden vectors | `contracts/golden/fpm-system/{settings-sections,home-tips,feedback-compose,privacy-report}.json` (4 files / 4 vectors; totals 70 files / 171 vectors) from `SettingsHelpGoldenVectorExporterTests`; `rust/crates/system/tests/settings_help_golden.rs` 4 tests pass |
+| Shell | `settings_page.rs`, `privacy_report.rs`, `feedback_page.rs`; 9 Tauri commands registered in `main.rs` |
+| UI | `ui/settings.js`, `ui/feedback.js`; settings search, General/Performance/Desktop toolbar/Cleanup/Notifications/Privacy/Help/About cards, Home `tips-card`, Feedback `feedback-card`; `nav.js` calls `showSettingsCards` |
+| C# gates | build 0 warnings / 0 errors; full tests **1324 passed / 0 failed**; exporter 4/4 export and compare |
+| Rust gates | fmt 0; clippy `-D warnings` 0; `cargo build -p fpm-app-shell --locked` exit 0; workspace tests 119 suites / 469 passed / 0 failed |
+| UIA audit | `tools/audit-shell-settings-uia.ps1` **35/35 PASS** (`artifacts/v10-r3-11-settings-uia.csv`): home tip first/next/hide, settings search (1 match for quarantine, none for zzzz-no-setting), General/Privacy/About sections, threshold and quarantine texts, Smart Boost toggle status, 5 reset buttons, privacy root/count/list/network/not-stored, about version/licence/build date, help sheet Settings topic, Feedback preview, disabled then enabled actions, saved bundle file checked; R3-10 apps audit re-run 23/23 |
+| Python gates | registry 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 16 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-11): Start with Windows write, quiet mode,
+floating toolbar, guided tour, readiness check and Features reset are not built; the diagnostic preview
+reports counters and Windows description Unavailable with reasons. **Not checked:** those unbuilt parts,
+Open GitHub issue browser launch, data/log folder open buttons, a real screenshot attach, Light/Dark
+screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and push. **Next card:** V10-R3-12
+(Home, Cleanup center, Toolbox, notification center, Capture and Act, region capture, text toolbar).

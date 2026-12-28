@@ -1,0 +1,312 @@
+[
+  {
+    "schema": 1,
+    "name": "settings-sections",
+    "input": {
+      "area": "settings-sections"
+    },
+    "expected": {
+      "sections": [
+        {
+          "key": "general",
+          "title": "General",
+          "keywords": "start with windows startup sign-in run key restore toolbar at sign-in remember last page launch language english urdu splash screen close button tray"
+        },
+        {
+          "key": "performance",
+          "title": "Performance",
+          "keywords": "smart boost memory threshold automatic trim temporary files temp consent ask safe only never application usage duration usage tracking performance"
+        },
+        {
+          "key": "rules",
+          "title": "Rules",
+          "keywords": "rules thresholds alerts memory disk startup battery process signature enable disable test now reset why did this fire condition fact"
+        },
+        {
+          "key": "appearance",
+          "title": "Appearance",
+          "keywords": "theme system light dark sunlit obsidian appearance reduce motion battery temperature fahrenheit celsius units"
+        },
+        {
+          "key": "features",
+          "title": "Features",
+          "keywords": "windows debloat android debloat opt-in feature text selection toolbar agents preview capture \u0026 act downloads videos torrents local api mcp server yt-dlp ffmpeg hardware sensors temperature admin driver d-043"
+        },
+        {
+          "key": "desktop-toolbar",
+          "title": "Desktop toolbar",
+          "keywords": "desktop toolbar floating toolbar show toolbar virtual desktops follows me follow desktop pill toolbar"
+        },
+        {
+          "key": "cleanup",
+          "title": "Cleanup",
+          "keywords": "quarantine retention maximum size quarantine instead of delete restore point cleanup defaults cleanup history protected paths whitelist excluded scan delete undo center recovery schedule dry run"
+        },
+        {
+          "key": "notifications",
+          "title": "Notifications",
+          "keywords": "notifications quiet mode quiet hours full screen presentation focus alerts"
+        },
+        {
+          "key": "privacy",
+          "title": "Privacy \u0026 data",
+          "keywords": "privacy data logs diagnostics settings file export import portable backup clear history growth snapshots working set memory threads handles uptime"
+        },
+        {
+          "key": "help",
+          "title": "Help",
+          "keywords": "help guided tour take the tour again coach marks pin taskbar readiness check data folder log folder keyboard shortcuts shortcuts links support"
+        },
+        {
+          "key": "about",
+          "title": "About \u0026 data",
+          "keywords": "about version build date commit channel licence license gpl third-party notices project repository releases report an issue links disclaimer"
+        }
+      ],
+      "matches": [
+        {
+          "query": "start with windows",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "remember last page",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "restore toolbar at sign-in",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "splash screen",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "close button",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "language",
+          "key": "general",
+          "expected": true
+        },
+        {
+          "query": "smart boost",
+          "key": "performance",
+          "expected": true
+        },
+        {
+          "query": "temporary files",
+          "key": "performance",
+          "expected": true
+        },
+        {
+          "query": "usage tracking",
+          "key": "performance",
+          "expected": true
+        },
+        {
+          "query": "theme",
+          "key": "appearance",
+          "expected": true
+        },
+        {
+          "query": "reduce motion",
+          "key": "appearance",
+          "expected": true
+        },
+        {
+          "query": "battery",
+          "key": "appearance",
+          "expected": true
+        },
+        {
+          "query": "temperature",
+          "key": "appearance",
+          "expected": true
+        },
+        {
+          "query": "text selection toolbar",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "windows debloat",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "android debloat",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "agents preview",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "downloads videos",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "torrents",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "local api",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "mcp server",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "hardware sensors",
+          "key": "features",
+          "expected": true
+        },
+        {
+          "query": "show toolbar",
+          "key": "desktop-toolbar",
+          "expected": true
+        },
+        {
+          "query": "virtual desktops",
+          "key": "desktop-toolbar",
+          "expected": true
+        },
+        {
+          "query": "quarantine",
+          "key": "cleanup",
+          "expected": true
+        },
+        {
+          "query": "quarantine instead of delete",
+          "key": "cleanup",
+          "expected": true
+        },
+        {
+          "query": "restore point",
+          "key": "cleanup",
+          "expected": true
+        },
+        {
+          "query": "whitelist",
+          "key": "cleanup",
+          "expected": true
+        },
+        {
+          "query": "protected paths",
+          "key": "cleanup",
+          "expected": true
+        },
+        {
+          "query": "quiet hours",
+          "key": "notifications",
+          "expected": true
+        },
+        {
+          "query": "full screen",
+          "key": "notifications",
+          "expected": true
+        },
+        {
+          "query": "diagnostics",
+          "key": "privacy",
+          "expected": true
+        },
+        {
+          "query": "settings file",
+          "key": "privacy",
+          "expected": true
+        },
+        {
+          "query": "privacy",
+          "key": "privacy",
+          "expected": true
+        },
+        {
+          "query": "readiness check",
+          "key": "help",
+          "expected": true
+        },
+        {
+          "query": "shortcuts",
+          "key": "help",
+          "expected": true
+        },
+        {
+          "query": "version",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "commit",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "build date",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "channel",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "releases",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "report an issue",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "third-party notices",
+          "key": "about",
+          "expected": true
+        },
+        {
+          "query": "smart quarantine",
+          "key": "performance",
+          "expected": false
+        },
+        {
+          "query": "smart boost",
+          "key": "general",
+          "expected": false
+        },
+        {
+          "query": "SMART boost",
+          "key": "performance",
+          "expected": true
+        },
+        {
+          "query": "",
+          "key": "privacy",
+          "expected": true
+        },
+        {
+          "query": "privacy",
+          "key": "no-such-section",
+          "expected": false
+        }
+      ],
+      "resetStatusPrivacy": "Privacy \u0026 data reset to its defaults."
+    },
+    "source": "PCManager.Tests.SettingsHelpGoldenVectorExporterTests.SettingsV2Tests.Search_reaches_the_section_that_owns_the_setting"
+  }
+]

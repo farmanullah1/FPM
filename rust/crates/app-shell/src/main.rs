@@ -22,6 +22,7 @@ mod cleanup;
 mod cleanup_json;
 mod disk;
 mod disk_growth;
+mod feedback_page;
 mod files;
 mod files_state;
 mod health;
@@ -30,6 +31,7 @@ mod health_json;
 mod health_win;
 mod language;
 mod memory;
+mod privacy_report;
 mod process;
 mod protection;
 mod protection_commands;
@@ -39,6 +41,7 @@ mod protection_win;
 mod restore_troubleshoot;
 mod sensors;
 mod sensors_data;
+mod settings_page;
 mod shell;
 mod startup;
 mod undo;
@@ -239,6 +242,66 @@ fn save_appearance(request: String) -> Result<String, String> {
 #[allow(clippy::needless_pass_by_value)]
 fn set_language(request: String) -> Result<String, String> {
     language::set_language(&request)
+}
+
+/// Settings page state: sections, persisted values, About data and Home tips (card V10-R3-11).
+#[tauri::command]
+fn settings_state() -> String {
+    settings_page::settings_state()
+}
+
+/// Apply typed Settings changes and return fresh Settings state (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn settings_update(request: String) -> Result<String, String> {
+    settings_page::settings_update(&request)
+}
+
+/// Restore one Settings section's defaults (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn settings_reset_section(request: String) -> Result<String, String> {
+    settings_page::settings_reset_section(&request)
+}
+
+/// Open one of FPM's own data folders (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn open_data_target(target: String) -> Result<String, String> {
+    settings_page::open_data_target(&target)
+}
+
+/// Open one fixed About link in the default browser (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn open_about_link(link: String) -> Result<String, String> {
+    settings_page::open_about_link(&link)
+}
+
+/// Privacy & data report with real paths and sizes (card V10-R3-11).
+#[tauri::command]
+fn privacy_report() -> String {
+    privacy_report::privacy_report()
+}
+
+/// Feedback page state and diagnostics preview (card V10-R3-11).
+#[tauri::command]
+fn feedback_state() -> String {
+    feedback_page::feedback_state()
+}
+
+/// Save a local feedback bundle (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn feedback_save(request: String) -> Result<String, String> {
+    feedback_page::feedback_save(&request)
+}
+
+/// Save a local feedback bundle and open GitHub issue (card V10-R3-11).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn feedback_open_issue(request: String) -> Result<String, String> {
+    feedback_page::feedback_open_issue(&request)
 }
 
 /// Run one read-only cleanup scan for the Storage page and return its JSON rows.
@@ -949,6 +1012,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             check_accent,
             save_appearance,
             set_language,
+            settings_state,
+            settings_update,
+            settings_reset_section,
+            open_data_target,
+            open_about_link,
+            privacy_report,
+            feedback_state,
+            feedback_save,
+            feedback_open_issue,
             cleanup_scan,
             cleanup_apply_mode,
             cleanup_apply_health_request,
