@@ -55,3 +55,28 @@ agents' work. Everything here was read or run on this PC; items not checked are 
 - Multi-agent: this session has only the `researcher-web` agent; no coding sub-agent was available.
 - Not checked: GitHub CI run for this commit, UIA audit of the Tauri window (running app), clean
   machine, 40 Hz display.
+
+## 5. Card evidence — V10-R3-09 Sensors (2026-12-28)
+
+Commands and results recorded when R3-09 was closed out:
+
+| Command | Result |
+|---|---|
+| `cd rust && cargo test -p fpm-sensors --locked` | 3 passed / 0 failed (`sensors_battery_golden_is_replayed`, `sensors_temperature_golden_is_replayed`, `sensors_golden_inventory_covers_two_behaviours`) |
+| `cd rust && cargo fmt --all -- --check` | exit 0 |
+| `cd rust && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` | exit 0, 0 warnings |
+| `cd rust && cargo build -p fpm-app-shell --locked` | exit 0 |
+| `cd rust && cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | 117 suites, 448 passed, 0 failed |
+| `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | 0 warnings / 0 errors |
+| `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | 1314 passed / 0 failed |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-sensors-uia.ps1` | **17/17 PASS** (`artifacts/v10-r3-09-sensors-uia.csv`); live battery tile `Battery 87%, On battery`, temperature `Unavailable, System thermal zone` with NeedsPermission reason, CPU note, hardware-off note, Fahrenheit saved 1 then restored 0 |
+| `python tools/registry-check.py --repo .` | OK 64 features, 5 core |
+| `python tools/repo-audit.py` | 0 errors / 300 warnings |
+| `python tools/ignore-check.py` | 0 problems (after removing generated `rust/crates/app-shell/gen/`) |
+| `python tools/unsafe-check.py` | errors 0 / 11 vendored warnings |
+| `python tools/rust-no-network-test.py` | L35 OK 16 guarded crates (adds `fpm-sensors`) |
+
+**Not checked:** real NVIDIA GPU reading and the `speed.sensors` enable flow, a live temperature value
+(this PC denies ACPI thermal-zone access), the no-battery branch on real hardware, 5 s polling timing,
+the 30 s background cadence, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`,
+GitHub CI, push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-09).

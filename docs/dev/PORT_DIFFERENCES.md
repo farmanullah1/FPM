@@ -295,3 +295,24 @@ vector.
   in the isolated data folder.
 - Light/Dark screenshots at 360/460/640/1280, native-language/RTL review, `cargo geiger`, GitHub CI
   and push were not checked.
+
+## fpm-sensors / fpm-app-shell (card V10-R3-09)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Sensor sampling timer | One `SensorService` timer for the app: 5 s while any surface is visible, 30 s in the background | `sensors_state` samples once and caches; `sensors_refresh` samples again; `ui/sensors.js` polls every 5 s while Home is visible and stops when Home is hidden | No floating-toolbar/settings sensor surfaces are built in this shell yet; no background polling was added. The 5 s cadence was not timed |
+| NVIDIA GPU temperature | `WindowsTemperatureProbe` loads `nvml.dll` and calls `nvmlDeviceGetTemperature` | `sensors_data` runs fixed-argument `nvidia-smi.exe --query-gpu=temperature.gpu --format=csv,noheader,nounits`; absence returns no GPU reading | No unsafe FFI for NVML; the driver tool uses NVML. Not exercised live (no NVIDIA reading observed; feature off) |
+| Hardware sensor switch | C# probes NVML unconditionally | The NVIDIA probe runs only when feature `speed.sensors` is on (default off in `data/features/registry.json`, D-043); ACPI system-zone probing always runs; the Home card notes when the GPU probe is off | Keeps the feature switch effective and hardware sensors off by default. The UIA audit saw the hardware-off note and ACPI NeedsPermission reason |
+| WMI battery and thermal zones | `System.Management` `ManagementObjectSearcher` queries on `root\WMI` | Fixed PowerShell `Get-CimInstance` scripts with an 8 s timeout; AccessDenied text maps to `NeedsPermission` + the C# reason; other failures map to `Unavailable` + the C# no-zone reason; capacities are cached once per process like C# | Same query classes and fields without adding a COM/WMI binding dependency. This PC returned AccessDenied for the thermal zone and matched the reason; live temperature reading was not observed |
+| Sensor page placement | C# shows `BatteryTile` and `TemperatureTile` on Home and full Battery/Temperature cards in Settings Appearance with a Fahrenheit toggle | Rust adds one Home card `Battery and temperature` with both tiles and puts the `Show Fahrenheit (°F)` checkbox in the Settings Appearance card | The C# app has no dedicated Sensors page key; the feature id `speed.sensors` and Home page key are unchanged. The UIA audit checked the Home tiles and the Fahrenheit round trip |
+| Battery WMI failures | `WindowsBatteryProbe` swallows `ManagementException` and leaves capacity/rate fields null, so the tile shows the kernel32 data and `Health Unavailable` | Fixed-script failures or timeouts return null fields; the same honest texts are produced | Timeout path not exercised |
+
+## Not checked in V10-R3-09
+
+- Real NVIDIA GPU temperature and the `speed.sensors` enable flow.
+- A live temperature value: this PC denies ACPI thermal-zone access to standard users, so the
+  NeedsPermission reason was checked instead.
+- The no-battery hidden tile on a machine without a battery (this PC reports a battery); golden and
+  unit tests cover the no-battery branch.
+- 5 s polling timing, the missing 30 s background cadence, Light/Dark screenshots at
+  360/460/640/1280, other locales, `cargo geiger`, CI and push.

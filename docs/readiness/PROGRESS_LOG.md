@@ -4938,3 +4938,31 @@ launching external windows), Clean temporary files handoff (not clicked; rule-ro
 covered by code and C# tests only), live Sandbox behavior on Pro/Enterprise, Light/Dark screenshots
 at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push (not asked). **Next card:**
 V10-R3-09 (Sensors).
+
+## V10-R3-09 — Sensors (DONE 2026-12-27)
+
+| Item | Command / file | Result |
+|---|---|---|
+| Pure sensor logic | `rust/crates/sensors/src/{lib,models,texts,service}.rs` | Battery probe build (percent/AC/charging/time/estimated/health/source), ACPI tenths-Kelvin conversion, formatting, thresholds and severity, honest statuses, `BatteryView` and `TemperatureView` texts; crate forbids `unsafe` |
+| `fpm-win` power wrapper | `rust/crates/win/src/power.rs`, `Cargo.toml`, `lib.rs` | `power_status` maps `GetSystemPowerStatus`; 3 unit tests, all `unsafe` has `// SAFETY:` |
+| Settings | `rust/crates/settings/src/model.rs`, `lib.rs` | `TemperatureUnit` persisted as C# 0/1 (string names accepted); existing settings tests pass |
+| Shell probes and commands | `rust/crates/app-shell/src/sensors_data.rs`, `sensors.rs`, `main.rs` | Read-only fixed-script WMI battery/ACPI probes with 8 s timeout, access-denied mapping, cached capacities; fixed-argument `nvidia-smi.exe` GPU probe only when `speed.sensors` is on; `sensors_state`, `sensors_refresh`, `sensors_set_unit`; 6 unit tests pass |
+| UI | `rust/crates/app-shell/ui/sensors.js`, `index.html`, `nav.js`, `style.css` | Home `sensors-card` with Battery and Temperature tiles, Unavailable reasons, CPU-not-claimed note, hardware-off note, Refresh sensors; Settings Appearance Fahrenheit toggle; 5 s polling while Home is visible only |
+| Golden vectors | `contracts/golden/fpm-sensors/sensors-{battery,temperature}.json` from `app/tests/PCManager.Tests/SensorsGoldenVectorExporterTests.cs`; shared `GoldenVectorExportIo` optional component | 2 files / 2 vectors (301 and 288 lines, LF/no BOM); C# exporter export **1 passed**, normal compare **1 passed**; totals **60 files / 161 vectors** |
+| Rust replay | `rust/crates/sensors/tests/sensors_golden.rs` | 3 tests pass (battery, temperature, inventory) |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; full `dotnet test ... --no-build -nodeReuse:false` | Build 0 warnings / 0 errors; tests **1314 passed / 0 failed** |
+| Rust gates | `cargo fmt --all -- --check`; workspace clippy `-D warnings --locked --offline`; workspace tests `--locked --offline` | fmt 0; clippy 0; workspace test exit 0 |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-sensors-uia.ps1` | **17/17 PASS** (`artifacts/v10-r3-09-sensors-uia.csv`): sampled card, heading, refresh button, live battery tile (`Battery 100%, On AC power`), battery health line, temperature tile `Unavailable, System thermal zone`, CPU note, hardware-off note, sample time, NeedsPermission reason, refresh without error, Fahrenheit saved as 1 and restored to 0, Home return |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 300 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 16 guarded crates (adds `fpm-sensors`) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-09): the C# shared timer runs 5 s visible
+and 30 s background while Rust polls every 5 s only while Home is visible; NVIDIA temperature uses
+fixed-argument `nvidia-smi.exe` and runs only when `speed.sensors` is on; WMI uses fixed PowerShell
+scripts; the Fahrenheit setting lives in the Appearance card with the two tiles on Home.
+
+**Not checked:** real GPU/NVIDIA reading and the `speed.sensors` enable flow (feature off by
+default), live temperature value (this PC denies ACPI thermal-zone access to standard users; the
+NeedsPermission reason was shown), no-battery hidden branch live (this PC reports a battery; covered
+by golden/unit tests), 5 s polling timing, background 30 s cadence (not implemented; no other sensor
+surface), Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and push (not
+asked). **Next card:** V10-R3-10 (Apps hub, Deep uninstall, App updates).
