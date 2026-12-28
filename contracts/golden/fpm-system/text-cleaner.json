@@ -1,0 +1,81 @@
+[
+  {
+    "schema": 1,
+    "name": "text-cleaner",
+    "input": {
+      "area": "text-cleaner"
+    },
+    "expected": {
+      "textCases": [
+        {
+          "input": "  hello   world \n next  line  ",
+          "removeLineBreaks": false,
+          "collapseSpaces": true,
+          "case": "Keep",
+          "output": "hello world\nnext line",
+          "status": "Cleaned 30 characters into 21."
+        },
+        {
+          "input": "  hello   world \n next  line  ",
+          "removeLineBreaks": true,
+          "collapseSpaces": true,
+          "case": "Title",
+          "output": "Hello World Next Line",
+          "status": "Cleaned 30 characters into 21."
+        },
+        {
+          "input": "a\tb\r\nc\rd\n",
+          "removeLineBreaks": false,
+          "collapseSpaces": false,
+          "case": "Keep",
+          "output": "a\tb\r\nc\rd\n",
+          "status": "Cleaned 9 characters into 9."
+        },
+        {
+          "input": "a\tb\r\nc\rd\n",
+          "removeLineBreaks": true,
+          "collapseSpaces": false,
+          "case": "Keep",
+          "output": "a\tb c d ",
+          "status": "Cleaned 9 characters into 8."
+        },
+        {
+          "input": "Mixed CASE Text",
+          "removeLineBreaks": false,
+          "collapseSpaces": false,
+          "case": "Lower",
+          "output": "mixed case text",
+          "status": "Cleaned 15 characters into 15."
+        },
+        {
+          "input": "Mixed CASE Text",
+          "removeLineBreaks": false,
+          "collapseSpaces": false,
+          "case": "Upper",
+          "output": "MIXED CASE TEXT",
+          "status": "Cleaned 15 characters into 15."
+        },
+        {
+          "input": "hello-world foo_bar",
+          "removeLineBreaks": false,
+          "collapseSpaces": false,
+          "case": "Title",
+          "output": "Hello-world Foo_bar",
+          "status": "Cleaned 19 characters into 19."
+        },
+        {
+          "input": "",
+          "removeLineBreaks": true,
+          "collapseSpaces": true,
+          "case": "Title",
+          "output": "",
+          "status": "Cleaned 0 characters into 0."
+        }
+      ],
+      "unitInputError": "Enter a number and choose both units.",
+      "colorPickStatus": "Pick a pixel to read its color.",
+      "colorCopiedStatus": "Color copied when you press Copy."
+    },
+    "source": "PCManager.Tests.CaptureGoldenVectorExporterTests.TextCleaner.Clean"
+  }
+]

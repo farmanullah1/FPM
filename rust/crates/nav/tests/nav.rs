@@ -59,9 +59,12 @@ fn page_keys_are_identical_to_csharp_pagekeys() {
 #[test]
 fn rail_items_match_keys_and_old_memory_route_lands_on_process() {
     let keys: Vec<&str> = PAGES.iter().map(|page| page.key).collect();
-    assert_eq!(keys.len(), 18);
+    assert_eq!(keys.len(), 19);
     for key in &keys {
-        assert!(CSHARP_PAGE_KEYS.contains(key), "unknown rail key {key}");
+        assert!(
+            CSHARP_PAGE_KEYS.contains(key) || *key == PageKeys::CAPTURE,
+            "unknown rail key {key}"
+        );
     }
     assert!(
         !keys.contains(&PageKeys::MEMORY),
@@ -188,7 +191,7 @@ fn new_navigation_clears_the_forward_branch() {
 #[test]
 fn help_covers_every_page_key_and_falls_back_honestly() {
     let keys = known_help_keys();
-    assert_eq!(keys.len(), 18);
+    assert_eq!(keys.len(), 19);
     for key in &CSHARP_PAGE_KEYS {
         if *key == PageKeys::MEMORY {
             assert_eq!(help_topic("memory").key, "process");

@@ -176,6 +176,16 @@ const TOPICS: &[HelpTopic] = &[
         ],
     ),
     topic(
+        "capture",
+        "Capture & Act",
+        "Region capture, text cleaning, unit conversion, color picking, hashing, resizing and a focus timer, all locally.",
+        [
+            "Region capture copies a dragged area of the screen to the captures folder; OCR is not bound yet and says so.",
+            "The text cleaner, unit table, hashes and image resize run on this PC with Windows tools.",
+            "The focus timer lives on this page and stops when the app closes.",
+        ],
+    ),
+    topic(
         "debloat",
         "Windows extras",
         "Windows changes and Android packages behind the feature gate.",

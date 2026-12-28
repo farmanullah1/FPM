@@ -1,0 +1,151 @@
+[
+  {
+    "schema": 1,
+    "name": "capture-tools",
+    "input": {
+      "area": "capture-tools"
+    },
+    "expected": {
+      "sampleText": "fpm golden sample",
+      "hashResults": [
+        {
+          "success": true,
+          "message": "Hashes calculated. Paste a value to compare.",
+          "sha256": "54041E4C8A360A35ED7E48FCF2BCC427B4C3B3E142203DCD101AC6DEE0C016D7",
+          "sha1": "735ABA69AAE5BEA10E6CC6819974FF8E234E71DC",
+          "md5": "B2453E91B8F546F664CCB14FA19B5E1B",
+          "matches": null
+        },
+        {
+          "success": true,
+          "message": "The pasted hash matches this file.",
+          "sha256": "54041E4C8A360A35ED7E48FCF2BCC427B4C3B3E142203DCD101AC6DEE0C016D7",
+          "sha1": "735ABA69AAE5BEA10E6CC6819974FF8E234E71DC",
+          "md5": "B2453E91B8F546F664CCB14FA19B5E1B",
+          "matches": true
+        },
+        {
+          "success": true,
+          "message": "The pasted hash does not match this file.",
+          "sha256": "54041E4C8A360A35ED7E48FCF2BCC427B4C3B3E142203DCD101AC6DEE0C016D7",
+          "sha1": "735ABA69AAE5BEA10E6CC6819974FF8E234E71DC",
+          "md5": "B2453E91B8F546F664CCB14FA19B5E1B",
+          "matches": false
+        },
+        {
+          "success": true,
+          "message": "The pasted hash does not match this file.",
+          "sha256": "54041E4C8A360A35ED7E48FCF2BCC427B4C3B3E142203DCD101AC6DEE0C016D7",
+          "sha1": "735ABA69AAE5BEA10E6CC6819974FF8E234E71DC",
+          "md5": "B2453E91B8F546F664CCB14FA19B5E1B",
+          "matches": false
+        },
+        {
+          "success": false,
+          "message": "Choose an existing file first.",
+          "sha256": "",
+          "sha1": "",
+          "md5": "",
+          "matches": null
+        }
+      ],
+      "focus": [
+        {
+          "case": "initial",
+          "running": false,
+          "complete": false,
+          "remainingSeconds": 1500,
+          "totalMinutes": 25
+        },
+        {
+          "case": "start_25",
+          "running": true,
+          "complete": false,
+          "remainingSeconds": 1500,
+          "totalMinutes": 25
+        },
+        {
+          "case": "paused",
+          "running": false,
+          "complete": false,
+          "remainingSeconds": 1500,
+          "totalMinutes": 25
+        },
+        {
+          "case": "resumed",
+          "running": true,
+          "complete": false,
+          "remainingSeconds": 1500,
+          "totalMinutes": 25
+        },
+        {
+          "case": "reset",
+          "running": false,
+          "complete": false,
+          "remainingSeconds": 1500,
+          "totalMinutes": 25
+        },
+        {
+          "case": "start_90",
+          "running": true,
+          "complete": false,
+          "remainingSeconds": 5400,
+          "totalMinutes": 90
+        },
+        {
+          "case": "start_0",
+          "running": true,
+          "complete": false,
+          "remainingSeconds": 60,
+          "totalMinutes": 1
+        },
+        {
+          "case": "start_999",
+          "running": true,
+          "complete": false,
+          "remainingSeconds": 10800,
+          "totalMinutes": 180
+        }
+      ],
+      "resizeValidation": [
+        {
+          "case": "missing_input",
+          "success": false,
+          "message": "Choose an existing image first."
+        },
+        {
+          "case": "bad_extension",
+          "success": false,
+          "message": "Choose PNG, JPG or BMP. WebP is not supported by this Windows codec set."
+        },
+        {
+          "case": "same_path",
+          "success": false,
+          "message": "Choose a different output file; the source is never overwritten."
+        },
+        {
+          "case": "output_exists",
+          "success": false,
+          "message": "The output file already exists. Choose a new name."
+        },
+        {
+          "case": "max_side_low",
+          "success": false,
+          "message": "Max side must be between 16 and 16000 pixels."
+        },
+        {
+          "case": "quality_low",
+          "success": false,
+          "message": "Quality must be between 10 and 100."
+        }
+      ],
+      "hashReady": "Ready to calculate.",
+      "hashChooseFile": "Choose an existing file first.",
+      "focusReady": "Focus timer is ready.",
+      "focusRunning": "Focus is running.",
+      "focusComplete": "Focus complete.",
+      "focusCompleteQuiet": "Focus complete. Quiet mode is active, so no notification was raised."
+    },
+    "source": "PCManager.Tests.CaptureGoldenVectorExporterTests.FileHashService.ComputeAsync"
+  }
+]

@@ -1,0 +1,397 @@
+[
+  {
+    "schema": 1,
+    "name": "toolbox-catalog",
+    "input": {
+      "area": "toolbox-catalog"
+    },
+    "expected": {
+      "tools": [
+        {
+          "id": "circle-to-act",
+          "title": "Capture \u0026 Act",
+          "description": "Capture a region, read its text and copy the result.",
+          "icon": "CircleToAct",
+          "category": "Capture",
+          "launchKind": "CircleToAct",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "screenshot",
+          "title": "Screenshot",
+          "description": "Capture every screen and save a PNG.",
+          "icon": "Screenshot",
+          "category": "Capture",
+          "launchKind": "Screenshot",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "screenshot-folder",
+          "title": "Screenshot folder",
+          "description": "Open the folder where FPM saves screenshots.",
+          "icon": "Screenshot",
+          "category": "Capture",
+          "launchKind": "OpenFolder",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "color-picker",
+          "title": "Color picker",
+          "description": "Pick a pixel and copy HEX, RGB or HSL.",
+          "icon": "ImageSearch",
+          "category": "Capture",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "screen-recorder",
+          "title": "Screen recorder",
+          "description": "Record the screen with Windows Game Bar.",
+          "icon": "Screenshot",
+          "category": "Capture",
+          "launchKind": "External",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "translate",
+          "title": "Translate",
+          "description": "Translate text in your browser; no provider key is required.",
+          "icon": "Translate",
+          "category": "Text",
+          "launchKind": "Browser",
+          "target": "https://www.bing.com/translator",
+          "requiresProvider": true
+        },
+        {
+          "id": "ocr",
+          "title": "OCR text \u0026 table",
+          "description": "Read text from a captured region with Windows OCR.",
+          "icon": "Ocr",
+          "category": "Text",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "captions",
+          "title": "Captions",
+          "description": "Open Windows live captions settings.",
+          "icon": "Captions",
+          "category": "Text",
+          "launchKind": "External",
+          "target": "ms-settings:easeofaccess-closedcaptioning",
+          "requiresProvider": false
+        },
+        {
+          "id": "notepad",
+          "title": "Notepad",
+          "description": "Open a blank text document.",
+          "icon": "Notepad",
+          "category": "Text",
+          "launchKind": "External",
+          "target": "notepad.exe",
+          "requiresProvider": false
+        },
+        {
+          "id": "text-cleaner",
+          "title": "Text cleaner",
+          "description": "Remove line breaks and extra spaces, change case and copy.",
+          "icon": "Notepad",
+          "category": "Text",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "clipboard-history",
+          "title": "Clipboard history",
+          "description": "Open Windows clipboard history settings; FPM never monitors it.",
+          "icon": "Lock",
+          "category": "Text",
+          "launchKind": "ClipboardSettings",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "file-hash",
+          "title": "File hash checker",
+          "description": "Verify SHA-256, SHA-1 and MD5 against a pasted value.",
+          "icon": "Lock",
+          "category": "System",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "image-resize",
+          "title": "Image resize \u0026 convert",
+          "description": "Resize to a maximum side and save PNG, JPG or BMP.",
+          "icon": "ImageSearch",
+          "category": "Convert",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "unit-converter",
+          "title": "Unit converter",
+          "description": "Convert length, mass, temperature, data size and speed offline.",
+          "icon": "Calculator",
+          "category": "Convert",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "calculator",
+          "title": "Calculator",
+          "description": "Open the Windows calculator.",
+          "icon": "Calculator",
+          "category": "System",
+          "launchKind": "External",
+          "target": "calc.exe",
+          "requiresProvider": false
+        },
+        {
+          "id": "taskmgr",
+          "title": "Task Manager",
+          "description": "Open Windows Task Manager.",
+          "icon": "ProcessList",
+          "category": "System",
+          "launchKind": "External",
+          "target": "taskmgr.exe",
+          "requiresProvider": false
+        },
+        {
+          "id": "dns-flush",
+          "title": "DNS / network flush",
+          "description": "Clear the DNS cache and renew the resolver state.",
+          "icon": "Network",
+          "category": "System",
+          "launchKind": "External",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "focus-timer",
+          "title": "Focus timer",
+          "description": "Start a Pomodoro timer that respects quiet mode.",
+          "icon": "ResourceMonitor",
+          "category": "System",
+          "launchKind": "LocalWindow",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "battery-report",
+          "title": "Battery report",
+          "description": "Generate Windows\u0027 own battery report and open it.",
+          "icon": "Battery",
+          "category": "System",
+          "launchKind": "External",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "quick-links",
+          "title": "Quick web links",
+          "description": "Open your saved web destinations.",
+          "icon": "QuickLinks",
+          "category": "Web",
+          "launchKind": "Browser",
+          "target": "",
+          "requiresProvider": false
+        },
+        {
+          "id": "translator",
+          "title": "Translator",
+          "description": "Open a full translator in your browser.",
+          "icon": "Translate",
+          "category": "Web",
+          "launchKind": "Browser",
+          "target": "https://translate.google.com/",
+          "requiresProvider": true
+        },
+        {
+          "id": "currency",
+          "title": "Currency converter",
+          "description": "Open a currency converter in your browser.",
+          "icon": "Currency",
+          "category": "Web",
+          "launchKind": "Browser",
+          "target": "https://www.bing.com/search?q=currency\u002Bconverter",
+          "requiresProvider": true
+        },
+        {
+          "id": "weather",
+          "title": "Weather",
+          "description": "Open the weather forecast in your browser.",
+          "icon": "Weather",
+          "category": "Web",
+          "launchKind": "Browser",
+          "target": "https://www.bing.com/weather",
+          "requiresProvider": true
+        },
+        {
+          "id": "image-search",
+          "title": "Image search",
+          "description": "Search images in your browser.",
+          "icon": "ImageSearch",
+          "category": "Web",
+          "launchKind": "Browser",
+          "target": "https://www.bing.com/images",
+          "requiresProvider": true
+        },
+        {
+          "id": "calendar",
+          "title": "Calendar",
+          "description": "Open the Windows calendar app.",
+          "icon": "Calendar",
+          "category": "Web",
+          "launchKind": "External",
+          "target": "outlookcal:",
+          "requiresProvider": false
+        }
+      ],
+      "categoryFilters": [
+        "All",
+        "Capture",
+        "Text",
+        "Convert",
+        "System",
+        "Web"
+      ],
+      "filters": [
+        {
+          "category": "All",
+          "hidden": [],
+          "ids": [
+            "circle-to-act",
+            "screenshot",
+            "screenshot-folder",
+            "color-picker",
+            "screen-recorder",
+            "translate",
+            "ocr",
+            "captions",
+            "notepad",
+            "text-cleaner",
+            "clipboard-history",
+            "file-hash",
+            "image-resize",
+            "unit-converter",
+            "calculator",
+            "taskmgr",
+            "dns-flush",
+            "focus-timer",
+            "battery-report",
+            "quick-links",
+            "translator",
+            "currency",
+            "weather",
+            "image-search",
+            "calendar"
+          ]
+        },
+        {
+          "category": "all",
+          "hidden": [],
+          "ids": [
+            "circle-to-act",
+            "screenshot",
+            "screenshot-folder",
+            "color-picker",
+            "screen-recorder",
+            "translate",
+            "ocr",
+            "captions",
+            "notepad",
+            "text-cleaner",
+            "clipboard-history",
+            "file-hash",
+            "image-resize",
+            "unit-converter",
+            "calculator",
+            "taskmgr",
+            "dns-flush",
+            "focus-timer",
+            "battery-report",
+            "quick-links",
+            "translator",
+            "currency",
+            "weather",
+            "image-search",
+            "calendar"
+          ]
+        },
+        {
+          "category": "Capture",
+          "hidden": [],
+          "ids": [
+            "circle-to-act",
+            "screenshot",
+            "screenshot-folder",
+            "color-picker",
+            "screen-recorder"
+          ]
+        },
+        {
+          "category": "Text",
+          "hidden": [
+            "notepad",
+            "OCR"
+          ],
+          "ids": [
+            "translate",
+            "captions",
+            "text-cleaner",
+            "clipboard-history"
+          ]
+        },
+        {
+          "category": "",
+          "hidden": [
+            "SCREENSHOT"
+          ],
+          "ids": [
+            "circle-to-act",
+            "screenshot-folder",
+            "color-picker",
+            "screen-recorder",
+            "translate",
+            "ocr",
+            "captions",
+            "notepad",
+            "text-cleaner",
+            "clipboard-history",
+            "file-hash",
+            "image-resize",
+            "unit-converter",
+            "calculator",
+            "taskmgr",
+            "dns-flush",
+            "focus-timer",
+            "battery-report",
+            "quick-links",
+            "translator",
+            "currency",
+            "weather",
+            "image-search",
+            "calendar"
+          ]
+        },
+        {
+          "category": "Bogus",
+          "hidden": [],
+          "ids": []
+        }
+      ]
+    },
+    "source": "PCManager.Tests.ToolboxGoldenVectorExporterTests.ToolboxService.GetTools"
+  }
+]

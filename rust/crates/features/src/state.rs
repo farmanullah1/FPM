@@ -9,7 +9,7 @@ use fpm_settings::AppSettings;
 use crate::registry::{Feature, FeatureError, Registry};
 
 /// Pages that are always present and belong to no switchable feature.
-pub const ALWAYS_ON_PAGES: [&str; 2] = ["home", "settings"];
+pub const ALWAYS_ON_PAGES: [&str; 3] = ["home", "settings", "capture"];
 
 /// The chooser presets (Q-V10-20: Recommended is the default selection).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

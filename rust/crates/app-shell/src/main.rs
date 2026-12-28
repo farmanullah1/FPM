@@ -18,6 +18,8 @@ mod apps_scan;
 mod apps_state;
 mod apps_updates;
 mod boost;
+mod capture_files;
+mod capture_page;
 mod cleanup;
 mod cleanup_json;
 mod disk;
@@ -31,6 +33,7 @@ mod health_json;
 mod health_win;
 mod language;
 mod memory;
+mod notifications_page;
 mod privacy_report;
 mod process;
 mod protection;
@@ -38,12 +41,16 @@ mod protection_commands;
 mod protection_more;
 mod protection_popup;
 mod protection_win;
+mod ps_run;
 mod restore_troubleshoot;
 mod sensors;
 mod sensors_data;
 mod settings_page;
 mod shell;
 mod startup;
+mod toolbox_launch;
+mod toolbox_layout_io;
+mod toolbox_page;
 mod undo;
 
 use fpm_ui::DESIGN_TOKENS_JSON;
@@ -990,6 +997,180 @@ fn cleanup_apply_agent_request(
     cleanup::cleanup_apply_agent_request(&state, &request)
 }
 
+/// Tauri command `toolbox_state` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_state() -> Result<String, String> {
+    toolbox_page::toolbox_state()
+}
+
+/// Tauri command `toolbox_pin` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_pin(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_pin(&request)
+}
+
+/// Tauri command `toolbox_hide` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_hide(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_hide(&request)
+}
+
+/// Tauri command `toolbox_launch` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_launch(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_launch(&request)
+}
+
+/// Tauri command `toolbox_set_text_selection` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_set_text_selection(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_set_text_selection(&request)
+}
+
+/// Tauri command `toolbox_record_shortcut` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_record_shortcut(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_record_shortcut(&request)
+}
+
+/// Tauri command `toolbox_layout_move` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_layout_move(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_layout_move(&request)
+}
+
+/// Tauri command `toolbox_layout_toggle` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn toolbox_layout_toggle(request: String) -> Result<String, String> {
+    toolbox_page::toolbox_layout_toggle(&request)
+}
+
+/// Tauri command `toolbox_restore_hidden` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_restore_hidden() -> Result<String, String> {
+    toolbox_page::toolbox_restore_hidden()
+}
+
+/// Tauri command `toolbox_clear_shortcut` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_clear_shortcut() -> Result<String, String> {
+    toolbox_page::toolbox_clear_shortcut()
+}
+
+/// Tauri command `toolbox_layout_reset` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_layout_reset() -> Result<String, String> {
+    toolbox_page::toolbox_layout_reset()
+}
+
+/// Tauri command `toolbox_layout_export` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_layout_export() -> Result<String, String> {
+    toolbox_page::toolbox_layout_export()
+}
+
+/// Tauri command `toolbox_layout_import` (card V10-R3-12).
+#[tauri::command]
+fn toolbox_layout_import() -> Result<String, String> {
+    toolbox_page::toolbox_layout_import()
+}
+
+/// Tauri command `capture_state` (card V10-R3-12).
+#[tauri::command]
+fn capture_state() -> String {
+    capture_page::capture_state()
+}
+
+/// Tauri command `capture_clean_text` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_clean_text(request: String) -> Result<String, String> {
+    capture_page::capture_clean_text(&request)
+}
+
+/// Tauri command `capture_convert_unit` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_convert_unit(request: String) -> Result<String, String> {
+    capture_page::capture_convert_unit(&request)
+}
+
+/// Tauri command `capture_hash` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_hash(request: String) -> Result<String, String> {
+    capture_files::capture_hash(&request)
+}
+
+/// Tauri command `capture_resize` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_resize(request: String) -> Result<String, String> {
+    capture_files::capture_resize(&request)
+}
+
+/// Tauri command `capture_screen` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_screen(
+    state: tauri::State<'_, capture_page::CaptureState>,
+    request: String,
+) -> Result<String, String> {
+    capture_page::capture_screen(&state, &request)
+}
+
+/// Tauri command `capture_color_at` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_color_at(
+    state: tauri::State<'_, capture_page::CaptureState>,
+    request: String,
+) -> Result<String, String> {
+    capture_page::capture_color_at(&state, &request)
+}
+
+/// Tauri command `capture_save_region` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_save_region(
+    state: tauri::State<'_, capture_page::CaptureState>,
+    request: String,
+) -> Result<String, String> {
+    capture_page::capture_save_region(&state, &request)
+}
+
+/// Tauri command `capture_cancel` (card V10-R3-12).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn capture_cancel(state: tauri::State<'_, capture_page::CaptureState>) -> Result<String, String> {
+    capture_page::capture_cancel(&state)
+}
+
+/// Tauri command `notifications_state` (card V10-R3-12).
+#[tauri::command]
+fn notifications_state() -> Result<String, String> {
+    notifications_page::notifications_state()
+}
+
+/// Tauri command `notifications_mark_all_read` (card V10-R3-12).
+#[tauri::command]
+fn notifications_mark_all_read() -> Result<String, String> {
+    notifications_page::notifications_mark_all_read()
+}
+
+/// Tauri command `notifications_clear` (card V10-R3-12).
+#[tauri::command]
+fn notifications_clear() -> Result<String, String> {
+    notifications_page::notifications_clear()
+}
+
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
@@ -1002,6 +1183,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
         .manage(sensors::SensorsState::default())
+        .manage(capture_page::CaptureState::default())
         .manage(apps_state::AppsState::default())
         .manage(protection::ProtectionState::default())
         .manage(startup::StartupState::default())
@@ -1136,7 +1318,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             updates_confirm,
             updates_cancel,
             sensors_refresh,
-            sensors_set_unit
+            sensors_set_unit,
+            toolbox_state,
+            toolbox_pin,
+            toolbox_hide,
+            toolbox_restore_hidden,
+            toolbox_launch,
+            toolbox_set_text_selection,
+            toolbox_record_shortcut,
+            toolbox_clear_shortcut,
+            toolbox_layout_move,
+            toolbox_layout_toggle,
+            toolbox_layout_reset,
+            toolbox_layout_export,
+            toolbox_layout_import,
+            capture_state,
+            capture_clean_text,
+            capture_convert_unit,
+            capture_screen,
+            capture_color_at,
+            capture_save_region,
+            capture_cancel,
+            capture_hash,
+            capture_resize,
+            notifications_state,
+            notifications_mark_all_read,
+            notifications_clear
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {

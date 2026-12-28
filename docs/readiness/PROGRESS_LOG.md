@@ -5005,3 +5005,21 @@ reports counters and Windows description Unavailable with reasons. **Not checked
 Open GitHub issue browser launch, data/log folder open buttons, a real screenshot attach, Light/Dark
 screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and push. **Next card:** V10-R3-12
 (Home, Cleanup center, Toolbox, notification center, Capture and Act, region capture, text toolbar).
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-system`: `toolbox_catalog.rs`, `toolbox.rs`, `toolbox_layout.rs`, `text_tools.rs`, `notifications.rs`, `capture_tools.rs`; `fpm-nav` adds the `capture` page key and help topic |
+| Golden vectors | `contracts/golden/fpm-system/{toolbox-catalog,toolbox-shortcuts,toolbox-layout,text-cleaner,unit-colors,notifications,capture-tools}.json` (7 files / 7 vectors; totals 77 files / 178 vectors) from `ToolboxGoldenVectorExporterTests` and `CaptureGoldenVectorExporterTests`; `toolbox_golden.rs` 3 tests, `text_tools_golden.rs` 2, `capture_tools_golden.rs` 2, coverage 3 |
+| Shell | `toolbox_page.rs`, `toolbox_launch.rs`, `toolbox_layout_io.rs`, `ps_run.rs`, `capture_page.rs`, `capture_files.rs`, `notifications_page.rs`; 24 Tauri commands in `main.rs`; cleanup-complete notification hook |
+| UI | `ui/toolbox.js`, `ui/capture.js`, `ui/capture_focus.js`, `ui/notifications.js`; Toolbox and layout cards, Capture & Act tabs and overlay, Home Capture & Act card, header notification centre; `nav.js` calls the new show/refresh hooks |
+| C# gates | build 0 warnings / 0 errors; full tests **1329 passed / 0 failed**; exporter filter 65 passed including the 7 new golden files |
+| Rust gates | fmt 0; clippy `-D warnings` 0; `cargo build -p fpm-app-shell --locked` exit 0; workspace tests 121 suites / 494 passed / 0 failed |
+| UIA audit | `tools/audit-shell-toolbox-capture-uia.ps1` **34/34 PASS** (`artifacts/v10-r3-12-toolbox-capture-uia.csv`): Home Capture & Act card and shortcut strip, notification empty/mark-all-read/clear, Toolbox cards, layout preview, 25 tool buttons, floating/text-selection preferences, invalid and valid shortcut, pin/hide/restore, Text filter, layout reset/export/import, Capture text cleaner, unit conversion and error, hash missing file, OCR Unavailable, focus start/pause/reset, region overlay open and cancel |
+| Python gates | registry 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 after removing generated `rust/crates/app-shell/gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 16 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-12): the floating toolbar window, text
+selection surface, tray notifications and OCR are not built; the region crop saves a PNG without OCR;
+JPG quality is ignored; the focus timer is page-local. **Not checked:** those unbuilt parts, a real
+cleanup-complete notification, real image resize, a real mouse color pick, Light/Dark screenshots at
+360/460/640/1280, other locales, `cargo geiger`, CI and push. **Next card:** V10-R4-01 (Audio Guard
+core).

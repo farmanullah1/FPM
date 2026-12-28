@@ -268,7 +268,7 @@ fn minimal_preset_hides_every_optional_page_and_keeps_home_and_settings() {
     let state = FeatureState::preset(&registry, Preset::Minimal);
     let pages = visible_pages(&registry, &state);
     let list: Vec<&str> = pages.iter().map(String::as_str).collect();
-    assert_eq!(list, ["home", "settings"]);
+    assert_eq!(list, ["capture", "home", "settings"]);
     let palette = palette_for(&registry, &state, &default_palette(false, false));
     let titles: Vec<&str> = palette.iter().map(|entry| entry.title).collect();
     assert_eq!(

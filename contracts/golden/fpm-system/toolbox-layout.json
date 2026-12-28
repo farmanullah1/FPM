@@ -1,0 +1,151 @@
+[
+  {
+    "schema": 1,
+    "name": "toolbox-layout",
+    "input": {
+      "area": "toolbox-layout"
+    },
+    "expected": {
+      "maximumLines": 3,
+      "defaultLayout": [
+        {
+          "id": "metric_ram",
+          "title": "RAM",
+          "icon": "Memory",
+          "enabled": true,
+          "kind": "Metric",
+          "status": "Live memory percentage"
+        },
+        {
+          "id": "metric_battery",
+          "title": "Battery",
+          "icon": "Battery",
+          "enabled": true,
+          "kind": "Metric",
+          "status": "Battery status or no-battery reason"
+        },
+        {
+          "id": "metric_temperature",
+          "title": "Temperature",
+          "icon": "Temperature",
+          "enabled": true,
+          "kind": "Metric",
+          "status": "System thermal zone or unavailable reason"
+        },
+        {
+          "id": "action_boost",
+          "title": "Boost",
+          "icon": "Boost",
+          "enabled": true,
+          "kind": "Action",
+          "status": "Manual memory/temp action"
+        },
+        {
+          "id": "tool_screenshot",
+          "title": "Screenshot",
+          "icon": "Screenshot",
+          "enabled": true,
+          "kind": "Tool",
+          "status": "Capture every screen"
+        },
+        {
+          "id": "tool_notepad",
+          "title": "Notepad",
+          "icon": "Notepad",
+          "enabled": true,
+          "kind": "Tool",
+          "status": "Open Notepad"
+        },
+        {
+          "id": "tool_calculator",
+          "title": "Calculator",
+          "icon": "Calculator",
+          "enabled": true,
+          "kind": "Tool",
+          "status": "Open Calculator"
+        },
+        {
+          "id": "tool_taskmgr",
+          "title": "Task Manager",
+          "icon": "ProcessList",
+          "enabled": true,
+          "kind": "Tool",
+          "status": "Open Task Manager"
+        },
+        {
+          "id": "tool_quick_links",
+          "title": "Quick links",
+          "icon": "QuickLinks",
+          "enabled": true,
+          "kind": "Tool",
+          "status": "Open configured web links"
+        }
+      ],
+      "previews": [
+        {
+          "case": "default",
+          "preview": "RAM ring \u00B7 Battery \u00B7 Temperature \u00B7 6 tool(s)",
+          "lines": 2
+        },
+        {
+          "case": "custom",
+          "preview": "RAM ring \u00B7 Battery \u00B7 Temperature \u00B7 CPU \u00B7 2 tool(s)",
+          "lines": 3
+        },
+        {
+          "case": "none",
+          "preview": "RAM ring \u00B7 No extra metric lines \u00B7 No tools",
+          "lines": 0
+        }
+      ],
+      "canEnable": [
+        {
+          "case": "ram",
+          "expected": true
+        },
+        {
+          "case": "third_line_cpu",
+          "expected": true
+        },
+        {
+          "case": "fourth_line_gpu",
+          "expected": false
+        },
+        {
+          "case": "non_metric",
+          "expected": true
+        }
+      ],
+      "imports": [
+        {
+          "case": "valid_reordered",
+          "imported": true,
+          "ramEnabled": false,
+          "ramTitle": "RAM",
+          "ramIcon": "Memory",
+          "ramKind": "Metric"
+        },
+        {
+          "case": "partial",
+          "imported": false
+        },
+        {
+          "case": "duplicate",
+          "imported": false
+        },
+        {
+          "case": "wrong_version",
+          "imported": false
+        },
+        {
+          "case": "missing_file",
+          "imported": false
+        }
+      ],
+      "resetStatus": "Toolbox layout reset to defaults.",
+      "importOkStatus": "Toolbox layout imported.",
+      "importUnavailableStatus": "Layout import unavailable: choose a valid exported layout."
+    },
+    "source": "PCManager.Tests.ToolboxGoldenVectorExporterTests.ToolboxLayoutService"
+  }
+]

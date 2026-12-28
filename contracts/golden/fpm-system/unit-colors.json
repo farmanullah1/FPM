@@ -1,0 +1,338 @@
+[
+  {
+    "schema": 1,
+    "name": "unit-colors",
+    "input": {
+      "area": "unit-colors"
+    },
+    "expected": {
+      "unitCategories": [
+        {
+          "id": "length",
+          "label": "Length",
+          "units": [
+            {
+              "id": "m",
+              "label": "Metres",
+              "toBase": 1
+            },
+            {
+              "id": "km",
+              "label": "Kilometres",
+              "toBase": 1000
+            },
+            {
+              "id": "cm",
+              "label": "Centimetres",
+              "toBase": 0.01
+            },
+            {
+              "id": "in",
+              "label": "Inches",
+              "toBase": 0.0254
+            },
+            {
+              "id": "ft",
+              "label": "Feet",
+              "toBase": 0.3048
+            },
+            {
+              "id": "mi",
+              "label": "Miles",
+              "toBase": 1609.344
+            }
+          ]
+        },
+        {
+          "id": "mass",
+          "label": "Mass",
+          "units": [
+            {
+              "id": "kg",
+              "label": "Kilograms",
+              "toBase": 1
+            },
+            {
+              "id": "g",
+              "label": "Grams",
+              "toBase": 0.001
+            },
+            {
+              "id": "lb",
+              "label": "Pounds",
+              "toBase": 0.45359237
+            },
+            {
+              "id": "oz",
+              "label": "Ounces",
+              "toBase": 0.028349523125
+            }
+          ]
+        },
+        {
+          "id": "temperature",
+          "label": "Temperature",
+          "units": [
+            {
+              "id": "c",
+              "label": "Celsius",
+              "toBase": 1
+            },
+            {
+              "id": "f",
+              "label": "Fahrenheit",
+              "toBase": 1
+            },
+            {
+              "id": "k",
+              "label": "Kelvin",
+              "toBase": 1
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Data size",
+          "units": [
+            {
+              "id": "b",
+              "label": "Bytes",
+              "toBase": 1
+            },
+            {
+              "id": "kb",
+              "label": "Kilobytes",
+              "toBase": 1024
+            },
+            {
+              "id": "mb",
+              "label": "Megabytes",
+              "toBase": 1048576
+            },
+            {
+              "id": "gb",
+              "label": "Gigabytes",
+              "toBase": 1073741824
+            },
+            {
+              "id": "tb",
+              "label": "Terabytes",
+              "toBase": 1099511627776
+            }
+          ]
+        },
+        {
+          "id": "speed",
+          "label": "Speed",
+          "units": [
+            {
+              "id": "ms",
+              "label": "Metres / second",
+              "toBase": 1
+            },
+            {
+              "id": "kmh",
+              "label": "Kilometres / hour",
+              "toBase": 0.2777777777777778
+            },
+            {
+              "id": "mph",
+              "label": "Miles / hour",
+              "toBase": 0.44704
+            },
+            {
+              "id": "kn",
+              "label": "Knots",
+              "toBase": 0.514444444
+            }
+          ]
+        }
+      ],
+      "conversions": [
+        {
+          "category": "length",
+          "from": "km",
+          "to": "m",
+          "value": 1.5,
+          "ok": true,
+          "result": "1500",
+          "error": "",
+          "status": "1.5 Kilometres = 1500 Metres"
+        },
+        {
+          "category": "length",
+          "from": "m",
+          "to": "ft",
+          "value": 3,
+          "ok": true,
+          "result": "9.842519685",
+          "error": "",
+          "status": "3 Metres = 9.842519685 Feet"
+        },
+        {
+          "category": "mass",
+          "from": "lb",
+          "to": "kg",
+          "value": 10,
+          "ok": true,
+          "result": "4.5359237",
+          "error": "",
+          "status": "10 Pounds = 4.5359237 Kilograms"
+        },
+        {
+          "category": "temperature",
+          "from": "c",
+          "to": "f",
+          "value": 100,
+          "ok": true,
+          "result": "212",
+          "error": "",
+          "status": "100 Celsius = 212 Fahrenheit"
+        },
+        {
+          "category": "temperature",
+          "from": "f",
+          "to": "c",
+          "value": 32,
+          "ok": true,
+          "result": "0",
+          "error": "",
+          "status": "32 Fahrenheit = 0 Celsius"
+        },
+        {
+          "category": "temperature",
+          "from": "k",
+          "to": "f",
+          "value": 273.15,
+          "ok": true,
+          "result": "32",
+          "error": "",
+          "status": "273.15 Kelvin = 32 Fahrenheit"
+        },
+        {
+          "category": "data",
+          "from": "gb",
+          "to": "mb",
+          "value": 2,
+          "ok": true,
+          "result": "2048",
+          "error": "",
+          "status": "2 Gigabytes = 2048 Megabytes"
+        },
+        {
+          "category": "speed",
+          "from": "kmh",
+          "to": "ms",
+          "value": 36,
+          "ok": true,
+          "result": "10",
+          "error": "",
+          "status": "36 Kilometres / hour = 10 Metres / second"
+        },
+        {
+          "category": "volume",
+          "from": "l",
+          "to": "ml",
+          "value": 1,
+          "ok": false,
+          "result": "",
+          "error": "Choose a supported category and both units.",
+          "status": "Choose a supported category and both units."
+        },
+        {
+          "category": "length",
+          "from": "m",
+          "to": "bogus",
+          "value": 1,
+          "ok": false,
+          "result": "",
+          "error": "Choose a supported category and both units.",
+          "status": "Choose a supported category and both units."
+        }
+      ],
+      "colors": [
+        {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "hex": "#000000",
+          "rgb": "rgb(0, 0, 0)",
+          "hsl": "hsl(0, 0%, 0%)"
+        },
+        {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "hex": "#FFFFFF",
+          "rgb": "rgb(255, 255, 255)",
+          "hsl": "hsl(0, 0%, 100%)"
+        },
+        {
+          "r": 255,
+          "g": 0,
+          "b": 0,
+          "hex": "#FF0000",
+          "rgb": "rgb(255, 0, 0)",
+          "hsl": "hsl(0, 100%, 50%)"
+        },
+        {
+          "r": 0,
+          "g": 255,
+          "b": 0,
+          "hex": "#00FF00",
+          "rgb": "rgb(0, 255, 0)",
+          "hsl": "hsl(120, 100%, 50%)"
+        },
+        {
+          "r": 0,
+          "g": 0,
+          "b": 255,
+          "hex": "#0000FF",
+          "rgb": "rgb(0, 0, 255)",
+          "hsl": "hsl(240, 100%, 50%)"
+        },
+        {
+          "r": 128,
+          "g": 64,
+          "b": 32,
+          "hex": "#804020",
+          "rgb": "rgb(128, 64, 32)",
+          "hsl": "hsl(20, 60%, 31%)"
+        },
+        {
+          "r": 1,
+          "g": 2,
+          "b": 3,
+          "hex": "#010203",
+          "rgb": "rgb(1, 2, 3)",
+          "hsl": "hsl(210, 50%, 1%)"
+        },
+        {
+          "r": 12,
+          "g": 200,
+          "b": 99,
+          "hex": "#0CC863",
+          "rgb": "rgb(12, 200, 99)",
+          "hsl": "hsl(148, 89%, 42%)"
+        },
+        {
+          "r": 30,
+          "g": 30,
+          "b": 30,
+          "hex": "#1E1E1E",
+          "rgb": "rgb(30, 30, 30)",
+          "hsl": "hsl(0, 0%, 12%)"
+        },
+        {
+          "r": 200,
+          "g": 100,
+          "b": 250,
+          "hex": "#C864FA",
+          "rgb": "rgb(200, 100, 250)",
+          "hsl": "hsl(280, 94%, 69%)"
+        }
+      ]
+    },
+    "source": "PCManager.Tests.CaptureGoldenVectorExporterTests.UnitConverter.TryConvert"
+  }
+]

@@ -13,12 +13,27 @@
       <button id="back" type="button" aria-label="Back" title="Back" data-i18n-aria="Shell_Back" disabled>&#8249;</button>
       <button id="forward" type="button" aria-label="Forward" title="Forward" data-i18n-aria="Shell_Forward" disabled>&#8250;</button>
     </div>
+    <button id="notifications-button" class="notifications-button" type="button" aria-label="Notifications" title="Notifications" aria-expanded="false">&#128276;<span id="notifications-badge" class="notifications-badge" hidden></span></button>
     <div class="window-controls">
       <button id="minimize" type="button" aria-label="Minimize" title="Minimize" data-i18n-aria="Shell_Minimize">&#8211;</button>
       <button id="maximize" type="button" aria-label="Maximize" title="Maximize" data-i18n-aria="Shell_Maximize">&#9633;</button>
       <button id="close" type="button" aria-label="Close" title="Close" data-i18n-aria="Shell_Close">&#10005;</button>
     </div>
   </header>
+
+  <div id="notifications-panel" class="panel notifications-panel" role="dialog" aria-label="Notifications" hidden>
+    <div class="sheet-head">
+      <h2>Notifications</h2>
+      <button id="notifications-close" type="button" aria-label="Close notifications" title="Close">&#10005;</button>
+    </div>
+    <p id="notifications-empty" class="empty" hidden>No notifications yet.</p>
+    <ul id="notifications-list" class="plain-list"></ul>
+    <div class="dialog-actions">
+      <button id="notifications-mark-read" type="button">Mark all read</button>
+      <button id="notifications-clear" type="button">Clear</button>
+    </div>
+    <p id="notifications-status" class="status" role="status"></p>
+  </div>
 
   <div class="layout">
     <nav id="rail" class="nav-rail" aria-label="Pages" data-i18n-aria="Shell_Pages"></nav>
@@ -73,6 +88,17 @@
         <p id="boost-choice" class="note"></p>
       </section>
 
+
+      <section class="card" id="home-capture-card" aria-labelledby="home-capture-heading" hidden>
+        <div class="card-head">
+          <h2 id="home-capture-heading">Capture &amp; Act</h2>
+        </div>
+        <p class="subtitle">Capture a region, clean text, convert units, pick colors and more.</p>
+        <p id="home-capture-shortcut" class="note"></p>
+        <div class="row">
+          <button id="home-capture-open" type="button">Open Capture &amp; Act</button>
+        </div>
+      </section>
 
       <section class="card" id="tips-card" aria-labelledby="tips-heading" hidden>
         <div class="card-head">
@@ -1054,6 +1080,195 @@
         <ul id="agents-notes-list" class="cleanup-rows" aria-label="Agent notes list"></ul>
       </section>
 
+      <section class="card" id="toolbox-card" aria-labelledby="toolbox-heading" hidden>
+        <div class="card-head">
+          <h2 id="toolbox-heading">Toolbox</h2>
+        </div>
+        <p class="subtitle">Everyday utilities and the desktop-toolbar controls.</p>
+        <div class="row">
+          <label for="toolbox-floating-toolbar">Show floating toolbar</label>
+          <input id="toolbox-floating-toolbar" type="checkbox" aria-label="Show floating toolbar">
+        </div>
+        <p id="toolbox-toolbar-note" class="note"></p>
+        <div class="row">
+          <label for="toolbox-text-selection">Text selection toolbar</label>
+          <input id="toolbox-text-selection" type="checkbox" aria-label="Text selection toolbar">
+        </div>
+        <div class="row">
+          <label for="toolbox-shortcut">Capture &amp; Act shortcut</label>
+          <input id="toolbox-shortcut" type="text" autocomplete="off" spellcheck="false" aria-label="Capture and Act shortcut">
+        </div>
+        <div class="row">
+          <button id="toolbox-shortcut-record" type="button">Record shortcut</button>
+          <button id="toolbox-shortcut-clear" type="button">Clear shortcut</button>
+        </div>
+        <p id="toolbox-shortcut-status" class="status" role="status"></p>
+        <h3>Tools</h3>
+        <div id="toolbox-categories" class="chip-row" role="group" aria-label="Tool categories"></div>
+        <div id="toolbox-tools" class="toolbox-grid"></div>
+        <div class="row">
+          <button id="toolbox-restore-hidden" type="button">Restore hidden tools</button>
+          <span id="toolbox-hidden-count" class="note"></span>
+        </div>
+        <p id="toolbox-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="toolbox-layout-card" aria-labelledby="toolbox-layout-heading" hidden>
+        <div class="card-head">
+          <h2 id="toolbox-layout-heading">Toolbar layout</h2>
+        </div>
+        <p class="subtitle">One ring plus up to three metric lines. Reorder, toggle, reset or exchange the layout file.</p>
+        <p id="toolbox-layout-preview" class="note"></p>
+        <ul id="toolbox-layout-list" class="plain-list" aria-label="Toolbar layout entries"></ul>
+        <div class="dialog-actions">
+          <button id="toolbox-layout-reset" type="button">Reset layout</button>
+          <button id="toolbox-layout-export" type="button">Export layout</button>
+          <button id="toolbox-layout-import" type="button">Import layout</button>
+        </div>
+        <p id="toolbox-layout-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="capture-card" aria-labelledby="capture-heading" hidden>
+        <div class="card-head">
+          <h2 id="capture-heading">Capture &amp; Act</h2>
+        </div>
+        <p class="subtitle">Capture a region, read text, pick colors and measure — locally on this PC.</p>
+        <div id="capture-tabs" class="chip-row" role="tablist" aria-label="Capture &amp; Act tools"></div>
+
+        <div id="capture-panel-circle-to-act" class="capture-panel" role="tabpanel" hidden>
+          <p id="capture-region-hint" class="note"></p>
+          <div class="row">
+            <button id="capture-region-start" type="button">Capture region</button>
+            <button id="capture-region-cancel" type="button">Cancel capture</button>
+          </div>
+          <p id="capture-region-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-text-cleaner" class="capture-panel" role="tabpanel" hidden>
+          <div class="row">
+            <label for="capture-clean-input">Text</label>
+            <textarea id="capture-clean-input" rows="4" aria-label="Text to clean"></textarea>
+          </div>
+          <div class="row">
+            <label for="capture-clean-breaks">Remove line breaks</label>
+            <input id="capture-clean-breaks" type="checkbox">
+          </div>
+          <div class="row">
+            <label for="capture-clean-spaces">Collapse spaces</label>
+            <input id="capture-clean-spaces" type="checkbox" checked>
+          </div>
+          <div class="row">
+            <label for="capture-clean-case">Letter case</label>
+            <select id="capture-clean-case">
+              <option value="Keep">Unchanged</option>
+              <option value="Upper">UPPERCASE</option>
+              <option value="Lower">lowercase</option>
+              <option value="Title">Title Case</option>
+            </select>
+          </div>
+          <div class="row">
+            <button id="capture-clean-run" type="button">Clean text</button>
+          </div>
+          <textarea id="capture-clean-output" rows="4" readonly aria-label="Cleaned text"></textarea>
+          <p id="capture-clean-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-unit-converter" class="capture-panel" role="tabpanel" hidden>
+          <div class="row">
+            <label for="capture-unit-category">Category</label>
+            <select id="capture-unit-category"></select>
+          </div>
+          <div class="row">
+            <label for="capture-unit-from">From</label>
+            <select id="capture-unit-from"></select>
+          </div>
+          <div class="row">
+            <label for="capture-unit-to">To</label>
+            <select id="capture-unit-to"></select>
+          </div>
+          <div class="row">
+            <label for="capture-unit-input">Value</label>
+            <input id="capture-unit-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Unit value">
+          </div>
+          <div class="row">
+            <button id="capture-unit-run" type="button">Convert</button>
+            <strong id="capture-unit-result"></strong>
+          </div>
+          <p id="capture-unit-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-color-picker" class="capture-panel" role="tabpanel" hidden>
+          <p id="capture-color-hint" class="note"></p>
+          <div class="row">
+            <button id="capture-color-button" type="button">Pick color from screen</button>
+          </div>
+          <p id="capture-color-hex" class="status" aria-label="HEX value"></p>
+          <p id="capture-color-rgb" class="status" aria-label="RGB value"></p>
+          <p id="capture-color-hsl" class="status" aria-label="HSL value"></p>
+          <p id="capture-color-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-file-hash" class="capture-panel" role="tabpanel" hidden>
+          <div class="row">
+            <label for="capture-hash-path">File path</label>
+            <input id="capture-hash-path" type="text" autocomplete="off" spellcheck="false" aria-label="File path">
+          </div>
+          <div class="row">
+            <label for="capture-hash-expected">Pasted hash (optional)</label>
+            <input id="capture-hash-expected" type="text" autocomplete="off" spellcheck="false" aria-label="Pasted hash">
+          </div>
+          <div class="row">
+            <button id="capture-hash-run" type="button">Compute hashes</button>
+          </div>
+          <p class="note">SHA-256 <span id="capture-hash-sha256"></span></p>
+          <p class="note">SHA-1 <span id="capture-hash-sha1"></span></p>
+          <p class="note">MD5 <span id="capture-hash-md5"></span></p>
+          <p id="capture-hash-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-image-resize" class="capture-panel" role="tabpanel" hidden>
+          <p id="capture-resize-hint" class="note"></p>
+          <div class="row">
+            <label for="capture-resize-input">Source image</label>
+            <input id="capture-resize-input" type="text" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="row">
+            <label for="capture-resize-output">Output image (PNG, JPG or BMP)</label>
+            <input id="capture-resize-output" type="text" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="row">
+            <label for="capture-resize-max">Maximum side (px)</label>
+            <input id="capture-resize-max" type="number" min="16" max="16384" value="1920">
+          </div>
+          <div class="row">
+            <label for="capture-resize-quality">JPEG quality</label>
+            <input id="capture-resize-quality" type="number" min="1" max="100" value="90">
+          </div>
+          <div class="row">
+            <button id="capture-resize-run" type="button">Resize image</button>
+          </div>
+          <p id="capture-resize-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-focus-timer" class="capture-panel" role="tabpanel" hidden>
+          <div class="row">
+            <label for="capture-focus-minutes">Minutes</label>
+            <input id="capture-focus-minutes" type="number" min="1" max="180" value="25">
+          </div>
+          <p id="capture-focus-display" class="focus-display" aria-label="Focus timer remaining">25:00</p>
+          <div class="row">
+            <button id="capture-focus-start" type="button">Start</button>
+            <button id="capture-focus-pause" type="button">Pause</button>
+            <button id="capture-focus-reset" type="button">Reset</button>
+          </div>
+          <p id="capture-focus-status" class="status" role="status"></p>
+        </div>
+
+        <div id="capture-panel-ocr" class="capture-panel" role="tabpanel" hidden>
+          <p id="capture-ocr-status" class="note"></p>
+        </div>
+      </section>
+
       <section class="card" id="features-card" data-section="features" aria-labelledby="features-heading" hidden>
         <h2 id="features-heading" data-i18n="Shell_Features">Features</h2>
         <p class="subtitle" data-i18n="Shell_FeaturesIntro">Turn features on or off. Pages of off features are hidden everywhere.</p>
@@ -1065,6 +1280,15 @@
   </div>
 
   <nav id="compact-bar" class="compact-bar" aria-label="Primary pages" data-i18n-aria="Shell_PrimaryPages"></nav>
+
+  <div id="capture-overlay" class="overlay capture-overlay" hidden>
+    <div class="capture-overlay-stage">
+      <img id="capture-overlay-image" alt="Screen capture">
+      <div id="capture-overlay-selection" hidden></div>
+    </div>
+    <p id="capture-overlay-hint" class="capture-overlay-hint"></p>
+    <button id="capture-overlay-cancel" type="button">Cancel screen capture</button>
+  </div>
 
   <div id="palette-overlay" class="overlay" hidden>
     <section class="panel palette-panel" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -1159,6 +1383,10 @@
   <script src="cleanup_view.js"></script>
   <script src="cleanup.js"></script>
   <script src="undo.js"></script>
+  <script src="toolbox.js"></script>
+  <script src="capture_focus.js"></script>
+  <script src="capture.js"></script>
+  <script src="notifications.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

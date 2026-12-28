@@ -129,3 +129,27 @@ leftover Clean (registry-key delete and folder recycle not built), Light/Dark sc
 Features reset (not built); Open GitHub issue browser launch and the data/log folder open buttons;
 a real screenshot attach; Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`,
 GitHub CI, push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-11).
+
+## 6. Card evidence — V10-R3-12 Home, Toolbox, notifications, Capture & Act (2026-12-28)
+
+| Command | Result |
+|---|---|
+| `cd rust && cargo test -p fpm-system --test toolbox_golden --test text_tools_golden --test capture_tools_golden --test golden_coverage --locked` | 7 replay tests + coverage, 0 failed |
+| `cd rust && cargo fmt --all -- --check` | exit 0 |
+| `cd rust && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` | exit 0, 0 warnings |
+| `cd rust && cargo build -p fpm-app-shell --locked` | exit 0 |
+| `cd rust && cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | 121 suites, 494 passed, 0 failed |
+| `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | 0 warnings / 0 errors |
+| `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | 1329 passed / 0 failed |
+| `FPM_EXPORT_GOLDEN=1 dotnet test ... --filter "FullyQualifiedName~GoldenVectorExporterTests"` | 65 passed, 7 new files exported; normal replay green |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-toolbox-capture-uia.ps1` | **34/34 PASS** (`artifacts/v10-r3-12-toolbox-capture-uia.csv`): Home card, notifications, Toolbox cards/preview/25 tools/preferences/shortcut/pin/hide/restore/filter/layout, Capture cleaner/units/hash/OCR/focus/region overlay |
+| `python tools/registry-check.py --repo .` | OK 64 features, 5 core |
+| `python tools/repo-audit.py` | 0 errors / 302 warnings |
+| `python tools/ignore-check.py` | 0 problems (after removing generated `rust/crates/app-shell/gen/`) |
+| `python tools/unsafe-check.py` | errors 0 / 11 vendored warnings |
+| `python tools/rust-no-network-test.py` | L35 OK 16 guarded crates |
+
+**Not checked:** floating toolbar window, text selection surface, tray notifications and OCR (not
+built); a cleanup-complete notification from a real deep cleanup; real image resize and a real mouse
+color pick; Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI,
+push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-12).

@@ -1,0 +1,89 @@
+[
+  {
+    "schema": 1,
+    "name": "toolbox-shortcuts",
+    "input": {
+      "area": "toolbox-shortcuts"
+    },
+    "expected": {
+      "shortcuts": [
+        {
+          "shortcut": "Ctrl\u002BAlt\u002BShift\u002BY",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "shortcut": "",
+          "ok": false,
+          "error": "Record at least one modifier and a key."
+        },
+        {
+          "shortcut": "   ",
+          "ok": false,
+          "error": "Record at least one modifier and a key."
+        },
+        {
+          "shortcut": "Ctrl\u002BShift\u002BA",
+          "ok": false,
+          "error": "Ctrl\u002BShift\u002BA is reserved by Windows or FPM. Choose another shortcut."
+        },
+        {
+          "shortcut": "ctrl\u002Bshift\u002Ba",
+          "ok": false,
+          "error": "ctrl\u002Bshift\u002Ba is reserved by Windows or FPM. Choose another shortcut."
+        },
+        {
+          "shortcut": "Alt\u002BF4",
+          "ok": false,
+          "error": "Alt\u002BF4 is reserved by Windows or FPM. Choose another shortcut."
+        },
+        {
+          "shortcut": "Ctrl\u002BShift\u002BEscape",
+          "ok": false,
+          "error": "Ctrl\u002BShift\u002BEscape is reserved by Windows or FPM. Choose another shortcut."
+        },
+        {
+          "shortcut": "F5",
+          "ok": false,
+          "error": "The shortcut needs a modifier (Ctrl, Alt, Shift or Win) and a key."
+        },
+        {
+          "shortcut": "A\u002BB",
+          "ok": false,
+          "error": "Include at least one modifier so the shortcut does not steal normal typing."
+        },
+        {
+          "shortcut": "Ctrl\u002BShift",
+          "ok": false,
+          "error": "Finish the shortcut with a non-modifier key."
+        },
+        {
+          "shortcut": "Ctrl\u002B",
+          "ok": false,
+          "error": "The shortcut needs a modifier (Ctrl, Alt, Shift or Win) and a key."
+        },
+        {
+          "shortcut": "ctrl\u002Balt\u002Bk",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "shortcut": "Win\u002BX",
+          "ok": true,
+          "error": ""
+        },
+        {
+          "shortcut": "Ctrl\u002BAlt\u002BShift\u002B",
+          "ok": false,
+          "error": "Finish the shortcut with a non-modifier key."
+        }
+      ],
+      "defaultShortcut": "Ctrl\u002BAlt\u002BShift\u002BY",
+      "pickToolStatus": "Pick a tool to run it.",
+      "shortcutClearedStatus": "Shortcut cleared. Capture \u0026 Act still works from its tile and the Home strip.",
+      "restoredToolsStatus": "All hidden tools restored.",
+      "localToolRefusal": "This local tool opens its own panel; launch it from AI Tools."
+    },
+    "source": "PCManager.Tests.ToolboxGoldenVectorExporterTests.AiShortcut.TryValidate"
+  }
+]

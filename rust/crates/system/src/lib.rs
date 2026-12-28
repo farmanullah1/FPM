@@ -23,6 +23,7 @@ mod appx;
 mod boost;
 mod boost_coordinator;
 mod boot_time;
+mod capture_tools;
 mod deep_uninstall;
 mod drive_health;
 mod feedback;
@@ -49,6 +50,7 @@ mod manager;
 mod memory;
 mod memory_texts;
 mod model;
+mod notifications;
 mod privacy;
 mod protection;
 mod protection_actions;
@@ -59,6 +61,10 @@ mod startup;
 mod storage_map;
 mod storage_map_measure;
 mod temp_clean;
+mod text_tools;
+mod toolbox;
+mod toolbox_catalog;
+mod toolbox_layout;
 mod troubleshoot;
 mod uninstall_ops;
 #[cfg(windows)]
@@ -272,6 +278,11 @@ pub use apps_hub::{
     filter_and_sort_processes, filter_startup_apps, hub_apps, running_summary, store_failed,
 };
 pub use appx::{AppxPackage, parse as parse_appx_packages};
+pub use capture_tools::{
+    FOCUS_COMPLETE, FOCUS_COMPLETE_QUIET, FOCUS_READY, FOCUS_RUNNING, FocusTimer, HASH_CHOOSE_FILE,
+    HASH_READY, RegionRect, capture_hint, hash_status, normalize_hash, region_from_points,
+    region_release_is_valid, resized_dimensions, resized_status, validate_resize,
+};
 pub use deep_uninstall::{
     INSTALL_DATE_UNAVAILABLE, INSTALL_PATH_UNAVAILABLE, InstalledApp, InstalledAppSort,
     LAST_USED_UNAVAILABLE, MAX_ROWS as UNINSTALL_MAX_ROWS, NOT_OBSERVED_YET, PUBLISHER_UNAVAILABLE,
@@ -289,6 +300,11 @@ pub use feedback::{
     build_issue_url, is_supported_screenshot_extension, screenshot_detail,
 };
 pub use home_tips::{HOME_TIPS, HomeTip, next_index as next_tip_index};
+pub use notifications::{
+    BalloonTarget, MAX_ENTRIES, NOTIFICATION_TYPES, NotificationEntry, NotificationKind,
+    NotificationTypeDefinition, add_entry, automation_name, balloon_target, clear_entries,
+    kind_label, mark_all_read, unread_count,
+};
 pub use privacy::{
     DataLocation, DataLocationStatus, INSTALLED_MODE_REASON, INSTALLED_MODE_TEXT, NETWORK_TEXT,
     NOT_STORED_TEXT, PrivacyReport, describe_locations, format_n0,
@@ -296,6 +312,21 @@ pub use privacy::{
 pub use settings_sections::{
     SECTIONS as SETTINGS_SECTIONS, SettingsSection, find_section, matches as section_matches,
     reset_status as section_reset_status,
+};
+pub use text_tools::{
+    COLOR_COPIED_STATUS, COLOR_PICK_STATUS, TextCase, UNIT_CATEGORIES, UNIT_INPUT_ERROR,
+    UnitCategory, UnitDefinition, clean_text, clean_text_status, color_hex, color_hsl, color_rgb,
+    convert_unit, format_unit_value, unit_status,
+};
+pub use toolbox::{
+    CATEGORY_FILTERS, DEFAULT_SHORTCUT, DEFAULT_SHORTCUT_STATUS, LaunchKind, PICK_TOOL_STATUS,
+    RESTORED_TOOLS_STATUS, SHORTCUT_CLEARED_STATUS, TOOLBOX_TOOLS, ToolCategory, ToolConfigure,
+    ToolboxTool, configure_tool, filter_tools, find_tool, recorded_shortcut_status,
+    validate_shortcut,
+};
+pub use toolbox_layout::{
+    DEFAULT_LAYOUT, LayoutEntry, LayoutKind, MAXIMUM_LINES, build_preview, can_enable_metric,
+    column_count, default_layout, enabled_line_count, filter_import, move_entry,
 };
 pub use uninstall_ops::{
     CONFIRM_TITLE as UNINSTALL_CONFIRM_TITLE, INSTALL_FOLDER_UNAVAILABLE, NO_STARTUP_MATCHES,

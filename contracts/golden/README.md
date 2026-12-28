@@ -192,3 +192,13 @@ The Settings section catalog, Home tips, Feedback composer and Privacy report ve
 They come from `SettingsHelpGoldenVectorExporterTests` in `app/tests/PCManager.Tests/` and replay
 in `rust/crates/system/tests/settings_help_golden.rs`. The Feedback vectors use CRLF line endings
 because the C# oracle uses `StringBuilder.AppendLine` on Windows.
+
+## Card V10-R3-12 Toolbox, notifications and Capture & Act vectors
+
+The Toolbox catalog, shortcut rules, toolbar layout, text cleaner, unit/color values, notification
+history and Capture & Act helpers live under `contracts/golden/fpm-system/`:
+`toolbox-catalog.json`, `toolbox-shortcuts.json`, `toolbox-layout.json`, `text-cleaner.json`,
+`unit-colors.json`, `notifications.json`, `capture-tools.json` (7 files / 1 vector each, 7 behaviours,
+totals 77 files / 178 vectors). They come from `ToolboxGoldenVectorExporterTests` and
+`CaptureGoldenVectorExporterTests` in `app/tests/PCManager.Tests/` and replay in
+`rust/crates/system/tests/{toolbox_golden,text_tools_golden,capture_tools_golden}.rs`.

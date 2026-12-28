@@ -156,6 +156,15 @@
     if (typeof S.showAppsCards === 'function') {
       S.showAppsCards();
     }
+    if (typeof S.showToolboxCards === 'function') {
+      S.showToolboxCards();
+    }
+    if (typeof S.showCaptureCards === 'function') {
+      S.showCaptureCards();
+    }
+    if (typeof S.refreshNotifications === 'function') {
+      S.refreshNotifications();
+    }
   }
 
   function navigate(rawKey, fromHistory) {

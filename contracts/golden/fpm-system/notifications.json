@@ -1,0 +1,77 @@
+[
+  {
+    "schema": 1,
+    "name": "notifications",
+    "input": {
+      "area": "notifications"
+    },
+    "expected": {
+      "catalog": [
+        {
+          "kind": 0,
+          "label": "Boost results",
+          "description": "A tray alert after Boost trims memory. Manual Home and toolbar results stay in the page."
+        },
+        {
+          "kind": 1,
+          "label": "Health check results",
+          "description": "A tray alert when a completed check has a result to read. Cancelled checks stay silent."
+        },
+        {
+          "kind": 2,
+          "label": "Cleanup results",
+          "description": "A tray alert after a confirmed Deep cleanup finishes, with the measured result."
+        },
+        {
+          "kind": 3,
+          "label": "Resource alerts",
+          "description": "A tray alert when the battery drops to 20% while unplugged, or memory reaches 90%. At most one of each every 30 minutes."
+        },
+        {
+          "kind": 4,
+          "label": "Audio Guard",
+          "description": "A tray alert when Audio Guard mutes or restores sound or another audio guard is running. Off in Audio Guard settings until enabled there."
+        }
+      ],
+      "maxEntries": 50,
+      "routes": [
+        {
+          "kind": 0,
+          "pageKey": "home",
+          "surfaceKey": null
+        },
+        {
+          "kind": 1,
+          "pageKey": null,
+          "surfaceKey": "health-check"
+        },
+        {
+          "kind": 2,
+          "pageKey": null,
+          "surfaceKey": "deep-cleanup"
+        },
+        {
+          "kind": 3,
+          "pageKey": "home",
+          "surfaceKey": null
+        },
+        {
+          "kind": 4,
+          "pageKey": "audio-guard",
+          "surfaceKey": null
+        }
+      ],
+      "unreadAfterTwo": 2,
+      "topAutomation": "Cleanup results: Cleanup finished. 128 MB released.",
+      "topLabel": "Cleanup results",
+      "newestFirst": true,
+      "unreadAfterRead": 0,
+      "markAllChanges": true,
+      "cappedCount": 50,
+      "cappedTop": "Health 54",
+      "cappedOldest": "Health 5",
+      "clearedCount": 0
+    },
+    "source": "PCManager.Tests.CaptureGoldenVectorExporterTests.NotificationCenterService.Add"
+  }
+]

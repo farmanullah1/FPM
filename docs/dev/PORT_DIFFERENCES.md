@@ -357,3 +357,26 @@ vector.
 - Screenshot attach with a real image file (path validation and copy code exist; the audit did not set a
   screenshot path).
 - Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.
+
+## fpm-system / fpm-app-shell (card V10-R3-12)
+
+| Area | C# oracle | Rust port | Difference |
+|---|---|---|---|
+| Capture & Act surface | Separate `AiToolWindow` with region capture, text cleaner, units, colors, hash, resize, focus and OCR tabs | `capture` page with the same tool tabs; Home Capture & Act card opens it | Rust uses a normal page instead of a separate tool window; layout is a single page |
+| Region capture | Floating region window reads OCR text after the drag | Overlay draws the captured screen, crops the dragged rectangle to `<data>/captures/capture-*.png` | No OCR text after the crop; OCR tab says Unavailable because Windows OCR is not bound |
+| Text selection toolbar | Global selection surface | Preference is saved by `toolbox_set_text_selection` | The selection surface is not built |
+| Floating toolbar | Desktop toolbar window with the saved layout | Layout editor and `toolbox.layout.json` in the C# shape; preference is saved | The floating toolbar window is not built |
+| Notifications | Windows tray balloon plus an in-app centre | Header bell opens the in-page centre with the persisted newest-50 history; deep cleanup pushes a cleanup entry | No Windows toast/tray balloon; no other event pushes yet |
+| Image resize | PNG/JPG/BMP with a quality setting | PNG/JPG/BMP output; the quality value is validated but GDI+ ignores it | JPG quality has no effect |
+| Focus timer | Lives in the tool window | Lives on the Capture & Act page and stops when the app closes | No global or background timer |
+| Cleanup center | Home cleanup hub | Already ported by the storage cleanup card (R2-05); the deep-cleanup report and undo remain there | No new Cleanup center surface in this card |
+| PowerShell helper | C# process helpers | Fixed scripts are written to a temp `.ps1`, run with `-File`, output to temp files, then removed; values arrive as `$args` | No user text is pasted into a command line |
+
+## Not checked in V10-R3-12
+
+- Floating toolbar window, text selection toolbar surface, tray/Windows toast notifications and OCR
+  (not built).
+- A cleanup-complete notification from a real deep cleanup (the hook exists; the audit did not run
+  cleanup).
+- Image resize with a real image file, and the color pick by a real mouse click on the overlay.
+- Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.

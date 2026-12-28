@@ -45,6 +45,8 @@ impl PageKeys {
     pub const FEEDBACK: &'static str = "feedback";
     /// `audio-guard` (off and hidden until enabled in Settings → Features)
     pub const AUDIO_GUARD: &'static str = "audio-guard";
+    /// `capture` (Rust shell Capture & Act page; C# opens it as a separate tool window)
+    pub const CAPTURE: &'static str = "capture";
 }
 
 /// One navigation rail item.
@@ -166,6 +168,13 @@ pub const PAGES: &[PageDef] = &[
         key: PageKeys::TOOLBOX,
         title: "Toolbox",
         subtitle: "Everyday utilities",
+        pinned: false,
+        default_visible: true,
+    },
+    PageDef {
+        key: PageKeys::CAPTURE,
+        title: "Capture & Act",
+        subtitle: "Capture, clean, convert and measure",
         pinned: false,
         default_visible: true,
     },

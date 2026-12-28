@@ -331,7 +331,21 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
     if !report.expired {
         let _ = CleanupHistoryService::with_data_dir(&data_dir).add(&report);
     }
-    Ok(report_json(&report))
+    let payload = report_json(&report);
+    if !dry_run
+        && !report.expired
+        && let Ok(value) = serde_json::from_str::<Value>(&payload)
+    {
+        let freed = value["freedText"].as_str().unwrap_or("0 B");
+        let skipped = value["skippedText"].as_str().unwrap_or("");
+        let message = format!("{freed} reclaimed · {skipped}. Open the report for details.");
+        let _ = crate::notifications_page::push_notification(
+            fpm_system::NotificationKind::Cleanup,
+            "Deep cleanup finished",
+            &message,
+        );
+    }
+    Ok(payload)
 }
 
 /// Known selectable mode ids, used by tests to prove the page list stays in sync.
