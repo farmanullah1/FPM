@@ -15,9 +15,15 @@ mod agents_catalog;
 mod agents_models;
 mod agents_page;
 mod agents_sandbox;
+mod app_leftovers;
+mod app_updates;
+mod app_usage;
+mod apps_hub;
+mod appx;
 mod boost;
 mod boost_coordinator;
 mod boot_time;
+mod deep_uninstall;
 mod drive_health;
 mod files_logic;
 mod files_ordering;
@@ -50,6 +56,7 @@ mod storage_map;
 mod storage_map_measure;
 mod temp_clean;
 mod troubleshoot;
+mod uninstall_ops;
 #[cfg(windows)]
 mod windows;
 #[cfg(windows)]
@@ -231,4 +238,52 @@ pub use windows_startup::read_startup_apps;
 #[cfg(windows)]
 pub use windows_storage::{
     directory_exists, fixed_drive_snapshots, measure_storage, read_drive_health, trim_enabled,
+};
+
+pub use app_leftovers::{
+    AppLeftoverItem, AppLeftoverKind, AppLeftoverScanResult, CLEAN_CONFIRM_TITLE, CLEANING_STATUS,
+    EMPTY_NAME, INITIAL_SUMMARY as LEFTOVERS_INITIAL_SUMMARY, NO_BACKUP_FOLDER, NO_KEYS_SUPPLIED,
+    NO_REGISTRY_REMNANTS, NO_SELECTION, NOTHING_SELECTED, PROTECTED_NAMES, SCANNER_UNAVAILABLE,
+    backup_file_name, candidate_dirs, candidate_reg_keys, clean_confirm_body, clean_failed,
+    clean_summary, cleanup_backup_failed, export_failed, export_partial, export_success,
+    folder_item, found_summary, is_protected, none_summary, refused_folder_item, registry_item,
+    registry_path, registry_size_text, scan_failed, scanning_summary, selected_for_cleanup,
+    split_registry_path,
+};
+pub use app_updates::{
+    ASKING_SUMMARY, AppUpdateInfo, AppUpdateScanResult, CONFIRM_TITLE as UPDATES_CONFIRM_TITLE,
+    INITIAL_SUMMARY as UPDATES_INITIAL_SUMMARY, LIST_UPGRADES, NO_PACKAGE_ID, QUERY_FAILED_REASON,
+    UNAVAILABLE_SUMMARY, UNPARSED_REASON, WINGET_NOT_FOUND, confirm_body as updates_confirm_body,
+    finished_status, list_failed_reason, parse_upgrade_output,
+    selection_summary as updates_selection_summary, update_failed_message, updated_message,
+    updating_status, upgrade_args,
+};
+pub use app_usage::{
+    RARELY_USED_THRESHOLD_DAYS, UsageStore, build_key, extract_stem, is_rarely_used, last_used,
+    load_store, parse_iso_utc as parse_usage_timestamp, record_observed_running, save_store,
+};
+pub use apps_hub::{
+    HUB_ROWS, HUB_SUBTITLE, HubRow, MAX_ROWS as HUB_MAX_ROWS, READING_SUMMARY,
+    SORT_OPTIONS as HUB_SORT_OPTIONS, STARTUP_FILTERS, STORE_URI, could_not_read,
+    filter_and_sort_processes, filter_startup_apps, hub_apps, running_summary, store_failed,
+};
+pub use appx::{AppxPackage, parse as parse_appx_packages};
+pub use deep_uninstall::{
+    INSTALL_DATE_UNAVAILABLE, INSTALL_PATH_UNAVAILABLE, InstalledApp, InstalledAppSort,
+    LAST_USED_UNAVAILABLE, MAX_ROWS as UNINSTALL_MAX_ROWS, NOT_OBSERVED_YET, PUBLISHER_UNAVAILABLE,
+    RARELY_USED_REASON_DEFAULT, READING_INSTALLED, READING_STORE,
+    SORT_OPTIONS as UNINSTALL_SORT_OPTIONS, USAGE_HINT_UNAVAILABLE, VERSION_UNAVAILABLE,
+    format_day, install_location_text, installed_matches, installed_read_failed, installed_summary,
+    last_used_text, parse_install_date, rarely_used_reason, sort_from_label, sort_installed_apps,
+    store_matches, store_read_failed, store_summary, usage_hint, version_text,
+};
+pub use uninstall_ops::{
+    CONFIRM_TITLE as UNINSTALL_CONFIRM_TITLE, INSTALL_FOLDER_UNAVAILABLE, NO_STARTUP_MATCHES,
+    PACKAGE_CANNOT_REMOVE, PACKAGE_STALE, SIGNATURE_NO_PATH, SIGNATURE_NO_PUBLISHER,
+    SIGNATURE_NOT_FOUND, SIGNATURE_UNREADABLE, SIGNATURE_UNSIGNED, STORE_CONFIRM_TITLE,
+    STORE_PROTECTED, UNINSTALLER_TIMEOUT_MINUTES, confirm_body as uninstall_confirm_body,
+    format_startup_matches, normalize_display_icon, not_started, open_settings_to_remove, removed,
+    removed_with_folder, rewrite_uninstall_command, signature_signed, split_command, start_failed,
+    starting_status, startup_matches, still_listed_after_close, still_listed_after_timeout,
+    still_running, store_confirm_body, store_remove_failed, store_removed, store_still_listed,
 };

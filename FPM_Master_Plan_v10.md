@@ -685,9 +685,9 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 ## 19. Current position and next action
 - **Position as of 2026-12-28 (checked against the repo; details in `docs/readiness/V10_PLAN_AUDIT.md` and `docs/readiness/PROGRESS_LOG.md`):**
   - **C# `main`:** `v1.0.0` tag and release exist (published 2026-12-22; tag points at `6369b51`; see `AGENT_STATE.md`). Owner-gated items remain: V9-01b history rewrite, V9-26 release dry run, GitHub settings, clean-machine test.
-  - **Rust `rust-port`:** branch exists on GitHub (`origin/rust-port`). Done: V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…11, V10-R2-01…05, V10-R3-01…09. Next: V10-R3-10 (Apps hub, Deep uninstall, App updates), then R3-11…R7.
+  - **Rust `rust-port`:** branch exists on GitHub (`origin/rust-port`). Done: V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…11, V10-R2-01…05, V10-R3-01…10. Next: V10-R3-11 (Settings, feedback, help, tips, privacy), then R3-12…R7.
   - **Owner answers recorded:** Q-V10-01 = Tauri 2 + WebView2; Q-V10-02 = S3; Q-V10-10 email supplied (`farmanullahansari999@gmail.com`).
-- **Next action for the agent:** V10-R3-10 (Apps hub, Deep uninstall, App updates), then the rest of R3, R4…R7.
+- **Next action for the agent:** V10-R3-11 (Settings, feedback, help, tips, privacy), then the rest of R3, R4…R7.
 
 ### Appendix A — one-line edits to existing agent files (card V10-00 applies them)
 - `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.2 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`

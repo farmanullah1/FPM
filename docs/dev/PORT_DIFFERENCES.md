@@ -316,3 +316,20 @@ vector.
   unit tests cover the no-battery branch.
 - 5 s polling timing, the missing 30 s background cadence, Light/Dark screenshots at
   360/460/640/1280, other locales, `cargo geiger`, CI and push.
+
+## fpm-system / fpm-app-shell (card V10-R3-10)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Leftover clean | Deep uninstall removes checked leftover folders (Recycle Bin) and deletes leftover registry keys | Read-only scan with safe-to-remove flags, toggle selection and Export of registry keys as a `.reg` backup (typed `reg.exe export`); no Clean button and no folder recycle | Registry delete needs helper/FFI and the C# clean flow was not ported in this card. The UIA audit checked the scan-none and export-none messages |
+| Desktop uninstall | Starts the uninstaller string with typed arguments after confirmation | `uninstall_request` builds the typed uninstaller args and opens the Confirm bar; `uninstall_confirm` launches them; `uninstall_cancel` closes the bar | The UIA audit opened the Confirm gate for Microsoft Edge and cancelled; the real launch was not run |
+| Store/MSIX removal | `PackageManager.RemovePackageAsync` | Fixed PowerShell `Remove-AppxPackage` after Confirm; protected packages are refused with the C# text | Not run destructively in the audit |
+| Winget updates | Runs `winget list` and `winget upgrade` | Fixed-argument `winget list --upgrade-available` and `winget upgrade` after Confirm; missing winget shows the honest Unavailable text | Live scan reported `2 upgradable package(s) reported by winget.`; upgrade was not run |
+| App usage tracker | C# `AppUsageTracker` stores last-used times | `app_usage.rs` stores ISO UTC last-used timestamps in the shell data folder; running processes are matched to apps by `DisplayIcon` stem | First-use tracking only; long-term tracking was not observed |
+
+## Not checked in V10-R3-10
+
+- Real desktop uninstall launch, real Store/MSIX package removal and real winget upgrade (all
+  confirmation-gated; not run destructively).
+- Leftover Clean (registry key delete and folder recycle), not built.
+- Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.

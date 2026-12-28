@@ -10,6 +10,13 @@ mod agents;
 mod agents_actions;
 mod agents_data;
 mod appearance;
+mod apps;
+mod apps_data;
+mod apps_hub;
+mod apps_leftovers;
+mod apps_scan;
+mod apps_state;
+mod apps_updates;
 mod boost;
 mod cleanup;
 mod cleanup_json;
@@ -40,6 +47,159 @@ use fpm_ui::DESIGN_TOKENS_JSON;
 use tauri::Manager;
 
 /// Return the shipped design tokens JSON for the web front end.
+/// Apps hub state command (card V10-R3-10).
+#[tauri::command]
+fn apps_hub_state() -> Result<String, String> {
+    apps_hub::apps_hub_state()
+}
+
+/// Opens the Microsoft Store (card V10-R3-10).
+#[tauri::command]
+fn apps_open_store() -> Result<String, String> {
+    apps::apps_open_store()
+}
+
+/// `deep_uninstall_state command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn deep_uninstall_state(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps::deep_uninstall_state(&state)
+}
+
+/// `deep_uninstall_refresh command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn deep_uninstall_refresh(
+    state: tauri::State<'_, apps_state::AppsState>,
+) -> Result<String, String> {
+    apps::deep_uninstall_refresh(&state)
+}
+
+/// `deep_uninstall_set command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn deep_uninstall_set(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps::deep_uninstall_set(&state, &request)
+}
+
+/// `leftovers_scan command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn leftovers_scan(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps_leftovers::leftovers_scan(&state, &request)
+}
+
+/// `leftovers_toggle command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn leftovers_toggle(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps_leftovers::leftovers_toggle(&state, &request)
+}
+
+/// `leftovers_export command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn leftovers_export(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_leftovers::leftovers_export(&state)
+}
+
+/// `uninstall_request command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn uninstall_request(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps::uninstall_request(&state, &request)
+}
+
+/// `uninstall_confirm command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn uninstall_confirm(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps::uninstall_confirm(&state)
+}
+
+/// `uninstall_cancel command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn uninstall_cancel(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps::uninstall_cancel(&state)
+}
+
+/// `store_uninstall_request command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn store_uninstall_request(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps::store_uninstall_request(&state, &request)
+}
+
+/// `store_uninstall_confirm command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn store_uninstall_confirm(
+    state: tauri::State<'_, apps_state::AppsState>,
+) -> Result<String, String> {
+    apps::store_uninstall_confirm(&state)
+}
+
+/// `updates_state command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_state(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_updates::updates_state(&state)
+}
+
+/// `updates_scan command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_scan(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_updates::updates_scan(&state)
+}
+
+/// `updates_toggle command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_toggle(
+    state: tauri::State<'_, apps_state::AppsState>,
+    request: String,
+) -> Result<String, String> {
+    apps_updates::updates_toggle(&state, &request)
+}
+
+/// `updates_request command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_request(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_updates::updates_request(&state)
+}
+
+/// `updates_confirm command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_confirm(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_updates::updates_confirm(&state)
+}
+
+/// `updates_cancel command` (card V10-R3-10).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn updates_cancel(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_updates::updates_cancel(&state)
+}
+
 #[tauri::command]
 fn design_tokens() -> &'static str {
     DESIGN_TOKENS_JSON
@@ -779,6 +939,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(memory::MemoryState::default())
         .manage(process::ProcessState::default())
         .manage(sensors::SensorsState::default())
+        .manage(apps_state::AppsState::default())
         .manage(protection::ProtectionState::default())
         .manage(startup::StartupState::default())
         .invoke_handler(tauri::generate_handler![
@@ -883,6 +1044,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             agents_open_windows_features,
             agents_open_sandbox_folder,
             sensors_state,
+            apps_hub_state,
+            apps_open_store,
+            deep_uninstall_state,
+            deep_uninstall_refresh,
+            deep_uninstall_set,
+            leftovers_scan,
+            leftovers_toggle,
+            leftovers_export,
+            uninstall_request,
+            uninstall_confirm,
+            uninstall_cancel,
+            store_uninstall_request,
+            store_uninstall_confirm,
+            updates_state,
+            updates_scan,
+            updates_toggle,
+            updates_request,
+            updates_confirm,
+            updates_cancel,
             sensors_refresh,
             sensors_set_unit
         ])

@@ -1,0 +1,64 @@
+[
+  {
+    "schema": 1,
+    "name": "app-updates",
+    "input": {
+      "area": "app-updates"
+    },
+    "expected": {
+      "listUpgrades": [
+        "upgrade",
+        "--include-unknown",
+        "--disable-interactivity"
+      ],
+      "upgradeArgs": [
+        "upgrade",
+        "--id",
+        "Vendor.App \u0026 Tool",
+        "--exact",
+        "--disable-interactivity"
+      ],
+      "parse": [
+        {
+          "case": "table",
+          "updates": [
+            {
+              "name": "Amazon Corretto JRE 8 (x86)",
+              "id": "Amazon.Corretto.8.JRE",
+              "installedVersion": "1.8.0.492",
+              "availableVersion": "1.8.0.514",
+              "source": "winget"
+            },
+            {
+              "name": "Antigravity 2.33.0",
+              "id": "Google.Antigravity",
+              "installedVersion": "2.33.0",
+              "availableVersion": "2.38.0",
+              "source": "winget"
+            }
+          ]
+        },
+        {
+          "case": "no-header",
+          "updates": null
+        },
+        {
+          "case": "empty",
+          "updates": null
+        },
+        {
+          "case": "null",
+          "updates": null
+        },
+        {
+          "case": "no-upgrades",
+          "updates": []
+        }
+      ],
+      "availableEmpty": "No upgradable packages were reported by winget.",
+      "availableTwo": "2 upgradable package(s) reported by winget.",
+      "unavailable": "Unavailable \u2014 winget not found."
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.AppUpdateTests.Parser_reads_real_winget_table_with_spaces_and_dotted_ids"
+  }
+]

@@ -708,6 +708,65 @@
         </div>
       </section>
 
+      <section class="card" id="apps-hub-card" aria-labelledby="apps-hub-heading" hidden>
+        <div class="card-head">
+          <h2 id="apps-hub-heading">Apps</h2>
+          <button id="apps-hub-refresh" type="button" hidden>Refresh apps</button>
+        </div>
+        <p id="apps-hub-subtitle" class="note">Processes, installed apps, startup and updates</p>
+        <p id="apps-hub-summary" class="status" role="status">Reading running applications…</p>
+        <ul id="apps-hub-rows" class="plain-list"></ul>
+      </section>
+
+      <section class="card" id="deep-uninstall-card" aria-labelledby="deep-uninstall-heading" hidden>
+        <div class="card-head">
+          <h2 id="deep-uninstall-heading">Deep uninstall</h2>
+          <button id="deep-uninstall-refresh" type="button">Refresh app list</button>
+        </div>
+        <p id="deep-uninstall-status" class="status" role="status"></p>
+        <p id="deep-uninstall-installed-summary" class="note">Reading installed applications…</p>
+        <label for="deep-uninstall-search">Search installed apps</label>
+        <input id="deep-uninstall-search" type="search" aria-label="Search installed apps">
+        <label for="deep-uninstall-sort">Sort apps</label>
+        <select id="deep-uninstall-sort" aria-label="Sort installed apps">
+          <option value="Size">Size</option>
+          <option value="Install date">Install date</option>
+          <option value="Last used">Last used</option>
+        </select>
+        <label><input id="deep-uninstall-rarely" type="checkbox"> Rarely used only</label>
+        <p id="deep-uninstall-usage-hint" class="note"></p>
+        <ul id="deep-uninstall-apps" class="plain-list"></ul>
+        <p id="deep-uninstall-store-summary" class="note">Reading Store/MSIX packages…</p>
+        <ul id="deep-uninstall-store" class="plain-list"></ul>
+        <h3>Leftovers</h3>
+        <label for="leftovers-name">Application name for leftover scan</label>
+        <input id="leftovers-name" type="text" aria-label="Application name for leftover scan">
+        <button id="leftovers-scan" type="button">Scan leftovers</button>
+        <button id="leftovers-export" type="button">Export registry backup</button>
+        <p id="leftovers-summary" class="note">Scan for orphaned folders and registry remnants of uninstalled applications.</p>
+        <ul id="leftovers-list" class="plain-list"></ul>
+      </section>
+
+      <section class="card" id="app-updates-card" aria-labelledby="app-updates-heading" hidden>
+        <div class="card-head">
+          <h2 id="app-updates-heading">App updates</h2>
+          <button id="app-updates-scan" type="button">Scan for updates</button>
+        </div>
+        <p id="app-updates-status" class="status" role="status"></p>
+        <p id="app-updates-summary" class="note">Check winget for available app updates. Nothing is updated automatically.</p>
+        <p id="app-updates-unavailable" class="note" hidden></p>
+        <ul id="app-updates-rows" class="plain-list"></ul>
+        <p id="app-updates-selection" class="note">Nothing selected</p>
+        <button id="app-updates-run" type="button" disabled>Update selected apps</button>
+      </section>
+
+      <section class="panel" id="apps-confirm-bar" role="dialog" aria-modal="false" aria-labelledby="apps-confirm-title" hidden>
+        <h2 id="apps-confirm-title"></h2>
+        <p id="apps-confirm-body"></p>
+        <button id="apps-confirm-go" type="button">Confirm</button>
+        <button id="apps-confirm-cancel" type="button">Cancel</button>
+      </section>
+
       <section class="card" id="agents-card" aria-labelledby="agents-heading" hidden>
         <div class="row">
           <h2 id="agents-heading">Agent management</h2>
@@ -862,6 +921,7 @@
   <script src="process.js"></script>
   <script src="boost.js"></script>
   <script src="sensors.js"></script>
+  <script src="apps.js"></script>
   <script src="health.js"></script>
   <script src="protection.js"></script>
   <script src="restore.js"></script>

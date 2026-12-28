@@ -22,6 +22,11 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
         }
     }
     let expected = BTreeMap::from([
+        ("app-leftovers".to_owned(), 1_usize),
+        ("app-updates".to_owned(), 1_usize),
+        ("app-usage".to_owned(), 1_usize),
+        ("apps-hub".to_owned(), 1_usize),
+        ("appx".to_owned(), 1_usize),
         ("agents-catalog".to_owned(), 1_usize),
         ("agents-models".to_owned(), 1_usize),
         ("agents-report".to_owned(), 1_usize),
@@ -31,6 +36,7 @@ fn every_fpm_system_golden_behaviour_is_replayed() {
         ("boost-texts".to_owned(), 1_usize),
         ("boost-visual".to_owned(), 1_usize),
         ("boot-time".to_owned(), 2_usize),
+        ("deep-uninstall".to_owned(), 1_usize),
         ("files-ordering".to_owned(), 1_usize),
         ("files-rules".to_owned(), 1_usize),
         ("growth-watch".to_owned(), 1_usize),

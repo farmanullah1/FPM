@@ -40,8 +40,9 @@ pub use process::{
 };
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
 pub use startup::{
-    registry_binary_first_byte, registry_dword, registry_key_exists, registry_multi_string_present,
-    registry_string, registry_string_values, registry_subkeys,
+    RegView, registry_binary_first_byte, registry_dword, registry_dword_in, registry_key_exists,
+    registry_multi_string_present, registry_string, registry_string_in, registry_string_values,
+    registry_subkeys, registry_subkeys_in,
 };
 pub use system::{
     CalendarDate, available_free_space, empty_recycle_bin, local_date, local_timestamp,

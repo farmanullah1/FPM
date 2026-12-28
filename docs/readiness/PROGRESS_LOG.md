@@ -4966,3 +4966,22 @@ NeedsPermission reason was shown), no-battery hidden branch live (this PC report
 by golden/unit tests), 5 s polling timing, background 30 s cadence (not implemented; no other sensor
 surface), Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and push (not
 asked). **Next card:** V10-R3-10 (Apps hub, Deep uninstall, App updates).
+
+## V10-R3-10 Apps hub, Deep uninstall, App updates (2026-12-28)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-system`: `appx.rs`, `apps_hub.rs`, `deep_uninstall.rs`, `uninstall_ops.rs`, `app_updates.rs`, `app_leftovers.rs`, `app_usage.rs`; `fpm-win` adds `RegView` and `registry_*_in` helpers |
+| Golden vectors | `contracts/golden/fpm-system/{apps-hub,app-updates,deep-uninstall,appx,app-leftovers,app-usage}.json` (6 files / 6 vectors; totals 66 files / 167 vectors) from `AppsGoldenVectorExporterTests`; `rust/crates/system/tests/apps_golden.rs` 6 tests pass |
+| Shell | `apps_state.rs`, `apps.rs`, `apps_hub.rs`, `apps_leftovers.rs`, `apps_updates.rs`, `apps_data.rs`, `apps_scan.rs`; 19 Tauri commands registered in `main.rs` |
+| UI | `ui/apps.js`; `apps-hub-card`, `deep-uninstall-card`, `app-updates-card`, `apps-confirm-bar`; `nav.js` calls `showAppsCards` |
+| C# gates | build 0 warnings / 0 errors; full tests **1320 passed / 0 failed**; exporter 6/6 |
+| Rust gates | fmt 0; clippy `-D warnings` 0; `cargo build -p fpm-app-shell --locked` exit 0; workspace tests 118 suites / 454 passed / 0 failed |
+| UIA audit | `tools/audit-shell-apps-uia.ps1` **23/23 PASS** (`artifacts/v10-r3-10-apps-uia.csv`): hub summary (`183 running applications`), Deep uninstall 32 installed / 24 Store lists, Confirm gate opened for Microsoft Edge then cancelled, leftover scan/export none for `ZzzMissingApp9999`, updates `2 upgradable package(s) reported by winget.`, run disabled with nothing selected |
+| Python gates | registry 64 features / 5 core; repo-audit 0 errors / 300 warnings; ignore-check 0 errors; unsafe-check 0 errors / 11 vendored warnings; L35 OK 16 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-10): leftover Clean is not built (scan and
+registry backup export only); desktop uninstall, Store removal and winget upgrade are real but
+confirmation-gated and were not run destructively. **Not checked:** those three real actions,
+leftover Clean, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and
+push. **Next card:** V10-R3-11 (Settings, feedback, help, tips, privacy).

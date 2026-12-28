@@ -80,3 +80,27 @@ Commands and results recorded when R3-09 was closed out:
 (this PC denies ACPI thermal-zone access), the no-battery branch on real hardware, 5 s polling timing,
 the 30 s background cadence, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`,
 GitHub CI, push. Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R3-09).
+
+## 5. Card evidence — V10-R3-10 Apps hub, Deep uninstall, App updates (2026-12-28)
+
+| Command | Result |
+|---|---|
+| `cd rust && cargo test -p fpm-system --test apps_golden --test golden_coverage --locked` | 6 passed + 1 passed (0 failed) |
+| `cd rust && cargo fmt --all -- --check` | exit 0 |
+| `cd rust && cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked -- -D warnings` | exit 0, 0 warnings |
+| `cd rust && cargo build -p fpm-app-shell --locked` | exit 0 |
+| `cd rust && cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | 118 suites, 454 passed, 0 failed |
+| `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | 0 warnings / 0 errors |
+| `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | 1320 passed / 0 failed |
+| `FPM_EXPORT_GOLDEN=1 dotnet test ... --filter "FullyQualifiedName~AppsGoldenVectorExporterTests"` | 6 exported / 6 passed |
+| `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-apps-uia.ps1` | **23/23 PASS** (`artifacts/v10-r3-10-apps-uia.csv`); hub summary `183 running applications`, Deep uninstall `32 installed` / `24 Store/MSIX package(s)`, Confirm gate for Microsoft Edge cancelled, leftover scan and export none for `ZzzMissingApp9999`, updates `2 upgradable package(s) reported by winget.`, update run disabled with nothing selected |
+| `python tools/registry-check.py --repo .` | OK 64 features, 5 core |
+| `python tools/repo-audit.py` | 0 errors / 300 warnings |
+| `python tools/ignore-check.py` | 0 problems (after removing generated `rust/crates/app-shell/gen/`) |
+| `python tools/unsafe-check.py` | errors 0 / 11 vendored warnings |
+| `python tools/rust-no-network-test.py` | L35 OK 16 guarded crates |
+
+**Not checked:** real desktop uninstall launch, real Store/MSIX package removal, real winget upgrade,
+leftover Clean (registry-key delete and folder recycle not built), Light/Dark screenshots at
+360/460/640/1280, other locales, `cargo geiger`, GitHub CI, push. Differences are in
+`docs/dev/PORT_DIFFERENCES.md` (V10-R3-10).

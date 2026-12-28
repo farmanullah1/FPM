@@ -1,0 +1,65 @@
+[
+  {
+    "schema": 1,
+    "name": "appx",
+    "input": {
+      "area": "appx"
+    },
+    "expected": {
+      "parse": [
+        {
+          "case": "array",
+          "packages": [
+            {
+              "name": "Contoso.Notes",
+              "packageFullName": "Contoso.Notes_1.0_x64__abc",
+              "version": "1.2.3",
+              "publisher": "Contoso",
+              "signatureKind": "Store",
+              "subtitle": "Contoso \u00B7 v1.2.3",
+              "canUninstall": true,
+              "isSystem": false,
+              "isMicrosoftPcManager": false
+            },
+            {
+              "name": "Only.Full_1.0_x64__abc",
+              "packageFullName": "Only.Full_1.0_x64__abc",
+              "version": "2.0",
+              "publisher": "",
+              "signatureKind": "Store",
+              "subtitle": "v2.0",
+              "canUninstall": true,
+              "isSystem": false,
+              "isMicrosoftPcManager": false
+            }
+          ]
+        },
+        {
+          "case": "single-object",
+          "packages": [
+            {
+              "name": "Solo.App",
+              "packageFullName": "Solo.App_1_x64__x",
+              "version": "1.0",
+              "publisher": "",
+              "signatureKind": "Store",
+              "subtitle": "v1.0",
+              "canUninstall": true,
+              "isSystem": false,
+              "isMicrosoftPcManager": false
+            }
+          ]
+        },
+        {
+          "case": "invalid",
+          "packages": []
+        },
+        {
+          "case": "empty",
+          "packages": []
+        }
+      ]
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.AppxPackageParserTests"
+  }
+]

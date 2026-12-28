@@ -1,0 +1,50 @@
+[
+  {
+    "schema": 1,
+    "name": "app-usage",
+    "input": {
+      "area": "app-usage"
+    },
+    "expected": {
+      "buildKey": [
+        {
+          "name": "Visual Studio Code",
+          "location": "C:\\Apps\\VSCode",
+          "key": "visual studio code|c:\\apps\\vscode"
+        },
+        {
+          "name": "  OldTool ",
+          "location": "  ",
+          "key": "rarelyopenedtool|c:\\apps\\rare"
+        }
+      ],
+      "verdicts": [
+        {
+          "case": "recent",
+          "rarely": false,
+          "reason": "Observed recently (2026-12-09)."
+        },
+        {
+          "case": "stale",
+          "rarely": true,
+          "reason": "Last observed 31 day(s) ago."
+        },
+        {
+          "case": "unseen-early",
+          "rarely": true,
+          "reason": "Not observed in 30\u002B days of local tracking."
+        },
+        {
+          "case": "unseen-late",
+          "rarely": true,
+          "reason": "Not observed in 30\u002B days of local tracking."
+        }
+      ],
+      "record": {
+        "codeSeen": "2026-12-09T12:00:00Z",
+        "unseenSeen": null
+      }
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.AppUsageTrackerTests.LocalAppUsageTracker_PersistsObservedApps_AndNeverInventsUnseenDates"
+  }
+]

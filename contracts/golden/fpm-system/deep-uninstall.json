@@ -1,0 +1,89 @@
+[
+  {
+    "schema": 1,
+    "name": "deep-uninstall",
+    "input": {
+      "area": "deep-uninstall"
+    },
+    "expected": {
+      "sortOptions": [
+        "Size",
+        "Install date",
+        "Last used"
+      ],
+      "sort": {
+        "size": [
+          "beta",
+          "OldTool",
+          "ActiveEditor"
+        ],
+        "installDate": [
+          "beta",
+          "OldTool",
+          "ActiveEditor"
+        ],
+        "lastUsed": [
+          "ActiveEditor",
+          "OldTool",
+          "beta"
+        ],
+        "name": [
+          "ActiveEditor",
+          "beta",
+          "OldTool"
+        ]
+      },
+      "parseInstallDate": [
+        {
+          "input": "20240131",
+          "date": "2024-01-31"
+        },
+        {
+          "input": "",
+          "date": null
+        },
+        {
+          "input": "not-a-date",
+          "date": null
+        },
+        {
+          "input": "20240231",
+          "date": null
+        }
+      ],
+      "rows": [
+        {
+          "name": "old",
+          "versionText": "v1.0",
+          "sizeText": "500 B",
+          "installDateText": "2023-05-01",
+          "subtitle": "Contoso",
+          "installLocation": "C:\\Apps\\Old",
+          "lastUsedText": "Last observed 2026-10-30",
+          "rarelyUsedReason": "Last observed 40 day(s) ago."
+        },
+        {
+          "name": "active",
+          "versionText": "",
+          "sizeText": "100 B",
+          "installDateText": "Install date unavailable",
+          "subtitle": "Desktop app",
+          "installLocation": "Install path unavailable",
+          "lastUsedText": "Last observed 2026-12-09",
+          "rarelyUsedReason": "Local usage tracking is not available in this build."
+        },
+        {
+          "name": "untracked",
+          "versionText": "v2.1",
+          "sizeText": "500 B",
+          "installDateText": "2024-01-31",
+          "subtitle": "Fabrikam",
+          "installLocation": "C:\\Apps\\Beta",
+          "lastUsedText": "Last used unavailable",
+          "rarelyUsedReason": "Local usage tracking is not available in this build."
+        }
+      ]
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.DeepUninstallTests.Install_date_parser_reads_the_registry_yyyyMMdd_shape"
+  }
+]

@@ -141,6 +141,12 @@ Currently exported components:
 | `fpm-system` | `fpm-system/agents-report.json` | 1 | `AgentGoldenVectorExporterTests` |
 | `fpm-sensors` | `fpm-sensors/sensors-battery.json` | 1 | `SensorsGoldenVectorExporterTests` |
 | `fpm-sensors` | `fpm-sensors/sensors-temperature.json` | 1 | `SensorsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/apps-hub.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/app-updates.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/deep-uninstall.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/appx.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/app-leftovers.json` | 1 | `AppsGoldenVectorExporterTests` |
+| `fpm-system` | `fpm-system/app-usage.json` | 1 | `AppsGoldenVectorExporterTests` |
 
 ## Rules for new vectors
 
@@ -165,3 +171,11 @@ behaviours total). They come from `HealthCheckGoldenVectorExporterTests` and
 `HealthScoreGoldenVectorExporterTests` in `app/tests/PCManager.Tests/`. The score files split
 the eight cases and band checks across four files to stay under the 400-line file limit; the
 Rust `health_score_golden` test replays all four.
+
+## Card V10-R3-10 apps vectors
+
+The Apps hub, Deep uninstall, App updates, Appx, app leftovers and app usage vectors live under
+`contracts/golden/fpm-system/`: `apps-hub.json`, `app-updates.json`, `deep-uninstall.json`,
+`appx.json`, `app-leftovers.json`, `app-usage.json` (6 files / 1 vector each, 6 behaviours total,
+totals 66 files / 167 vectors). They come from `AppsGoldenVectorExporterTests` in
+`app/tests/PCManager.Tests/` and replay in `rust/crates/system/tests/apps_golden.rs`.

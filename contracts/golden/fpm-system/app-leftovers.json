@@ -1,0 +1,55 @@
+[
+  {
+    "schema": 1,
+    "name": "app-leftovers",
+    "input": {
+      "area": "app-leftovers"
+    },
+    "expected": {
+      "kindText": [
+        "Folder",
+        "Registry",
+        "File"
+      ],
+      "items": [
+        {
+          "name": "dir",
+          "kindText": "Folder",
+          "isSafeToRemove": true,
+          "isSelected": true,
+          "formattedSize": "-",
+          "safetyReason": "Safe"
+        },
+        {
+          "name": "key",
+          "kindText": "Registry",
+          "isSafeToRemove": true,
+          "isSelected": true,
+          "formattedSize": "0 value(s), 0 subkey(s)",
+          "safetyReason": "Safe"
+        },
+        {
+          "name": "file",
+          "kindText": "File",
+          "isSafeToRemove": false,
+          "isSelected": false,
+          "formattedSize": "-",
+          "safetyReason": "Refused"
+        }
+      ],
+      "cleanEmpty": {
+        "success": true,
+        "message": "No items were selected for leftover cleanup."
+      },
+      "exportNone": {
+        "success": false,
+        "message": "No registry keys were supplied for the backup."
+      },
+      "exportNoFolder": {
+        "success": false,
+        "message": "The registry backup path has no folder."
+      }
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.AppLeftoverScannerTests.CleanLeftoversAsync_EmptyItems_ReturnsOk"
+  }
+]

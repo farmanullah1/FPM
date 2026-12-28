@@ -7,9 +7,9 @@
 
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS};
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_BINARY, REG_DWORD, REG_EXPAND_SZ,
-    REG_MULTI_SZ, REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
-    RegQueryValueExW,
+    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, REG_BINARY, REG_DWORD,
+    REG_EXPAND_SZ, REG_MULTI_SZ, REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW,
+    RegOpenKeyExW, RegQueryValueExW,
 };
 
 use crate::error::WinError;
@@ -30,11 +30,28 @@ fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
+/// Registry view used when reading a key (card V10-R3-10).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RegView {
+    /// The default view for the process (64-bit on a 64-bit build).
+    Default,
+    /// The 32-bit (`WOW6432Node`) view, used for 32-bit Uninstall entries.
+    Wow6432,
+}
+
 fn open(hive: RegHive, subkey: &str) -> Result<Option<Key>, WinError> {
+    open_in(hive, RegView::Default, subkey)
+}
+
+fn open_in(hive: RegHive, view: RegView, subkey: &str) -> Result<Option<Key>, WinError> {
     let root = match hive {
         RegHive::CurrentUser => HKEY_CURRENT_USER,
         RegHive::LocalMachine => HKEY_LOCAL_MACHINE,
         _ => return Err(WinError::InvalidData),
+    };
+    let access = match view {
+        RegView::Default => KEY_READ,
+        RegView::Wow6432 => KEY_READ | KEY_WOW64_32KEY,
     };
     let path = wide(subkey);
     let mut handle = HKEY::default();
@@ -44,7 +61,7 @@ fn open(hive: RegHive, subkey: &str) -> Result<Option<Key>, WinError> {
             root,
             windows::core::PCWSTR(path.as_ptr()),
             None,
-            KEY_READ,
+            access,
             &raw mut handle,
         )
     };
@@ -126,7 +143,22 @@ pub fn registry_string(
     subkey: &str,
     name: &str,
 ) -> Result<Option<String>, WinError> {
-    let Some(key) = open(hive, subkey)? else {
+    registry_string_in(hive, RegView::Default, subkey, name)
+}
+
+/// Reads one string value in the chosen view; a missing key or value is `Ok(None)`.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key cannot be opened, the read fails, or the value has another
+/// type.
+pub fn registry_string_in(
+    hive: RegHive,
+    view: RegView,
+    subkey: &str,
+    name: &str,
+) -> Result<Option<String>, WinError> {
+    let Some(key) = open_in(hive, view, subkey)? else {
         return Ok(None);
     };
     let Some((kind, data)) = query_value(&key, name)? else {
@@ -226,7 +258,20 @@ pub fn registry_binary_first_byte(
 ///
 /// Returns [`WinError`] when the key exists but cannot be enumerated.
 pub fn registry_subkeys(hive: RegHive, subkey: &str) -> Result<Vec<String>, WinError> {
-    let Some(key) = open(hive, subkey)? else {
+    registry_subkeys_in(hive, RegView::Default, subkey)
+}
+
+/// Lists the immediate subkey names under a key in the chosen view; a missing key is empty.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the key exists but cannot be enumerated.
+pub fn registry_subkeys_in(
+    hive: RegHive,
+    view: RegView,
+    subkey: &str,
+) -> Result<Vec<String>, WinError> {
+    let Some(key) = open_in(hive, view, subkey)? else {
         return Ok(Vec::new());
     };
     let mut names = Vec::new();
@@ -268,7 +313,22 @@ pub fn registry_subkeys(hive: RegHive, subkey: &str) -> Result<Vec<String>, WinE
 /// Returns [`WinError::WrongValueType`] when the value has another type, or another
 /// [`WinError`] when the read fails.
 pub fn registry_dword(hive: RegHive, subkey: &str, name: &str) -> Result<Option<u32>, WinError> {
-    let Some(key) = open(hive, subkey)? else {
+    registry_dword_in(hive, RegView::Default, subkey, name)
+}
+
+/// Reads a `REG_DWORD` value in the chosen view; a missing key or value is `Ok(None)`.
+///
+/// # Errors
+///
+/// Returns [`WinError::WrongValueType`] when the value has another type, or another
+/// [`WinError`] when the read fails.
+pub fn registry_dword_in(
+    hive: RegHive,
+    view: RegView,
+    subkey: &str,
+    name: &str,
+) -> Result<Option<u32>, WinError> {
+    let Some(key) = open_in(hive, view, subkey)? else {
         return Ok(None);
     };
     let Some((kind, data)) = query_value(&key, name)? else {

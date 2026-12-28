@@ -1,0 +1,78 @@
+[
+  {
+    "schema": 1,
+    "name": "apps-hub",
+    "input": {
+      "area": "apps-hub"
+    },
+    "expected": {
+      "maxRows": 60,
+      "sortOptions": [
+        "Memory",
+        "CPU",
+        "Name"
+      ],
+      "startupFilters": [
+        "All",
+        "Enabled",
+        "Disabled"
+      ],
+      "storeUri": "ms-windows-store:",
+      "runningSummary": "4 running applications",
+      "filterAndSort": [
+        {
+          "case": "memory",
+          "names": [
+            "Beta",
+            "gamma",
+            "alpha",
+            "delta"
+          ]
+        },
+        {
+          "case": "cpu",
+          "names": [
+            "Beta",
+            "gamma",
+            "alpha",
+            "delta"
+          ]
+        },
+        {
+          "case": "name",
+          "names": [
+            "alpha",
+            "Beta",
+            "delta",
+            "gamma"
+          ]
+        },
+        {
+          "case": "unknown-sort",
+          "names": [
+            "Beta",
+            "gamma",
+            "alpha",
+            "delta"
+          ]
+        },
+        {
+          "case": "search",
+          "names": [
+            "Beta"
+          ]
+        },
+        {
+          "case": "search-blank",
+          "names": [
+            "alpha",
+            "Beta",
+            "delta",
+            "gamma"
+          ]
+        }
+      ]
+    },
+    "source": "PCManager.Tests.AppsGoldenVectorExporterTests.AppsViewModelTests.FilterAndSortProcesses"
+  }
+]

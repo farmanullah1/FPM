@@ -150,6 +150,9 @@
     if (typeof S.showFilesCard === 'function') {
       S.showFilesCard();
     }
+    if (typeof S.showAppsCards === 'function') {
+      S.showAppsCards();
+    }
   }
 
   function navigate(rawKey, fromHistory) {
