@@ -202,3 +202,16 @@ history and Capture & Act helpers live under `contracts/golden/fpm-system/`:
 totals 77 files / 178 vectors). They come from `ToolboxGoldenVectorExporterTests` and
 `CaptureGoldenVectorExporterTests` in `app/tests/PCManager.Tests/` and replay in
 `rust/crates/system/tests/{toolbox_golden,text_tools_golden,capture_tools_golden}.rs`.
+
+## Card V10-R4-01 Audio Guard vectors
+
+The Audio Guard controller, ownership journal, versioned list, debouncer and guardian-name vectors live under
+`contracts/golden/fpm-audio/`: `controller-blocked-journal.json`, `controller-cap.json`,
+`controller-coexistence.json`, `controller-disable-dispose.json`, `controller-failures.json`,
+`controller-lifecycle.json`, `controller-mute.json`, `controller-ownership.json`, `controller-pause.json`,
+`controller-recovery.json`, `controller-restore.json`, `controller-session-guard.json`,
+`controller-session-mute.json`, `controller-session-recovery.json`, `controller-settings.json`,
+`debouncer.json`, `guardian-name.json`, `journal-file.json`, `journal-file-blocked.json` and
+`versioned-list.json` (20 files / 1 vector each, 20 behaviours, totals 97 files / 198 vectors). They come from
+`AudioGuardGolden*Tests` in `app/tests/PCManager.Tests/` and replay in
+`rust/crates/audio/tests/{audio_golden.rs,golden/*.rs}`.

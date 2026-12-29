@@ -380,3 +380,28 @@ vector.
   cleanup).
 - Image resize with a real image file, and the color pick by a real mouse click on the overlay.
 - Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.
+
+## fpm-audio / fpm-win / fpm-app-shell (card V10-R4-01)
+
+| Area | C# oracle | Rust port | Difference |
+|---|---|---|---|
+| Core controller and journal | `AudioGuardController` (lifecycle, mute/cap/restore, meeting guard, coexistence, crash recovery), `AudioGuardJournal`, `VersionedList`, `AudioConnectionDebouncer`, `AudioGuardianProbe.IsGuardianName` | `fpm-audio` pure core with `Arc<Mutex<…>>` state and injected traits; C#-exported golden vectors replay with fake backends; ownership journal keeps PascalCase JSON and accepts any field casing | Rust adds explicit `subscribe`/`unsubscribe` on `DeviceWatcher` and an `AudioGuardObserver` trait in place of C# events; pure logic is otherwise parity-tested |
+| WASAPI endpoints | `ComAudioEndpointController` and `ComAudioHelpers` via `IMMDeviceEnumerator`, `IMMDevice`, `IAudioEndpointVolume`, property store | `fpm-win/src/audio/endpoints.rs` returns plain data; `fpm-audio::WindowsEndpointController` implements the trait; every call uses a per-thread MTA COM scope and no COM object is held while Off | Uses `windows` crate generated bindings (no hand-typed IID/vtable); property metadata Unavailable stays `None` rather than invented |
+| WASAPI sessions | `ComAudioSessionController` via `IAudioSessionManager2`, `IAudioSessionControl2`, `ISimpleAudioVolume`; process names from `Process.ProcessName` | `fpm-win/src/audio/sessions.rs` enumerates default render/capture sessions, reads system-sounds flags, mutes/restores/volumes by session instance id; process names come from the ToolHelp snapshot | Process names are unavailable for protected processes the snapshot cannot list; session volume/mute tokens match the C# model |
+| Device events | `AudioDeviceWatcher` registers `IMMNotificationClient`, debounces 3 s with `TimerDebounceScheduler` | `fpm-win/src/audio/notifications.rs` registers a Rust `IMMNotificationClient` on a dedicated MTA thread; `fpm-audio::WindowsDeviceWatcher` debounces 3 s with `SystemTimerScheduler` and reports "Earphones disconnected"/"Earphones reconnected" | Events arrive on a COM callback thread instead of the C# UI dispatcher; the debouncer has one observer instead of a multicast event |
+| Coexistence probe | `AudioGuardianProbe` checks process names against the `audioguardian` spelling | `WindowsGuardianProbe` reads the safe process snapshot and uses the ported name matcher | Read-only; an unreadable snapshot means "not detected", matching C# |
+| Page and feature gate | `AudioGuardView` plus `AudioGuardViewModel` (status, battery, rules, mode, restore options, history, settings, hotkey) | Core page only: status, default device, connection, last event, journal, endpoints, active audio apps, owned changes, Pause until restart, Resume, Mute now, Unmute all, Undo last; feature id `protect.audio-guard`, page key `audio-guard`; hidden/off until enabled in Settings → Features | Battery, rules catalog, whole-system/per-app mode, restore options, quiet hours, hotkey, auto-start, tray/notifications, timed pause (15 min/1 h) and full history are not in this card; they belong to V10-R4-02 and V10-R4-03. The page has no on-page enable toggle, matching the C# page; enabling happens in Settings → Features |
+| Device/session readings | C# `RefreshDevice` reads the watcher while on; Unavailable when off | Shell reads the same audited snapshot from `fpm-win` only while the controller is not Off; Off returns empty lists and the exact off reason with no COM calls | The page uses `fpm-win` directly for read-only snapshot rows; controller actions still go through the trait backends |
+| Timed pause and auto-start | `PauseFor` schedules resume; `AudioGuardAutoStart` syncs an HKCU Run entry | Pause is until Resume or FPM restart; auto-start is not built | Deferred to V10-R4-03 |
+
+## Not checked in V10-R4-01
+
+- Real hardware mute/restore, per-app mute and safe cap (implemented behind the audited wrappers; the
+  UIA audit did not click Mute now and did not modify audio hardware).
+- A physical Bluetooth earphone disconnect/reconnect and the 3 s debounce timing (unit/golden tests
+  cover the debouncer with fake timers).
+- Real crash-journal recovery against audio hardware (golden vectors cover recovery with fakes).
+- Coexistence with the owner's Audio Guardian running (only the process-name probe is tested).
+- Battery, rules, modes, restore options, quiet hours, hotkey, auto-start, tray/notifications and
+  timed pause (not built; V10-R4-02/V10-R4-03).
+- Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.

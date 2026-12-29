@@ -5023,3 +5023,25 @@ JPG quality is ignored; the focus timer is page-local. **Not checked:** those un
 cleanup-complete notification, real image resize, a real mouse color pick, Light/Dark screenshots at
 360/460/640/1280, other locales, `cargo geiger`, CI and push. **Next card:** V10-R4-01 (Audio Guard
 core).
+
+## V10-R4-01 Audio Guard core (2026-12-29)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-audio`: `models.rs`, `versioned_list.rs`, `journal.rs`, `debouncer.rs`, `guardian.rs`, `clock.rs`, `timer.rs`, `traits.rs`, `options.rs`, `controller.rs` + `controller_mute/restore/device.rs`; crate forbids `unsafe` and has no network |
+| Windows backend | `fpm-win/src/audio/{mod,endpoints,sessions,notifications}.rs` (audited `windows` crate COM calls: endpoint enumeration/properties, `IAudioEndpointVolume`, `IAudioSessionManager2`/`ISimpleAudioVolume`, `IMMNotificationClient` on a dedicated MTA thread); `fpm-audio/src/backend.rs` implements the traits; all `unsafe` blocks in `fpm-win` have `// SAFETY:` |
+| Golden vectors | `contracts/golden/fpm-audio/` 20 files / 20 vectors: 15 `controller-*`, `debouncer`, `guardian-name`, `journal-file`, `journal-file-blocked`, `versioned-list` (totals **97 files / 198 vectors**) from `AudioGuardGolden*Tests`; C# filter **20/20** with `FPM_EXPORT_GOLDEN=1` export and normal compare, files unchanged; Rust `fpm-audio` **10 unit + 21 golden tests pass** |
+| Shell | `app-shell/src/audio_guard.rs` + 7 Tauri commands (`audio_guard_state/refresh/pause/resume/mute_now/restore_all/undo_last`), `start_at_launch`, `AudioGuardEnabled`/feature sync; no COM while Off |
+| UI | `ui/audio_guard.js` and `audio-guard-card` in `index.html`, `nav.js` hook; feature `protect.audio-guard`, page key `audio-guard`; shows state/detail, warning, default device, connection, last event, journal, endpoints, active apps, owned changes and Pause/Resume/Mute now/Unmute all/Undo last |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; full `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false`; AudioGuard golden filter export + compare | Build 0 warnings / 0 errors; tests **1349 passed / 0 failed**; exporter filter **20/20**; export rewrote no golden file |
+| Rust gates | `cargo fmt --all -- --check`; workspace clippy `--all-targets --locked --offline -- -D warnings`; workspace tests `--locked --offline` | fmt 0; clippy 0; tests **124 suites / 525 passed / 0 failed** |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-audio-guard-uia.ps1` | **16/16 PASS** (`artifacts/v10-r4-01-audio-guard-uia.csv`): page visible when feature on, Off state and honest reason, Unavailable shown while off, all core controls and disabled states, Settings → Features toggle writes `AudioGuardEnabled` false/true, Watching after enable, journal text, Pause → Paused, Resume → Watching, Refresh, Mute now enabled but **not clicked**, restore/undo disabled with no owned changes |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 after removing generated `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 17 guarded crates (adds `fpm-audio`) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-01): this card ports the core page; battery,
+rules, whole-system/per-app mode, restore options, quiet hours, hotkey, auto-start, tray and timed
+pause stay for R4-02/R4-03. **Not checked:** real hardware mute/restore, mute-by-app and safe cap
+(the audit did not click Mute now), real Bluetooth disconnect/reconnect events and 3 s debounce on
+physical hardware, real crash-journal recovery against audio hardware, coexistence with Audio
+Guardian running, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and
+push. **Next card:** V10-R4-02 (Audio Guard power and rules).
