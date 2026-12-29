@@ -1,0 +1,161 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-failures",
+    "input": {
+      "area": "controller-failures"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "failed-mute-rolls-back-and-failed-restore-keeps-entry",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "setFailure",
+              "target": "endpointMute",
+              "id": "speaker",
+              "fail": true
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "setFailure",
+              "target": "endpointMute",
+              "id": "speaker",
+              "fail": false
+            },
+            {
+              "action": "setFailure",
+              "target": "endpointRestore",
+              "id": "speaker",
+              "fail": true
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "raiseReconnected",
+              "reason": "Earphones reconnected"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Watching",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Skipped mute: Speakers (Test Audio) mute failed",
+              "Muted Speakers (Test Audio): Earphones disconnected",
+              "Restore failed for speaker",
+              "Earphones reconnected: Earphones reconnected"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": true,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 3,
+                "mute": 2,
+                "restore": 1,
+                "setVolume": 0,
+                "total": 6
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 2
+              },
+              "guardian": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

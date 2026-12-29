@@ -1441,6 +1441,7 @@ dependencies = [
 name = "fpm-app-shell"
 version = "0.1.0"
 dependencies = [
+ "fpm-audio",
  "fpm-cleanup",
  "fpm-core",
  "fpm-features",
@@ -1455,6 +1456,18 @@ dependencies = [
  "serde_json",
  "tauri",
  "tauri-build",
+]
+
+[[package]]
+name = "fpm-audio"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "fpm-win",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "uuid",
 ]
 
 [[package]]
@@ -1654,6 +1667,7 @@ name = "fpm-win"
 version = "0.1.0"
 dependencies = [
  "windows",
+ "windows-core",
 ]
 
 [[package]]

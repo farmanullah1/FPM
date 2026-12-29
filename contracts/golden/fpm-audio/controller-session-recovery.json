@@ -1,0 +1,196 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-session-recovery",
+    "input": {
+      "area": "controller-session-recovery"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "session-recovery-starts-and-stops-temp-session",
+          "setup": {
+            "sessions": [
+              {
+                "id": "session-1",
+                "processName": "Spotify",
+                "muted": true,
+                "volumePercent": 45,
+                "hasActiveCapture": false
+              }
+            ],
+            "journalInitialEntries": [
+              {
+                "journalId": "entry-1",
+                "endpointId": "session-1",
+                "wasMuted": false,
+                "previousVolumePercent": 45,
+                "reason": "Crash while muted",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": true
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "startFromSettings",
+              "enabled": false
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [
+              "Restored session session-1: Crash while muted"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [],
+            "sessions": [
+              {
+                "id": "session-1",
+                "processName": "Spotify",
+                "isMuted": false,
+                "volumePercent": 45,
+                "hasActiveCapture": false
+              }
+            ],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 1,
+                "dispose": 0,
+                "enumerate": 1,
+                "mute": 0,
+                "restore": 1,
+                "total": 4
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        },
+        {
+          "name": "unavailable-endpoint-entry-kept-and-retried",
+          "setup": {
+            "endpoints": [],
+            "defaultPlaybackEndpointId": "bluetooth-endpoint",
+            "journalInitialEntries": [
+              {
+                "journalId": "pending-1",
+                "endpointId": "bluetooth-endpoint",
+                "wasMuted": false,
+                "previousVolumePercent": 60,
+                "reason": "Earphones disconnected before crash",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "setEndpoint",
+              "id": "bluetooth-endpoint",
+              "muted": true,
+              "volumePercent": 60
+            },
+            {
+              "action": "raiseReconnected",
+              "reason": "Earphones reconnected"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching"
+            ],
+            "events": [
+              "Restore skipped for bluetooth-endpoint: endpoint unavailable",
+              "Restored bluetooth-endpoint: Earphones disconnected before crash",
+              "Earphones reconnected: Earphones reconnected"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "bluetooth-endpoint",
+                "isMuted": false,
+                "volumePercent": 60
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 2,
+                "mute": 0,
+                "restore": 1,
+                "setVolume": 0,
+                "total": 3
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 1
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

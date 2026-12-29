@@ -1,0 +1,266 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-cap",
+    "input": {
+      "area": "controller-cap"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "cap-speaker-success-and-skips",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 80
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": "speaker",
+              "capPercent": 40
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": "speaker",
+              "capPercent": 40
+            },
+            {
+              "action": "setEndpoint",
+              "id": "speaker",
+              "muted": true,
+              "volumePercent": 40
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": "speaker",
+              "capPercent": 30
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": " ",
+              "capPercent": 30
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": "ghost",
+              "capPercent": 30
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              true,
+              false,
+              null,
+              false,
+              false,
+              false
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Watching",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Capped speaker at 40%: Loud",
+              "Skipped volume cap: endpoint speaker is already at or below 40%",
+              "Skipped volume cap: endpoint speaker is muted",
+              "Skipped volume cap: endpoint id unavailable",
+              "Skipped volume cap: endpoint ghost unavailable"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Loud",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": 40
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Loud",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": 40
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": true,
+                "volumePercent": 40
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 4,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 1,
+                "total": 4
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 6
+            }
+          }
+        },
+        {
+          "name": "cap-failure-rolls-back",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 80
+              }
+            ],
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ],
+            "failures": [
+              {
+                "target": "endpointSetVolume",
+                "id": "speaker",
+                "fail": true
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "capSpeaker",
+              "reason": "Loud",
+              "endpointId": "speaker",
+              "capPercent": 40
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              false
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching"
+            ],
+            "events": [
+              "Skipped volume cap: endpoint speaker volume change failed"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 80
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 1,
+                "total": 1
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

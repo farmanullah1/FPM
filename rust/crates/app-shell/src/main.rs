@@ -17,6 +17,7 @@ mod apps_leftovers;
 mod apps_scan;
 mod apps_state;
 mod apps_updates;
+mod audio_guard;
 mod boost;
 mod capture_files;
 mod capture_page;
@@ -1171,10 +1172,74 @@ fn notifications_clear() -> Result<String, String> {
     notifications_page::notifications_clear()
 }
 
+/// Tauri command `audio_guard_state` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_state(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_state(&state)
+}
+
+/// Tauri command `audio_guard_refresh` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_refresh(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_refresh(&state)
+}
+
+/// Tauri command `audio_guard_pause` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_pause(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_pause(&state)
+}
+
+/// Tauri command `audio_guard_resume` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_resume(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_resume(&state)
+}
+
+/// Tauri command `audio_guard_mute_now` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_mute_now(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_mute_now(&state)
+}
+
+/// Tauri command `audio_guard_restore_all` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_restore_all(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_restore_all(&state)
+}
+
+/// Tauri command `audio_guard_undo_last` (card V10-R4-01).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_undo_last(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+) -> Result<String, String> {
+    audio_guard::audio_guard_undo_last(&state)
+}
+
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
         .manage(agents::AgentsState::default())
+        .manage(audio_guard::AudioGuardState::default())
         .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
         .manage(disk::DiskState::default())
@@ -1343,12 +1408,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             capture_resize,
             notifications_state,
             notifications_mark_all_read,
-            notifications_clear
+            notifications_clear,
+            audio_guard_state,
+            audio_guard_refresh,
+            audio_guard_pause,
+            audio_guard_resume,
+            audio_guard_mute_now,
+            audio_guard_restore_all,
+            audio_guard_undo_last
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
             }
+            audio_guard::start_at_launch(&app.state::<audio_guard::AudioGuardState>());
             Ok(())
         })
         .on_window_event(|window, event| {

@@ -1,0 +1,307 @@
+[
+  {
+    "schema": 1,
+    "name": "versioned-list",
+    "input": {
+      "area": "versioned-list"
+    },
+    "expected": {
+      "readVersion": [
+        {
+          "input": "",
+          "version": 0
+        },
+        {
+          "input": "   ",
+          "version": 0
+        },
+        {
+          "input": "not json",
+          "version": -1
+        },
+        {
+          "input": "[1,2]",
+          "version": -1
+        },
+        {
+          "input": "42",
+          "version": -1
+        },
+        {
+          "input": "{}",
+          "version": 0
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:1}",
+          "version": 1
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:0}",
+          "version": 0
+        },
+        {
+          "input": "{\u0022schemaversion\u0022:2}",
+          "version": 2
+        },
+        {
+          "input": "{\u0022SCHEMAVERSION\u0022: 3}",
+          "version": 3
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:\u00221\u0022}",
+          "version": -1
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:1.5}",
+          "version": -1
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:1.0}",
+          "version": -1
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:null}",
+          "version": -1
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:1,\u0022schemaVersion\u0022:2}",
+          "version": 1
+        },
+        {
+          "input": "{\u0022other\u0022:1,\u0022schemaVersion\u0022:4}",
+          "version": 4
+        },
+        {
+          "input": "{\u0022schemaVersion\u0022:2147483648}",
+          "version": -1
+        },
+        {
+          "input": "{bad",
+          "version": -1
+        }
+      ],
+      "reads": [
+        {
+          "name": "blank",
+          "json": "",
+          "ok": false,
+          "version": 0,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "not-json",
+          "json": "not json",
+          "ok": false,
+          "version": 0,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "number-root",
+          "json": "42",
+          "ok": false,
+          "version": 0,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "empty-legacy-array",
+          "json": "[]",
+          "ok": true,
+          "version": 0,
+          "problem": null,
+          "entries": []
+        },
+        {
+          "name": "legacy-array",
+          "json": "[\r\n  {\r\n    \u0022JournalId\u0022: \u0022legacy\u0022,\r\n    \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n    \u0022WasMuted\u0022: false,\r\n    \u0022PreviousVolumePercent\u0022: 70,\r\n    \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n    \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n    \u0022IsSession\u0022: false,\r\n    \u0022TargetVolumePercent\u0022: null\r\n  }\r\n]",
+          "ok": true,
+          "version": 0,
+          "problem": null,
+          "entries": [
+            {
+              "journalId": "legacy",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ]
+        },
+        {
+          "name": "envelope-empty",
+          "json": "{\u0022schemaVersion\u0022:1,\u0022entries\u0022:[]}",
+          "ok": true,
+          "version": 1,
+          "problem": null,
+          "entries": []
+        },
+        {
+          "name": "envelope-entry",
+          "json": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n      \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 70,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}",
+          "ok": true,
+          "version": 1,
+          "problem": null,
+          "entries": [
+            {
+              "journalId": "entry-1",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ]
+        },
+        {
+          "name": "version-zero",
+          "json": "{\r\n  \u0022schemaVersion\u0022: 0,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n      \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 70,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}",
+          "ok": true,
+          "version": 0,
+          "problem": null,
+          "entries": [
+            {
+              "journalId": "entry-1",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ]
+        },
+        {
+          "name": "newer",
+          "json": "{\u0022schemaVersion\u0022:2,\u0022entries\u0022:[]}",
+          "ok": false,
+          "version": 2,
+          "problem": "newer",
+          "entries": []
+        },
+        {
+          "name": "newer-without-entries",
+          "json": "{\u0022schemaVersion\u0022:99}",
+          "ok": false,
+          "version": 99,
+          "problem": "newer",
+          "entries": []
+        },
+        {
+          "name": "missing-entries",
+          "json": "{\u0022schemaVersion\u0022:1}",
+          "ok": false,
+          "version": 1,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "entries-not-array",
+          "json": "{\u0022schemaVersion\u0022:1,\u0022entries\u0022:{}}",
+          "ok": false,
+          "version": 1,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "uppercase-entries-key",
+          "json": "{\u0022schemaVersion\u0022:1,\u0022Entries\u0022:[]}",
+          "ok": false,
+          "version": 1,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "lowercase-entry-fields",
+          "json": "{\u0022schemaversion\u0022:1,\u0022entries\u0022:[{\u0022journalid\u0022:\u0022lower\u0022,\u0022endpointid\u0022:\u0022speaker\u0022,\u0022wasmuted\u0022:false,\u0022previousvolumepercent\u0022:70,\u0022reason\u0022:\u0022r\u0022,\u0022recordedat\u0022:\u00222026-12-18T12:00:00\u002B00:00\u0022}]}",
+          "ok": true,
+          "version": 1,
+          "problem": null,
+          "entries": [
+            {
+              "journalId": "lower",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "r",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ]
+        },
+        {
+          "name": "bad-entry-type",
+          "json": "{\u0022schemaVersion\u0022:1,\u0022entries\u0022:[{\u0022JournalId\u0022:123}]}",
+          "ok": false,
+          "version": 0,
+          "problem": "shape",
+          "entries": []
+        },
+        {
+          "name": "bad-version-type-with-entries",
+          "json": "{\u0022schemaVersion\u0022:\u0022bad\u0022,\u0022entries\u0022:[]}",
+          "ok": true,
+          "version": -1,
+          "problem": null,
+          "entries": []
+        },
+        {
+          "name": "trailing-garbage",
+          "json": "{\u0022schemaVersion\u0022:1,\u0022entries\u0022:[]} x",
+          "ok": false,
+          "version": 0,
+          "problem": "shape",
+          "entries": []
+        }
+      ],
+      "writes": [
+        {
+          "name": "empty",
+          "entries": [],
+          "json": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: []\r\n}"
+        },
+        {
+          "name": "endpoint",
+          "entries": [
+            {
+              "journalId": "entry-1",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ],
+          "json": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n      \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 70,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "name": "session-cap",
+          "entries": [
+            {
+              "journalId": "entry-2",
+              "endpointId": "session-1",
+              "wasMuted": true,
+              "previousVolumePercent": 55,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": true,
+              "targetVolumePercent": 40
+            }
+          ],
+          "json": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-2\u0022,\r\n      \u0022EndpointId\u0022: \u0022session-1\u0022,\r\n      \u0022WasMuted\u0022: true,\r\n      \u0022PreviousVolumePercent\u0022: 55,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: true,\r\n      \u0022TargetVolumePercent\u0022: 40\r\n    }\r\n  ]\r\n}"
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

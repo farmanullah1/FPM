@@ -1,0 +1,255 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-coexistence",
+    "input": {
+      "area": "controller-coexistence"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "enable-paused-warn-once-resume",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": true,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "muteSpeaker",
+              "reason": "rule",
+              "endpointId": "speaker"
+            },
+            {
+              "action": "muteSpeaker",
+              "reason": "rule",
+              "endpointId": "speaker"
+            },
+            {
+              "action": "resume"
+            },
+            {
+              "action": "setGuardianRunning",
+              "value": false
+            },
+            {
+              "action": "resume"
+            },
+            {
+              "action": "muteSpeaker",
+              "reason": "rule",
+              "endpointId": "speaker"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              false,
+              false,
+              null,
+              null,
+              null,
+              true
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Paused",
+              "Watching",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Muted Speakers (Test Audio): rule"
+            ],
+            "warnings": [
+              "Another audio guard is running"
+            ],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "rule",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "rule",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": true,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 1,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 2
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 4
+            }
+          }
+        },
+        {
+          "name": "guardian-starting-later-pauses-on-next-action",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "setGuardianRunning",
+              "value": true
+            },
+            {
+              "action": "muteSpeaker",
+              "reason": "rule",
+              "endpointId": "speaker"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              false
+            ],
+            "state": "Paused",
+            "states": [
+              "Watching",
+              "Paused"
+            ],
+            "events": [
+              "Skipped mute: another audio guard is running"
+            ],
+            "warnings": [
+              "Another audio guard is running"
+            ],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": false,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

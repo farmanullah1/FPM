@@ -1,0 +1,213 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-disable-dispose",
+    "input": {
+      "area": "controller-disable-dispose"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "disable-and-dispose-restore-owned-mutes",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "disable"
+            },
+            {
+              "action": "enable"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "dispose"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "state": "Off",
+            "states": [
+              "Watching",
+              "MutedByFpm",
+              "Off",
+              "Watching",
+              "MutedByFpm",
+              "Off"
+            ],
+            "events": [
+              "Muted Speakers (Test Audio): Earphones disconnected",
+              "Restored speaker: Earphones disconnected",
+              "Muted Speakers (Test Audio): Earphones disconnected",
+              "Restored speaker: Earphones disconnected"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 4,
+                "mute": 2,
+                "restore": 2,
+                "setVolume": 0,
+                "total": 8
+              },
+              "session": {
+                "start": 2,
+                "stop": 2,
+                "dispose": 1,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 4
+              },
+              "watcher": {
+                "start": 2,
+                "stop": 2,
+                "dispose": 1,
+                "defaultPlayback": 2
+              },
+              "guardian": 4
+            }
+          }
+        },
+        {
+          "name": "dispose-off-with-pending-journal-restores",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": true,
+                "volumePercent": 65
+              }
+            ],
+            "guardianRunning": false,
+            "journalInitialEntries": [
+              {
+                "journalId": "pending-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 65,
+                "reason": "Earphones disconnected before crash",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "dispose"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [
+              "Restored speaker: Earphones disconnected before crash"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 65
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 0,
+                "restore": 1,
+                "setVolume": 0,
+                "total": 2
+              },
+              "session": {
+                "start": 1,
+                "stop": 1,
+                "dispose": 1,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 2
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 1,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

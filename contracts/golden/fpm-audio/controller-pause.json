@@ -1,0 +1,255 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-pause",
+    "input": {
+      "area": "controller-pause"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "pause-ignores-disconnects-and-resume-watching",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              },
+              {
+                "id": "second-speaker",
+                "muted": false,
+                "volumePercent": 50
+              }
+            ],
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ],
+            "defaultPlaybackEndpointId": "speaker"
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "pause"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "setDefaultPlayback",
+              "endpointId": "second-speaker"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "resume"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching",
+              "Paused",
+              "Watching"
+            ],
+            "events": [],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": false,
+            "endpoints": [
+              {
+                "id": "second-speaker",
+                "isMuted": false,
+                "volumePercent": 50
+              },
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 2
+            }
+          }
+        },
+        {
+          "name": "pause-resume-keeps-muted-state",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "action": "pause"
+            },
+            {
+              "action": "resume"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Watching",
+              "MutedByFpm",
+              "Paused",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Muted Speakers (Test Audio): Earphones disconnected"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": true,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 1,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 2
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 1
+              },
+              "guardian": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

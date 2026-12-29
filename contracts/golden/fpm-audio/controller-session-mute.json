@@ -1,0 +1,257 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-session-mute",
+    "input": {
+      "area": "controller-session-mute"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "per-app-mute-restore-user-change-and-ended",
+          "setup": {
+            "sessions": [
+              {
+                "id": "session-1",
+                "processName": "Spotify",
+                "muted": false,
+                "volumePercent": 55,
+                "hasActiveCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "muteApp",
+              "processName": "Spotify",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "raiseReconnected",
+              "reason": "Earphones reconnected"
+            },
+            {
+              "action": "muteApp",
+              "processName": "Spotify",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "setSession",
+              "id": "session-1",
+              "muted": true,
+              "volumePercent": 30
+            },
+            {
+              "action": "restore"
+            },
+            {
+              "action": "muteApp",
+              "processName": "Spotify",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "setSession",
+              "id": "session-1",
+              "muted": false,
+              "volumePercent": 55
+            },
+            {
+              "action": "muteApp",
+              "processName": "Spotify",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "removeSession",
+              "id": "session-1"
+            },
+            {
+              "action": "restore"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              true,
+              null,
+              true,
+              null,
+              null,
+              false,
+              null,
+              true,
+              null,
+              null
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching",
+              "MutedByFpm",
+              "Watching",
+              "MutedByFpm",
+              "Watching",
+              "MutedByFpm",
+              "Watching"
+            ],
+            "events": [
+              "Muted app Spotify: Rule fired",
+              "Restored session session-1: Rule fired",
+              "Earphones reconnected: Earphones reconnected",
+              "Muted app Spotify: Rule fired",
+              "Restore skipped for session session-1: user changed it meanwhile",
+              "Muted app Spotify: Rule fired",
+              "Restore skipped for session session-1: session ended or unavailable"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 7,
+                "mute": 3,
+                "restore": 1,
+                "total": 12
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 5
+            }
+          }
+        },
+        {
+          "name": "per-app-mute-skips-unknown-process",
+          "setup": {
+            "sessions": [
+              {
+                "id": "session-1",
+                "processName": "Spotify",
+                "muted": false,
+                "volumePercent": 55,
+                "hasActiveCapture": false
+              },
+              {
+                "id": "",
+                "processName": "Spotify",
+                "muted": false,
+                "volumePercent": 50,
+                "hasActiveCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "muteApp",
+              "processName": " ",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "muteApp",
+              "processName": "Zoom",
+              "reason": "Rule fired"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              false,
+              false
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching"
+            ],
+            "events": [
+              "Skipped app mute: process name unavailable",
+              "Skipped app mute: no active session for Zoom"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": false,
+            "endpoints": [],
+            "sessions": [
+              {
+                "id": "session-1",
+                "processName": "Spotify",
+                "isMuted": false,
+                "volumePercent": 55,
+                "hasActiveCapture": false
+              },
+              {
+                "id": "",
+                "processName": "Spotify",
+                "isMuted": false,
+                "volumePercent": 50,
+                "hasActiveCapture": false
+              }
+            ],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 1,
+                "mute": 0,
+                "restore": 0,
+                "total": 2
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 3
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

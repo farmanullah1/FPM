@@ -1,0 +1,66 @@
+[
+  {
+    "schema": 1,
+    "name": "guardian-name",
+    "input": {
+      "area": "guardian-name"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "Audio Guardian",
+          "expected": true
+        },
+        {
+          "name": "audio-guardian.exe",
+          "expected": true
+        },
+        {
+          "name": "audio_guardian",
+          "expected": true
+        },
+        {
+          "name": "AUDIOGUARDIAN.EXE",
+          "expected": true
+        },
+        {
+          "name": "Audio.Guardian.exe",
+          "expected": true
+        },
+        {
+          "name": " audio guardian ",
+          "expected": true
+        },
+        {
+          "name": "AudioGuardian",
+          "expected": true
+        },
+        {
+          "name": "FPM",
+          "expected": false
+        },
+        {
+          "name": "",
+          "expected": false
+        },
+        {
+          "name": "   ",
+          "expected": false
+        },
+        {
+          "name": "audio guardian helper",
+          "expected": false
+        },
+        {
+          "name": "guardian",
+          "expected": false
+        },
+        {
+          "name": "audio-guardian.exe.exe",
+          "expected": false
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

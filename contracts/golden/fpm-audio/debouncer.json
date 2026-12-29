@@ -1,0 +1,377 @@
+[
+  {
+    "schema": 1,
+    "name": "debouncer",
+    "input": {
+      "area": "debouncer"
+    },
+    "expected": {
+      "defaultDelaySeconds": 3,
+      "cases": [
+        {
+          "name": "default-delay-disconnect",
+          "delaySeconds": null,
+          "steps": [
+            {
+              "op": "setInitial",
+              "connected": true
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            3
+          ],
+          "events": [
+            "Disconnected:Earphones disconnected"
+          ],
+          "reportedConnected": false,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 1
+            }
+          ]
+        },
+        {
+          "name": "brief-flap-cancels",
+          "delaySeconds": null,
+          "steps": [
+            {
+              "op": "setInitial",
+              "connected": true
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "report",
+              "connected": true
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            3
+          ],
+          "events": [],
+          "reportedConnected": true,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            }
+          ]
+        },
+        {
+          "name": "reconnect-debounced-and-cancelled",
+          "delaySeconds": 1.5,
+          "steps": [
+            {
+              "op": "setInitial",
+              "connected": false
+            },
+            {
+              "op": "report",
+              "connected": true
+            },
+            {
+              "op": "fireAll"
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "report",
+              "connected": true
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            1.5,
+            1.5
+          ],
+          "events": [
+            "Reconnected:Earphones reconnected"
+          ],
+          "reportedConnected": true,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 1
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 1,
+              "events": 1
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 1
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 1
+            }
+          ]
+        },
+        {
+          "name": "stop-and-dispose-ignore-later-reports",
+          "delaySeconds": null,
+          "steps": [
+            {
+              "op": "setInitial",
+              "connected": true
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "stop"
+            },
+            {
+              "op": "fireAll"
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "dispose"
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            3
+          ],
+          "events": [],
+          "reportedConnected": true,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            }
+          ]
+        },
+        {
+          "name": "report-before-initial-is-ignored",
+          "delaySeconds": null,
+          "steps": [
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "fireAll"
+            },
+            {
+              "op": "setInitial",
+              "connected": false
+            },
+            {
+              "op": "report",
+              "connected": true
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            3
+          ],
+          "events": [
+            "Reconnected:Earphones reconnected"
+          ],
+          "reportedConnected": true,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 1
+            }
+          ]
+        },
+        {
+          "name": "disconnect-then-reconnect",
+          "delaySeconds": 3,
+          "steps": [
+            {
+              "op": "setInitial",
+              "connected": true
+            },
+            {
+              "op": "report",
+              "connected": false
+            },
+            {
+              "op": "fireAll"
+            },
+            {
+              "op": "report",
+              "connected": true
+            },
+            {
+              "op": "fireAll"
+            }
+          ],
+          "scheduledDelaysSeconds": [
+            3,
+            3
+          ],
+          "events": [
+            "Disconnected:Earphones disconnected",
+            "Reconnected:Earphones reconnected"
+          ],
+          "reportedConnected": true,
+          "activeTimers": 0,
+          "snapshots": [
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 0
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 1,
+              "events": 0
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 0,
+              "events": 1
+            },
+            {
+              "reportedConnected": false,
+              "activeTimers": 1,
+              "events": 1
+            },
+            {
+              "reportedConnected": true,
+              "activeTimers": 0,
+              "events": 2
+            }
+          ]
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

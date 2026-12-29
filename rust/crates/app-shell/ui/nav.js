@@ -129,6 +129,9 @@
     if (typeof S.showBoostCard === 'function') {
       S.showBoostCard();
     }
+    if (typeof S.showAudioGuardCard === 'function') {
+      S.showAudioGuardCard();
+    }
     if (typeof S.showSensorsCard === 'function') {
       S.showSensorsCard();
     }

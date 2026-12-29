@@ -1,0 +1,185 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-recovery",
+    "input": {
+      "area": "controller-recovery"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "crash-journal-restored-when-disabled",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": true,
+                "volumePercent": 65
+              }
+            ],
+            "guardianRunning": false,
+            "journalInitialEntries": [
+              {
+                "journalId": "crash-entry",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 65,
+                "reason": "Earphones disconnected before crash",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "startFromSettings",
+              "enabled": false
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [
+              "Restored speaker: Earphones disconnected before crash"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 65
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 0,
+                "restore": 1,
+                "setVolume": 0,
+                "total": 2
+              },
+              "session": {
+                "start": 1,
+                "stop": 1,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 2
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        },
+        {
+          "name": "crash-journal-restored-when-enabled",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": true,
+                "volumePercent": 65
+              }
+            ],
+            "guardianRunning": false,
+            "journalInitialEntries": [
+              {
+                "journalId": "crash-entry",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 65,
+                "reason": "Earphones disconnected before crash",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching"
+            ],
+            "events": [
+              "Restored speaker: Earphones disconnected before crash"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 65
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 0,
+                "restore": 1,
+                "setVolume": 0,
+                "total": 2
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 1
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

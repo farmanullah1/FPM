@@ -1,0 +1,194 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-blocked-journal",
+    "input": {
+      "area": "controller-blocked-journal"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "newer-journal-blocks-muting",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ],
+            "journalInitialText": "{\u0022schemaVersion\u0022:99,\u0022entries\u0022:[]}"
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "raiseDisconnected",
+              "reason": "Earphones disconnected"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null
+            ],
+            "state": "Watching",
+            "states": [
+              "Watching"
+            ],
+            "events": [
+              "Skipped mute: ownership journal could not be written"
+            ],
+            "warnings": [],
+            "logs": [
+              "The audio guard journal was written by a newer FPM; it is left untouched and not used."
+            ],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": true,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 1,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 1
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 1
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 1
+              },
+              "guardian": 2
+            }
+          }
+        },
+        {
+          "name": "restore-delay-clamps-to-sixty",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "guardianRunning": false,
+            "endpointList": [
+              {
+                "id": "speaker",
+                "friendlyName": "Speakers (Test Audio)",
+                "isPlayback": true,
+                "isBluetooth": false,
+                "isDefaultPlayback": true,
+                "isDefaultCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "setRestoreDelaySeconds",
+              "value": -5
+            },
+            {
+              "action": "setRestoreDelaySeconds",
+              "value": 99
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 60,
+            "autoMuteOnDisconnect": true,
+            "journalExists": false,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 0
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

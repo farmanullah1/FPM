@@ -1,0 +1,226 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-restore",
+    "input": {
+      "area": "controller-restore"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "restore-targeted-and-all-from-journal",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": true,
+                "volumePercent": 70
+              },
+              {
+                "id": "other",
+                "muted": true,
+                "volumePercent": 50
+              }
+            ],
+            "endpointList": [],
+            "journalInitialEntries": [
+              {
+                "journalId": "a",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "first",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              },
+              {
+                "journalId": "b",
+                "endpointId": "other",
+                "wasMuted": false,
+                "previousVolumePercent": 50,
+                "reason": "second",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "restore",
+              "journalId": "a"
+            },
+            {
+              "action": "restore"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [
+              "Restored speaker: first",
+              "Restored other: second"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "other",
+                "isMuted": false,
+                "volumePercent": 50
+              },
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 2,
+                "mute": 0,
+                "restore": 2,
+                "setVolume": 0,
+                "total": 4
+              },
+              "session": {
+                "start": 2,
+                "stop": 2,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 4
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        },
+        {
+          "name": "restore-failure-keeps-entry-and-retries",
+          "setup": {
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": true,
+                "volumePercent": 70
+              }
+            ],
+            "endpointList": [],
+            "failures": [
+              {
+                "target": "endpointRestore",
+                "id": "speaker",
+                "fail": true
+              }
+            ],
+            "journalInitialEntries": [
+              {
+                "journalId": "fail-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "reason",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "restore"
+            },
+            {
+              "action": "setFailure",
+              "target": "endpointRestore",
+              "id": "speaker",
+              "fail": false
+            },
+            {
+              "action": "restore"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              null
+            ],
+            "state": "Off",
+            "states": [],
+            "events": [
+              "Restore failed for speaker",
+              "Restored speaker: reason"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [],
+            "journalEntries": [],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": false,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [
+              {
+                "id": "speaker",
+                "isMuted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [],
+            "sessionsStarted": false,
+            "calls": {
+              "endpoint": {
+                "getState": 2,
+                "mute": 0,
+                "restore": 2,
+                "setVolume": 0,
+                "total": 4
+              },
+              "session": {
+                "start": 2,
+                "stop": 2,
+                "dispose": 0,
+                "enumerate": 0,
+                "mute": 0,
+                "restore": 0,
+                "total": 4
+              },
+              "watcher": {
+                "start": 0,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 0
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

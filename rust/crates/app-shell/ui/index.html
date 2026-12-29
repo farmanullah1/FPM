@@ -1269,6 +1269,42 @@
         </div>
       </section>
 
+      <section class="card" id="audio-guard-card" aria-labelledby="audio-guard-heading" hidden>
+        <div class="row">
+          <h2 id="audio-guard-heading">Audio Guard</h2>
+          <button id="audio-guard-refresh" type="button" aria-label="Refresh Audio Guard readings">Refresh</button>
+        </div>
+        <p id="audio-guard-status" class="status" role="status"></p>
+        <p class="cleanup-meta">State</p>
+        <p><strong id="audio-guard-state">Off</strong></p>
+        <p id="audio-guard-detail" class="note"></p>
+        <p id="audio-guard-warning" class="note" role="alert" hidden></p>
+        <p class="cleanup-meta">Default playback device</p>
+        <p id="audio-guard-device">Unavailable</p>
+        <p class="cleanup-meta">Connection</p>
+        <p id="audio-guard-connection">Unavailable</p>
+        <p class="cleanup-meta">Last event</p>
+        <p id="audio-guard-last-event">No event yet this session.</p>
+        <p class="cleanup-meta">Journal</p>
+        <p id="audio-guard-journal"></p>
+        <div class="inline-controls">
+          <button id="audio-guard-pause" type="button">Pause until restart</button>
+          <button id="audio-guard-resume" type="button">Resume</button>
+          <button id="audio-guard-mute" type="button">Mute now</button>
+          <button id="audio-guard-restore" type="button">Unmute all</button>
+          <button id="audio-guard-undo" type="button">Undo last</button>
+        </div>
+        <h3>Audio endpoints</h3>
+        <ul id="audio-guard-endpoints" class="cleanup-rows" aria-label="Audio endpoints"></ul>
+        <p id="audio-guard-endpoints-empty" class="empty"></p>
+        <h3>Active audio apps</h3>
+        <ul id="audio-guard-sessions" class="cleanup-rows" aria-label="Active audio apps"></ul>
+        <p id="audio-guard-sessions-empty" class="empty"></p>
+        <h3>Owned changes</h3>
+        <ul id="audio-guard-entries" class="cleanup-rows" aria-label="Owned audio changes"></ul>
+        <p id="audio-guard-entries-empty" class="empty"></p>
+      </section>
+
       <section class="card" id="features-card" data-section="features" aria-labelledby="features-heading" hidden>
         <h2 id="features-heading" data-i18n="Shell_Features">Features</h2>
         <p class="subtitle" data-i18n="Shell_FeaturesIntro">Turn features on or off. Pages of off features are hidden everywhere.</p>
@@ -1368,6 +1404,7 @@
   <script src="feedback.js"></script>
   <script src="process.js"></script>
   <script src="boost.js"></script>
+  <script src="audio_guard.js"></script>
   <script src="sensors.js"></script>
   <script src="apps.js"></script>
   <script src="health.js"></script>

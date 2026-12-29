@@ -1,0 +1,327 @@
+[
+  {
+    "schema": 1,
+    "name": "journal-file",
+    "input": {
+      "area": "journal-file"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "try-add-new-file",
+          "initialText": null,
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            }
+          ],
+          "results": [
+            [],
+            false,
+            true,
+            [
+              {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            false
+          ],
+          "logs": [],
+          "blocked": false,
+          "fileExists": true,
+          "finalFileText": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n      \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 70,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T14:02:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}",
+          "finalEntries": [
+            {
+              "journalId": "entry-1",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "legacy-array-read-and-rewrite",
+          "initialText": "[\r\n  {\r\n    \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n    \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n    \u0022WasMuted\u0022: false,\r\n    \u0022PreviousVolumePercent\u0022: 70,\r\n    \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n    \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n    \u0022IsSession\u0022: false,\r\n    \u0022TargetVolumePercent\u0022: null\r\n  }\r\n]",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-2",
+                "endpointId": "headphones",
+                "wasMuted": false,
+                "previousVolumePercent": 55,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "entries"
+            }
+          ],
+          "results": [
+            [
+              {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            true,
+            [
+              {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              },
+              {
+                "journalId": "entry-2",
+                "endpointId": "headphones",
+                "wasMuted": false,
+                "previousVolumePercent": 55,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ]
+          ],
+          "logs": [],
+          "blocked": false,
+          "fileExists": true,
+          "finalFileText": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-1\u0022,\r\n      \u0022EndpointId\u0022: \u0022speaker\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 70,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T12:00:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    },\r\n    {\r\n      \u0022JournalId\u0022: \u0022entry-2\u0022,\r\n      \u0022EndpointId\u0022: \u0022headphones\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 55,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T14:02:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}",
+          "finalEntries": [
+            {
+              "journalId": "entry-1",
+              "endpointId": "speaker",
+              "wasMuted": false,
+              "previousVolumePercent": 70,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T12:00:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            },
+            {
+              "journalId": "entry-2",
+              "endpointId": "headphones",
+              "wasMuted": false,
+              "previousVolumePercent": 55,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "remove-named-entry",
+          "initialText": null,
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "first",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "second",
+                "endpointId": "headphones",
+                "wasMuted": false,
+                "previousVolumePercent": 55,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "tryRemove",
+              "journalId": "first"
+            },
+            {
+              "action": "entries"
+            },
+            {
+              "action": "tryRemove",
+              "journalId": "missing"
+            },
+            {
+              "action": "entries"
+            }
+          ],
+          "results": [
+            true,
+            true,
+            true,
+            [
+              {
+                "journalId": "second",
+                "endpointId": "headphones",
+                "wasMuted": false,
+                "previousVolumePercent": 55,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ],
+            true,
+            [
+              {
+                "journalId": "second",
+                "endpointId": "headphones",
+                "wasMuted": false,
+                "previousVolumePercent": 55,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false,
+                "targetVolumePercent": null
+              }
+            ]
+          ],
+          "logs": [],
+          "blocked": false,
+          "fileExists": true,
+          "finalFileText": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022entries\u0022: [\r\n    {\r\n      \u0022JournalId\u0022: \u0022second\u0022,\r\n      \u0022EndpointId\u0022: \u0022headphones\u0022,\r\n      \u0022WasMuted\u0022: false,\r\n      \u0022PreviousVolumePercent\u0022: 55,\r\n      \u0022Reason\u0022: \u0022Earphones disconnected\u0022,\r\n      \u0022RecordedAt\u0022: \u00222026-12-18T14:02:00\u002B00:00\u0022,\r\n      \u0022IsSession\u0022: false,\r\n      \u0022TargetVolumePercent\u0022: null\r\n    }\r\n  ]\r\n}",
+          "finalEntries": [
+            {
+              "journalId": "second",
+              "endpointId": "headphones",
+              "wasMuted": false,
+              "previousVolumePercent": 55,
+              "reason": "Earphones disconnected",
+              "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+              "isSession": false,
+              "targetVolumePercent": null
+            }
+          ],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "remove-missing-file",
+          "initialText": null,
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "tryRemove",
+              "journalId": "missing"
+            },
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            }
+          ],
+          "results": [
+            true,
+            [],
+            false
+          ],
+          "logs": [],
+          "blocked": false,
+          "fileExists": false,
+          "finalFileText": null,
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "write-failure-parent-is-file",
+          "initialText": null,
+          "parentIsFile": true,
+          "steps": [
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            }
+          ],
+          "results": [
+            false,
+            [],
+            false
+          ],
+          "logs": [
+            "Could not write the audio guard journal."
+          ],
+          "blocked": false,
+          "fileExists": false,
+          "finalFileText": null,
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

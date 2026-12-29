@@ -1,0 +1,209 @@
+[
+  {
+    "schema": 1,
+    "name": "journal-file-blocked",
+    "input": {
+      "area": "journal-file-blocked"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "newer-file-blocked",
+          "initialText": "{\u0022schemaVersion\u0022:99,\u0022entries\u0022:[]}",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            },
+            {
+              "action": "tryRemove",
+              "journalId": "entry-1"
+            },
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            }
+          ],
+          "results": [
+            [],
+            true,
+            false,
+            false,
+            [],
+            true
+          ],
+          "logs": [
+            "The audio guard journal was written by a newer FPM; it is left untouched and not used."
+          ],
+          "blocked": true,
+          "fileExists": true,
+          "finalFileText": "{\u0022schemaVersion\u0022:99,\u0022entries\u0022:[]}",
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "malformed-not-json",
+          "initialText": "not json",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            }
+          ],
+          "results": [
+            [],
+            true,
+            false
+          ],
+          "logs": [
+            "The audio guard journal could not be read; it is left untouched and not used."
+          ],
+          "blocked": true,
+          "fileExists": true,
+          "finalFileText": "not json",
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "malformed-empty",
+          "initialText": "",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            }
+          ],
+          "results": [
+            [],
+            true,
+            false
+          ],
+          "logs": [
+            "The audio guard journal could not be read; it is left untouched and not used."
+          ],
+          "blocked": true,
+          "fileExists": true,
+          "finalFileText": "",
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "malformed-missing-entries",
+          "initialText": "{\u0022schemaVersion\u0022:1}",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryRemove",
+              "journalId": "missing"
+            }
+          ],
+          "results": [
+            [],
+            true,
+            false
+          ],
+          "logs": [
+            "The audio guard journal could not be read; it is left untouched and not used."
+          ],
+          "blocked": true,
+          "fileExists": true,
+          "finalFileText": "{\u0022schemaVersion\u0022:1}",
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        },
+        {
+          "name": "malformed-number-root",
+          "initialText": "42",
+          "parentIsFile": false,
+          "steps": [
+            {
+              "action": "entries"
+            },
+            {
+              "action": "isBlocked"
+            },
+            {
+              "action": "tryAdd",
+              "entry": {
+                "journalId": "entry-1",
+                "endpointId": "speaker",
+                "wasMuted": false,
+                "previousVolumePercent": 70,
+                "reason": "Earphones disconnected",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": false
+              }
+            }
+          ],
+          "results": [
+            [],
+            true,
+            false
+          ],
+          "logs": [
+            "The audio guard journal could not be read; it is left untouched and not used."
+          ],
+          "blocked": true,
+          "fileExists": true,
+          "finalFileText": "42",
+          "finalEntries": [],
+          "tempFilesLeft": 0
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]

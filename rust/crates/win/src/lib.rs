@@ -15,6 +15,7 @@
 #![cfg(windows)]
 #![deny(unsafe_op_in_unsafe_fn)]
 
+mod audio;
 mod drives;
 mod error;
 mod memory;
@@ -26,6 +27,12 @@ mod startup;
 mod system;
 mod version;
 
+pub use audio::{
+    AudioEndpointInfo, AudioEndpointLevel, AudioNotifications, AudioSessionInfo,
+    audio_endpoint_restore, audio_endpoint_set_mute, audio_endpoint_set_volume,
+    audio_endpoint_state, audio_endpoints, audio_render_sessions, audio_session_set_state,
+    default_playback_endpoint_id, default_playback_is_bluetooth,
+};
 pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
 pub use memory::{

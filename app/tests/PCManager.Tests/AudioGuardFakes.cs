@@ -61,13 +61,19 @@ internal sealed class FakeEndpointController : IEndpointController
     public List<(string EndpointId, bool WasMuted, float Volume)> RestoreCalls { get; } = new();
     public HashSet<string> FailMute { get; } = new(StringComparer.Ordinal);
     public HashSet<string> FailRestore { get; } = new(StringComparer.Ordinal);
+    public HashSet<string> FailSetVolume { get; } = new(StringComparer.Ordinal);
+    public List<(string EndpointId, float Volume)> SetVolumeCalls { get; } = new();
 
     public int TotalCalls => GetStateCalls.Count + MuteCalls.Count + RestoreCalls.Count;
 
     public void SetEndpoint(string id, bool muted, float volumePercent) =>
         _endpoints[id] = new AudioEndpointState(id, muted, volumePercent);
 
+    public void RemoveEndpoint(string id) => _endpoints.Remove(id);
+
     public AudioEndpointState Peek(string id) => _endpoints[id];
+
+    public IReadOnlyList<string> EndpointIds => _endpoints.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList();
 
     public AudioEndpointState? GetState(string endpointId)
     {
@@ -102,7 +108,9 @@ internal sealed class FakeEndpointController : IEndpointController
 
     public bool SetVolume(string endpointId, float volumePercent)
     {
-        if (!_endpoints.TryGetValue(endpointId, out AudioEndpointState? state))
+        SetVolumeCalls.Add((endpointId, volumePercent));
+        if (!_endpoints.TryGetValue(endpointId, out AudioEndpointState? state) ||
+            FailSetVolume.Contains(endpointId))
         {
             return false;
         }
@@ -127,6 +135,8 @@ internal sealed class FakeSessionController : ISessionController
     public HashSet<string> FailRestore { get; } = new(StringComparer.Ordinal);
 
     public int TotalCalls => StartCalls + StopCalls + EnumerateCalls + MuteCalls.Count + RestoreCalls.Count;
+
+    public IReadOnlyList<AudioSession> Sessions => _sessions.ToArray();
 
     public void AddSession(AudioSession session) => _sessions.Add(session);
 

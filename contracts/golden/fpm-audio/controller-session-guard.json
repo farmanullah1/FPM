@@ -1,0 +1,260 @@
+[
+  {
+    "schema": 1,
+    "name": "controller-session-guard",
+    "input": {
+      "area": "controller-session-guard"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "meeting-guard-skips-capture-app",
+          "setup": {
+            "sessions": [
+              {
+                "id": "call-1",
+                "processName": "Zoom",
+                "muted": false,
+                "volumePercent": 80,
+                "hasActiveCapture": true
+              },
+              {
+                "id": "music-1",
+                "processName": "Spotify",
+                "muted": false,
+                "volumePercent": 80,
+                "hasActiveCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "setMeetingGuard",
+              "value": true
+            },
+            {
+              "action": "muteApp",
+              "processName": "Zoom",
+              "reason": "Rule fired"
+            },
+            {
+              "action": "muteApp",
+              "processName": "Spotify",
+              "reason": "Rule fired"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              false,
+              true
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Watching",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Skipped app mute for Zoom: meeting guard capture active",
+              "Muted app Spotify: Rule fired"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "music-1",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Rule fired",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": true,
+                "targetVolumePercent": null
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "music-1",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Rule fired",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": true,
+                "targetVolumePercent": null
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": true,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [],
+            "sessions": [
+              {
+                "id": "call-1",
+                "processName": "Zoom",
+                "isMuted": false,
+                "volumePercent": 80,
+                "hasActiveCapture": true
+              },
+              {
+                "id": "music-1",
+                "processName": "Spotify",
+                "isMuted": true,
+                "volumePercent": 80,
+                "hasActiveCapture": false
+              }
+            ],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 2,
+                "mute": 1,
+                "restore": 0,
+                "total": 4
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 3
+            }
+          }
+        },
+        {
+          "name": "meeting-guard-off-allows-capture-app",
+          "setup": {
+            "meetingGuardEnabled": true,
+            "sessions": [
+              {
+                "id": "call-1",
+                "processName": "Zoom",
+                "muted": false,
+                "volumePercent": 80,
+                "hasActiveCapture": true
+              }
+            ]
+          },
+          "steps": [
+            {
+              "action": "enable"
+            },
+            {
+              "action": "setMeetingGuard",
+              "value": false
+            },
+            {
+              "action": "muteApp",
+              "processName": "Zoom",
+              "reason": "Rule fired"
+            }
+          ],
+          "result": {
+            "stepResults": [
+              null,
+              null,
+              true
+            ],
+            "state": "MutedByFpm",
+            "states": [
+              "Watching",
+              "MutedByFpm"
+            ],
+            "events": [
+              "Muted app Zoom: Rule fired"
+            ],
+            "warnings": [],
+            "logs": [],
+            "activeEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "call-1",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Rule fired",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": true,
+                "targetVolumePercent": null
+              }
+            ],
+            "journalEntries": [
+              {
+                "journalId": "\u003Cgenerated\u003E",
+                "endpointId": "call-1",
+                "wasMuted": false,
+                "previousVolumePercent": 80,
+                "reason": "Rule fired",
+                "recordedAt": "2026-12-18T14:02:00\u002B00:00",
+                "isSession": true,
+                "targetVolumePercent": null
+              }
+            ],
+            "isJournalBlocked": false,
+            "hasPendingRecovery": true,
+            "meetingGuardEnabled": false,
+            "restoreOnReconnect": true,
+            "restoreDelaySeconds": 0,
+            "autoMuteOnDisconnect": true,
+            "journalExists": true,
+            "endpoints": [],
+            "sessions": [
+              {
+                "id": "call-1",
+                "processName": "Zoom",
+                "isMuted": true,
+                "volumePercent": 80,
+                "hasActiveCapture": true
+              }
+            ],
+            "sessionsStarted": true,
+            "calls": {
+              "endpoint": {
+                "getState": 0,
+                "mute": 0,
+                "restore": 0,
+                "setVolume": 0,
+                "total": 0
+              },
+              "session": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "enumerate": 1,
+                "mute": 1,
+                "restore": 0,
+                "total": 3
+              },
+              "watcher": {
+                "start": 1,
+                "stop": 0,
+                "dispose": 0,
+                "defaultPlayback": 0
+              },
+              "guardian": 2
+            }
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, AudioGuardianProbe, VersionedList, SchemaMigrations"
+  }
+]
