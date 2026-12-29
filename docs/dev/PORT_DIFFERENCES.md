@@ -405,3 +405,19 @@ vector.
 - Battery, rules, modes, restore options, quiet hours, hotkey, auto-start, tray/notifications and
   timed pause (not built; V10-R4-02/V10-R4-03).
 - Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, GitHub CI and push.
+
+
+## Audio Guard power and rules (card V10-R4-02)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Rule engine scope | `AudioRuleCoordinator` receives the whole rule document from the catalog | Shell coordinator receives Audio-scope rules only; the shared `rules/overrides.json` file and toggle validation still use the shipped catalog | Non-audio rules have no supplied facts and never act; audio golden vectors cover every audio rule action |
+| Rule Test now result | Row result is shown on the C# page | Shell keeps per-rule test text for the session; it is cleared on restart | Same transient display; no action and no cooldown change |
+| Quiet hours UI | C# page uses its own time controls and saves on change | Page uses HTML time inputs, weekday checkboxes and a `Save quiet hours` button that calls `audio_guard_set_quiet_hours`; the checkbox alone toggles `AudioGuardQuietHoursEnabled` | Same settings keys, minute clamps `0..=1439` and weekday range `0..=6` |
+| Notifications option | C# `AudioGuardNotificationsEnabled` is wired to tray notifications | Settings field exists and is saved, but no notification UI is built yet | Tray and notifications are card V10-R4-03 |
+| Hotkey, auto-start, timed pause, `--background` | C# runtime registers the hotkey, HKCU Run entry, 15 min/1 h pause timer and background start | Not built in this card | Card V10-R4-03 |
+
+Not checked on real hardware: cfgmgr32 earphone battery values, physical lid/battery-saver/session-lock
+notifications, the media play/pause key on a real disconnect, volume memory across a real reconnect and
+live rule actions. Golden replay and UIA cover only deterministic logic and page controls in an isolated
+data folder.

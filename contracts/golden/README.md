@@ -212,6 +212,15 @@ The Audio Guard controller, ownership journal, versioned list, debouncer and gua
 `controller-recovery.json`, `controller-restore.json`, `controller-session-guard.json`,
 `controller-session-mute.json`, `controller-session-recovery.json`, `controller-settings.json`,
 `debouncer.json`, `guardian-name.json`, `journal-file.json`, `journal-file-blocked.json` and
-`versioned-list.json` (20 files / 1 vector each, 20 behaviours, totals 97 files / 198 vectors). They come from
+`versioned-list.json` (20 files / 1 vector each, 20 behaviours; totals then 97 files / 198 vectors). They come from
 `AudioGuardGolden*Tests` in `app/tests/PCManager.Tests/` and replay in
 `rust/crates/audio/tests/{audio_golden.rs,golden/*.rs}`.
+
+## Card V10-R4-02 Audio Guard power and rule vectors
+
+Battery aggregation, quiet hours, Audio Guard facts and rule coordinator vectors live under
+`contracts/golden/fpm-audio/`: `quiet-hours.json`, `battery-reader.json`, `audio-facts.json`,
+`audio-rules-power.json` and `audio-rules-actions.json` (5 files / 1 vector each, 5 behaviours;
+`fpm-audio` now 25 files / 25 vectors, totals **102 files / 203 vectors**). They come from
+`AudioGuardGoldenPowerTests` and `AudioGuardGoldenRuleTests` in `app/tests/PCManager.Tests/` and
+replay in `rust/crates/audio/tests/golden/{power,rules}.rs`.

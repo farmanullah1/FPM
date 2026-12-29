@@ -1,0 +1,142 @@
+[
+  {
+    "schema": 1,
+    "name": "quiet-hours",
+    "input": {
+      "area": "quiet-hours"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "overnight-anchored-to-start-day",
+          "enabled": true,
+          "start": 1320,
+          "end": 420,
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "moments": [
+            {
+              "weekday": 1,
+              "minutes": 1380,
+              "active": true
+            },
+            {
+              "weekday": 2,
+              "minutes": 120,
+              "active": true
+            },
+            {
+              "weekday": 6,
+              "minutes": 120,
+              "active": true
+            },
+            {
+              "weekday": 6,
+              "minutes": 1380,
+              "active": false
+            },
+            {
+              "weekday": 0,
+              "minutes": 1380,
+              "active": false
+            },
+            {
+              "weekday": 1,
+              "minutes": 360,
+              "active": false
+            }
+          ]
+        },
+        {
+          "name": "daytime-half-open-end",
+          "enabled": true,
+          "start": 540,
+          "end": 1020,
+          "days": [
+            3
+          ],
+          "moments": [
+            {
+              "weekday": 3,
+              "minutes": 720,
+              "active": true
+            },
+            {
+              "weekday": 3,
+              "minutes": 1020,
+              "active": false
+            },
+            {
+              "weekday": 4,
+              "minutes": 720,
+              "active": false
+            }
+          ]
+        },
+        {
+          "name": "disabled-never-active",
+          "enabled": false,
+          "start": 540,
+          "end": 1020,
+          "days": [
+            3
+          ],
+          "moments": [
+            {
+              "weekday": 3,
+              "minutes": 720,
+              "active": false
+            }
+          ]
+        },
+        {
+          "name": "no-days-never-active",
+          "enabled": true,
+          "start": 540,
+          "end": 1020,
+          "days": [],
+          "moments": [
+            {
+              "weekday": 3,
+              "minutes": 720,
+              "active": false
+            }
+          ]
+        },
+        {
+          "name": "equal-start-end-covers-whole-selected-day",
+          "enabled": true,
+          "start": 480,
+          "end": 480,
+          "days": [
+            0,
+            6
+          ],
+          "moments": [
+            {
+              "weekday": 0,
+              "minutes": 0,
+              "active": true
+            },
+            {
+              "weekday": 6,
+              "minutes": 1439,
+              "active": true
+            },
+            {
+              "weekday": 1,
+              "minutes": 720,
+              "active": false
+            }
+          ]
+        }
+      ]
+    },
+    "source": "AudioQuietHours, BatteryReader, AudioGuardFactSource, PowerSnapshot"
+  }
+]

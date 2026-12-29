@@ -1,0 +1,290 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-facts",
+    "input": {
+      "area": "audio-facts"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "full-reading",
+          "snapshot": {
+            "endpointCount": 2,
+            "defaultPlaybackIsBluetooth": true,
+            "connected": true,
+            "battery": {
+              "available": true,
+              "overallPercent": 64,
+              "leftPercent": null,
+              "rightPercent": null,
+              "casePercent": null,
+              "charging": true
+            },
+            "captures": 1,
+            "power": {
+              "batteryPercent": 80,
+              "charging": true,
+              "batterySaverActive": true,
+              "lidClosed": true,
+              "sessionLocked": false
+            },
+            "quiet": {
+              "enabled": true,
+              "start": 1320,
+              "end": 420,
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "weekday": 1,
+            "minutes": 1380
+          },
+          "facts": {
+            "endpointCount": 2,
+            "defaultPlaybackIsBluetooth": true,
+            "earphonesConnected": true,
+            "earphoneBatteryPercent": 64,
+            "earphoneCharging": true,
+            "batterySaverActive": true,
+            "lidClosed": true,
+            "sessionLocked": false,
+            "captureSessionCount": 1,
+            "quietHoursActive": true
+          }
+        },
+        {
+          "name": "battery-unavailable",
+          "snapshot": {
+            "endpointCount": 1,
+            "defaultPlaybackIsBluetooth": false,
+            "connected": false,
+            "battery": {
+              "available": false,
+              "overallPercent": null,
+              "leftPercent": null,
+              "rightPercent": null,
+              "casePercent": null,
+              "charging": null
+            },
+            "captures": 0,
+            "power": {
+              "batteryPercent": null,
+              "charging": null,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": true
+            },
+            "quiet": {
+              "enabled": false,
+              "start": 1320,
+              "end": 420,
+              "days": []
+            },
+            "weekday": 1,
+            "minutes": 1380
+          },
+          "facts": {
+            "endpointCount": 1,
+            "defaultPlaybackIsBluetooth": false,
+            "earphonesConnected": false,
+            "earphoneBatteryPercent": null,
+            "earphoneCharging": null,
+            "batterySaverActive": false,
+            "lidClosed": false,
+            "sessionLocked": true,
+            "captureSessionCount": 0,
+            "quietHoursActive": false
+          }
+        },
+        {
+          "name": "per-part-minimum-is-used",
+          "snapshot": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "connected": false,
+            "battery": {
+              "available": true,
+              "overallPercent": null,
+              "leftPercent": 80,
+              "rightPercent": 55,
+              "casePercent": 90,
+              "charging": false
+            },
+            "captures": 0,
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "quiet": {
+              "enabled": false,
+              "start": 1320,
+              "end": 420,
+              "days": []
+            },
+            "weekday": 1,
+            "minutes": 1380
+          },
+          "facts": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "earphonesConnected": false,
+            "earphoneBatteryPercent": 55,
+            "earphoneCharging": false,
+            "batterySaverActive": false,
+            "lidClosed": false,
+            "sessionLocked": false,
+            "captureSessionCount": 0,
+            "quietHoursActive": false
+          }
+        },
+        {
+          "name": "overall-percent-wins-over-minimum",
+          "snapshot": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "connected": false,
+            "battery": {
+              "available": true,
+              "overallPercent": 70,
+              "leftPercent": 20,
+              "rightPercent": 35,
+              "casePercent": 40,
+              "charging": null
+            },
+            "captures": 0,
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "quiet": {
+              "enabled": false,
+              "start": 1320,
+              "end": 420,
+              "days": []
+            },
+            "weekday": 1,
+            "minutes": 1380
+          },
+          "facts": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "earphonesConnected": false,
+            "earphoneBatteryPercent": 70,
+            "earphoneCharging": null,
+            "batterySaverActive": false,
+            "lidClosed": false,
+            "sessionLocked": false,
+            "captureSessionCount": 0,
+            "quietHoursActive": false
+          }
+        },
+        {
+          "name": "overnight-quiet-hours-saturday-from-friday",
+          "snapshot": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "connected": false,
+            "battery": {
+              "available": false,
+              "overallPercent": null,
+              "leftPercent": null,
+              "rightPercent": null,
+              "casePercent": null,
+              "charging": null
+            },
+            "captures": 0,
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "quiet": {
+              "enabled": true,
+              "start": 1320,
+              "end": 420,
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "weekday": 6,
+            "minutes": 120
+          },
+          "facts": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "earphonesConnected": false,
+            "earphoneBatteryPercent": null,
+            "earphoneCharging": null,
+            "batterySaverActive": false,
+            "lidClosed": false,
+            "sessionLocked": false,
+            "captureSessionCount": 0,
+            "quietHoursActive": true
+          }
+        },
+        {
+          "name": "quiet-hours-disabled",
+          "snapshot": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "connected": false,
+            "battery": {
+              "available": false,
+              "overallPercent": null,
+              "leftPercent": null,
+              "rightPercent": null,
+              "casePercent": null,
+              "charging": null
+            },
+            "captures": 0,
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "quiet": {
+              "enabled": false,
+              "start": 1320,
+              "end": 420,
+              "days": []
+            },
+            "weekday": 1,
+            "minutes": 1380
+          },
+          "facts": {
+            "endpointCount": 0,
+            "defaultPlaybackIsBluetooth": false,
+            "earphonesConnected": false,
+            "earphoneBatteryPercent": null,
+            "earphoneCharging": null,
+            "batterySaverActive": false,
+            "lidClosed": false,
+            "sessionLocked": false,
+            "captureSessionCount": 0,
+            "quietHoursActive": false
+          }
+        }
+      ]
+    },
+    "source": "AudioQuietHours, BatteryReader, AudioGuardFactSource, PowerSnapshot"
+  }
+]

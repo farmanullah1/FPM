@@ -1447,6 +1447,7 @@ dependencies = [
  "fpm-features",
  "fpm-i18n",
  "fpm-nav",
+ "fpm-rules",
  "fpm-sensors",
  "fpm-settings",
  "fpm-system",
@@ -1463,6 +1464,7 @@ name = "fpm-audio"
 version = "0.1.0"
 dependencies = [
  "fpm-golden",
+ "fpm-rules",
  "fpm-win",
  "serde",
  "serde_json",

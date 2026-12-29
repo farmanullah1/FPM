@@ -70,6 +70,10 @@ pub trait DeviceWatcher: Send + Sync {
     fn stop(&self);
     /// Registers the one listener that receives debounced events.
     fn subscribe(&self, listener: std::sync::Arc<dyn DeviceListener>);
+    /// Adds a listener beside the controller subscriber (used by the rule coordinator).
+    fn add_listener(&self, listener: std::sync::Arc<dyn DeviceListener>) {
+        self.subscribe(listener);
+    }
     /// Removes the listener registered with [`DeviceWatcher::subscribe`].
     fn unsubscribe(&self);
     /// Releases resources.

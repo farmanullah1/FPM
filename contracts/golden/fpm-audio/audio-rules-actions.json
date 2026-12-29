@@ -1,0 +1,349 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-rules-actions",
+    "input": {
+      "area": "audio-rules-actions"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "per-app-mode-mutes-configured-app",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "per-app",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": [
+                "meeting.exe"
+              ]
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "sessions": [
+              {
+                "id": "s1",
+                "processName": "meeting.exe",
+                "muted": false,
+                "volumePercent": 80,
+                "activeCapture": false
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            }
+          ]
+        },
+        {
+          "name": "pause-media-on-disconnect-opt-in",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": true,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "disconnect",
+              "reason": "Earphones disconnected"
+            }
+          ]
+        },
+        {
+          "name": "pause-media-on-disconnect-default-off",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "disconnect",
+              "reason": "Earphones disconnected"
+            }
+          ]
+        },
+        {
+          "name": "volume-memory-remembers-and-reapplies",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": true,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "pause"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "disconnect",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "op": "setVolume",
+              "endpointId": "speaker",
+              "volumePercent": 25
+            },
+            {
+              "op": "reconnect",
+              "reason": "Earphones reconnected"
+            }
+          ]
+        },
+        {
+          "name": "low-battery-notification-once-in-cooldown",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.earphones-low-battery\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022warning\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022cooldownSeconds\u0022: 900,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.battery.earphones.pct\u0022, \u0022op\u0022: \u0022\u003C=\u0022, \u0022value\u0022: 15, \u0022hysteresis\u0022: 5 } ] },\r\n      \u0022explain\u0022: \u0022Earphone battery is at or below 15%.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022notify\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "battery": {
+              "available": true,
+              "overallPercent": 12,
+              "leftPercent": null,
+              "rightPercent": null,
+              "casePercent": null,
+              "charging": false,
+              "deviceName": "Buds",
+              "unavailableReason": null
+            }
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "evaluateNow"
+            }
+          ]
+        },
+        {
+          "name": "disconnect-rule-acts-on-transition",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.earphones-disconnected\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022warning\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022cooldownSeconds\u0022: 600,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.earphones.connected\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022Your Bluetooth earphones disconnected; speakers are muted until they reconnect.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "disconnect",
+              "reason": "Earphones disconnected"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "reconnect",
+              "reason": "Earphones reconnected"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "name": "per-app-mode-mutes-configured-app",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[\u0022s1|False|80\u0022],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[\u0022s1|False|80\u0022],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[\u0022s1|True|80\u0022],\u0022activeEntries\u0022:[\u0022s1|True|False|80||The PC battery saver is active.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.battery-saver|Fired|The PC battery saver is active.\u0022,\u0022audio.saver-ended|NotMatched|Condition is not met.\u0022],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "pause-media-on-disconnect-opt-in",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:1,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "pause-media-on-disconnect-default-off",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "volume-memory-remembers-and-reapplies",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Paused\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Paused\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Paused\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{\u0022speaker\u0022:\u002270\u0022},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Paused\u0022,\u0022endpoints\u0022:[\u0022speaker|False|25\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{\u0022speaker\u0022:\u002270\u0022},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Paused\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{\u0022speaker\u0022:\u002270\u0022},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "low-battery-notification-once-in-cooldown",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[\u0022Earphone battery is at or below 15%.\u0022],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.earphones-low-battery|Fired|Earphone battery is at or below 15%.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[\u0022Earphone battery is at or below 15%.\u0022],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.earphones-low-battery|Cooldown|Fired 0 s ago; cooldown is 900 s.\u0022],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "disconnect-rule-acts-on-transition",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.earphones-disconnected|NotMatched|Condition is not met.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|True|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70||Your Bluetooth earphones disconnected; speakers are muted until they reconnect.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|True|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70||Your Bluetooth earphones disconnected; speakers are muted until they reconnect.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.earphones-disconnected|Cooldown|Fired 0 s ago; cooldown is 600 s.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        }
+      ]
+    },
+    "source": "AudioRuleCoordinator, AudioRuleOptions, AudioGuardFactSource"
+  }
+]

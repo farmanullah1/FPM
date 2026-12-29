@@ -16,11 +16,13 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 mod audio;
+mod battery;
 mod drives;
 mod error;
 mod memory;
 mod pipe;
 mod power;
+mod power_watch;
 mod process;
 mod reg;
 mod startup;
@@ -33,6 +35,7 @@ pub use audio::{
     audio_endpoint_state, audio_endpoints, audio_render_sessions, audio_session_set_state,
     default_playback_endpoint_id, default_playback_is_bluetooth,
 };
+pub use battery::{BluetoothBatteryInfo, bluetooth_battery_devices};
 pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
 pub use memory::{
@@ -41,6 +44,10 @@ pub use memory::{
 };
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
 pub use power::{PowerStatus, power_status};
+pub use power_watch::{
+    LocalMoment, PowerNotifications, local_moment, send_media_play_pause,
+    system_battery_saver_active,
+};
 pub use process::{
     CloseResult, PopupWindowInfo, ProcessSnapshotEntry, popup_windows, process_snapshot,
     request_close_process, terminate_process,

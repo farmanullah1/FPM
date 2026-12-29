@@ -1,0 +1,336 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-rules-power",
+    "input": {
+      "area": "audio-rules-power"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "battery-saver-mutes-then-restores",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "powerRaise",
+              "reason": "battery saver",
+              "snapshot": {
+                "batteryPercent": 80,
+                "charging": false,
+                "batterySaverActive": false,
+                "lidClosed": false,
+                "sessionLocked": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "off-does-nothing",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            }
+          ]
+        },
+        {
+          "name": "disabled-rule-test-now-never-acts",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.battery-saver\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: false,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    },\r\n    {\r\n      \u0022id\u0022: \u0022audio.saver-ended\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: false,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: false } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver ended.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022unmute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "testNow",
+              "ruleId": "audio.battery-saver"
+            },
+            {
+              "op": "testNow",
+              "ruleId": "missing.rule"
+            }
+          ]
+        },
+        {
+          "name": "cap-restore-skips-user-changed-volume",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.cap\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022cap-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 30,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "setVolume",
+              "endpointId": "speaker",
+              "volumePercent": 55
+            },
+            {
+              "op": "restoreAll"
+            }
+          ]
+        },
+        {
+          "name": "cap-restore-returns-original-volume",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.cap\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.pcsaver.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022The PC battery saver is active.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022cap-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 30,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": true,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ]
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            },
+            {
+              "op": "restoreAll"
+            }
+          ]
+        },
+        {
+          "name": "quiet-hours-rule-mutes",
+          "setup": {
+            "rules": "{\r\n  \u0022schemaVersion\u0022: 1,\r\n  \u0022rules\u0022: [\r\n    {\r\n      \u0022id\u0022: \u0022audio.schedule-quiet-hours\u0022,\r\n      \u0022scope\u0022: \u0022audio\u0022,\r\n      \u0022severity\u0022: \u0022info\u0022,\r\n      \u0022enabled\u0022: true,\r\n      \u0022when\u0022: { \u0022all\u0022: [ { \u0022fact\u0022: \u0022audio.quiet.hours.active\u0022, \u0022op\u0022: \u0022==\u0022, \u0022value\u0022: true } ] },\r\n      \u0022explain\u0022: \u0022Quiet hours are active; speakers are muted.\u0022,\r\n      \u0022actsAutomatically\u0022: true,\r\n      \u0022audioAction\u0022: \u0022mute-speaker\u0022\r\n    }\r\n  ]\r\n}",
+            "options": {
+              "mode": "whole-system",
+              "safeVolumeCapPercent": 40,
+              "pauseMediaOnDisconnect": false,
+              "rememberVolumePerDevice": false,
+              "perAppProcessNames": []
+            },
+            "power": {
+              "batteryPercent": 80,
+              "charging": false,
+              "batterySaverActive": false,
+              "lidClosed": false,
+              "sessionLocked": false
+            },
+            "endpoints": [
+              {
+                "id": "speaker",
+                "muted": false,
+                "volumePercent": 70
+              }
+            ],
+            "quietHours": {
+              "enabled": true,
+              "start": 1320,
+              "end": 420,
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "steps": [
+            {
+              "op": "enable"
+            },
+            {
+              "op": "attach"
+            },
+            {
+              "op": "evaluateNow"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "name": "battery-saver-mutes-then-restores",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|True|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70||The PC battery saver is active.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.battery-saver|Fired|The PC battery saver is active.\u0022,\u0022audio.saver-ended|NotMatched|Condition is not met.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "off-does-nothing",
+          "steps": [
+            "{\u0022state\u0022:\u0022Off\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Off\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "disabled-rule-test-now-never-acts",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.battery-saver|Disabled|Disabled by the rule file or an override.\u0022,\u0022audio.saver-ended|Disabled|Disabled by the rule file or an override.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:\u0022audio.battery-saver|Fired|The PC battery saver is active.\u0022}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "cap-restore-skips-user-changed-volume",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|False|30\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70|30|The PC battery saver is active.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.cap|Fired|The PC battery saver is active.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|False|55\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70|30|The PC battery saver is active.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|55\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "cap-restore-returns-original-volume",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022MutedByFpm\u0022,\u0022endpoints\u0022:[\u0022speaker|False|30\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[\u0022speaker|False|False|70|30|The PC battery saver is active.\u0022],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.cap|Fired|The PC battery saver is active.\u0022],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}"
+          ]
+        },
+        {
+          "name": "quiet-hours-rule-mutes",
+          "steps": [
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[],\u0022testOutcome\u0022:null}",
+            "{\u0022state\u0022:\u0022Watching\u0022,\u0022endpoints\u0022:[\u0022speaker|False|70\u0022],\u0022sessions\u0022:[],\u0022activeEntries\u0022:[],\u0022notifications\u0022:[],\u0022mediaCalls\u0022:0,\u0022volumeMemory\u0022:{},\u0022outcomes\u0022:[\u0022audio.schedule-quiet-hours|NotMatched|Condition is not met.\u0022],\u0022testOutcome\u0022:null}"
+          ]
+        }
+      ]
+    },
+    "source": "AudioRuleCoordinator, AudioRuleOptions, AudioGuardFactSource"
+  }
+]

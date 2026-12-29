@@ -178,6 +178,7 @@ struct WatcherInner {
     dispose_calls: usize,
     default_playback_calls: usize,
     listener: Option<Arc<dyn DeviceListener>>,
+    extra_listeners: Vec<Arc<dyn DeviceListener>>,
 }
 
 #[derive(Default)]
@@ -206,16 +207,23 @@ impl FakeDeviceWatcher {
         lock(&self.inner).default_playback_is_bluetooth = value;
     }
 
+    fn listeners(&self) -> Vec<Arc<dyn DeviceListener>> {
+        let inner = lock(&self.inner);
+        let mut listeners = inner.extra_listeners.clone();
+        if let Some(listener) = &inner.listener {
+            listeners.push(Arc::clone(listener));
+        }
+        listeners
+    }
+
     pub fn raise_disconnected(&self, reason: &str) {
-        let listener = lock(&self.inner).listener.clone();
-        if let Some(listener) = listener {
+        for listener in self.listeners() {
             listener.earphones_disconnected(reason);
         }
     }
 
     pub fn raise_reconnected(&self, reason: &str) {
-        let listener = lock(&self.inner).listener.clone();
-        if let Some(listener) = listener {
+        for listener in self.listeners() {
             listener.earphones_reconnected(reason);
         }
     }
@@ -277,6 +285,10 @@ impl DeviceWatcher for FakeDeviceWatcher {
         lock(&self.inner).listener = Some(listener);
     }
 
+    fn add_listener(&self, listener: Arc<dyn DeviceListener>) {
+        lock(&self.inner).extra_listeners.push(listener);
+    }
+
     fn unsubscribe(&self) {
         lock(&self.inner).listener = None;
     }
@@ -285,5 +297,6 @@ impl DeviceWatcher for FakeDeviceWatcher {
         let mut inner = lock(&self.inner);
         inner.dispose_calls += 1;
         inner.started = false;
+        inner.extra_listeners.clear();
     }
 }

@@ -12,6 +12,7 @@ publish.workspace = true
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+fpm-rules = { path = "../rules" }
 uuid = { version = "1.29.3", features = ["v4"] }
 
 [target.'cfg(windows)'.dependencies]

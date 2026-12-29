@@ -121,7 +121,14 @@ internal static class AudioGuardGoldenSupport
             : throw new InvalidOperationException($"Missing string '{key}'.");
     }
 
-    internal static void Emit(string fileName, string area, JsonObject expected)
+    internal static void Emit(string fileName, string area, JsonObject expected) =>
+        EmitWithSource(
+            fileName, area, expected,
+            "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, " +
+            "AudioGuardianProbe, VersionedList, SchemaMigrations");
+
+    internal static void EmitWithSource(
+        string fileName, string area, JsonObject expected, string source)
     {
         var vector = new JsonObject
         {
@@ -129,9 +136,7 @@ internal static class AudioGuardGoldenSupport
             ["name"] = System.IO.Path.GetFileNameWithoutExtension(fileName),
             ["input"] = new JsonObject { ["area"] = area },
             ["expected"] = expected,
-            ["source"] =
-                "AudioGuardController, AudioGuardJournal, AudioConnectionDebouncer, " +
-                "AudioGuardianProbe, VersionedList, SchemaMigrations",
+            ["source"] = source,
         };
         GoldenVectorExportIo.ExportOrCompare(
             fileName,

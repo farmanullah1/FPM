@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
-    V10-R4-01 UIA probe for the FPM Rust shell Audio Guard page with an isolated FPM_DATA_DIR.
+    V10-R4-02 UIA probe for the FPM Rust shell Audio Guard page with an isolated FPM_DATA_DIR.
     Checks feature gating, the off state, feature enable, watching, pause/resume, refresh and
     the safe restore/undo controls. It never clicks Mute now, so no audio hardware is changed.
 #>
 param(
     [string]$ExePath = 'rust/target/debug/fpm-app-shell.exe',
-    [string]$OutCsv = 'artifacts/v10-r4-01-audio-guard-uia.csv'
+    [string]$OutCsv = 'artifacts/v10-r4-02-audio-guard-uia.csv'
 )
 
 Set-StrictMode -Version Latest
@@ -194,6 +194,54 @@ try {
     Add-Row 'audio-guard-watching' ($null -ne $watching) 'Enabling the feature starts Watching'
     $journal = Find-TextContaining $win 'journal'
     Add-Row 'audio-guard-journal-text' ($null -ne $journal) 'Journal status is shown'
+
+    $batteryText = Wait-For { Find-TextContaining $win 'Earphone battery' } 5000
+    Add-Row 'audio-guard-battery-card' ($null -ne $batteryText) 'Battery reading card is shown'
+    $modeText = Wait-For { Find-TextContaining $win 'Mode: whole system' } 5000
+    Add-Row 'audio-guard-mode-text' ($null -ne $modeText) 'Whole-system mode is the default'
+    $ruleToggle = Wait-For { Find-Control $win 'Enable rule audio.earphones-disconnected' 'CheckBox' } 5000
+    Add-Row 'audio-guard-rule-toggle' ($null -ne $ruleToggle) 'Audio rule toggle is shown'
+    $ruleTest = Wait-For { Find-Control $win 'Test rule audio.earphones-disconnected' 'Button' } 5000
+    Add-Row 'audio-guard-rule-test-button' ($null -ne $ruleTest) 'Audio rule Test now button is shown'
+    if ($ruleTest) {
+        [void](Activate $ruleTest)
+        $testResult = Wait-For { Find-TextContaining $win 'Would ' } 6000
+        Add-Row 'audio-guard-rule-test-result' ($null -ne $testResult) 'Test now shows a would-act result without acting'
+    } else {
+        Add-Row 'audio-guard-rule-test-result' $false 'Test now button not found'
+    }
+    $perAppButton = Wait-For { Find-Control $win 'Per app' 'Button' } 5000
+    if ($perAppButton) {
+        [void](Activate $perAppButton)
+        $perAppSaved = Wait-Setting $dataDir '"AudioGuardMode"\s*:\s*1'
+        Add-Row 'audio-guard-mode-per-app' ($null -ne $perAppSaved) 'Per-app mode saves AudioGuardMode 1'
+        [void](Activate (Find-Control $win 'Whole system' 'Button'))
+        $wholeSaved = Wait-Setting $dataDir '"AudioGuardMode"\s*:\s*0'
+        Add-Row 'audio-guard-mode-whole-system' ($null -ne $wholeSaved) 'Whole-system mode saves AudioGuardMode 0'
+    } else {
+        Add-Row 'audio-guard-mode-per-app' $false 'Per app button not found'
+        Add-Row 'audio-guard-mode-whole-system' $false 'Per app button not found'
+    }
+    $memoryToggle = Wait-For { Find-Control $win 'Remember volume per device' 'CheckBox' } 5000
+    if ($memoryToggle) {
+        [void](Toggle-Checkbox $memoryToggle)
+        $memorySaved = Wait-Setting $dataDir '"AudioGuardRememberVolumePerDevice"\s*:\s*true'
+        Add-Row 'audio-guard-remember-volume' ($null -ne $memorySaved) 'Volume memory option saves true'
+    } else {
+        Add-Row 'audio-guard-remember-volume' $false 'Volume memory checkbox not found'
+    }
+    $quietToggle = Wait-For { Find-Control $win 'Quiet hours' 'CheckBox' } 5000
+    if ($quietToggle) {
+        [void](Toggle-Checkbox $quietToggle)
+        $quietSaved = Wait-Setting $dataDir '"AudioGuardQuietHoursEnabled"\s*:\s*true'
+        Add-Row 'audio-guard-quiet-hours' ($null -ne $quietSaved) 'Quiet hours option saves true'
+    } else {
+        Add-Row 'audio-guard-quiet-hours' $false 'Quiet hours checkbox not found'
+    }
+    $capButton = Wait-For { Find-Control $win 'Save safe volume cap' 'Button' } 5000
+    Add-Row 'audio-guard-cap-controls' ($null -ne $capButton) 'Safe volume cap control is shown'
+    $delayButton = Wait-For { Find-Control $win 'Save restore delay' 'Button' } 5000
+    Add-Row 'audio-guard-restore-controls' ($null -ne $delayButton) 'Reconnect restore delay control is shown'
 
     [void](Activate (Find-Control $win 'Pause until restart' 'Button'))
     $paused = Wait-State $win 'Paused' 8000

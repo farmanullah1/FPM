@@ -102,6 +102,7 @@ impl SessionController for WindowsSessionController {
 
 struct WatcherState {
     listener: Option<Arc<dyn DeviceListener>>,
+    extra_listeners: Vec<Arc<dyn DeviceListener>>,
     started: bool,
     disposed: bool,
     registration: Option<fpm_win::AudioNotifications>,
@@ -116,21 +117,28 @@ struct WatcherInner {
 struct WatcherDebounce(Weak<WatcherInner>);
 
 impl WatcherDebounce {
-    fn listener(&self) -> Option<Arc<dyn DeviceListener>> {
-        let inner = self.0.upgrade()?;
-        lock(&inner.state).listener.clone()
+    fn listeners(&self) -> Vec<Arc<dyn DeviceListener>> {
+        let Some(inner) = self.0.upgrade() else {
+            return Vec::new();
+        };
+        let state = lock(&inner.state);
+        let mut listeners = state.extra_listeners.clone();
+        if let Some(listener) = &state.listener {
+            listeners.push(Arc::clone(listener));
+        }
+        listeners
     }
 }
 
 impl DebounceObserver for WatcherDebounce {
     fn disconnected(&self) {
-        if let Some(listener) = self.listener() {
+        for listener in self.listeners() {
             listener.earphones_disconnected("Earphones disconnected");
         }
     }
 
     fn reconnected(&self) {
-        if let Some(listener) = self.listener() {
+        for listener in self.listeners() {
             listener.earphones_reconnected("Earphones reconnected");
         }
     }
@@ -155,6 +163,7 @@ impl WindowsDeviceWatcher {
         let inner = Arc::new(WatcherInner {
             state: Mutex::new(WatcherState {
                 listener: None,
+                extra_listeners: Vec::new(),
                 started: false,
                 disposed: false,
                 registration: None,
@@ -258,6 +267,10 @@ impl DeviceWatcher for WindowsDeviceWatcher {
         lock(&self.inner.state).listener = Some(listener);
     }
 
+    fn add_listener(&self, listener: Arc<dyn DeviceListener>) {
+        lock(&self.inner.state).extra_listeners.push(listener);
+    }
+
     fn unsubscribe(&self) {
         lock(&self.inner.state).listener = None;
     }
@@ -267,6 +280,7 @@ impl DeviceWatcher for WindowsDeviceWatcher {
             let mut state = lock(&self.inner.state);
             state.disposed = true;
             state.listener = None;
+            state.extra_listeners.clear();
             state.started = false;
             state.registration.take()
         };

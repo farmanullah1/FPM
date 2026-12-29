@@ -11,143 +11,7 @@ use serde_json::Value;
 
 use crate::CURRENT_SCHEMA_VERSION;
 
-/// Theme mode stored in `settings.json` (matches C# `ThemeOption` integer values).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum ThemeMode {
-    /// Product default theme (`0`).
-    Default = 0,
-    /// Light theme (`1`).
-    Light = 1,
-    /// Dark theme (`2`).
-    Dark = 2,
-    /// Follow the operating system (`3`).
-    #[default]
-    System = 3,
-}
-
-impl Serialize for ThemeMode {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_i32(*self as i32)
-    }
-}
-
-impl<'de> Deserialize<'de> for ThemeMode {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = Value::deserialize(deserializer)?;
-        match value {
-            Value::Number(num) => match num.as_i64() {
-                Some(0) => Ok(Self::Default),
-                Some(1) => Ok(Self::Light),
-                Some(2) => Ok(Self::Dark),
-                _ => Ok(Self::System),
-            },
-            Value::String(s) => match s.to_ascii_lowercase().as_str() {
-                "default" => Ok(Self::Default),
-                "light" => Ok(Self::Light),
-                "dark" => Ok(Self::Dark),
-                _ => Ok(Self::System),
-            },
-            _ => Ok(Self::System),
-        }
-    }
-}
-
-/// Temperature display unit stored in settings (C# `TemperatureUnit`: 0 Celsius, 1 Fahrenheit).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum TemperatureUnit {
-    /// Degrees Celsius (`0`).
-    #[default]
-    Celsius = 0,
-    /// Degrees Fahrenheit (`1`).
-    Fahrenheit = 1,
-}
-
-impl TemperatureUnit {
-    /// Returns true when Fahrenheit is selected.
-    #[must_use]
-    pub const fn is_fahrenheit(self) -> bool {
-        matches!(self, Self::Fahrenheit)
-    }
-}
-
-impl Serialize for TemperatureUnit {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_i32(*self as i32)
-    }
-}
-
-impl<'de> Deserialize<'de> for TemperatureUnit {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = Value::deserialize(deserializer)?;
-        match value {
-            Value::Number(num) => Ok(match num.as_i64() {
-                Some(1) => Self::Fahrenheit,
-                _ => Self::Celsius,
-            }),
-            Value::String(text) => Ok(match text.to_ascii_lowercase().as_str() {
-                "fahrenheit" | "f" => Self::Fahrenheit,
-                _ => Self::Celsius,
-            }),
-            _ => Ok(Self::Celsius),
-        }
-    }
-}
-
-/// UI spacing density stored in settings (C# `UiDensity`: 0 Standard, 1 Compact, 2 Roomy).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum Density {
-    /// Standard spacing (`0`).
-    #[default]
-    Standard = 0,
-    /// Compact spacing (`1`).
-    Compact = 1,
-    /// Roomy spacing (`2`, Rust port v2.0.0).
-    Roomy = 2,
-}
-
-impl Density {
-    /// Lower-case token name (`compact`, `standard`, `roomy`).
-    #[must_use]
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Standard => "standard",
-            Self::Compact => "compact",
-            Self::Roomy => "roomy",
-        }
-    }
-
-    /// Parses a lower-case density name; `None` for an unknown value.
-    #[must_use]
-    pub fn parse(text: &str) -> Option<Self> {
-        match text {
-            "standard" => Some(Self::Standard),
-            "compact" => Some(Self::Compact),
-            "roomy" => Some(Self::Roomy),
-            _ => None,
-        }
-    }
-}
-
-impl Serialize for Density {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_i32(*self as i32)
-    }
-}
-
-impl<'de> Deserialize<'de> for Density {
-    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = Value::deserialize(deserializer)?;
-        match value {
-            Value::Number(num) => match num.as_i64() {
-                Some(1) => Ok(Self::Compact),
-                Some(2) => Ok(Self::Roomy),
-                _ => Ok(Self::Standard),
-            },
-            Value::String(text) => Ok(Self::parse(&text.to_ascii_lowercase()).unwrap_or_default()),
-            _ => Ok(Self::Standard),
-        }
-    }
-}
+pub use crate::enums::{Density, TemperatureUnit, ThemeMode};
 
 /// How Boost treats temporary files, matching C# `TempConsentChoice` (`Ask=0`, `SafeOnly=1`,
 /// `Never=2`).
@@ -265,6 +129,38 @@ pub struct AppSettings {
     pub onboarding_completed: bool,
     /// Audio Guard feature gate (off by default).
     pub audio_guard_enabled: bool,
+    /// Audio Guard mode: `0` whole system, `1` per-app (C# `AudioGuardMode`).
+    pub audio_guard_mode: i32,
+    /// Safe speaker cap percentage (5..=100, default 40).
+    pub audio_guard_safe_volume_cap_percent: f32,
+    /// Send the media pause key when earphones disconnect (off by default).
+    pub audio_guard_pause_media_on_disconnect: bool,
+    /// Remember and reapply per-device volume across reconnect (off by default).
+    pub audio_guard_remember_volume_per_device: bool,
+    /// Quiet-hours schedule toggle (off by default).
+    pub audio_guard_quiet_hours_enabled: bool,
+    /// Quiet-hours start minute after midnight (default 22:00).
+    pub audio_guard_quiet_start_minutes: i32,
+    /// Quiet-hours end minute after midnight (default 07:00).
+    pub audio_guard_quiet_end_minutes: i32,
+    /// Quiet-hours weekdays (`0` Sunday through `6` Saturday, default weekdays).
+    pub audio_guard_quiet_days: Vec<i32>,
+    /// App process names muted in per-app mode.
+    pub audio_guard_per_app_processes: Vec<String>,
+    /// Opt-in sign-in entry toggle (off by default).
+    pub audio_guard_auto_start: bool,
+    /// Tray notifications toggle (off by default).
+    pub audio_guard_notifications_enabled: bool,
+    /// One-time explainer accepted.
+    pub audio_guard_explainer_seen: bool,
+    /// Restore sound when earphones reconnect (default on).
+    pub audio_guard_restore_on_reconnect: bool,
+    /// Optional reconnect restore delay in seconds (`0..=60`).
+    pub audio_guard_restore_delay_seconds: i32,
+    /// Rebindable mute/unmute chord (default `Ctrl+Alt+M`).
+    pub audio_guard_hotkey: String,
+    /// Whether the Audio Guard hotkey is registered while the feature is on.
+    pub audio_guard_hotkey_enabled: bool,
     /// Windows debloat feature gate (off by default).
     pub windows_debloat_enabled: bool,
     /// Android debloat feature gate (off by default).
@@ -352,6 +248,22 @@ impl Default for AppSettings {
             show_splash: true,
             onboarding_completed: true,
             audio_guard_enabled: false,
+            audio_guard_mode: 0,
+            audio_guard_safe_volume_cap_percent: 40.0,
+            audio_guard_pause_media_on_disconnect: false,
+            audio_guard_remember_volume_per_device: false,
+            audio_guard_quiet_hours_enabled: false,
+            audio_guard_quiet_start_minutes: 22 * 60,
+            audio_guard_quiet_end_minutes: 7 * 60,
+            audio_guard_quiet_days: vec![1, 2, 3, 4, 5],
+            audio_guard_per_app_processes: Vec::new(),
+            audio_guard_auto_start: false,
+            audio_guard_notifications_enabled: false,
+            audio_guard_explainer_seen: false,
+            audio_guard_restore_on_reconnect: true,
+            audio_guard_restore_delay_seconds: 0,
+            audio_guard_hotkey: "Ctrl+Alt+M".to_owned(),
+            audio_guard_hotkey_enabled: true,
             windows_debloat_enabled: false,
             android_debloat_enabled: false,
             downloads_videos_enabled: false,

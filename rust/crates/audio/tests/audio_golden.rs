@@ -9,3 +9,9 @@ mod golden_controller;
 mod golden_journal;
 #[path = "golden/logic.rs"]
 mod golden_logic;
+#[path = "golden/power.rs"]
+mod golden_power;
+#[path = "golden/rule_support.rs"]
+mod golden_rule_support;
+#[path = "golden/rules.rs"]
+mod golden_rules;

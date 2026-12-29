@@ -1287,6 +1287,10 @@
         <p id="audio-guard-last-event">No event yet this session.</p>
         <p class="cleanup-meta">Journal</p>
         <p id="audio-guard-journal"></p>
+        <p class="cleanup-meta">Earphone battery</p>
+        <p><strong id="audio-guard-battery-summary">Unavailable</strong></p>
+        <p id="audio-guard-battery-parts" class="note"></p>
+        <p id="audio-guard-battery-unavailable" class="note"></p>
         <div class="inline-controls">
           <button id="audio-guard-pause" type="button">Pause until restart</button>
           <button id="audio-guard-resume" type="button">Resume</button>
@@ -1303,6 +1307,60 @@
         <h3>Owned changes</h3>
         <ul id="audio-guard-entries" class="cleanup-rows" aria-label="Owned audio changes"></ul>
         <p id="audio-guard-entries-empty" class="empty"></p>
+        <h3>Mode</h3>
+        <p id="audio-guard-mode-text" class="note"></p>
+        <div class="inline-controls">
+          <button id="audio-guard-mode-whole" type="button">Whole system</button>
+          <button id="audio-guard-mode-perapp" type="button">Per app</button>
+        </div>
+        <h3>Audio rules</h3>
+        <p id="audio-guard-rules-warning" class="note" role="alert" hidden></p>
+        <ul id="audio-guard-rules" class="cleanup-rows" aria-label="Audio rules"></ul>
+        <p id="audio-guard-rules-empty" class="empty">No audio rules are available.</p>
+        <h3>Sound options</h3>
+        <p>
+          <label><input id="audio-guard-restore-reconnect" type="checkbox"> Restore sound when earphones reconnect</label>
+        </p>
+        <p>
+          <label>Reconnect restore delay in seconds
+            <input id="audio-guard-restore-delay" type="number" min="0" max="60" step="1" value="0" aria-label="Reconnect restore delay in seconds">
+          </label>
+          <button id="audio-guard-save-delay" type="button">Save restore delay</button>
+        </p>
+        <p>
+          <label><input id="audio-guard-memory" type="checkbox"> Remember volume per device</label>
+        </p>
+        <p>
+          <label><input id="audio-guard-pause-media" type="checkbox"> Pause media when earphones disconnect</label>
+        </p>
+        <p>
+          <label>Safe volume cap percent
+            <input id="audio-guard-cap" type="number" min="5" max="100" step="1" value="40" aria-label="Safe volume cap percent">
+          </label>
+          <button id="audio-guard-save-cap" type="button">Save safe volume cap</button>
+        </p>
+        <h3>Quiet hours</h3>
+        <p>
+          <label><input id="audio-guard-quiet-enabled" type="checkbox"> Quiet hours</label>
+        </p>
+        <p>
+          <label>Start <input id="audio-guard-quiet-start" type="time" value="22:00" aria-label="Quiet hours start"></label>
+          <label>End <input id="audio-guard-quiet-end" type="time" value="07:00" aria-label="Quiet hours end"></label>
+        </p>
+        <fieldset>
+          <legend>Quiet hours weekdays</legend>
+          <label><input id="audio-guard-quiet-day-0" type="checkbox" aria-label="Quiet hours Sunday"> Sun</label>
+          <label><input id="audio-guard-quiet-day-1" type="checkbox" aria-label="Quiet hours Monday"> Mon</label>
+          <label><input id="audio-guard-quiet-day-2" type="checkbox" aria-label="Quiet hours Tuesday"> Tue</label>
+          <label><input id="audio-guard-quiet-day-3" type="checkbox" aria-label="Quiet hours Wednesday"> Wed</label>
+          <label><input id="audio-guard-quiet-day-4" type="checkbox" aria-label="Quiet hours Thursday"> Thu</label>
+          <label><input id="audio-guard-quiet-day-5" type="checkbox" aria-label="Quiet hours Friday"> Fri</label>
+          <label><input id="audio-guard-quiet-day-6" type="checkbox" aria-label="Quiet hours Saturday"> Sat</label>
+          <button id="audio-guard-save-quiet" type="button">Save quiet hours</button>
+        </fieldset>
+        <h3>Per-app mode apps</h3>
+        <ul id="audio-guard-apps" class="cleanup-rows" aria-label="Per-app mode apps"></ul>
+        <p id="audio-guard-apps-empty" class="empty">No audio apps are available.</p>
       </section>
 
       <section class="card" id="features-card" data-section="features" aria-labelledby="features-heading" hidden>

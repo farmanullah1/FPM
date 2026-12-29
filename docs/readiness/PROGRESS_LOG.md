@@ -5045,3 +5045,26 @@ pause stay for R4-02/R4-03. **Not checked:** real hardware mute/restore, mute-by
 physical hardware, real crash-journal recovery against audio hardware, coexistence with Audio
 Guardian running, Light/Dark screenshots at 360/460/640/1280, other locales, `cargo geiger`, CI and
 push. **Next card:** V10-R4-02 (Audio Guard power and rules).
+
+
+## V10-R4-02 Audio Guard power and rules (2026-12-29)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-audio`: `battery.rs` (`BatteryReader`, `BluetoothBatteryDevice`, `AudioBatteryReading`, `NO_DEVICE_REASON`, `NOT_REPORTED_REASON`), `power.rs` (`AudioGuardMode`, `PowerSnapshot`, `LocalMoment`, `AudioClock`, `PowerWatcher`/`PowerListener`, `AudioQuietHours`, `AudioFactSource`, `AudioGuardFactSource`), `rules.rs` + `rules_runtime.rs` (`AudioRuleOptions`, `MediaKeySender`, `AudioRuleCoordinator` with attach/detach, `evaluate_now`, `test_now`, power/device callbacks, volume memory, per-app/speaker mute, cap, notify, optional media pause); crate keeps `#![forbid(unsafe_code)]` and no network |
+| Windows backend | `fpm-win/src/battery.rs` read-only cfgmgr32 Bluetooth battery/name properties; `fpm-win/src/power_watch.rs` hidden notification window (`RegisterPowerSettingNotification` for battery saver/lid, `WTSRegisterSessionNotification`, `WM_POWERBROADCAST`/`WM_WTSSESSION_CHANGE`), `local_moment` (`GetLocalTime`), `system_battery_saver_active` (`GetSystemPowerStatus` flag), `send_media_play_pause`; `fpm-audio/src/backend_power.rs` adapters and multi-listener `WindowsDeviceWatcher`; all `unsafe` blocks have `// SAFETY:` |
+| Golden vectors | `contracts/golden/fpm-audio/{quiet-hours,battery-reader,audio-facts,audio-rules-power,audio-rules-actions}.json` (5 files / 1 vector each; `fpm-audio` 25 files / 25 vectors; totals **102 files / 203 vectors**) from `AudioGuardGoldenPowerTests` and `AudioGuardGoldenRuleTests`; full C# tests compare them in normal mode; Rust `fpm-audio` **10 unit + 26 golden tests pass** |
+| Settings | `fpm-settings`: Audio Guard fields (mode, safe cap 40, pause media, volume memory, quiet hours, per-app processes, auto-start, notifications, explainer, restore on reconnect, restore delay, hotkey, hotkey enabled) with C# defaults; enums moved to `enums.rs`; settings tests **8/8 pass** |
+| Shell | `audio_guard.rs` wires coordinator/power/battery/facts/rules live and remains inert while Off; `audio_guard_payload.rs`; `audio_guard_rules.rs`; 8 new commands in `main.rs` (`audio_guard_toggle_rule/test_rule/set_mode/set_option/set_cap/set_restore_delay/set_quiet_hours/toggle_app`); shared `rules/overrides.json` load/save; live updates for options, quiet hours, restore delay and coordinator rules |
+| UI | `ui/audio_guard.js` and `audio-guard-card` in `index.html`: battery summary/parts/unavailable reason, rule list with enable checkbox and Test now, mode buttons, restore/volume-memory/media-pause/safe-cap options, quiet-hours enabled/window/weekdays, per-app apps; feature id `protect.audio-guard`, page key `audio-guard` unchanged |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; full `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` (compares golden vectors) | Build 0 warnings / 0 errors; tests **1354 passed / 0 failed** |
+| Rust gates | `cargo fmt --all -- --check`; workspace clippy `--all-targets --locked --offline -- -D warnings`; workspace tests `--locked --offline`; `cargo build -p fpm-app-shell --offline` | fmt 0; clippy 0; tests **124 suites / 530 passed / 0 failed**; shell build exit 0 |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-audio-guard-uia.ps1` | **27/27 PASS** on the final run (`artifacts/v10-r4-02-audio-guard-uia.csv`): existing 16 checks plus battery card, mode text/Per app/Whole system settings writes, rule toggle and Test now result, volume-memory and quiet-hours option saves, safe-cap and restore-delay controls. An earlier run failed at the existing feature-toggle timing step and cascaded (19 failures); reruns passed. Mute now was **not clicked** |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 after removing generated `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 17 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-02): Audio-scope-only coordinator engine,
+session-only Test now text, HTML quiet-hours controls, and hotkey/auto-start/tray/notifications/timed
+pause/`--background` left for R4-03. **Not checked:** real cfgmgr32 Bluetooth battery values, physical
+lid/battery-saver/session-lock notifications, real media key pause on disconnect, volume memory across a
+real reconnect, real rule actions on audio hardware, Light/Dark screenshots at 360/460/640/1280, other
+locales, `cargo geiger`, CI and push. **Next card:** V10-R4-03 (Audio Guard UI, tray, `--background`).

@@ -3,6 +3,7 @@
 
 pub mod fakes;
 mod fakes_extra;
+pub mod fakes_power;
 mod fakes_session;
 pub mod scenario;
 mod scenario_run;

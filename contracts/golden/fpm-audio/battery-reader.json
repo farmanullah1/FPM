@@ -1,0 +1,228 @@
+[
+  {
+    "schema": 1,
+    "name": "battery-reader",
+    "input": {
+      "area": "battery-reader"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "no-device",
+          "throw": false,
+          "devices": [],
+          "reading": {
+            "available": false,
+            "overallPercent": null,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": null,
+            "deviceName": "",
+            "unavailableReason": "No Bluetooth earphone is connected."
+          }
+        },
+        {
+          "name": "throwing-source",
+          "throw": true,
+          "devices": [],
+          "reading": {
+            "available": false,
+            "overallPercent": null,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": null,
+            "deviceName": "",
+            "unavailableReason": "The Bluetooth battery could not be read."
+          }
+        },
+        {
+          "name": "device-without-battery-property",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\headset",
+              "name": "Headset",
+              "percent": null,
+              "status": null
+            }
+          ],
+          "reading": {
+            "available": false,
+            "overallPercent": null,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": null,
+            "deviceName": "",
+            "unavailableReason": "this headset does not report battery to Windows"
+          }
+        },
+        {
+          "name": "overall-percent-and-charging",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\buds",
+              "name": "Wireless Buds",
+              "percent": 64,
+              "status": 3
+            }
+          ],
+          "reading": {
+            "available": true,
+            "overallPercent": 64,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": true,
+            "deviceName": "Wireless Buds",
+            "unavailableReason": null
+          }
+        },
+        {
+          "name": "per-part-left-right-case",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\left",
+              "name": "Buds Left",
+              "percent": 80,
+              "status": 1
+            },
+            {
+              "deviceId": "BTHENUM\\right",
+              "name": "Buds Right",
+              "percent": 75,
+              "status": 1
+            },
+            {
+              "deviceId": "BTHENUM\\case",
+              "name": "Buds Case",
+              "percent": 90,
+              "status": 3
+            }
+          ],
+          "reading": {
+            "available": true,
+            "overallPercent": null,
+            "leftPercent": 80,
+            "rightPercent": 75,
+            "casePercent": 90,
+            "charging": true,
+            "deviceName": "Buds Left",
+            "unavailableReason": null
+          }
+        },
+        {
+          "name": "token-match-by-id",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\dev-l",
+              "name": "(L)",
+              "percent": 55,
+              "status": 2
+            },
+            {
+              "deviceId": "BTHENUM\\dev-r",
+              "name": "(R)",
+              "percent": 45,
+              "status": 2
+            },
+            {
+              "deviceId": "BTHENUM\\dev_box",
+              "name": "Charging Box",
+              "percent": 88,
+              "status": 1
+            }
+          ],
+          "reading": {
+            "available": true,
+            "overallPercent": null,
+            "leftPercent": 55,
+            "rightPercent": 45,
+            "casePercent": 88,
+            "charging": false,
+            "deviceName": "(L)",
+            "unavailableReason": null
+          }
+        },
+        {
+          "name": "out-of-range-ignored",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\buds",
+              "name": "Buds",
+              "percent": 200,
+              "status": 1
+            }
+          ],
+          "reading": {
+            "available": false,
+            "overallPercent": null,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": null,
+            "deviceName": "",
+            "unavailableReason": "this headset does not report battery to Windows"
+          }
+        },
+        {
+          "name": "blank-name-falls-back",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\buds",
+              "name": "   ",
+              "percent": 42,
+              "status": 2
+            }
+          ],
+          "reading": {
+            "available": true,
+            "overallPercent": 42,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": false,
+            "deviceName": "Bluetooth earphone",
+            "unavailableReason": null
+          }
+        },
+        {
+          "name": "invalid-device-skipped-next-kept",
+          "throw": false,
+          "devices": [
+            {
+              "deviceId": "BTHENUM\\bad",
+              "name": "Bad",
+              "percent": -1,
+              "status": 1
+            },
+            {
+              "deviceId": "BTHENUM\\good",
+              "name": "Good",
+              "percent": 33,
+              "status": 1
+            }
+          ],
+          "reading": {
+            "available": true,
+            "overallPercent": 33,
+            "leftPercent": null,
+            "rightPercent": null,
+            "casePercent": null,
+            "charging": false,
+            "deviceName": "Good",
+            "unavailableReason": null
+          }
+        }
+      ]
+    },
+    "source": "AudioQuietHours, BatteryReader, AudioGuardFactSource, PowerSnapshot"
+  }
+]

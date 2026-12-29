@@ -21,13 +21,23 @@ mod guardian;
 mod journal;
 mod models;
 mod options;
+mod power;
+mod rules;
+mod rules_runtime;
 mod timer;
 mod traits;
 mod versioned_list;
 
 #[cfg(windows)]
 mod backend;
+#[cfg(windows)]
+mod backend_power;
+mod battery;
 
+pub use battery::{
+    AudioBatteryReading, BatteryReader, BluetoothBatteryDevice, BluetoothBatteryDeviceSource,
+    EarphoneBatteryReader, NO_DEVICE_REASON, NOT_REPORTED_REASON,
+};
 pub use clock::{Clock, SystemClock, format_unix_seconds};
 pub use controller::AudioGuardController;
 pub use debouncer::{AudioConnectionDebouncer, DEFAULT_DELAY_SECONDS, DebounceObserver};
@@ -41,6 +51,11 @@ pub use models::{
     JOURNAL_DIRECTORY, JOURNAL_FILE_NAME, journal_path,
 };
 pub use options::ControllerOptions;
+pub use power::{
+    AudioClock, AudioFactSource, AudioGuardFactSource, AudioGuardMode, AudioQuietHours,
+    LocalMoment, PowerListener, PowerSnapshot, PowerWatcher,
+};
+pub use rules::{AudioRuleCoordinator, AudioRuleOptions, MediaKeySender};
 pub use timer::{SystemTimerScheduler, TimerHandle, TimerScheduler};
 pub use traits::{
     AudioGuardObserver, AudioLogger, DeviceListener, DeviceWatcher, EndpointController,
@@ -53,4 +68,8 @@ pub use versioned_list::{
 #[cfg(windows)]
 pub use backend::{
     WindowsDeviceWatcher, WindowsEndpointController, WindowsGuardianProbe, WindowsSessionController,
+};
+#[cfg(windows)]
+pub use backend_power::{
+    SystemAudioClock, WindowsBatteryDeviceSource, WindowsMediaKeySender, WindowsPowerWatcher,
 };

@@ -18,6 +18,8 @@ mod apps_scan;
 mod apps_state;
 mod apps_updates;
 mod audio_guard;
+mod audio_guard_payload;
+mod audio_guard_rules;
 mod boost;
 mod capture_files;
 mod capture_page;
@@ -1235,6 +1237,86 @@ fn audio_guard_undo_last(
     audio_guard::audio_guard_undo_last(&state)
 }
 
+/// Tauri command `audio_guard_toggle_rule` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_toggle_rule(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::toggle_rule(&state, &request)
+}
+
+/// Tauri command `audio_guard_test_rule` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_test_rule(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::test_rule(&state, &request)
+}
+
+/// Tauri command `audio_guard_set_mode` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_set_mode(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::set_mode(&state, &request)
+}
+
+/// Tauri command `audio_guard_set_option` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_set_option(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::set_option(&state, &request)
+}
+
+/// Tauri command `audio_guard_set_cap` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_set_cap(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::set_safe_cap(&state, &request)
+}
+
+/// Tauri command `audio_guard_set_restore_delay` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_set_restore_delay(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::set_restore_delay(&state, &request)
+}
+
+/// Tauri command `audio_guard_set_quiet_hours` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_set_quiet_hours(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::set_quiet_hours(&state, &request)
+}
+
+/// Tauri command `audio_guard_toggle_app` (card V10-R4-02).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_toggle_app(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_rules::toggle_app(&state, &request)
+}
+
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     tauri::Builder::default()
@@ -1415,7 +1497,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard_resume,
             audio_guard_mute_now,
             audio_guard_restore_all,
-            audio_guard_undo_last
+            audio_guard_undo_last,
+            audio_guard_toggle_rule,
+            audio_guard_test_rule,
+            audio_guard_set_mode,
+            audio_guard_set_option,
+            audio_guard_set_cap,
+            audio_guard_set_restore_delay,
+            audio_guard_set_quiet_hours,
+            audio_guard_toggle_app
         ])
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
