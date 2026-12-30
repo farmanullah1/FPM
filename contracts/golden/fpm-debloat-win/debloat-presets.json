@@ -1,0 +1,216 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-presets",
+    "input": {
+      "area": "debloat-presets"
+    },
+    "expected": {
+      "definitions": [
+        {
+          "id": "recommended",
+          "name": "Recommended safe",
+          "description": "Every tweak rated Low risk."
+        },
+        {
+          "id": "privacy",
+          "name": "Privacy focus",
+          "description": "Privacy, AI and search suggestions, excluding High risk."
+        },
+        {
+          "id": "performance",
+          "name": "Performance",
+          "description": "System, multi-tasking and gaming tweaks, excluding High risk."
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal (reference defaults)",
+          "description": "Only the Low-risk appearance and Start menu tweaks."
+        },
+        {
+          "id": "custom",
+          "name": "Custom",
+          "description": "Your own selection."
+        }
+      ],
+      "selections": [
+        {
+          "id": "recommended",
+          "tweakIds": [
+            "win11debloat.EnableDesktopSpotlight",
+            "win11debloat.DisableDesktopSpotlight",
+            "win11debloat.HideDesktopSpotlightIcon",
+            "win11debloat.DisableDVR",
+            "win11debloat.DisableStartRecommended",
+            "win11debloat.DisableStartAllApps",
+            "win11debloat.DisableStartPhoneLink",
+            "win11debloat.DisableBing",
+            "win11debloat.DisableStartWebView2",
+            "win11debloat.EnableDarkMode",
+            "win11debloat.DisableWindowSnapping",
+            "win11debloat.DisableSnapAssist",
+            "win11debloat.DisableSnapLayouts",
+            "win11debloat.HideTabsInAltTab",
+            "win11debloat.Show3TabsInAltTab",
+            "win11debloat.Show5TabsInAltTab",
+            "win11debloat.Show20TabsInAltTab",
+            "win11debloat.TaskbarAlignLeft",
+            "win11debloat.HideSearchTb",
+            "win11debloat.ShowSearchIconTb",
+            "win11debloat.ShowSearchLabelTb",
+            "win11debloat.ShowSearchBoxTb",
+            "win11debloat.HideTaskview",
+            "win11debloat.HideChat",
+            "win11debloat.EnableEndTask",
+            "win11debloat.EnableLastActiveClick",
+            "win11debloat.CombineTaskbarAlways",
+            "win11debloat.CombineMMTaskbarAlways",
+            "win11debloat.CombineTaskbarWhenFull",
+            "win11debloat.CombineMMTaskbarWhenFull",
+            "win11debloat.CombineTaskbarNever",
+            "win11debloat.CombineMMTaskbarNever",
+            "win11debloat.MMTaskbarModeAll",
+            "win11debloat.MMTaskbarModeMainActive",
+            "win11debloat.MMTaskbarModeActive",
+            "win11debloat.ExplorerToHome",
+            "win11debloat.ExplorerToThisPC",
+            "win11debloat.ExplorerToDownloads",
+            "win11debloat.ExplorerToOneDrive",
+            "win11debloat.ShowKnownFileExt",
+            "win11debloat.ShowHiddenFolders",
+            "win11debloat.HideDupliDrive",
+            "win11debloat.HideHome",
+            "win11debloat.HideGallery",
+            "win11debloat.DisableTransparency",
+            "win11debloat.DisableAnimations",
+            "win11debloat.HideOnedrive",
+            "win11debloat.Hide3dObjects",
+            "win11debloat.HideMusic",
+            "win11debloat.AddFoldersToThisPC",
+            "win11debloat.ShowDriveLettersFirst",
+            "win11debloat.ShowDriveLettersLast",
+            "win11debloat.ShowNetworkDriveLettersFirst",
+            "win11debloat.HideDriveLetters",
+            "win11debloat.StartAllAppsCategory",
+            "win11debloat.StartAllAppsGrid",
+            "win11debloat.StartAllAppsList"
+          ]
+        },
+        {
+          "id": "privacy",
+          "tweakIds": [
+            "win11debloat.DisableTelemetry",
+            "win11debloat.DisableSuggestions",
+            "win11debloat.DisableLocationServices",
+            "win11debloat.DisableFindMyDevice",
+            "win11debloat.DisableLockscreenTips",
+            "win11debloat.DisableEdgeAds",
+            "win11debloat.DisableCopilot",
+            "win11debloat.DisableRecall",
+            "win11debloat.DisableClickToDo",
+            "win11debloat.DisableAISvcAutoStart",
+            "win11debloat.DisableStartRecommended",
+            "win11debloat.DisableStartAllApps",
+            "win11debloat.DisableStartPhoneLink",
+            "win11debloat.DisableBing",
+            "win11debloat.DisableStartWebView2",
+            "win11debloat.DisableSettings365Ads",
+            "win11debloat.DisableEdgeAI",
+            "win11debloat.DisableChromeAI",
+            "win11debloat.DisablePaintAI",
+            "win11debloat.DisableNotepadAI",
+            "win11debloat.StartAllAppsCategory",
+            "win11debloat.StartAllAppsGrid",
+            "win11debloat.StartAllAppsList"
+          ]
+        },
+        {
+          "id": "performance",
+          "tweakIds": [
+            "win11debloat.DisableNotifications",
+            "win11debloat.DisableDVR",
+            "win11debloat.RevertContextMenu",
+            "win11debloat.DisableMouseAcceleration",
+            "win11debloat.DisableStickyKeys",
+            "win11debloat.DisableWindowSnapping",
+            "win11debloat.DisableSnapAssist",
+            "win11debloat.DisableSnapLayouts",
+            "win11debloat.HideTabsInAltTab",
+            "win11debloat.Show3TabsInAltTab",
+            "win11debloat.Show5TabsInAltTab",
+            "win11debloat.Show20TabsInAltTab",
+            "win11debloat.DisableStorageSense",
+            "win11debloat.DisableStartupDelay",
+            "win11debloat.DisableFastStartup",
+            "win11debloat.DisableModernStandbyNetworking"
+          ]
+        },
+        {
+          "id": "minimal",
+          "tweakIds": [
+            "win11debloat.EnableDesktopSpotlight",
+            "win11debloat.DisableDesktopSpotlight",
+            "win11debloat.HideDesktopSpotlightIcon",
+            "win11debloat.DisableStartRecommended",
+            "win11debloat.DisableStartAllApps",
+            "win11debloat.DisableStartPhoneLink",
+            "win11debloat.DisableBing",
+            "win11debloat.DisableStartWebView2",
+            "win11debloat.EnableDarkMode",
+            "win11debloat.DisableTransparency",
+            "win11debloat.DisableAnimations",
+            "win11debloat.StartAllAppsCategory",
+            "win11debloat.StartAllAppsGrid",
+            "win11debloat.StartAllAppsList"
+          ]
+        },
+        {
+          "id": "custom",
+          "tweakIds": []
+        }
+      ],
+      "serialize": "{\n  \u0022version\u0022: 1,\n  \u0022tweaks\u0022: [\n    \u0022win11debloat.DisableStartRecommended\u0022,\n    \u0022win11debloat.HideMusic\u0022\n  ],\n  \u0022apps\u0022: [\n    \u0022Microsoft.549981C3F5F10\u0022\n  ]\n}",
+      "parseCases": [
+        {
+          "name": "roundtrip",
+          "input": "{\u0022version\u0022:1,\u0022tweaks\u0022:[\u0022win11debloat.DisableStartRecommended\u0022,\u0022win11debloat.Missing\u0022],\u0022apps\u0022:[\u0022app.missing\u0022]}",
+          "success": true,
+          "error": null,
+          "tweakIds": [
+            "win11debloat.DisableStartRecommended"
+          ],
+          "appIds": [],
+          "warnings": [
+            "Unknown tweak id \u0027win11debloat.Missing\u0027 was ignored.",
+            "Unknown app id \u0027app.missing\u0027 was ignored."
+          ]
+        },
+        {
+          "name": "version-error",
+          "input": "{\u0022version\u0022:2,\u0022tweaks\u0022:[\u0022win11debloat.DisableStartRecommended\u0022],\u0022apps\u0022:[]}",
+          "success": false,
+          "error": "Unsupported preset version 2; this build reads version 1.",
+          "tweakIds": null,
+          "appIds": null,
+          "warnings": null
+        },
+        {
+          "name": "duplicates",
+          "input": "{\u0022version\u0022:1,\u0022tweaks\u0022:[\u0022a\u0022,\u0022a\u0022,\u0022b\u0022],\u0022apps\u0022:[\u0022x\u0022,\u0022x\u0022]}",
+          "success": true,
+          "error": null,
+          "tweakIds": [],
+          "appIds": [],
+          "warnings": [
+            "Unknown tweak id \u0027a\u0027 was ignored.",
+            "Unknown tweak id \u0027a\u0027 was ignored.",
+            "Unknown tweak id \u0027b\u0027 was ignored.",
+            "Unknown app id \u0027x\u0027 was ignored.",
+            "Unknown app id \u0027x\u0027 was ignored."
+          ]
+        }
+      ]
+    },
+    "source": "DebloatPresetCatalog, DebloatPresetFile"
+  }
+]

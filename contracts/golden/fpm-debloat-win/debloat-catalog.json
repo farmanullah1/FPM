@@ -1,0 +1,197 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-catalog",
+    "input": {
+      "area": "debloat-catalog"
+    },
+    "expected": {
+      "version": "1.0",
+      "source": "Win11Debloat (MIT) - https://github.com/Raphire/Win11Debloat",
+      "generatedBy": "tools/debloat_catalog_gen.py",
+      "categoryNames": [
+        "Privacy \u0026 Suggested Content",
+        "System",
+        "Start Menu \u0026 Search",
+        "AI",
+        "Windows Update",
+        "Taskbar",
+        "Appearance",
+        "File Explorer",
+        "Gaming",
+        "Multi-tasking",
+        "Optional Windows Features",
+        "Other"
+      ],
+      "tweakIds": [
+        "win11debloat.DisableTelemetry",
+        "win11debloat.DisableSuggestions",
+        "win11debloat.DisableNotifications",
+        "win11debloat.DisableLocationServices",
+        "win11debloat.DisableFindMyDevice",
+        "win11debloat.DisableLockscreenTips",
+        "win11debloat.EnableDesktopSpotlight",
+        "win11debloat.DisableDesktopSpotlight",
+        "win11debloat.HideDesktopSpotlightIcon",
+        "win11debloat.DisableEdgeAds",
+        "win11debloat.DisableCopilot",
+        "win11debloat.DisableRecall",
+        "win11debloat.DisableClickToDo",
+        "win11debloat.DisableAISvcAutoStart",
+        "win11debloat.DisableDVR",
+        "win11debloat.DisableStartRecommended",
+        "win11debloat.DisableStartAllApps",
+        "win11debloat.DisableStartPhoneLink",
+        "win11debloat.DisableBing",
+        "win11debloat.DisableStartWebView2",
+        "win11debloat.DisableSettings365Ads",
+        "win11debloat.DisableSettingsHome",
+        "win11debloat.DisableEdgeAI",
+        "win11debloat.DisableChromeAI",
+        "win11debloat.DisablePaintAI",
+        "win11debloat.DisableNotepadAI",
+        "win11debloat.EnableDarkMode",
+        "win11debloat.RevertContextMenu",
+        "win11debloat.DisableMouseAcceleration",
+        "win11debloat.DisableStickyKeys",
+        "win11debloat.DisableWindowSnapping",
+        "win11debloat.DisableSnapAssist",
+        "win11debloat.DisableSnapLayouts",
+        "win11debloat.HideTabsInAltTab",
+        "win11debloat.Show3TabsInAltTab",
+        "win11debloat.Show5TabsInAltTab",
+        "win11debloat.Show20TabsInAltTab",
+        "win11debloat.TaskbarAlignLeft",
+        "win11debloat.HideSearchTb",
+        "win11debloat.ShowSearchIconTb",
+        "win11debloat.ShowSearchLabelTb",
+        "win11debloat.ShowSearchBoxTb",
+        "win11debloat.HideTaskview",
+        "win11debloat.DisableWidgets",
+        "win11debloat.HideChat",
+        "win11debloat.DisableStorageSense",
+        "win11debloat.DisableStartupDelay",
+        "win11debloat.DisableFastStartup",
+        "win11debloat.DisableBitlockerAutoEncryption",
+        "win11debloat.DisableModernStandbyNetworking",
+        "win11debloat.EnableEndTask",
+        "win11debloat.EnableLastActiveClick",
+        "win11debloat.CombineTaskbarAlways",
+        "win11debloat.CombineMMTaskbarAlways",
+        "win11debloat.CombineTaskbarWhenFull",
+        "win11debloat.CombineMMTaskbarWhenFull",
+        "win11debloat.CombineTaskbarNever",
+        "win11debloat.CombineMMTaskbarNever",
+        "win11debloat.MMTaskbarModeAll",
+        "win11debloat.MMTaskbarModeMainActive",
+        "win11debloat.MMTaskbarModeActive",
+        "win11debloat.ExplorerToHome",
+        "win11debloat.ExplorerToThisPC",
+        "win11debloat.ExplorerToDownloads",
+        "win11debloat.ExplorerToOneDrive",
+        "win11debloat.ShowKnownFileExt",
+        "win11debloat.ShowHiddenFolders",
+        "win11debloat.HideDupliDrive",
+        "win11debloat.HideHome",
+        "win11debloat.HideGallery",
+        "win11debloat.DisableTransparency",
+        "win11debloat.DisableAnimations",
+        "win11debloat.DisableUpdateASAP",
+        "win11debloat.PreventUpdateAutoReboot",
+        "win11debloat.DisableDriverUpdates",
+        "win11debloat.DisableDeviceAutoAppDownload",
+        "win11debloat.HideOnedrive",
+        "win11debloat.Hide3dObjects",
+        "win11debloat.HideMusic",
+        "win11debloat.AddFoldersToThisPC",
+        "win11debloat.DisableBraveBloat",
+        "win11debloat.EnableWindowsSandbox",
+        "win11debloat.EnableWindowsSubsystemForLinux",
+        "win11debloat.ShowDriveLettersFirst",
+        "win11debloat.ShowDriveLettersLast",
+        "win11debloat.ShowNetworkDriveLettersFirst",
+        "win11debloat.HideDriveLetters",
+        "win11debloat.StartAllAppsCategory",
+        "win11debloat.StartAllAppsGrid",
+        "win11debloat.StartAllAppsList"
+      ],
+      "tweakCount": 90,
+      "appCount": 161,
+      "appSelectedByDefault": 82,
+      "appPresetNames": [
+        "Xbox gaming apps",
+        "OEM software (Acer, ASUS, Dell, HP, Lenovo, LG, MSI, Samsung)"
+      ],
+      "excludedFeatureIds": [
+        "RemoveApps",
+        "Apps",
+        "RemoveGamingApps",
+        "RemoveHPApps",
+        "CreateRestorePoint",
+        "ForceRemoveEdge",
+        "ClearStart",
+        "ClearStartAllUsers",
+        "ReplaceStart",
+        "ReplaceStartAllUsers",
+        "DisableStoreSearchSuggestions",
+        "DisableGameBarIntegration",
+        "DisableDeliveryOptimization",
+        "HideIncludeInLibrary",
+        "HideGiveAccessTo",
+        "HideShare"
+      ],
+      "protectedPackages": [
+        "Microsoft.WindowsStore",
+        "Microsoft.SecHealthUI",
+        "Microsoft.Windows.ShellExperienceHost",
+        "Microsoft.Windows.StartMenuExperienceHost",
+        "Microsoft.DesktopAppInstaller",
+        "Microsoft.VCLibs.140.00",
+        "Microsoft.UI.Xaml"
+      ],
+      "allowedHives": [
+        "HKCU",
+        "HKLM",
+        "HKU"
+      ],
+      "allowedValueTypes": [
+        "DWord",
+        "QWord",
+        "String",
+        "ExpandString",
+        "MultiString",
+        "Binary"
+      ],
+      "validatorCases": [
+        {
+          "name": "valid-embedded",
+          "mutation": "valid",
+          "errors": []
+        },
+        {
+          "name": "tampered-path",
+          "mutation": "path-run",
+          "errors": [
+            "tweak \u0027win11debloat.DisableTelemetry\u0027 path root \u0027Run\u0027 is outside the allow-list"
+          ]
+        },
+        {
+          "name": "protected-app",
+          "mutation": "protected-app",
+          "errors": [
+            "protected package \u0027Microsoft.SecHealthUI\u0027 must never be offered"
+          ]
+        },
+        {
+          "name": "duplicate-id",
+          "mutation": "duplicate-id",
+          "errors": [
+            "duplicate tweak id \u0027win11debloat.DisableTelemetry\u0027",
+            "tweak \u0027win11debloat.DisableTelemetry\u0027 has no referenceFile"
+          ]
+        }
+      ]
+    },
+    "source": "DebloatCatalogLoader, DebloatCatalogValidator"
+  }
+]

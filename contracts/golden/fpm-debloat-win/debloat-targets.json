@@ -1,0 +1,192 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-targets",
+    "input": {
+      "area": "debloat-targets"
+    },
+    "expected": {
+      "profiles": [
+        {
+          "name": "Alice",
+          "sid": "S-1-5-21-100-100",
+          "profilePath": "C:\\Users\\Alice",
+          "isLoaded": false,
+          "isCurrentUser": true
+        },
+        {
+          "name": "Bob",
+          "sid": "S-1-5-21-100-200",
+          "profilePath": "C:\\Users\\Bob",
+          "isLoaded": true,
+          "isCurrentUser": false
+        },
+        {
+          "name": "Carol",
+          "sid": "S-1-5-21-100-300",
+          "profilePath": "C:\\Users\\Carol",
+          "isLoaded": false,
+          "isCurrentUser": false
+        },
+        {
+          "name": "Bad",
+          "sid": "not-a-sid",
+          "profilePath": "C:\\Users\\Bad",
+          "isLoaded": false,
+          "isCurrentUser": false
+        }
+      ],
+      "cases": [
+        {
+          "name": "empty-current",
+          "input": {
+            "token": "",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": "D:\\Users\\Default\\NTUSER.DAT"
+          },
+          "success": true,
+          "message": "",
+          "target": {
+            "token": "current",
+            "kind": "CurrentUser",
+            "displayName": "This account",
+            "mountRoot": "HKCU",
+            "needsLoad": false,
+            "hiveFile": null,
+            "warning": "Changes apply to your signed-in account."
+          }
+        },
+        {
+          "name": "name-current",
+          "input": {
+            "token": "alice",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": "D:\\Users\\Default\\NTUSER.DAT"
+          },
+          "success": true,
+          "message": "",
+          "target": {
+            "token": "current",
+            "kind": "CurrentUser",
+            "displayName": "This account",
+            "mountRoot": "HKCU",
+            "needsLoad": false,
+            "hiveFile": null,
+            "warning": "Changes apply to your signed-in account."
+          }
+        },
+        {
+          "name": "sid-live",
+          "input": {
+            "token": "sid:S-1-5-21-100-200",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": null
+          },
+          "success": true,
+          "message": "",
+          "target": {
+            "token": "sid:S-1-5-21-100-200",
+            "kind": "OtherUser",
+            "displayName": "Bob (signed in, live hive)",
+            "mountRoot": "HKU\\S-1-5-21-100-200",
+            "needsLoad": false,
+            "hiveFile": null,
+            "warning": "This account is signed in. FPM uses its live hive; changes take effect immediately."
+          }
+        },
+        {
+          "name": "name-offline",
+          "input": {
+            "token": "user:carol",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": null
+          },
+          "success": true,
+          "message": "",
+          "target": {
+            "token": "sid:S-1-5-21-100-300",
+            "kind": "OtherUser",
+            "displayName": "Carol",
+            "mountRoot": "HKU\\FPM_S1521100300",
+            "needsLoad": true,
+            "hiveFile": "C:\\Users\\Carol\\NTUSER.DAT",
+            "warning": "Offline profile: the helper loads Carol\u0027s NTUSER.DAT, applies the tweaks, and unloads it in a finally block."
+          }
+        },
+        {
+          "name": "default",
+          "input": {
+            "token": "DEFAULT",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": "D:\\Users\\Default\\NTUSER.DAT"
+          },
+          "success": true,
+          "message": "",
+          "target": {
+            "token": "default",
+            "kind": "DefaultUser",
+            "displayName": "Default user (sysprep)",
+            "mountRoot": "HKU\\FPM_Default",
+            "needsLoad": true,
+            "hiveFile": "D:\\Users\\Default\\NTUSER.DAT",
+            "warning": "SYSPREP TARGET: this changes the profile Windows copies to every new account. Use only while preparing an image; the helper unloads the hive when it finishes."
+          }
+        },
+        {
+          "name": "default-old-os",
+          "input": {
+            "token": "default",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 10239,
+            "defaultHiveFile": "D:\\Users\\Default\\NTUSER.DAT"
+          },
+          "success": false,
+          "message": "The Default user hive is only available on Windows 10 or newer.",
+          "target": null
+        },
+        {
+          "name": "unknown-profile",
+          "input": {
+            "token": "nobody",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": null
+          },
+          "success": false,
+          "message": "No local profile matches \u0027nobody\u0027. Refresh the profile list and try again.",
+          "target": null
+        },
+        {
+          "name": "invalid-sid",
+          "input": {
+            "token": "bad",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": null
+          },
+          "success": false,
+          "message": "That profile has an invalid SID.",
+          "target": null
+        },
+        {
+          "name": "too-long",
+          "input": {
+            "token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "currentSid": "S-1-5-21-100-100",
+            "osBuild": 22631,
+            "defaultHiveFile": null
+          },
+          "success": false,
+          "message": "Choose a local profile name or SID.",
+          "target": null
+        }
+      ]
+    },
+    "source": "DebloatTargetResolver"
+  }
+]

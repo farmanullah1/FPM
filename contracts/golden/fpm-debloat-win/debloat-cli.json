@@ -1,0 +1,138 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-cli",
+    "input": {
+      "area": "debloat-cli"
+    },
+    "expected": {
+      "isDebloatCommand": [
+        {
+          "args": [
+            "app.exe",
+            "--DEBLOAT"
+          ],
+          "result": true
+        },
+        {
+          "args": [
+            "app.exe",
+            "--clean"
+          ],
+          "result": false
+        }
+      ],
+      "commandLine": [
+        {
+          "name": "minimal",
+          "args": [
+            "--debloat",
+            "--tweaks",
+            " a, b ,a",
+            "--dry-run"
+          ],
+          "success": true,
+          "error": null,
+          "options": {
+            "dryRun": true,
+            "silent": false,
+            "acceptRisk": false,
+            "preset": null,
+            "tweaks": [
+              "a",
+              "b"
+            ],
+            "apps": [],
+            "user": "current"
+          }
+        },
+        {
+          "name": "preset-user",
+          "args": [
+            "--debloat",
+            "--preset",
+            "PRIVACY",
+            "--user",
+            "sid:S-1-5",
+            "--accept-risk"
+          ],
+          "success": true,
+          "error": null,
+          "options": {
+            "dryRun": false,
+            "silent": false,
+            "acceptRisk": true,
+            "preset": "privacy",
+            "tweaks": [],
+            "apps": [],
+            "user": "sid:S-1-5"
+          }
+        },
+        {
+          "name": "silent-no-risk",
+          "args": [
+            "--debloat",
+            "--silent",
+            "--preset",
+            "minimal"
+          ],
+          "success": false,
+          "error": "--silent requires --accept-risk. Nothing was changed.",
+          "options": null
+        },
+        {
+          "name": "missing-selection",
+          "args": [
+            "--debloat"
+          ],
+          "success": false,
+          "error": "Choose --preset, --tweaks or --apps.",
+          "options": null
+        },
+        {
+          "name": "apps-only",
+          "args": [
+            "--debloat",
+            "--apps",
+            "app.one"
+          ],
+          "success": false,
+          "error": "App removal is not enabled; --apps can only accompany a tweak selection.",
+          "options": null
+        },
+        {
+          "name": "unknown-preset",
+          "args": [
+            "--debloat",
+            "--preset",
+            "everything"
+          ],
+          "success": false,
+          "error": "Unknown preset \u0027everything\u0027. Use recommended, privacy, performance, minimal, custom.",
+          "options": null
+        },
+        {
+          "name": "unknown-option",
+          "args": [
+            "--debloat",
+            "--force"
+          ],
+          "success": false,
+          "error": "Unknown debloat option \u0027--force\u0027.",
+          "options": null
+        },
+        {
+          "name": "missing-value",
+          "args": [
+            "--debloat",
+            "--tweaks"
+          ],
+          "success": false,
+          "error": "--tweaks needs a comma-separated id list.",
+          "options": null
+        }
+      ]
+    },
+    "source": "DebloatCommandLine"
+  }
+]

@@ -1,0 +1,378 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-restore-guard",
+    "input": {
+      "area": "debloat-restore-guard"
+    },
+    "expected": {
+      "restoreGuard": [
+        {
+          "name": "own-target",
+          "input": {
+            "tweak": {
+              "id": "win11debloat.DisableStartRecommended",
+              "category": "Start Menu \u0026 Search",
+              "title": "Disable Start Recommended",
+              "description": "Ported from Win11Debloat Regfiles/Disable_Start_Recommended.reg. Reversible; the engine snapshots the previous state.",
+              "risk": "Low",
+              "os": {
+                "win11": {
+                  "minBuild": 22621,
+                  "maxBuild": null
+                }
+              },
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "appliesTo": "CurrentUser",
+              "actions": [
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                }
+              ],
+              "revert": [
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "IsEducationEnvironment",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Start_Layout",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKCU",
+                  "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+                }
+              ],
+              "revertNote": "",
+              "detect": [
+                {
+                  "type": "RegistryEquals",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                }
+              ],
+              "tags": [
+                "start-menu-\u0026-search",
+                "win11debloat"
+              ],
+              "referenceFile": "Regfiles/Disable_Start_Recommended.reg"
+            },
+            "state": {
+              "hive": "HKCU",
+              "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+              "name": "HideRecommendedSection",
+              "existed": true,
+              "valueType": "DWord",
+              "value": 0
+            }
+          },
+          "refusal": null
+        },
+        {
+          "name": "foreign-name",
+          "input": {
+            "tweak": {
+              "id": "win11debloat.DisableStartRecommended",
+              "category": "Start Menu \u0026 Search",
+              "title": "Disable Start Recommended",
+              "description": "Ported from Win11Debloat Regfiles/Disable_Start_Recommended.reg. Reversible; the engine snapshots the previous state.",
+              "risk": "Low",
+              "os": {
+                "win11": {
+                  "minBuild": 22621,
+                  "maxBuild": null
+                }
+              },
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "appliesTo": "CurrentUser",
+              "actions": [
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                }
+              ],
+              "revert": [
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "IsEducationEnvironment",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKLM",
+                  "path": "SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Start_Layout",
+                  "valueType": "DWord",
+                  "value": 0,
+                  "hive": "HKCU",
+                  "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+                }
+              ],
+              "revertNote": "",
+              "detect": [
+                {
+                  "type": "RegistryEquals",
+                  "name": "HideRecommendedSection",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCU",
+                  "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer"
+                }
+              ],
+              "tags": [
+                "start-menu-\u0026-search",
+                "win11debloat"
+              ],
+              "referenceFile": "Regfiles/Disable_Start_Recommended.reg"
+            },
+            "state": {
+              "hive": "HKCU",
+              "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+              "name": "Other",
+              "existed": true,
+              "valueType": "DWord",
+              "value": 0
+            }
+          },
+          "refusal": "Restore value \u0027Other\u0027 is not a target of \u0027win11debloat.DisableStartRecommended\u0027."
+        },
+        {
+          "name": "hku-default",
+          "input": {
+            "tweak": {
+              "id": "guard.tweak",
+              "category": "System",
+              "title": "Guard",
+              "description": "",
+              "risk": "Low",
+              "os": {},
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "appliesTo": "CurrentUser",
+              "actions": [
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "Default\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "S-1-5-21-1\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Y",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCR",
+                  "path": "Software\\X"
+                }
+              ],
+              "revert": [],
+              "revertNote": "",
+              "detect": [],
+              "tags": [],
+              "referenceFile": ""
+            },
+            "state": {
+              "hive": "HKU",
+              "path": "Default\\Software\\Test",
+              "name": "Value",
+              "existed": true,
+              "valueType": "DWord",
+              "value": 0
+            }
+          },
+          "refusal": null
+        },
+        {
+          "name": "hku-other",
+          "input": {
+            "tweak": {
+              "id": "guard.tweak",
+              "category": "System",
+              "title": "Guard",
+              "description": "",
+              "risk": "Low",
+              "os": {},
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "appliesTo": "CurrentUser",
+              "actions": [
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "Default\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "S-1-5-21-1\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Y",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCR",
+                  "path": "Software\\X"
+                }
+              ],
+              "revert": [],
+              "revertNote": "",
+              "detect": [],
+              "tags": [],
+              "referenceFile": ""
+            },
+            "state": {
+              "hive": "HKU",
+              "path": "S-1-5-21-1\\Software\\Test",
+              "name": "Value",
+              "existed": true,
+              "valueType": "DWord",
+              "value": 0
+            }
+          },
+          "refusal": "Restore state uses a hive outside the allow-list."
+        },
+        {
+          "name": "hive-disallowed",
+          "input": {
+            "tweak": {
+              "id": "guard.tweak",
+              "category": "System",
+              "title": "Guard",
+              "description": "",
+              "risk": "Low",
+              "os": {},
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "appliesTo": "CurrentUser",
+              "actions": [
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "Default\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Value",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKU",
+                  "path": "S-1-5-21-1\\Software\\Test"
+                },
+                {
+                  "type": "RegistrySet",
+                  "name": "Y",
+                  "valueType": "DWord",
+                  "value": 1,
+                  "hive": "HKCR",
+                  "path": "Software\\X"
+                }
+              ],
+              "revert": [],
+              "revertNote": "",
+              "detect": [],
+              "tags": [],
+              "referenceFile": ""
+            },
+            "state": {
+              "hive": "HKCR",
+              "path": "Software\\X",
+              "name": "Y",
+              "existed": true,
+              "valueType": "DWord",
+              "value": 0
+            }
+          },
+          "refusal": "Restore state uses a hive outside the allow-list."
+        }
+      ]
+    },
+    "source": "DebloatRestoreGuard"
+  }
+]

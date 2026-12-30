@@ -1,0 +1,76 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-detect-cancelled",
+    "input": {
+      "area": "debloat-engine-detect-cancelled"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "detect-cancelled",
+          "input": {
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "createRestorePoint": true,
+            "targetUser": "",
+            "script": {
+              "detect": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": false,
+                  "cancelled": true,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "declined",
+                  "values": []
+                }
+              },
+              "apply": {},
+              "revert": {}
+            },
+            "restorePoint": null,
+            "undo": false
+          },
+          "expected": {
+            "returned": {
+              "completed": false,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "Administrator permission was declined before anything changed.",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [],
+              "backupPathEmpty": true
+            },
+            "latestExists": true,
+            "backupFileExists": false,
+            "restorePointCalls": 0,
+            "detectCalls": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "applyCalls": [],
+            "revertCalls": [],
+            "undo": null,
+            "undoAgain": null,
+            "latestAfterUndo": {
+              "completed": false,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "Administrator permission was declined before anything changed.",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [],
+              "backupPathEmpty": true
+            }
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

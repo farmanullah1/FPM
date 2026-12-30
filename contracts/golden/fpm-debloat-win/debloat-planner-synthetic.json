@@ -1,0 +1,337 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-planner-synthetic",
+    "input": {
+      "area": "debloat-planner-synthetic"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "synthetic-order-conflict-os",
+          "input": {
+            "source": "inline",
+            "catalog": {
+              "version": "1.0",
+              "source": "",
+              "generatedBy": "",
+              "categories": [
+                {
+                  "id": "a",
+                  "name": "Alpha"
+                },
+                {
+                  "id": "b",
+                  "name": "Beta"
+                }
+              ],
+              "tweaks": [
+                {
+                  "id": "z.tweak",
+                  "category": "Beta",
+                  "title": "z.tweak",
+                  "description": "",
+                  "risk": "Low",
+                  "os": {},
+                  "requiresReboot": false,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 2,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 2,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "RegistryEquals",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 2,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                },
+                {
+                  "id": "a.tweak",
+                  "category": "Alpha",
+                  "title": "a.tweak",
+                  "description": "",
+                  "risk": "Medium",
+                  "os": {},
+                  "requiresReboot": true,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "RegistryEquals",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                },
+                {
+                  "id": "b.tweak",
+                  "category": "Alpha",
+                  "title": "b.tweak",
+                  "description": "",
+                  "risk": "Low",
+                  "os": {},
+                  "requiresReboot": false,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "RegistrySet",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "RegistryEquals",
+                      "name": "One",
+                      "valueType": "DWord",
+                      "value": 1,
+                      "hive": "HKCU",
+                      "path": "Software\\A"
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                },
+                {
+                  "id": "protected",
+                  "category": "Beta",
+                  "title": "protected",
+                  "description": "",
+                  "risk": "Low",
+                  "os": {},
+                  "requiresReboot": false,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "AppxRemove",
+                      "packageId": "Microsoft.SecHealthUI",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "AppxRemove",
+                      "packageId": "Microsoft.SecHealthUI",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "AppxAbsent",
+                      "packageId": "Microsoft.SecHealthUI",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                },
+                {
+                  "id": "keydel",
+                  "category": "Beta",
+                  "title": "keydel",
+                  "description": "",
+                  "risk": "Low",
+                  "os": {},
+                  "requiresReboot": false,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "RegistryKeyDelete",
+                      "hive": "HKCU",
+                      "path": "Software\\X"
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "RegistryKeyDelete",
+                      "hive": "HKCU",
+                      "path": "Software\\X"
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "RegistryKeyAbsent",
+                      "hive": "HKCU",
+                      "path": "Software\\X"
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                },
+                {
+                  "id": "appx",
+                  "category": "Beta",
+                  "title": "appx",
+                  "description": "",
+                  "risk": "Low",
+                  "os": {},
+                  "requiresReboot": false,
+                  "requiresExplorerRestart": false,
+                  "appliesTo": "CurrentUser",
+                  "actions": [
+                    {
+                      "type": "AppxRemove",
+                      "packageId": "Other.App",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "revert": [
+                    {
+                      "type": "AppxRemove",
+                      "packageId": "Other.App",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "revertNote": "",
+                  "detect": [
+                    {
+                      "type": "AppxAbsent",
+                      "packageId": "Other.App",
+                      "hive": "",
+                      "path": ""
+                    }
+                  ],
+                  "tags": [],
+                  "referenceFile": ""
+                }
+              ],
+              "apps": [],
+              "appPresets": [],
+              "excludedFeatures": []
+            },
+            "tweakIds": [
+              "z.tweak",
+              "a.tweak",
+              "b.tweak",
+              "protected",
+              "keydel",
+              "appx",
+              "missing"
+            ],
+            "osBuild": 22000,
+            "isWindows11": true
+          },
+          "expected": {
+            "items": [
+              {
+                "id": "a.tweak",
+                "status": "SkippedConflict",
+                "reason": "Conflicts with another selected tweak: HKCU\\Software\\A\\One (with b.tweak, z.tweak). Choose one alternative."
+              },
+              {
+                "id": "b.tweak",
+                "status": "SkippedConflict",
+                "reason": "Conflicts with another selected tweak: HKCU\\Software\\A\\One (with a.tweak, z.tweak). Choose one alternative."
+              },
+              {
+                "id": "appx",
+                "status": "SkippedUnsupported",
+                "reason": "App package removal is handled by the Apps flow, not the registry executor."
+              },
+              {
+                "id": "keydel",
+                "status": "SkippedUnsupported",
+                "reason": "Key deletion needs a typed key snapshot; not supported by this engine yet."
+              },
+              {
+                "id": "protected",
+                "status": "SkippedProtected",
+                "reason": "The tweak targets a protected package."
+              },
+              {
+                "id": "z.tweak",
+                "status": "SkippedConflict",
+                "reason": "Conflicts with another selected tweak: HKCU\\Software\\A\\One (with a.tweak, b.tweak). Choose one alternative."
+              },
+              {
+                "id": "missing",
+                "status": "SkippedUnsupported",
+                "reason": "Unknown tweak id."
+              }
+            ],
+            "runnableIds": [],
+            "requiresReboot": false,
+            "requiresExplorerRestart": false,
+            "hasHighRisk": false
+          }
+        }
+      ]
+    },
+    "source": "DebloatPlanner, DebloatConflicts"
+  }
+]

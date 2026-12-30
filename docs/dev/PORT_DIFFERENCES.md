@@ -462,3 +462,19 @@ audio mute/restore from tray or hotkey.
 - Debloat commands (`ApplyTweak`, `RevertTweak`, `DetectTweak`) and the registry engine, deferred to V10-R4-05.
 - UIA page audit: this card has no page (the helper is a windowless one-shot server); verification is by Rust golden/behaviour tests and the `pipe_acl` integration test.
 - Light/Dark screenshots, other locales, `cargo geiger`, GitHub CI and push.
+
+## Windows debloat engine (card V10-R4-05)
+
+| Area | C# oracle | Rust port | Evidence / notes |
+|---|---|---|---|
+| Run id and timestamps | `DebloatEngine` builds `RunId` as local `yyyyMMdd-HHmmss-` plus 6 hex characters of a new GUID; timestamps use `DateTime.UtcNow` | `new_run_id` uses UTC `YYYYMMDD-HHMMSS-` plus a process-local 6-hex-digit counter; engine records timestamps as UTC `YYYY-MM-DDTHH:MM:SSZ`, and backup headers use UTC `YYYY-MM-DD HH:MM:SS` | Dynamic values are normalized (`<runId>`) in golden replay; all deterministic fields match the oracle |
+| Registry and hive access | `Registry`/`RegistryKey` and P/Invoke `RegLoadKey`/`RegUnLoadKey` in the helper | All registry reads/writes/deletes, key-existence checks, hive load/unload and OS build reads go through audited `fpm-win` wrappers in `registry_ops.rs`; `unsafe` stays in `fpm-win` | Golden/helper behaviour tests use in-memory fakes; real registry/hive writes were not run in this session |
+| Helper debloat commands | `DebloatCommands` calls the C# debloat engine and C# registry/DISM helpers | `fpm-helper/src/debloat.rs` maps `ApplyTweak`/`RevertTweak`/`DetectTweak` to the shared `fpm-debloat-win` engine; unsupported actions are refused before capture; DISM feature operations use audited fixed-argument `run_fixed` (`dism.exe`, 120 s timeout); non-Windows builds return unavailable | Parity messages/flow covered by 9 helper behaviour tests; live elevated run and real DISM not tested |
+
+## Not checked in V10-R4-05
+
+- Real registry writes/deletes and `RegLoadKey`/`RegUnLoadKey` on another user's loaded or unloaded hive through the helper.
+- Real DISM feature enable/disable and live elevated/UAC launch of `fpm-helper` with a real `FPM.exe` pipe exchange.
+- Real System Restore point, SFC, DISM, CHKDSK and hosts operations from the debloat engine.
+- UIA page audit: this card has no page (the Windows debloat UI and CLI are card V10-R4-06); verification is by golden, helper behaviour and C#/Rust tests.
+- Light/Dark screenshots, other locales, `cargo geiger`, GitHub CI and push.

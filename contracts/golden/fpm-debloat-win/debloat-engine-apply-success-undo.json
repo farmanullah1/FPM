@@ -1,0 +1,167 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-apply-success-undo",
+    "input": {
+      "area": "debloat-engine-apply-success-undo"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "apply-success-undo",
+          "input": {
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "createRestorePoint": true,
+            "targetUser": "sid:S-1-5-21-333",
+            "script": {
+              "detect": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": false,
+                  "message": "Not applied.",
+                  "values": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              "apply": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Applied.",
+                  "values": []
+                }
+              },
+              "revert": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Run restore point text.",
+                  "values": []
+                }
+              }
+            },
+            "restorePoint": {
+              "success": true,
+              "cancelled": false,
+              "rolledBack": false,
+              "detected": null,
+              "message": "Created.",
+              "values": []
+            },
+            "undo": true
+          },
+          "expected": {
+            "returned": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "sid:S-1-5-21-333",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableStartRecommended",
+                  "title": "Disable Start Recommended",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            },
+            "latestExists": true,
+            "backupFileExists": true,
+            "restorePointCalls": 0,
+            "detectCalls": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "applyCalls": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "revertCalls": [
+              {
+                "tweakId": "win11debloat.DisableStartRecommended",
+                "before": [
+                  {
+                    "hive": "HKCU",
+                    "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                    "name": "Value",
+                    "existed": true,
+                    "valueType": "DWord",
+                    "value": 1
+                  }
+                ],
+                "targetUser": "sid:S-1-5-21-333"
+              }
+            ],
+            "undo": {
+              "success": true,
+              "cancelled": false,
+              "rolledBack": false,
+              "message": "Restored 1 tweak(s) from run \u003CrunId\u003E."
+            },
+            "undoAgain": {
+              "success": false,
+              "cancelled": false,
+              "rolledBack": false,
+              "message": "That run has already been undone."
+            },
+            "latestAfterUndo": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": true,
+              "failureMessage": "",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "sid:S-1-5-21-333",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableStartRecommended",
+                  "title": "Disable Start Recommended",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            }
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

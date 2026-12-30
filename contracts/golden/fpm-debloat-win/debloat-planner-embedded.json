@@ -1,0 +1,84 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-planner-embedded",
+    "input": {
+      "area": "debloat-planner-embedded"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "embedded-conflict",
+          "input": {
+            "source": "embedded",
+            "catalog": null,
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended",
+              "win11debloat.DisableStartAllApps"
+            ],
+            "osBuild": 22631,
+            "isWindows11": true
+          },
+          "expected": {
+            "items": [
+              {
+                "id": "win11debloat.DisableStartAllApps",
+                "status": "SkippedOs",
+                "reason": "Needs build 26200 or newer."
+              },
+              {
+                "id": "win11debloat.DisableStartRecommended",
+                "status": "Ready",
+                "reason": ""
+              }
+            ],
+            "runnableIds": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "requiresReboot": false,
+            "requiresExplorerRestart": true,
+            "hasHighRisk": false
+          }
+        },
+        {
+          "name": "embedded-mixed-gates",
+          "input": {
+            "source": "embedded",
+            "catalog": null,
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended",
+              "win11debloat.DisableWidgets",
+              "win11debloat.Unknown"
+            ],
+            "osBuild": 19045,
+            "isWindows11": false
+          },
+          "expected": {
+            "items": [
+              {
+                "id": "win11debloat.DisableStartRecommended",
+                "status": "SkippedOs",
+                "reason": "Only applies to Windows 11."
+              },
+              {
+                "id": "win11debloat.DisableWidgets",
+                "status": "SkippedUnsupported",
+                "reason": "App package removal is handled by the Apps flow, not the registry executor."
+              },
+              {
+                "id": "win11debloat.Unknown",
+                "status": "SkippedUnsupported",
+                "reason": "Unknown tweak id."
+              }
+            ],
+            "runnableIds": [],
+            "requiresReboot": false,
+            "requiresExplorerRestart": false,
+            "hasHighRisk": false
+          }
+        }
+      ]
+    },
+    "source": "DebloatPlanner, DebloatConflicts"
+  }
+]

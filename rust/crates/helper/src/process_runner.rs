@@ -17,6 +17,10 @@ pub struct FixedOutcome {
     pub success: bool,
     /// Combined failure/success output (stderr when present, else stdout).
     pub detail: String,
+    /// Captured standard output text.
+    pub stdout: String,
+    /// Captured standard error text.
+    pub stderr: String,
     /// Process exit code when the process exited normally.
     pub exit_code: Option<i32>,
     /// True when the process had to be killed after the timeout.
@@ -212,7 +216,7 @@ pub fn handle_enable_sandbox(request: &HelperRequest) -> HelperResponse {
     }
 }
 
-fn run_fixed(
+pub(crate) fn run_fixed(
     program: &str,
     arguments: &[&str],
     timeout: Duration,
@@ -233,6 +237,8 @@ fn run_fixed(
         return FixedOutcome {
             success: false,
             detail: format!("Could not start {program}."),
+            stdout: String::new(),
+            stderr: String::new(),
             exit_code: None,
             timed_out: false,
             started: false,
@@ -277,20 +283,24 @@ fn run_fixed(
         return FixedOutcome {
             success: false,
             detail: format!("{program} timed out."),
+            stdout: String::new(),
+            stderr: String::new(),
             exit_code: None,
             timed_out: true,
             started: true,
         };
     };
     let detail = if stderr.trim().is_empty() {
-        stdout
+        stdout.clone()
     } else {
-        stderr
+        stderr.clone()
     };
     let success = status.success() || (allow_reboot_exit && status.code() == Some(3010));
     FixedOutcome {
         success,
         detail,
+        stdout,
+        stderr,
         exit_code: status.code(),
         timed_out: false,
         started: true,

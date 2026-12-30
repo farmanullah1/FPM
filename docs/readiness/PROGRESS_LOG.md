@@ -5139,3 +5139,22 @@ commands deferred to V10-R4-05 with honest unavailable failure, medium integrity
 stop/start; real SFC/DISM/CHKDSK runs, real System Restore point and real hosts-file writes; debloat
 commands/engine (V10-R4-05); UIA page audit (no page in this card); Light/Dark screenshots, other locales,
 `cargo geiger`, GitHub CI and push. **Next card:** V10-R4-05 (Windows debloat engine).
+
+## V10-R4-05 Windows debloat engine (2026-12-30)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-debloat-win`: `catalog.rs` (embedded catalog load/validation), `model.rs` + `state.rs` (catalog/action/probe/plan/run/helper types), `planner.rs` (conflicts/order/selection), `presets.rs` + `preset_file.rs`, `targets.rs` (current user, SID, default profile, offline hive), `restore_guard.rs`, `command_line.rs`, `page.rs`, `journal.rs` (journal + registry backup), `engine.rs` + `clock.rs` (detect/apply/rollback/undo/restore point), `helper_registry.rs` + `helper.rs` (catalog-scoped helper commands); crate keeps `#![forbid(unsafe_code)]` and no network |
+| Windows backend | `fpm-win/src/registry_ops.rs` adds audited typed registry read/write/delete, key existence, `RegLoadKey`/`RegUnLoadKey` and `os_build_number`; all `unsafe` blocks have `// SAFETY:`; `fpm-helper/src/debloat.rs` implements registry/DISM/ProfileList/offline-hive adapters and `dispatch.rs` routes `ApplyTweak`/`RevertTweak`/`DetectTweak` to `fpm-debloat-win` |
+| Golden vectors | `contracts/golden/fpm-debloat-win/*.json` (18 files / 1 vector each, 18 behaviours; `fpm-debloat-win` 18 files / 18 vectors; totals **125 files / 226 vectors**) from `DebloatGoldenR405{Core,Ui,Page,Engine}Tests`; full C# tests compare them in normal mode; Rust `fpm-debloat-win` **18 tests pass** (`golden_core` 5, `golden_page` 2, `golden_engine` 1 over 9 cases, `golden_coverage` 1 over 18 behaviours, `helper_behaviour`/`helper_offline` 9) |
+| Helper | `fpm-helper` debloat commands now execute the shared engine; `fpm-helper` golden protocol 3/3 and behaviour 7/7 tests pass; unsupported actions refused before capture; restore guard and undo flow match the oracle |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; full `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` (compares golden vectors) | Build 0 warnings / 0 errors; tests **1367 passed / 0 failed** |
+| Rust gates | `cargo fmt --all -- --check`; workspace clippy `--all-targets --locked --offline -- -D warnings`; workspace tests `--locked --offline` | fmt 0; clippy 0; tests **138 suites / 569 passed / 0 failed** |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 after removing generated `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 19 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-05): UTC run-id suffix/counter and UTC timestamp
+format, audited `fpm-win` registry/hive wrappers, and helper adapters over fixed-argument `dism.exe`.
+**Not checked:** real registry writes/deletes and hive load/unload through the helper, real DISM feature
+enable/disable, a live elevated/UAC helper launch and pipe exchange, real restore point/SFC/DISM/CHKDSK/hosts
+operations, UIA (no page in this card), Light/Dark screenshots, other locales, `cargo geiger`, CI and push.
+**Next card:** V10-R4-06 (Windows debloat UI and CLI).

@@ -6,7 +6,6 @@ use std::marker::PhantomData;
 
 use serde::de::{self, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use serde_json::Value;
 
 /// Maximum request line size accepted from a client (C# `MaxRequestBytes`).
 pub const MAX_REQUEST_BYTES: usize = 8192;
@@ -167,22 +166,7 @@ pub struct TroubleshootRequest {
 }
 
 /// One registry value's exact state (C# `RegistryValueState`).
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase", default)]
-pub struct RegistryValueState {
-    /// Logical hive name.
-    pub hive: String,
-    /// Registry key path.
-    pub path: String,
-    /// Value name.
-    pub name: String,
-    /// True when the value existed before the change.
-    pub existed: bool,
-    /// Value type name.
-    pub value_type: String,
-    /// JSON value.
-    pub value: Option<Value>,
-}
+pub use fpm_debloat_win::RegistryValueState;
 
 /// One request line on the helper pipe (C# `HelperRequest`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

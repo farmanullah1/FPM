@@ -1,0 +1,76 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-already-applied",
+    "input": {
+      "area": "debloat-engine-already-applied"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "already-applied",
+          "input": {
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "createRestorePoint": true,
+            "targetUser": "",
+            "script": {
+              "detect": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": true,
+                  "message": "Already applied.",
+                  "values": []
+                }
+              },
+              "apply": {},
+              "revert": {}
+            },
+            "restorePoint": null,
+            "undo": false
+          },
+          "expected": {
+            "returned": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "Every selected tweak is already applied.",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [],
+              "backupPathEmpty": true
+            },
+            "latestExists": true,
+            "backupFileExists": false,
+            "restorePointCalls": 0,
+            "detectCalls": [
+              "win11debloat.DisableStartRecommended"
+            ],
+            "applyCalls": [],
+            "revertCalls": [],
+            "undo": null,
+            "undoAgain": null,
+            "latestAfterUndo": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "Every selected tweak is already applied.",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [],
+              "backupPathEmpty": true
+            }
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

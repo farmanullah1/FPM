@@ -9,6 +9,7 @@
 #![forbid(unsafe_code)]
 
 pub mod clean;
+pub mod debloat;
 pub mod dispatch;
 pub mod hosts;
 pub mod policy;

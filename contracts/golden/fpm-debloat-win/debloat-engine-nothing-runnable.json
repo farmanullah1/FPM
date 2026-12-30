@@ -1,0 +1,54 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-nothing-runnable",
+    "input": {
+      "area": "debloat-engine-nothing-runnable"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "nothing-runnable",
+          "input": {
+            "tweakIds": [
+              "missing.id"
+            ],
+            "createRestorePoint": true,
+            "targetUser": "",
+            "script": {
+              "detect": {},
+              "apply": {},
+              "revert": {}
+            },
+            "restorePoint": null,
+            "undo": false
+          },
+          "expected": {
+            "returned": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "Nothing to apply: every selected tweak was skipped.",
+              "restorePointStatus": "",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "entries": [],
+              "backupPathEmpty": true
+            },
+            "latestExists": false,
+            "backupFileExists": false,
+            "restorePointCalls": 0,
+            "detectCalls": [],
+            "applyCalls": [],
+            "revertCalls": [],
+            "undo": null,
+            "undoAgain": null,
+            "latestAfterUndo": null
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

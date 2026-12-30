@@ -1,0 +1,13 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-journal",
+    "input": {
+      "area": "debloat-journal"
+    },
+    "expected": {
+      "backup": "Windows Registry Editor Version 5.00\n; FPM debloat backup 2026-12-30 10:11:12 UTC\n\n[HKEY_CURRENT_USER\\Software\\Test]\n\u0022Str\\\u0022Name\u0022=\u0022hello\u0022\n\u0022Bin\u0022=hex:00,ff,10\n\u0022Expand\u0022=hex(2):25,00,54,00,45,00,4d,00,50,00,25,00,00,00\n\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Test]\n\u0022Dword\u0022=dword:0000001a\n\u0022Qword\u0022=hex(b):0000000100000001\n\n[HKEY_USERS\\Default\\Software\\Test]\n\u0022Multi\u0022=hex(7):61,00,00,00,62,00,00,00\n"
+    },
+    "source": "DebloatRegBackup, DebloatJournalStore"
+  }
+]

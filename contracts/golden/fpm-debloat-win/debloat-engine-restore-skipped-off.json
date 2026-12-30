@@ -1,0 +1,142 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-restore-skipped-off",
+    "input": {
+      "area": "debloat-engine-restore-skipped-off"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "restore-skipped-off",
+          "input": {
+            "tweakIds": [
+              "win11debloat.DisableTelemetry"
+            ],
+            "createRestorePoint": false,
+            "targetUser": "",
+            "script": {
+              "detect": {
+                "win11debloat.DisableTelemetry": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": false,
+                  "message": "Not applied.",
+                  "values": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableTelemetry",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              "apply": {
+                "win11debloat.DisableTelemetry": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Applied.",
+                  "values": []
+                }
+              },
+              "revert": {
+                "win11debloat.DisableTelemetry": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "restore not called",
+                  "values": []
+                }
+              }
+            },
+            "restorePoint": {
+              "success": true,
+              "cancelled": false,
+              "rolledBack": false,
+              "detected": null,
+              "message": "",
+              "values": []
+            },
+            "undo": false
+          },
+          "expected": {
+            "returned": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "",
+              "restorePointStatus": "Skipped: turned off for this run",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableTelemetry",
+                  "title": "Disable Telemetry",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableTelemetry",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            },
+            "latestExists": true,
+            "backupFileExists": true,
+            "restorePointCalls": 0,
+            "detectCalls": [
+              "win11debloat.DisableTelemetry"
+            ],
+            "applyCalls": [
+              "win11debloat.DisableTelemetry"
+            ],
+            "revertCalls": [],
+            "undo": null,
+            "undoAgain": null,
+            "latestAfterUndo": {
+              "completed": true,
+              "rolledBack": false,
+              "undone": false,
+              "failureMessage": "",
+              "restorePointStatus": "Skipped: turned off for this run",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": false,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableTelemetry",
+                  "title": "Disable Telemetry",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableTelemetry",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            }
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

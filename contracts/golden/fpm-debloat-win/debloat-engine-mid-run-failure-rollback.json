@@ -1,0 +1,196 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-engine-mid-run-failure-rollback",
+    "input": {
+      "area": "debloat-engine-mid-run-failure-rollback"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "mid-run-failure-rollback",
+          "input": {
+            "tweakIds": [
+              "win11debloat.DisableStartRecommended",
+              "win11debloat.DisableDVR"
+            ],
+            "createRestorePoint": true,
+            "targetUser": "",
+            "script": {
+              "detect": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": false,
+                  "message": "Not applied.",
+                  "values": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                },
+                "win11debloat.DisableDVR": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": false,
+                  "message": "Not applied.",
+                  "values": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableDVR",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              "apply": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Applied.",
+                  "values": []
+                },
+                "win11debloat.DisableDVR": {
+                  "success": false,
+                  "cancelled": false,
+                  "rolledBack": true,
+                  "detected": null,
+                  "message": "denied by policy",
+                  "values": []
+                }
+              },
+              "revert": {
+                "win11debloat.DisableStartRecommended": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Restored.",
+                  "values": []
+                },
+                "win11debloat.DisableDVR": {
+                  "success": true,
+                  "cancelled": false,
+                  "rolledBack": false,
+                  "detected": null,
+                  "message": "Restored.",
+                  "values": []
+                }
+              }
+            },
+            "restorePoint": null,
+            "undo": true
+          },
+          "expected": {
+            "returned": {
+              "completed": false,
+              "rolledBack": true,
+              "undone": false,
+              "failureMessage": "\u0027Disable DVR\u0027 failed: denied by policy (the tweak\u0027s own partial changes were restored)",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableStartRecommended",
+                  "title": "Disable Start Recommended",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            },
+            "latestExists": true,
+            "backupFileExists": true,
+            "restorePointCalls": 0,
+            "detectCalls": [
+              "win11debloat.DisableStartRecommended",
+              "win11debloat.DisableDVR"
+            ],
+            "applyCalls": [
+              "win11debloat.DisableStartRecommended",
+              "win11debloat.DisableDVR"
+            ],
+            "revertCalls": [
+              {
+                "tweakId": "win11debloat.DisableStartRecommended",
+                "before": [
+                  {
+                    "hive": "HKCU",
+                    "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                    "name": "Value",
+                    "existed": true,
+                    "valueType": "DWord",
+                    "value": 1
+                  }
+                ],
+                "targetUser": ""
+              }
+            ],
+            "undo": {
+              "success": false,
+              "cancelled": false,
+              "rolledBack": false,
+              "message": "That run was already rolled back."
+            },
+            "undoAgain": {
+              "success": false,
+              "cancelled": false,
+              "rolledBack": false,
+              "message": "That run was already rolled back."
+            },
+            "latestAfterUndo": {
+              "completed": false,
+              "rolledBack": true,
+              "undone": false,
+              "failureMessage": "\u0027Disable DVR\u0027 failed: denied by policy (the tweak\u0027s own partial changes were restored)",
+              "restorePointStatus": "Skipped: low-risk plan",
+              "targetUser": "",
+              "requiresReboot": false,
+              "requiresExplorerRestart": true,
+              "entries": [
+                {
+                  "tweakId": "win11debloat.DisableStartRecommended",
+                  "title": "Disable Start Recommended",
+                  "before": [
+                    {
+                      "hive": "HKCU",
+                      "path": "Software\\Golden\\win11debloat.DisableStartRecommended",
+                      "name": "Value",
+                      "existed": true,
+                      "valueType": "DWord",
+                      "value": 1
+                    }
+                  ]
+                }
+              ],
+              "backupPathEmpty": false
+            }
+          }
+        }
+      ]
+    },
+    "source": "DebloatEngine, DebloatJournalStore"
+  }
+]

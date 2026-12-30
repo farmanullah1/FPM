@@ -241,3 +241,18 @@ Helper request/response protocol parsing and serialization plus hosts backup ret
 vectors**). They come from `HelperGoldenR404Tests` in `app/tests/PCManager.Tests/` and replay in
 `rust/crates/helper/tests/{golden_protocol.rs,golden_hosts.rs}` (inventory guarded by
 `golden_coverage.rs`).
+
+## Card V10-R4-05 Windows debloat engine vectors
+
+The Windows debloat catalog, planner, presets, targets, restore guard, command line, page helpers,
+journal, engine orchestration and helper outcomes live under `contracts/golden/fpm-debloat-win/`
+(18 files / 1 vector each, 18 behaviours; `fpm-debloat-win` 18 files / 18 vectors, totals
+**125 files / 226 vectors**): `debloat-catalog.json`, `debloat-cli.json`, `debloat-journal.json`,
+`debloat-page.json`, `debloat-planner-embedded.json`, `debloat-planner-synthetic.json`,
+`debloat-presets.json`, `debloat-restore-guard.json`, `debloat-targets.json` and nine
+`debloat-engine-*.json` files (`already-applied`, `apply-success-undo`, `detect-cancelled`,
+`detect-failed`, `mid-run-failure-rollback`, `nothing-runnable`, `restore-created`,
+`restore-skipped-failed`, `restore-skipped-off`). They come from
+`DebloatGoldenR405{Core,Ui,Page,Engine}Tests` in `app/tests/PCManager.Tests/` and replay in
+`rust/crates/debloat-win/tests/{golden_core.rs,golden_page.rs,golden_engine.rs}` (inventory guarded
+by `golden_coverage.rs`).

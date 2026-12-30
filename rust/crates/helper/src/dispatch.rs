@@ -50,10 +50,7 @@ pub fn dispatch(
         HelperCommand::ChkdskScan => handle_chkdsk_scan(request),
         HelperCommand::EnableSandboxFeature => handle_enable_sandbox(request),
         HelperCommand::ApplyTweak | HelperCommand::RevertTweak | HelperCommand::DetectTweak => {
-            HelperResponse::failure(
-                request,
-                "The Windows debloat engine is not available in this helper yet.",
-            )
+            crate::debloat::handle_request(request, log)
         }
     }
 }

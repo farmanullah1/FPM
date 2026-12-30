@@ -1504,6 +1504,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-debloat-win"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "fpm-diag"
 version = "0.1.0"
 dependencies = [
@@ -1607,6 +1616,7 @@ dependencies = [
  "embed-resource",
  "fpm-cleanup",
  "fpm-core",
+ "fpm-debloat-win",
  "fpm-golden",
  "fpm-system",
  "fpm-win",

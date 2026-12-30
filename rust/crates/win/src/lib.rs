@@ -28,6 +28,7 @@ mod power_watch;
 mod privilege;
 mod process;
 mod reg;
+mod registry_ops;
 mod run_value;
 mod services;
 mod startup;
@@ -60,6 +61,11 @@ pub use process::{
     request_close_process, terminate_process,
 };
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
+pub use registry_ops::{
+    RegistryData, delete_value as registry_delete_value, key_exists as registry_any_key_exists,
+    load_hive as registry_load_hive, os_build_number, read_value as registry_read_value,
+    unload_hive as registry_unload_hive, write_value as registry_write_value,
+};
 pub use run_value::{RUN_KEY_PATH, run_value_delete, run_value_get, run_value_set};
 pub use services::{start_service, stop_service_if_running};
 pub use startup::{

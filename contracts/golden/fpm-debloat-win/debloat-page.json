@@ -1,0 +1,208 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-page",
+    "input": {
+      "area": "debloat-page"
+    },
+    "expected": {
+      "filter": {
+        "category": [
+          "win11debloat.CombineMMTaskbarAlways",
+          "win11debloat.CombineMMTaskbarNever",
+          "win11debloat.CombineMMTaskbarWhenFull",
+          "win11debloat.CombineTaskbarAlways",
+          "win11debloat.CombineTaskbarNever",
+          "win11debloat.CombineTaskbarWhenFull",
+          "win11debloat.DisableWidgets",
+          "win11debloat.EnableEndTask",
+          "win11debloat.EnableLastActiveClick",
+          "win11debloat.HideChat",
+          "win11debloat.HideSearchTb",
+          "win11debloat.HideTaskview",
+          "win11debloat.MMTaskbarModeActive",
+          "win11debloat.MMTaskbarModeAll",
+          "win11debloat.MMTaskbarModeMainActive",
+          "win11debloat.ShowSearchBoxTb",
+          "win11debloat.ShowSearchIconTb",
+          "win11debloat.ShowSearchLabelTb",
+          "win11debloat.TaskbarAlignLeft"
+        ],
+        "search": [
+          "win11debloat.DisableAISvcAutoStart",
+          "win11debloat.DisableStartAllApps",
+          "win11debloat.DisableStartPhoneLink",
+          "win11debloat.DisableStartRecommended",
+          "win11debloat.DisableStartWebView2",
+          "win11debloat.StartAllAppsCategory",
+          "win11debloat.StartAllAppsGrid",
+          "win11debloat.StartAllAppsList",
+          "win11debloat.DisableFastStartup",
+          "win11debloat.DisableStartupDelay"
+        ],
+        "no-match": []
+      },
+      "describeActions": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer \u00B7 HideRecommendedSection \u2192 1",
+      "impact": "3 selected \u00B7 0 ready \u00B7 3 skipped \u00B7 risk ",
+      "emptyImpact": "No tweaks selected.",
+      "reports": [
+        {
+          "name": "completed",
+          "record": {
+            "schemaVersion": 1,
+            "runId": "run-s",
+            "startedAtUtc": "2026-12-30T01:02:03Z",
+            "finishedAtUtc": null,
+            "completed": true,
+            "rolledBack": false,
+            "undone": false,
+            "failureMessage": "x",
+            "restorePointStatus": "Created",
+            "backupPath": ".debloat\\run-1.reg",
+            "targetUser": "C:\\p",
+            "requiresReboot": true,
+            "requiresExplorerRestart": false,
+            "entries": [
+              {
+                "tweakId": "tweak-0",
+                "title": "Tweak 0",
+                "appliedAtUtc": "2026-12-30T01:02:04Z",
+                "before": [
+                  {
+                    "hive": "HKCU",
+                    "path": "Software\\Test",
+                    "name": "Value",
+                    "existed": true,
+                    "valueType": "DWord",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "tweakId": "tweak-1",
+                "title": "Tweak 1",
+                "appliedAtUtc": "2026-12-30T01:02:04Z",
+                "before": [
+                  {
+                    "hive": "HKCU",
+                    "path": "Software\\Test",
+                    "name": "Value",
+                    "existed": true,
+                    "valueType": "DWord",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "selected": 4,
+          "isFailure": false,
+          "rolledBack": false,
+          "requiresReboot": true,
+          "canUndo": true,
+          "headline": "Applied 2 tweak(s)",
+          "detail": "2 selected tweak(s) were already applied or skipped. Restore point: Created. Backup: .debloat\\run-1.reg. Restart Windows to finish."
+        },
+        {
+          "name": "rolled-back",
+          "record": {
+            "schemaVersion": 1,
+            "runId": "run-s",
+            "startedAtUtc": "2026-12-30T01:02:03Z",
+            "finishedAtUtc": null,
+            "completed": false,
+            "rolledBack": true,
+            "undone": false,
+            "failureMessage": "failure text",
+            "restorePointStatus": "Skipped: low-risk plan",
+            "backupPath": "",
+            "targetUser": "C:\\p",
+            "requiresReboot": false,
+            "requiresExplorerRestart": false,
+            "entries": [
+              {
+                "tweakId": "tweak-0",
+                "title": "Tweak 0",
+                "appliedAtUtc": "2026-12-30T01:02:04Z",
+                "before": [
+                  {
+                    "hive": "HKCU",
+                    "path": "Software\\Test",
+                    "name": "Value",
+                    "existed": true,
+                    "valueType": "DWord",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "selected": 2,
+          "isFailure": true,
+          "rolledBack": true,
+          "requiresReboot": false,
+          "canUndo": false,
+          "headline": "The run was partially rolled back",
+          "detail": "failure text 1 tweak(s) had been applied; the engine restored them in reverse order and the journal records the rollback. Nothing from this run is left applied."
+        },
+        {
+          "name": "stopped",
+          "record": {
+            "schemaVersion": 1,
+            "runId": "run-s",
+            "startedAtUtc": "2026-12-30T01:02:03Z",
+            "finishedAtUtc": null,
+            "completed": false,
+            "rolledBack": false,
+            "undone": false,
+            "failureMessage": "stopped text",
+            "restorePointStatus": "Created",
+            "backupPath": "",
+            "targetUser": "",
+            "requiresReboot": false,
+            "requiresExplorerRestart": false,
+            "entries": []
+          },
+          "selected": 1,
+          "isFailure": true,
+          "rolledBack": false,
+          "requiresReboot": false,
+          "canUndo": false,
+          "headline": "The run stopped",
+          "detail": "stopped text"
+        },
+        {
+          "name": "nothing",
+          "record": {
+            "schemaVersion": 1,
+            "runId": "run-s",
+            "startedAtUtc": "2026-12-30T01:02:03Z",
+            "finishedAtUtc": null,
+            "completed": true,
+            "rolledBack": false,
+            "undone": false,
+            "failureMessage": "Nothing to apply: every selected tweak was skipped.",
+            "restorePointStatus": "Created",
+            "backupPath": "",
+            "targetUser": "",
+            "requiresReboot": false,
+            "requiresExplorerRestart": false,
+            "entries": []
+          },
+          "selected": 1,
+          "isFailure": false,
+          "rolledBack": false,
+          "requiresReboot": false,
+          "canUndo": false,
+          "headline": "Nothing to apply",
+          "detail": "Nothing to apply: every selected tweak was skipped."
+        }
+      ],
+      "drift": [
+        "Drift check: all 1 journaled tweak(s) are still applied.",
+        "Drift check: 1 still applied, 1 reverted or changed: Taskbar search. Nothing was reapplied."
+      ]
+    },
+    "source": "DebloatPageCatalog, DebloatRunReport, DebloatDrift"
+  }
+]

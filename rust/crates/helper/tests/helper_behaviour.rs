@@ -367,7 +367,7 @@ fn unknown_rule_and_invalid_typed_commands_fail_without_running_processes() {
         &mut log,
     );
     assert!(!debloat.success);
-    assert!(debloat.message.contains("debloat engine"));
+    assert_eq!(debloat.message, "Unknown tweak 'win11debloat.example'.");
     let _ = fs::remove_dir_all(&root);
 }
 
