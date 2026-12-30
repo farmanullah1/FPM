@@ -11,6 +11,8 @@ mod golden_journal;
 mod golden_logic;
 #[path = "golden/power.rs"]
 mod golden_power;
+#[path = "golden/r403.rs"]
+mod golden_r403;
 #[path = "golden/rule_support.rs"]
 mod golden_rule_support;
 #[path = "golden/rules.rs"]

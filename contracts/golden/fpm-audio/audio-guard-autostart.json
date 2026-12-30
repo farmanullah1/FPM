@@ -1,0 +1,127 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-guard-autostart",
+    "input": {
+      "area": "audio-guard-autostart"
+    },
+    "expected": {
+      "runValueName": "FPM-AudioGuard",
+      "cases": [
+        {
+          "name": "enable-writes-run-value",
+          "enabled": true,
+          "portableBlocked": false,
+          "executable": "C:\\Apps\\FPM\\FPM.exe",
+          "existing": null,
+          "setResult": true,
+          "deleteResult": true,
+          "expected": {
+            "success": true,
+            "message": "Audio Guard will start in the background at sign-in.",
+            "registered": true,
+            "stored": "\u0022C:\\Apps\\FPM\\FPM.exe\u0022 --background",
+            "deleted": false
+          }
+        },
+        {
+          "name": "disable-deletes-run-value",
+          "enabled": false,
+          "portableBlocked": false,
+          "executable": "C:\\Apps\\FPM\\FPM.exe",
+          "existing": "\u0022C:\\Apps\\FPM\\FPM.exe\u0022 --background",
+          "setResult": true,
+          "deleteResult": true,
+          "expected": {
+            "success": true,
+            "message": "Audio Guard will not start at sign-in.",
+            "registered": false,
+            "stored": null,
+            "deleted": true
+          }
+        },
+        {
+          "name": "disable-delete-failure",
+          "enabled": false,
+          "portableBlocked": false,
+          "executable": "C:\\Apps\\FPM\\FPM.exe",
+          "existing": null,
+          "setResult": true,
+          "deleteResult": false,
+          "expected": {
+            "success": false,
+            "message": "The Audio Guard sign-in entry could not be removed.",
+            "registered": false,
+            "stored": null,
+            "deleted": true
+          }
+        },
+        {
+          "name": "portable-is-refused",
+          "enabled": true,
+          "portableBlocked": true,
+          "executable": "C:\\Apps\\FPM\\FPM.exe",
+          "existing": null,
+          "setResult": true,
+          "deleteResult": true,
+          "expected": {
+            "success": false,
+            "message": "Portable mode keeps startup registration off.",
+            "registered": false,
+            "stored": null,
+            "deleted": false
+          }
+        },
+        {
+          "name": "missing-executable",
+          "enabled": true,
+          "portableBlocked": false,
+          "executable": null,
+          "existing": null,
+          "setResult": true,
+          "deleteResult": true,
+          "expected": {
+            "success": false,
+            "message": "The executable path could not be resolved.",
+            "registered": false,
+            "stored": null,
+            "deleted": false
+          }
+        },
+        {
+          "name": "write-failure",
+          "enabled": true,
+          "portableBlocked": false,
+          "executable": "C:\\Apps\\FPM\\FPM.exe",
+          "existing": null,
+          "setResult": false,
+          "deleteResult": true,
+          "expected": {
+            "success": false,
+            "message": "The Audio Guard sign-in entry could not be written.",
+            "registered": false,
+            "stored": null,
+            "deleted": false
+          }
+        },
+        {
+          "name": "path-with-spaces",
+          "enabled": true,
+          "portableBlocked": false,
+          "executable": "C:\\Program Files\\FPM\\FPM.exe",
+          "existing": null,
+          "setResult": true,
+          "deleteResult": true,
+          "expected": {
+            "success": true,
+            "message": "Audio Guard will start in the background at sign-in.",
+            "registered": true,
+            "stored": "\u0022C:\\Program Files\\FPM\\FPM.exe\u0022 --background",
+            "deleted": false
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardAutoStart, IRunValueStore"
+  }
+]

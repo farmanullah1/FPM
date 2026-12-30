@@ -173,6 +173,9 @@ fn versioned_list_golden_is_replayed() {
 fn golden_inventory_covers_all_fpm_audio_behaviours() {
     let expected: BTreeMap<&str, usize> = [
         ("audio-facts", 1),
+        ("audio-guard-autostart", 1),
+        ("audio-guard-hotkey", 1),
+        ("audio-guard-tray", 1),
         ("audio-rules-actions", 1),
         ("audio-rules-power", 1),
         ("battery-reader", 1),

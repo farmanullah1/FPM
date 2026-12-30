@@ -224,3 +224,11 @@ Battery aggregation, quiet hours, Audio Guard facts and rule coordinator vectors
 `fpm-audio` now 25 files / 25 vectors, totals **102 files / 203 vectors**). They come from
 `AudioGuardGoldenPowerTests` and `AudioGuardGoldenRuleTests` in `app/tests/PCManager.Tests/` and
 replay in `rust/crates/audio/tests/golden/{power,rules}.rs`.
+
+## Card V10-R4-03 Audio Guard UI, tray and auto-start vectors
+
+Hotkey parsing/conflicts, tray tooltip/colour/menu policy and sign-in sync vectors live under
+`contracts/golden/fpm-audio/`: `audio-guard-hotkey.json`, `audio-guard-tray.json` and
+`audio-guard-autostart.json` (3 files / 1 vector each, 3 behaviours; `fpm-audio` now 28 files /
+28 vectors, totals **105 files / 206 vectors**). They come from `AudioGuardGoldenR403Tests` in
+`app/tests/PCManager.Tests/` and replay in `rust/crates/audio/tests/golden/r403.rs`.

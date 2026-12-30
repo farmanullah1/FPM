@@ -144,6 +144,7 @@
     setText('audio-guard-status', p.statusMessage || '');
     setText('audio-guard-state', p.stateText || 'Off');
     setText('audio-guard-detail', p.stateDetail || '');
+    setText('audio-guard-pause-status', p.pauseStatusText || '');
     var warning = byId('audio-guard-warning');
     warning.textContent = p.warningText || '';
     warning.hidden = !p.warningText;
@@ -164,6 +165,8 @@
 
     byId('audio-guard-pause').disabled =
       !p.enabled || p.state === 'Off' || p.state === 'Paused';
+    byId('audio-guard-pause-15').disabled = byId('audio-guard-pause').disabled;
+    byId('audio-guard-pause-60').disabled = byId('audio-guard-pause').disabled;
     byId('audio-guard-resume').disabled = p.isPaused !== true;
     byId('audio-guard-mute').disabled = p.canAct !== true;
 
@@ -211,6 +214,9 @@
       (p.perAppApps || []).map(appRow), 'No audio apps are available.');
 
     renderOptions(p.options);
+    if (typeof S.renderAudioGuardR403 === 'function') {
+      S.renderAudioGuardR403(p);
+    }
     rendering = false;
   }
 
@@ -234,6 +240,8 @@
         setText('audio-guard-status', 'Audio Guard readings could not be refreshed: ' + err);
       });
   }
+
+  S.audioGuardCall = call;
 
   function showCard() {
     var onPage = S.state.currentKey === 'audio-guard';

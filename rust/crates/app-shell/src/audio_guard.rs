@@ -7,6 +7,7 @@
 //! shows measured readings only and says Unavailable with a reason when a reading cannot be made.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use fpm_audio::{
@@ -21,6 +22,9 @@ use fpm_rules::Rule;
 use fpm_settings::{AppSettings, SettingsStore};
 
 pub(crate) use crate::audio_guard_payload::build_payload;
+use crate::audio_guard_r403::{
+    AutoStartState, HotkeyRuntime, ObserverHooks, PauseState, history_row_json,
+};
 use crate::audio_guard_rules::{
     engine_for, load_audio_rules, options_from_settings, quiet_hours_from_settings,
 };
@@ -35,8 +39,13 @@ impl AudioLogger for ShellLogger {
 
 #[derive(Default)]
 pub(crate) struct ShellObserver {
-    last_event: Mutex<Option<String>>,
-    warning: Mutex<Option<String>>,
+    pub(crate) last_event: Mutex<Option<String>>,
+    pub(crate) warning: Mutex<Option<String>>,
+    pub(crate) history: Mutex<Vec<crate::audio_guard_r403::HistoryRow>>,
+    pub(crate) enabled: AtomicBool,
+    pub(crate) last_notified: AtomicU64,
+    pub(crate) tray_entries: AtomicUsize,
+    pub(crate) hooks: Mutex<Option<ObserverHooks>>,
 }
 
 impl ShellObserver {
@@ -47,17 +56,24 @@ impl ShellObserver {
     pub(crate) fn last_event(&self) -> Option<String> {
         lock(&self.last_event).clone()
     }
+
+    pub(crate) fn history_json(&self) -> Vec<serde_json::Value> {
+        self.history_rows().iter().map(history_row_json).collect()
+    }
 }
 
 impl AudioGuardObserver for ShellObserver {
-    fn state_changed(&self, _state: GuardState) {}
+    fn state_changed(&self, state: GuardState) {
+        self.on_state_changed(state);
+    }
 
     fn event_raised(&self, message: &str) {
-        *lock(&self.last_event) = Some(message.to_owned());
+        self.on_event_raised(message);
     }
 
     fn warning_raised(&self, message: &str) {
         *lock(&self.warning) = Some(message.to_owned());
+        self.on_warning_raised(message);
     }
 }
 
@@ -71,6 +87,11 @@ pub(crate) struct Session {
     pub(crate) rules: Vec<Rule>,
     pub(crate) rules_warning: Option<String>,
     pub(crate) test_results: HashMap<String, String>,
+    pub(crate) pause: PauseState,
+    pub(crate) auto_start: AutoStartState,
+    pub(crate) hotkey: HotkeyRuntime,
+    pub(crate) hotkey_error: Option<String>,
+    pub(crate) app: Option<tauri::AppHandle>,
     started: bool,
     enabled: bool,
 }
@@ -140,6 +161,11 @@ impl Default for AudioGuardState {
                 rules,
                 rules_warning,
                 test_results: HashMap::new(),
+                pause: PauseState::default(),
+                auto_start: AutoStartState::default(),
+                hotkey: HotkeyRuntime::default(),
+                hotkey_error: None,
+                app: None,
                 started: false,
                 enabled: false,
             }),
@@ -156,7 +182,7 @@ impl AudioGuardState {
 }
 
 /// Applies saved options, quiet hours, restore settings and the enable gate.
-fn apply_settings(session: &mut Session, settings: &AppSettings) {
+pub(crate) fn apply_settings(session: &mut Session, settings: &AppSettings) {
     session
         .coordinator
         .set_options(options_from_settings(settings));
@@ -170,9 +196,11 @@ fn apply_settings(session: &mut Session, settings: &AppSettings) {
         .controller
         .set_restore_delay_seconds(settings.audio_guard_restore_delay_seconds);
     ensure_sync(session, settings.audio_guard_enabled);
+    crate::audio_guard_actions::after_settings(session, settings);
 }
 
 fn ensure_sync(session: &mut Session, enabled: bool) {
+    session.observer.enabled.store(enabled, Ordering::SeqCst);
     if !session.started {
         session.controller.start_from_settings(enabled);
         session.started = true;
@@ -193,6 +221,7 @@ fn ensure_sync(session: &mut Session, enabled: bool) {
         session.power.start();
         session.coordinator.attach();
     } else {
+        crate::audio_guard_actions::cancel_pause(session);
         session.coordinator.detach();
         session.power.stop();
         session.controller.disable();
@@ -243,12 +272,17 @@ pub fn audio_guard_pause(state: &AudioGuardState) -> Result<String, String> {
     let enabled = settings.audio_guard_enabled;
     let mut session = state.lock()?;
     apply_settings(&mut session, &settings);
+    crate::audio_guard_actions::cancel_pause(&mut session);
     session.controller.pause();
     let status = if session.controller.state() == GuardState::Paused {
-        "Paused until resumed or until FPM restarts.".to_owned()
+        session
+            .observer
+            .record("Event", "Paused until FPM restarts.");
+        "Paused until FPM restarts.".to_owned()
     } else {
         "Audio Guard is not watching.".to_owned()
     };
+    crate::audio_guard_actions::sync_tray_locked(&session, enabled);
     Ok(build_payload(&session, enabled, &status))
 }
 
@@ -258,12 +292,15 @@ pub fn audio_guard_resume(state: &AudioGuardState) -> Result<String, String> {
     let enabled = settings.audio_guard_enabled;
     let mut session = state.lock()?;
     apply_settings(&mut session, &settings);
+    crate::audio_guard_actions::cancel_pause(&mut session);
     session.controller.resume();
     let status = if session.controller.state() == GuardState::Paused {
         "Still paused: another audio guard is running.".to_owned()
     } else {
+        session.observer.record("Event", "Audio Guard resumed.");
         "Audio Guard resumed.".to_owned()
     };
+    crate::audio_guard_actions::sync_tray_locked(&session, enabled);
     Ok(build_payload(&session, enabled, &status))
 }
 
@@ -303,6 +340,7 @@ pub fn audio_guard_mute_now(state: &AudioGuardState) -> Result<String, String> {
     } else {
         "Audio Guard is not watching.".to_owned()
     };
+    crate::audio_guard_actions::sync_tray_locked(&session, enabled);
     Ok(build_payload(&session, enabled, &status))
 }
 
@@ -318,6 +356,7 @@ pub fn audio_guard_restore_all(state: &AudioGuardState) -> Result<String, String
     } else {
         "Some owned changes could not be restored yet.".to_owned()
     };
+    crate::audio_guard_actions::sync_tray_locked(&session, enabled);
     Ok(build_payload(&session, enabled, &status))
 }
 
@@ -331,10 +370,14 @@ pub fn audio_guard_undo_last(state: &AudioGuardState) -> Result<String, String> 
     let status = match last {
         Some(entry) => {
             session.controller.restore(Some(&entry.journal_id));
-            format!("Undo attempted for: {}", entry.reason)
+            session
+                .observer
+                .record("Restore", &format!("Undo: {}", entry.reason));
+            format!("Undo: {}", entry.reason)
         }
         None => "Nothing to undo.".to_owned(),
     };
+    crate::audio_guard_actions::sync_tray_locked(&session, enabled);
     Ok(build_payload(&session, enabled, &status))
 }
 

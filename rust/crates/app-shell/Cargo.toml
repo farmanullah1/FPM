@@ -13,7 +13,7 @@ publish.workspace = true
 tauri-build = "=2.8.1"
 
 [dependencies]
-tauri = "=2.13.1"
+tauri = { version = "=2.13.1", features = ["tray-icon"] }
 fpm-core = { path = "../core" }
 fpm-ui = { path = "../ui" }
 fpm-nav = { path = "../nav" }

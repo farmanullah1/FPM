@@ -191,6 +191,9 @@ pub(crate) fn set_option(state: &AudioGuardState, request: &str) -> Result<Strin
         .get("enabled")
         .and_then(Value::as_bool)
         .ok_or_else(|| "The request needs an enabled flag.".to_owned())?;
+    if key == "autoStart" {
+        return crate::audio_guard_commands::set_auto_start(state, enabled);
+    }
     with_settings(state, |settings| {
         let message = match key {
             "restoreOnReconnect" => {
@@ -228,9 +231,17 @@ pub(crate) fn set_option(state: &AudioGuardState, request: &str) -> Result<Strin
             "notificationsEnabled" => {
                 settings.audio_guard_notifications_enabled = enabled;
                 if enabled {
-                    "Notifications are on."
+                    "Audio Guard notifications use FPM tray notifications. No sound is played."
                 } else {
-                    "Notifications are off."
+                    "Audio Guard notifications are off."
+                }
+            }
+            "hotkeyEnabled" => {
+                settings.audio_guard_hotkey_enabled = enabled;
+                if enabled {
+                    "The Audio Guard hotkey is on."
+                } else {
+                    "The Audio Guard hotkey is off."
                 }
             }
             _ => return Err("Unknown Audio Guard option.".to_owned()),

@@ -1,0 +1,66 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-guard-tray",
+    "input": {
+      "area": "audio-guard-tray"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "watching",
+          "state": "Watching",
+          "expected": {
+            "tooltip": "FPM Audio Guard: Watching",
+            "tooltipLength": 25,
+            "color": [
+              16,
+              124,
+              16
+            ]
+          }
+        },
+        {
+          "name": "muted-by-fpm",
+          "state": "MutedByFpm",
+          "expected": {
+            "tooltip": "FPM Audio Guard: Muted by FPM",
+            "tooltipLength": 29,
+            "color": [
+              193,
+              156,
+              0
+            ]
+          }
+        },
+        {
+          "name": "paused",
+          "state": "Paused",
+          "expected": {
+            "tooltip": "FPM Audio Guard: Paused",
+            "tooltipLength": 23,
+            "color": [
+              0,
+              120,
+              212
+            ]
+          }
+        },
+        {
+          "name": "off",
+          "state": "Off",
+          "expected": {
+            "tooltip": "FPM Audio Guard: Off",
+            "tooltipLength": 20,
+            "color": [
+              128,
+              128,
+              128
+            ]
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardTray.TooltipFor, AudioGuardTray.ColorFor"
+  }
+]

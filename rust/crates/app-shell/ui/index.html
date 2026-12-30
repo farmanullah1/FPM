@@ -1278,6 +1278,7 @@
         <p class="cleanup-meta">State</p>
         <p><strong id="audio-guard-state">Off</strong></p>
         <p id="audio-guard-detail" class="note"></p>
+        <p id="audio-guard-pause-status" class="note" role="status"></p>
         <p id="audio-guard-warning" class="note" role="alert" hidden></p>
         <p class="cleanup-meta">Default playback device</p>
         <p id="audio-guard-device">Unavailable</p>
@@ -1292,12 +1293,21 @@
         <p id="audio-guard-battery-parts" class="note"></p>
         <p id="audio-guard-battery-unavailable" class="note"></p>
         <div class="inline-controls">
+          <button id="audio-guard-pause-15" type="button">Pause 15 min</button>
+          <button id="audio-guard-pause-60" type="button">Pause 1 h</button>
           <button id="audio-guard-pause" type="button">Pause until restart</button>
           <button id="audio-guard-resume" type="button">Resume</button>
           <button id="audio-guard-mute" type="button">Mute now</button>
           <button id="audio-guard-restore" type="button">Unmute all</button>
           <button id="audio-guard-undo" type="button">Undo last</button>
         </div>
+        <h3>History</h3>
+        <div class="row">
+          <label for="audio-guard-history-filter">Filter</label>
+          <select id="audio-guard-history-filter" aria-label="Audio Guard history filter"></select>
+        </div>
+        <ul id="audio-guard-history" class="cleanup-rows" aria-label="Audio Guard history"></ul>
+        <p id="audio-guard-history-empty" class="empty">No Audio Guard events yet this session.</p>
         <h3>Audio endpoints</h3>
         <ul id="audio-guard-endpoints" class="cleanup-rows" aria-label="Audio endpoints"></ul>
         <p id="audio-guard-endpoints-empty" class="empty"></p>
@@ -1313,6 +1323,26 @@
           <button id="audio-guard-mode-whole" type="button">Whole system</button>
           <button id="audio-guard-mode-perapp" type="button">Per app</button>
         </div>
+        <h3>Settings</h3>
+        <p>
+          <label><input id="audio-guard-autostart" type="checkbox"> Start in the background at sign-in (FPM.exe --background)</label>
+        </p>
+        <p id="audio-guard-autostart-status" class="note" role="status"></p>
+        <p>
+          <label><input id="audio-guard-notifications" type="checkbox"> Audio Guard notifications</label>
+        </p>
+        <p class="note">Audio Guard notifications use FPM tray notifications. No sound is played.</p>
+        <p>
+          <label><input id="audio-guard-hotkey-enabled" type="checkbox"> Global hotkey</label>
+        </p>
+        <p>
+          <label>Shortcut
+            <input id="audio-guard-hotkey-text" type="text" autocomplete="off" spellcheck="false" aria-label="Audio Guard hotkey" value="Ctrl+Alt+M">
+          </label>
+          <button id="audio-guard-apply-hotkey" type="button">Apply hotkey</button>
+        </p>
+        <p id="audio-guard-hotkey-error" class="note" role="alert" hidden></p>
+        <p id="audio-guard-hotkey-status" class="note" role="status"></p>
         <h3>Audio rules</h3>
         <p id="audio-guard-rules-warning" class="note" role="alert" hidden></p>
         <ul id="audio-guard-rules" class="cleanup-rows" aria-label="Audio rules"></ul>
@@ -1326,6 +1356,7 @@
             <input id="audio-guard-restore-delay" type="number" min="0" max="60" step="1" value="0" aria-label="Reconnect restore delay in seconds">
           </label>
           <button id="audio-guard-save-delay" type="button">Save restore delay</button>
+          <span class="inline-controls" id="audio-guard-delay-options" aria-label="Restore delay options"></span>
         </p>
         <p>
           <label><input id="audio-guard-memory" type="checkbox"> Remember volume per device</label>
@@ -1338,6 +1369,7 @@
             <input id="audio-guard-cap" type="number" min="5" max="100" step="1" value="40" aria-label="Safe volume cap percent">
           </label>
           <button id="audio-guard-save-cap" type="button">Save safe volume cap</button>
+          <span class="inline-controls" id="audio-guard-cap-options" aria-label="Safe volume cap options"></span>
         </p>
         <h3>Quiet hours</h3>
         <p>
@@ -1463,6 +1495,7 @@
   <script src="process.js"></script>
   <script src="boost.js"></script>
   <script src="audio_guard.js"></script>
+  <script src="audio_guard_r403.js"></script>
   <script src="sensors.js"></script>
   <script src="apps.js"></script>
   <script src="health.js"></script>

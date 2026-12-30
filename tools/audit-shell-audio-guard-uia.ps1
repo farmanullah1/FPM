@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
-    V10-R4-02 UIA probe for the FPM Rust shell Audio Guard page with an isolated FPM_DATA_DIR.
-    Checks feature gating, the off state, feature enable, watching, pause/resume, refresh and
-    the safe restore/undo controls. It never clicks Mute now, so no audio hardware is changed.
+    V10-R4-03 UIA probe for the FPM Rust shell Audio Guard page with an isolated FPM_DATA_DIR.
+    Checks feature gating, off/watching, pause/resume, timed pause, history, settings, hotkey
+    validation, refresh and safe restore/undo controls. It never clicks Mute now or auto-start,
+    so no audio hardware is changed and no Run value is written.
 #>
 param(
     [string]$ExePath = 'rust/target/debug/fpm-app-shell.exe',
-    [string]$OutCsv = 'artifacts/v10-r4-02-audio-guard-uia.csv'
+    [string]$OutCsv = 'artifacts/v10-r4-03-audio-guard-uia.csv'
 )
 
 Set-StrictMode -Version Latest
@@ -108,6 +109,16 @@ function Toggle-Checkbox($Element) {
     return $false
 }
 
+function Set-TextValue($Element, [string]$Value) {
+    if (-not $Element) { return $false }
+    $pat = $null
+    if ($Element.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$pat)) {
+        $pat.SetValue($Value)
+        return $true
+    }
+    return $false
+}
+
 function Wait-Setting([string]$DataDir, [string]$Pattern, [int]$TimeoutMs = 10000) {
     return Wait-For {
         $file = Join-Path $DataDir 'settings.json'
@@ -195,6 +206,67 @@ try {
     $journal = Find-TextContaining $win 'journal'
     Add-Row 'audio-guard-journal-text' ($null -ne $journal) 'Journal status is shown'
 
+    $timed15 = Wait-For { Find-Control $win 'Pause 15 min' 'Button' } 5000
+    $timed60 = Wait-For { Find-Control $win 'Pause 1 h' 'Button' } 2000
+    $historyFilter = Wait-For { Find-Control $win 'Audio Guard history filter' 'ComboBox' } 4000
+    if (-not $historyFilter) { $historyFilter = Find-ByName $win 'Audio Guard history filter' }
+    $historyRow = Wait-For { Find-TextContaining $win 'State: Watching' } 5000
+    Add-Row 'audio-guard-history-controls' (($null -ne $timed15) -and ($null -ne $timed60) -and
+        ($null -ne $historyFilter) -and ($null -ne $historyRow)) 'Timed pause and history rows are shown'
+
+    $autoStartBox = Wait-For { Find-Control $win 'Start in the background at sign-in (FPM.exe --background)' 'CheckBox' } 5000
+    $autoStartStatus = Wait-For { Find-TextContaining $win 'Off. FPM does not start at sign-in' } 5000
+    $autoStartOff = $false
+    if ($autoStartBox) {
+        $tp = $null
+        if ($autoStartBox.TryGetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern, [ref]$tp)) {
+            $autoStartOff = $tp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::Off
+        }
+    }
+    Add-Row 'audio-guard-autostart-control' (($null -ne $autoStartBox) -and $autoStartOff -and ($null -ne $autoStartStatus)) 'Opt-in sign-in toggle is off by default; audit does not click it'
+
+    $notifyBox = Wait-For { Find-Control $win 'Audio Guard notifications' 'CheckBox' } 5000
+    if ($notifyBox) {
+        [void](Toggle-Checkbox $notifyBox)
+        $notifySaved = Wait-Setting $dataDir '"AudioGuardNotificationsEnabled"\s*:\s*true'
+        Add-Row 'audio-guard-notifications-option' ($null -ne $notifySaved) 'Notifications option saves true'
+    } else {
+        Add-Row 'audio-guard-notifications-option' $false 'Notifications checkbox not found'
+    }
+
+    $hotkeyBox = Wait-For { Find-Control $win 'Global hotkey' 'CheckBox' } 4000
+    $hotkeyEdit = Find-Control $win 'Audio Guard hotkey' 'Edit'
+    $hotkeyApply = Find-Control $win 'Apply hotkey' 'Button'
+    $hotkeyStatus = Wait-For { Find-TextContaining $win 'hotkey' } 4000
+    Add-Row 'audio-guard-hotkey-controls' (($null -ne $hotkeyBox) -and ($null -ne $hotkeyEdit) -and
+        ($null -ne $hotkeyApply) -and ($null -ne $hotkeyStatus)) 'Hotkey toggle, field, apply and status are shown'
+    if ($hotkeyEdit -and $hotkeyApply) {
+        [void](Set-TextValue $hotkeyEdit 'Ctrl+Alt+Shift+H')
+        [void](Activate $hotkeyApply)
+        $hotkeyError = Wait-For { Find-TextContaining $win 'reserved for Health check' } 5000
+        Add-Row 'audio-guard-hotkey-conflict' ($null -ne $hotkeyError) 'Conflict with Health check is rejected on the page'
+        [void](Set-TextValue $hotkeyEdit 'Ctrl+Alt+M')
+        [void](Activate $hotkeyApply)
+        $hotkeySaved = Wait-For { Find-TextContaining $win 'Hotkey saved: Ctrl+Alt+M' } 5000
+        $hotkeySetting = Wait-Setting $dataDir '"AudioGuardHotkey"\s*:\s*"Ctrl\+Alt\+M"'
+        Add-Row 'audio-guard-hotkey-save' (($null -ne $hotkeySaved) -and ($null -ne $hotkeySetting)) 'Valid hotkey saves and reports the result'
+    } else {
+        Add-Row 'audio-guard-hotkey-conflict' $false 'Hotkey controls not found'
+        Add-Row 'audio-guard-hotkey-save' $false 'Hotkey controls not found'
+    }
+
+    $delay3 = Wait-For { Find-Control $win '3 s' 'Button' } 4000
+    $cap30 = Wait-For { Find-Control $win '30%' 'Button' } 4000
+    if ($delay3 -and $cap30) {
+        [void](Activate $delay3)
+        $delaySaved = Wait-Setting $dataDir '"AudioGuardRestoreDelaySeconds"\s*:\s*3'
+        [void](Activate $cap30)
+        $capSaved = Wait-Setting $dataDir '"AudioGuardSafeVolumeCapPercent"\s*:\s*30'
+        Add-Row 'audio-guard-option-buttons' (($null -ne $delaySaved) -and ($null -ne $capSaved)) 'Restore delay and safe cap option buttons save'
+    } else {
+        Add-Row 'audio-guard-option-buttons' $false 'Option buttons not found'
+    }
+
     $batteryText = Wait-For { Find-TextContaining $win 'Earphone battery' } 5000
     Add-Row 'audio-guard-battery-card' ($null -ne $batteryText) 'Battery reading card is shown'
     $modeText = Wait-For { Find-TextContaining $win 'Mode: whole system' } 5000
@@ -243,13 +315,25 @@ try {
     $delayButton = Wait-For { Find-Control $win 'Save restore delay' 'Button' } 5000
     Add-Row 'audio-guard-restore-controls' ($null -ne $delayButton) 'Reconnect restore delay control is shown'
 
-    [void](Activate (Find-Control $win 'Pause until restart' 'Button'))
+    [void](Activate (Find-Control $win 'Pause 15 min' 'Button'))
     $paused = Wait-State $win 'Paused' 8000
-    Add-Row 'audio-guard-pause' ($null -ne $paused) 'Pause button moves the state to Paused'
+    $pauseUntil = Wait-For { Find-TextContaining $win 'Paused until ' } 5000
+    $pausedRow = Wait-For { Find-TextContaining $win 'Paused for 15 minutes.' } 5000
+    Add-Row 'audio-guard-pause' (($null -ne $paused) -and ($null -ne $pauseUntil)) 'Pause 15 min moves the state to Paused with a time'
+    Add-Row 'audio-guard-history-row' ($null -ne $pausedRow) 'Timed pause adds a history row'
+    $notified = Wait-Setting $dataDir '"Message"\s*:\s*"Audio Guard state: Paused\."' 6000
+    Add-Row 'audio-guard-notification-history' ($null -ne $notified) 'Enabled notifications add an Audio Guard history entry'
 
     [void](Activate (Find-Control $win 'Resume' 'Button'))
     $resumed = Wait-State $win 'Watching' 8000
     Add-Row 'audio-guard-resume' ($null -ne $resumed) 'Resume button returns to Watching'
+
+    [void](Activate (Find-Control $win 'Pause until restart' 'Button'))
+    $pausedUntilRestart = Wait-For { Find-TextContaining $win 'Paused until FPM restarts.' } 6000
+    Add-Row 'audio-guard-pause-until-restart' ($null -ne $pausedUntilRestart) 'Pause until restart is labelled honestly'
+    [void](Activate (Find-Control $win 'Resume' 'Button'))
+    $resumedAgain = Wait-State $win 'Watching' 8000
+    Add-Row 'audio-guard-resume-after-restart-pause' ($null -ne $resumedAgain) 'Resume returns to Watching again'
 
     [void](Activate (Find-Control $win 'Refresh Audio Guard readings' 'Button'))
     $refreshed = Wait-For { Find-TextContaining $win 'Watching' } 6000
@@ -276,6 +360,37 @@ finally {
     Start-Sleep -Milliseconds 400
     if ($null -eq $savedEnv) { Remove-Item Env:\FPM_DATA_DIR -ErrorAction SilentlyContinue } else { $env:FPM_DATA_DIR = $savedEnv }
     Remove-Item -Recurse -Force $tempRoot -ErrorAction SilentlyContinue
+}
+
+$bgOffDir = Join-Path ([System.IO.Path]::GetTempPath()) ('fpm-bg-off-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force $bgOffDir | Out-Null
+$bgOffProc = $null
+try {
+    [System.IO.File]::WriteAllText((Join-Path $bgOffDir 'settings.json'), '{"SchemaVersion":1,"FeatureChooserSeen":true,"FeatureChoices":{"protect.audio-guard":true},"AudioGuardEnabled":false}', (New-Object System.Text.UTF8Encoding($false)))
+    $env:FPM_DATA_DIR = $bgOffDir
+    $bgOffProc = Start-Process -FilePath $exe -ArgumentList '--background' -PassThru
+    $offExited = Wait-For { if ($bgOffProc.HasExited) { return $true } return $false } 8000
+    Add-Row 'audio-guard-background-off-exits' ($offExited -and $bgOffProc.ExitCode -eq 0) '--background with Audio Guard off exits quietly'
+} finally {
+    try { if ($bgOffProc -and -not $bgOffProc.HasExited) { $bgOffProc.Kill() } } catch { }
+    Remove-Item -Recurse -Force $bgOffDir -ErrorAction SilentlyContinue
+}
+$bgOnDir = Join-Path ([System.IO.Path]::GetTempPath()) ('fpm-bg-on-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Force $bgOnDir | Out-Null
+$bgOnProc = $null
+try {
+    [System.IO.File]::WriteAllText((Join-Path $bgOnDir 'settings.json'), '{"SchemaVersion":1,"FeatureChooserSeen":true,"FeatureChoices":{"protect.audio-guard":true},"AudioGuardEnabled":true}', (New-Object System.Text.UTF8Encoding($false)))
+    $env:FPM_DATA_DIR = $bgOnDir
+    $bgOnProc = Start-Process -FilePath $exe -ArgumentList '--background' -PassThru
+    Start-Sleep -Milliseconds 2500
+    $alive = -not $bgOnProc.HasExited
+    $bgWin = Find-Window $bgOnProc.Id 'FPM' 1
+    Add-Row 'audio-guard-background-on-hidden' ($alive -and ($null -eq $bgWin)) '--background with Audio Guard on stays alive with no visible window'
+} finally {
+    try { if ($bgOnProc -and -not $bgOnProc.HasExited) { $bgOnProc.Kill() } } catch { }
+    Start-Sleep -Milliseconds 300
+    if ($null -eq $savedEnv) { Remove-Item Env:\FPM_DATA_DIR -ErrorAction SilentlyContinue } else { $env:FPM_DATA_DIR = $savedEnv }
+    Remove-Item -Recurse -Force $bgOnDir -ErrorAction SilentlyContinue
 }
 
 $rows | Set-Content -Encoding UTF8 $outPath

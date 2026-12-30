@@ -5,6 +5,7 @@
 //! first-run chooser and Settings → Features.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![recursion_limit = "256"]
 
 mod agents;
 mod agents_actions;
@@ -18,8 +19,12 @@ mod apps_scan;
 mod apps_state;
 mod apps_updates;
 mod audio_guard;
+mod audio_guard_actions;
+mod audio_guard_commands;
 mod audio_guard_payload;
+mod audio_guard_r403;
 mod audio_guard_rules;
+mod audio_guard_tray;
 mod boost;
 mod capture_files;
 mod capture_page;
@@ -228,8 +233,13 @@ fn shell_data() -> Result<String, String> {
 /// refreshed shell data.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
-fn save_features(request: String) -> Result<String, String> {
-    shell::save_features(&request)
+fn save_features(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    let result = shell::save_features(&request)?;
+    audio_guard_commands::refresh_from_settings(&state);
+    Ok(result)
 }
 
 /// Check an accent colour against the WCAG AA contrast gate.
@@ -263,8 +273,13 @@ fn settings_state() -> String {
 /// Apply typed Settings changes and return fresh Settings state (card V10-R3-11).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
-fn settings_update(request: String) -> Result<String, String> {
-    settings_page::settings_update(&request)
+fn settings_update(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    let result = settings_page::settings_update(&request)?;
+    audio_guard_commands::refresh_from_settings(&state);
+    Ok(result)
 }
 
 /// Restore one Settings section's defaults (card V10-R3-11).
@@ -1307,6 +1322,26 @@ fn audio_guard_set_quiet_hours(
     audio_guard_rules::set_quiet_hours(&state, &request)
 }
 
+/// Tauri command `audio_guard_pause_for` (card V10-R4-03).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_pause_for(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_commands::pause_timed(&state, &request)
+}
+
+/// Tauri command `audio_guard_apply_hotkey` (card V10-R4-03).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn audio_guard_apply_hotkey(
+    state: tauri::State<'_, audio_guard::AudioGuardState>,
+    request: String,
+) -> Result<String, String> {
+    audio_guard_commands::apply_hotkey(&state, &request)
+}
+
 /// Tauri command `audio_guard_toggle_app` (card V10-R4-02).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -1319,6 +1354,10 @@ fn audio_guard_toggle_app(
 
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let background = std::env::args().any(|arg| arg.eq_ignore_ascii_case("--background"));
+    if background && !audio_guard_commands::is_enabled_at_launch() {
+        return Ok(());
+    }
     tauri::Builder::default()
         .manage(agents::AgentsState::default())
         .manage(audio_guard::AudioGuardState::default())
@@ -1505,13 +1544,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard_set_cap,
             audio_guard_set_restore_delay,
             audio_guard_set_quiet_hours,
-            audio_guard_toggle_app
+            audio_guard_toggle_app,
+            audio_guard_pause_for,
+            audio_guard_apply_hotkey
         ])
-        .setup(|app| {
+        .setup(move |app| {
+            let state = app.state::<audio_guard::AudioGuardState>();
+            audio_guard_commands::initialize(&state, app.handle());
+            audio_guard::start_at_launch(&state);
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
+                if background {
+                    let _ = window.hide();
+                } else {
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                }
             }
-            audio_guard::start_at_launch(&app.state::<audio_guard::AudioGuardState>());
             Ok(())
         })
         .on_window_event(|window, event| {

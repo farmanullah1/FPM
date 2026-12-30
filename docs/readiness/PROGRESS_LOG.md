@@ -5068,3 +5068,26 @@ pause/`--background` left for R4-03. **Not checked:** real cfgmgr32 Bluetooth ba
 lid/battery-saver/session-lock notifications, real media key pause on disconnect, volume memory across a
 real reconnect, real rule actions on audio hardware, Light/Dark screenshots at 360/460/640/1280, other
 locales, `cargo geiger`, CI and push. **Next card:** V10-R4-03 (Audio Guard UI, tray, `--background`).
+
+## V10-R4-03 Audio Guard UI, tray, --background (2026-12-30)
+
+| Area | Evidence |
+|---|---|
+| Pure logic | `fpm-audio`: `hotkey.rs` (parse/validate/display, Health check and Capture & Act conflicts, default `Ctrl+Alt+M`), `tray.rs` (state tooltip capped at 63 chars, state colours, menu enable flags), `autostart.rs` (`RunValueStore`, `RUN_VALUE_NAME`, exact sign-in messages, portable refusal); crate keeps `#![forbid(unsafe_code)]` and no network |
+| Windows backend | `fpm-win/src/hotkey.rs` message-only window and `RegisterHotKey`/`UnregisterHotKey` with `MOD_NOREPEAT`, id `0x4650`, `WM_HOTKEY` callback, stop/unregister; `fpm-win/src/run_value.rs` HKCU Run get/set/delete for the opt-in `FPM-AudioGuard` value; all `unsafe` blocks have `// SAFETY:` |
+| Golden vectors | `contracts/golden/fpm-audio/{audio-guard-hotkey,audio-guard-tray,audio-guard-autostart}.json` (3 files / 1 vector each; `fpm-audio` 28 files / 28 vectors; totals **105 files / 206 vectors**) from `AudioGuardGoldenR403Tests`; full C# tests compare them in normal mode; Rust `fpm-audio` **14 unit + 29 golden tests pass** (workspace total **124 suites / 537 passed**) |
+| Shell | `audio_guard_r403.rs` (observer history, state/event/warning rows, 60 s notification throttle, in-app notification-centre push, tray sync, pause status), `audio_guard_actions.rs` (generation-cancelled timed pause and auto-resume, after-settings sync, opt-in auto-start sync with portable refusal, hotkey registration/status, tray actions, hotkey mute/unmute), `audio_guard_commands.rs` (`pause_timed`, `apply_hotkey`, `set_auto_start`, startup init, feature refresh), `audio_guard_tray.rs` (background Tauri tray worker: state-coloured 16x16 icon, tooltip, Open/Pause 15 min/Pause 1 h/Pause until restart/Resume/Mute now/Unmute now/Quit menu, double-click opens Audio Guard); `main.rs` adds `--background` (exits quietly when off, hidden window with tray when on), window starts hidden and shows on normal launch, feature/settings saves refresh Audio Guard live |
+| UI | `ui/index.html`, `ui/audio_guard.js`, `ui/audio_guard_r403.js`: history with All/Mute/Restore/Event filter, Undo history, Pause 15 min/1 h and pause-until text, auto-start toggle/status, notifications toggle/note, hotkey toggle/field/Apply/error/status, restore-delay and safe-cap option buttons, notification-centre entry after mute/restore, tray-open and change event listeners; feature id `protect.audio-guard`, page key `audio-guard` unchanged |
+| C# gates | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`; full `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` (compares golden vectors) | Build 0 warnings / 0 errors; tests **1357 passed / 0 failed** |
+| Rust gates | `cargo fmt --all -- --check`; workspace clippy `--all-targets --locked --offline -- -D warnings`; workspace tests `--locked --offline`; `cargo build -p fpm-app-shell --offline` | fmt 0; clippy 0; tests **124 suites / 537 passed / 0 failed**; shell build exit 0 |
+| UIA audit | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/audit-shell-audio-guard-uia.ps1` | **40/40 PASS** on the final rerun (`artifacts/v10-r4-03-audio-guard-uia.csv`; one earlier final run failed the existing Whole-system mode save check, rerun passed): existing 27 checks plus history/filter, Undo history, Pause 15 min/1 h status, auto-start control off/status (not clicked), notifications toggle, hotkey conflict/save/status, option buttons, `--background` off exits and on starts hidden. Hotkey was saved but not pressed; auto-start was not toggled (no registry write); Mute now was not clicked |
+| Python gates | `registry-check.py --repo .`; `repo-audit.py`; `ignore-check.py`; `unsafe-check.py`; `rust-no-network-test.py` | registry OK 64 features / 5 core; repo-audit 0 errors / 302 warnings; ignore-check 0 after removing generated `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 17 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-03): in-app notification centre only (no tray
+balloon), auto-start startup skip when off, no Capture & Act shortcut conflict in Rust, tray/menu policy
+details. **Not checked:** live tray icon visibility/colour/menu click, tray open/pause/mute/quit actions
+and double-click navigation on the Windows taskbar; live global hotkey chord firing and conflict/registration
+state on a real desktop; real HKCU Run value write/remove and sign-in `--background` launch for auto-start
+(registry wrapper not live-tested); timed auto-resume after 15 minutes (only pause status checked); real
+audio hardware mute/restore/hotkey actions; Light/Dark screenshots at 360/460/640/1280, other locales,
+`cargo geiger`, GitHub CI and push. **Next card:** V10-R4-04 (`fpm-helper` typed commands, image check, DACL).

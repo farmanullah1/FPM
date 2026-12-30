@@ -1,0 +1,134 @@
+[
+  {
+    "schema": 1,
+    "name": "audio-guard-hotkey",
+    "input": {
+      "area": "audio-guard-hotkey"
+    },
+    "expected": {
+      "cases": [
+        {
+          "name": "default-chord",
+          "text": "Ctrl\u002BAlt\u002BM",
+          "capture": null,
+          "expected": {
+            "valid": true,
+            "modifiers": 3,
+            "virtualKey": 77,
+            "display": "Ctrl\u002BAlt\u002BM",
+            "error": ""
+          }
+        },
+        {
+          "name": "mixed-case-and-spacing",
+          "text": "ctrl \u002B win \u002B 9",
+          "capture": null,
+          "expected": {
+            "valid": true,
+            "modifiers": 10,
+            "virtualKey": 57,
+            "display": "Ctrl\u002BWin\u002B9",
+            "error": ""
+          }
+        },
+        {
+          "name": "missing-modifier",
+          "text": "M",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 0,
+            "virtualKey": 0,
+            "display": "",
+            "error": "Use at least one modifier (Ctrl, Alt, Shift or Win) plus a letter or number."
+          }
+        },
+        {
+          "name": "unknown-key",
+          "text": "Ctrl\u002BNope",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 0,
+            "virtualKey": 0,
+            "display": "",
+            "error": "\u0027Nope\u0027 is not a valid modifier or key."
+          }
+        },
+        {
+          "name": "empty-text",
+          "text": " ",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 0,
+            "virtualKey": 0,
+            "display": "",
+            "error": "Enter a shortcut such as Ctrl\u002BAlt\u002BM."
+          }
+        },
+        {
+          "name": "health-check-conflict",
+          "text": "Ctrl\u002BAlt\u002BShift\u002BH",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 7,
+            "virtualKey": 72,
+            "display": "",
+            "error": "Ctrl\u002BAlt\u002BShift\u002BH is reserved for Health check."
+          }
+        },
+        {
+          "name": "capture-conflict",
+          "text": "Ctrl\u002BShift\u002BM",
+          "capture": "Ctrl\u002BShift\u002BM",
+          "expected": {
+            "valid": false,
+            "modifiers": 6,
+            "virtualKey": 77,
+            "display": "",
+            "error": "Ctrl\u002BShift\u002BM is already used by Capture \u0026 Act."
+          }
+        },
+        {
+          "name": "hex-key",
+          "text": "Alt\u002B0x41",
+          "capture": null,
+          "expected": {
+            "valid": true,
+            "modifiers": 1,
+            "virtualKey": 65,
+            "display": "Alt\u002BA",
+            "error": ""
+          }
+        },
+        {
+          "name": "two-keys",
+          "text": "Ctrl\u002BA\u002BB",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 0,
+            "virtualKey": 0,
+            "display": "",
+            "error": "\u0027B\u0027 is not a valid modifier or key."
+          }
+        },
+        {
+          "name": "only-modifier",
+          "text": "Ctrl\u002BAlt",
+          "capture": null,
+          "expected": {
+            "valid": false,
+            "modifiers": 0,
+            "virtualKey": 0,
+            "display": "",
+            "error": "Use at least one modifier (Ctrl, Alt, Shift or Win) plus a letter or number."
+          }
+        }
+      ]
+    },
+    "source": "AudioGuardHotkey, HotkeyChord, GlobalHotkeys"
+  }
+]

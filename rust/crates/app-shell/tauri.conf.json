@@ -16,6 +16,7 @@
         "minWidth": 360,
         "minHeight": 480,
         "decorations": false,
+        "visible": false,
         "browserAcceleratorKeys": false
       }
     ],

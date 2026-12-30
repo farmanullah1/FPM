@@ -6,6 +6,8 @@ use fpm_audio::AudioGuardState as GuardState;
 use serde_json::{Value, json};
 
 use crate::audio_guard::{Session, current_settings};
+use crate::audio_guard_actions::{auto_start_status_text, hotkey_status_text};
+use crate::audio_guard_r403::pause_status_text;
 use crate::audio_guard_rules::rule_json;
 
 fn state_label(state: GuardState) -> &'static str {
@@ -243,6 +245,10 @@ pub(crate) fn build_payload(session: &Session, enabled: bool, status: &str) -> S
         .collect();
     let per_app_mode = settings.audio_guard_mode == 1;
     let can_act = enabled && matches!(state, GuardState::Watching | GuardState::MutedByFpm);
+    let pause_status = pause_status_text(session, enabled, warning.is_some());
+    let auto_start_status = auto_start_status_text(session, &settings);
+    let hotkey_status = hotkey_status_text(session);
+    session.observer.note_tray_entries(active.len());
     json!({
         "enabled": enabled,
         "state": state.as_str(),
@@ -261,6 +267,15 @@ pub(crate) fn build_payload(session: &Session, enabled: bool, status: &str) -> S
         "canAct": can_act,
         "canUndo": !active.is_empty(),
         "isPaused": enabled && state == GuardState::Paused,
+        "pauseStatusText": pause_status,
+        "autoStartStatusText": auto_start_status,
+        "hotkeyText": settings.audio_guard_hotkey,
+        "hotkeyError": session.hotkey_error.clone().unwrap_or_default(),
+        "hotkeyStatusText": hotkey_status,
+        "history": session.observer.history_json(),
+        "historyFilters": ["All", "Mute", "Restore", "Event"],
+        "restoreDelayOptions": ["0", "3", "5", "10"],
+        "safeVolumeCapOptions": ["30", "40", "50", "60"],
         "statusMessage": status,
         "mode": if per_app_mode { "PerApp" } else { "WholeSystem" },
         "modeText": if per_app_mode {
@@ -278,6 +293,10 @@ pub(crate) fn build_payload(session: &Session, enabled: bool, status: &str) -> S
             "quietDays": settings.audio_guard_quiet_days,
             "restoreOnReconnect": settings.audio_guard_restore_on_reconnect,
             "restoreDelaySeconds": settings.audio_guard_restore_delay_seconds,
+            "autoStart": settings.audio_guard_auto_start,
+            "notificationsEnabled": settings.audio_guard_notifications_enabled,
+            "hotkeyEnabled": settings.audio_guard_hotkey_enabled,
+            "hotkey": settings.audio_guard_hotkey,
         },
         "battery": battery,
         "rules": rules,
