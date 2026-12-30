@@ -5091,3 +5091,51 @@ state on a real desktop; real HKCU Run value write/remove and sign-in `--backgro
 (registry wrapper not live-tested); timed auto-resume after 15 minutes (only pause status checked); real
 audio hardware mute/restore/hotkey actions; Light/Dark screenshots at 360/460/640/1280, other locales,
 `cargo geiger`, GitHub CI and push. **Next card:** V10-R4-04 (`fpm-helper` typed commands, image check, DACL).
+
+## V10-R4-04 Elevated helper (2026-12-30)
+
+Added the `fpm-helper` crate (`rust/crates/helper`, workspace binary `fpm-helper.exe`, embedded
+`requireAdministrator` manifest via `embed-resource`, `#![forbid(unsafe_code)]`; no `unsafe` outside
+`fpm-win`). Modules: `protocol.rs` (C#-parity `HelperCommand`/`HelperRequest`/`HelperResponse`, command
+names case-insensitive, numeric enum values 0..10, defaults, unknown fields ignored; compact line JSON),
+`policy.rs` (pipe-name resolution matching `Program.ResolvePipeName`; client image allow-list
+`FPM.exe`/`fpm-app-shell.exe` in the helper folder), `hosts.rs` (domain validation, FPM block
+apply/remove, timestamped backups and newest-20 retention), `clean.rs` (fixed elevated roots, age,
+reparse skip, path guard, read-only clearing, skipped counts, update-service stop/start with guaranteed
+restart), `process_runner.rs` (fixed PowerShell restore point, SFC, DISM, CHKDSK, Sandbox DISM,
+allow-listed service restart; fixed executable/arguments only; 1 MiB stream cap and timeout kill),
+`dispatch.rs`, `server.rs` (one-shot user-only pipe server, 60 s connect/request timeout, 8 192-byte
+request cap, client image check before reading a request, dispatch panic fallback, legacy log folder)
+and `main.rs`.
+
+`fpm-win` additions: `helper.rs` (`process_image_path` via `OpenProcess` + `QueryFullProcessImageNameW`),
+`privilege.rs` (`enable_privilege("SeSecurityPrivilege")`), `services.rs` (audited SCM
+`stop_service_if_running`/`start_service` with status polling), `pipe.rs` (`current_user_sid`, medium
+integrity label added when `SeSecurityPrivilege` is available, `UserOnlyPipeConnection::client_process_id`),
+`Cargo.toml` `Win32_System_Services` feature, `lib.rs` exports.
+
+C# exporter: `app/tests/PCManager.Tests/HelperGoldenR404Tests.cs` emits
+`contracts/golden/fpm-helper/helper-protocol.json` and `helper-hosts-backup.json`.
+
+Evidence (commands run):
+- `dotnet restore PCManager.sln -nodeReuse:false -m:1` exit 0.
+- `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore`: **0 warnings / 0 errors**.
+- `dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false`: **1359 passed / 0 failed** (1357 + 2 new R4-04 facts).
+- `cd rust && cargo fmt --all -- --check`: clean.
+- `cargo clippy --workspace --exclude mdm-engine --exclude mdm-labserver --all-targets --locked --offline -- -D warnings`: exit 0.
+- `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked --offline`: **130 suites / 551 passed / 0 failed** (new `fpm-helper`: 2 unit + 1 coverage + 1 hosts golden + 3 protocol golden + 7 behaviour = 14 tests; `fpm-win` `pipe_acl` 3/3 incl. client PID/SID/image checks).
+- `python tools/registry-check.py --repo .`: OK 64 features / 5 core.
+- `python tools/repo-audit.py`: 0 errors / 302 warnings (unchanged).
+- `python tools/ignore-check.py`: 0 problems (after removing `rust/crates/app-shell/gen`).
+- `python tools/unsafe-check.py`: 0 errors / 11 vendored warnings; L35 OK 18 guarded crates (`fpm-helper` added).
+- `python tools/rust-no-network-test.py`: L35 output OK (no network tests added).
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-04): client image check added beyond C#, debloat
+commands deferred to V10-R4-05 with honest unavailable failure, medium integrity label conditional on
+`SeSecurityPrivilege` (production elevated helper has it; unelevated tests use DACL-only), binary name
+`fpm-helper.exe`, 1 MiB output cap on fixed processes, legacy log folder kept.
+
+**Not checked:** live elevated/UAC launch and a real `FPM.exe`-to-helper pipe exchange; live service
+stop/start; real SFC/DISM/CHKDSK runs, real System Restore point and real hosts-file writes; debloat
+commands/engine (V10-R4-05); UIA page audit (no page in this card); Light/Dark screenshots, other locales,
+`cargo geiger`, GitHub CI and push. **Next card:** V10-R4-05 (Windows debloat engine).

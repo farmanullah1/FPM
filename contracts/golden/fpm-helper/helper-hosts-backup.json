@@ -1,0 +1,116 @@
+[
+  {
+    "schema": 1,
+    "name": "helper-hosts-backup",
+    "input": {
+      "area": "helper-hosts-backup"
+    },
+    "expected": {
+      "defaultKeep": 20,
+      "searchPattern": "hosts-*.hosts",
+      "selectCases": [
+        {
+          "name": "keeps-newest-twenty",
+          "paths": [
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260101-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260102-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260103-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260104-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260105-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260106-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260107-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260108-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260109-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260110-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260111-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260112-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260113-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260114-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260115-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260116-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260117-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260118-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260119-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260120-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260121-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260122-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260123-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260124-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260125-120000.hosts"
+          ],
+          "keep": 20,
+          "expected": [
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260105-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260104-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260103-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260102-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260101-120000.hosts"
+          ]
+        },
+        {
+          "name": "keeps-all-under-limit",
+          "paths": [
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260101-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260102-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260103-120000.hosts"
+          ],
+          "keep": 20,
+          "expected": []
+        },
+        {
+          "name": "ignores-unrelated-files",
+          "paths": [
+            "C:\\backups\\hosts-20260101-120000.hosts",
+            "C:\\backups\\notes.txt",
+            "C:\\backups\\hosts.bak",
+            "C:\\backups\\hosts-2026.hosts",
+            "C:\\backups\\hosts-20260101-120000.hosts.bak",
+            "C:\\backups\\hosts-20260201-120000.hosts"
+          ],
+          "keep": 1,
+          "expected": [
+            "C:\\backups\\hosts-20260101-120000.hosts"
+          ]
+        },
+        {
+          "name": "never-keeps-nothing",
+          "paths": [
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260101-120000.hosts",
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260102-120000.hosts"
+          ],
+          "keep": 0,
+          "expected": [
+            "C:\\Users\\test\\AppData\\Local\\FPM\\backups\\hosts-20260101-120000.hosts"
+          ]
+        }
+      ],
+      "nameCases": [
+        {
+          "fileName": "hosts-20260101-120000.hosts",
+          "expected": true
+        },
+        {
+          "fileName": "HOSTS-20260101-120000.HOSTS",
+          "expected": true
+        },
+        {
+          "fileName": "hosts-20260101-120000.hosts.bak",
+          "expected": false
+        },
+        {
+          "fileName": "hosts-2026010-120000.hosts",
+          "expected": false
+        },
+        {
+          "fileName": "hosts-backup.hosts",
+          "expected": false
+        },
+        {
+          "fileName": "",
+          "expected": false
+        }
+      ]
+    },
+    "source": "HostsBackupRetention, HostsDomainValidator"
+  }
+]

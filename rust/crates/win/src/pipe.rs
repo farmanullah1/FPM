@@ -60,7 +60,12 @@ impl UserOnlyPipe {
             return Err(WinError::InvalidPipeName);
         }
 
-        let descriptor = user_only_security_descriptor()?;
+        // The medium integrity label lets the user's unelevated app write to the elevated
+        // helper's pipe. Setting a mandatory label needs SeSecurityPrivilege, which an elevated
+        // administrator holds; when the token does not hold it (for example an unelevated test),
+        // the protected DACL still restricts the pipe to the signed-in user.
+        let has_label = crate::privilege::enable_privilege("SeSecurityPrivilege").is_ok();
+        let descriptor = user_only_security_descriptor(has_label)?;
         let _descriptor_guard = LocalAllocGuard(descriptor);
 
         let wide: Vec<u16> = OsStr::new(name)
@@ -181,11 +186,33 @@ impl UserOnlyPipeConnection {
         }?;
         usize::try_from(written).map_err(|_| WinError::InvalidData)
     }
+
+    /// Returns the process id of the client connected to this pipe instance.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`WinError`] when Windows cannot resolve the client process id.
+    pub fn client_process_id(&self) -> Result<u32, WinError> {
+        let mut process_id = 0_u32;
+        // SAFETY: `self.handle` is a live connected pipe handle and `process_id` is a valid
+        // out-pointer.
+        unsafe {
+            windows::Win32::System::Pipes::GetNamedPipeClientProcessId(
+                HANDLE(self.handle.as_raw_handle()),
+                &raw mut process_id,
+            )
+        }?;
+        Ok(process_id)
+    }
 }
 
-fn user_only_security_descriptor() -> Result<PSECURITY_DESCRIPTOR, WinError> {
-    let sid = current_user_sid_string()?;
-    let sddl = format!("D:P(A;;FA;;;{sid})");
+fn user_only_security_descriptor(has_label: bool) -> Result<PSECURITY_DESCRIPTOR, WinError> {
+    let sid = current_user_sid()?;
+    let sddl = if has_label {
+        format!("D:P(A;;FA;;;{sid})S:(ML;;NW;;;ME)")
+    } else {
+        format!("D:P(A;;FA;;;{sid})")
+    };
     let wide: Vec<u16> = OsStr::new(&sddl)
         .encode_wide()
         .chain(std::iter::once(0))
@@ -206,7 +233,12 @@ fn user_only_security_descriptor() -> Result<PSECURITY_DESCRIPTOR, WinError> {
     Ok(descriptor)
 }
 
-fn current_user_sid_string() -> Result<String, WinError> {
+/// Returns the signed-in user's SID as text.
+///
+/// # Errors
+///
+/// Returns [`WinError`] when the process token cannot be opened or the SID string cannot be read.
+pub fn current_user_sid() -> Result<String, WinError> {
     let mut token = HANDLE::default();
     // SAFETY: GetCurrentProcess returns the current process pseudo-handle (no close needed);
     // OpenProcessToken writes an owned token handle on success.

@@ -19,14 +19,17 @@ mod audio;
 mod battery;
 mod drives;
 mod error;
+mod helper;
 mod hotkey;
 mod memory;
 mod pipe;
 mod power;
 mod power_watch;
+mod privilege;
 mod process;
 mod reg;
 mod run_value;
+mod services;
 mod startup;
 mod system;
 mod version;
@@ -40,12 +43,13 @@ pub use audio::{
 pub use battery::{BluetoothBatteryInfo, bluetooth_battery_devices};
 pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
+pub use helper::process_image_path;
 pub use hotkey::{HOTKEY_ID, HotkeyCallback, HotkeyRegistration};
 pub use memory::{
     MemoryProcessEntry, MemoryStatus, memory_process_snapshot, memory_status,
     terminate_process_and_wait, trim_working_set,
 };
-pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection};
+pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection, current_user_sid};
 pub use power::{PowerStatus, power_status};
 pub use power_watch::{
     LocalMoment, PowerNotifications, local_moment, send_media_play_pause,
@@ -57,6 +61,7 @@ pub use process::{
 };
 pub use reg::{FakeRegKey, RegData, RegHive, RegKey};
 pub use run_value::{RUN_KEY_PATH, run_value_delete, run_value_get, run_value_set};
+pub use services::{start_service, stop_service_if_running};
 pub use startup::{
     RegView, registry_binary_first_byte, registry_dword, registry_dword_in, registry_key_exists,
     registry_multi_string_present, registry_string, registry_string_in, registry_string_values,

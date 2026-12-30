@@ -1601,6 +1601,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-helper"
+version = "0.1.0"
+dependencies = [
+ "embed-resource",
+ "fpm-cleanup",
+ "fpm-core",
+ "fpm-golden",
+ "fpm-system",
+ "fpm-win",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "fpm-i18n"
 version = "0.1.0"
 dependencies = [

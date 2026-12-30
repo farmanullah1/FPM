@@ -440,3 +440,25 @@ data folder.
 Not checked on real hardware: tray icon/menu/double-click on the taskbar, live global hotkey press and conflict
 with another app, real HKCU Run write/delete and sign-in launch, timed auto-resume after 15 minutes, and any real
 audio mute/restore from tray or hotkey.
+
+## Elevated helper (card V10-R4-04)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Client image check | `HELPER_THREAT_MODEL.md` records no client image or signature check (same-user process may connect first, AR-43) | The helper reads the client PID with `GetNamedPipeClientProcessId`, resolves its image with `QueryFullProcessImageNameW`, and accepts only `FPM.exe` or `fpm-app-shell.exe` in the helper's own folder. Any other image gets no response and exit code 1 | Closes the connection race as the plan's R4-04 row requires (`fpm-helper` policy tests and `pipe_acl` wrapper tests). No Authenticode check (FPM is unsigned); the per-launch nonce is not added |
+| Debloat commands | `ApplyTweak`/`RevertTweak`/`DetectTweak` run the C# debloat engine | Commands parse and dispatch, but return `success:false` with `"The Windows debloat engine is not available in this helper yet."` | The Rust debloat engine is card V10-R4-05; no fake data or partial registry writes. Deferred, not stubbed as success |
+| Pipe ACL label | `PipeEndpoint` always builds `D:P(A;;FA;;;<sid>)S:(ML;;NW;;;ME)` | Adds the medium integrity label when `SeSecurityPrivilege` can be enabled (the elevated helper holds it); otherwise binds the protected user DACL without a label | Unelevated test processes cannot set a mandatory label, so the DACL-only fallback keeps `pipe_acl` tests real; the production elevated helper gets the same label shape as C# |
+| Pipe-name argument | `ResolvePipeName` accepts a prefixed first argument without `\ / : NUL`, otherwise `FPM.Helper.<sid-or-user>` | Same acceptance and fallback; the server prepends `\\.\pipe\` for `CreateNamedPipeW`` | Golden policy tests cover prefixes, forbidden path characters and the no-SID fallback |
+| Helper binary name | `FPM.Helper.exe` | `fpm-helper.exe` (workspace binary, embedded `requireAdministrator` manifest) | Plan §5.1 crate name; the client allow-list checks `FPM.exe` and `fpm-app-shell.exe`, not the helper's own file name |
+| Fixed process output | `ReadFixedProcess` reads stdout/stderr as strings; timeouts kill the process | Same fixed executable and argument list, timeout kill, and first-line failure detail; each stream is capped at 1 MiB so a noisy tool cannot exhaust helper memory | Fixed commands only; error text uses the same command/timeout wording where practical |
+| Service restart | `ServiceController.Stop`/`Start` with 30 s waits | Audited `fpm-win` `stop_service_if_running`/`start_service` using SCM `ControlService`/`StartServiceW` and status polling with 30 s waits | FFI stays in `fpm-win` (L30); refused service names are rejected before any SCM call |
+| Logging folder | `%LOCALAPPDATA%\FarmanullahPCManager\logs\helper-YYYYMMDD.log` | Same legacy folder and line shape; no secrets, user-file paths or user name | Matches the C# threat-model note; the v9 folder-name inconsistency is recorded, not changed here |
+| Hosts backup retention | Keeps newest 20 `hosts-YYYYMMDD-HHMMSS.hosts` files under `%LOCALAPPDATA%\FPMackups` | Same pattern, case-insensitive validation, descending name sort and minimum keep of 1; written files are pruned after each backup | `helper-hosts-backup.json` golden vectors and temp-folder behaviour tests |
+
+## Not checked in V10-R4-04
+
+- A live elevated launch through `runas`/UAC and a real pipe exchange from `FPM.exe` to the elevated helper (needs elevation and the client launch path; not wired in the shell yet).
+- Live service stop/start, real SFC/DISM/CHKDSK runs, a real System Restore point, and writes to the real Windows hosts file.
+- Debloat commands (`ApplyTweak`, `RevertTweak`, `DetectTweak`) and the registry engine, deferred to V10-R4-05.
+- UIA page audit: this card has no page (the helper is a windowless one-shot server); verification is by Rust golden/behaviour tests and the `pipe_acl` integration test.
+- Light/Dark screenshots, other locales, `cargo geiger`, GitHub CI and push.

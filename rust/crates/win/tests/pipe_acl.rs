@@ -84,6 +84,17 @@ fn same_user_client_connects_and_exchanges_bytes() {
     });
 
     let connection = server.accept().expect("accept same-user client");
+    assert_eq!(
+        connection.client_process_id().expect("client process id"),
+        std::process::id()
+    );
+    let sid = fpm_win::current_user_sid().expect("current user sid");
+    assert!(sid.starts_with("S-1-"), "unexpected sid {sid}");
+    let image = fpm_win::process_image_path(std::process::id()).expect("client image path");
+    assert!(
+        image.to_ascii_lowercase().ends_with(".exe"),
+        "unexpected image {image}"
+    );
     let mut request = [0_u8; 4];
     let mut received = 0;
     while received < request.len() {

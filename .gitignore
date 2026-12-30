@@ -142,6 +142,8 @@ Farmanullah_PC_Manager_Master_Prompt*.md
 /installer_types.txt
 # Notes written by other agents; not part of the FPM handoff.
 /Task notes/
+# Locally installed agent skills; FPM project skills live in docs/readiness/skills/.
+/.agents/
 
 # Local installers (the installer belongs on the GitHub Release page)
 *.exe

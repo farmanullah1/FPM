@@ -1,0 +1,293 @@
+[
+  {
+    "schema": 1,
+    "name": "helper-protocol",
+    "input": {
+      "area": "helper-protocol"
+    },
+    "expected": {
+      "commands": [
+        "CleanRule",
+        "CreateRestorePoint",
+        "ManageHostsBlock",
+        "ApplyTweak",
+        "RevertTweak",
+        "DetectTweak",
+        "RunSfc",
+        "RunDism",
+        "RestartService",
+        "ChkdskScan",
+        "EnableSandboxFeature"
+      ],
+      "parseCases": [
+        {
+          "name": "minimal-request",
+          "input": "{}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "CleanRule",
+              "ruleId": "",
+              "requestId": "",
+              "domains": [],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "clean-rule-request",
+          "input": "{\u0022command\u0022:\u0022CleanRule\u0022,\u0022ruleId\u0022:\u0022windows.logs\u0022,\u0022requestId\u0022:\u0022abc123\u0022}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "CleanRule",
+              "ruleId": "windows.logs",
+              "requestId": "abc123",
+              "domains": [],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "hosts-block-request",
+          "input": "{\u0022command\u0022:\u0022ManageHostsBlock\u0022,\u0022requestId\u0022:\u0022r1\u0022,\u0022domains\u0022:[\u0022Example.COM\u0022,\u0022ads.example.net\u0022]}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "ManageHostsBlock",
+              "ruleId": "",
+              "requestId": "r1",
+              "domains": [
+                "Example.COM",
+                "ads.example.net"
+              ],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "troubleshoot-request",
+          "input": "{\u0022command\u0022:\u0022RunSfc\u0022,\u0022requestId\u0022:\u0022r2\u0022,\u0022troubleshoot\u0022:{\u0022action\u0022:\u0022ScanNow\u0022,\u0022serviceName\u0022:\u0022\u0022,\u0022volume\u0022:\u0022\u0022}}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "RunSfc",
+              "ruleId": "",
+              "requestId": "r2",
+              "domains": [],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "ScanNow",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "debloat-restore-request",
+          "input": "{\u0022command\u0022:\u0022RevertTweak\u0022,\u0022tweakId\u0022:\u0022win11debloat.example\u0022,\u0022requestId\u0022:\u0022r3\u0022,\u0022targetUser\u0022:\u0022default\u0022,\u0022restore\u0022:[{\u0022hive\u0022:\u0022HKCU\u0022,\u0022path\u0022:\u0022Software\\\\Test\u0022,\u0022name\u0022:\u0022Value\u0022,\u0022existed\u0022:true,\u0022valueType\u0022:\u0022DWord\u0022,\u0022value\u0022:1}]}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "RevertTweak",
+              "ruleId": "",
+              "requestId": "r3",
+              "domains": [],
+              "tweakId": "win11debloat.example",
+              "targetUser": "default",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "unknown-command",
+          "input": "{\u0022command\u0022:\u0022NukeEverything\u0022}",
+          "expected": {
+            "parsed": false,
+            "request": {}
+          }
+        },
+        {
+          "name": "lowercase-command",
+          "input": "{\u0022command\u0022:\u0022cleanrule\u0022}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "CleanRule",
+              "ruleId": "",
+              "requestId": "",
+              "domains": [],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        },
+        {
+          "name": "integer-command",
+          "input": "{\u0022command\u0022:7}",
+          "expected": {
+            "parsed": true,
+            "request": {
+              "command": "RunDism",
+              "ruleId": "",
+              "requestId": "",
+              "domains": [],
+              "tweakId": "",
+              "targetUser": "",
+              "troubleshoot": {
+                "action": "",
+                "serviceName": "",
+                "volume": ""
+              }
+            }
+          }
+        }
+      ],
+      "requestSerializations": [
+        {
+          "name": "clean-rule-request",
+          "expected": {
+            "command": "CleanRule",
+            "ruleId": "windows.system-temp",
+            "requestId": "req-1",
+            "domains": [],
+            "tweakId": "",
+            "restore": [],
+            "targetUser": "",
+            "troubleshoot": {
+              "action": "",
+              "serviceName": "",
+              "volume": ""
+            }
+          }
+        },
+        {
+          "name": "hosts-block-request",
+          "expected": {
+            "command": "ManageHostsBlock",
+            "ruleId": "",
+            "requestId": "req-2",
+            "domains": [
+              "example.com",
+              "ads.example.net"
+            ],
+            "tweakId": "",
+            "restore": [],
+            "targetUser": "",
+            "troubleshoot": {
+              "action": "",
+              "serviceName": "",
+              "volume": ""
+            }
+          }
+        },
+        {
+          "name": "troubleshoot-request",
+          "expected": {
+            "command": "ChkdskScan",
+            "ruleId": "",
+            "requestId": "req-3",
+            "domains": [],
+            "tweakId": "",
+            "restore": [],
+            "targetUser": "",
+            "troubleshoot": {
+              "action": "",
+              "serviceName": "",
+              "volume": "C:\\"
+            }
+          }
+        }
+      ],
+      "responses": [
+        {
+          "name": "success-response",
+          "expected": {
+            "success": true,
+            "cancelled": false,
+            "bytesFreed": 2048,
+            "filesDeleted": 12,
+            "filesSkipped": 3,
+            "message": "2.0 KB removed from 12 file(s); 3 skipped.",
+            "requestId": "req-1",
+            "rolledBack": false,
+            "detected": null,
+            "values": [],
+            "targetUser": ""
+          }
+        },
+        {
+          "name": "failure-response",
+          "expected": {
+            "success": false,
+            "cancelled": false,
+            "bytesFreed": 0,
+            "filesDeleted": 0,
+            "filesSkipped": 0,
+            "message": "Unsupported helper command.",
+            "requestId": "req-2",
+            "rolledBack": false,
+            "detected": null,
+            "values": [],
+            "targetUser": ""
+          }
+        },
+        {
+          "name": "debloat-response",
+          "expected": {
+            "success": true,
+            "cancelled": false,
+            "bytesFreed": 0,
+            "filesDeleted": 0,
+            "filesSkipped": 0,
+            "message": "Already applied.",
+            "requestId": "req-3",
+            "rolledBack": false,
+            "detected": true,
+            "values": [
+              {
+                "hive": "HKCU",
+                "path": "Software\\Test",
+                "name": "Value",
+                "existed": true,
+                "valueType": "DWord",
+                "value": 1
+              }
+            ],
+            "targetUser": ""
+          }
+        }
+      ]
+    },
+    "source": "HelperProtocol, HelperRequest, HelperResponse, HelperCommand"
+  }
+]

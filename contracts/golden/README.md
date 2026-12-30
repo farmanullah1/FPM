@@ -232,3 +232,12 @@ Hotkey parsing/conflicts, tray tooltip/colour/menu policy and sign-in sync vecto
 `audio-guard-autostart.json` (3 files / 1 vector each, 3 behaviours; `fpm-audio` now 28 files /
 28 vectors, totals **105 files / 206 vectors**). They come from `AudioGuardGoldenR403Tests` in
 `app/tests/PCManager.Tests/` and replay in `rust/crates/audio/tests/golden/r403.rs`.
+
+## Card V10-R4-04 Elevated helper vectors
+
+Helper request/response protocol parsing and serialization plus hosts backup retention live under
+`contracts/golden/fpm-helper/`: `helper-protocol.json` and `helper-hosts-backup.json` (2 files /
+1 vector each, 2 behaviours; `fpm-helper` now 2 files / 2 vectors, totals **107 files / 208
+vectors**). They come from `HelperGoldenR404Tests` in `app/tests/PCManager.Tests/` and replay in
+`rust/crates/helper/tests/{golden_protocol.rs,golden_hosts.rs}` (inventory guarded by
+`golden_coverage.rs`).

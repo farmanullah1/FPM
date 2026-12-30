@@ -1,7 +1,7 @@
 # Planned crates (from plan §5.1; confirm in V10-R0-01)
 | Crate | Job | Network | unsafe |
 |---|---|---|---|
-| fpm-win | THE ONLY crate allowed unsafe (Win32, COM, registry, pipes, DWM). Audited. Audio Guard global hotkey message window and HKCU Run helpers added in V10-R4-03. | no | yes (only here) |
+| fpm-win | THE ONLY crate allowed unsafe (Win32, COM, registry, pipes, DWM). Audited. Audio Guard global hotkey message window and HKCU Run helpers added in V10-R4-03; helper support added in V10-R4-04 (user-only pipe medium label/client PID, `current_user_sid`, process image path, `SeSecurityPrivilege`, Windows service stop/start) | no | yes (only here) |
 | fpm-core | models, errors, paths, redaction, AuthorInfo (added in V10-R1-01) | no | no |
 | fpm-rules | rule engine, strict rule-file loader, overrides, starter rules, golden replay (added in V10-R1-02) | no | no |
 | fpm-settings | versioned settings + migrations, unknown-field preservation, alpha isolation (V10-R1-03); appearance fields: accent, density, font scale, window defaults and last bounds (V10-R1-09) | no | no |
@@ -24,7 +24,7 @@
 | fpm-nav | page keys (C# parity), rail items, palette catalog/filter, history, help topics, shortcut routes (V10-R1-07) | no | no |
 | fpm-app-shell | Tauri 2.13.1 app shell: window, title bar, tokens, motion, navigation rail, palette, help, shortcuts, registry-backed feature visibility, first-run chooser, Settings → Features with dependency confirmation (V10-R1-06, -07, -08); Appearance page: accent gate, density, font scale, theme mode, window defaults and remember-last bounds (V10-R1-09); Storage cleanup page: scan, approval command, review sheet and dry run (V10-R2-02, -03); Disk analysis card (Map, Treemap, Growth, Drive health tabs; `disk*.rs`, `disk.js`, `growth.js`) and Files card (Downloads, Large files, Duplicates; `files.rs`, `files.js`) (V10-R3-04); Home health score and health check cards with synchronous run, export and Storage cleanup handoff (`health*.rs`, `health.js`) (V10-R3-05); Audio Guard page with history/filter, timed pause, notifications, hotkey, auto-start, Tauri tray worker and `--background` launch (`audio_guard*.rs`, `ui/audio_guard*.js`) (V10-R4-03) | no | no |
 | fpm-app | the main binary (shell, pages, tray, toolbar) | no | no |
-| fpm-helper | elevated typed-command helper (bin) | no | no |
+| fpm-helper | elevated one-shot typed-command helper binary (embedded `requireAdministrator` manifest; user-only pipe DACL via `fpm-win`; client image check; JSON protocol, hosts block/backup retention, fixed cleanup roots, SFC/DISM/CHKDSK/restore point, allow-listed service restart; debloat commands deferred to V10-R4-05) | no | no |
 | fpm-dochost | isolated document renderer/editor process (bin) | no | no |
 | fpm-nmhost | native messaging host (bin; exists) | no | no |
 | fpm-dl | download sidecar (bin; = existing sidecar) | yes | no |
