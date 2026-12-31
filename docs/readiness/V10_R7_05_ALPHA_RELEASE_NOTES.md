@@ -1,6 +1,6 @@
 # FPM `v2.0.0-alpha.1` — Pre-release Notes (DRAFT)
 
-> **Status:** DRAFT prepared for **V10-R7-05**. **Do not tag or publish until the owner completes V10-R7-04 and installs Inno Setup 6 (`ISCC.exe`) for the Setup installer.**
+> **Status:** DRAFT prepared for **V10-R7-05**. Inno Setup 6.7.3 (`ISCC.exe`) and both `--release` artifacts are built and verified locally. **Do not tag or publish until the owner completes V10-R7-04.**
 
 ## Summary
 
@@ -11,15 +11,16 @@ First side-by-side alpha build of the **Rust + Tauri 2 + WebView2** port of Farm
 - **19/19 navigation pages** ported with **0 MISSING** (see `docs/dev/PARITY.md`).
 - **139 golden vector files** across **15 components** verified against the C# oracle.
 - **22 shell UIA audit scripts** passing for core pages, Cleanup, Storage, Process, Startup, Health, Protection, Restore/Troubleshoot, Agents, Sensors, Apps, Settings, Toolbox/Capture, Audio Guard, Debloat, Android, and Downloads.
+- **Debloat catalog validated (`V10-DB-01` / `V10-DB-02`)**: **94** Windows tweaks, **160** apps, `Microsoft.PCManager` explicitly excluded as protected, **0** validator errors.
 - **Safety laws intact**: `unsafe` isolated to `fpm-win` (L30), zero unapproved network dependencies in 20 guarded crates (L35), debloat & optional Downloads sub-features off by default.
-- **Known deferred items**: Documents suite (`tools.documents`, Phase R9), full MDM Downloads sub-features (Phase R8), live secondary floating toolbar/tour/dialog windows, and live `ISCC.exe` installer compile.
+- **Known deferred items**: Documents suite (`tools.documents`, Phase R9), full MDM Downloads sub-features (Phase R8), and live secondary floating toolbar/tour/dialog windows.
 
 ## Assets & Checksums
 
-| Asset | SHA-256 | Notes |
-|---|---|---|
-| `FPM-Alpha-2.0.0-alpha.1-portable-win-x64.zip` | `75da18ea7f9e7f3f4186a672631b732680a5a84cc8b5f664ffd5a9f0a766bd32` | Debug smoke-test bundle built in V10-R7-03 (`fpm-app-shell.exe` + docs; rebuild with `--release` before publishing!) |
-| `FPM-Alpha-Setup-2.0.0-alpha.1.exe` | *(pending `ISCC.exe`)* | Build via `tools/build-rust-installer.ps1` after installing Inno Setup 6 |
+| Asset | Size | SHA-256 | Notes |
+|---|---|---|---|
+| `FPM-Alpha-Setup-2.0.0-alpha.1.exe` | `6,126,665` B | `e74c497a8ea451a2afef0aaea10ab7ea5c65134d691e89e2ac0964de9a2081e0` | Release Inno Setup 6.7.3 installer (`fpm-app-shell`, `fpm-helper`, `fpm-nmhost`, docs) |
+| `FPM-Alpha-2.0.0-alpha.1-portable-win-x64.zip` | `6,520,853` B | `882cb2d7d40f05c66b098e7808c7c3fae36ae27742f21de5e7f489e416f0e109` | Release portable bundle built from the same staged binaries |
 
 ## Known Limitations
 
