@@ -541,3 +541,20 @@ audio mute/restore from tray or hotkey.
 - No Light/Dark screenshots at 360/460/640/1280 or human visual review (UIA only); other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain and `chrono` warning not fixed here.
 - `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Downloads page (card V10-R5-01)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Sidecar IPC supervision | `DownloadsSidecarSupervisor` starts `fpm-downloads.exe` and runs `list`/`add`/`pause`/`resume`/`cancel` over the named pipe | `downloads_runtime.rs` checks `fpm-downloads.exe` and `ipc.json` discovery honestly; missing sidecar reports the exact oracle message, and live IPC supervision/restart policy is deferred to **V10-R5-02** | Keeps V10-R5-01 focused on the pure logic, golden vectors and UI surface; zero network crates added to `fpm-app-shell` (L35) |
+| Browser integration registry writes | `BrowserIntegrationService` writes/reads/deletes the 6 HKCU keys and 2 manifests | `downloads_browser.rs` matches all 6 browsers, key paths, extension ID validation and manifest builders (golden-verified); live HKCU install/remove parity is deferred to **V10-R5-03** | Honest deferral message shown; Install button disabled when `fpm-nmhost.exe` is absent |
+| Add panel validation | `DownloadsRequest.Check` validates URL scheme (`http`/`https`/`magnet`), control chars and fully qualified save path | `downloads_view::check_request` matches every oracle message (golden-verified); Add panel shows inline status | Verified live via UIA (`add-empty-url-validation` PASS) |
+| Optional sub-features | `DownloadsFeatureGate` defaults Videos, Torrents, Local API and MCP to Off | `FeatureGateStatus` reads `AppSettings` defaults and displays honest Off summary and oracle disabled message | Matches L26/L29 and V9-84 |
+
+## Not checked in V10-R5-01
+
+- Live `fpm-downloads.exe` launch, named-pipe handshake, queue polling, Pause/Resume/Cancel, and real downloads (V10-R5-02).
+- Live `fpm-nmhost.exe` HKCU registry install/remove and browser extension testing (V10-R5-03).
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain and `chrono` warning.
+- `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

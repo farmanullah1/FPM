@@ -52,6 +52,12 @@ mod debloat_runs;
 mod debloat_state;
 mod disk;
 mod disk_growth;
+mod downloads_browser;
+mod downloads_commands;
+mod downloads_runtime;
+#[cfg(test)]
+mod downloads_tests;
+mod downloads_view;
 mod feedback_page;
 mod files;
 mod files_state;
@@ -1392,6 +1398,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(cleanup::CleanupState::default())
         .manage(debloat_state::DebloatState::default())
         .manage(disk::DiskState::default())
+        .manage(downloads_runtime::DownloadsState::default())
         .manage(files::FilesState::default())
         .manage(health::HealthState::default())
         .manage(memory::MemoryState::default())
@@ -1451,6 +1458,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             debloat_commands::debloat_import_preset,
             debloat_commands::debloat_check_drift,
             android_commands::android_state,
+            downloads_commands::downloads_state,
+            downloads_commands::downloads_refresh,
+            downloads_commands::downloads_add,
+            downloads_commands::downloads_pause,
+            downloads_commands::downloads_resume,
+            downloads_commands::downloads_cancel,
+            downloads_commands::downloads_integration_refresh,
+            downloads_commands::downloads_integration_install,
+            downloads_commands::downloads_integration_remove,
             android_commands::android_refresh,
             android_commands::android_use_path,
             android_commands::android_select_device,

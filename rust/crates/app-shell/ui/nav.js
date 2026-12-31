@@ -159,6 +159,9 @@
     if (typeof S.showFilesCard === 'function') {
       S.showFilesCard();
     }
+    if (typeof S.showDownloadsCard === 'function') {
+      S.showDownloadsCard();
+    }
     if (typeof S.showAppsCards === 'function') {
       S.showAppsCards();
     }

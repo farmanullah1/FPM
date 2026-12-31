@@ -5213,3 +5213,20 @@ Completed the Android tab inside Debloat (`advanced.debloat-android` / `AndroidD
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems** after removing `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 20 guarded crates |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-08). **Not checked:** live Android device/ADB/driver flows, real package apply/undo/snapshot restore, live UAD list import, selection export/import, `rust-anything` CLI (not installed on PATH), Light/Dark screenshots, other locales, `registry-check.py` (`jsonschema` missing), pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-01 (Downloads native UI over existing sidecar).
+
+---
+
+# V10-R5-01 — Downloads page (DONE 2026-12-31)
+
+Added the Downloads page (`tools.downloads`, page key `downloads`) with pure logic ported from C# (`DownloadModels`, `DownloadsRequest`, `DownloadsDiscovery`, `DownloadsFeatureGate`, `BrowserIntegration`), golden vectors exported by `DownloadsGoldenR501Tests` (`contracts/golden/fpm-dl-ui/{downloads-core,browser-integration}.json`, **2 files / 2 vectors**; totals **133 files / 234 vectors**), Rust replay tests in `fpm-app-shell/src/downloads_tests.rs`, Tauri commands (`downloads_state`, `downloads_refresh`, `downloads_add`, `downloads_pause`, `downloads_resume`, `downloads_cancel`, `downloads_integration_refresh`, `downloads_integration_install`, `downloads_integration_remove`), WebView UI (`ui/downloads.js`, `downloads-card` in `ui/index.html`, `ui/nav.js`), and UIA audit `tools/audit-shell-downloads-uia.ps1`.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter DownloadsGoldenR501Tests` (export + compare) | **2/2 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-app-shell --locked` | **43/43 PASS** (includes both golden replay tests) |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-downloads-uia.ps1` | **18/18 PASS** (`artifacts/v10-r5-01-downloads-uia.csv`): nav, honest missing sidecar note, sub-feature gates Off, Add panel + empty URL validation, Browser integration (6 browsers, missing `fpm-nmhost.exe` note, disabled Install), 0 unnamed visible focusables |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R5-01). **Not checked:** live `fpm-downloads.exe` IPC supervision/queue actions (V10-R5-02), live HKCU native-messaging registration (V10-R5-03), Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-02 (`fpm-dl` supervisor/discovery/restart policy parity).

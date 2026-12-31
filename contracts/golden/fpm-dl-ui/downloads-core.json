@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "1",
+      "url": "https://example.com/files/archive.zip",
+      "dir": "C:\\Downloads\\FPM",
+      "name": null,
+      "kind": "Http",
+      "state": "Running",
+      "received": 512,
+      "total": 2048,
+      "displayName": "archive.zip",
+      "fraction": 0.25,
+      "sizeText": "512 B of 2.0 KB"
+    },
+    {
+      "id": "2",
+      "url": "https://example.com/path/with%20space.bin?v=1",
+      "dir": "C:\\Downloads\\FPM",
+      "name": "custom.bin",
+      "kind": "Http",
+      "state": "Done",
+      "received": 1024,
+      "total": 1024,
+      "displayName": "custom.bin",
+      "fraction": 1,
+      "sizeText": "1.0 KB"
+    },
+    {
+      "id": "3",
+      "url": "https://example.com/stream",
+      "dir": "C:\\Downloads\\FPM",
+      "name": null,
+      "kind": "Http",
+      "state": "Running",
+      "received": 1536,
+      "total": null,
+      "displayName": "stream",
+      "fraction": null,
+      "sizeText": "Unavailable (1.5 KB so far)"
+    },
+    {
+      "id": "4",
+      "url": "https://example.com/",
+      "dir": "C:\\Downloads\\FPM",
+      "name": "",
+      "kind": "Torrent",
+      "state": "Paused",
+      "received": 0,
+      "total": 1024,
+      "displayName": "https://example.com/",
+      "fraction": 0,
+      "sizeText": "0 B of 1.0 KB"
+    },
+    {
+      "id": "5",
+      "url": "magnet:?xt=urn:btih:0123456789abcdef",
+      "dir": "C:\\Downloads\\FPM",
+      "name": null,
+      "kind": "Torrent",
+      "state": "Queued",
+      "received": 0,
+      "total": null,
+      "displayName": "magnet:?xt=urn:btih:0123456789abcdef",
+      "fraction": null,
+      "sizeText": "Unavailable (0 B so far)"
+    }
+  ],
+  "byteSamples": [
+    {
+      "bytes": -1,
+      "text": "Unavailable"
+    },
+    {
+      "bytes": 0,
+      "text": "0 B"
+    },
+    {
+      "bytes": 512,
+      "text": "512 B"
+    },
+    {
+      "bytes": 1024,
+      "text": "1.0 KB"
+    },
+    {
+      "bytes": 1536,
+      "text": "1.5 KB"
+    },
+    {
+      "bytes": 1048576,
+      "text": "1.0 MB"
+    },
+    {
+      "bytes": 5368709120,
+      "text": "5.0 GB"
+    }
+  ],
+  "requestCases": [
+    {
+      "url": "https://example.com/file.zip",
+      "dir": "C:\\Downloads\\FPM",
+      "error": null
+    },
+    {
+      "url": "http://example.com/a",
+      "dir": "C:\\Temp",
+      "error": null
+    },
+    {
+      "url": "magnet:?xt=urn:btih:abc",
+      "dir": "C:\\Downloads\\FPM",
+      "error": null
+    },
+    {
+      "url": "",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "Enter the address of the file to download."
+    },
+    {
+      "url": "   ",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "Enter the address of the file to download."
+    },
+    {
+      "url": "https://example.com/bad\nurl",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "That address contains a character a link cannot contain."
+    },
+    {
+      "url": "not-a-url",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "That address is not a complete link. It starts with http://, https:// or magnet:."
+    },
+    {
+      "url": "ftp://example.com/file.zip",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "ftp: links are not downloaded. Use http, https or magnet."
+    },
+    {
+      "url": "file:///C:/secret.txt",
+      "dir": "C:\\Downloads\\FPM",
+      "error": "file: links are not downloaded. Use http, https or magnet."
+    },
+    {
+      "url": "https://example.com/file.zip",
+      "dir": "",
+      "error": "Choose the folder to save into."
+    },
+    {
+      "url": "https://example.com/file.zip",
+      "dir": "relative/dir",
+      "error": "The save folder must be a full path."
+    }
+  ],
+  "discoveryCases": [
+    {
+      "text": "{\u0022pipe\u0022:\u0022\\\\\\\\.\\\\pipe\\\\fpm-dl-1\u0022,\u0022token\u0022:\u0022abc123\u0022,\u0022pid\u0022:4242,\u0022protocol\u0022:1}",
+      "ok": true,
+      "pipe": "\\\\.\\pipe\\fpm-dl-1",
+      "token": "abc123",
+      "pid": 4242,
+      "protocol": 1,
+      "supported": true
+    },
+    {
+      "text": "{\u0022pipe\u0022:\u0022\\\\\\\\.\\\\pipe\\\\fpm-dl-2\u0022,\u0022token\u0022:\u0022xyz\u0022,\u0022pid\u0022:7,\u0022protocol\u0022:2}",
+      "ok": true,
+      "pipe": "\\\\.\\pipe\\fpm-dl-2",
+      "token": "xyz",
+      "pid": 7,
+      "protocol": 2,
+      "supported": false
+    },
+    {
+      "text": "{\u0022pipe\u0022:\u0022\u0022,\u0022token\u0022:\u0022abc\u0022,\u0022pid\u0022:1,\u0022protocol\u0022:1}",
+      "ok": false,
+      "pipe": null,
+      "token": null,
+      "pid": null,
+      "protocol": null,
+      "supported": false
+    },
+    {
+      "text": "{\u0022pipe\u0022:\u0022p\u0022,\u0022token\u0022:\u0022\u0022,\u0022pid\u0022:1,\u0022protocol\u0022:1}",
+      "ok": false,
+      "pipe": null,
+      "token": null,
+      "pid": null,
+      "protocol": null,
+      "supported": false
+    },
+    {
+      "text": "{\u0022pipe\u0022:\u0022p\u0022,\u0022token\u0022:\u0022t\u0022,\u0022pid\u0022:\u00221\u0022,\u0022protocol\u0022:1}",
+      "ok": false,
+      "pipe": null,
+      "token": null,
+      "pid": null,
+      "protocol": null,
+      "supported": false
+    },
+    {
+      "text": "{not json",
+      "ok": false,
+      "pipe": null,
+      "token": null,
+      "pid": null,
+      "protocol": null,
+      "supported": false
+    },
+    {
+      "text": "",
+      "ok": false,
+      "pipe": null,
+      "token": null,
+      "pid": null,
+      "protocol": null,
+      "supported": false
+    }
+  ],
+  "supportedProtocol": 1,
+  "featureGate": {
+    "disabledMessage": "Downloads features are turned off in Settings \u2192 Features \u2192 Downloads.",
+    "disabledExitCode": 3,
+    "defaultVideos": false,
+    "defaultTorrents": false,
+    "defaultLocalApi": false,
+    "defaultMcp": false,
+    "defaultAny": false
+  }
+}
