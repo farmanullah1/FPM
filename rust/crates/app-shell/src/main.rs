@@ -91,6 +91,9 @@ mod shell_surfaces;
 #[cfg(test)]
 mod shell_surfaces_tests;
 mod startup;
+mod toolbar_dock;
+#[cfg(test)]
+mod toolbar_dock_tests;
 mod toolbox_launch;
 mod toolbox_layout_io;
 mod toolbox_page;

@@ -5283,3 +5283,20 @@ Ported the pure shell-surface catalogs and rules (`JumpListCatalog`, `TrayRoutes
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-01). **Not checked:** live Windows taskbar Jump List COM registration, live `SHOW:` single-instance pipe relay, live `Ctrl+Alt+Shift+H` trigger, live tray balloon notifications, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-02** (floating toolbar: dock, drawer, tuck).
+
+---
+
+# V10-R6-02 — Floating toolbar (DONE 2026-12-31)
+
+Ported the pure floating toolbar docking and memory ring geometry (`DockMath`, `WindowBoundsTable.Clamp`, `ToolbarRingGeometry`) into `fpm-app-shell/src/toolbar_dock.rs`, exported golden vector `contracts/golden/fpm-toolbar/toolbar-dock.json` (**1 file / 1 vector; totals 137 files / 238 vectors**) from `ToolbarGoldenR602Tests`, and added Rust replay tests in `toolbar_dock_tests.rs`.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter ToolbarGoldenR602Tests` (export + compare) | **1/1 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-app-shell --locked` | **49/49 PASS** |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-02). **Not checked:** live always-on-top floating toolbar window, edge snapping, drawer/tuck UI, DPI moves, `--toolbar-only` mode, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-03** (toolbar editor and widgets).

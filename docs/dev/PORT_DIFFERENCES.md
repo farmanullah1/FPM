@@ -601,3 +601,16 @@ audio mute/restore from tray or hotkey.
 - Live Windows taskbar Jump List registration, live `SHOW:` single-instance pipe relay, live `Ctrl+Alt+Shift+H` system-wide hotkey trigger, and live tray balloon toast display.
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Floating toolbar (card V10-R6-02)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Pure docking & ring geometry | `DockMath`, `WindowBoundsTable.Clamp`, `ToolbarRingGeometry` | `fpm-app-shell/src/toolbar_dock.rs` | Verified against `contracts/golden/fpm-toolbar/toolbar-dock.json` (49/49 unit/golden tests) |
+| Live floating desktop window | `FloatingToolbarWindow`, `FloatingToolbarHost`, `FloatingToolbarViewModel` | Pure docking, snap, strip, drawer bounds and ring arc math ported; live always-on-top Tauri secondary window remains for follow-up UI wiring | Never closes an owner-started `FPM.exe --toolbar-only` |
+
+## Not checked in V10-R6-02
+
+- Live always-on-top floating toolbar window, edge snapping, drawer expand/collapse, tuck behavior, DPI moves, and `--toolbar-only` startup mode.
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
