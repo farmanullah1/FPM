@@ -5379,3 +5379,18 @@ Re-ran `fpm-bench` (`cargo test -p fpm-bench --locked` **4/4 PASS**; Criterion `
 | `fpm-app-shell.exe` host idle RAM (debug, 3 s) | 30.3–31.6 MB WS / 6.3–6.9 MB private | WebView2 child processes not summed |
 
 **Not checked:** Release build startup/idle with WebView2 child processes summed, real 10,000-row WebView2 scroll trace, C# vs Rust identical cache-root scan, 60-minute soak, Rust installer/residue audit (**V10-R7-03**), owner matrix (**V10-R7-04**). **Next card:** **V10-R7-03** (installer and residue audit from the Rust tree).
+
+---
+
+# V10-R7-03 — Installer and residue audit (PARTIAL / PACKAGING READY 2026-12-31)
+
+Added the side-by-side alpha Inno Setup script `installer-alpha.iss` (using `ALPHA_APP_ID` `{B7E4D2A9-3C61-4F58-A1D0-6E2F9C4B7A83}` and `FPM Alpha` folder so stable C# v1.x `installer.iss` is never touched) and `tools/build-rust-installer.ps1` (supports `-Portable` zip with SHA-256 checksum, `-StageOnly`, `-SkipBuild`, and Inno Setup compilation when `ISCC.exe` is installed).
+
+| Gate | Command | Result |
+|---|---|---|
+| Alpha identity & import tests | `cargo test -p fpm-alpha --locked` | **6/6 PASS** |
+| Portable packaging smoke test | `tools/build-rust-installer.ps1 -SkipBuild -Portable` | **exit 0**; produced `FPM-Alpha-2.0.0-alpha.1-portable-win-x64.zip` + `.sha256` (warned `fpm-helper.exe`/`fpm-nmhost.exe` not in `target/debug`) |
+| Inno Setup compile (`ISCC.exe`) | Checked Program Files (x86), Program Files, and `%LOCALAPPDATA%\Programs` | **BLOCKED**: `ISCC.exe` is not installed on this PC |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | See below (exit 0) |
+
+**Not checked / owner-gated:** full `--release` build of `fpm-app-shell` + `fpm-helper` + `fpm-dl-nmhost` together, Inno Setup compilation of `installer-alpha.iss`, silent install / upgrade / uninstall residue audit on a clean machine, and owner hardware matrix (**V10-R7-04**). **Next card:** **V10-R7-04** (owner hardware matrix).
