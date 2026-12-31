@@ -5400,3 +5400,18 @@ Added the side-by-side alpha Inno Setup script `installer-alpha.iss` (using `ALP
 # V10-R7-04 / V10-R7-05 — Owner preparation docs (READY 2026-12-31)
 
 Prepared `docs/readiness/V10_R7_04_OWNER_HARDWARE_MATRIX.md` (14-row real-hardware/VM checklist) and `docs/readiness/V10_R7_05_ALPHA_RELEASE_NOTES.md` (draft `v2.0.0-alpha.1` pre-release notes). **Stopped for owner** on all owner-gated actions: installing Inno Setup 6 (`ISCC.exe`), running the `--release` build and hardware matrix (V10-R7-04), publishing pre-releases (V10-R7-05), PR merge commit to `main` (V10-R7-06), and tagging `v2.0.0` (V10-R7-07).
+
+---
+
+# V10-VER-01 — Full Rust port automated verification (DONE 2026-12-31)
+
+Wrote `docs/readiness/VERIFY_V2.md` recording full green automated verification across both C# and Rust.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# full test suite | `dotnet test app/tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1379 passed / 0 failed** (6 s) |
+| Rust format | `cargo fmt --all -- --check` | **PASS** |
+| Rust clippy (workspace, all targets) | `cargo clippy --workspace --all-targets --locked -- -D warnings` | **0 warnings / 0 errors** |
+| Rust workspace tests (excl. vendored MDM) | `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | **147 suites / 607 passed / 0 failed** |
+
+**Not checked:** per-feature Light/Dark screenshots at 360/460/640/1280, live `ISCC.exe` installer compile, live packaged sidecar/nmhost browser tests, `registry-check.py` (`jsonschema` missing), pre-existing `rquickjs-sys 0.14.0` advisory, `cargo geiger`, GitHub CI, and push.

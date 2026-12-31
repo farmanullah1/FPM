@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port card V10-VER-01 DONE (2026-12-31) — Full workspace verification**: wrote `docs/readiness/VERIFY_V2.md`. Gates: full C# tests **1379/1379 PASS**; Rust `cargo fmt --all -- --check` clean; workspace `cargo clippy --all-targets --locked -- -D warnings` **0 warnings / 0 errors**; workspace tests (excl. vendored MDM) **147 suites / 607 passed / 0 failed**.
+
 - **Rust port V10-R7-04 / V10-R7-05 owner preparation (2026-12-31)**: added `docs/readiness/V10_R7_04_OWNER_HARDWARE_MATRIX.md` (14-row hardware/VM checklist) and `docs/readiness/V10_R7_05_ALPHA_RELEASE_NOTES.md` (draft `v2.0.0-alpha.1` pre-release notes). Remaining R7 steps (Inno compile, hardware matrix, publish, PR merge, `v2.0.0` tag) are owner-gated.
 
 - **Rust port card V10-R7-03 (2026-12-31) — Installer and residue audit (scripts ready; ISCC blocked)**: added side-by-side `installer-alpha.iss` (`ALPHA_APP_ID` `{B7E4D2A9-3C61-4F58-A1D0-6E2F9C4B7A83}`, `FPM Alpha` folder; stable `installer.iss` unchanged) and `tools/build-rust-installer.ps1` (`-Portable` zip + `.sha256`, `-StageOnly`, `-SkipBuild`, Inno compile). Gates: `cargo test -p fpm-alpha --locked` **6/6 PASS**; portable smoke test exit 0. `ISCC.exe` is not installed on this PC, so Inno compile and install/upgrade/uninstall residue audit remain owner-gated. Next card: V10-R7-04 (owner matrix).
