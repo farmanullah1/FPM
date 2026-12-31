@@ -410,3 +410,150 @@ progress::-webkit-progress-value {
 .notifications-panel {
   box-shadow: var(--shadow-panel);
 }
+
+/* Badges, rows, segmented controls, headers, and responsive rail */
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+.feature-badge,
+.draft-badge {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  background: color-mix(in srgb, var(--bg) 70%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.segmented button {
+  border-color: transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.segmented button[aria-pressed="true"] {
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.inline-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cleanup-row {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface));
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.cleanup-row:hover {
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: color-mix(in srgb, var(--surface-hover) 55%, var(--surface));
+}
+
+.feature-item {
+  padding: 10px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+/* Tables across Process / Startup / Apps / Downloads */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: start;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-hover) 60%, transparent);
+}
+
+/* Responsive narrow rail (640-959px) */
+@media (min-width: 640px) and (max-width: 959px) {
+  .nav-rail {
+    width: 82px;
+    flex: 0 0 82px;
+    padding: 8px 6px;
+  }
+
+  .nav-rail button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 4px;
+    font-size: 10.5px;
+    line-height: 12px;
+    text-align: center;
+  }
+
+  .content {
+    padding: 18px 16px 24px 16px;
+  }
+}
+
+/* Compact bottom bar (<640px) */
+.compact-bar {
+  background: var(--rail-bg);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  padding: 6px;
+  justify-content: space-around;
+}
+
+.compact-bar button {
+  flex: 1 1 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  border-color: transparent;
+  background: transparent;
+  padding: 6px 4px;
+}
+
+.compact-bar button[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
