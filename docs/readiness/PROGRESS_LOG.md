@@ -5440,3 +5440,18 @@ Added dependency-free `tools/validate-debloat-catalog.py` (schema rules from `co
 | Catalog validator | `python tools/validate-debloat-catalog.py --self-test` + live run | **self-test PASS**; real catalog **90 tweaks, 160 apps, 0 errors** |
 | C# build + tests | `dotnet build ...` + `dotnet test ... --filter "DebloatCatalogTests\|DebloatGoldenR405CoreTests\|DebloatGoldenR406Tests"` | **0 warnings / 0 errors**; **13/13 PASS** (export + compare) |
 | Rust `fpm-debloat-win` | `cargo test -p fpm-debloat-win --locked` | **PASS** (0 failed) |
+
+---
+
+# V10-R7-03 — Alpha Inno Setup installer compiled (2026-12-31)
+
+Installed Inno Setup 6.7.3 (`winget install --id JRSoftware.InnoSetup -e --accept-source-agreements --accept-package-agreements`; `ISCC.exe` at `C:\Users\farma\AppData\Local\Programs\Inno Setup 6\ISCC.exe`) and ran `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build-rust-installer.ps1`.
+
+| Step | Output | Result |
+|---|---|---|
+| Release build (`--locked`) | `fpm-app-shell`, `fpm-helper`, `fpm-dl-nmhost` | **PASS** (`3m 34s`) |
+| Staged binaries | `fpm-app-shell.exe` (`16,712,192` B), `fpm-helper.exe` (`1,380,864` B), `fpm-nmhost.exe` (`469,504` B) | **PASS** |
+| Inno Setup compile | `installer-output/FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,123,406` B, `sha256=8538751550c5a9942374b30b384949b478c512e1e23e230867247f37f5d8f742`) | **PASS** (`5.234 s`) |
+| `python tools/ignore-check.py` | 1974 files checked (after removing regenerated `rust/crates/app-shell/gen/`) | **0 problems** |
+
+**Not checked:** silent install/upgrade/uninstall and residue audit on a clean VM, code signing, SmartScreen, live packaged sidecar/nmhost browser tests.
