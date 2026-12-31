@@ -1430,6 +1430,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "fpm-adb"
+version = "0.1.0"
+dependencies = [
+ "fpm-golden",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "fpm-alpha"
 version = "0.1.0"
 dependencies = [

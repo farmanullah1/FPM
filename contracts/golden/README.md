@@ -264,3 +264,12 @@ by `golden_coverage.rs`).
 vectors**). They come from `DebloatGoldenR406Tests` (+ `DebloatCliFormat.cs`) in
 `app/tests/PCManager.Tests/` and replay in `rust/crates/debloat-win/tests/golden_r406.rs`
 (inventory guarded by `golden_coverage.rs`, expected 20 behaviours / 20 vectors).
+
+## Card V10-R4-07 ADB engine vectors
+
+`contracts/golden/fpm-adb/`: `adb-core.json`, `adb-commands.json`, `adb-packages.json` and
+`adb-catalog.json` (4 files / 1 vector each, 4 behaviours; `fpm-adb` 4 files / 4 vectors, totals
+**131 files / 232 vectors**). They come from `AndroidGoldenR407Tests` in
+`app/tests/PCManager.Tests/` and replay in
+`rust/crates/adb/tests/{golden_core.rs,golden_rest.rs}` (inventory guarded by
+`golden_coverage.rs`, expected 4 behaviours / 4 vectors).

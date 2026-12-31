@@ -1,0 +1,255 @@
+[
+  {
+    "schema": 1,
+    "name": "adb-core",
+    "input": {
+      "area": "adb-core"
+    },
+    "expected": {
+      "package": {
+        "version": "35.0.2",
+        "archiveName": "platform-tools_r35.0.2-win.zip",
+        "downloadUrl": "https://dl.google.com/android/repository/platform-tools_r35.0.2-win.zip",
+        "sha256": "2975a3eac0b19182748d64195375ad056986561d994fffbdc64332a516300bb9",
+        "archiveBytes": 6700829,
+        "licenseUrl": "https://developer.android.com/studio/terms",
+        "licenseNotice": "Google Android SDK Platform-Tools 35.0.2 is governed by the Android SDK License Agreement. FPM does not bundle these tools. After you accept, FPM downloads the official archive, checks the pinned SHA-256 and requires a valid Google Authenticode signature before use. License: developer.android.com/studio/terms"
+      },
+      "onboarding": {
+        "Ready": "The selected device is ready for read-only identity checks. Package scanning and actions belong to later Android cards.",
+        "Missing": "ADB was not found. Set a path above, install Android platform-tools, or download Google\u0027s official package after accepting the Android SDK license. FPM never downloads automatically.",
+        "Unverified": "The adb.exe found is missing a valid Google Authenticode signature, so FPM will not run it. Choose another copy or download the official platform-tools package.",
+        "Declined": "Download declined. No network request was made and no files were changed.",
+        "DownloadFailed": "The platform-tools download or extraction did not complete. Nothing was installed; check the network and try again.",
+        "ChecksumMismatch": "The downloaded archive did not match the pinned SHA-256 checksum. It was deleted before extraction; nothing was installed.",
+        "NoDevice": "No Android device is connected. On the phone: enable Developer options, turn on USB debugging, install the OEM USB driver, then try another cable or USB port. Driver link: developer.android.com/studio/run/oem-usb#Drivers",
+        "Unauthorized": "The phone is connected but not authorized. Unlock it and accept the USB debugging prompt; tick \u201CAlways allow from this computer\u201D.",
+        "Offline": "The device is offline. Reconnect the USB cable, unlock the phone, and refresh. If it stays offline, restart the ADB server.",
+        "NoPermissions": "Windows denied USB access to the device. Install the OEM USB driver and check the cable/port; FPM cannot fix a missing driver.",
+        "ProcessFailed": "ADB did not return a usable response. Refresh to retry; the app log has the exact command result."
+      },
+      "validity": {
+        "serials": [
+          {
+            "value": "R58M123456",
+            "valid": true
+          },
+          {
+            "value": "192.168.1.7:5555",
+            "valid": true
+          },
+          {
+            "value": "emulator-5554",
+            "valid": true
+          },
+          {
+            "value": "4C:12:34",
+            "valid": true
+          },
+          {
+            "value": "",
+            "valid": false
+          },
+          {
+            "value": "bad serial",
+            "valid": false
+          },
+          {
+            "value": "-leading",
+            "valid": false
+          },
+          {
+            "value": "a/b",
+            "valid": false
+          }
+        ],
+        "packages": [
+          {
+            "value": "com.example.app",
+            "valid": true
+          },
+          {
+            "value": "android",
+            "valid": false
+          },
+          {
+            "value": "a.b_c.d2",
+            "valid": true
+          },
+          {
+            "value": "",
+            "valid": false
+          },
+          {
+            "value": "com..app",
+            "valid": false
+          },
+          {
+            "value": "1com.example",
+            "valid": false
+          },
+          {
+            "value": "com.Example",
+            "valid": true
+          },
+          {
+            "value": "com.example.",
+            "valid": false
+          }
+        ],
+        "hosts": [
+          {
+            "host": "10.0.0.1",
+            "isPrivate": true
+          },
+          {
+            "host": "172.16.0.1",
+            "isPrivate": true
+          },
+          {
+            "host": "172.31.255.255",
+            "isPrivate": true
+          },
+          {
+            "host": "192.168.1.7",
+            "isPrivate": true
+          },
+          {
+            "host": "8.8.8.8",
+            "isPrivate": false
+          },
+          {
+            "host": "172.32.0.1",
+            "isPrivate": false
+          },
+          {
+            "host": "localhost",
+            "isPrivate": false
+          },
+          {
+            "host": "::1",
+            "isPrivate": false
+          },
+          {
+            "host": "192.168.1",
+            "isPrivate": true
+          }
+        ]
+      },
+      "devices": [
+        {
+          "serial": "R58M123456",
+          "state": "Device",
+          "rawState": "device",
+          "model": "SM_G973F",
+          "product": "beyond1q",
+          "device": "beyond1q",
+          "transportId": "3",
+          "connection": "Usb",
+          "isUsable": true,
+          "displayName": "SM G973F \u00B7 R58M123456",
+          "stateText": "Authorized"
+        },
+        {
+          "serial": "emulator-5554",
+          "state": "Device",
+          "rawState": "device",
+          "model": "sdk_gphone_x86",
+          "product": "sdk_gphone_x86",
+          "device": "generic_x86",
+          "transportId": "1",
+          "connection": "Emulator",
+          "isUsable": true,
+          "displayName": "sdk gphone x86 \u00B7 emulator-5554",
+          "stateText": "Authorized"
+        },
+        {
+          "serial": "4C:12:34",
+          "state": "Unauthorized",
+          "rawState": "unauthorized",
+          "model": null,
+          "product": null,
+          "device": null,
+          "transportId": "4",
+          "connection": "Wireless",
+          "isUsable": false,
+          "displayName": "4C:12:34",
+          "stateText": "Unauthorized"
+        },
+        {
+          "serial": "????????????",
+          "state": "NoPermissions",
+          "rawState": "no permissions",
+          "model": null,
+          "product": null,
+          "device": null,
+          "transportId": null,
+          "connection": "Usb",
+          "isUsable": false,
+          "displayName": "????????????",
+          "stateText": "No USB permission"
+        },
+        {
+          "serial": "192.168.1.7:5555",
+          "state": "Offline",
+          "rawState": "offline",
+          "model": null,
+          "product": null,
+          "device": null,
+          "transportId": "5",
+          "connection": "Wireless",
+          "isUsable": false,
+          "displayName": "192.168.1.7:5555",
+          "stateText": "Offline"
+        }
+      ],
+      "info": {
+        "serial": "R58M123456",
+        "brand": "Google",
+        "manufacturer": "Google",
+        "model": "Pixel 7",
+        "device": "panther",
+        "androidVersion": "15",
+        "sdkLevel": "35",
+        "buildFingerprint": "google/panther/panther:15/AP4A/12345678:user/release-keys",
+        "securityPatch": "2026-11-05",
+        "incremental": "12345678",
+        "displayName": "Pixel 7",
+        "transport": "USB"
+      },
+      "users": [
+        {
+          "id": 0,
+          "name": "Owner",
+          "flags": "c13",
+          "isRunning": true,
+          "isWorkProfile": false
+        },
+        {
+          "id": 10,
+          "name": "Work profile",
+          "flags": "1030",
+          "isRunning": true,
+          "isWorkProfile": true
+        },
+        {
+          "id": 11,
+          "name": "Guest",
+          "flags": "404",
+          "isRunning": false,
+          "isWorkProfile": false
+        }
+      ],
+      "packageList": [
+        "com.example.b",
+        "com.example.a"
+      ],
+      "battery": {
+        "valid": 87,
+        "outOfRange": null,
+        "missing": null
+      }
+    },
+    "source": "Core/Android AdbModels, AdbPackage, AdbParsers"
+  }
+]

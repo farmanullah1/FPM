@@ -500,3 +500,23 @@ audio mute/restore from tray or hotkey.
 - `tools/registry-check.py` (Python `jsonschema` is not installed on this PC and the feature registry did not change).
 - `cargo deny`/`cargo audit` advisories: current advisory data reports `rquickjs-sys 0.14.0` in the existing `mdm-engine`/`fpm-dl-sidecar` chain (present at HEAD; no new external crate was added by this card) and one unmaintained `chrono` warning; not fixed here.
 - `cargo geiger`, GitHub CI and push.
+
+## ADB engine (card V10-R4-07)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Card boundary / page | `AndroidDebloatView` and package pages live in Debloat → Android | `fpm-adb` delivers the engine only; the R4-06 Android tab keeps its honest unavailable note and the Android page/UIA audit is card V10-R4-08 | The v10.3 plan separates R4-07 (`fpm-adb`) from R4-08 (Android UI, snapshots, multi-device); no fake page or ADB action is shown |
+| Platform-tools download | `HttpAdbPackageSource` downloads the pinned Google archive, extracts only `platform-tools/`, and `AdbProvisioner` checks SHA-256 plus Google Authenticode | `PlatformToolsProvisioner` keeps consent, SHA-256 and signature checks, but `AdbPackageSource` is an injected trait; no HTTP client is added | Law L26/L35 allow no network use outside the allow-list and no Android download entry exists; a production source needs owner approval. `normalize_platform_tools_entry` covers the entry path filter/traversal check only; ZIP extraction itself is behind the injected source |
+| Production ADB process and signature adapters | `ProcessAdbRunner` starts `adb.exe` with `ArgumentList`; `AdbSignatureVerifier` checks Google Authenticode | Traits `AdbRunner` and `AdbSignatureVerifier` are implemented by test fakes only; no Windows process/verify wrapper was added in this card | The Rust shell wiring and production adapters belong with the Android UI card; tests prove the service logic with fakes and no live `adb.exe` was run |
+| JSON parse error text | `System.Text.Json` messages, e.g. `JSON parse error: ...` | Rust accepts case-insensitive keys, comments and trailing commas like the oracle, but malformed JSON returns serde_json's wording | Golden vectors cover the deterministic validation messages and catalog content; malformed-JSON exception wording is implementation-specific and not compared |
+| Snapshot and log timestamps | `DateTimeOffset.Now` local time (`yyyyMMddHHmmssfff` id and ISO offset in JSON/log) | UTC time with `+00:00` offset and UTC stamp; JSON keeps PascalCase fields and C# numeric `PackageState` values | No local-time conversion crate is in the workspace; the snapshot file remains readable by the C# model and the id/time ordering stays stable. UTC IDs can differ from local-time C# IDs on the same instant |
+| Selection export formatting | `File.WriteAllLines` (CRLF lines) or `JsonSerializer` pretty output without an added trailing newline | Upstream text uses CRLF; JSON uses serde_json pretty output plus a trailing newline | Both formats re-parse to the same id set; C# `HashSet` input order in import results is not deterministic, while Rust keeps first-seen order |
+| Path resolution | `Environment.ExpandEnvironmentVariables`, `Path.GetFullPath`, case-insensitive seen set | `%VAR%` expansion from the current environment, `std::path::absolute`, lower-case seen set, same candidate order and source labels | Relative and missing paths fail closed the same way; live `adb.exe` discovery was not exercised |
+| Provisioner cancellation | `OperationCanceledException` maps to `The platform-tools download was cancelled.` | Injected source signals cancellation with the error text `cancelled` (case-insensitive) | Keeps the trait sync and dependency-free; behaviour test covers the cancelled result |
+
+## Not checked in V10-R4-07
+
+- No live `adb.exe` locate/start-server/device flow, no real Android device or OEM driver, and no real package install/uninstall/disable/enable action.
+- No real Google Authenticode verification, no real download or ZIP extraction for platform-tools (L26 network allow-list has no Android entry; the source/verifier are test fakes), and no UAC/elevated path.
+- No UIA page audit: this card has no Android page; the Android UI, snapshots and multi-device page audit are card V10-R4-08.
+- Light/Dark screenshots at 360/460/640/1280, other locales, `registry-check.py` (`jsonschema` missing), advisory fixes in the pre-existing `rquickjs-sys` chain, `cargo geiger`, GitHub CI and push.

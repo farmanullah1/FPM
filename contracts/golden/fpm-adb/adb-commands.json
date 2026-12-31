@@ -1,0 +1,205 @@
+[
+  {
+    "schema": 1,
+    "name": "adb-commands",
+    "input": {
+      "area": "adb-commands"
+    },
+    "expected": {
+      "commands": [
+        {
+          "name": "start-server",
+          "args": [
+            "start-server"
+          ]
+        },
+        {
+          "name": "kill-server",
+          "args": [
+            "kill-server"
+          ]
+        },
+        {
+          "name": "devices",
+          "args": [
+            "devices",
+            "-l"
+          ]
+        },
+        {
+          "name": "getprop",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "getprop"
+          ]
+        },
+        {
+          "name": "list-users",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "list",
+            "users"
+          ]
+        },
+        {
+          "name": "list-all",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "-u",
+            "--user",
+            "0"
+          ]
+        },
+        {
+          "name": "list-system",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "-s",
+            "-u",
+            "--user",
+            "10"
+          ]
+        },
+        {
+          "name": "list-enabled",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "-e",
+            "--user",
+            "0"
+          ]
+        },
+        {
+          "name": "list-disabled",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "-d",
+            "--user",
+            "0"
+          ]
+        },
+        {
+          "name": "uninstall",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "uninstall",
+            "-k",
+            "--user",
+            "10",
+            "com.example.app"
+          ]
+        },
+        {
+          "name": "disable",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "disable-user",
+            "--user",
+            "10",
+            "com.example.app"
+          ]
+        },
+        {
+          "name": "enable",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "pm",
+            "enable",
+            "--user",
+            "10",
+            "com.example.app"
+          ]
+        },
+        {
+          "name": "restore",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "cmd",
+            "package",
+            "install-existing",
+            "--user",
+            "10",
+            "com.example.app"
+          ]
+        },
+        {
+          "name": "pair",
+          "args": [
+            "pair",
+            "192.168.1.7:37111",
+            "123456"
+          ]
+        },
+        {
+          "name": "connect",
+          "args": [
+            "connect",
+            "192.168.1.7:5555"
+          ]
+        },
+        {
+          "name": "disconnect",
+          "args": [
+            "disconnect",
+            "192.168.1.7:5555"
+          ]
+        },
+        {
+          "name": "battery",
+          "args": [
+            "-s",
+            "R58M123456",
+            "shell",
+            "dumpsys",
+            "battery"
+          ]
+        }
+      ],
+      "commandErrors": {
+        "badSerial": "serial: ADB serial is malformed. (Parameter \u0027serial\u0027)",
+        "emptySerial": "serial: ADB serial is malformed. (Parameter \u0027serial\u0027)",
+        "badUserId": "userId: Android user id must be zero or greater. (Parameter \u0027userId\u0027)",
+        "badPackage": "command: Android package id is malformed. (Parameter \u0027command\u0027)",
+        "publicHost": "host: Wireless ADB host must be a private IPv4 address. (Parameter \u0027host\u0027)",
+        "badPort": "port: Wireless ADB port must be between 1 and 65535. (Parameter \u0027port\u0027)",
+        "badCode": "pairingCode: Wireless ADB pairing code must contain exactly 6 digits. (Parameter \u0027pairingCode\u0027)"
+      }
+    },
+    "source": "Core/Android AdbCommandLine"
+  }
+]

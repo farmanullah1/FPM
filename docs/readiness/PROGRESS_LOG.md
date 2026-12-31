@@ -5180,3 +5180,20 @@ exchange through UI/CLI Apply/Detect/Undo (audit never clicked them; CLI core te
 registry writes/undo/restore point/DISM, Android/ADB flows (R4-07/R4-08), Light/Dark screenshots at
 360/460/640/1280, other locales, `registry-check.py` (`jsonschema` missing), advisory fixes,
 `cargo geiger`, GitHub CI and push. **Next card:** V10-R4-07 (ADB engine).
+
+---
+
+# V10-R4-07 — ADB engine (DONE 2026-12-31)
+
+Added `fpm-adb` (pure Rust, `#![forbid(unsafe_code)]`, no network client) from the C# oracle `Core/Android` and `Services/Android`: ADB models/onboarding/pin, typed command validation and builder, device/getprop/user/package/battery parsers, embedded first-party catalog and FPM/UAD-import parser (`data/fpm_packages.json` copied with its README), package denylist/dependency warnings/scan and verified sequential apply engine, path resolution and service lifecycle with injected runner/signature traits, consent-gated provisioner with injected download/extract source, and snapshots/action log/selection import-export services. Added `AndroidGoldenR407Tests` and goldens `contracts/golden/fpm-adb/{adb-core,adb-commands,adb-packages,adb-catalog}.json` (**4 files / 4 vectors**; totals **131 files / 232 vectors**; `fpm-adb` 4/4). Rust replay: `golden_core.rs` and `golden_rest.rs` (4 golden tests), `behavior_service.rs` (4), `behavior_backup.rs` (2), `behavior_engine.rs` (1), inventory guard 1.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | 0 warnings / 0 errors |
+| C# tests | `cd app && dotnet test tests/PCManager.Tests/PCManager.Tests.csproj --no-build -nodeReuse:false` | **1371 passed / 0 failed** |
+| Rust format/clippy | `cargo fmt --all -- --check`; `cargo clippy --workspace --all-targets --offline -- -D warnings` | fmt clean; clippy 0 |
+| Rust tests | `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --offline` | **147 suites / 593 passed / 0 failed**; `fpm-adb` 12 tests plus inventory |
+| Python and other gates | `tools/lint-xaml.ps1 -Strict`; `tools/contrast-check.ps1`; `dotnet run --project tools/IconGen/IconGen.csproj --no-restore -- --check`; `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py`; `python tools/registry-check.py --repo .` | lint-xaml OK; contrast OK; IconGen 113 icons / 213 geometries up to date; repo-audit **0 errors / 304 warnings**; ignore-check **0 problems** after removing generated `rust/crates/app-shell/gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 20 guarded crates; registry-check not run (`jsonschema` missing) |
+| Advisory note | `cargo deny check`; `cargo audit` in `rust/` | Pre-existing advisory failure in the existing `mdm-engine`/`fpm-dl-sidecar` chain (`rquickjs-sys 0.14.0`) and 2 allowed warnings; this card added only internal `fpm-adb` edge to `Cargo.lock`; not fixed here |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-07): engine-only scope (Android UI and UIA audit are V10-R4-08), injected download source with no network client (L26/L35), injected ADB runner/signature adapters, serde JSON parse-error wording, UTC snapshot/log timestamps vs local C# time, selection export trailing newline/first-seen order, and path expansion details. **Not checked:** live `adb.exe`/Android device/driver flows, real Google Authenticode verification, real platform-tools download/ZIP extraction, real package actions, Android UI/UIA (V10-R4-08), Light/Dark screenshots, other locales, `registry-check.py`, advisory fixes, `cargo geiger`, GitHub CI and push. **Next card:** V10-R4-08 (Android UI, snapshots, multi-device).

@@ -1,0 +1,143 @@
+[
+  {
+    "schema": 1,
+    "name": "adb-packages",
+    "input": {
+      "area": "adb-packages"
+    },
+    "expected": {
+      "denylist": {
+        "criticalSample": [
+          {
+            "id": "android",
+            "contains": true
+          },
+          {
+            "id": "com.android.systemui",
+            "contains": true
+          },
+          {
+            "id": "com.miui.home",
+            "contains": true
+          },
+          {
+            "id": "com.android.updater",
+            "contains": true
+          }
+        ],
+        "nonCritical": [
+          {
+            "id": "com.example.app",
+            "contains": false
+          },
+          {
+            "id": "com.android.systemui.extra",
+            "contains": false
+          }
+        ],
+        "message": "Protected system package. It cannot be uninstalled or disabled without Expert mode and typing the exact package name; removing it can cause a bootloop or factory reset."
+      },
+      "warnings": [
+        {
+          "kind": "DependsOn",
+          "packageId": "com.example.a",
+          "relatedIds": [
+            "com.example.b"
+          ],
+          "message": "com.example.a requires com.example.b; review the related packages before applying this batch."
+        },
+        {
+          "kind": "NeededBy",
+          "packageId": "com.example.a",
+          "relatedIds": [
+            "com.example.c"
+          ],
+          "message": "com.example.a is needed by com.example.c; review the related packages before applying this batch."
+        }
+      ],
+      "packages": [
+        {
+          "id": "com.example.a",
+          "listText": "BuiltIn",
+          "tierText": "Advanced",
+          "description": "Example A",
+          "stateText": "Enabled",
+          "denylisted": false,
+          "selectableNormal": true,
+          "selectableExpert": true
+        },
+        {
+          "id": "com.example.b",
+          "listText": "Unlisted",
+          "tierText": "Unlisted",
+          "description": "No description available.",
+          "stateText": "Disabled",
+          "denylisted": false,
+          "selectableNormal": false,
+          "selectableExpert": true
+        },
+        {
+          "id": "com.android.systemui",
+          "listText": "Unlisted",
+          "tierText": "Unlisted",
+          "description": "No description available.",
+          "stateText": "Enabled",
+          "denylisted": true,
+          "selectableNormal": false,
+          "selectableExpert": true
+        },
+        {
+          "id": "com.example.expert",
+          "listText": "Imported",
+          "tierText": "Expert",
+          "description": "No description available.",
+          "stateText": "Enabled",
+          "denylisted": true,
+          "selectableNormal": true,
+          "selectableExpert": true
+        }
+      ],
+      "rules": {
+        "alreadyUninstalled": {
+          "already": true,
+          "message": "The package is already uninstalled for this user.",
+          "canApply": true,
+          "canMessage": ""
+        },
+        "alreadyDisabled": {
+          "already": true,
+          "message": "The package is already disabled.",
+          "canApply": true,
+          "canMessage": ""
+        },
+        "alreadyInstalled": {
+          "already": true,
+          "message": "The package is already installed.",
+          "canApply": true,
+          "canMessage": ""
+        },
+        "alreadyEnabled": {
+          "already": true,
+          "message": "The package is already enabled.",
+          "canApply": true,
+          "canMessage": ""
+        },
+        "summary": "1 succeeded, 1 already, 1 failed, 1 blocked.",
+        "failureMessages": {
+          "cancelled": "cancelled",
+          "timedOut": "timed out",
+          "combined": "out\r\nerr",
+          "exitCode": "exit code 7"
+        },
+        "disconnect": {
+          "offline": true,
+          "closed": true,
+          "normalFailure": false,
+          "cancelled": true,
+          "successWithMarker": false
+        }
+      }
+    },
+    "source": "PackageModels, PackageDenylist, PackageDependencyWarnings, PackageEngineRules, AdbFailures"
+  }
+]

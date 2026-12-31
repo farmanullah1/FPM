@@ -1,0 +1,184 @@
+[
+  {
+    "schema": 1,
+    "name": "adb-catalog",
+    "input": {
+      "area": "adb-catalog"
+    },
+    "expected": {
+      "builtIn": {
+        "status": "Ready",
+        "message": "Package list loaded",
+        "version": "1.0.0",
+        "sha256": "placeholder-will-be-computed-at-build",
+        "count": 102,
+        "tiers": {
+          "Safe": 53,
+          "Advanced": 4,
+          "Expert": 0,
+          "Critical": 45,
+          "Unlisted": 0
+        },
+        "sources": {
+          "BuiltIn": 102,
+          "Imported": 0,
+          "Device": 0
+        },
+        "samples": [
+          {
+            "id": "android",
+            "found": true,
+            "description": "Core Android framework - critical system package",
+            "tier": "Critical",
+            "source": "BuiltIn",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": [
+              "system",
+              "critical"
+            ],
+            "tierText": "Critical",
+            "sourceText": "BuiltIn"
+          },
+          {
+            "id": "com.android.systemui",
+            "found": true,
+            "description": "System UI (status bar, navigation bar) - removing causes bootloop",
+            "tier": "Critical",
+            "source": "BuiltIn",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": [
+              "system",
+              "critical"
+            ],
+            "tierText": "Critical",
+            "sourceText": "BuiltIn"
+          },
+          {
+            "id": "com.android.settings",
+            "found": true,
+            "description": "Settings app - critical for device configuration",
+            "tier": "Critical",
+            "source": "BuiltIn",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": [
+              "system",
+              "critical"
+            ],
+            "tierText": "Critical",
+            "sourceText": "BuiltIn"
+          },
+          {
+            "id": "com.google.android.gms",
+            "found": true,
+            "description": "Google Play Services - core Google functionality",
+            "tier": "Advanced",
+            "source": "BuiltIn",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": [
+              "google",
+              "play-services"
+            ],
+            "tierText": "Advanced",
+            "sourceText": "BuiltIn"
+          },
+          {
+            "id": "com.vivo.easyshare",
+            "found": true,
+            "description": "Vivo EasyShare",
+            "tier": "Safe",
+            "source": "BuiltIn",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": [
+              "vivo",
+              "file-sharing"
+            ],
+            "tierText": "Safe",
+            "sourceText": "BuiltIn"
+          }
+        ]
+      },
+      "uad": {
+        "error": "",
+        "version": "uad-imported",
+        "sha256": "47f1e4a320009dc6ba3e2c47a24c88a9b0a654aadde9e10b6416e45d41c28cf6",
+        "packages": [
+          {
+            "id": "com.example.a",
+            "description": "Second",
+            "tier": "Safe",
+            "source": "Imported",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": []
+          },
+          {
+            "id": "com.example.b",
+            "description": "No description yet",
+            "tier": "Critical",
+            "source": "Imported",
+            "dependencies": [],
+            "neededBy": [],
+            "labels": []
+          },
+          {
+            "id": "com.example.c",
+            "description": "Expert",
+            "tier": "Expert",
+            "source": "Imported",
+            "dependencies": [
+              "com.example.a"
+            ],
+            "neededBy": [
+              "com.example.d"
+            ],
+            "labels": []
+          }
+        ]
+      },
+      "errors": {
+        "empty": "Empty input",
+        "noPackages": "No packages found in JSON",
+        "missingVersion": "Missing version field",
+        "missingId": "Package entry missing Id",
+        "duplicateId": "Duplicate package Id: a.b",
+        "badTier": "Invalid tier \u0027Bogus\u0027 for package a.b",
+        "badSource": "Invalid source \u0027Bogus\u0027 for package a.b",
+        "uadEmpty": "No packages found in JSON",
+        "uadNotObject": "Row 1 is not a JSON object.",
+        "uadMissingId": "Row 1 is missing a string \u0027id\u0027.",
+        "uadMissingRemoval": "Package a.b is missing a string \u0027removal\u0027.",
+        "uadBadRemoval": "Package a.b has an unknown removal tier \u0027Bogus\u0027.",
+        "uadBadDescription": "Package a.b has a non-string \u0027description\u0027.",
+        "uadBadDependencies": "Package a.b has a non-array \u0027dependencies\u0027.",
+        "uadBadList": "Package a.b has a non-string \u0027list\u0027."
+      },
+      "device": {
+        "version": "device",
+        "sha256": "device",
+        "packages": [
+          {
+            "id": "com.example.one",
+            "tier": "Unlisted",
+            "source": "Device"
+          },
+          {
+            "id": "com.example.two",
+            "tier": "Unlisted",
+            "source": "Device"
+          }
+        ],
+        "summary": {
+          "description": "Discovered on device",
+          "dependencies": [],
+          "labels": []
+        }
+      }
+    },
+    "source": "Core/Android FpmPackageParser, FpmPackageCatalogLoader"
+  }
+]
