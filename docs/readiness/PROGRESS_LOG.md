@@ -5415,3 +5415,16 @@ Wrote `docs/readiness/VERIFY_V2.md` recording full green automated verification 
 | Rust workspace tests (excl. vendored MDM) | `cargo test --workspace --exclude mdm-engine --exclude mdm-labserver --locked` | **147 suites / 607 passed / 0 failed** |
 
 **Not checked:** per-feature Light/Dark screenshots at 360/460/640/1280, live `ISCC.exe` installer compile, live packaged sidecar/nmhost browser tests, `registry-check.py` (`jsonschema` missing), pre-existing `rquickjs-sys 0.14.0` advisory, `cargo geiger`, GitHub CI, and push.
+
+---
+
+# V10-DB-00 — Debloat parity matrix (DONE 2026-12-31)
+
+Added `tools/generate-debloat-parity.py` and generated `docs/dev/DEBLOAT_PARITY.md` read-only from `data/debloat/windows/catalog.json`, `rust/crates/adb/data/fpm_packages.json`, and `reference/win11debloat/Config/*.json` (nothing in `reference/` executed).
+
+- Windows catalog: **90** tweaks, **16** excluded features, **161** apps, **1** excluded app vs upstream Win11Debloat (**111** features, **162** apps).
+- Upstream features not in FPM tweaks/excluded: **6** (`DisableEdgeStartup`, `DisableExplorerPreloading`, `DisableLockScreen`, `DisableNumLock`, `EnableNumLock`, `HideStartUserInformation`).
+- Stale FPM tweak no longer upstream: **1** (`DisableClickToDo`).
+- Upstream apps not in FPM apps/excluded: **2** (`Microsoft.Edge` / `XPFFTQ037JWMHS`, and `Microsoft.PCManager` / `Microsoft.MicrosoftPCManager`, which must stay excluded by safety rule).
+- Android first-party starter list: **102** package entries in `rust/crates/adb/data/fpm_packages.json`.
+- Gates: `python tools/ignore-check.py` **0 problems** (after removing generated `gen/`); `python tools/unsafe-check.py` **0 errors / 11 vendored warnings**.
