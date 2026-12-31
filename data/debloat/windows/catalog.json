@@ -7914,18 +7914,6 @@
       "referenceFile": "Config/Apps.json"
     },
     {
-      "id": "Microsoft.PCManager",
-      "packageIds": [
-        "Microsoft.PCManager",
-        "Microsoft.MicrosoftPCManager"
-      ],
-      "recommendation": "safe",
-      "selectedByDefault": true,
-      "removalMethod": "Appx",
-      "title": "PCManager",
-      "referenceFile": "Config/Apps.json"
-    },
-    {
       "id": "Microsoft.Getstarted",
       "packageIds": [
         "Microsoft.Getstarted"
@@ -9676,6 +9664,10 @@
     {
       "id": "Microsoft.WindowsStore",
       "reason": "Protected by FPM's safety contract (Windows core/Store); never offered."
+    },
+    {
+      "id": "Microsoft.PCManager",
+      "reason": "Protected by FPM's safety contract (never touch Microsoft PC Manager); never offered."
     }
   ]
 }

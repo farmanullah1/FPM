@@ -5428,3 +5428,15 @@ Added `tools/generate-debloat-parity.py` and generated `docs/dev/DEBLOAT_PARITY.
 - Upstream apps not in FPM apps/excluded: **2** (`Microsoft.Edge` / `XPFFTQ037JWMHS`, and `Microsoft.PCManager` / `Microsoft.MicrosoftPCManager`, which must stay excluded by safety rule).
 - Android first-party starter list: **102** package entries in `rust/crates/adb/data/fpm_packages.json`.
 - Gates: `python tools/ignore-check.py` **0 problems** (after removing generated `gen/`); `python tools/unsafe-check.py` **0 errors / 11 vendored warnings**.
+
+---
+
+# V10-DB-01 — Catalog pipeline + safety fix (DONE 2026-12-31)
+
+Added dependency-free `tools/validate-debloat-catalog.py` (schema rules from `contracts/v1/catalog/windows-catalog.schema.json`, duplicate ID checks, action/risk/recommendation enums, and `--self-test`). The validator caught a real safety bug: `Microsoft.PCManager` (`Microsoft.PCManager` / `Microsoft.MicrosoftPCManager`) was present in `data/debloat/windows/catalog.json` `apps` with `selectedByDefault: true`. Added both IDs to `PROTECTED_PACKAGES` in `tools/debloat_catalog_gen.py`, moved `Microsoft.PCManager` to `excludedApps` in `catalog.json`, updated `DebloatCatalogTests.cs` (`161` → `160`), re-exported the affected debloat golden vectors (`debloat-catalog.json`, `debloat-view.json`), and regenerated `docs/dev/DEBLOAT_PARITY.md`.
+
+| Gate | Command | Result |
+|---|---|---|
+| Catalog validator | `python tools/validate-debloat-catalog.py --self-test` + live run | **self-test PASS**; real catalog **90 tweaks, 160 apps, 0 errors** |
+| C# build + tests | `dotnet build ...` + `dotnet test ... --filter "DebloatCatalogTests\|DebloatGoldenR405CoreTests\|DebloatGoldenR406Tests"` | **0 warnings / 0 errors**; **13/13 PASS** (export + compare) |
+| Rust `fpm-debloat-win` | `cargo test -p fpm-debloat-win --locked` | **PASS** (0 failed) |

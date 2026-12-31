@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port card V10-DB-01 DONE (2026-12-31) — Catalog pipeline + safety fix**: added `tools/validate-debloat-catalog.py` (`--self-test` + schema/dedupe/safety checks). Caught and fixed a real safety bug where `Microsoft.PCManager` was listed as removable (`selectedByDefault: true`) in `data/debloat/windows/catalog.json`; moved it to `excludedApps`, added it to `PROTECTED_PACKAGES` in `tools/debloat_catalog_gen.py`, updated `DebloatCatalogTests.cs` (`161` → `160`), re-exported `debloat-catalog.json` / `debloat-view.json`, and regenerated `docs/dev/DEBLOAT_PARITY.md`. Gates: validator 0 errors (90 tweaks, 160 apps); C# build 0/0, tests 13/13 (export + compare); `cargo test -p fpm-debloat-win --locked` PASS.
+
 - **Rust port card V10-DB-00 DONE (2026-12-31) — Debloat parity matrix**: added `tools/generate-debloat-parity.py` and generated `docs/dev/DEBLOAT_PARITY.md` read-only (90 FPM tweaks / 161 apps vs 111 upstream Win11Debloat features / 162 apps; 6 missing features, 1 stale `DisableClickToDo`, 2 upstream app ids incl. intentionally excluded `Microsoft.PCManager`; 102 first-party Android starter entries).
 
 - **Rust port card V10-VER-01 DONE (2026-12-31) — Full workspace verification**: wrote `docs/readiness/VERIFY_V2.md`. Gates: full C# tests **1379/1379 PASS**; Rust `cargo fmt --all -- --check` clean; workspace `cargo clippy --all-targets --locked -- -D warnings` **0 warnings / 0 errors**; workspace tests (excl. vendored MDM) **147 suites / 607 passed / 0 failed**.

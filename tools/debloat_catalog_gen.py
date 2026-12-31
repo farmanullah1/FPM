@@ -84,6 +84,8 @@ EXCLUDED = {
 # FPM never offers these for removal; Win11Debloat lists the Store as "unsafe" and FPM drops it.
 PROTECTED_PACKAGES = [
     "Microsoft.WindowsStore",
+    "Microsoft.PCManager",
+    "Microsoft.MicrosoftPCManager",
     "Microsoft.SecHealthUI",
     "Microsoft.Windows.ShellExperienceHost",
     "Microsoft.Windows.StartMenuExperienceHost",

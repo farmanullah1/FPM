@@ -16,8 +16,8 @@ Nothing inside `reference/` was executed.
 
 - **FPM catalog tweaks:** 90
 - **FPM excluded features:** 16
-- **FPM catalog apps:** 161
-- **FPM excluded apps:** 1
+- **FPM catalog apps:** 160
+- **FPM excluded apps:** 2
 - **Upstream Win11Debloat features:** 111
 - **Upstream Win11Debloat apps:** 162
 - **Upstream features not in FPM tweaks or excluded:** 6

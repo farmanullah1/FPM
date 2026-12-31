@@ -127,7 +127,7 @@
         "packagesText": "Disney.37853FC22B2CE",
         "removalText": "Package removal waits for a journaled Apps flow"
       },
-      "appsSummary": "161 catalog app(s) \u00B7 live installed detection is not wired yet",
+      "appsSummary": "160 catalog app(s) \u00B7 live installed detection is not wired yet",
       "latestHistoryText": "Latest run run-1 \u00B7 target S-1-5-21-100-200 \u00B7 restore point Created",
       "noHistoryText": "No debloat runs recorded yet."
     },
