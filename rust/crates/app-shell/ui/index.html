@@ -357,6 +357,113 @@
         <p id="boot-source" class="note"></p>
       </section>
 
+      <section class="card" id="debloat-card" aria-labelledby="debloat-heading" hidden>
+        <h2 id="debloat-heading">Windows Debloat</h2>
+        <p id="debloat-subtitle" class="subtitle">Reading debloat catalog&#8230;</p>
+        <div class="inline-controls" role="group" aria-label="Debloat tabs">
+          <button id="debloat-tab-windows" type="button" aria-pressed="true" aria-label="Windows tab">Windows</button>
+          <button id="debloat-tab-apps" type="button" aria-pressed="false" aria-label="Apps tab">Apps</button>
+          <button id="debloat-tab-android" type="button" aria-pressed="false" aria-label="Android tab" hidden>Android</button>
+        </div>
+        <div class="card" id="debloat-off" hidden>
+          <h3>Debloat is turned off</h3>
+          <p id="debloat-off-detail" class="note"></p>
+        </div>
+        <div id="debloat-windows">
+          <h3>User target</h3>
+          <p class="note">Apply to this account, an offline profile hive, or the Default user hive. The helper loads only a typed profile target and always unloads it.</p>
+          <div class="inline-controls">
+            <select id="debloat-target" aria-label="Debloat user target"></select>
+            <button id="debloat-refresh-targets" type="button">Refresh profiles</button>
+          </div>
+          <p id="debloat-target-warning" class="note"></p>
+          <label for="debloat-preset-path">Preset file path</label>
+          <input id="debloat-preset-path" type="text" aria-label="Preset file path">
+          <div class="inline-controls">
+            <button id="debloat-export-preset" type="button" aria-label="Export debloat preset">Export preset</button>
+            <button id="debloat-import-preset" type="button" aria-label="Import debloat preset">Import preset</button>
+            <button id="debloat-drift" type="button" aria-label="Check debloat drift">Check drift</button>
+          </div>
+          <p id="debloat-preset-file-text" class="note"></p>
+          <p id="debloat-drift-text" class="note" aria-label="Debloat drift result"></p>
+
+          <h3>Preset and restore point</h3>
+          <select id="debloat-preset" aria-label="Debloat preset"></select>
+          <p id="debloat-preset-description" class="note"></p>
+          <label for="debloat-restore-point"><input id="debloat-restore-point" type="checkbox" aria-label="Create restore point first"> Create restore point first</label>
+          <p class="note">Attempted before non-Low-risk runs; a disabled or unavailable System Restore is recorded as skipped.</p>
+
+          <h3>Categories</h3>
+          <ul id="debloat-categories" class="cleanup-rows" aria-label="Debloat categories"></ul>
+          <label for="debloat-search">Search tweaks</label>
+          <input id="debloat-search" type="text" aria-label="Search tweaks" title="Search tweaks">
+          <ul id="debloat-tweaks" class="cleanup-rows" aria-label="Debloat tweaks"></ul>
+          <p id="debloat-plan-summary" class="status"></p>
+          <p class="note">Selection is turned into an ordered, OS-gated plan. Unsupported or protected tweaks are refused before elevation.</p>
+          <div class="inline-controls">
+            <button id="debloat-select-all" type="button">Select all visible</button>
+            <button id="debloat-clear" type="button">Clear</button>
+            <button id="debloat-review" type="button" aria-label="Review debloat changes">Review changes</button>
+            <button id="debloat-detect" type="button" aria-label="Detect selected tweaks">Detect selected</button>
+          </div>
+
+          <div class="card" id="debloat-review-card" hidden>
+            <h3>Review changes</h3>
+            <p class="note">Typed changes only. Current values are captured by the helper immediately before each write and saved to the .reg backup and journal.</p>
+            <ul id="debloat-plan-rows" class="cleanup-rows" aria-label="Debloat plan lines"></ul>
+            <ul id="debloat-review-items" class="cleanup-rows" aria-label="Debloat review notes"></ul>
+            <div class="inline-controls">
+              <button id="debloat-apply" type="button" aria-label="Apply selected tweaks">Apply selected</button>
+              <button id="debloat-cancel-review" type="button">Cancel</button>
+            </div>
+          </div>
+
+          <div class="card" id="debloat-report-card" hidden>
+            <h3 id="debloat-report-headline"></h3>
+            <p id="debloat-report-rolled-back" class="note" hidden>Partially rolled back</p>
+            <p id="debloat-report-detail" class="note"></p>
+            <div class="inline-controls">
+              <button id="debloat-undo-run" type="button" aria-label="Undo debloat run">Undo this run</button>
+            </div>
+          </div>
+
+          <div class="card" id="debloat-error-card" hidden>
+            <h3>Something went wrong</h3>
+            <p id="debloat-error-text" class="note"></p>
+          </div>
+
+          <h3>History</h3>
+          <p id="debloat-history-text" class="note"></p>
+          <ul id="debloat-history" class="cleanup-rows" aria-label="Debloat history"></ul>
+          <div class="inline-controls">
+            <button id="debloat-undo" type="button">Undo last run</button>
+          </div>
+          <p class="note">Every run is journaled under the app data folder.</p>
+        </div>
+
+        <div id="debloat-apps-tab" hidden>
+          <h3>Preinstalled apps</h3>
+          <p id="debloat-apps-summary" class="note"></p>
+          <p class="note">Removal is not enabled on this tab: the engine refuses Appx changes until it can capture and journal each package's state. Selected apps are saved in preset files only; nothing is queued for removal.</p>
+          <div class="inline-controls">
+            <input id="debloat-app-search" type="text" aria-label="Search debloat apps" title="Search app catalog">
+            <select id="debloat-app-filter" aria-label="Debloat app filter">
+              <option value="All">All</option>
+              <option value="Recommended safe">Recommended safe</option>
+              <option value="Optional">Optional</option>
+              <option value="Unsafe">Unsafe</option>
+            </select>
+          </div>
+          <ul id="debloat-apps" class="cleanup-rows" aria-label="Debloat app catalog"></ul>
+        </div>
+
+        <div id="debloat-android-tab" hidden>
+          <h3>Android device</h3>
+          <p id="debloat-android-note" class="note">Android debloat is not available in this Rust build yet. No ADB command is run and no package is changed.</p>
+        </div>
+        <p id="debloat-status" class="status" role="status">Not loaded yet</p>
+      </section>
+
       <section class="card" id="disk-card" aria-labelledby="disk-heading" hidden>
         <h2 id="disk-heading">Disk analysis</h2>
         <div class="segmented" role="group" aria-label="Disk analysis tabs">
@@ -1505,6 +1612,8 @@
   <script src="agents.js"></script>
   <script src="memory.js"></script>
   <script src="startup.js"></script>
+  <script src="debloat.js"></script>
+  <script src="debloat_apps.js"></script>
   <script src="disk.js"></script>
   <script src="growth.js"></script>
   <script src="files.js"></script>

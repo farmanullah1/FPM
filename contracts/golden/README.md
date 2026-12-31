@@ -256,3 +256,11 @@ journal, engine orchestration and helper outcomes live under `contracts/golden/f
 `DebloatGoldenR405{Core,Ui,Page,Engine}Tests` in `app/tests/PCManager.Tests/` and replay in
 `rust/crates/debloat-win/tests/{golden_core.rs,golden_page.rs,golden_engine.rs}` (inventory guarded
 by `golden_coverage.rs`).
+
+## Card V10-R4-06 Windows debloat UI and CLI vectors
+
+`contracts/golden/fpm-debloat-win/`: `debloat-view.json` and `debloat-cli-output.json` (2 files /
+1 vector each, 2 behaviours; `fpm-debloat-win` now 20 files / 20 vectors, totals **127 files / 228
+vectors**). They come from `DebloatGoldenR406Tests` (+ `DebloatCliFormat.cs`) in
+`app/tests/PCManager.Tests/` and replay in `rust/crates/debloat-win/tests/golden_r406.rs`
+(inventory guarded by `golden_coverage.rs`, expected 20 behaviours / 20 vectors).

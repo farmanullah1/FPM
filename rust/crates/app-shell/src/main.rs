@@ -30,6 +30,18 @@ mod capture_files;
 mod capture_page;
 mod cleanup;
 mod cleanup_json;
+mod debloat;
+mod debloat_advanced;
+mod debloat_cli;
+mod debloat_cli_core;
+mod debloat_commands;
+mod debloat_helper;
+#[cfg(test)]
+mod debloat_helper_tests;
+mod debloat_payload;
+mod debloat_profiles;
+mod debloat_runs;
+mod debloat_state;
 mod disk;
 mod disk_growth;
 mod feedback_page;
@@ -1354,7 +1366,13 @@ fn audio_guard_toggle_app(
 
 #[allow(clippy::too_many_lines)]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let background = std::env::args().any(|arg| arg.eq_ignore_ascii_case("--background"));
+    let args: Vec<String> = std::env::args().collect();
+    if fpm_debloat_win::command_line::is_debloat_command(&args) {
+        std::process::exit(debloat_cli::run_live(&args));
+    }
+    let background = args
+        .iter()
+        .any(|arg| arg.eq_ignore_ascii_case("--background"));
     if background && !audio_guard_commands::is_enabled_at_launch() {
         return Ok(());
     }
@@ -1363,6 +1381,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .manage(audio_guard::AudioGuardState::default())
         .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
+        .manage(debloat_state::DebloatState::default())
         .manage(disk::DiskState::default())
         .manage(files::FilesState::default())
         .manage(health::HealthState::default())
@@ -1403,6 +1422,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cleanup_approve,
             cleanup_execute,
             cleanup_overview,
+            debloat_commands::debloat_state,
+            debloat_commands::debloat_refresh,
+            debloat_commands::debloat_set_filter,
+            debloat_commands::debloat_set_preset,
+            debloat_commands::debloat_toggle_tweak,
+            debloat_commands::debloat_select_all,
+            debloat_commands::debloat_clear_selection,
+            debloat_commands::debloat_review,
+            debloat_commands::debloat_close_review,
+            debloat_commands::debloat_set_restore_point,
+            debloat_commands::debloat_detect,
+            debloat_commands::debloat_apply,
+            debloat_commands::debloat_undo,
+            debloat_commands::debloat_set_target,
+            debloat_commands::debloat_refresh_targets,
+            debloat_commands::debloat_toggle_app,
+            debloat_commands::debloat_export_preset,
+            debloat_commands::debloat_import_preset,
+            debloat_commands::debloat_check_drift,
             quarantine_restore,
             quarantine_restore_many,
             restore_point_create,

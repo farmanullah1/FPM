@@ -1,0 +1,304 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-cli-output",
+    "input": {
+      "area": "debloat-cli-output"
+    },
+    "expected": {
+      "product": "FPM",
+      "target": {
+        "displayName": "This account",
+        "warning": "Changes apply to your signed-in account."
+      },
+      "presetIds": [
+        "win11debloat.EnableDesktopSpotlight",
+        "win11debloat.DisableDesktopSpotlight",
+        "win11debloat.HideDesktopSpotlightIcon",
+        "win11debloat.DisableStartRecommended",
+        "win11debloat.DisableStartAllApps",
+        "win11debloat.DisableStartPhoneLink",
+        "win11debloat.DisableBing",
+        "win11debloat.DisableStartWebView2",
+        "win11debloat.EnableDarkMode",
+        "win11debloat.DisableTransparency",
+        "win11debloat.DisableAnimations",
+        "win11debloat.StartAllAppsCategory",
+        "win11debloat.StartAllAppsGrid",
+        "win11debloat.StartAllAppsList"
+      ],
+      "banner": "FPM debloat engine",
+      "usage": [
+        "Usage:",
+        "  FPM.exe --debloat --preset \u003Crecommended|privacy|performance|minimal|custom\u003E [options]",
+        "  FPM.exe --debloat --tweaks \u003Cid,id\u003E [options]",
+        "Options: --user \u003Cname|SID|default\u003E  --dry-run  --silent --accept-risk",
+        "--apps is reserved for the Apps flow; app removal is refused in this build."
+      ],
+      "featureOff": {
+        "stdout": [
+          "FPM debloat engine"
+        ],
+        "stderr": [
+          "Refused: Windows debloat is turned off in Settings \u2192 Features."
+        ],
+        "exitCode": 3,
+        "prompt": null
+      },
+      "parseRefusal": {
+        "stdout": [
+          "FPM debloat engine",
+          "Usage:",
+          "  FPM.exe --debloat --preset \u003Crecommended|privacy|performance|minimal|custom\u003E [options]",
+          "  FPM.exe --debloat --tweaks \u003Cid,id\u003E [options]",
+          "Options: --user \u003Cname|SID|default\u003E  --dry-run  --silent --accept-risk",
+          "--apps is reserved for the Apps flow; app removal is refused in this build."
+        ],
+        "stderr": [
+          "Refused: Unknown debloat option \u0027--force\u0027."
+        ],
+        "exitCode": 2,
+        "prompt": null
+      },
+      "appsRefusal": {
+        "stdout": [
+          "FPM debloat engine"
+        ],
+        "stderr": [
+          "Refused: app removal is not enabled. Appx changes stay blocked until FPM can capture and journal package state. Remove --apps to preview or apply tweaks only."
+        ],
+        "exitCode": 2,
+        "prompt": null
+      },
+      "targetRefusal": {
+        "stdout": [
+          "FPM debloat engine"
+        ],
+        "stderr": [
+          "Refused: No local profile matches \u0027nobody\u0027. Refresh the profile list and try again."
+        ],
+        "exitCode": 2,
+        "prompt": null
+      },
+      "unknownTweaks": {
+        "stdout": [
+          "FPM debloat engine"
+        ],
+        "stderr": [
+          "Refused: unknown tweak id(s): bad.one, bad.two"
+        ],
+        "exitCode": 2,
+        "prompt": null
+      },
+      "customNeedsTweaks": {
+        "stdout": [
+          "FPM debloat engine"
+        ],
+        "stderr": [
+          "Refused: --preset custom needs --tweaks with catalog ids."
+        ],
+        "exitCode": 2,
+        "prompt": null
+      },
+      "planLines": [
+        "Target: This account",
+        "Warning: Changes apply to your signed-in account.",
+        "Plan: 14 selected, 7 ready, 7 skipped.",
+        "  win11debloat.DisableBing                                Low    ready",
+        "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+        "  win11debloat.DisableStartPhoneLink                      Low    ready",
+        "  win11debloat.DisableStartRecommended                    Low    ready",
+        "  win11debloat.DisableStartWebView2                       Low    ready",
+        "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+        "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+        "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+        "  win11debloat.DisableAnimations                          Low    ready",
+        "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+        "  win11debloat.DisableTransparency                        Low    ready",
+        "  win11debloat.EnableDarkMode                             Low    ready",
+        "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+        "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative."
+      ],
+      "dryRun": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative.",
+          "Dry run: no elevation, no registry write, no journal or backup file."
+        ],
+        "stderr": [],
+        "exitCode": 0,
+        "prompt": null
+      },
+      "nothingToApply": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 1 selected, 0 ready, 1 skipped.",
+          "  missing.id                                                     skipped: Unknown tweak id.",
+          "Nothing to apply."
+        ],
+        "stderr": [],
+        "exitCode": 4,
+        "prompt": null
+      },
+      "prompt": "Apply 7 tweak(s) to This account? [y/N] ",
+      "declined": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative.",
+          "Cancelled; nothing was changed."
+        ],
+        "stderr": [],
+        "exitCode": 2,
+        "prompt": "Apply 7 tweak(s) to This account? [y/N] "
+      },
+      "appliedLine": "  applied  Taskbar search",
+      "completed": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative.",
+          "  applied  Taskbar search",
+          "Completed: 1 applied. Restore point: Skipped: low-risk plan.",
+          "Journal: C:\\Data\\debloat\\journal",
+          "Undo from the Debloat page or pass the same target after review."
+        ],
+        "stderr": [],
+        "exitCode": 0,
+        "prompt": null
+      },
+      "rolledBack": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative.",
+          "  applied  Taskbar search"
+        ],
+        "stderr": [
+          "Failed and partially rolled back: boom",
+          "Journal: C:\\Data\\debloat\\journal"
+        ],
+        "exitCode": 1,
+        "prompt": null
+      },
+      "stoppedDeclined": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative."
+        ],
+        "stderr": [
+          "Stopped: Administrator permission was declined before anything changed."
+        ],
+        "exitCode": 3,
+        "prompt": null
+      },
+      "stoppedFailed": {
+        "stdout": [
+          "FPM debloat engine",
+          "Target: This account",
+          "Warning: Changes apply to your signed-in account.",
+          "Plan: 14 selected, 7 ready, 7 skipped.",
+          "  win11debloat.DisableBing                                Low    ready",
+          "  win11debloat.DisableStartAllApps                        Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableStartPhoneLink                      Low    ready",
+          "  win11debloat.DisableStartRecommended                    Low    ready",
+          "  win11debloat.DisableStartWebView2                       Low    ready",
+          "  win11debloat.StartAllAppsCategory                       Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsGrid                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.StartAllAppsList                           Low    skipped: Needs build 26200 or newer.",
+          "  win11debloat.DisableAnimations                          Low    ready",
+          "  win11debloat.DisableDesktopSpotlight                    Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.EnableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.DisableTransparency                        Low    ready",
+          "  win11debloat.EnableDarkMode                             Low    ready",
+          "  win11debloat.EnableDesktopSpotlight                     Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.HideDesktopSpotlightIcon). Choose one alternative.",
+          "  win11debloat.HideDesktopSpotlightIcon                   Low    skipped: Conflicts with another selected tweak: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel\\{2cc5ca98-6485-489a-920e-b3e88a6ccce3} (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight); HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\\DisableSpotlightCollectionOnDesktop (with win11debloat.DisableDesktopSpotlight, win11debloat.EnableDesktopSpotlight). Choose one alternative."
+        ],
+        "stderr": [
+          "Stopped: Detection failed for \u0027X\u0027: boom"
+        ],
+        "exitCode": 1,
+        "prompt": null
+      }
+    },
+    "source": "DebloatCliFormat"
+  }
+]

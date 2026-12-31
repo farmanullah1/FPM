@@ -9,6 +9,7 @@
 #![forbid(unsafe_code)]
 
 pub mod catalog;
+pub mod cli_text;
 mod clock;
 pub mod command_line;
 pub mod engine;
@@ -23,5 +24,6 @@ pub mod presets;
 pub mod restore_guard;
 pub mod state;
 pub mod targets;
+pub mod view;
 
 pub use model::RegistryValueState;

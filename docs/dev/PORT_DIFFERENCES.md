@@ -478,3 +478,25 @@ audio mute/restore from tray or hotkey.
 - Real System Restore point, SFC, DISM, CHKDSK and hosts operations from the debloat engine.
 - UIA page audit: this card has no page (the Windows debloat UI and CLI are card V10-R4-06); verification is by golden, helper behaviour and C#/Rust tests.
 - Light/Dark screenshots, other locales, `cargo geiger`, GitHub CI and push.
+
+## Windows debloat UI and CLI (card V10-R4-06)
+
+| Area | C# oracle | Rust port | Difference |
+|---|---|---|---|
+| Page and feature gate | `DebloatView` + `DebloatViewModel` with Windows/Apps/Android tabs, WPF cards and `Icon3D` artwork | `debloat-card` in `ui/index.html` with `debloat.js` + `debloat_apps.js`; feature id `advanced.debloat-windows`, page key `debloat`; hidden from navigation until enabled | Plain HTML cards without `Icon3D` artwork; the rail label stays the registry page title "Windows extras"; controls are HTML elements with ARIA names |
+| Preset export and import | `SaveFileDialog`/`OpenFileDialog` around `DebloatPresetFile` | Path text field `debloat-preset-path` (default `<data>/debloat/fpm-debloat-preset.json`); Export and Import call `debloat_export_preset`/`debloat_import_preset` | No native file dialog; export creates missing parent folders for the typed path |
+| Apps tab | Server-side app search/filter plus checkboxes; removal refused | Catalog rows and selection come from the backend; search and filter run client-side over the loaded catalog; toggles call `debloat_toggle_app` | Filtering is client-side; selection is saved only in preset files and nothing is queued for removal, matching the refusal note |
+| Android tab | Full Android onboarding, device and package UI | Tab shown when `advanced.debloat-android` is enabled with an honest unavailable note only; no ADB command or package change is made | Android flows are deferred to R4-07 and R4-08 |
+| Running and progress card | `IsRunning` card with indeterminate progress bar while async work runs | Commands are synchronous while waiting for UAC/helper; the status line names the action and the report card appears when it finishes | No separate in-progress progress card or cancellation |
+| History timestamps and journal note | Local-time labels; note names `%LOCALAPPDATA%\FPM\debloat` | History rows show the stored UTC text from `view::history_row`; the journal lives under `<data>/debloat/journal` and the note names the app data folder | Timestamps are not converted to local time; the folder wording differs from the C# path text |
+| CLI | `DebloatCli` + `DebloatCliFormat` with live engine, prompt, `--silent --accept-risk` and exit codes 0/1/2/3/4 | `debloat_cli_core::run_core` (pure; tests inject fake executor and profile resolver) plus `debloat_cli::run_live`; `--debloat` is dispatched before the GUI/background path; text mirrors `DebloatCliFormat` | `--debloat` runs before Tauri/background startup; it attaches to the parent console on Windows; the live helper launch and pipe exchange were not exercised in this session |
+| Live helper backend | `ElevationService` launches the C# helper with `runas` and a named pipe | `fpm-win/helper_client.rs` + `app-shell/debloat_helper.rs` launch `fpm-helper.exe` beside the exe with `runas`, a per-launch pipe name, request-id check and timeouts | Same protocol/flow shape with audited Win32 wrappers; tested with a fake exchange only, not a live elevated helper |
+
+## Not checked in V10-R4-06
+
+- A live elevated/UAC `fpm-helper.exe` launch and real pipe exchange from the UI or CLI (the audit never clicked Apply, Detect or Undo; CLI tests use a fake executor; real registry writes, undo, restore point and DISM were not run).
+- Android debloat UI, ADB and package operations (R4-07/R4-08).
+- Light/Dark screenshots at 360/460/640/1280 and human visual review (UIA only); other locales.
+- `tools/registry-check.py` (Python `jsonschema` is not installed on this PC and the feature registry did not change).
+- `cargo deny`/`cargo audit` advisories: current advisory data reports `rquickjs-sys 0.14.0` in the existing `mdm-engine`/`fpm-dl-sidecar` chain (present at HEAD; no new external crate was added by this card) and one unmaintained `chrono` warning; not fixed here.
+- `cargo geiger`, GitHub CI and push.

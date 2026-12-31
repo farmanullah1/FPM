@@ -126,6 +126,9 @@
     if (typeof S.showStartupCard === 'function') {
       S.showStartupCard();
     }
+    if (typeof S.showDebloatCard === 'function') {
+      S.showDebloatCard();
+    }
     if (typeof S.showBoostCard === 'function') {
       S.showBoostCard();
     }

@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use windows::Win32::Foundation::{ERROR_ACCESS_DENIED, WIN32_ERROR};
+use windows::Win32::Foundation::{ERROR_ACCESS_DENIED, ERROR_CANCELLED, WIN32_ERROR};
 
 /// Error returned by [`crate::UserOnlyPipe`], [`crate::RegKey`] and the wrappers built on them.
 #[derive(Debug)]
@@ -21,6 +21,10 @@ pub enum WinError {
     WrongValueType,
     /// A size or string conversion could not be represented.
     InvalidData,
+    /// The operation timed out before it completed.
+    Timeout,
+    /// Windows did not start an elevated process.
+    NoProcess,
 }
 
 impl WinError {
@@ -41,6 +45,12 @@ impl WinError {
     #[must_use]
     pub fn is_access_denied(&self) -> bool {
         self.os_code() == Some(ERROR_ACCESS_DENIED.0)
+    }
+
+    /// True when the error is `ERROR_CANCELLED` (the UAC prompt was declined).
+    #[must_use]
+    pub fn is_cancelled(&self) -> bool {
+        self.os_code() == Some(ERROR_CANCELLED.0)
     }
 }
 
@@ -65,6 +75,8 @@ impl fmt::Display for WinError {
             Self::NoListeningInstance => formatter.write_str("the pipe has no listening instance"),
             Self::WrongValueType => formatter.write_str("the registry value has a different type"),
             Self::InvalidData => formatter.write_str("Windows returned data with an invalid size"),
+            Self::Timeout => formatter.write_str("the operation timed out"),
+            Self::NoProcess => formatter.write_str("Windows did not start the elevated helper"),
         }
     }
 }

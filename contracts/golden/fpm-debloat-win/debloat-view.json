@@ -1,0 +1,136 @@
+[
+  {
+    "schema": 1,
+    "name": "debloat-view",
+    "input": {
+      "area": "debloat-view"
+    },
+    "expected": {
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended safe",
+          "description": "Every tweak rated Low risk."
+        },
+        {
+          "id": "privacy",
+          "name": "Privacy focus",
+          "description": "Privacy, AI and search suggestions, excluding High risk."
+        },
+        {
+          "id": "performance",
+          "name": "Performance",
+          "description": "System, multi-tasking and gaming tweaks, excluding High risk."
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal (reference defaults)",
+          "description": "Only the Low-risk appearance and Start menu tweaks."
+        },
+        {
+          "id": "custom",
+          "name": "Custom",
+          "description": "Your own selection."
+        }
+      ],
+      "targetOptions": [
+        {
+          "token": "current",
+          "displayName": "This account",
+          "warning": "Changes apply to your signed-in account."
+        },
+        {
+          "token": "default",
+          "displayName": "Default user (sysprep)",
+          "warning": "SYSPREP TARGET: changes the profile copied to every new account. Use only while preparing an image."
+        },
+        {
+          "token": "sid:S-1-5-21-100-200",
+          "displayName": "Bob (signed in, live hive)",
+          "warning": "This account is signed in; FPM uses its live hive."
+        },
+        {
+          "token": "sid:S-1-5-21-100-300",
+          "displayName": "Carol",
+          "warning": "Offline profile: the helper loads and always unloads Carol\u0027s NTUSER.DAT."
+        }
+      ],
+      "targetLabels": [
+        {
+          "token": "",
+          "label": "this account"
+        },
+        {
+          "token": "current",
+          "label": "this account"
+        },
+        {
+          "token": "default",
+          "label": "Default user (sysprep)"
+        },
+        {
+          "token": "sid:S-1-5-21-100-200",
+          "label": "S-1-5-21-100-200"
+        },
+        {
+          "token": "custom",
+          "label": "custom"
+        }
+      ],
+      "tweakRows": [
+        {
+          "title": "Disable Start Recommended",
+          "iconKey": "StartMenu",
+          "riskText": "Low risk",
+          "impactText": "Low risk \u00B7 reversible from the journal",
+          "stateText": "Low risk \u00B7 reversible from the journal",
+          "automationName": "Disable Start Recommended, Low risk"
+        },
+        {
+          "title": "Disable Start Recommended",
+          "iconKey": "StartMenu",
+          "riskText": "Low risk",
+          "impactText": "Low risk \u00B7 reversible from the journal",
+          "stateText": "Not supported yet \u00B7 Key deletion needs a typed key snapshot.",
+          "automationName": "Disable Start Recommended, Low risk"
+        }
+      ],
+      "reviewItems": [
+        "Disable Start Recommended \u00B7 Low risk",
+        "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer \u00B7 HideRecommendedSection \u2192 1",
+        "Combine Taskbar Always \u00B7 Low risk",
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced \u00B7 TaskbarGlomLevel \u2192 0"
+      ],
+      "planRows": [
+        {
+          "title": "Disable Start Recommended",
+          "statusText": "Ready",
+          "riskText": "Low risk",
+          "isReady": true
+        },
+        {
+          "title": "Combine Taskbar Always",
+          "statusText": "Ready",
+          "riskText": "Low risk",
+          "isReady": true
+        },
+        {
+          "title": "",
+          "statusText": "Skipped \u00B7 Unknown tweak id.",
+          "riskText": "",
+          "isReady": false
+        }
+      ],
+      "appRow": {
+        "title": "37853FC22B2CE",
+        "recommendation": "safe",
+        "packagesText": "Disney.37853FC22B2CE",
+        "removalText": "Package removal waits for a journaled Apps flow"
+      },
+      "appsSummary": "161 catalog app(s) \u00B7 live installed detection is not wired yet",
+      "latestHistoryText": "Latest run run-1 \u00B7 target S-1-5-21-100-200 \u00B7 restore point Created",
+      "noHistoryText": "No debloat runs recorded yet."
+    },
+    "source": "DebloatViewModel, DebloatPageModels"
+  }
+]

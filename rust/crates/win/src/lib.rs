@@ -20,6 +20,7 @@ mod battery;
 mod drives;
 mod error;
 mod helper;
+mod helper_client;
 mod hotkey;
 mod memory;
 mod pipe;
@@ -45,6 +46,9 @@ pub use battery::{BluetoothBatteryInfo, bluetooth_battery_devices};
 pub use drives::{DiskSpace, DriveVolume, disk_space, fixed_drives};
 pub use error::WinError;
 pub use helper::process_image_path;
+pub use helper_client::{
+    ElevatedProcess, PipeClient, attach_parent_console, launch_elevated_process, random_hex,
+};
 pub use hotkey::{HOTKEY_ID, HotkeyCallback, HotkeyRegistration};
 pub use memory::{
     MemoryProcessEntry, MemoryStatus, memory_process_snapshot, memory_status,

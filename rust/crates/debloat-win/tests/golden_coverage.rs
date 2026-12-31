@@ -31,6 +31,7 @@ fn every_fpm_debloat_win_golden_behaviour_is_replayed() {
     let expected = BTreeMap::from([
         ("debloat-catalog".to_owned(), 1_usize),
         ("debloat-cli".to_owned(), 1),
+        ("debloat-cli-output".to_owned(), 1),
         ("debloat-engine-already-applied".to_owned(), 1),
         ("debloat-engine-apply-success-undo".to_owned(), 1),
         ("debloat-engine-detect-cancelled".to_owned(), 1),
@@ -47,11 +48,12 @@ fn every_fpm_debloat_win_golden_behaviour_is_replayed() {
         ("debloat-presets".to_owned(), 1),
         ("debloat-restore-guard".to_owned(), 1),
         ("debloat-targets".to_owned(), 1),
+        ("debloat-view".to_owned(), 1),
     ]);
     assert_eq!(
         actual, expected,
         "fpm-debloat-win golden behaviour inventory"
     );
     let total: usize = actual.values().sum();
-    assert_eq!(total, 18, "fpm-debloat-win golden vector total");
+    assert_eq!(total, 20, "fpm-debloat-win golden vector total");
 }
