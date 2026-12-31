@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "missingHost": {
+    "succeeded": false,
+    "message": "The native messaging host is not in the application folder. Reinstall FPM to restore fpm-nmhost.exe, then try again."
+  },
+  "badId": {
+    "succeeded": false,
+    "message": "The Chromium extension id is 32 letters from a to p. Open chrome://extensions, turn on Developer mode and copy the id of FPM Downloads Bridge."
+  },
+  "installed": {
+    "succeeded": true,
+    "message": "Registered with 6 browsers under the current user. Remove integration deletes every key this wrote.",
+    "anyRegistered": true,
+    "extensionId": "abcdefghijklmnopabcdefghijklmnop",
+    "count": 6
+  },
+  "removed": {
+    "succeeded": true,
+    "message": "Removed 6 registry keys and 2 manifest files. No browser key was left behind."
+  },
+  "removedAgain": {
+    "succeeded": true,
+    "message": "Nothing was registered, so there was nothing to remove."
+  }
+}

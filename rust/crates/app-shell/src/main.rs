@@ -53,6 +53,9 @@ mod debloat_state;
 mod disk;
 mod disk_growth;
 mod downloads_browser;
+mod downloads_browser_service;
+#[cfg(test)]
+mod downloads_browser_service_tests;
 mod downloads_commands;
 mod downloads_runtime;
 mod downloads_supervisor;

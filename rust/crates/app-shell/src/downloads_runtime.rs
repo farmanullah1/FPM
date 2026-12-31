@@ -25,9 +25,6 @@ pub const NMHOST_MISSING_MESSAGE: &str = "fpm-nmhost.exe is not in the applicati
 /// Honest message for queue writes while live sidecar process launch is deferred.
 pub const SUPERVISOR_DEFERRED_MESSAGE: &str = "Sidecar restart policy and IPC handshake are verified; live named-pipe queue control awaits the packaged fpm-downloads.exe sidecar.";
 
-/// Honest message for browser registration writes deferred to V10-R5-03.
-pub const INTEGRATION_WRITE_DEFERRED_MESSAGE: &str = "Browser registry install/remove is completed in V10-R5-03 (native-messaging parity). No registry key was changed.";
-
 /// Mutable UI state for the Downloads page.
 #[derive(Debug, Default)]
 pub struct DownloadsState {
@@ -113,22 +110,54 @@ impl DownloadsState {
         Ok(build_payload(&guard))
     }
 
-    /// Reads browser integration status and checks `fpm-nmhost.exe` presence.
+    /// Reads browser integration status from HKCU and checks `fpm-nmhost.exe` presence.
     ///
     /// # Errors
     /// Returns a message if the state lock fails.
     pub fn refresh_integration(&self) -> Result<String, String> {
         let mut guard = self.lock()?;
-        let host_present = host_exe_path().is_some_and(|path| path.is_file());
-        guard.integration_status = if host_present {
-            "Not registered with any browser.".to_owned()
-        } else {
-            NMHOST_MISSING_MESSAGE.to_owned()
-        };
+        #[cfg(windows)]
+        {
+            let mut reg = crate::downloads_browser_service::WindowsHkcuRegistry;
+            let folder =
+                crate::downloads_browser_service::default_manifest_folder(&local_app_data());
+            let host = host_exe_path().unwrap_or_default();
+            let svc = crate::downloads_browser_service::BrowserIntegrationService::new(
+                &mut reg, folder, host,
+            );
+            let status = svc.read();
+            if guard.extension_id.is_empty()
+                && let Some(id) = status.chromium_extension_id
+            {
+                guard.extension_id = id;
+            }
+            guard.integration_status = if status.host_present {
+                let count = status.browsers.iter().filter(|b| b.is_registered).count();
+                if count == 0 {
+                    "Not registered with any browser.".to_owned()
+                } else {
+                    format!(
+                        "Registered with {count} of {} browsers.",
+                        status.browsers.len()
+                    )
+                }
+            } else {
+                NMHOST_MISSING_MESSAGE.to_owned()
+            };
+        }
+        #[cfg(not(windows))]
+        {
+            let host_present = host_exe_path().is_some_and(|path| path.is_file());
+            guard.integration_status = if host_present {
+                "Not registered with any browser.".to_owned()
+            } else {
+                NMHOST_MISSING_MESSAGE.to_owned()
+            };
+        }
         Ok(build_payload(&guard))
     }
 
-    /// Validates the Chromium extension id and reports honest V10-R5-03 deferral.
+    /// Writes both manifests and all six HKCU keys with read-back verification.
     ///
     /// # Errors
     /// Returns a message if the state lock fails.
@@ -136,27 +165,47 @@ impl DownloadsState {
         let mut guard = self.lock()?;
         let trimmed = extension_id.trim();
         trimmed.clone_into(&mut guard.extension_id);
-        let host_present = host_exe_path().is_some_and(|path| path.is_file());
-        if !host_present {
-            guard.integration_status = NMHOST_MISSING_MESSAGE.to_owned();
-            return Ok(build_payload(&guard));
+        #[cfg(windows)]
+        {
+            let mut reg = crate::downloads_browser_service::WindowsHkcuRegistry;
+            let folder =
+                crate::downloads_browser_service::default_manifest_folder(&local_app_data());
+            let host = host_exe_path().unwrap_or_default();
+            let mut svc = crate::downloads_browser_service::BrowserIntegrationService::new(
+                &mut reg, folder, host,
+            );
+            let result = svc.install(trimmed);
+            guard.integration_status = result.message;
         }
-        if !downloads_browser::is_chromium_extension_id(trimmed) {
-            guard.integration_status =
-                "The Chromium extension id is 32 letters from a to p. Open chrome://extensions, turn on Developer mode and copy the id of FPM Downloads Bridge.".to_owned();
-            return Ok(build_payload(&guard));
+        #[cfg(not(windows))]
+        {
+            guard.integration_status = INTEGRATION_WRITE_DEFERRED_MESSAGE.to_owned();
         }
-        guard.integration_status = INTEGRATION_WRITE_DEFERRED_MESSAGE.to_owned();
         Ok(build_payload(&guard))
     }
 
-    /// Reports honest V10-R5-03 deferral for browser integration removal.
+    /// Removes the six HKCU keys, both manifests, and the empty folder.
     ///
     /// # Errors
     /// Returns a message if the state lock fails.
     pub fn remove_integration(&self) -> Result<String, String> {
         let mut guard = self.lock()?;
-        guard.integration_status = INTEGRATION_WRITE_DEFERRED_MESSAGE.to_owned();
+        #[cfg(windows)]
+        {
+            let mut reg = crate::downloads_browser_service::WindowsHkcuRegistry;
+            let folder =
+                crate::downloads_browser_service::default_manifest_folder(&local_app_data());
+            let host = host_exe_path().unwrap_or_default();
+            let mut svc = crate::downloads_browser_service::BrowserIntegrationService::new(
+                &mut reg, folder, host,
+            );
+            let result = svc.remove();
+            guard.integration_status = result.message;
+        }
+        #[cfg(not(windows))]
+        {
+            guard.integration_status = INTEGRATION_WRITE_DEFERRED_MESSAGE.to_owned();
+        }
         Ok(build_payload(&guard))
     }
 }
@@ -229,16 +278,29 @@ fn inspect_sidecar() -> (bool, String) {
     (true, SUPERVISOR_DEFERRED_MESSAGE.to_owned())
 }
 
+fn local_app_data() -> PathBuf {
+    std::env::var_os("LOCALAPPDATA").map_or_else(crate::shell::data_dir, PathBuf::from)
+}
+
 fn build_payload(session: &DownloadsSession) -> String {
     let settings = crate::shell::settings_store().load().settings;
     let gates = FeatureGateStatus::from_settings(&settings);
     let (_sidecar_present, unavailable_message) = inspect_sidecar();
     let host_present = host_exe_path().is_some_and(|path| path.is_file());
-    let local_app_data =
-        std::env::var_os("LOCALAPPDATA").map_or_else(crate::shell::data_dir, PathBuf::from);
+    let local_app_data = local_app_data();
     let manifest_folder = downloads_browser::manifest_folder(&local_app_data)
         .to_string_lossy()
         .into_owned();
+    #[cfg(windows)]
+    let browsers = {
+        let mut reg = crate::downloads_browser_service::WindowsHkcuRegistry;
+        let folder = crate::downloads_browser_service::default_manifest_folder(&local_app_data);
+        let host = host_exe_path().unwrap_or_default();
+        crate::downloads_browser_service::BrowserIntegrationService::new(&mut reg, folder, host)
+            .read()
+            .browsers
+    };
+    #[cfg(not(windows))]
     let browsers = downloads_browser::build_rows(&local_app_data);
     let registered_count = browsers.iter().filter(|row| row.is_registered).count();
     let integration_summary = if registered_count == 0 {

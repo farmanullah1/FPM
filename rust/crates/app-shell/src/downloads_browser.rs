@@ -2,7 +2,7 @@
 //! Native-messaging browser integration catalog and manifest helpers ported from
 //! `PCManager.Core.Downloads.BrowserIntegration` (card V10-R5-01; live HKCU install/remove
 //! parity is card V10-R5-03).
-#![cfg_attr(not(test), allow(dead_code))]
+#![allow(dead_code)]
 
 use serde::Serialize;
 use std::path::{Path, PathBuf};

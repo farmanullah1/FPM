@@ -573,3 +573,18 @@ audio mute/restore from tray or hotkey.
 - Live `fpm-nmhost.exe` HKCU registry install/remove and browser extension testing (**V10-R5-03**).
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Native messaging and extensions parity (card V10-R5-03)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| HKCU registry writes | `HkcuNativeMessagingRegistry` (`HKCU\` only, default string value, delete key tree) | `fpm-win/src/native_messaging.rs` (`hkcu_default_get`, `hkcu_default_set`, `hkcu_delete_key_tree`) | Refuses any non-`HKCU\` key; all `unsafe` stays inside `fpm-win` with `// SAFETY:` comments (L30) |
+| Browser integration service | `BrowserIntegrationService` (missing host check, Chromium id validation, write manifests, write+read-back verify 6 keys, remove keys/manifests/empty folder) | `fpm-app-shell/src/downloads_browser_service.rs` wired into `downloads_runtime.rs` | Verified against `contracts/golden/fpm-dl-ui/browser-integration-service.json` with fake registry; UI never writes when `fpm-nmhost.exe` is absent |
+| Browser extensions & `fpm-nmhost` | `extensions/chromium`, `extensions/firefox`, `rust/crates/nmhost` | `fpm-dl-nmhost` unit tests (3/3) + `extension_manifests_match_native_messaging_contract` check MV3, `nativeMessaging`, and Gecko id | No extension code duplicated; `fpm-nmhost.exe` framing and request validation verified |
+
+## Not checked in V10-R5-03
+
+- Live `HKCU` registry install/remove against a real packaged `fpm-nmhost.exe` binary.
+- Loading the unpacked extensions in Chrome, Edge, Brave, Opera, Vivaldi, or Firefox and sending a live link.
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

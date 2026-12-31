@@ -23,6 +23,7 @@ mod helper;
 mod helper_client;
 mod hotkey;
 mod memory;
+mod native_messaging;
 mod pipe;
 mod power;
 mod power_watch;
@@ -54,6 +55,7 @@ pub use memory::{
     MemoryProcessEntry, MemoryStatus, memory_process_snapshot, memory_status,
     terminate_process_and_wait, trim_working_set,
 };
+pub use native_messaging::{hkcu_default_get, hkcu_default_set, hkcu_delete_key_tree};
 pub use pipe::{UserOnlyPipe, UserOnlyPipeConnection, current_user_sid};
 pub use power::{PowerStatus, power_status};
 pub use power_watch::{

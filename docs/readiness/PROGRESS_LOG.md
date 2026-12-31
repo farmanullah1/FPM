@@ -5248,3 +5248,21 @@ Ported `SidecarRestartPolicy`, `SidecarHandshake` (`hello` -> `init` -> `ready`)
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R5-02). **Not checked:** live `fpm-downloads.exe` spawn/pipe I/O/crash-restart loop, live HKCU native-messaging registration (V10-R5-03), Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-03 (native-messaging + extensions parity).
+
+---
+
+# V10-R5-03 — Native messaging and extensions (DONE 2026-12-31)
+
+Completed the R5 phase: added audited `HKCU\`-only native-messaging registry helpers in `fpm-win/src/native_messaging.rs` (L30), ported `BrowserIntegrationService` with read-back verification and clean removal in `fpm-app-shell/src/downloads_browser_service.rs`, wired live HKCU reads/writes into `downloads_runtime.rs`, exported golden vector `contracts/golden/fpm-dl-ui/browser-integration-service.json` (**1 file / 1 vector; totals 135 files / 236 vectors**) from `BrowserIntegrationGoldenR503Tests`, and added Rust replay + extension manifest contract tests (`downloads_browser_service_tests.rs`).
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter BrowserIntegrationGoldenR503Tests` (export + compare) | **1/1 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-win -p fpm-dl-nmhost -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-dl-nmhost -p fpm-app-shell --locked` | `fpm-app-shell` **47/47 PASS**; `fpm-dl-nmhost` **3/3 PASS** |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-downloads-uia.ps1` | **19/19 PASS** |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R5-03). **Not checked:** live HKCU install/remove against a packaged `fpm-nmhost.exe`, loading unpacked extensions in real browsers, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next phase:** **R6 Shell surfaces** — card **V10-R6-01** (tray + notifications + Jump List + hotkey).
