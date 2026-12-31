@@ -5394,3 +5394,9 @@ Added the side-by-side alpha Inno Setup script `installer-alpha.iss` (using `ALP
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | See below (exit 0) |
 
 **Not checked / owner-gated:** full `--release` build of `fpm-app-shell` + `fpm-helper` + `fpm-dl-nmhost` together, Inno Setup compilation of `installer-alpha.iss`, silent install / upgrade / uninstall residue audit on a clean machine, and owner hardware matrix (**V10-R7-04**). **Next card:** **V10-R7-04** (owner hardware matrix).
+
+---
+
+# V10-R7-04 / V10-R7-05 — Owner preparation docs (READY 2026-12-31)
+
+Prepared `docs/readiness/V10_R7_04_OWNER_HARDWARE_MATRIX.md` (14-row real-hardware/VM checklist) and `docs/readiness/V10_R7_05_ALPHA_RELEASE_NOTES.md` (draft `v2.0.0-alpha.1` pre-release notes). **Stopped for owner** on all owner-gated actions: installing Inno Setup 6 (`ISCC.exe`), running the `--release` build and hardware matrix (V10-R7-04), publishing pre-releases (V10-R7-05), PR merge commit to `main` (V10-R7-06), and tagging `v2.0.0` (V10-R7-07).

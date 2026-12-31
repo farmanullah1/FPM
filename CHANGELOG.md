@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port V10-R7-04 / V10-R7-05 owner preparation (2026-12-31)**: added `docs/readiness/V10_R7_04_OWNER_HARDWARE_MATRIX.md` (14-row hardware/VM checklist) and `docs/readiness/V10_R7_05_ALPHA_RELEASE_NOTES.md` (draft `v2.0.0-alpha.1` pre-release notes). Remaining R7 steps (Inno compile, hardware matrix, publish, PR merge, `v2.0.0` tag) are owner-gated.
+
 - **Rust port card V10-R7-03 (2026-12-31) — Installer and residue audit (scripts ready; ISCC blocked)**: added side-by-side `installer-alpha.iss` (`ALPHA_APP_ID` `{B7E4D2A9-3C61-4F58-A1D0-6E2F9C4B7A83}`, `FPM Alpha` folder; stable `installer.iss` unchanged) and `tools/build-rust-installer.ps1` (`-Portable` zip + `.sha256`, `-StageOnly`, `-SkipBuild`, Inno compile). Gates: `cargo test -p fpm-alpha --locked` **6/6 PASS**; portable smoke test exit 0. `ISCC.exe` is not installed on this PC, so Inno compile and install/upgrade/uninstall residue audit remain owner-gated. Next card: V10-R7-04 (owner matrix).
 
 - **Rust port card V10-R7-02 DONE (2026-12-31) — Performance budgets**: re-ran `fpm-bench` (4/4 unit PASS; Criterion `hot_paths`: `walk` 4.09 ms, `scan` 6.67 ms, `sha256/1MiB` 629 µs, `scroll_model` 4.42 µs) and measured debug `fpm-app-shell.exe` startup (1388–1851 ms, ≤ 2.5 s target) and host idle memory (30.3–31.6 MB WS, 6.3–6.9 MB private; WebView2 child processes separate). Recorded in `docs/dev/PERF_BASELINE.md`. Next card: V10-R7-03 (installer and residue audit).
