@@ -6,12 +6,13 @@ use crate::catalog::Tier;
 use crate::format::format_bytes;
 use crate::scanner::ScanCandidate;
 
-const SECTIONS: [(&str, &str, &str); 5] = [
+const SECTIONS: [(&str, &str, &str); 6] = [
     ("AI & IDE cleanup", "AI & IDE", "AiIde"),
     ("Developer cache", "Developer", "DevCache"),
     ("Browser & app cache", "Browser & apps", "BrowserCache"),
     ("Windows cleanup", "Windows", "Temp"),
     ("Logs & crash reports", "Logs & crash", "Logs"),
+    ("Downloads", "Downloads", "Downloads"),
 ];
 
 /// What the sticky bar reports: the ticked rows and the bytes they would recover.

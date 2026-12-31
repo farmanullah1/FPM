@@ -80,6 +80,7 @@ mod notifications_page;
 mod onboarding_tour;
 #[cfg(test)]
 mod onboarding_tour_tests;
+mod organizer;
 mod privacy_report;
 mod process;
 mod protection;
@@ -100,6 +101,7 @@ mod startup;
 mod toolbar_dock;
 #[cfg(test)]
 mod toolbar_dock_tests;
+mod toolbar_window;
 mod toolbox_launch;
 mod toolbox_layout_io;
 mod toolbox_page;
@@ -1646,7 +1648,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard_set_quiet_hours,
             audio_guard_toggle_app,
             audio_guard_pause_for,
-            audio_guard_apply_hotkey
+            audio_guard_apply_hotkey,
+            organizer::organizer_preview,
+            organizer::organizer_apply,
+            organizer::organizer_undo,
+            toolbar_window::toolbar_show,
+            toolbar_window::toolbar_hide,
+            toolbar_window::toolbar_open_main
         ])
         .setup(move |app| {
             let state = app.state::<audio_guard::AudioGuardState>();

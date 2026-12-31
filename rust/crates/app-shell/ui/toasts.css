@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Reusable toast / snackbar stack (6 s default lifetime matching dialogs_toasts::UNDO_TOAST_LIFETIME). */
+
+.fpm-toast-host {
+  position: fixed;
+  inset-inline-end: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  pointer-events: none;
+}
+
+.fpm-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--text) 16%, transparent),
+              0 2px 6px color-mix(in srgb, var(--text) 8%, transparent);
+  font-size: 13px;
+  line-height: 1.35;
+  animation: fpm-toast-in 180ms ease-out;
+}
+
+.fpm-toast[data-kind="ok"] {
+  border-inline-start: 3px solid var(--ok);
+}
+
+.fpm-toast[data-kind="warn"] {
+  border-inline-start: 3px solid var(--warn);
+}
+
+.fpm-toast[data-kind="danger"] {
+  border-inline-start: 3px solid var(--danger);
+}
+
+.fpm-toast[data-kind="info"] {
+  border-inline-start: 3px solid var(--accent);
+}
+
+.fpm-toast-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.fpm-toast-undo {
+  background: var(--accent-soft, color-mix(in srgb, var(--accent) 14%, transparent));
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 10px;
+  flex: 0 0 auto;
+}
+
+.fpm-toast-close {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+  padding: 2px 6px;
+  min-width: 24px;
+  flex: 0 0 auto;
+}
+
+.reduced .fpm-toast {
+  animation: none;
+}
+
+@keyframes fpm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

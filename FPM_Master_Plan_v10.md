@@ -28,7 +28,7 @@ Precedence: **v10 → v9 (`FPM_Master_Plan_v9.md`, still the detailed spec for e
 | Extensions exist: `extensions/chromium`, `extensions/firefox`, `extensions/shared/native-bridge.js` | tree |
 | `contracts/v1/{server,discovery,client}` — language-neutral JSON contracts for the download sidecar | tree |
 | CI: `ci.yml`, `codeql.yml`, `release.yml` (tag `v*.*.*` → draft release); installer `installer.iss` + `build-installer.ps1` | tree |
-| **No `v1.0.0` tag yet**; only tag seen on 2026-12-16 was `readiness-baseline-ccdbff4` (**Unverified today**: I could not call the GitHub API from this session) | `AGENT_STATE.md` |
+| **2026-12-21 snapshot:** no `v1.0.0` tag yet at that audit; as of 2026-12-22, `v1.0.0` tag and release exist (`6369b51`, see §19 / `AGENT_STATE.md`) | `AGENT_STATE.md` |
 | Audio Guard (V9-10/11/12), Windows debloat rebuild (V9-92), Android first-party debloat (V9-93), rule engine (V9-04/05), downloads page/sidecar/native host (V9-80…83), feature gates (V9-84) exist and are audited with UIA scripts | `AGENT_STATE.md`, `PROGRESS_LOG.md`, file tree |
 
 ### 1.1 The important finding: "all v9 plan cards DONE" is true only for the cards that had files
@@ -52,12 +52,12 @@ I tell you this plainly so the work is planned on reality: **the app is a solid,
 
 ### 1.2 Mistakes and stale statements in the current docs (fix in card V10-00)
 1. `AGENT_STATE.md` / `ORDER.md` / `PHASE2_PLAN.md`: "all v9 cards DONE" → rewrite as "all **written** v9 cards done; waves V9-W… not started" and add §1.1's table.
-2. `rust/UPSTREAM.md` still says "**Nothing is vendored yet**" while the table below it records `mdm-engine` vendored. Fix.
+2. **[Resolved in V10-00]** `rust/UPSTREAM.md` previously said "Nothing is vendored yet" while listing `mdm-engine`; it now documents `mdm-engine` and `mdm-labserver` as vendored.
 3. `AGENTS.md` says the `net8` branch is the rollback; `ORDER.md` says `net10` and tag `pre-net10`. Pick one story and state what exists on GitHub (V10-01 reads the branch list).
 4. `ORDER.md` §3 still lists the package as "v4" and §9's "Current position" is volatile: keep position only in `AGENT_STATE.md`.
 5. `cargo deny check` and `cargo audit` have **never run** (AR-48): the supply-chain gate for 386 packages is unproven. Install both (V10-02).
 6. `clippy -D warnings` excludes `mdm-engine` and `mdm-labserver` (≈59k lines) — a hole in "0 warnings". Record a baseline and add a **ratchet** for vendored crates (V10-02).
-7. Inno Setup (`ISCC.exe`) is not installed on the dev PC, so **no installer has been built from the current tree**. The last verified installer is from V8-23 (2026-12-10). Treat release readiness as unproven until V10-03.
+7. **[Resolved 2026-12-31 for build]** Inno Setup 6.7.3 (`JRSoftware.InnoSetup`) is now installed and `FPM-Alpha-Setup-2.0.0-alpha.1.exe` + portable zip were built in `--release` mode (V10-R7-03, `installer-alpha.iss`). Clean-VM silent install/upgrade/uninstall, residue audit, and code signing remain owner-gated (V10-R7-04).
 8. `unsafe_code = "forbid"` is workspace-wide but the DACL problem recorded in `DOWNLOADS_IPC.md` (pipe not user-only) is a real security gap caused by that rule. Fix by isolating unsafe in one audited crate (§5.3, law L30).
 9. `FEATURE_AUDIT.md` "0 Not checked" measures *existing* features. It does not measure **missing** ones. Add a "Planned, not built" section generated from §1.1 (V10-00).
 10. The Documents area has an `IDocumentsService` and a 58-line service that implies a feature exists. Rename or remove until a real implementation lands (L11 says never remove an FPM-original feature — this is not one; it is a placeholder, and the "No stubs" rule applies).
@@ -152,17 +152,16 @@ FPM/
 │  │  ├─ fpm-audio/         # Audio Guard (WASAPI sessions, endpoint events, battery, rules)
 │  │  ├─ fpm-debloat-win/   # typed registry/app actions, journal, undo
 │  │  ├─ fpm-adb/           # ADB protocol client, package engine, snapshot/restore
-│  │  ├─ fpm-organizer/     # file organizing, favorites, modes, timeline
-│  │  ├─ fpm-tools/         # Toolbox tools (hash, convert, text, image, OCR bridge)
-│  │  ├─ fpm-update/        # FPM + engine update client/verifier (§9)
-│  │  ├─ fpm-ui/            # widgets, tokens, motion kit, a11y helpers (framework per §6)
-│  │  ├─ fpm-app/           # the main binary (shell, pages, tray, toolbar)
-│  │  ├─ fpm-helper/        # elevated typed-command helper (bin)
-│  │  ├─ fpm-dochost/       # isolated document renderer/editor process (bin)
-│  │  ├─ fpm-nmhost/        # native messaging host (bin; exists)
-│  │  ├─ fpm-dl/            # download sidecar (bin; = existing `sidecar`)
-│  │  ├─ ipc framing pipe store motw atomic   # existing FPM crates (keep names or rename in one card)
-│  │  └─ engine labserver   # vendored MDM crates (see UPSTREAM.md; never edited without a row)
+│  │  ├─ app-shell/         # package `fpm-app-shell` (Tauri 2 + WebView2 main binary)
+│  │  ├─ alpha/             # package `fpm-alpha` (side-by-side alpha AppId/data dir)
+│  │  ├─ nav/               # package `fpm-nav` (navigation keys & page catalog)
+│  │  ├─ bench/             # package `fpm-bench` (Criterion hot-path benchmarks)
+│  │  ├─ helper/            # package `fpm-helper` (elevated typed-command helper bin)
+│  │  ├─ nmhost/            # package `fpm-dl-nmhost` (native messaging host bin)
+│  │  ├─ sidecar/           # package `fpm-dl-sidecar` (download sidecar bin)
+│  │  ├─ ipc framing pipe store motw atomic  # packages `fpm-dl-*` (existing FPM crates)
+│  │  ├─ engine labserver   # packages `mdm-engine`, `mdm-labserver` (vendored MDM; see UPSTREAM.md)
+│  │  └─ (planned post-v2.0.0) fpm-organizer/, fpm-tools/, fpm-update/, fpm-dochost/, fpm-cleaner-ai/
 │  ├─ fuzz/  benches/  tests/golden/
 ├─ contracts/               # language-neutral JSON contracts + golden vectors (shared by C# and Rust)
 ├─ extensions/              # chromium/, firefox/, shared/ (JS, MV3)
@@ -510,7 +509,7 @@ Add: honest **Status** table (built / in progress / planned — generated from `
 - Release assets: `FPM-Setup-<ver>.exe`, `FPM-<ver>-portable.zip`, `SHA256SUMS.txt`, `sbom.cdx.json`, build-provenance attestation, release notes from `CHANGELOG.md`. Engine bundles (§9) are separate releases tagged `engine-v<ver>`.
 - Rust port ships as **pre-releases** `v2.0.0-alpha.N` (GitHub "pre-release" flag) so users on v1.0.x never get it by accident.
 - Installer: per-user and all-users modes, Start-menu/desktop shortcuts, "launch at sign-in" **unchecked**, "Open with FPM" task unchecked, uninstall removes auto-start values, native-host registry keys, `engine\` and asks before deleting user data (matrix rows 20–21).
-- **Unverified:** no installer has been built from the current tree (`ISCC.exe` missing on the dev PC). V10-03 installs Inno Setup 6.x and proves build + silent install/upgrade/uninstall.
+- **Status (2026-12-31):** Inno Setup 6.7.3 (`JRSoftware.InnoSetup`) is installed and `tools/build-rust-installer.ps1` built `installer-output/FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,129,466` B, SHA-256 `48bac99a78a73bf1a892f069397cfb1ba6c7d14385f1a72642bec40324fcb603`) + portable zip (`6,524,954` B). Clean-VM silent install/upgrade/uninstall, residue audit, and code signing remain owner-gated (V10-R7-04).
 - Optional later: winget manifest (owner submits), `choco` no.
 
 ### 14.4 What else was missing (added to the plan)
@@ -552,7 +551,7 @@ Steps (agent = local, owner = GitHub-side):
 Windows runner: Rust build + tests + clippy + deny + audit + differential vectors (C# oracle job + Rust job), repo gates, no-network test (L35), SBOM for the Rust workspace, artifact upload (installer built only on tags). The C# jobs stay for the oracle.
 
 ### 15.4 Parity gate — merge of `rust-port` into `main` (owner decision, merge commit, no squash)
-All must be true, with evidence in `docs/readiness/PARITY.md`:
+All must be true, with evidence in `docs/dev/PARITY.md`:
 1. Every row of `FEATURE_AUDIT.md` has a Rust-build PASS (same columns: workflows, empty/Unavailable, errors, cancel, no-freeze, keyboard, automation names, 4 widths × 2 themes, reduced motion, perf trace).
 2. Golden vectors: 0 differences; data written by either build is read by the other.
 3. Safety suite (SafetyGuard, plan freshness, quarantine round trip, helper command set) green; helper pipe DACL user-only; no `unsafe` outside `fpm-win`.
@@ -594,10 +593,10 @@ Then: `[OWNER]` PR `rust-port → main` (merge commit); tag `legacy-csharp-1.x` 
 **R1 Foundation:** V10-R1-01 `fpm-core` · -02 `fpm-rules` (starter rules vectors) · -03 `fpm-settings` (reads C# data) · -04 `fpm-i18n` (resx→JSON, Urdu/RTL) · -05 `fpm-diag` (crash/watchdog) · -06 app shell + tokens + motion kit · -07 navigation, command palette, scroll system.
 **R2 Safety engine:** V10-R2-01 SafetyGuard (deny/allow tables from C# tests) · -02 scanner + data-driven rules · -03 plan/ApprovedPlan/executor · -04 quarantine, history, undo, restore point · -05 Deep-cleanup window + Storage page.
 **R3 System pages (one card each, each with UIA audit):** V10-R3-01 Process (basic) · -02 Startup + boot time · -03 Boost/Memory · -04 Storage map/treemap/growth/drive health · -05 Health check · -06 Protection · -07 Restore + Troubleshoot · -08 Agents · -09 Sensors (Q-V10-09) · -10 Apps hub, Deep uninstall, App updates · -11 Settings, Feedback, Help.
-**R4 Automation & debloat:** V10-R4-01 Audio Guard core (WASAPI via `windows` bindings) · -02 battery/power/rules · -03 Audio Guard UI/tray/`--background` · -04 `fpm-helper` (typed commands, image check, DACL) · -05 Windows debloat engine · -06 Windows debloat UI/CLI · -07 `fpm-adb` · -08 Android UI/snapshots/multi-device.
-**R5 Downloads (existing scope):** V10-R5-01 native Downloads page over the existing sidecar (queue, add, progress, browser integration card, MOTW, feature gates) · V10-R5-02 `fpm-dl` supervisor/discovery/restart policy parity · V10-R5-03 native-messaging + extensions parity (six browsers).
-**R6 Shell surfaces (as they exist today):** V10-R6-01 tray + notifications + Jump List + hotkey · -02 floating toolbar (dock, drawer, tuck) · -03 toolbar editor + widgets · -04 popups/toasts/dialogs · -05 onboarding + tour + help.
-**R7 Parity and release → v2.0.0:** V10-R7-01 parity matrix generation (`PARITY.md`) · -02 perf budgets · -03 installer + residue audit from the Rust tree · -04 owner matrix run · -05 `v2.0.0-alpha.N` pre-releases (owner) · -06 merge gate (§15.4) · -07 `v2.0.0` tag (owner).
+**R4 Automation & debloat [DONE]:** V10-R4-01 Audio Guard core · -02 battery/power/rules · -03 Audio Guard UI/tray/`--background` · -04 `fpm-helper` · -05 Windows debloat engine · -06 Windows debloat UI/CLI · -07 `fpm-adb` · -08 Android UI/snapshots/multi-device.
+**R5 Downloads (existing scope) [DONE]:** V10-R5-01 Downloads page · V10-R5-02 `fpm-dl` supervisor/discovery/restart policy · V10-R5-03 native-messaging + extensions (six browsers).
+**R6 Shell surfaces [DONE (core logic + golden vectors; live secondary windows open)]:** V10-R6-01 tray + notifications + Jump List + hotkey · -02 floating toolbar math · -03 toolbar editor + widgets · -04 popups/toasts/dialogs logic · -05 onboarding + tour + help logic.
+**R7 Parity and release → v2.0.0:** V10-R7-01 `docs/dev/PARITY.md` **[DONE]** · -02 perf budgets **[DONE]** · -03 installer + portable zip built via Inno Setup 6.7.3 **[COMPILED; VM/residue audit owner-gated]** · -04 owner matrix run **[DOCS READY; owner-gated]** · -05 `v2.0.0-alpha.1` notes **[DRAFT READY; owner publishes]** · -06 merge gate (§15.4) **[owner]** · -07 `v2.0.0` tag **[owner]**.
 
 **v10.2 additions (cards)**
 | ID | Goal | Done when |
@@ -609,16 +608,16 @@ Then: `[OWNER]` PR `rust-port → main` (merge commit); tag `legacy-csharp-1.x` 
 | V10-R1-09 | Theme tokens + Appearance page v2.0.0 subset (§23) + contrast gate | schema + contrast tests; Light/Dark × 360/640/1280 screenshots |
 | V10-R1-10 | i18n wave 1: English, Urdu, Hindi, Sindhi catalogs, fonts + provenance, RTL mirroring, live switch (§24) | key-parity test; RTL screenshots; owner approves Urdu strings |
 | V10-R1-11 | `docs/PLAIN_LANGUAGE_STYLE.md` + glossary; review every string against it | style check list in PROGRESS_LOG |
-| V10-DB-00 | Read the four reference repos (data only), build the debloat **parity matrix** (feature → FPM entry) | `docs/DEBLOAT_PARITY.md`, nothing executed |
-| V10-DB-01 | Catalog schema + Windows catalog build tool + dedupe/conflict tests | schema tests; sample pack validates |
-| V10-DB-02 | Win11Debloat pack → typed actions with attribution | each entry detect/apply/revert tested with fake registry |
+| V10-DB-00 | **[DONE 2026-12-31]** Read the four reference repos (data only), build the debloat **parity matrix** | `docs/dev/DEBLOAT_PARITY.md`, nothing executed |
+| V10-DB-01 | **[DONE 2026-12-31]** Catalog validator (`tools/validate-debloat-catalog.py`), excluded `Microsoft.PCManager` | 94 tweaks, 160 apps, 0 errors |
+| V10-DB-02 | **[DONE 2026-12-31]** Win11Debloat pack refresh: added 4 `.reg` tweaks, kept `DisableClickToDo` | golden vectors + `fpm-debloat-win` 21/21 PASS |
 | V10-DB-03 | Win-Debloat-Tools pack (one-time) | same |
 | V10-DB-04 | Android: UAD features rebuilt (list, uninstall-for-user, disable, enable, restore, multi-user, multi-device, export/import, log) + own list | fake-adb tests; protected packages refused |
 | V10-DB-05 | Easy mode: presets, review list, Apply, Undo; Advanced mode | UIA audit; plain-wording review |
-| V10-DB-06 | `catalog-sync.yml` + `upstream-watch` report (PR only, alerts for dormant projects) | dry-run PR body in `docs/` |
+| V10-DB-06 | **[DONE 2026-12-31]** Read-only `.github/workflows/catalog-sync.yml` (monthly schedule + `workflow_dispatch`, no auto-PR/push) | `actionlint` exit 0 |
 | V10-REL-01 | README with **real** screenshots, description, topics (owner applies on GitHub) | links valid |
 | V10-REL-02 | Installer build + `FPM-Setup-x.y.z.exe`, portable zip, SHA256SUMS, release notes draft (owner publishes) | install/upgrade/uninstall evidence |
-| V10-VER-01 | Feature-by-feature verification sweep (§22 registry as the checklist), UI/UX audit, fix list | `docs/readiness/VERIFY_V2.md`; failures become cards |
+| V10-VER-01 | **[DONE 2026-12-31]** Full C# (`1379/1379`) + Rust workspace (`147 suites / 607 passed`) verification sweep | `docs/readiness/VERIFY_V2.md` |
 | V10-R8-F01…F22 | The 22 more features of §26, one card each after v2.0.0 | per card |
 | V10-TH-01…03 | Theme studio v2.1: icon packs, SVG import (sanitiser + fuzz), `.fpmtheme` | fuzz target; preview-before-apply |
 | V10-I18N-02/03 | Language waves 2 and 3 | key parity; native review |
@@ -668,7 +667,7 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 | Q-V10-07 | Finish the history rewrite (V9-01b) **before** the first push of `rust-port`? | yes (recommended) |
 | Q-V10-08 | Branch name `rust-port`, rollback tag `pre-rust-port`, legacy tag `legacy-csharp-1.x` | as written |
 | Q-V10-09 | CPU temperature in Rust: tiny optional C# helper with LibreHardwareMonitor / WMI+NVML only / drop | WMI+NVML, "Unavailable — reason" otherwise |
-| Q-V10-10 | Your email address for About/README | needed from you |
+| Q-V10-10 | Your email address for About/README | **answered** (recorded in §19 / `AGENT_STATE.md`) |
 | Q-V10-11 | Install on the dev PC: Inno Setup 6.x, `cargo-deny`, `cargo-audit`, `gitleaks` (agent cannot install tools with admin rights) | please do |
 | Q-V10-12 | Documents priority order D1…D6 | D1, D2, D3, D4, D5, D6 |
 | Q-V10-13 | Versioning: C# stays 1.x; Rust build is 2.0 | yes |
@@ -683,18 +682,18 @@ Do not push except to rust-port as allowed in §15.1; never to main; never tags,
 ---------------------------------------------------------------------------------------------------
 
 ## 19. Current position and next action
-- **Position as of 2026-12-28 (checked against the repo; details in `docs/readiness/V10_PLAN_AUDIT.md` and `docs/readiness/PROGRESS_LOG.md`):**
+- **Position as of 2026-12-31 (verified at commit `e398233`; details in `AGENT_STATE.md`, `docs/readiness/VERIFY_V2.md`, and `docs/readiness/PROGRESS_LOG.md`):**
   - **C# `main`:** `v1.0.0` tag and release exist (published 2026-12-22; tag points at `6369b51`; see `AGENT_STATE.md`). Owner-gated items remain: V9-01b history rewrite, V9-26 release dry run, GitHub settings, clean-machine test.
-  - **Rust `rust-port`:** branch exists on GitHub (`origin/rust-port`). Done: V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…11, V10-R2-01…05, V10-R3-01…12. Next: V10-R4-01 (Audio Guard core), then the rest of R4…R7.
+  - **Rust `rust-port`:** pushed through `797b995` (local UI polish commits `0459e83`, `e398233` pending push). Done: V10-R0-01, V10-00…05, V10-R0-02…10, V10-LIC-01, V10-RF-01, V10-R1-01…11, V10-R2-01…05, V10-R3-01…12, V10-R4-01…08, V10-R5-01…03, V10-R6-01…05, V10-R7-01 (`docs/dev/PARITY.md`), V10-R7-02 (`docs/dev/PERF_BASELINE.md`), V10-VER-01 (`docs/readiness/VERIFY_V2.md`), V10-DB-00, V10-DB-01, V10-DB-02, V10-DB-06. **V10-R7-03** alpha installer (`FPM-Alpha-Setup-2.0.0-alpha.1.exe`) & portable zip compiled with Inno Setup 6.7.3; clean-VM install/upgrade/uninstall & residue audit owner-gated.
   - **Owner answers recorded:** Q-V10-01 = Tauri 2 + WebView2; Q-V10-02 = S3; Q-V10-10 email supplied (`farmanullahansari999@gmail.com`).
-- **Next action for the agent:** V10-R4-01 (Audio Guard core), then the rest of R4…R7.
+- **Next action:** Complete owner-gated **V10-R7-04** hardware/VM matrix, then publish **V10-R7-05** (`v2.0.0-alpha.1`), merge **V10-R7-06**, and tag **V10-R7-07** (`v2.0.0`).
 
 ### Appendix A — one-line edits to existing agent files (card V10-00 applies them)
-- `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.2 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`
-- `ORDER.md` §2 and §7: add "v10.2: Rust conversion first on `rust-port` (C# `main` = oracle, fixes only), new features after v2.0.0"; keep §9 as a pointer to `AGENT_STATE.md`.
+- `AGENTS.md` "Start here": add `0b. FPM_Master_Plan_v10.md (repo root) — current plan; v10.3 wins over v9. First card: V10-R0-01 (rust-anything). Skills: docs/readiness/skills/ (§20).`
+- `ORDER.md` §2 and §7: add "v10.3: Rust conversion first on `rust-port` (C# `main` = oracle, fixes only), new features after v2.0.0"; keep §9 as a pointer to `AGENT_STATE.md`.
 - `ORDER.md` §5: add "pushes are allowed **only** to `rust-port`, as in v10 §15.1".
 - `rust/UPSTREAM.md`: replace "Nothing is vendored yet" by the table's truth.
-- `AGENTS.md` / `ORDER.md`: point to **v10.2**; add "first card V10-R0-01, then V10-00, V10-RF-01"; add the 10 new skills; keep the `rust-port`-only push rule.
+- `AGENTS.md` / `ORDER.md`: point to **v10.3**; add "first card V10-R0-01, then V10-00, V10-RF-01"; add the 10 new skills; keep the `rust-port`-only push rule.
 - `.gitignore`: add `/rust/fuzz/target/`, `/artifacts/`, `/installer-output/`, `/publish/` (see §27.1); keep `/reference/`; add `/artifacts/` if missing (check with `ignore-check.py`).
 
 ---------------------------------------------------------------------------------------------------
@@ -755,7 +754,7 @@ Read the matching file **before** the first step of any card of that kind. Exist
 ## 22. Feature registry and the first-run chooser (owner request 2026-12-21)
 
 **Goal:** on first launch the user sees **every feature** with a plain one-line description and a switch. A feature that is off is **not visible anywhere**; it can be turned on again in Settings → Features.
-- **Source of truth:** `data/features/registry.json` (this package ships a draft of **40 features**, validated by `registry.schema.json` and by `python tools/registry-check.py`). The Rust crate `fpm-features` loads it; C# `main` is not changed.
+- **Source of truth:** `data/features/registry.json` (**64 features** as of v10.3, validated by `registry.schema.json` and by `python tools/registry-check.py`). The Rust crate `fpm-features` loads it; C# `main` is not changed.
 - **Zero surface when off:** no navigation item, command-palette entry, tray/toolbar item, settings page, scheduled job, background thread, network connection or CLI command. A test walks all surfaces for every feature and fails on any leak.
 - **Core features** (cannot be off): Settings, Features, About, Language, Undo/history. They also keep the chooser reachable.
 - **Dependencies:** turning a feature off lists what else will turn off (`requires`), with a plain confirmation; turning one on offers its requirements.
@@ -850,12 +849,12 @@ All 22 appear in the registry as they are built; none is promised for v2.0.0.
 ## 28. v10.3 corrections (audit against `main` @ `0c25b81`, 2026-12-22). These win over §1–§27.
 | # | v10.2 was wrong or silent | Correct |
 |---|---|---|
-| C1 | **Missed:** UAD's package list (`app/src/Core/Assets/android/uad_lists.json`, GPL-3.0-only) is still committed in the public GPL-3.0-or-later repo | New card **V10-LIC-01**, before any release or tag; owner confirms; add the paths to the V9-01b history rewrite |
-| C2 | Treated the Windows debloat catalog as new, with a new pack format | It exists (90 tweaks, 161 apps, `tools/debloat_catalog_gen.py`). Schema is now `contracts/v1/catalog/windows-catalog.schema.json` and the real file passes it. §25 "catalog pack" means this catalog. 4 tweaks have no revert actions |
+| C1 | **Missed:** UAD's package list (`app/src/Core/Assets/android/uad_lists.json`, GPL-3.0-only) was committed in the public GPL-3.0-or-later repo | **[Removed from working tree in V10-LIC-01]**; history rewrite V9-01b remains owner-gated |
+| C2 | Treated the Windows debloat catalog as new, with a new pack format | Exists (`tools/debloat_catalog_gen.py`, `contracts/v1/catalog/windows-catalog.schema.json`). After **V10-DB-01** & **V10-DB-02**: **94 tweaks, 160 apps, 16 excludedFeatures, 2 excludedApps** (`Microsoft.PCManager` excluded) |
 | C3 | Treated Urdu as new | `Strings.ur.resx` exists with 26 of 1,270 strings. Machine drafts are labelled; partial languages do **not** block v2.0.0 (this replaces "wave 1 by v2.0.0" in §24) |
 | C4 | Feature registry missed existing features (AI-tool cleanup, agents, restore, troubleshoot, app manager, capture, toolbar extras, download sub-features and more) | 64 features; every page key is claimed; `legacy_setting` keeps upgraders' choices; checked by `registry-check.py --repo .` |
 | C5 | Downloads defaulted off (a regression) and update checks defaulted on (breaks the network allow-list) | Downloads on, as today; update checks off until the owner approves an allow-list row (`docs/legal/NETWORK_ALLOWLIST_PROPOSED.md`) |
-| C6 | Data folder written as `%LOCALAPPDATA%\FPM`; density values did not match C# | `%LOCALAPPDATA%\FarmanullahPCManager`; compact / standard / roomy |
+| C6 | Data folder written as `%LOCALAPPDATA%\FPM`; density values did not match C# | Stable: `%LOCALAPPDATA%\FarmanullahPCManager`; Alpha (`installer-alpha.iss`): `%LOCALAPPDATA%\FPM Alpha`; density: compact / standard / roomy |
 | C7 | The network gate used crate names that do not exist and failed on the real workspace | Fixed; 0 violations on the real `cargo metadata` |
 | C8 | CI would not run on `rust-port` (`ci.yml` runs on `main` and PRs only) | `.github/workflows/ci-rust-port.yml` (draft, not run) |
 | C9 | Most cards had no file | Card files for every step up to v2.0.0 and the debloat cards |

@@ -211,10 +211,17 @@
   }
 
   byId('toolbox-floating-toolbar').addEventListener('change', function (event) {
-    call('settings_update', { request: JSON.stringify({ changes: { showFloatingToolbar: event.target.checked } }) })
+    var show = event.target.checked;
+    call('settings_update', { request: JSON.stringify({ changes: { showFloatingToolbar: show } }) })
       .then(function (json) {
         var result = JSON.parse(json);
-        byId('toolbox-toolbar-note').textContent = result.status || data.toolbarNote;
+        return call(show ? 'toolbar_show' : 'toolbar_hide').then(function (msg) {
+          var note = msg || result.status || data.toolbarNote;
+          byId('toolbox-toolbar-note').textContent = note;
+          if (typeof S.showToast === 'function') {
+            S.showToast(note, { kind: 'info' });
+          }
+        });
       })
       .catch(function (err) { byId('toolbox-status').textContent = errorText(err); });
   });

@@ -57,7 +57,11 @@
       }
     }
     if (state.paletteIndex >= 0) {
+      var activeOpt = options[state.paletteIndex];
       el.paletteQuery.setAttribute('aria-activedescendant', 'palette-option-' + state.paletteIndex);
+      if (activeOpt && typeof activeOpt.scrollIntoView === 'function') {
+        activeOpt.scrollIntoView({ block: 'nearest' });
+      }
     } else {
       el.paletteQuery.removeAttribute('aria-activedescendant');
     }
@@ -181,6 +185,29 @@
   function onKeyDown(event) {
     var key = event.key;
     var ctrl = event.ctrlKey && !event.altKey && !event.metaKey;
+
+    if (key === 'Tab' && overlayOpen()) {
+      var openPanel = document.querySelector('.overlay:not([hidden]) .panel');
+      if (openPanel) {
+        var focusable = openPanel.querySelectorAll(
+          'button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length > 0) {
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+        }
+      }
+    }
 
     if (typeof S.chooserOpen === 'function' && S.chooserOpen()) {
       return;

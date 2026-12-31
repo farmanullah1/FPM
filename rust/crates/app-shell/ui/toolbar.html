@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FPM Toolbar</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #1b1f27;
+      color: #f3f6fb;
+      user-select: none;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(31, 41, 55, 0.96), rgba(17, 24, 39, 0.96));
+    }
+    .drag {
+      width: 6px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: grab;
+      flex: 0 0 auto;
+    }
+    .mem {
+      display: flex;
+      flex-direction: column;
+      min-width: 48px;
+      line-height: 1.1;
+    }
+    .mem strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+    .mem span {
+      font-size: 10px;
+      color: #9ca3af;
+    }
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f6fb;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(255, 255, 255, 0.16); }
+    #tb-boost {
+      background: #2563eb;
+      border-color: transparent;
+    }
+    #tb-boost:hover { background: #1d4ed8; }
+    #tb-close {
+      background: transparent;
+      border-color: transparent;
+      padding: 4px 6px;
+      color: #9ca3af;
+      margin-inline-start: auto;
+    }
+    #tb-close:hover { background: #c42b1c; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="bar" data-tauri-drag-region>
+    <div class="drag" data-tauri-drag-region aria-hidden="true"></div>
+    <div class="mem" data-tauri-drag-region>
+      <strong id="tb-mem">--%</strong>
+      <span>RAM</span>
+    </div>
+    <button id="tb-boost" type="button" title="Boost PC">Boost</button>
+    <button id="tb-open" type="button" title="Open FPM">Open</button>
+    <button id="tb-close" type="button" aria-label="Hide toolbar" title="Hide toolbar">×</button>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      var invoke = window.__TAURI__ && window.__TAURI__.core
+        ? window.__TAURI__.core.invoke
+        : function () { return Promise.reject(new Error('Tauri unavailable')); };
+
+      function refreshMemory() {
+        invoke('boost_state').then(function (json) {
+          var data = JSON.parse(json);
+          var pct = data && data.memoryPercent;
+          document.getElementById('tb-mem').textContent =
+            typeof pct === 'number' ? Math.round(pct) + '%' : '--%';
+        }).catch(function () {});
+      }
+
+      document.getElementById('tb-boost').addEventListener('click', function () {
+        var btn = this;
+        btn.disabled = true;
+        invoke('boost_run', { request: '{}' }).then(function () {
+          refreshMemory();
+        }).catch(function () {}).finally(function () {
+          btn.disabled = false;
+        });
+      });
+      document.getElementById('tb-open').addEventListener('click', function () {
+        invoke('toolbar_open_main').catch(function () {});
+      });
+      document.getElementById('tb-close').addEventListener('click', function () {
+        invoke('toolbar_hide').catch(function () {});
+      });
+      refreshMemory();
+      setInterval(refreshMemory, 5000);
+    })();
+  </script>
+</body>
+</html>

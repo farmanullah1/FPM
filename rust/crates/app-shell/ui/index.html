@@ -6,6 +6,7 @@
   <title>FPM</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="toasts.css">
 </head>
 <body>
   <header class="titlebar" data-tauri-drag-region>
@@ -47,6 +48,21 @@
         <p id="page-status" class="status" role="status">Not refreshed yet</p>
         <p id="page-note" class="note" data-i18n="Shell_PageNote">Press F1 for help about this page.</p>
       </header>
+
+      <section class="card" id="organizer-card" aria-labelledby="organizer-heading" hidden>
+        <div class="card-head">
+          <h2 id="organizer-heading">Smart folder organizer</h2>
+        </div>
+        <p class="subtitle">Sort loose files inside one folder into Documents, Images, Videos, Audio, Archives, Installers, Code, and Other. Preview first — every move can be undone.</p>
+        <div class="inline-controls">
+          <input id="organizer-folder" type="text" placeholder="Folder path (e.g. C:\Users\You\Downloads)" aria-label="Folder path to organize" style="flex:1 1 260px;">
+          <button id="organizer-preview" type="button">Preview</button>
+          <button id="organizer-apply" type="button" disabled>Organize</button>
+          <button id="organizer-undo" type="button" disabled>Undo last</button>
+        </div>
+        <p id="organizer-status" class="status" role="status">Choose a folder and click Preview.</p>
+        <ul id="organizer-preview-list" class="cleanup-rows"></ul>
+      </section>
 
       <section class="card" id="boost-card" aria-labelledby="boost-heading" hidden>
         <div class="row">
@@ -1779,6 +1795,8 @@
   <script src="icons.js"></script>
   <script src="nav.js"></script>
   <script src="overlays.js"></script>
+  <script src="toasts.js"></script>
+  <script src="organizer.js"></script>
   <script src="feature-rules.js"></script>
   <script src="features.js"></script>
   <script src="appearance.js"></script>

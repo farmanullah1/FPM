@@ -122,6 +122,9 @@
     if (typeof S.showCleanupCard === 'function') {
       S.showCleanupCard();
     }
+    if (typeof S.showOrganizerCard === 'function') {
+      S.showOrganizerCard();
+    }
     if (typeof S.showUndoCard === 'function') {
       S.showUndoCard();
     }

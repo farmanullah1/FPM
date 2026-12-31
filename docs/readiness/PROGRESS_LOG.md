@@ -5481,3 +5481,16 @@ Added read-only `.github/workflows/catalog-sync.yml` (`schedule` monthly + `work
 | Catalog validator | `python tools/validate-debloat-catalog.py --self-test` + live run | **PASS / 0 errors** (`94` tweaks, `160` apps) |
 | Alpha installer rebuild | `tools/build-rust-installer.ps1` (`56.62s` cargo + `5.156s` ISCC) | **6,126,665 B**, `sha256=e74c497a8ea451a2afef0aaea10ab7ea5c65134d691e89e2ac0964de9a2081e0` |
 | `ignore-check.py` | `python tools/ignore-check.py` | **1975 files, 0 problems** |
+
+---
+
+# Disk reclaim, Master Plan v10 audit, Organizer, Floating Toolbar & Toasts (2026-12-31)
+
+| Item | Evidence | Result |
+|---|---|---|
+| Disk usage reclaim | Removed `rust/target/debug` (`debug/build` 12.84 GB + `debug/incremental` 5.26 GB) | **`rust/`: 19.63 GB → 1.55 GB** (`18.08 GB` freed) |
+| `FPM_Master_Plan_v10.md` audit | Multi-agent audit; 15 fixes applied & synced to `New Prompts/FPM_Master_Plan_v10.md` | **SHA-256 match = True** |
+| Cleanup / Organizer / Toolbar / Popups | `groups.rs` (`Downloads`), `organizer.rs` + `ui/organizer.js`, `toolbar_window.rs` + `ui/toolbar.html`, `ui/toasts.{js,css}`, `ui/overlays.js` | Implemented |
+| Rust gates | `cargo fmt --all`, `cargo clippy -p fpm-cleanup -p fpm-app-shell --all-targets --locked -- -D warnings`, `cargo test -p fpm-cleanup -p fpm-app-shell --locked` | **fmt clean; clippy 0/0; tests PASS** |
+| Hygiene gates | `ignore-check.py` / `unsafe-check.py --root .` | **1977 files / 0 problems; 0 errors / 11 vendored warnings** |
+| Release artifacts | `FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,147,646` B, `sha256=225620a1f0e18c9459bacb59860451effea2f7173d0ecd877bb6a8779eba5fdb`), portable zip (`6,563,281` B, `sha256=923f30053abcfd5840bb5f060eaf168bdb77151e82fc6888de7904a570f530a8`) | **Built (Inno Setup 6.7.3)** |
