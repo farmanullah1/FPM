@@ -1,0 +1,28 @@
+# Validates the Windows debloat catalog on a monthly schedule or manual dispatch.
+# Never downloads/executes third-party scripts and never auto-pushes or auto-merges.
+name: Catalog check (debloat)
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catalog-sync-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Validate debloat catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Catalog validator self-test
+        run: python3 tools/validate-debloat-catalog.py --self-test
+      - name: Validate Windows debloat catalog
+        run: python3 tools/validate-debloat-catalog.py
+      - name: Verify embedded Rust catalog parity test
+        working-directory: rust
+        run: cargo test -p fpm-debloat-win --locked --test golden_core catalog_and_validator_match_oracle

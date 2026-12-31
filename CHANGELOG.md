@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port card V10-DB-06 DONE (2026-12-31) — Catalog check workflow + alpha rebuild**: added read-only `.github/workflows/catalog-sync.yml` (`schedule` monthly + `workflow_dispatch`, pinned `actions/checkout`, `permissions: contents: read`; `actionlint` exit 0) and rebuilt `installer-output/FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,126,665` B, `sha256=e74c497a8ea451a2afef0aaea10ab7ea5c65134d691e89e2ac0964de9a2081e0`) embedding the V10-DB-01/V10-DB-02 catalog (`94` tweaks, `160` apps).
+
 - **Rust port card V10-DB-02 DONE (2026-12-31) — Win11Debloat pack refresh**: added the 4 `.reg`-backed upstream features (`HideStartUserInformation`, `DisableEdgeStartup`, `DisableLockScreen`, `DisableExplorerPreloading`) to `data/debloat/windows/catalog.json` while keeping `DisableClickToDo` (owner decision). Updated `DebloatCatalogTests.cs` (`90` → `94`), re-exported affected golden vectors (`debloat-catalog.json`, `debloat-cli-output.json`, `debloat-page.json`, `debloat-presets.json`), and regenerated `docs/dev/DEBLOAT_PARITY.md`. Gates: validator 0 errors (94 tweaks, 160 apps); C# build 0/0, tests 13/13 + 8/8 (export + compare); `cargo test -p fpm-debloat-win --locked` 21/21 PASS; `ignore-check.py` 0 problems.
 
 - **Rust port card V10-R7-03 installer compiled (2026-12-31)**: installed Inno Setup 6.7.3 (`JRSoftware.InnoSetup` via `winget`) and ran `tools/build-rust-installer.ps1`. Compiled `--release --locked` binaries (`fpm-app-shell.exe` 16.7 MB, `fpm-helper.exe` 1.38 MB, `fpm-nmhost.exe` 470 KB) and built `installer-output/FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,123,406` bytes, `sha256=8538751550c5a9942374b30b384949b478c512e1e23e230867247f37f5d8f742`).

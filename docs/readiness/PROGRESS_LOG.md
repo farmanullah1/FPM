@@ -5468,3 +5468,16 @@ Per owner choice, added the 4 `.reg`-backed upstream Win11Debloat features (`Hid
 | C# build + export/compare | `dotnet build ...` + `DebloatCatalogTests` / `DebloatGoldenR405*` / `DebloatGoldenR406Tests` | **0/0**; **13/13** + **8/8 PASS** |
 | Rust `fpm-debloat-win` | `cargo test -p fpm-debloat-win --locked` | **21/21 PASS** |
 | `ignore-check.py` | `python tools/ignore-check.py` | **1974 files, 0 problems** |
+
+---
+
+# V10-DB-06 — Catalog check workflow + alpha installer rebuild (DONE 2026-12-31)
+
+Added read-only `.github/workflows/catalog-sync.yml` (`schedule` monthly + `workflow_dispatch`, `permissions: contents: read`, pinned `actions/checkout` SHA; never executes third-party scripts or auto-pushes) and rebuilt `installer-output/FPM-Alpha-Setup-2.0.0-alpha.1.exe` so the embedded `catalog.json` includes V10-DB-01/V10-DB-02 (`94` tweaks, `160` apps, `Microsoft.PCManager` excluded).
+
+| Gate | Command / Output | Result |
+|---|---|---|
+| `actionlint` | `actionlint.exe .github/workflows/catalog-sync.yml` | **exit 0** |
+| Catalog validator | `python tools/validate-debloat-catalog.py --self-test` + live run | **PASS / 0 errors** (`94` tweaks, `160` apps) |
+| Alpha installer rebuild | `tools/build-rust-installer.ps1` (`56.62s` cargo + `5.156s` ISCC) | **6,126,665 B**, `sha256=e74c497a8ea451a2afef0aaea10ab7ea5c65134d691e89e2ac0964de9a2081e0` |
+| `ignore-check.py` | `python tools/ignore-check.py` | **1975 files, 0 problems** |
