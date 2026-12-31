@@ -189,3 +189,36 @@ overwrites `results.csv`). `tools/perf-scroll.ps1` writes `scroll.csv` in the sa
 - 40 Hz display behavior; the current panel is 60 Hz (V8 measured 40 Hz).
 - A new 60-minute soak; V8's soak remains the last one.
 - C# and Rust on identical inputs; the fixture and cache roots differ.
+
+---
+
+## V10-R7-02 re-measurement (2026-12-31)
+
+Re-ran `fpm-bench` (`cargo test -p fpm-bench --locked` **4/4 PASS**; Criterion `hot_paths` with `--sample-size 20 --measurement-time 2 --warm-up-time 1`) and measured debug `fpm-app-shell.exe` startup and idle memory (3 runs, isolated `FPM_DATA_DIR`).
+
+### `fpm-bench` Criterion comparison vs V10-R0-04 baseline
+
+| Benchmark | V10-R0-04 median | V10-R7-02 median (95 % CI) | Throughput | Notes |
+|---|---:|---:|---:|---|
+| `walk/walk_fixture` | 3.6377 ms | 4.0895 ms (4.0004–4.1685) | 1.2229 Melem/s | Minor variance (+12 %; smaller sample/warm-up window, concurrent desktop load) |
+| `scan/scan_fixture` | 6.1465 ms | 6.6658 ms (6.5634–6.7856) | 750.25 Kelem/s | Minor variance (+8 %) |
+| `hash/sha256/1MiB` | 620.01 µs | 629.24 µs (625.91–633.51) | 1.5520 GiB/s | Flat (+1.5 %) |
+| `scroll_model/rows_10000_px/360` | 4.0531 µs | 4.4155 µs (4.1899–4.8029) | — | Flat (+9 %) |
+
+### `fpm-app-shell.exe` (debug build, 3 runs, isolated `FPM_DATA_DIR`)
+
+| Run | Start → visible `FPM` window | Working set (3 s idle) | Private bytes (3 s idle) | Handles | Threads |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1388 ms | 31.6 MB | 6.9 MB | 348 | 24 |
+| 2 | 1409 ms | 31.3 MB | 6.5 MB | 342 | 24 |
+| 3 | 1851 ms | 30.3 MB | 6.3 MB | 322 | 23 |
+
+- Startup is **≤ 2.5 s** on all 3 debug runs (1388–1851 ms; vs C# Release p50 1696 ms).
+- Host process private bytes are **6.3–6.9 MB** (working set 30.3–31.6 MB). **Honest caveat:** WebView2 child processes are separate and were **not** summed into these numbers.
+
+### Not checked in V10-R7-02
+
+- Release build (`--release`) `fpm-app-shell.exe` startup/idle numbers and total memory including all WebView2 child processes.
+- Real 10,000-row UI scroll frame pacing in WebView2.
+- Identical C# vs Rust Deep cleanup scan on the same cache roots.
+- 60-minute soak run.

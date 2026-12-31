@@ -5,6 +5,8 @@ follow the audit legend: **[DONE]**, **[PARTIAL]**, **[MISSING]**.
 
 ## [Unreleased]
 
+- **Rust port card V10-R7-02 DONE (2026-12-31) — Performance budgets**: re-ran `fpm-bench` (4/4 unit PASS; Criterion `hot_paths`: `walk` 4.09 ms, `scan` 6.67 ms, `sha256/1MiB` 629 µs, `scroll_model` 4.42 µs) and measured debug `fpm-app-shell.exe` startup (1388–1851 ms, ≤ 2.5 s target) and host idle memory (30.3–31.6 MB WS, 6.3–6.9 MB private; WebView2 child processes separate). Recorded in `docs/dev/PERF_BASELINE.md`. Next card: V10-R7-03 (installer and residue audit).
+
 - **Rust port card V10-R7-01 DONE (2026-12-31) — Parity matrix**: added `tools/generate-parity.py` and generated `docs/dev/PARITY.md` covering all navigation pages (0 MISSING), feature registry entries, `AppSettings` fields, golden vector coverage (**139 files / 15 components**), and explicit deferred/owner-decision items. Gates: repo-audit 0 errors / 304 warnings; ignore-check 0; unsafe-check 0 errors / 11 vendored warnings; L35 OK (20 guarded crates). Next card: V10-R7-02 (perf budgets).
 
 - **Rust port card V10-R6-05 DONE (2026-12-31) — Onboarding, tour, help**: ported `TourCatalog.Steps`, `TourPlan.Move`, and `TourViewModel` into `fpm-app-shell/src/{onboarding_tour,onboarding_tour_tests}.rs`, exported golden vector `contracts/golden/fpm-onboarding/onboarding-tour.json` (**1 file / 1 vector; totals 139 files / 240 vectors**) from `OnboardingTourGoldenR605Tests`. Gates: C# build 0/0; golden export+compare 1/1; Rust fmt/clippy clean (`-D warnings` 0); `fpm-app-shell` **51/51 PASS**; `cargo build -p fpm-app-shell --locked` exit 0; repo-audit 0 errors / 304 warnings; ignore-check 0; unsafe-check 0 errors / 11 vendored warnings; L35 OK. **Phase R6 complete.** Next card: V10-R7-01 (`PARITY.md`).

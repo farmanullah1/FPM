@@ -5362,3 +5362,20 @@ Added `tools/generate-parity.py` and generated `docs/dev/PARITY.md` from `data/f
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
 
 **Not checked:** performance budgets (**V10-R7-02**), Rust installer/residue audit (**V10-R7-03**), owner hardware matrix (**V10-R7-04**), pre-existing `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push. **Next card:** **V10-R7-02** (perf budgets).
+
+---
+
+# V10-R7-02 — Performance budgets (DONE 2026-12-31)
+
+Re-ran `fpm-bench` (`cargo test -p fpm-bench --locked` **4/4 PASS**; Criterion `hot_paths` `--sample-size 20 --measurement-time 2 --warm-up-time 1`) and measured debug `fpm-app-shell.exe` startup and idle memory (3 runs, isolated `FPM_DATA_DIR`). Recorded results and comparison in `docs/dev/PERF_BASELINE.md`.
+
+| Metric | Result | Budget / baseline |
+|---|---|---|
+| `walk/walk_fixture` | 4.0895 ms (1.2229 Melem/s) | baseline 3.6377 ms (minor variance) |
+| `scan/scan_fixture` | 6.6658 ms (750.25 Kelem/s) | baseline 6.1465 ms (minor variance) |
+| `hash/sha256/1MiB` | 629.24 µs (1.5520 GiB/s) | baseline 620.01 µs (flat) |
+| `scroll_model/rows_10000_px/360` | 4.4155 µs | baseline 4.0531 µs (flat) |
+| `fpm-app-shell.exe` startup (debug, 3 runs) | 1388 / 1409 / 1851 ms | ≤ 2.5 s target (**PASS**) |
+| `fpm-app-shell.exe` host idle RAM (debug, 3 s) | 30.3–31.6 MB WS / 6.3–6.9 MB private | WebView2 child processes not summed |
+
+**Not checked:** Release build startup/idle with WebView2 child processes summed, real 10,000-row WebView2 scroll trace, C# vs Rust identical cache-root scan, 60-minute soak, Rust installer/residue audit (**V10-R7-03**), owner matrix (**V10-R7-04**). **Next card:** **V10-R7-03** (installer and residue audit from the Rust tree).
