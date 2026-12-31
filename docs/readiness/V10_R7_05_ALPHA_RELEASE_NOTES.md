@@ -19,8 +19,8 @@ First side-by-side alpha build of the **Rust + Tauri 2 + WebView2** port of Farm
 
 | Asset | Size | SHA-256 | Notes |
 |---|---|---|---|
-| `FPM-Alpha-Setup-2.0.0-alpha.1.exe` | `6,126,665` B | `e74c497a8ea451a2afef0aaea10ab7ea5c65134d691e89e2ac0964de9a2081e0` | Release Inno Setup 6.7.3 installer (`fpm-app-shell`, `fpm-helper`, `fpm-nmhost`, docs) |
-| `FPM-Alpha-2.0.0-alpha.1-portable-win-x64.zip` | `6,520,853` B | `882cb2d7d40f05c66b098e7808c7c3fae36ae27742f21de5e7f489e416f0e109` | Release portable bundle built from the same staged binaries |
+| `FPM-Alpha-Setup-2.0.0-alpha.1.exe` | `6,130,733` B | `fbd51bd17232c0b233ef3df4c56c4ec7a0551ee7ffd59548175452aee84c31d8` | Release Inno Setup 6.7.3 installer (`fpm-app-shell`, `fpm-helper`, `fpm-nmhost`, docs) |
+| `FPM-Alpha-2.0.0-alpha.1-portable-win-x64.zip` | `6,524,286` B | `a1b8b3160e5dd361f61f2c27705cfd3776f83b9b621c1a2425c024354c0e3638` | Release portable bundle built from the same staged binaries |
 
 ## Known Limitations
 

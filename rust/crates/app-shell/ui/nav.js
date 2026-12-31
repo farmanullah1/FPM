@@ -39,7 +39,12 @@
   function makeNavButton(page) {
     var button = document.createElement('button');
     button.type = 'button';
-    button.textContent = pageTitle(page);
+    if (typeof S.makeIcon === 'function') {
+      button.appendChild(S.makeIcon(page.key, false));
+    }
+    var label = document.createElement('span');
+    label.textContent = pageTitle(page);
+    button.appendChild(label);
     button.title = pageSubtitle(page);
     button.dataset.pageKey = page.key;
     button.addEventListener('click', function () {
