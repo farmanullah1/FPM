@@ -558,3 +558,18 @@ audio mute/restore from tray or hotkey.
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain and `chrono` warning.
 - `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Sidecar supervisor parity (card V10-R5-02)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Restart backoff policy | `SidecarRestartPolicy` (1 s–30 s doubling, healthy uptime 60 s, max 5 attempts) | `fpm-app-shell/src/downloads_supervisor.rs` (`SidecarRestartPolicy`) mirrors every delay, cap, health threshold and reset rule | Verified against `contracts/golden/fpm-dl-ui/sidecar-supervisor.json`; summary displayed on the Downloads page |
+| IPC handshake | `SidecarHandshake.RunAsync` (`hello` -> `init` -> `ready`, protocol check, token never logged, 1 MiB line cap) | `downloads_supervisor::run_handshake` mirrors all 10 oracle cases (ready, empty token, EOF, bad type, protocol mismatch, error codes) | Verified against `contracts/golden/fpm-dl-ui/sidecar-supervisor.json` |
+| Live process launch & pipe loop | `DownloadsSidecarSupervisor` launches `fpm-downloads.exe` and opens the named pipe | Deferred until `fpm-downloads.exe` is packaged beside `fpm-app-shell.exe`; honest status message shown | Zero network crates added to `fpm-app-shell` (L35) |
+
+## Not checked in V10-R5-02
+
+- Live `fpm-downloads.exe` spawn, PID-liveness polling on real `ipc.json`, live named-pipe I/O, and crash-restart loops.
+- Live `fpm-nmhost.exe` HKCU registry install/remove and browser extension testing (**V10-R5-03**).
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

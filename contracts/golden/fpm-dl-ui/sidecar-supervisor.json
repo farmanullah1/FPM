@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "policy": {
+    "initialDelaySecs": 1,
+    "maximumDelaySecs": 30,
+    "healthyUptimeSecs": 60,
+    "maximumAttempts": 5,
+    "delays": [
+      {
+        "attempt": 0,
+        "seconds": 1
+      },
+      {
+        "attempt": 1,
+        "seconds": 1
+      },
+      {
+        "attempt": 2,
+        "seconds": 2
+      },
+      {
+        "attempt": 3,
+        "seconds": 4
+      },
+      {
+        "attempt": 4,
+        "seconds": 8
+      },
+      {
+        "attempt": 5,
+        "seconds": 16
+      },
+      {
+        "attempt": 6,
+        "seconds": 30
+      },
+      {
+        "attempt": 7,
+        "seconds": 30
+      }
+    ],
+    "nextDelays": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      null
+    ],
+    "healthyCases": [
+      {
+        "seconds": 0,
+        "healthy": false
+      },
+      {
+        "seconds": 59,
+        "healthy": false
+      },
+      {
+        "seconds": 60,
+        "healthy": true
+      },
+      {
+        "seconds": 120,
+        "healthy": true
+      }
+    ]
+  },
+  "handshakes": [
+    {
+      "name": "ready",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n{\u0022type\u0022:\u0022ready\u0022,\u0022protocol\u0022:1}\n",
+      "state": "Ready",
+      "message": "The download engine is running.",
+      "succeeded": true,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    },
+    {
+      "name": "empty-token",
+      "token": "",
+      "expectedProtocol": 1,
+      "input": "",
+      "state": "Unauthorized",
+      "message": "The download engine refused this session\u0027s token.",
+      "succeeded": false,
+      "sent": ""
+    },
+    {
+      "name": "eof-before-hello",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "",
+      "state": "NotRunning",
+      "message": "The download engine did not answer. It is not running.",
+      "succeeded": false,
+      "sent": ""
+    },
+    {
+      "name": "bad-hello-type",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022other\u0022,\u0022protocol\u0022:1}\n",
+      "state": "Unexpected",
+      "message": "The download engine answered outside the protocol.",
+      "succeeded": false,
+      "sent": ""
+    },
+    {
+      "name": "hello-protocol-mismatch",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:2}\n",
+      "state": "ProtocolMismatch",
+      "message": "FPM speaks protocol 1 and the download engine speaks protocol 2. FPM and its download engine are different versions \u2014 update FPM.",
+      "succeeded": false,
+      "sent": ""
+    },
+    {
+      "name": "eof-before-ready",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n",
+      "state": "NotRunning",
+      "message": "The download engine did not answer. It is not running.",
+      "succeeded": false,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    },
+    {
+      "name": "error-unauthorized",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n{\u0022type\u0022:\u0022error\u0022,\u0022code\u0022:\u0022unauthorized\u0022}\n",
+      "state": "Unauthorized",
+      "message": "The download engine refused this session\u0027s token.",
+      "succeeded": false,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    },
+    {
+      "name": "error-protocol",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n{\u0022type\u0022:\u0022error\u0022,\u0022code\u0022:\u0022protocol\u0022}\n",
+      "state": "ProtocolMismatch",
+      "message": "FPM and its download engine are different versions \u2014 update FPM.",
+      "succeeded": false,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    },
+    {
+      "name": "error-other",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n{\u0022type\u0022:\u0022error\u0022,\u0022code\u0022:\u0022internal\u0022}\n",
+      "state": "Unexpected",
+      "message": "The download engine answered outside the protocol.",
+      "succeeded": false,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    },
+    {
+      "name": "ready-protocol-mismatch",
+      "token": "secret",
+      "expectedProtocol": 1,
+      "input": "{\u0022type\u0022:\u0022hello\u0022,\u0022protocol\u0022:1}\n{\u0022type\u0022:\u0022ready\u0022,\u0022protocol\u0022:3}\n",
+      "state": "ProtocolMismatch",
+      "message": "FPM speaks protocol 1 and the download engine speaks protocol 3. FPM and its download engine are different versions \u2014 update FPM.",
+      "succeeded": false,
+      "sent": "{\u0022type\u0022:\u0022init\u0022,\u0022protocol\u0022:1,\u0022token\u0022:\u0022secret\u0022}\r\n"
+    }
+  ]
+}

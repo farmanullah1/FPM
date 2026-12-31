@@ -149,6 +149,7 @@ try {
 
     $refreshBtn = Wait-For { Find-Control $win 'Refresh download queue' 'Button' } 5000
     Add-Row 'refresh-button-present' ($null -ne $refreshBtn) 'Refresh queue button present'
+    Add-Row 'restart-policy-present' ($null -ne (Find-TextContaining $win 'Restart policy: up to 5 retries')) 'Sidecar restart policy summary shown'
     $unavailable = Wait-For { Find-TextContaining $win 'The download engine is not in the application folder.' } 5000
     Add-Row 'honest-sidecar-missing-note' ($null -ne $unavailable) 'Honest missing fpm-downloads.exe message shown'
     Add-Row 'gates-summary-off-by-default' ($null -ne (Find-TextContaining $win 'Videos: Off')) 'Optional features default to Off'

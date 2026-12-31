@@ -55,6 +55,9 @@ mod disk_growth;
 mod downloads_browser;
 mod downloads_commands;
 mod downloads_runtime;
+mod downloads_supervisor;
+#[cfg(test)]
+mod downloads_supervisor_tests;
 #[cfg(test)]
 mod downloads_tests;
 mod downloads_view;

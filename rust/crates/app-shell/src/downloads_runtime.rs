@@ -22,8 +22,8 @@ pub const SIDECAR_MISSING_MESSAGE: &str =
 /// Default message when the native messaging host is missing.
 pub const NMHOST_MISSING_MESSAGE: &str = "fpm-nmhost.exe is not in the application folder, so a browser could not reach FPM. Reinstall FPM to restore it.";
 
-/// Honest message for queue writes while sidecar IPC supervision is deferred to V10-R5-02.
-pub const SUPERVISOR_DEFERRED_MESSAGE: &str = "Download queue control connects in V10-R5-02 (sidecar supervisor parity). No download was started.";
+/// Honest message for queue writes while live sidecar process launch is deferred.
+pub const SUPERVISOR_DEFERRED_MESSAGE: &str = "Sidecar restart policy and IPC handshake are verified; live named-pipe queue control awaits the packaged fpm-downloads.exe sidecar.";
 
 /// Honest message for browser registration writes deferred to V10-R5-03.
 pub const INTEGRATION_WRITE_DEFERRED_MESSAGE: &str = "Browser registry install/remove is completed in V10-R5-03 (native-messaging parity). No registry key was changed.";
@@ -249,9 +249,11 @@ fn build_payload(session: &DownloadsSession) -> String {
             browsers.len()
         )
     };
+    let restart_summary = crate::downloads_supervisor::SidecarRestartPolicy::summary_text();
     let payload: Value = json!({
         "enabled": downloads_enabled(),
         "summary": session.summary,
+        "restartPolicy": restart_summary,
         "statusMessage": if session.status_message.is_empty() {
             unavailable_message.clone()
         } else {

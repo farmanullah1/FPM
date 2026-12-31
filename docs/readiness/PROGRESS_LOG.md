@@ -5230,3 +5230,21 @@ Added the Downloads page (`tools.downloads`, page key `downloads`) with pure log
 | UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-downloads-uia.ps1` | **18/18 PASS** (`artifacts/v10-r5-01-downloads-uia.csv`): nav, honest missing sidecar note, sub-feature gates Off, Add panel + empty URL validation, Browser integration (6 browsers, missing `fpm-nmhost.exe` note, disabled Install), 0 unnamed visible focusables |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R5-01). **Not checked:** live `fpm-downloads.exe` IPC supervision/queue actions (V10-R5-02), live HKCU native-messaging registration (V10-R5-03), Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-02 (`fpm-dl` supervisor/discovery/restart policy parity).
+
+---
+
+# V10-R5-02 — Sidecar supervisor (DONE 2026-12-31)
+
+Ported `SidecarRestartPolicy`, `SidecarHandshake` (`hello` -> `init` -> `ready`), and async event filtering into `fpm-app-shell/src/downloads_supervisor.rs`, exported golden vector `contracts/golden/fpm-dl-ui/sidecar-supervisor.json` (**1 file / 1 vector; totals 134 files / 235 vectors**) from `DownloadsSupervisorGoldenR502Tests`, added Rust replay tests in `downloads_supervisor_tests.rs`, displayed the restart policy summary on the Downloads page (`downloads_runtime.rs`, `ui/downloads.js`, `ui/index.html`), and extended `tools/audit-shell-downloads-uia.ps1`.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter DownloadsSupervisorGoldenR502Tests` (export + compare) | **1/1 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-app-shell --locked` | **45/45 PASS** (includes both supervisor/handshake golden replay tests) |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-downloads-uia.ps1` | **19/19 PASS** (`artifacts/v10-r5-01-downloads-uia.csv`) |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R5-02). **Not checked:** live `fpm-downloads.exe` spawn/pipe I/O/crash-restart loop, live HKCU native-messaging registration (V10-R5-03), Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-03 (native-messaging + extensions parity).

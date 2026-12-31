@@ -71,6 +71,7 @@
 
   function render(p) {
     setText('downloads-summary', p.summary);
+    setText('downloads-restart-policy', p.restartPolicy || '');
     setText('downloads-status', p.statusMessage);
     var unavailableCard = byId('downloads-unavailable-card');
     if (unavailableCard) {
