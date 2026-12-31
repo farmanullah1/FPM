@@ -14,24 +14,20 @@ Nothing inside `reference/` was executed.
 
 ## 2. Windows Catalog (`data/debloat/windows/catalog.json`) vs Win11Debloat
 
-- **FPM catalog tweaks:** 90
+- **FPM catalog tweaks:** 94
 - **FPM excluded features:** 16
 - **FPM catalog apps:** 160
 - **FPM excluded apps:** 2
 - **Upstream Win11Debloat features:** 111
 - **Upstream Win11Debloat apps:** 162
-- **Upstream features not in FPM tweaks or excluded:** 6
+- **Upstream features not in FPM tweaks or excluded:** 2
 - **FPM tweaks no longer upstream:** 1
 - **Upstream apps not in FPM apps or excluded:** 2
 
 ### Upstream features not yet in FPM catalog
 
-- `DisableEdgeStartup`
-- `DisableExplorerPreloading`
-- `DisableLockScreen`
 - `DisableNumLock`
 - `EnableNumLock`
-- `HideStartUserInformation`
 
 ### FPM tweaks no longer upstream
 

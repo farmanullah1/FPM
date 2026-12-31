@@ -93,7 +93,9 @@
             "win11debloat.HideDriveLetters",
             "win11debloat.StartAllAppsCategory",
             "win11debloat.StartAllAppsGrid",
-            "win11debloat.StartAllAppsList"
+            "win11debloat.StartAllAppsList",
+            "win11debloat.HideStartUserInformation",
+            "win11debloat.DisableExplorerPreloading"
           ]
         },
         {
@@ -121,7 +123,8 @@
             "win11debloat.DisableNotepadAI",
             "win11debloat.StartAllAppsCategory",
             "win11debloat.StartAllAppsGrid",
-            "win11debloat.StartAllAppsList"
+            "win11debloat.StartAllAppsList",
+            "win11debloat.HideStartUserInformation"
           ]
         },
         {
@@ -142,7 +145,8 @@
             "win11debloat.DisableStorageSense",
             "win11debloat.DisableStartupDelay",
             "win11debloat.DisableFastStartup",
-            "win11debloat.DisableModernStandbyNetworking"
+            "win11debloat.DisableModernStandbyNetworking",
+            "win11debloat.DisableLockScreen"
           ]
         },
         {
@@ -161,7 +165,8 @@
             "win11debloat.DisableAnimations",
             "win11debloat.StartAllAppsCategory",
             "win11debloat.StartAllAppsGrid",
-            "win11debloat.StartAllAppsList"
+            "win11debloat.StartAllAppsList",
+            "win11debloat.HideStartUserInformation"
           ]
         },
         {

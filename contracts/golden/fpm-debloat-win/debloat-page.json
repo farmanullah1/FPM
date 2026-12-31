@@ -30,10 +30,12 @@
         ],
         "search": [
           "win11debloat.DisableAISvcAutoStart",
+          "win11debloat.DisableEdgeStartup",
           "win11debloat.DisableStartAllApps",
           "win11debloat.DisableStartPhoneLink",
           "win11debloat.DisableStartRecommended",
           "win11debloat.DisableStartWebView2",
+          "win11debloat.HideStartUserInformation",
           "win11debloat.StartAllAppsCategory",
           "win11debloat.StartAllAppsGrid",
           "win11debloat.StartAllAppsList",

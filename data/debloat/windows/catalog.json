@@ -7767,6 +7767,220 @@
         "win11debloat"
       ],
       "referenceFile": "Regfiles/Start_AllApps_List.reg"
+    },
+    {
+      "id": "win11debloat.HideStartUserInformation",
+      "category": "Start Menu & Search",
+      "title": "Hide Start User Information",
+      "description": "Ported from Win11Debloat Regfiles/Hide_Start_User_Information.reg. Reversible; the engine snapshots the previous state.",
+      "risk": "Low",
+      "os": {
+        "win11": {
+          "minBuild": 26200
+        }
+      },
+      "requiresReboot": false,
+      "requiresExplorerRestart": true,
+      "appliesTo": "CurrentUser",
+      "actions": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+          "name": "HideUserInformation",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ],
+      "revert": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+          "name": "HideUserInformation",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ],
+      "revertNote": "",
+      "detect": [
+        {
+          "type": "RegistryEquals",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+          "name": "HideUserInformation",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ],
+      "tags": [
+        "start-menu-&-search",
+        "win11debloat"
+      ],
+      "referenceFile": "Regfiles/Hide_Start_User_Information.reg"
+    },
+    {
+      "id": "win11debloat.DisableEdgeStartup",
+      "category": "Browsers",
+      "title": "Disable Edge Startup",
+      "description": "Ported from Win11Debloat Regfiles/Disable_Edge_Startup.reg. Reversible; the engine snapshots the previous state.",
+      "risk": "Medium",
+      "os": {},
+      "requiresReboot": false,
+      "requiresExplorerRestart": false,
+      "appliesTo": "AllUsers",
+      "actions": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "valueType": "DWord",
+          "value": 0
+        },
+        {
+          "type": "RegistrySet",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ],
+      "revert": [
+        {
+          "type": "RegistryDelete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled"
+        },
+        {
+          "type": "RegistryDelete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled"
+        }
+      ],
+      "revertNote": "",
+      "detect": [
+        {
+          "type": "RegistryEquals",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "StartupBoostEnabled",
+          "valueType": "DWord",
+          "value": 0
+        },
+        {
+          "type": "RegistryEquals",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "BackgroundModeEnabled",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ],
+      "tags": [
+        "browsers",
+        "win11debloat"
+      ],
+      "referenceFile": "Regfiles/Disable_Edge_Startup.reg"
+    },
+    {
+      "id": "win11debloat.DisableLockScreen",
+      "category": "System",
+      "title": "Disable Lock Screen",
+      "description": "Ported from Win11Debloat Regfiles/Disable_Lock_Screen.reg. Reversible; the engine snapshots the previous state.",
+      "risk": "Medium",
+      "os": {},
+      "requiresReboot": false,
+      "requiresExplorerRestart": false,
+      "appliesTo": "AllUsers",
+      "actions": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+          "name": "NoLockScreen",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ],
+      "revert": [
+        {
+          "type": "RegistryDelete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+          "name": "NoLockScreen"
+        }
+      ],
+      "revertNote": "",
+      "detect": [
+        {
+          "type": "RegistryEquals",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+          "name": "NoLockScreen",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ],
+      "tags": [
+        "system",
+        "win11debloat"
+      ],
+      "referenceFile": "Regfiles/Disable_Lock_Screen.reg"
+    },
+    {
+      "id": "win11debloat.DisableExplorerPreloading",
+      "category": "File Explorer",
+      "title": "Disable Explorer Preloading",
+      "description": "Ported from Win11Debloat Regfiles/Disable_Explorer_Preloading.reg. Reversible; the engine snapshots the previous state.",
+      "risk": "Low",
+      "os": {
+        "win11": {
+          "minBuild": 26100
+        }
+      },
+      "requiresReboot": false,
+      "requiresExplorerRestart": true,
+      "appliesTo": "CurrentUser",
+      "actions": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShouldPrelaunchFileExplorer",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ],
+      "revert": [
+        {
+          "type": "RegistrySet",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShouldPrelaunchFileExplorer",
+          "valueType": "DWord",
+          "value": 1
+        }
+      ],
+      "revertNote": "",
+      "detect": [
+        {
+          "type": "RegistryEquals",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShouldPrelaunchFileExplorer",
+          "valueType": "DWord",
+          "value": 0
+        }
+      ],
+      "tags": [
+        "file-explorer",
+        "win11debloat"
+      ],
+      "referenceFile": "Regfiles/Disable_Explorer_Preloading.reg"
     }
   ],
   "apps": [

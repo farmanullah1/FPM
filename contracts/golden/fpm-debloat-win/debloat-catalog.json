@@ -113,9 +113,13 @@
         "win11debloat.HideDriveLetters",
         "win11debloat.StartAllAppsCategory",
         "win11debloat.StartAllAppsGrid",
-        "win11debloat.StartAllAppsList"
+        "win11debloat.StartAllAppsList",
+        "win11debloat.HideStartUserInformation",
+        "win11debloat.DisableEdgeStartup",
+        "win11debloat.DisableLockScreen",
+        "win11debloat.DisableExplorerPreloading"
       ],
-      "tweakCount": 90,
+      "tweakCount": 94,
       "appCount": 160,
       "appSelectedByDefault": 81,
       "appPresetNames": [

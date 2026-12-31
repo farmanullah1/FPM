@@ -5455,3 +5455,16 @@ Installed Inno Setup 6.7.3 (`winget install --id JRSoftware.InnoSetup -e --accep
 | `python tools/ignore-check.py` | 1974 files checked (after removing regenerated `rust/crates/app-shell/gen/`) | **0 problems** |
 
 **Not checked:** silent install/upgrade/uninstall and residue audit on a clean VM, code signing, SmartScreen, live packaged sidecar/nmhost browser tests.
+
+---
+
+# V10-DB-02 — Win11Debloat pack refresh (DONE 2026-12-31)
+
+Per owner choice, added the 4 `.reg`-backed upstream Win11Debloat features (`HideStartUserInformation`, `DisableEdgeStartup`, `DisableLockScreen`, `DisableExplorerPreloading`) to `data/debloat/windows/catalog.json` using `tools/debloat_catalog_gen.py` helpers, kept `DisableClickToDo`, updated `DebloatCatalogTests.cs` (`90` → `94`), re-exported affected golden vectors (`debloat-catalog.json`, `debloat-cli-output.json`, `debloat-page.json`, `debloat-presets.json`), and regenerated `docs/dev/DEBLOAT_PARITY.md` (`94` tweaks, `160` apps, `missing_features=2` for unmapped `EnableNumLock`/`DisableNumLock`).
+
+| Gate | Command | Result |
+|---|---|---|
+| Catalog validator | `python tools/validate-debloat-catalog.py` | **94 tweaks, 160 apps, 0 errors** |
+| C# build + export/compare | `dotnet build ...` + `DebloatCatalogTests` / `DebloatGoldenR405*` / `DebloatGoldenR406Tests` | **0/0**; **13/13** + **8/8 PASS** |
+| Rust `fpm-debloat-win` | `cargo test -p fpm-debloat-win --locked` | **21/21 PASS** |
+| `ignore-check.py` | `python tools/ignore-check.py` | **1974 files, 0 problems** |
