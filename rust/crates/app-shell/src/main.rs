@@ -87,6 +87,9 @@ mod sensors;
 mod sensors_data;
 mod settings_page;
 mod shell;
+mod shell_surfaces;
+#[cfg(test)]
+mod shell_surfaces_tests;
 mod startup;
 mod toolbox_launch;
 mod toolbox_layout_io;

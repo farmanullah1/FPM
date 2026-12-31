@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "jumpListTasks": [
+    {
+      "title": "Health check",
+      "arguments": "--health-check --no-splash",
+      "description": "Run a read-only PC health check"
+    },
+    {
+      "title": "Deep cleanup",
+      "arguments": "--deep-cleanup --no-splash",
+      "description": "Open Deep cleanup scan and review"
+    },
+    {
+      "title": "Files",
+      "arguments": "--files --no-splash",
+      "description": "Review Downloads, large files, and duplicates"
+    },
+    {
+      "title": "Tips",
+      "arguments": "--tips --no-splash",
+      "description": "Read the twelve local tips"
+    },
+    {
+      "title": "Desktop toolbar only",
+      "arguments": "--toolbar-only",
+      "description": "Start only the floating desktop toolbar"
+    }
+  ],
+  "startupCases": [
+    {
+      "args": [
+        "--health-check",
+        "--no-splash"
+      ],
+      "surface": "health-check"
+    },
+    {
+      "args": [
+        "--deep-cleanup"
+      ],
+      "surface": "deep-cleanup"
+    },
+    {
+      "args": [
+        "--files"
+      ],
+      "surface": "files"
+    },
+    {
+      "args": [
+        "--TIPS"
+      ],
+      "surface": "tips"
+    },
+    {
+      "args": [
+        "--toolbar-only"
+      ],
+      "surface": null
+    },
+    {
+      "args": [],
+      "surface": null
+    }
+  ],
+  "pipeCases": [
+    {
+      "input": "SHOW",
+      "ok": true,
+      "surface": null
+    },
+    {
+      "input": "SHOW:health-check",
+      "ok": true,
+      "surface": "health-check"
+    },
+    {
+      "input": "SHOW:deep-cleanup",
+      "ok": true,
+      "surface": "deep-cleanup"
+    },
+    {
+      "input": "SHOW:files",
+      "ok": true,
+      "surface": "files"
+    },
+    {
+      "input": "SHOW:tips",
+      "ok": true,
+      "surface": "tips"
+    },
+    {
+      "input": "SHOW:unknown",
+      "ok": false,
+      "surface": null
+    },
+    {
+      "input": "OTHER",
+      "ok": false,
+      "surface": null
+    },
+    {
+      "input": null,
+      "ok": false,
+      "surface": null
+    }
+  ],
+  "trayPages": [
+    {
+      "label": "Home",
+      "key": "home",
+      "iconKey": "Home"
+    },
+    {
+      "label": "Protection",
+      "key": "protection",
+      "iconKey": "Protection"
+    },
+    {
+      "label": "Storage",
+      "key": "storage",
+      "iconKey": "Storage"
+    },
+    {
+      "label": "Apps",
+      "key": "apps",
+      "iconKey": "Apps"
+    },
+    {
+      "label": "Process",
+      "key": "process",
+      "iconKey": "ProcessList"
+    },
+    {
+      "label": "Memory (Process tab)",
+      "key": "memory",
+      "iconKey": "Memory"
+    },
+    {
+      "label": "Startup",
+      "key": "startup",
+      "iconKey": "StartupApps"
+    },
+    {
+      "label": "Files",
+      "key": "files",
+      "iconKey": "Storage"
+    },
+    {
+      "label": "Downloads",
+      "key": "downloads",
+      "iconKey": "Storage"
+    },
+    {
+      "label": "Deep uninstall",
+      "key": "deep-uninstall",
+      "iconKey": "DeepUninstall"
+    },
+    {
+      "label": "App updates",
+      "key": "app-updates",
+      "iconKey": "WindowsUpdate"
+    },
+    {
+      "label": "Troubleshoot",
+      "key": "troubleshoot",
+      "iconKey": "Shield"
+    },
+    {
+      "label": "Restore",
+      "key": "restore",
+      "iconKey": "Restore"
+    },
+    {
+      "label": "Agents",
+      "key": "agents",
+      "iconKey": "Agents"
+    },
+    {
+      "label": "AI Tools",
+      "key": "toolbox",
+      "iconKey": "Toolbar"
+    },
+    {
+      "label": "Debloat",
+      "key": "debloat",
+      "iconKey": "Debloat"
+    },
+    {
+      "label": "Audio Guard",
+      "key": "audio-guard",
+      "iconKey": "Protection"
+    },
+    {
+      "label": "Settings",
+      "key": "settings",
+      "iconKey": "Settings"
+    },
+    {
+      "label": "Feedback",
+      "key": "feedback",
+      "iconKey": "Feedback"
+    }
+  ],
+  "healthCheckHotkey": {
+    "modifiers": 7,
+    "virtualKey": 72,
+    "display": "Ctrl\u002BAlt\u002BShift\u002BH"
+  },
+  "hotkeyKeyNames": {
+    "H": "H",
+    "5": "5",
+    "F1": "0x70"
+  },
+  "notifications": [
+    {
+      "kind": "Boost",
+      "label": "Boost results",
+      "description": "A tray alert after Boost trims memory. Manual Home and toolbar results stay in the page.",
+      "pageKey": "home",
+      "surfaceKey": null
+    },
+    {
+      "kind": "HealthCheck",
+      "label": "Health check results",
+      "description": "A tray alert when a completed check has a result to read. Cancelled checks stay silent.",
+      "pageKey": null,
+      "surfaceKey": "health-check"
+    },
+    {
+      "kind": "Cleanup",
+      "label": "Cleanup results",
+      "description": "A tray alert after a confirmed Deep cleanup finishes, with the measured result.",
+      "pageKey": null,
+      "surfaceKey": "deep-cleanup"
+    },
+    {
+      "kind": "ResourceAlerts",
+      "label": "Resource alerts",
+      "description": "A tray alert when the battery drops to 20% while unplugged, or memory reaches 90%. At most one of each every 30 minutes.",
+      "pageKey": "home",
+      "surfaceKey": null
+    },
+    {
+      "kind": "AudioGuard",
+      "label": "Audio Guard",
+      "description": "A tray alert when Audio Guard mutes or restores sound or another audio guard is running. Off in Audio Guard settings until enabled there.",
+      "pageKey": "audio-guard",
+      "surfaceKey": null
+    }
+  ],
+  "policies": [
+    {
+      "name": "all-on-not-quiet",
+      "shouldShow": true,
+      "reason": "shown"
+    },
+    {
+      "name": "boost-off",
+      "shouldShow": false,
+      "reason": "that notification type is turned off"
+    },
+    {
+      "name": "quiet-hours",
+      "shouldShow": false,
+      "reason": "quiet hours are active"
+    },
+    {
+      "name": "fullscreen",
+      "shouldShow": false,
+      "reason": "a full-screen app or presentation is running"
+    }
+  ]
+}

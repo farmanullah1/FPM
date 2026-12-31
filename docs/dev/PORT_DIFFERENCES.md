@@ -588,3 +588,16 @@ audio mute/restore from tray or hotkey.
 - Loading the unpacked extensions in Chrome, Edge, Brave, Opera, Vivaldi, or Firefox and sending a live link.
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Tray, notifications, Jump List, hotkey (card V10-R6-01)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Pure catalogs & policy | `JumpListCatalog`, `TrayRoutes.Pages`, `GlobalHotkeys.HealthCheck`, `NotificationCatalog`, `NotificationPolicy`, `NotificationBalloonRoute` | `fpm-app-shell/src/shell_surfaces.rs` | Verified against `contracts/golden/fpm-shell-surfaces/shell-surfaces.json` (48/48 unit/golden tests) |
+| Live Windows taskbar Jump List / `SHOW:` pipe / shell tray & global `Ctrl+Alt+Shift+H` | `AppJumpList`, `GlobalHotkeyService`, `TrayNotificationService` | Pure logic and CLI flag mapping ported; live shell-wide tray/Jump List COM registration and global hotkey binding remain for follow-up shell wiring | Keeps existing Audio Guard tray & hotkey (`V10-R4-03`) untouched; never closes an owner-started `FPM.exe --toolbar-only` |
+
+## Not checked in V10-R6-01
+
+- Live Windows taskbar Jump List registration, live `SHOW:` single-instance pipe relay, live `Ctrl+Alt+Shift+H` system-wide hotkey trigger, and live tray balloon toast display.
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
