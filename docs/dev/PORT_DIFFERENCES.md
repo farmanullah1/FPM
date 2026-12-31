@@ -627,3 +627,16 @@ audio mute/restore from tray or hotkey.
 - Live ExitDialog three-way prompt, CrashDialogWindow Restart/Close flow, and 6-second UndoToast auto-dismiss animation.
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Onboarding, tour, help (card V10-R6-05)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Pure coach-mark tour catalog, move & state rules | `TourCatalog.Steps`, `TourPlan.Move`, `TourViewModel` | `fpm-app-shell/src/onboarding_tour.rs` | Verified against `contracts/golden/fpm-onboarding/onboarding-tour.json` (51/51 unit/golden tests) |
+| Live onboarding window, coach-mark overlay & splash | `OnboardingWindow`, `TourOverlay`, `SplashWindow` | Pure logic ported; live overlay and first-run onboarding UI remain for follow-up UI wiring | Never closes an owner-started `FPM.exe --toolbar-only` |
+
+## Not checked in V10-R6-05
+
+- Live coach-mark tour overlay, first-run onboarding window, and splash screen.
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

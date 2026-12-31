@@ -5332,3 +5332,20 @@ Ported the pure dialog, toast, popup, and lifetime policy logic (`AppLifetimePol
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-04). **Not checked:** live ExitDialog prompt, CrashDialogWindow Restart/Close, 6-second UndoToast auto-dismiss, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-05** (onboarding, tour, help).
+
+---
+
+# V10-R6-05 — Onboarding, tour, help (DONE 2026-12-31)
+
+Completed Phase R6: ported the pure coach-mark tour catalog, anchor-skipping `tour_move`, and `TourState` tracker (`TourCatalog.Steps`, `TourPlan.Move`, `TourViewModel`) into `fpm-app-shell/src/onboarding_tour.rs`, exported golden vector `contracts/golden/fpm-onboarding/onboarding-tour.json` (**1 file / 1 vector; totals 139 files / 240 vectors**) from `OnboardingTourGoldenR605Tests`, and added Rust replay tests in `onboarding_tour_tests.rs`.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter OnboardingTourGoldenR605Tests` (export + compare) | **1/1 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-app-shell --locked` | **51/51 PASS** |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-05). **Not checked:** live coach-mark tour overlay, first-run onboarding window, splash screen, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next phase:** **R7 Parity and release** — card **V10-R7-01** (`PARITY.md` parity matrix).

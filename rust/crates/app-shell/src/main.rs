@@ -77,6 +77,9 @@ mod health_win;
 mod language;
 mod memory;
 mod notifications_page;
+mod onboarding_tour;
+#[cfg(test)]
+mod onboarding_tour_tests;
 mod privacy_report;
 mod process;
 mod protection;
