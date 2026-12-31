@@ -199,6 +199,9 @@
       panes[key].hidden = !active;
       buttons[key].setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    if (typeof S.androidSetVisible === 'function') {
+      S.androidSetVisible(currentTab === 'android');
+    }
   }
 
   function render(p) {
@@ -222,6 +225,7 @@
       byId('debloat-windows').hidden = true;
       byId('debloat-apps-tab').hidden = true;
       byId('debloat-android-tab').hidden = true;
+      if (typeof S.androidSetVisible === 'function') { S.androidSetVisible(false); }
       rendering = false;
       return;
     }
@@ -275,7 +279,10 @@
   function showCard() {
     var onPage = S.state.currentKey === 'debloat';
     byId('debloat-card').hidden = !onPage;
-    if (!onPage) { return; }
+    if (!onPage) {
+      if (typeof S.androidSetVisible === 'function') { S.androidSetVisible(false); }
+      return;
+    }
     if (!loaded) {
       loadState();
     } else if (lastPayload) {

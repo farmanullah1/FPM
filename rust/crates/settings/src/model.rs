@@ -165,6 +165,10 @@ pub struct AppSettings {
     pub windows_debloat_enabled: bool,
     /// Android debloat feature gate (off by default).
     pub android_debloat_enabled: bool,
+    /// User-chosen `adb.exe` path (empty means automatic search).
+    pub adb_path: String,
+    /// True after the user accepted the Android action safety notice.
+    pub android_safety_acknowledged: bool,
     /// Downloads Videos feature gate (off by default).
     pub downloads_videos_enabled: bool,
     /// Downloads Torrents feature gate (off by default).
@@ -266,6 +270,8 @@ impl Default for AppSettings {
             audio_guard_hotkey_enabled: true,
             windows_debloat_enabled: false,
             android_debloat_enabled: false,
+            adb_path: String::new(),
+            android_safety_acknowledged: false,
             downloads_videos_enabled: false,
             downloads_torrents_enabled: false,
             downloads_local_api_enabled: false,

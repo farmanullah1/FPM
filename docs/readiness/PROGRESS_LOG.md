@@ -5197,3 +5197,19 @@ Added `fpm-adb` (pure Rust, `#![forbid(unsafe_code)]`, no network client) from t
 | Advisory note | `cargo deny check`; `cargo audit` in `rust/` | Pre-existing advisory failure in the existing `mdm-engine`/`fpm-dl-sidecar` chain (`rquickjs-sys 0.14.0`) and 2 allowed warnings; this card added only internal `fpm-adb` edge to `Cargo.lock`; not fixed here |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-07): engine-only scope (Android UI and UIA audit are V10-R4-08), injected download source with no network client (L26/L35), injected ADB runner/signature adapters, serde JSON parse-error wording, UTC snapshot/log timestamps vs local C# time, selection export trailing newline/first-seen order, and path expansion details. **Not checked:** live `adb.exe`/Android device/driver flows, real Google Authenticode verification, real platform-tools download/ZIP extraction, real package actions, Android UI/UIA (V10-R4-08), Light/Dark screenshots, other locales, `registry-check.py`, advisory fixes, `cargo geiger`, GitHub CI and push. **Next card:** V10-R4-08 (Android UI, snapshots, multi-device).
+
+---
+
+# V10-R4-08 — Android UI, snapshots, multi-device (DONE 2026-12-31)
+
+Completed the Android tab inside Debloat (`advanced.debloat-android` / `AndroidDebloatEnabled`): pure view and action helpers in `fpm-adb/src/{view,view_actions}.rs`; `fpm-settings` `AdbPath`/`AndroidSafetyAcknowledged` persistence; `fpm-app-shell` backend (`android_{state,runtime,payload,actions,batch,commands,tests}.rs`) with 19 Tauri commands; WebView UI (`ui/android.js`, `debloat-android-tab` in `ui/index.html`, tab wiring in `ui/debloat.js`); honest no-download and no-wireless notes; Chinese OEM caution note; inline Apply/Undo/Restore confirmations; and UIA audit script `tools/audit-shell-android-uia.ps1`. Fixed 12 clippy warnings (`clone_into`/`map_or_default`) in `android_actions.rs` and `android_payload.rs`.
+
+| Gate | Command | Result |
+|---|---|---|
+| Rust format/clippy | `cargo fmt --check`; `cargo clippy -p fpm-adb -p fpm-settings -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy 0 errors / 0 warnings |
+| Rust build | `cargo build -p fpm-app-shell --locked` | exit 0 |
+| Rust tests | `cargo test -p fpm-adb -p fpm-app-shell --locked` | `fpm-adb` golden (4) + behaviour (7) + inventory (1) PASS; `fpm-app-shell` **41/41 PASS** |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-android-uia.ps1` | **38/38 PASS** (`artifacts/v10-r4-08-android-uia.csv`): enabled tab, no-download/no-wireless/OEM notes, embedded catalog loaded, disabled-by-default controls, safety toggle, 0 unnamed visible focusables, hidden tab when off |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems** after removing `gen/`; unsafe-check 0 errors / 11 vendored warnings; L35 OK 20 guarded crates |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R4-08). **Not checked:** live Android device/ADB/driver flows, real package apply/undo/snapshot restore, live UAD list import, selection export/import, `rust-anything` CLI (not installed on PATH), Light/Dark screenshots, other locales, `registry-check.py` (`jsonschema` missing), pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** V10-R5-01 (Downloads native UI over existing sidecar).

@@ -520,3 +520,24 @@ audio mute/restore from tray or hotkey.
 - No real Google Authenticode verification, no real download or ZIP extraction for platform-tools (L26 network allow-list has no Android entry; the source/verifier are test fakes), and no UAC/elevated path.
 - No UIA page audit: this card has no Android page; the Android UI, snapshots and multi-device page audit are card V10-R4-08.
 - Light/Dark screenshots at 360/460/640/1280, other locales, `registry-check.py` (`jsonschema` missing), advisory fixes in the pre-existing `rquickjs-sys` chain, `cargo geiger`, GitHub CI and push.
+
+## Android UI, snapshots, multi-device (card V10-R4-08)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Pure view logic | `AndroidDebloatViewModel`, `AndroidPackageViewModel`, `PackageListViewModel` | `fpm-adb/src/view.rs` + `view_actions.rs` hold status/device/profile/health/catalog/filter/review/selection/snapshot texts and rules | Kept pure and unit-tested (`android_tests.rs`, `fpm-adb`); UI holds no business logic |
+| Platform-tools download | `HttpAdbPackageSource` downloads the pinned Google archive | Honest `NO_DOWNLOAD_NOTE`: users install Google platform-tools themselves and set `adb.exe` path | Law L26/L35 forbid adding an unapproved network download path |
+| Wireless ADB | Wireless connect UI in the C# view model | Honest `WIRELESS_NOT_OFFERED_NOTE`: USB cable only | Network use outside `docs/legal/NETWORK_ALLOWLIST.md` is forbidden |
+| File pickers | WPF open/save file dialogs for `adb.exe`, UAD list and selection export/import | Text path inputs with explicit buttons | Matches V10-R4-06 debloat pattern; no modal dialog needed |
+| Package filters / options | View model binds filters, Expert mode, Disable instead of uninstall, safety acknowledgement | `android_set_options` persists `AdbPath` and `AndroidSafetyAcknowledged` in `fpm-settings` and applies filters on the payload only | No device command runs when changing filters or options |
+| Confirmations | Modal confirmation dialogs | Inline confirmation cards for Apply, Undo and Snapshot restore | Matches the Tauri shell convention |
+| Feature gate | Hidden when Android debloat is off | Android tab button and section stay hidden unless `advanced.debloat-android` / `AndroidDebloatEnabled` is on; commands reject when off | Verified by `audit-shell-android-uia.ps1` (both enabled and disabled runs) |
+
+## Not checked in V10-R4-08
+
+- No live Android device, OEM driver, or real `adb.exe` locate/scan/apply/undo/snapshot restore run.
+- No live UAD list file import, selection text/JSON export/import, or Explorer action-log launch.
+- No `rust-anything` CLI run (`rust-anything` is not installed on PATH in this environment).
+- No Light/Dark screenshots at 360/460/640/1280 or human visual review (UIA only); other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain and `chrono` warning not fixed here.
+- `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

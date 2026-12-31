@@ -10,6 +10,14 @@
 mod agents;
 mod agents_actions;
 mod agents_data;
+mod android_actions;
+mod android_batch;
+mod android_commands;
+mod android_payload;
+mod android_runtime;
+mod android_state;
+#[cfg(test)]
+mod android_tests;
 mod appearance;
 mod apps;
 mod apps_data;
@@ -1378,6 +1386,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     tauri::Builder::default()
         .manage(agents::AgentsState::default())
+        .manage(android_state::AndroidState::default())
         .manage(audio_guard::AudioGuardState::default())
         .manage(boost::BoostState::default())
         .manage(cleanup::CleanupState::default())
@@ -1441,6 +1450,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             debloat_commands::debloat_export_preset,
             debloat_commands::debloat_import_preset,
             debloat_commands::debloat_check_drift,
+            android_commands::android_state,
+            android_commands::android_refresh,
+            android_commands::android_use_path,
+            android_commands::android_select_device,
+            android_commands::android_select_user,
+            android_commands::android_set_options,
+            android_commands::android_toggle_package,
+            android_commands::android_refresh_packages,
+            android_commands::android_selection_action,
+            android_commands::android_review,
+            android_commands::android_close_review,
+            android_commands::android_apply,
+            android_commands::android_undo,
+            android_commands::android_create_snapshot,
+            android_commands::android_restore_snapshot,
+            android_commands::android_export_selection,
+            android_commands::android_import_selection,
+            android_commands::android_import_list,
+            android_commands::android_open_log,
             quarantine_restore,
             quarantine_restore_many,
             restore_point_create,

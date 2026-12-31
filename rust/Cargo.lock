@@ -1451,6 +1451,7 @@ dependencies = [
 name = "fpm-app-shell"
 version = "0.1.0"
 dependencies = [
+ "fpm-adb",
  "fpm-audio",
  "fpm-cleanup",
  "fpm-core",

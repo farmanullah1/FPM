@@ -12,7 +12,7 @@ use fpm_debloat_win::view;
 use serde_json::Value;
 
 use crate::debloat_helper::HelperBackend;
-use crate::debloat_payload::{FeatureFlags, build_payload, off_payload};
+use crate::debloat_payload::{FeatureFlags, android_only_payload, build_payload, off_payload};
 use crate::debloat_state::{
     DebloatState, ReportState, Session, apply_preset_selection, backup_path, initialize,
     journal_store, refresh_history,
@@ -104,8 +104,11 @@ pub(crate) fn report_from_record(record: &DebloatRunRecord, selected: usize) -> 
 /// Returns a message when the state lock or settings cannot be read.
 pub fn debloat_state(state: &DebloatState) -> Result<String, String> {
     let flags = feature_flags();
-    if !flags.windows {
+    if !flags.windows && !flags.android {
         return Ok(off_payload(flags));
+    }
+    if !flags.windows {
+        return Ok(android_only_payload(flags));
     }
     let mut session = state.lock()?;
     initialize(&mut session, &data_dir());

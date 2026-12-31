@@ -459,7 +459,143 @@
 
         <div id="debloat-android-tab" hidden>
           <h3>Android device</h3>
-          <p id="debloat-android-note" class="note">Android debloat is not available in this Rust build yet. No ADB command is run and no package is changed.</p>
+          <p id="android-download-note" class="note">FPM does not download platform-tools in this build. Install Google's platform-tools yourself and set the path to adb.exe.</p>
+          <p id="android-adb-status" class="status" role="status">ADB status: not checked.</p>
+          <p id="android-adb-path" class="note">ADB: not located</p>
+          <p id="android-device-count" class="note">No device listed</p>
+          <div class="inline-controls">
+            <button id="android-refresh" type="button" aria-label="Refresh Android device list">Refresh ADB</button>
+          </div>
+          <label for="android-path">adb.exe path</label>
+          <input id="android-path" type="text" aria-label="adb.exe path override" autocomplete="off" spellcheck="false">
+          <div class="inline-controls">
+            <button id="android-use-path" type="button" aria-label="Use this adb.exe path">Use path</button>
+          </div>
+          <p id="android-onboarding" class="note" aria-label="ADB help"></p>
+          <p id="android-version-text" class="note"></p>
+          <p id="android-license-text" class="note"></p>
+          <p id="android-wireless-note" class="note">Wireless ADB is not offered in this build because network use is outside the approved allow-list. Use a USB cable.</p>
+          <label for="android-device">Android device</label>
+          <select id="android-device" aria-label="Android device" disabled></select>
+          <p id="android-device-info" class="note"></p>
+          <p id="android-profile-text" class="note"></p>
+          <p id="android-health-text" class="note"></p>
+          <ul id="android-profiles" class="cleanup-rows" aria-label="Android profiles"></ul>
+
+          <h3>Package list</h3>
+          <p id="android-list-status" class="note"></p>
+          <p id="android-list-info" class="note"></p>
+          <label for="android-list-path">UAD list file path</label>
+          <input id="android-list-path" type="text" aria-label="UAD list file path" autocomplete="off" spellcheck="false">
+          <div class="inline-controls">
+            <button id="android-import-list" type="button" aria-label="Import UAD package list">Import list</button>
+          </div>
+          <p id="android-list-diff" class="note"></p>
+          <p id="android-oem-note" class="note" aria-label="Chinese OEM note"></p>
+
+          <h3>Android packages</h3>
+          <label for="android-safety"><input id="android-safety" type="checkbox" aria-label="Android safety acknowledgement"> I understand FPM does not back up Android data and removing system packages can make the phone unstable.</label>
+          <div class="inline-controls">
+            <label for="android-user">Android user</label>
+            <select id="android-user" aria-label="Android user profile" disabled></select>
+            <button id="android-refresh-packages" type="button" aria-label="Refresh Android packages" disabled>Refresh packages</button>
+          </div>
+          <p id="android-package-status" class="status" role="status">Packages unavailable.</p>
+          <div class="inline-controls">
+            <label for="android-search">Search packages</label>
+            <input id="android-search" type="text" aria-label="Search Android packages" autocomplete="off" spellcheck="false">
+            <label for="android-filter-list">List</label>
+            <select id="android-filter-list" aria-label="Package list filter">
+              <option value="All">All</option>
+              <option value="BuiltIn">BuiltIn</option>
+              <option value="Imported">Imported</option>
+              <option value="Device">Device</option>
+            </select>
+            <label for="android-filter-removal">Tier</label>
+            <select id="android-filter-removal" aria-label="Package risk tier filter">
+              <option value="All">All</option>
+              <option value="Safe">Safe</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Expert">Expert</option>
+              <option value="Critical">Critical</option>
+              <option value="Unlisted">Unlisted</option>
+            </select>
+            <label for="android-filter-state">State</label>
+            <select id="android-filter-state" aria-label="Package state filter">
+              <option value="All">All</option>
+              <option value="Enabled">Enabled</option>
+              <option value="Disabled">Disabled</option>
+              <option value="Uninstalled">Uninstalled</option>
+            </select>
+            <label for="android-selected-only"><input id="android-selected-only" type="checkbox" aria-label="Show selected packages only"> Selected only</label>
+          </div>
+          <div class="inline-controls">
+            <button id="android-select-all" type="button" disabled>Select all visible</button>
+            <button id="android-clear" type="button" disabled>Clear</button>
+            <button id="android-invert" type="button" disabled>Invert</button>
+            <button id="android-recommended" type="button" disabled>Recommended safe preset</button>
+          </div>
+          <p id="android-selection-count" class="note"></p>
+          <ul id="android-packages" class="cleanup-rows" aria-label="Android packages"></ul>
+
+          <div class="card" id="android-review-card">
+            <h3>Review Android changes</h3>
+            <p id="android-review-text" class="note">Select packages, then review.</p>
+            <label for="android-disable-instead"><input id="android-disable-instead" type="checkbox" aria-label="Disable instead of uninstall"> Disable instead of uninstall</label>
+            <label for="android-expert"><input id="android-expert" type="checkbox" aria-label="Expert mode"> Expert mode</label>
+            <label for="android-expert-confirm">Exact package id confirmation</label>
+            <input id="android-expert-confirm" type="text" aria-label="Exact package id confirmation" autocomplete="off" spellcheck="false">
+            <div class="inline-controls">
+              <button id="android-review" type="button" aria-label="Review Android package changes" disabled>Review changes</button>
+              <button id="android-apply" type="button" aria-label="Apply Android package changes" disabled>Apply selected</button>
+              <button id="android-cancel-review" type="button">Cancel</button>
+              <button id="android-undo" type="button" aria-label="Undo last Android package batch" disabled>Undo last batch</button>
+            </div>
+            <div class="card" id="android-apply-confirm" hidden>
+              <h4>Apply Android package changes?</h4>
+              <p class="note">FPM does not back up Android data. Removing OEM or system packages can make the device unstable.</p>
+              <div class="inline-controls">
+                <button id="android-apply-confirm-button" type="button">Confirm apply</button>
+                <button id="android-apply-cancel" type="button">Cancel apply</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="android-undo-confirm" hidden>
+            <h4>Undo the last Android package batch?</h4>
+            <p class="note">Only actions that succeeded in the last batch are reversed.</p>
+            <div class="inline-controls">
+              <button id="android-undo-confirm-button" type="button">Confirm undo</button>
+              <button id="android-undo-cancel" type="button">Cancel undo</button>
+            </div>
+          </div>
+          <p id="android-result-text" class="note" aria-label="Android result"></p>
+
+          <h3>Selection files and action log</h3>
+          <label for="android-selection-path">Selection file path</label>
+          <input id="android-selection-path" type="text" aria-label="Android selection file path" autocomplete="off" spellcheck="false">
+          <div class="inline-controls">
+            <button id="android-export-text" type="button" aria-label="Export Android selection as text">Export text</button>
+            <button id="android-export-json" type="button" aria-label="Export Android selection as JSON">Export JSON</button>
+            <button id="android-import-selection" type="button" aria-label="Import Android package selection">Import selection</button>
+            <button id="android-open-log" type="button" aria-label="Open Android action log">Open log</button>
+          </div>
+
+          <h3>Snapshots</h3>
+          <label for="android-snapshot">Snapshot</label>
+          <select id="android-snapshot" aria-label="Android package snapshot" disabled></select>
+          <div class="inline-controls">
+            <button id="android-create-snapshot" type="button" aria-label="Create Android package snapshot" disabled>Create snapshot</button>
+            <button id="android-restore-snapshot" type="button" aria-label="Restore Android package snapshot" disabled>Restore snapshot</button>
+          </div>
+          <div class="card" id="android-restore-confirm" hidden>
+            <h4>Restore Android package snapshot?</h4>
+            <p id="android-restore-confirm-text" class="note">Missing packages are reported rather than assumed restored.</p>
+            <div class="inline-controls">
+              <button id="android-restore-confirm-button" type="button">Confirm restore</button>
+              <button id="android-restore-cancel" type="button">Cancel restore</button>
+            </div>
+          </div>
+          <p id="android-global-status" class="status" role="status"></p>
         </div>
         <p id="debloat-status" class="status" role="status">Not loaded yet</p>
       </section>
@@ -1614,6 +1750,7 @@
   <script src="startup.js"></script>
   <script src="debloat.js"></script>
   <script src="debloat_apps.js"></script>
+  <script src="android.js"></script>
   <script src="disk.js"></script>
   <script src="growth.js"></script>
   <script src="files.js"></script>

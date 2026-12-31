@@ -30,6 +30,22 @@ pub(crate) fn off_payload(flags: FeatureFlags) -> String {
     .to_string()
 }
 
+/// Minimal Debloat shell payload when only Android extras is enabled.
+pub(crate) fn android_only_payload(flags: FeatureFlags) -> String {
+    json!({
+        "windowsAvailable": false,
+        "androidAvailable": flags.android,
+        "featureOff": false,
+        "disabledMessage": DISABLED_MESSAGE,
+        "offDetail": view::FEATURE_OFF_DETAIL,
+        "loaded": false,
+        "osText": "Android extras",
+        "catalogStatus": "ADB and package tools",
+        "statusMessage": "Android extras enabled.",
+    })
+    .to_string()
+}
+
 /// Builds the full Debloat page payload from the session and feature flags.
 #[allow(clippy::too_many_lines)]
 pub(crate) fn build_payload(session: &Session, flags: FeatureFlags) -> String {

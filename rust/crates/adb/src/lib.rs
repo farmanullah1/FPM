@@ -29,8 +29,15 @@ pub mod provisioner;
 mod selection;
 pub mod service;
 mod snapshot;
+pub mod view;
+mod view_actions;
 
 pub use model::{
     AdbConnectionKind, AdbDevice, AdbDeviceInfo, AdbDeviceState, AdbHealthStatus, AdbLocateResult,
     AdbOnboarding, AdbPackage, AdbProvisionResult, AdbSnapshot, AdbStatusKind, AdbUser,
+};
+pub use package::{
+    AndroidPackage, PackageAction, PackageActionRequest, PackageActionResult, PackageApplyOptions,
+    PackageBatchResult, PackageBatchStatus, PackageDependencyWarning, PackageResultStatus,
+    PackageScan, PackageScanResult, PackageScanStatus, PackageState,
 };
