@@ -5300,3 +5300,18 @@ Ported the pure floating toolbar docking and memory ring geometry (`DockMath`, `
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-02). **Not checked:** live always-on-top floating toolbar window, edge snapping, drawer/tuck UI, DPI moves, `--toolbar-only` mode, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-03** (toolbar editor and widgets).
+
+---
+
+# V10-R6-03 — Toolbar editor and widgets (DONE 2026-12-31)
+
+Verified that the toolbar editor and widget layout rules ported in V10-R3-12 (`fpm-system/src/toolbox_layout.rs`, `contracts/golden/fpm-system/toolbox-layout.json`, `fpm-app-shell/src/toolbox_layout_io.rs`, `ui/toolbox.js`) remain green. During verification, `fpm-golden` caught that the 6 new golden JSON files from R5-01…R6-02 were missing the array envelope and trailing `\n`; fixed all 5 C# exporters to use `GoldenVectorExportIo.ArrayJson(...)` and updated the Rust test loaders accordingly.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build + golden export/compare | `dotnet build ...` + `dotnet test ... --filter "DownloadsGoldenR501Tests\|DownloadsSupervisorGoldenR502Tests\|BrowserIntegrationGoldenR503Tests\|ShellSurfacesGoldenR601Tests\|ToolbarGoldenR602Tests"` | **0 warnings / 0 errors**; **6/6 PASS** (export + compare) |
+| Rust `fpm-system` toolbox tests | `cargo test -p fpm-system --locked toolbox` | **5/5 unit PASS**; **3/3 `toolbox_golden` PASS** |
+| Rust `fpm-app-shell` clippy + tests | `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`; `cargo test -p fpm-app-shell --locked` | clippy **0 errors / 0 warnings**; **49/49 PASS** |
+| UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-toolbox-capture-uia.ps1` | **34/34 PASS** (`failed=0`, `artifacts/v10-r3-12-toolbox-capture-uia.csv`) |
+
+**Not checked:** live floating toolbar widget rendering inside a secondary always-on-top window, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-04** (popups, toasts, dialogs).

@@ -21,7 +21,8 @@ fn load_golden() -> Value {
         .join("fpm-dl-ui")
         .join("sidecar-supervisor.json");
     let text = std::fs::read_to_string(path).expect("read sidecar-supervisor.json");
-    serde_json::from_str(&text).expect("parse sidecar-supervisor.json")
+    let array: Value = serde_json::from_str(&text).expect("parse sidecar-supervisor.json");
+    array[0]["expected"].clone()
 }
 
 #[test]

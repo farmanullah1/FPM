@@ -78,9 +78,17 @@ public sealed class BrowserIntegrationGoldenR503Tests
                 },
             };
 
-            string json = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true })
-                .Replace("\r\n", "\n", StringComparison.Ordinal);
-            GoldenVectorExportIo.ExportOrCompare("browser-integration-service.json", json, "fpm-dl-ui");
+            GoldenVectorExportIo.ExportOrCompare(
+                "browser-integration-service.json",
+                GoldenVectorExportIo.ArrayJson(new JsonObject
+                {
+                    ["schema"] = 1,
+                    ["name"] = "browser-integration-service",
+                    ["input"] = new JsonObject { ["area"] = "browser-integration-service" },
+                    ["expected"] = root,
+                    ["source"] = "app/tests/PCManager.Tests/BrowserIntegrationGoldenR503Tests.cs",
+                }),
+                "fpm-dl-ui");
         }
         finally
         {

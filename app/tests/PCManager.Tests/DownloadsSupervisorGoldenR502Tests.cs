@@ -94,8 +94,16 @@ public sealed class DownloadsSupervisorGoldenR502Tests
             ["handshakes"] = handshakeRows,
         };
 
-        string json = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true })
-            .Replace("\r\n", "\n", StringComparison.Ordinal);
-        GoldenVectorExportIo.ExportOrCompare("sidecar-supervisor.json", json, "fpm-dl-ui");
+        GoldenVectorExportIo.ExportOrCompare(
+            "sidecar-supervisor.json",
+            GoldenVectorExportIo.ArrayJson(new JsonObject
+            {
+                ["schema"] = 1,
+                ["name"] = "sidecar-supervisor",
+                ["input"] = new JsonObject { ["area"] = "sidecar-supervisor" },
+                ["expected"] = root,
+                ["source"] = "app/tests/PCManager.Tests/DownloadsSupervisorGoldenR502Tests.cs",
+            }),
+            "fpm-dl-ui");
     }
 }

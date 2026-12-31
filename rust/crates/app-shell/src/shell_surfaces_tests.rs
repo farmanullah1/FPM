@@ -21,7 +21,8 @@ fn load_golden() -> Value {
         .join("fpm-shell-surfaces")
         .join("shell-surfaces.json");
     let text = std::fs::read_to_string(path).expect("read shell-surfaces.json");
-    serde_json::from_str(&text).expect("parse shell-surfaces.json")
+    let array: Value = serde_json::from_str(&text).expect("parse shell-surfaces.json");
+    array[0]["expected"].clone()
 }
 
 #[test]

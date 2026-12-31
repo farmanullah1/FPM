@@ -20,7 +20,8 @@ fn load_golden() -> Value {
         .join("fpm-toolbar")
         .join("toolbar-dock.json");
     let text = std::fs::read_to_string(path).expect("read toolbar-dock.json");
-    serde_json::from_str(&text).expect("parse toolbar-dock.json")
+    let array: Value = serde_json::from_str(&text).expect("parse toolbar-dock.json");
+    array[0]["expected"].clone()
 }
 
 fn parse_edge(text: &str) -> DockEdge {

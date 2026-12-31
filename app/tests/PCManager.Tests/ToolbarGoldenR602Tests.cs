@@ -89,9 +89,17 @@ public sealed class ToolbarGoldenR602Tests
             ["ringCases"] = ringRows,
         };
 
-        string json = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true })
-            .Replace("\r\n", "\n", StringComparison.Ordinal);
-        GoldenVectorExportIo.ExportOrCompare("toolbar-dock.json", json, "fpm-toolbar");
+        GoldenVectorExportIo.ExportOrCompare(
+            "toolbar-dock.json",
+            GoldenVectorExportIo.ArrayJson(new JsonObject
+            {
+                ["schema"] = 1,
+                ["name"] = "toolbar-dock",
+                ["input"] = new JsonObject { ["area"] = "toolbar-dock" },
+                ["expected"] = root,
+                ["source"] = "app/tests/PCManager.Tests/ToolbarGoldenR602Tests.cs",
+            }),
+            "fpm-toolbar");
     }
 
     private static JsonObject BoundsJson(WindowBounds b) => new()

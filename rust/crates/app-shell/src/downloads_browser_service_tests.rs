@@ -44,9 +44,10 @@ fn browser_integration_service_matches_oracle() {
         .join("golden")
         .join("fpm-dl-ui")
         .join("browser-integration-service.json");
-    let doc: Value =
+    let array: Value =
         serde_json::from_str(&std::fs::read_to_string(golden_path).expect("read golden"))
             .expect("parse golden");
+    let doc = &array[0]["expected"];
 
     let temp = std::env::temp_dir().join(format!("fpm-bi-rs-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&temp);

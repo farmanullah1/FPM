@@ -1,66 +1,76 @@
-{
-  "schema": 1,
-  "hostName": "com.farmanullah.fpm.downloads",
-  "firefoxExtensionId": "fpm-downloads@farmanullah.local",
-  "hostExecutableName": "fpm-nmhost.exe",
-  "chromiumExtensionIdLength": 32,
-  "targets": [
-    {
-      "browser": "Google Chrome",
-      "family": "Chromium",
-      "registryKeyPath": "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+[
+  {
+    "schema": 1,
+    "name": "browser-integration",
+    "input": {
+      "area": "browser-integration"
     },
-    {
-      "browser": "Microsoft Edge",
-      "family": "Chromium",
-      "registryKeyPath": "HKCU\\Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+    "expected": {
+      "schema": 1,
+      "hostName": "com.farmanullah.fpm.downloads",
+      "firefoxExtensionId": "fpm-downloads@farmanullah.local",
+      "hostExecutableName": "fpm-nmhost.exe",
+      "chromiumExtensionIdLength": 32,
+      "targets": [
+        {
+          "browser": "Google Chrome",
+          "family": "Chromium",
+          "registryKeyPath": "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        },
+        {
+          "browser": "Microsoft Edge",
+          "family": "Chromium",
+          "registryKeyPath": "HKCU\\Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        },
+        {
+          "browser": "Brave",
+          "family": "Chromium",
+          "registryKeyPath": "HKCU\\Software\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        },
+        {
+          "browser": "Opera",
+          "family": "Chromium",
+          "registryKeyPath": "HKCU\\Software\\Opera Software\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        },
+        {
+          "browser": "Vivaldi",
+          "family": "Chromium",
+          "registryKeyPath": "HKCU\\Software\\Vivaldi\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        },
+        {
+          "browser": "Firefox",
+          "family": "Firefox",
+          "registryKeyPath": "HKCU\\Software\\Mozilla\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
+        }
+      ],
+      "idCases": [
+        {
+          "id": "abcdefghijklmnopabcdefghijklmnop",
+          "valid": true
+        },
+        {
+          "id": "ABCDEFGHIJKLMNOPabcdefghijklmnop",
+          "valid": false
+        },
+        {
+          "id": "abcdefghijklmno",
+          "valid": false
+        },
+        {
+          "id": "abcdefghijklmnopabcdefghijklmnoq",
+          "valid": false
+        },
+        {
+          "id": "",
+          "valid": false
+        }
+      ],
+      "chromiumManifest": "{\r\n  \u0022name\u0022: \u0022com.farmanullah.fpm.downloads\u0022,\r\n  \u0022description\u0022: \u0022Farmanullah PC Manager Downloads native messaging host\u0022,\r\n  \u0022path\u0022: \u0022C:\\\\Program Files\\\\FPM\\\\fpm-nmhost.exe\u0022,\r\n  \u0022type\u0022: \u0022stdio\u0022,\r\n  \u0022allowed_origins\u0022: [\r\n    \u0022chrome-extension://abcdefghijklmnopabcdefghijklmnop/\u0022\r\n  ]\r\n}\n",
+      "firefoxManifest": "{\r\n  \u0022name\u0022: \u0022com.farmanullah.fpm.downloads\u0022,\r\n  \u0022description\u0022: \u0022Farmanullah PC Manager Downloads native messaging host\u0022,\r\n  \u0022path\u0022: \u0022C:\\\\Program Files\\\\FPM\\\\fpm-nmhost.exe\u0022,\r\n  \u0022type\u0022: \u0022stdio\u0022,\r\n  \u0022allowed_extensions\u0022: [\r\n    \u0022fpm-downloads@farmanullah.local\u0022\r\n  ]\r\n}\n",
+      "readBackValid": "abcdefghijklmnopabcdefghijklmnop",
+      "readBackFirefox": null,
+      "readBackBad": null
     },
-    {
-      "browser": "Brave",
-      "family": "Chromium",
-      "registryKeyPath": "HKCU\\Software\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
-    },
-    {
-      "browser": "Opera",
-      "family": "Chromium",
-      "registryKeyPath": "HKCU\\Software\\Opera Software\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
-    },
-    {
-      "browser": "Vivaldi",
-      "family": "Chromium",
-      "registryKeyPath": "HKCU\\Software\\Vivaldi\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
-    },
-    {
-      "browser": "Firefox",
-      "family": "Firefox",
-      "registryKeyPath": "HKCU\\Software\\Mozilla\\NativeMessagingHosts\\com.farmanullah.fpm.downloads"
-    }
-  ],
-  "idCases": [
-    {
-      "id": "abcdefghijklmnopabcdefghijklmnop",
-      "valid": true
-    },
-    {
-      "id": "ABCDEFGHIJKLMNOPabcdefghijklmnop",
-      "valid": false
-    },
-    {
-      "id": "abcdefghijklmno",
-      "valid": false
-    },
-    {
-      "id": "abcdefghijklmnopabcdefghijklmnoq",
-      "valid": false
-    },
-    {
-      "id": "",
-      "valid": false
-    }
-  ],
-  "chromiumManifest": "{\r\n  \u0022name\u0022: \u0022com.farmanullah.fpm.downloads\u0022,\r\n  \u0022description\u0022: \u0022Farmanullah PC Manager Downloads native messaging host\u0022,\r\n  \u0022path\u0022: \u0022C:\\\\Program Files\\\\FPM\\\\fpm-nmhost.exe\u0022,\r\n  \u0022type\u0022: \u0022stdio\u0022,\r\n  \u0022allowed_origins\u0022: [\r\n    \u0022chrome-extension://abcdefghijklmnopabcdefghijklmnop/\u0022\r\n  ]\r\n}\n",
-  "firefoxManifest": "{\r\n  \u0022name\u0022: \u0022com.farmanullah.fpm.downloads\u0022,\r\n  \u0022description\u0022: \u0022Farmanullah PC Manager Downloads native messaging host\u0022,\r\n  \u0022path\u0022: \u0022C:\\\\Program Files\\\\FPM\\\\fpm-nmhost.exe\u0022,\r\n  \u0022type\u0022: \u0022stdio\u0022,\r\n  \u0022allowed_extensions\u0022: [\r\n    \u0022fpm-downloads@farmanullah.local\u0022\r\n  ]\r\n}\n",
-  "readBackValid": "abcdefghijklmnopabcdefghijklmnop",
-  "readBackFirefox": null,
-  "readBackBad": null
-}
+    "source": "app/tests/PCManager.Tests/DownloadsGoldenR501Tests.cs"
+  }
+]

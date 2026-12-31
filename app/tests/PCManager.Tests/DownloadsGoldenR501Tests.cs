@@ -127,7 +127,17 @@ public sealed class DownloadsGoldenR501Tests
             },
         };
 
-        GoldenVectorExportIo.ExportOrCompare("downloads-core.json", root.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }).Replace("\r\n", "\n", System.StringComparison.Ordinal), "fpm-dl-ui");
+        GoldenVectorExportIo.ExportOrCompare(
+            "downloads-core.json",
+            GoldenVectorExportIo.ArrayJson(new JsonObject
+            {
+                ["schema"] = 1,
+                ["name"] = "downloads-core",
+                ["input"] = new JsonObject { ["area"] = "downloads-core" },
+                ["expected"] = root,
+                ["source"] = "app/tests/PCManager.Tests/DownloadsGoldenR501Tests.cs",
+            }),
+            "fpm-dl-ui");
     }
 
     [Fact]
@@ -183,6 +193,16 @@ public sealed class DownloadsGoldenR501Tests
             ["readBackBad"] = BrowserIntegration.ReadChromiumExtensionId("{bad"),
         };
 
-        GoldenVectorExportIo.ExportOrCompare("browser-integration.json", root.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }).Replace("\r\n", "\n", System.StringComparison.Ordinal), "fpm-dl-ui");
+        GoldenVectorExportIo.ExportOrCompare(
+            "browser-integration.json",
+            GoldenVectorExportIo.ArrayJson(new JsonObject
+            {
+                ["schema"] = 1,
+                ["name"] = "browser-integration",
+                ["input"] = new JsonObject { ["area"] = "browser-integration" },
+                ["expected"] = root,
+                ["source"] = "app/tests/PCManager.Tests/DownloadsGoldenR501Tests.cs",
+            }),
+            "fpm-dl-ui");
     }
 }

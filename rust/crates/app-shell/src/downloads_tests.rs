@@ -28,7 +28,8 @@ fn golden_path(file: &str) -> PathBuf {
 
 fn load_golden(file: &str) -> Value {
     let text = std::fs::read_to_string(golden_path(file)).expect("read golden vector");
-    serde_json::from_str(&text).expect("parse golden vector")
+    let array: Value = serde_json::from_str(&text).expect("parse golden vector");
+    array[0]["expected"].clone()
 }
 
 fn parse_state(text: &str) -> DownloadState {

@@ -116,9 +116,17 @@ public sealed class ShellSurfacesGoldenR601Tests
             ["policies"] = policies,
         };
 
-        string json = root.ToJsonString(new JsonSerializerOptions { WriteIndented = true })
-            .Replace("\r\n", "\n", StringComparison.Ordinal);
-        GoldenVectorExportIo.ExportOrCompare("shell-surfaces.json", json, "fpm-shell-surfaces");
+        GoldenVectorExportIo.ExportOrCompare(
+            "shell-surfaces.json",
+            GoldenVectorExportIo.ArrayJson(new JsonObject
+            {
+                ["schema"] = 1,
+                ["name"] = "shell-surfaces",
+                ["input"] = new JsonObject { ["area"] = "shell-surfaces" },
+                ["expected"] = root,
+                ["source"] = "app/tests/PCManager.Tests/ShellSurfacesGoldenR601Tests.cs",
+            }),
+            "fpm-shell-surfaces");
     }
 
     private static JsonObject PolicyJson(string name, NotificationDecision decision) => new()
