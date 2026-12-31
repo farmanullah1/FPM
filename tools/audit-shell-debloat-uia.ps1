@@ -317,8 +317,10 @@ try {
     $androidTab = Wait-For { Find-Control $win 'Android tab' 'Button' } 6000
     Add-Row 'android-tab-present' ($null -ne $androidTab) 'Android tab shown when Android debloat is on'
     if ($androidTab) { [void](Activate $androidTab) }
-    $note = Wait-For { Find-TextContaining $win 'Android debloat is not available in this Rust build yet.' } 5000
-    Add-Row 'android-unavailable-note-honest' ($null -ne $note) 'Android tab says Android debloat is not available yet'
+    $note = Wait-For { Find-TextContaining $win 'does not download platform-tools' } 6000
+    Add-Row 'android-onboarding-note-honest' ($null -ne $note) 'Android tab shows the honest no-download onboarding note'
+    $androidRefresh = Wait-For { Find-Control $win 'Refresh Android device list' 'Button' } 6000
+    Add-Row 'android-controls-loaded' ($null -ne $androidRefresh) 'Android tab loads onboarding controls'
     Add-Row 'android-windows-tab-hidden' ($null -eq (Find-Control $win 'Windows tab' 'Button')) 'Windows tab hidden while Windows debloat is off'
     Add-Row 'android-off-card-hidden' ($null -eq (Find-ByName $win 'Debloat is turned off')) 'Feature-off card hidden when Android debloat is on'
     Stop-Shell
