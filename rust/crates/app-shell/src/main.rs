@@ -50,6 +50,9 @@ mod debloat_payload;
 mod debloat_profiles;
 mod debloat_runs;
 mod debloat_state;
+mod dialogs_toasts;
+#[cfg(test)]
+mod dialogs_toasts_tests;
 mod disk;
 mod disk_growth;
 mod downloads_browser;

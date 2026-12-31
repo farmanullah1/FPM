@@ -5315,3 +5315,20 @@ Verified that the toolbar editor and widget layout rules ported in V10-R3-12 (`f
 | UIA audit | `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\audit-shell-toolbox-capture-uia.ps1` | **34/34 PASS** (`failed=0`, `artifacts/v10-r3-12-toolbox-capture-uia.csv`) |
 
 **Not checked:** live floating toolbar widget rendering inside a secondary always-on-top window, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-04** (popups, toasts, dialogs).
+
+---
+
+# V10-R6-04 — Popups, toasts, dialogs (DONE 2026-12-31)
+
+Ported the pure dialog, toast, popup, and lifetime policy logic (`AppLifetimePolicy`, `ExitAction`, `ExitPreference`, `CloseAction`, `UndoToastViewModel.Lifetime`, `CrashDialogWindow` report formatting, `PopupSourceInfo.SeenLabel`) into `fpm-app-shell/src/dialogs_toasts.rs`, exported golden vector `contracts/golden/fpm-dialogs/dialogs-toasts.json` (**1 file / 1 vector; totals 138 files / 239 vectors**) from `DialogsGoldenR604Tests`, and added Rust replay tests in `dialogs_toasts_tests.rs`.
+
+| Gate | Command | Result |
+|---|---|---|
+| C# build | `dotnet build app/PCManager.sln -nodeReuse:false -m:1 --no-restore` | **0 warnings / 0 errors** |
+| C# golden export/compare | `dotnet test ... --filter DialogsGoldenR604Tests` (export + compare) | **1/1 PASS** in both modes |
+| Rust format/clippy | `cargo fmt --all`; `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | fmt clean; clippy **0 errors / 0 warnings** |
+| Rust tests | `cargo test -p fpm-app-shell --locked` | **50/50 PASS** |
+| Rust build | `cargo build -p fpm-app-shell --locked` | **exit 0** |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
+
+Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-04). **Not checked:** live ExitDialog prompt, CrashDialogWindow Restart/Close, 6-second UndoToast auto-dismiss, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next card:** **V10-R6-05** (onboarding, tour, help).

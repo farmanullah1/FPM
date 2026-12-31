@@ -614,3 +614,16 @@ audio mute/restore from tray or hotkey.
 - Live always-on-top floating toolbar window, edge snapping, drawer expand/collapse, tuck behavior, DPI moves, and `--toolbar-only` startup mode.
 - Light/Dark screenshots at 360/460/640/1280 and other locales.
 - Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.
+
+## Popups, toasts, dialogs (card V10-R6-04)
+
+| Area | C# oracle | Rust port | Why / proof |
+|---|---|---|---|
+| Pure lifetime policy, toast lifetime, crash dialog text, popup seen label | `AppLifetimePolicy`, `UndoToastViewModel.Lifetime`, `CrashDialogWindow`, `PopupSourceInfo.SeenLabel` | `fpm-app-shell/src/dialogs_toasts.rs` | Verified against `contracts/golden/fpm-dialogs/dialogs-toasts.json` (50/50 unit/golden tests) |
+| Live modal windows & toast UI | `ExitDialog`, `CrashDialogWindow`, `UndoToast` | Pure rules ported; live Tauri modal/toast presentation remains for follow-up UI wiring | Never closes an owner-started `FPM.exe --toolbar-only` |
+
+## Not checked in V10-R6-04
+
+- Live ExitDialog three-way prompt, CrashDialogWindow Restart/Close flow, and 6-second UndoToast auto-dismiss animation.
+- Light/Dark screenshots at 360/460/640/1280 and other locales.
+- Pre-existing `cargo deny`/`cargo audit` `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push.

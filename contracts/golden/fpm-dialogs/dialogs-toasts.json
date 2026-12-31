@@ -1,0 +1,156 @@
+[
+  {
+    "schema": 1,
+    "name": "dialogs-toasts",
+    "input": {
+      "area": "dialogs-toasts"
+    },
+    "expected": {
+      "schema": 1,
+      "undoToastLifetimeSecs": 6,
+      "closeCases": [
+        {
+          "closeToTray": false,
+          "toolbarEnabled": false,
+          "exiting": false,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": false,
+          "toolbarEnabled": false,
+          "exiting": true,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": false,
+          "toolbarEnabled": true,
+          "exiting": false,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": false,
+          "toolbarEnabled": true,
+          "exiting": true,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": true,
+          "toolbarEnabled": false,
+          "exiting": false,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": true,
+          "toolbarEnabled": false,
+          "exiting": true,
+          "action": "Exit"
+        },
+        {
+          "closeToTray": true,
+          "toolbarEnabled": true,
+          "exiting": false,
+          "action": "HideToTray"
+        },
+        {
+          "closeToTray": true,
+          "toolbarEnabled": true,
+          "exiting": true,
+          "action": "Exit"
+        }
+      ],
+      "exitCases": [
+        {
+          "preference": "Ask",
+          "toolbarEnabled": false,
+          "toolbarOnly": false,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "Ask",
+          "toolbarEnabled": false,
+          "toolbarOnly": true,
+          "action": "Prompt"
+        },
+        {
+          "preference": "Ask",
+          "toolbarEnabled": true,
+          "toolbarOnly": false,
+          "action": "Prompt"
+        },
+        {
+          "preference": "Ask",
+          "toolbarEnabled": true,
+          "toolbarOnly": true,
+          "action": "Prompt"
+        },
+        {
+          "preference": "ExitAll",
+          "toolbarEnabled": false,
+          "toolbarOnly": false,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "ExitAll",
+          "toolbarEnabled": false,
+          "toolbarOnly": true,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "ExitAll",
+          "toolbarEnabled": true,
+          "toolbarOnly": false,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "ExitAll",
+          "toolbarEnabled": true,
+          "toolbarOnly": true,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "ExitKeepToolbar",
+          "toolbarEnabled": false,
+          "toolbarOnly": false,
+          "action": "ExitAll"
+        },
+        {
+          "preference": "ExitKeepToolbar",
+          "toolbarEnabled": false,
+          "toolbarOnly": true,
+          "action": "ExitKeepToolbar"
+        },
+        {
+          "preference": "ExitKeepToolbar",
+          "toolbarEnabled": true,
+          "toolbarOnly": false,
+          "action": "ExitKeepToolbar"
+        },
+        {
+          "preference": "ExitKeepToolbar",
+          "toolbarEnabled": true,
+          "toolbarOnly": true,
+          "action": "ExitKeepToolbar"
+        }
+      ],
+      "seenCases": [
+        {
+          "seenCount": 0,
+          "label": "First sighting"
+        },
+        {
+          "seenCount": 1,
+          "label": "First sighting"
+        },
+        {
+          "seenCount": 2,
+          "label": "Seen 2\u00D7 in 30 days"
+        },
+        {
+          "seenCount": 5,
+          "label": "Seen 5\u00D7 in 30 days"
+        }
+      ]
+    },
+    "source": "app/tests/PCManager.Tests/DialogsGoldenR604Tests.cs"
+  }
+]
