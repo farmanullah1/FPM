@@ -5349,3 +5349,16 @@ Completed Phase R6: ported the pure coach-mark tour catalog, anchor-skipping `to
 | Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
 
 Differences are in `docs/dev/PORT_DIFFERENCES.md` (V10-R6-05). **Not checked:** live coach-mark tour overlay, first-run onboarding window, splash screen, Light/Dark screenshots, other locales, `registry-check.py`, pre-existing `rquickjs-sys 0.14.0` advisory chain, `cargo geiger`, GitHub CI and push. **Next phase:** **R7 Parity and release** — card **V10-R7-01** (`PARITY.md` parity matrix).
+
+---
+
+# V10-R7-01 — Parity matrix (DONE 2026-12-31)
+
+Added `tools/generate-parity.py` and generated `docs/dev/PARITY.md` from `data/features/registry.json`, `rust/crates/nav/src/keys.rs`, `rust/crates/settings/src/model.rs`, `contracts/golden/`, and `tools/audit-shell-*.ps1`. Every navigation page key is **PORTED** (0 MISSING); deferred/gated items (`tools.documents` R9, full MDM sub-features R8, live secondary windows/COM/sidecar packaging) are explicitly listed for owner decision.
+
+| Gate | Command | Result |
+|---|---|---|
+| Generator | `python tools/generate-parity.py` | exit 0; wrote `docs/dev/PARITY.md` |
+| Python gates | `python tools/repo-audit.py`; `python tools/ignore-check.py`; `python tools/unsafe-check.py`; `python tools/rust-no-network-test.py` | repo-audit **0 errors / 304 warnings**; ignore-check **0 problems**; unsafe-check **0 errors / 11 vendored warnings**; L35 OK (20 guarded crates) |
+
+**Not checked:** performance budgets (**V10-R7-02**), Rust installer/residue audit (**V10-R7-03**), owner hardware matrix (**V10-R7-04**), pre-existing `rquickjs-sys 0.14.0` advisory chain, `registry-check.py` (`jsonschema` missing), `cargo geiger`, GitHub CI and push. **Next card:** **V10-R7-02** (perf budgets).
