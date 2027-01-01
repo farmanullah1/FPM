@@ -8,6 +8,7 @@
   var S = window.FpmShell;
   var byId = function (id) { return document.getElementById(id); };
   var loaded = false;
+  var lastUndo = null;
 
   function status(text) {
     byId('startup-status').textContent = text;
@@ -47,10 +48,15 @@
     toggle.disabled = !row.canToggle;
     toggle.addEventListener('click', function () {
       toggle.disabled = true;
+      var next = !row.isEnabled;
+      var expected = row.name + ' will ' + (next ? 'start' : 'not start') + ' with Windows.';
       S.tauriInvoke('startup_toggle', {
-        request: JSON.stringify({ id: row.id, enabled: !row.isEnabled })
+        request: JSON.stringify({ id: row.id, enabled: next })
       }).then(function (result) {
         var payload = JSON.parse(result);
+        if (payload.statusMessage === expected) {
+          lastUndo = { id: row.id, name: row.name, enabled: row.isEnabled };
+        }
         render(payload);
         status(payload.statusMessage || 'Startup entry updated.');
       }).catch(function (err) {
@@ -96,6 +102,9 @@
     byId('startup-filter').value = payload.filter;
     byId('startup-filter').disabled = false;
     byId('startup-baseline').disabled = false;
+    var undo = byId('startup-undo');
+    undo.disabled = lastUndo === null;
+    undo.textContent = lastUndo ? ('Undo: ' + lastUndo.name) : 'Undo';
     if (payload.statusMessage) {
       status(payload.statusMessage);
     }
@@ -164,6 +173,37 @@
   byId('startup-refresh').addEventListener('click', refresh);
   byId('startup-filter').addEventListener('change', filter);
   byId('startup-baseline').addEventListener('click', setBaseline);
+  byId('startup-undo').addEventListener('click', function () {
+    if (!lastUndo) { return; }
+    var undo = lastUndo;
+    lastUndo = null;
+    S.tauriInvoke('startup_toggle', {
+      request: JSON.stringify({ id: undo.id, enabled: undo.enabled })
+    }).then(function (result) {
+      var payload = JSON.parse(result);
+      var expected = undo.name + ' will ' + (undo.enabled ? 'start' : 'not start') + ' with Windows.';
+      if (payload.statusMessage === expected) {
+        payload.statusMessage = 'Undid the change to ' + undo.name + '.';
+      } else {
+        lastUndo = undo;
+      }
+      render(payload);
+      status(payload.statusMessage || 'Undid the change to ' + undo.name + '.');
+    }).catch(function (err) {
+      lastUndo = undo;
+      var button = byId('startup-undo');
+      button.disabled = false;
+      button.textContent = 'Undo: ' + undo.name;
+      status(String(err));
+    });
+  });
+  byId('startup-open-settings').addEventListener('click', function () {
+    S.tauriInvoke('startup_open_settings').then(function (result) {
+      status(result);
+    }).catch(function (err) {
+      status('Could not open Windows startup settings: ' + String(err));
+    });
+  });
   byId('boot-refresh').addEventListener('click', refreshBoot);
 
   S.showStartupCard = showCard;

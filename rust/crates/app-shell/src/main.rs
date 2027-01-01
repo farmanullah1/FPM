@@ -357,6 +357,20 @@ fn open_data_target(target: String) -> Result<String, String> {
     settings_page::open_data_target(&target)
 }
 
+/// Open Windows Startup settings (`ms-settings:startupapps`).
+#[tauri::command]
+fn startup_open_settings() -> Result<String, String> {
+    crate::protection_win::open_uri("ms-settings:startupapps")?;
+    Ok("Opened Windows startup settings.".to_owned())
+}
+
+/// Open the Recycle Bin through Explorer (Undo Center, matching C#).
+#[tauri::command]
+fn undo_open_recycle_bin() -> Result<String, String> {
+    crate::protection_win::open_uri("shell:RecycleBinFolder")?;
+    Ok("Opened the Recycle Bin.".to_owned())
+}
+
 /// Open one fixed About link in the default browser (card V10-R3-11).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -1477,6 +1491,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             settings_update,
             settings_reset_section,
             open_data_target,
+            startup_open_settings,
+            undo_open_recycle_bin,
             open_about_link,
             privacy_report,
             feedback_state,

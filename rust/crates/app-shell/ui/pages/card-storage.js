@@ -197,7 +197,11 @@
 ["section",{"class":"card","id":"undo-card","aria-labelledby":"undo-heading","hidden":""},[
   ["h2",{"id":"undo-heading"},"Undo Center"],
   ["p",{"class":"subtitle"},"Shows what FPM can give back: quarantined files, protected paths, recent cleanup runs, the Recycle Bin size and the restore timeline."],
-  ["button",{"id":"undo-refresh","type":"button"},"Refresh Undo Center"],
+  ["div",{"class":"inline-controls"},[
+    ["button",{"id":"undo-refresh","type":"button"},"Refresh Undo Center"],
+    ["button",{"id":"undo-open-recycle","type":"button"},"Open Recycle Bin"],
+    ["button",{"id":"undo-open-reports","type":"button"},"Open reports folder"]
+  ]],
   ["p",{"id":"undo-status","class":"status","role":"status"}],
   ["h3",{},"Quarantine"],
   ["p",{"id":"undo-quarantine-summary","class":"status","role":"status"}],

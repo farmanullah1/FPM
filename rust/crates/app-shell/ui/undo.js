@@ -185,6 +185,20 @@
     }
   }
 
+  document.getElementById('undo-open-recycle').addEventListener('click', function () {
+    S.tauriInvoke('undo_open_recycle_bin').then(function (message) {
+      setText(statusEl, message);
+    }).catch(function (err) {
+      setText(statusEl, 'The Recycle Bin could not be opened: ' + String(err));
+    });
+  });
+  document.getElementById('undo-open-reports').addEventListener('click', function () {
+    S.tauriInvoke('open_data_target', { target: 'reports' }).then(function (message) {
+      setText(statusEl, message);
+    }).catch(function (err) {
+      setText(statusEl, 'The reports folder could not be opened: ' + String(err));
+    });
+  });
   refreshButton.addEventListener('click', refresh);
   restorePointButton.addEventListener('click', requestRestorePoint);
   S.showUndoCard = showUndoCard;

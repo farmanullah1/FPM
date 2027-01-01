@@ -14,7 +14,9 @@
       ["option",{"value":"Disabled"},"Disabled"],
       ["option",{"value":"New"},"New"]
     ]],
-    ["button",{"id":"startup-baseline","type":"button","disabled":""},"Set baseline"]
+    ["button",{"id":"startup-baseline","type":"button","disabled":""},"Set New baseline"],
+    ["button",{"id":"startup-undo","type":"button","disabled":""},"Undo"],
+    ["button",{"id":"startup-open-settings","type":"button"},"Open Windows startup settings"]
   ]],
   ["p",{"id":"startup-status","class":"status","role":"status"},"Not refreshed yet"],
   ["ul",{"id":"startup-apps","class":"cleanup-rows","aria-label":"Startup apps"}],

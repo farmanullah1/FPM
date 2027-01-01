@@ -334,6 +334,7 @@ pub fn open_data_target(target: &str) -> Result<String, String> {
         "logs" => base.join("logs"),
         "feedback" => base.join("feedback"),
         "backups" => base.join("Backups"),
+        "reports" => base.join("reports"),
         _ => return Err(format!("unknown folder target: {target}")),
     };
     std::fs::create_dir_all(&path).map_err(|error| error.to_string())?;
