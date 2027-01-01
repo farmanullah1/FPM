@@ -340,7 +340,7 @@ vector.
 |---|---|---|---|
 | Start with Windows | General toggle writes the HKCU Run value | Read-only disabled checkbox that shows the saved value; the note says the Run key write is not ported | `fpm-win` registry helpers are read-only; a typed writer needs the plan executor card |
 | Notifications and quiet mode | Quiet mode, quiet hours, full-screen preference and per-type switches | The Notifications section says quiet mode and notification switches are not in the Rust settings file yet and that the shell shows no tray notifications | The Rust settings model has no quiet-mode fields yet |
-| Desktop toolbar | Floating toolbar window with follow-desktops and a global hotkey | The four preferences are saved; the section says the floating toolbar is not built in the Rust shell | Toolbar window not ported |
+| Desktop toolbar | Floating toolbar window with follow-desktops and a global hotkey | The four preferences are saved; Toolbox `Show floating toolbar` opens a live borderless always-on-top window. Follow-desktops, edge snapping and the global hotkey are not built | Window exists; desktop-follow, snapping and hotkey are deferred |
 | Features reset | Reset section turns off debloat, downloads features and the text selection toolbar | Reset for Features is refused with a message that points to the Features card | Feature choices live in the Features card and need dependency handling |
 | Feedback page | Native screenshot picker; Open GitHub issue saves the bundle then opens the browser URL | Typed screenshot path is validated and copied into the same folder; Open GitHub issue saves the bundle then opens the URL through `explorer.exe` | No native picker binding; the audit checked Save bundle and the file contents but did not click Open GitHub issue |
 | Diagnostic preview | Real .NET counters, runtime and Windows description | Preview reports FPM process counters Unavailable with the reason "FPM process counters are not measured in the Rust build.", the runtime as Rust, and Windows description Unavailable | No Rust counter sampler yet; the privacy line and structure match the oracle |
@@ -365,8 +365,8 @@ vector.
 | Capture & Act surface | Separate `AiToolWindow` with region capture, text cleaner, units, colors, hash, resize, focus and OCR tabs | `capture` page with the same tool tabs; Home Capture & Act card opens it | Rust uses a normal page instead of a separate tool window; layout is a single page |
 | Region capture | Floating region window reads OCR text after the drag | Overlay draws the captured screen, crops the dragged rectangle to `<data>/captures/capture-*.png` | No OCR text after the crop; OCR tab says Unavailable because Windows OCR is not bound |
 | Text selection toolbar | Global selection surface | Preference is saved by `toolbox_set_text_selection` | The selection surface is not built |
-| Floating toolbar | Desktop toolbar window with the saved layout | Layout editor and `toolbox.layout.json` in the C# shape; preference is saved | The floating toolbar window is not built |
-| Notifications | Windows tray balloon plus an in-app centre | Header bell opens the in-page centre with the persisted newest-50 history; deep cleanup pushes a cleanup entry | No Windows toast/tray balloon; no other event pushes yet |
+| Floating toolbar | Desktop toolbar window with the saved layout | Layout editor and `toolbox.layout.json` in the C# shape; Toolbox `Show floating toolbar` opens a live borderless window at the top-right of the monitor | Window opens live; follow-desktops, edge snapping and the global hotkey remain deferred |
+| Notifications | Windows tray balloon plus an in-app centre | Header bell opens the in-page centre with the persisted newest-50 history; deep cleanup pushes a cleanup entry; Organizer uses the in-app toast stack | No Windows tray balloon; in-app toasts are wired for Organizer actions only |
 | Image resize | PNG/JPG/BMP with a quality setting | PNG/JPG/BMP output; the quality value is validated but GDI+ ignores it | JPG quality has no effect |
 | Focus timer | Lives in the tool window | Lives on the Capture & Act page and stops when the app closes | No global or background timer |
 | Cleanup center | Home cleanup hub | Already ported by the storage cleanup card (R2-05); the deep-cleanup report and undo remain there | No new Cleanup center surface in this card |
@@ -374,8 +374,8 @@ vector.
 
 ## Not checked in V10-R3-12
 
-- Floating toolbar window, text selection toolbar surface, tray/Windows toast notifications and OCR
-  (not built).
+- Text selection toolbar surface, tray/Windows toast notifications and OCR (not built).
+- Floating toolbar desktop-follow, edge snapping and global hotkey (not built).
 - A cleanup-complete notification from a real deep cleanup (the hook exists; the audit did not run
   cleanup).
 - Image resize with a real image file, and the color pick by a real mouse click on the overlay.
@@ -634,6 +634,20 @@ audio mute/restore from tray or hotkey.
 |---|---|---|---|
 | Pure coach-mark tour catalog, move & state rules | `TourCatalog.Steps`, `TourPlan.Move`, `TourViewModel` | `fpm-app-shell/src/onboarding_tour.rs` | Verified against `contracts/golden/fpm-onboarding/onboarding-tour.json` (51/51 unit/golden tests) |
 | Live onboarding window, coach-mark overlay & splash | `OnboardingWindow`, `TourOverlay`, `SplashWindow` | Pure logic ported; live overlay and first-run onboarding UI remain for follow-up UI wiring | Never closes an owner-started `FPM.exe --toolbar-only` |
+
+## Smart Folder Organizer, floating toolbar, toasts (docs update 2026-12-31)
+
+| Area | Behaviour | Why / proof |
+|---|---|---|
+| Smart Folder Organizer | Rust page card: choose a folder, preview top-level loose files grouped by extension, approve the move, then undo from a saved manifest. Refuses system roots and skips hidden, dot and symlink entries. | New first-party Rust feature (no C# oracle in `app/src`); unit tests cover safe move and undo; not in the owner matrix yet until row 15 is run. |
+| Floating toolbar | Live Tauri borderless always-on-top window (`toolbar_window.rs`, `ui/toolbar.html`), opened from Toolbox. Fixed top-right position. | Live window only; follow-desktops, edge snapping, tuck and global hotkey are not built. |
+| Toasts | Reusable in-app toast stack with 6 s auto-dismiss, hover pause, close and optional Undo (`ui/toasts.js`). Wired to Organizer preview/apply/undo. | In-app only; no Windows tray balloon. The UI was not viewed in Light/Dark screenshots in this docs update. |
+
+## Not checked in this docs update
+
+- Live Organizer move/undo against real user folders (unit tests use temp folders).
+- Floating toolbar window placement on mixed-DPI monitors and multiple desktops.
+- Toast behavior with a screen reader and in Light/Dark themes.
 
 ## Not checked in V10-R6-05
 

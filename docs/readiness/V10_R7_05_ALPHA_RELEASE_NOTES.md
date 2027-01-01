@@ -13,7 +13,8 @@ First side-by-side alpha build of the **Rust + Tauri 2 + WebView2** port of Farm
 - **22 shell UIA audit scripts** passing for core pages, Cleanup, Storage, Process, Startup, Health, Protection, Restore/Troubleshoot, Agents, Sensors, Apps, Settings, Toolbox/Capture, Audio Guard, Debloat, Android, and Downloads.
 - **Debloat catalog validated (`V10-DB-01` / `V10-DB-02`)**: **94** Windows tweaks, **160** apps, `Microsoft.PCManager` explicitly excluded as protected, **0** validator errors.
 - **Safety laws intact**: `unsafe` isolated to `fpm-win` (L30), zero unapproved network dependencies in 20 guarded crates (L35), debloat & optional Downloads sub-features off by default.
-- **Known deferred items**: Documents suite (`tools.documents`, Phase R9), full MDM Downloads sub-features (Phase R8), and live secondary floating toolbar/tour/dialog windows.
+- **Post-R7 additions**: Smart Folder Organizer (preview → approve → move → undo manifest), a live borderless always-on-top floating toolbar window, and a reusable 6 s undo-capable in-app toast stack (wired to Organizer actions).
+- **Known deferred items**: Documents suite (`tools.documents`, Phase R9), full MDM Downloads sub-features (Phase R8), guided tour overlay/onboarding, ExitDialog/CrashDialog, tray balloon notifications, and toolbar follow-desktops/snapping/hotkey.
 
 ## Assets & Checksums
 

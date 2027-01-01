@@ -5506,3 +5506,14 @@ Card V10-R7-04 needs the owner to run the checklist on real hardware or a dispos
 |---|---|---|
 | Repo audit | `python tools/repo-audit.py` | **0 errors / 306 warnings** (2387 files) |
 | Hardware matrix | not run by agent | **Pending owner** — no real Bluetooth/audio hardware, USB ADB phone or disposable VM used |
+
+
+---
+
+# V10-R7-05 draft + parity docs sync (2026-12-31)
+
+Synced release notes and port-difference docs with the post-R7 Organizer, live floating toolbar window and in-app toast stack. V10-R7-04 remains waiting for the owner.
+
+| Check | Command | Result |
+|---|---|---|
+| Repo audit | `python tools/repo-audit.py` | **0 errors / 306 warnings** (2387 files) |

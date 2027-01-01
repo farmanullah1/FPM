@@ -140,7 +140,7 @@ All **74** typed fields plus `#[serde(flatten)] pub extra` (preserves unknown C#
 | Live `fpm-downloads.exe` spawn & pipe I/O | Packaging (R7-03) | Restart policy & handshake golden-verified; awaits packaged sidecar binary |
 | Live `fpm-nmhost.exe` HKCU install in real browsers | Owner matrix (R7-04) | Service & HKCU helpers ported; requires packaged `fpm-nmhost.exe` and browser load |
 | Live taskbar Jump List COM, `SHOW:` pipe, `Ctrl+Alt+Shift+H` | Follow-up shell wiring | Pure catalogs & rules golden-verified in R6-01 |
-| Live floating toolbar secondary window & `--toolbar-only` | Follow-up shell wiring | Pure docking & ring math golden-verified in R6-02; editor UI verified in R6-03 |
-| Live ExitDialog / CrashDialog / UndoToast UI | Follow-up shell wiring | Pure policies & formatting golden-verified in R6-04 |
+| Floating toolbar follow-desktops, edge snapping, global hotkey & `--toolbar-only` | Follow-up shell wiring | Live borderless window exists (top-right fixed position); pure docking & ring math golden-verified in R6-02; editor UI verified in R6-03 |
+| Live ExitDialog / CrashDialog UI | Follow-up shell wiring | Pure policies & formatting golden-verified in R6-04; the in-app toast stack is live for Organizer actions only |
 | Live Coach-mark tour overlay / Onboarding / Splash | Follow-up shell wiring | Pure catalog & state tracker golden-verified in R6-05 |
 | Pre-existing `rquickjs-sys 0.14.0` advisory in `mdm-engine` | Owner / upstream sync | Present at HEAD before R4-06..R6-05 |
