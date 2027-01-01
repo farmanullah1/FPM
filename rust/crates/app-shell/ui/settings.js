@@ -121,6 +121,7 @@
     startBox.disabled = v.startWithWindowsEditable === false;
     byId('settings-start-windows-blocked').textContent =
       v.startWithWindowsEditable === false ? (v.startWithWindowsBlockedNote || '') : '';
+    byId('settings-hotkey-status').textContent = v.hotkeyStatusText || '';
     renderAbout();
     renderTips();
   }

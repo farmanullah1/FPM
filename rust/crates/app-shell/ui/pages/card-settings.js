@@ -163,7 +163,7 @@
     ["label",{"for":"settings-floating-toolbar"},"Show desktop toolbar"],
     ["input",{"id":"settings-floating-toolbar","type":"checkbox","data-setting":"showFloatingToolbar","data-kind":"bool"}]
   ]],
-  ["p",{"class":"note"},"The floating toolbar stays on top of other windows and shows live memory with Boost and Open buttons. The follows-desktops and global-hotkey options are saved for parity; those hooks are not built in the Rust shell yet."],
+  ["p",{"class":"note"},"The floating toolbar stays on top of other windows and shows live memory with Boost and Open buttons. The follows-desktops options are saved; those hooks are not built in the Rust shell yet."],
   ["div",{"class":"row"},[
     ["label",{"for":"settings-toolbar-desktops"},"Toolbar follows virtual desktops"],
     ["input",{"id":"settings-toolbar-desktops","type":"checkbox","data-setting":"toolbarFollowDesktops","data-kind":"bool"}]
@@ -173,9 +173,10 @@
     ["input",{"id":"settings-main-desktops","type":"checkbox","data-setting":"mainWindowFollowDesktops","data-kind":"bool"}]
   ]],
   ["div",{"class":"row"},[
-    ["label",{"for":"settings-hotkey"},"Global hotkey"],
+    ["label",{"for":"settings-hotkey"},"Global hotkey (Ctrl+Alt+Shift+H)"],
     ["input",{"id":"settings-hotkey","type":"checkbox","data-setting":"globalHotkeyEnabled","data-kind":"bool"}]
-  ]]
+  ]],
+  ["p",{"class":"note","id":"settings-hotkey-status","role":"status"},""]
 ]],
 ["section",{"class":"card","id":"settings-cleanup-card","data-section":"cleanup","aria-labelledby":"settings-cleanup-heading","hidden":""},[
   ["div",{"class":"card-head"},[

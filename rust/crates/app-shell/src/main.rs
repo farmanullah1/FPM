@@ -72,6 +72,7 @@ mod downloads_view;
 mod feedback_page;
 mod files;
 mod files_state;
+mod global_hotkey;
 mod health;
 mod health_async;
 mod health_data;
@@ -362,26 +363,30 @@ fn set_language(request: String) -> Result<String, String> {
 /// Settings page state: sections, persisted values, About data and Home tips (card V10-R3-11).
 #[tauri::command]
 fn settings_state() -> String {
-    settings_page::settings_state()
+    global_hotkey::with_status(settings_page::settings_state())
 }
 
 /// Apply typed Settings changes and return fresh Settings state (card V10-R3-11).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
 fn settings_update(
+    app: tauri::AppHandle,
     state: tauri::State<'_, audio_guard::AudioGuardState>,
     request: String,
 ) -> Result<String, String> {
     let result = settings_page::settings_update(&request)?;
     audio_guard_commands::refresh_from_settings(&state);
-    Ok(result)
+    global_hotkey::refresh(&app);
+    Ok(global_hotkey::with_status(result))
 }
 
 /// Restore one Settings section's defaults (card V10-R3-11).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
-fn settings_reset_section(request: String) -> Result<String, String> {
-    settings_page::settings_reset_section(&request)
+fn settings_reset_section(app: tauri::AppHandle, request: String) -> Result<String, String> {
+    let result = settings_page::settings_reset_section(&request)?;
+    global_hotkey::refresh(&app);
+    Ok(global_hotkey::with_status(result))
 }
 
 /// Open one of FPM's own data folders (card V10-R3-11).
@@ -1760,6 +1765,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let state = app.state::<audio_guard::AudioGuardState>();
             audio_guard_commands::initialize(&state, app.handle());
             audio_guard::start_at_launch(&state);
+            global_hotkey::refresh(app.handle());
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
                 if background || toolbar_only {

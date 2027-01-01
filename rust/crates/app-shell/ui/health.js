@@ -317,4 +317,18 @@
   byId('health-score-refresh').addEventListener('click', refreshScore);
 
   S.showHealthCards = showCards;
+  S.runHealthCheck = runCheck;
+
+  if (window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen) {
+    window.__TAURI__.event.listen('fpm-open-health', function () {
+      if (!featureOn()) {
+        if (typeof S.showToast === 'function') {
+          S.showToast('Health check is turned off in Features.', { kind: 'info' });
+        }
+        return;
+      }
+      if (typeof S.navigate === 'function') { S.navigate('home'); }
+      runCheck();
+    });
+  }
 })();

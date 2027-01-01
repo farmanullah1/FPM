@@ -29,7 +29,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] B4 readiness: Settings Run readiness check runs five live read-only checks (data folder, system drive, helper, cleanup rules, registry) and lists Passed or Needs attention rows.
 - [x] B4 splash: launch overlay shows the brand mark, version and first-run welcome for at least 600 ms (max 3 s), skips on click or Esc, and obeys Show splash screen, `--no-splash`, `--background` and Reduce motion.
 - [x] B4 onboarding: first-run overlay offers theme, toolbar and preview-only schedule choices with Skip or Show me around; Show me around applies the draft, opens the feature chooser if needed, then starts the tour.
-- [ ] Remaining B4: follows-desktops, global hotkey, tray and exit/crash dialogs.
+- [x] B4 global hotkey: Ctrl+Alt+Shift+H registers system-wide when enabled, shows the main window, opens Home and runs the Health check; Settings shows live status (On, Off or Unavailable) and applies changes at once.
+- [ ] Remaining B4: follows-desktops, tray and exit/crash dialogs.
 ## B0 Setup (done)
 
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
@@ -47,14 +48,13 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - `cargo fmt --all -- --check`: clean.
 - `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`: 0 warnings / 0 errors.
 - `cargo test -p fpm-app-shell --locked`: 56/56 pass.
-- `node --check` on changed JS files; DOM smoke test passes (876 ids).
+- `node --check` on changed JS files; DOM smoke test passes (877 ids).
 - `repo-audit.py`: 0 errors / 762 warnings.
 - `cargo test -p fpm-win --locked`: 3/3 pass.
 
 ## Next
 - Real Tauri visual check (B1/B2 and Restore rows); finish remaining B3 page rows if needed.
 - Continue B4 remaining shell surfaces, then B5–B7 per the v11 plan.
-
 ## Blockers
 
 - None for coding. Owner hardware matrix (V10-R7-04) still owner-gated.
