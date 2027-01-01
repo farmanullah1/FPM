@@ -13,6 +13,7 @@
   var scoreLoaded = false;
   var payload = null;
   var busy = false;
+  var pollTimer = null;
 
   function featureOn() {
     var match = (state.features || []).filter(function (f) {
@@ -122,6 +123,9 @@
 
   function render(data) {
     payload = data;
+    var running = data.running === true;
+    byId('health-check-run').disabled = running;
+    byId('health-check-cancel').hidden = !running;
     byId('health-check-status').textContent = data.statusMessage || 'Not checked yet.';
     byId('health-check-previous').textContent = data.previousCheckText || '';
     if (byId('home-health-last')) {
@@ -129,6 +133,20 @@
     }
     var list = byId('health-check-stages');
     list.innerHTML = '';
+    if (running) {
+      var runningRow = document.createElement('li');
+      runningRow.className = 'cleanup-row';
+      var runningTitle = document.createElement('strong');
+      runningTitle.textContent = 'Checking your PC\u2026';
+      runningRow.appendChild(runningTitle);
+      list.appendChild(runningRow);
+      byId('health-check-verdict').hidden = true;
+      byId('health-check-cards').innerHTML = '';
+      byId('health-check-report').hidden = true;
+      byId('health-check-optimize').disabled = true;
+      byId('health-check-export').disabled = true;
+      return;
+    }
     if (data.report && data.report.stages) {
       data.report.stages.forEach(function (stage) { list.appendChild(stageRow(stage)); });
       byId('health-check-verdict').hidden = !data.verdict;
@@ -167,21 +185,33 @@
     return function (err) {
       busy = false;
       byId('health-check-run').disabled = false;
+      byId('health-check-cancel').hidden = true;
       byId('health-check-status').textContent = prefix + ' ' + String(err);
     };
   }
 
-  function call(command, args) {
-    if (busy) { return; }
-    busy = true;
-    S.tauriInvoke(command, args || {})
+  function stopPoll() {
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+  }
+
+  function pollState() {
+    stopPoll();
+    S.tauriInvoke('health_state')
       .then(function (result) {
-        busy = false;
-        byId('health-check-run').disabled = false;
+        var data = JSON.parse(result);
         loaded = true;
-        render(JSON.parse(result));
+        render(data);
+        if (data.running === true) {
+          pollTimer = setTimeout(pollState, 250);
+        } else {
+          busy = false;
+          byId('health-check-run').disabled = false;
+        }
       })
-      .catch(fail('Health check failed:'));
+      .catch(fail('Could not read health check state:'));
   }
 
   function refreshScore() {
@@ -202,8 +232,13 @@
   function loadCheck() {
     S.tauriInvoke('health_state')
       .then(function (result) {
+        var data = JSON.parse(result);
         loaded = true;
-        render(JSON.parse(result));
+        render(data);
+        if (data.running === true) {
+          busy = true;
+          pollState();
+        }
       })
       .catch(function (err) {
         byId('health-check-status').textContent = 'Could not read health check state: ' + String(err);
@@ -214,16 +249,24 @@
     if (busy) { return; }
     busy = true;
     byId('health-check-run').disabled = true;
-    byId('health-check-status').textContent = 'Running the seven checks…';
     byId('health-check-status').textContent = 'Checking your PC…';
     S.tauriInvoke('health_run')
       .then(function (result) {
-        busy = false;
-        byId('health-check-run').disabled = false;
+        var data = JSON.parse(result);
         loaded = true;
-        render(JSON.parse(result));
+        render(data);
+        pollState();
       })
       .catch(fail('Health check failed:'));
+  }
+
+  function cancelCheck() {
+    S.tauriInvoke('health_cancel')
+      .then(function (result) {
+        render(JSON.parse(result));
+        pollState();
+      })
+      .catch(fail('Could not cancel the health check:'));
   }
 
   function exportReport() {
@@ -268,6 +311,7 @@
   }
 
   byId('health-check-run').addEventListener('click', runCheck);
+  byId('health-check-cancel').addEventListener('click', cancelCheck);
   byId('health-check-export').addEventListener('click', exportReport);
   byId('health-check-optimize').addEventListener('click', optimize);
   byId('health-score-refresh').addEventListener('click', refreshScore);

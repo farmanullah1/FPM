@@ -71,6 +71,7 @@ mod feedback_page;
 mod files;
 mod files_state;
 mod health;
+mod health_async;
 mod health_data;
 mod health_json;
 mod health_win;
@@ -411,11 +412,18 @@ fn health_state(state: tauri::State<'_, health::HealthState>) -> Result<String, 
     health::health_state(&state)
 }
 
-/// Run the seven health checks synchronously and return the report payload.
+/// Start the seven health checks and return the running state.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
 fn health_run(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
-    health::health_run(&state)
+    health_async::health_start(&state)
+}
+
+/// Cancel the active health check at the next stage boundary.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn health_cancel(state: tauri::State<'_, health::HealthState>) -> Result<String, String> {
+    health_async::health_cancel(&state)
 }
 
 /// Refresh only the health score from live readings.
@@ -1458,6 +1466,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             cleanup_apply_agent_request,
             health_state,
             health_run,
+            health_cancel,
             health_score_refresh,
             health_toggle_card,
             health_optimize,

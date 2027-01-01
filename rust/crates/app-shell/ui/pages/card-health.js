@@ -23,11 +23,12 @@
   ["p",{"id":"health-check-previous","class":"note"}],
   ["div",{"class":"inline-controls"},[
     ["button",{"id":"health-check-run","type":"button"},"Run health check"],
+    ["button",{"id":"health-check-cancel","type":"button","hidden":""},"Cancel"],
     ["button",{"id":"health-check-optimize","type":"button","disabled":""},"Optimize now"],
     ["button",{"id":"health-check-export","type":"button","disabled":""},"Export report"]
   ]],
   ["p",{"id":"health-check-status","class":"status","role":"status"},"Not checked yet."],
-  ["p",{"class":"note"},"The check runs synchronously on this press and cannot be cancelled midway. Network and Default settings report Unavailable in this build."],
+  ["p",{"class":"note"},"Cancel stops the check at the next stage boundary and marks the report Incomplete. Network and Default settings report Unavailable in this build."],
   ["ul",{"id":"health-check-stages","class":"cleanup-rows","aria-label":"Health check stages"}],
   ["div",{"id":"health-check-verdict","hidden":""},[
     ["h3",{"id":"health-check-verdict-title"}],

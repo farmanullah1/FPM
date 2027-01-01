@@ -9,26 +9,27 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use fpm_cleanup::{HealthCleanupRequest, HealthStage as CleanupStage};
 use fpm_system::{
-    HealthCheckProbe, HealthCheckReport, HealthCheckRunner, HealthResultCard,
-    HealthScoreCalculator, HealthScoreReport, HealthStage, HealthVerdict, ProbeResult,
-    SCORE_UNAVAILABLE_BAND, SCORE_UNAVAILABLE_MESSAGE, build_health_cards, build_health_markdown,
-    export_file_stamp, local_minute_of_timestamp, previous_check_text,
+    HealthCheckReport, HealthResultCard, HealthScoreCalculator, HealthScoreReport, HealthStage,
+    HealthVerdict, SCORE_UNAVAILABLE_BAND, SCORE_UNAVAILABLE_MESSAGE, build_health_markdown,
+    export_file_stamp, previous_check_text,
 };
 use serde_json::{Value, json};
 
 use crate::health_data;
 use crate::health_json;
 
-struct Session {
-    report: Option<HealthCheckReport>,
-    score: Option<HealthScoreReport>,
-    verdict: Option<HealthVerdict>,
-    cards: Vec<HealthResultCard>,
-    checked_at: Option<String>,
-    export_path: Option<String>,
-    ticked_space: bool,
-    previous_text: String,
-    status_message: String,
+pub(crate) struct Session {
+    pub(crate) report: Option<HealthCheckReport>,
+    pub(crate) score: Option<HealthScoreReport>,
+    pub(crate) verdict: Option<HealthVerdict>,
+    pub(crate) cards: Vec<HealthResultCard>,
+    pub(crate) checked_at: Option<String>,
+    pub(crate) export_path: Option<String>,
+    pub(crate) ticked_space: bool,
+    pub(crate) previous_text: String,
+    pub(crate) status_message: String,
+    pub(crate) running: bool,
+    pub(crate) cancel: Arc<AtomicBool>,
 }
 
 impl Default for Session {
@@ -43,25 +44,34 @@ impl Default for Session {
             ticked_space: false,
             previous_text: String::new(),
             status_message: "Not checked yet.".to_owned(),
+            running: false,
+            cancel: Arc::new(AtomicBool::new(false)),
         }
     }
 }
 
 /// Shell state shared by the Home health commands.
-#[derive(Default)]
 pub struct HealthState {
-    inner: Mutex<Session>,
+    pub(crate) inner: Arc<Mutex<Session>>,
+}
+
+impl Default for HealthState {
+    fn default() -> Self {
+        Self {
+            inner: Arc::new(Mutex::new(Session::default())),
+        }
+    }
 }
 
 impl HealthState {
-    fn lock(&self) -> Result<MutexGuard<'_, Session>, String> {
+    pub(crate) fn lock(&self) -> Result<MutexGuard<'_, Session>, String> {
         self.inner
             .lock()
             .map_err(|_| "The health check state is unavailable. Restart the app.".to_owned())
     }
 }
 
-fn now_local() -> String {
+pub(crate) fn now_local() -> String {
     #[cfg(windows)]
     {
         fpm_win::local_timestamp(SystemTime::now()).unwrap_or_default()
@@ -100,7 +110,7 @@ fn previous_local(utc: &str) -> Option<String> {
     }
 }
 
-fn load_previous_text() -> String {
+pub(crate) fn load_previous_text() -> String {
     let settings = crate::shell::settings_store().load().settings;
     let previous = settings
         .last_health_check_utc
@@ -113,8 +123,8 @@ fn load_previous_text() -> String {
     )
 }
 
-fn state_payload(session: &Session) -> Value {
-    health_json::state_json(
+pub(crate) fn state_payload(session: &Session) -> Value {
+    let mut value = health_json::state_json(
         session.report.as_ref(),
         session.verdict.as_ref(),
         session.score.as_ref(),
@@ -124,7 +134,10 @@ fn state_payload(session: &Session) -> Value {
         &session.previous_text,
         session.export_path.as_deref(),
         &session.status_message,
-    )
+    );
+    value["running"] = json!(session.running);
+    value["canCancel"] = json!(session.running);
+    value
 }
 
 /// Returns the Home health card payload without running the check.
@@ -135,104 +148,6 @@ fn state_payload(session: &Session) -> Value {
 pub fn health_state(state: &HealthState) -> Result<String, String> {
     let mut session = state.lock()?;
     session.previous_text = load_previous_text();
-    Ok(state_payload(&session).to_string())
-}
-
-fn probe<F>(stage: HealthStage, run: F) -> HealthCheckProbe
-where
-    F: FnMut(&AtomicBool) -> ProbeResult + 'static,
-{
-    HealthCheckProbe::new(stage, run)
-}
-
-/// Runs the seven checks synchronously and stores the finished report in settings and state.
-///
-/// # Errors
-///
-/// Returns a message when the state lock fails or the settings cannot be saved.
-pub fn health_run(state: &HealthState) -> Result<String, String> {
-    let data_dir = crate::shell::data_dir();
-    let readings = Arc::new(health_data::read_all(&data_dir));
-    let previous = load_previous_text();
-    let mut probes = Vec::new();
-    {
-        let readings = Arc::clone(&readings);
-        probes.push(probe(HealthStage::PcInformation, move |_| {
-            ProbeResult::Answered(health_data::pc_result(&readings))
-        }));
-    }
-    probes.push(probe(HealthStage::Network, |_| {
-        ProbeResult::Answered(health_data::network_result())
-    }));
-    {
-        let readings = Arc::clone(&readings);
-        probes.push(probe(
-            HealthStage::Space,
-            move |_| match health_data::space_result(&readings) {
-                Ok(result) => ProbeResult::Answered(result),
-                Err(message) => ProbeResult::Failed(message),
-            },
-        ));
-    }
-    {
-        let readings = Arc::clone(&readings);
-        probes.push(probe(
-            HealthStage::Apps,
-            move |_| match health_data::apps_result(&readings) {
-                Ok(result) => ProbeResult::Answered(result),
-                Err(message) => ProbeResult::Failed(message),
-            },
-        ));
-    }
-    {
-        let readings = Arc::clone(&readings);
-        probes.push(probe(HealthStage::UsageTraces, move |_| {
-            ProbeResult::Answered(health_data::usage_result(&readings))
-        }));
-    }
-    probes.push(probe(HealthStage::Defaults, |_| {
-        ProbeResult::Answered(health_data::defaults_result())
-    }));
-    {
-        let readings = Arc::clone(&readings);
-        probes.push(probe(HealthStage::Startup, move |_| {
-            ProbeResult::Answered(health_data::startup_result(&readings))
-        }));
-    }
-    let mut runner =
-        HealthCheckRunner::new(probes).map_err(|error| format!("Health check failed: {error}"))?;
-    let report = runner.run(&AtomicBool::new(false), &mut |_| {});
-    let score_report = HealthScoreCalculator::calculate(&health_data::score_inputs(&readings));
-    let cards = build_health_cards(&report);
-    let problems = cards.iter().filter(|card| card.is_problem).count();
-    let verdict = HealthVerdict::for_report(&report, Some(&score_report), problems);
-    let now_local = now_local();
-    let checked_at = local_minute_of_timestamp(&now_local);
-    let ticked_space = cards
-        .iter()
-        .any(|card| card.stage == HealthStage::Space && card.bytes > 0);
-
-    let store = crate::shell::settings_store();
-    let mut settings = store.load().settings;
-    settings.last_health_check_utc = Some(health_data::iso_utc_now());
-    verdict
-        .title
-        .clone_into(&mut settings.last_health_check_title);
-    verdict
-        .badge_word
-        .clone_into(&mut settings.last_health_check_status);
-    store.save(&settings).map_err(|error| error.to_string())?;
-
-    let mut session = state.lock()?;
-    session.status_message = format!("Checked at {}.", checked_at.clone().unwrap_or_default());
-    session.report = Some(report);
-    session.score = Some(score_report);
-    session.verdict = Some(verdict);
-    session.cards = cards;
-    session.checked_at = checked_at;
-    session.export_path = None;
-    session.ticked_space = ticked_space;
-    session.previous_text = previous;
     Ok(state_payload(&session).to_string())
 }
 
