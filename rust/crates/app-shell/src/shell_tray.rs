@@ -106,6 +106,28 @@ fn build_menu(
             .collect();
         Some(Submenu::with_items(app, "Pages", true, &refs)?)
     };
+    let windows = {
+        let mut window_items: Vec<MenuItem<Wry>> = Vec::new();
+        if crate::popout::health_surface_enabled() {
+            window_items.push(item(
+                app,
+                "shell-window:health-check",
+                "Health check",
+                true,
+            )?);
+        }
+        window_items.push(item(
+            app,
+            "shell-window:deep-cleanup",
+            "Deep cleanup",
+            true,
+        )?);
+        let refs: Vec<&dyn IsMenuItem<Wry>> = window_items
+            .iter()
+            .map(|entry| entry as &dyn IsMenuItem<Wry>)
+            .collect();
+        Submenu::with_items(app, "Windows", true, &refs)?
+    };
     let hide = if toolbar_only {
         Some(item(app, "shell-hide-toolbar", "Hide toolbar", true)?)
     } else {
@@ -120,6 +142,7 @@ fn build_menu(
     if let Some(entry) = &pages {
         refs.push(entry);
     }
+    refs.push(&windows);
     if let Some(entry) = &hide {
         refs.push(entry);
     }
@@ -200,6 +223,10 @@ fn boost_now(app: &AppHandle) {
 fn handle_menu(app: &AppHandle, id: &str) {
     if let Some(key) = id.strip_prefix("shell-page:") {
         open_page(app, key);
+        return;
+    }
+    if let Some(key) = id.strip_prefix("shell-window:") {
+        let _ = crate::popout::open_surface(app, key);
         return;
     }
     match id {

@@ -141,6 +141,7 @@
   ["p",{"class":"subtitle"},"Reads temporary files, caches and other cleanable folders. The scan does not delete anything. Files are removed only after you approve a plan; a dry run still changes nothing."],
   ["ol",{"id":"cleanup-steps","class":"cleanup-steps","aria-label":"Cleanup steps"}],
   ["button",{"id":"cleanup-scan","type":"button"},"Scan for cleanable files"],
+  ["button",{"id":"cleanup-open-window","type":"button"},"Open Deep cleanup window"],
   ["div",{"id":"cleanup-modes","class":"segmented","role":"group","aria-label":"Cleanup modes"}],
   ["div",{"class":"row"},[
     ["label",{"for":"cleanup-quarantine"},"Move files to quarantine so they can be restored"],

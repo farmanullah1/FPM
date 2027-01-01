@@ -30,11 +30,11 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] B4 splash: launch overlay shows the brand mark, version and first-run welcome for at least 600 ms (max 3 s), skips on click or Esc, and obeys Show splash screen, `--no-splash`, `--background` and Reduce motion.
 - [x] B4 onboarding: first-run overlay offers theme, toolbar and preview-only schedule choices with Skip or Show me around; Show me around applies the draft, opens the feature chooser if needed, then starts the tour.
 - [x] B4 global hotkey: Ctrl+Alt+Shift+H registers system-wide when enabled, shows the main window, opens Home and runs the Health check; Settings shows live status (On, Off or Unavailable) and applies changes at once.
-- [x] B4 tray and exit: tray has Open FPM, Boost now, Pages (filtered by Features), Hide toolbar in `--toolbar-only`, and Exit; close hides to tray only when Close to tray is on and the toolbar runs; Exit offers Exit everything, Exit but keep the toolbar or Cancel, with Remember my choice saved.
+- [x] B4 tray and exit: tray has Open FPM, Boost now, Pages (filtered by Features), Windows (Health check, Deep cleanup), Hide toolbar in `--toolbar-only`, and Exit; close hides to tray only when Close to tray is on and the toolbar runs; Exit offers Exit everything, Exit but keep the toolbar or Cancel, with Remember my choice saved.
 - [x] B4 pop-outs: a Pop out button on Process, Startup, Troubleshoot, Files, Downloads, Audio Guard, Deep uninstall, App updates and Storage opens that page in its own window, without the rail or custom title bar; a second click focuses the open window.
 - [x] B4 follows-desktops: a 500 ms follower uses the documented Windows virtual desktop API to move the main window or floating toolbar to the desktop you are viewing when the matching setting is on; hidden and minimised windows are left alone.
 - [x] B4 crash dialog: panics save a redacted local crash report and show a pending report dialog on the next launch; unhandled frontend errors show the dialog at once; Restart FPM or Close, nothing uploaded.
-- [ ] Remaining B4: dedicated Health check and Deep cleanup windows.
+- [x] B4 feature windows: Health check (940×560) and Deep cleanup (560×760) open in dedicated windows with compact headers; buttons on the Home and Storage cards plus tray Windows menu; a second request focuses the open window.
 ## B0 Setup (done)
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
 - [x] Token check `python tools/xaml-theme-to-tokens.py --repo . --check`: 0 colour diffs.
@@ -49,7 +49,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - `cargo fmt --all -- --check`: clean.
 - `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`: 0 warnings / 0 errors.
 - `cargo test -p fpm-app-shell --locked`: 56/56 pass.
-- `node --check` on changed JS files; DOM smoke test passes (877 ids).
+- `node --check` on changed JS files; DOM smoke test passes (879 ids).
 - `repo-audit.py`: 0 errors / 762 warnings.
 - `cargo test -p fpm-win --locked`: 3/3 pass.
 ## Next

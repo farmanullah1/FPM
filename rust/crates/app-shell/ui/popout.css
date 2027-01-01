@@ -48,3 +48,37 @@ body.popout-mode .content {
 body.popout-mode .page-header {
   padding-inline-end: 80px;
 }
+
+body.surface-health-check .content[data-page="home"],
+body.surface-deep-cleanup .content[data-page="storage"] {
+  display: block;
+  padding: 16px 20px;
+}
+
+body.surface-health-check .content[data-page="home"] > *:not(.page-header):not(#health-score-card):not(#health-check-card):not(#apps-confirm-bar),
+body.surface-deep-cleanup .content[data-page="storage"] > *:not(.page-header):not(#cleanup-card):not(#apps-confirm-bar) {
+  display: none !important;
+}
+
+body.surface-health-check .content[data-page="home"] > .page-header {
+  display: block;
+  padding-inline-end: 0;
+}
+
+body.surface-health-check #page-status,
+body.surface-health-check #page-note,
+body.surface-health-check #page-popout,
+body.surface-deep-cleanup #page-status,
+body.surface-deep-cleanup #page-note,
+body.surface-deep-cleanup #page-popout,
+body.surface-health-check #health-open-window,
+body.surface-deep-cleanup #cleanup-open-window {
+  display: none;
+}
+
+body.surface-health-check #health-score-card,
+body.surface-health-check #health-check-card,
+body.surface-deep-cleanup #cleanup-card {
+  max-width: none;
+  margin-bottom: 12px;
+}

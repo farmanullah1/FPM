@@ -25,7 +25,8 @@
     ["button",{"id":"health-check-run","type":"button"},"Run health check"],
     ["button",{"id":"health-check-cancel","type":"button","hidden":""},"Cancel"],
     ["button",{"id":"health-check-optimize","type":"button","disabled":""},"Optimize now"],
-    ["button",{"id":"health-check-export","type":"button","disabled":""},"Export report"]
+    ["button",{"id":"health-check-export","type":"button","disabled":""},"Export report"],
+    ["button",{"id":"health-open-window","type":"button"},"Open window"]
   ]],
   ["p",{"id":"health-check-status","class":"status","role":"status"},"Not checked yet."],
   ["p",{"class":"note"},"Cancel stops the check at the next stage boundary and marks the report Incomplete. Network reports Unavailable because the network allow-list allows no probe."],

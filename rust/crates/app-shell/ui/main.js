@@ -121,8 +121,13 @@
       var shellData = JSON.parse(results[1]);
       var popoutPage = typeof window.__FPM_POPOUT_PAGE__ === 'string'
         ? window.__FPM_POPOUT_PAGE__ : null;
+      var popoutSurface = typeof window.__FPM_POPOUT_SURFACE__ === 'string'
+        ? window.__FPM_POPOUT_SURFACE__ : null;
       if (popoutPage) {
         document.body.classList.add('popout-mode');
+        if (popoutSurface === 'health-check' || popoutSurface === 'deep-cleanup') {
+          document.body.classList.add('surface-' + popoutSurface);
+        }
         state.currentKey = popoutPage === 'memory' ? 'process' : popoutPage;
         state.chooserNeeded = false;
       }
@@ -130,6 +135,13 @@
         S.prepareOnboarding(popoutPage ? { onboardingNeeded: false } : shellData);
       }
       applyShellData(shellData);
+      if (popoutSurface === 'health-check') {
+        el.pageTitle.textContent = 'Health check';
+        el.pageSubtitle.textContent = 'Seven read-only checks across this PC';
+      } else if (popoutSurface === 'deep-cleanup') {
+        el.pageTitle.textContent = 'Deep cleanup';
+        el.pageSubtitle.textContent = 'Scan, review, then one confirm';
+      }
       if (!popoutPage) {
         if (typeof S.showSplash === 'function') {
           S.showSplash(shellData.splash);
