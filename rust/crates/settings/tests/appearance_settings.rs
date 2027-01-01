@@ -18,7 +18,7 @@ fn store() -> (TempDir, SettingsStore) {
 #[test]
 fn appearance_defaults_match_solar_gold() {
     let settings = AppSettings::default();
-    assert_eq!(settings.accent_color, "#F5A300");
+    assert_eq!(settings.accent_color, "#F59E0B");
     assert_eq!(settings.density, Density::Standard);
     assert_eq!(settings.font_scale_percent, 100);
     assert_eq!(settings.main_window_width, 1100.0);
@@ -98,7 +98,7 @@ fn csharp_density_numbers_and_missing_fields_are_read() {
     assert_eq!(loaded.settings.main_window_top, Some(34.0));
     assert!(loaded.settings.main_window_maximized);
     // Fields added in R1-09 fall back to their defaults.
-    assert_eq!(loaded.settings.accent_color, "#F5A300");
+    assert_eq!(loaded.settings.accent_color, "#F59E0B");
     assert_eq!(loaded.settings.font_scale_percent, 100);
     assert!(loaded.settings.remember_window_position);
 }

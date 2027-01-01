@@ -11,7 +11,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.features",
@@ -23,7 +24,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.about",
@@ -35,7 +37,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.language",
@@ -47,7 +50,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.undo-log",
@@ -59,7 +63,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.quick",
@@ -71,7 +76,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.deep",
@@ -83,7 +89,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.smart-wizard",
@@ -95,7 +102,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "clean.dev-artifacts",
@@ -107,7 +115,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.app-leftovers",
@@ -119,7 +128,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.duplicates",
@@ -131,7 +141,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "clean.duplicate-photos",
@@ -143,7 +154,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "clean.big-files",
@@ -158,7 +170,8 @@
       "requires": [],
       "pages": [
         "files"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "clean.context-menu",
@@ -170,7 +183,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "clean.browser",
@@ -182,7 +196,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "speed.boost",
@@ -194,7 +209,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "speed.processes",
@@ -209,7 +225,8 @@
       "requires": [],
       "pages": [
         "process"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "speed.startup",
@@ -224,7 +241,8 @@
       "requires": [],
       "pages": [
         "startup"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "speed.services",
@@ -236,7 +254,8 @@
       "risk": "high",
       "needs_admin": true,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "speed.tasks",
@@ -248,7 +267,8 @@
       "risk": "medium",
       "needs_admin": true,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "speed.storage",
@@ -263,7 +283,8 @@
       "requires": [],
       "pages": [
         "storage"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "speed.power",
@@ -275,7 +296,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "speed.toolbar",
@@ -287,7 +309,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "protect.health-check",
@@ -299,7 +322,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "protect.privacy",
@@ -311,7 +335,8 @@
       "risk": "medium",
       "needs_admin": true,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "protect.dns",
@@ -323,7 +348,8 @@
       "risk": "medium",
       "needs_admin": true,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "protect.guards",
@@ -335,7 +361,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "protect.audio-guard",
@@ -351,7 +378,8 @@
       "legacy_setting": "AudioGuardEnabled",
       "pages": [
         "audio-guard"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "protect.updates",
@@ -363,7 +391,8 @@
       "risk": "medium",
       "needs_admin": true,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "tools.toolbox",
@@ -378,7 +407,8 @@
       "requires": [],
       "pages": [
         "toolbox"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.organizer",
@@ -390,7 +420,8 @@
       "risk": "medium",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "tools.downloads",
@@ -405,7 +436,8 @@
       "requires": [],
       "pages": [
         "downloads"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.documents",
@@ -417,7 +449,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "tools.ai-local",
@@ -429,7 +462,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "tools.screenshots",
@@ -441,7 +475,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "advanced.debloat-windows",
@@ -457,7 +492,8 @@
       "legacy_setting": "WindowsDebloatEnabled",
       "pages": [
         "debloat"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "advanced.debloat-android",
@@ -473,7 +509,8 @@
       "legacy_setting": "AndroidDebloatEnabled",
       "pages": [
         "debloat"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "advanced.catalog-updates",
@@ -487,7 +524,8 @@
       "needs_network": true,
       "requires": [
         "advanced.debloat-windows"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "advanced.cli",
@@ -499,7 +537,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "advanced.update-checks",
@@ -511,7 +550,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": true,
-      "requires": []
+      "requires": [],
+      "available": false
     },
     {
       "id": "clean.ai-tools",
@@ -523,7 +563,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "tools.app-manager",
@@ -539,7 +580,8 @@
       "pages": [
         "apps",
         "deep-uninstall"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.app-updates",
@@ -554,7 +596,8 @@
       "requires": [],
       "pages": [
         "app-updates"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.troubleshoot",
@@ -569,7 +612,8 @@
       "requires": [],
       "pages": [
         "troubleshoot"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.capture-act",
@@ -581,7 +625,8 @@
       "risk": "low",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "tools.text-toolbar",
@@ -594,7 +639,8 @@
       "needs_admin": false,
       "needs_network": false,
       "requires": [],
-      "legacy_setting": "TextSelectionToolbarEnabled"
+      "legacy_setting": "TextSelectionToolbarEnabled",
+      "available": false
     },
     {
       "id": "tools.rules",
@@ -606,7 +652,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "tools.downloads-videos",
@@ -621,7 +668,8 @@
       "requires": [
         "tools.downloads"
       ],
-      "legacy_setting": "DownloadsVideosEnabled"
+      "legacy_setting": "DownloadsVideosEnabled",
+      "available": true
     },
     {
       "id": "tools.downloads-torrents",
@@ -636,7 +684,8 @@
       "requires": [
         "tools.downloads"
       ],
-      "legacy_setting": "DownloadsTorrentsEnabled"
+      "legacy_setting": "DownloadsTorrentsEnabled",
+      "available": true
     },
     {
       "id": "tools.downloads-api",
@@ -651,7 +700,8 @@
       "requires": [
         "tools.downloads"
       ],
-      "legacy_setting": "DownloadsLocalApiEnabled"
+      "legacy_setting": "DownloadsLocalApiEnabled",
+      "available": true
     },
     {
       "id": "tools.downloads-mcp",
@@ -666,7 +716,8 @@
       "requires": [
         "tools.downloads"
       ],
-      "legacy_setting": "DownloadsMcpEnabled"
+      "legacy_setting": "DownloadsMcpEnabled",
+      "available": true
     },
     {
       "id": "speed.memory",
@@ -681,7 +732,8 @@
       "requires": [],
       "pages": [
         "memory"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "speed.boot-time",
@@ -693,7 +745,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "speed.growth-watch",
@@ -705,7 +758,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "speed.sensors",
@@ -717,7 +771,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "speed.usage-tracking",
@@ -730,7 +785,8 @@
       "needs_admin": false,
       "needs_network": false,
       "requires": [],
-      "legacy_setting": "UsageTrackingEnabled"
+      "legacy_setting": "UsageTrackingEnabled",
+      "available": true
     },
     {
       "id": "protect.protection",
@@ -745,7 +801,8 @@
       "requires": [],
       "pages": [
         "protection"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "protect.restore",
@@ -760,7 +817,8 @@
       "requires": [],
       "pages": [
         "restore"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "tools.agents",
@@ -775,7 +833,8 @@
       "requires": [],
       "pages": [
         "agents"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "app.notifications",
@@ -787,7 +846,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.help",
@@ -799,7 +859,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": true
     },
     {
       "id": "app.feedback",
@@ -814,7 +875,8 @@
       "requires": [],
       "pages": [
         "feedback"
-      ]
+      ],
+      "available": true
     },
     {
       "id": "app.hotkey",
@@ -827,7 +889,8 @@
       "needs_admin": false,
       "needs_network": false,
       "requires": [],
-      "legacy_setting": "GlobalHotkeyEnabled"
+      "legacy_setting": "GlobalHotkeyEnabled",
+      "available": false
     },
     {
       "id": "app.quiet-mode",
@@ -839,7 +902,8 @@
       "risk": "none",
       "needs_admin": false,
       "needs_network": false,
-      "requires": []
+      "requires": [],
+      "available": false
     }
   ]
 }

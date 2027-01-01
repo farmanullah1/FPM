@@ -8,9 +8,9 @@
 use crate::contrast::{ContrastLevel, contrast_ratio};
 
 /// Solar-gold default accent (`data/design/tokens.json`).
-pub const DEFAULT_ACCENT: &str = "#F5A300";
+pub const DEFAULT_ACCENT: &str = "#F59E0B";
 /// Dark text used on light accents (matches the token `accent-text`).
-pub const DARK_ACCENT_TEXT: &str = "#121212";
+pub const DARK_ACCENT_TEXT: &str = "#18181B";
 /// White text used on dark accents.
 pub const LIGHT_ACCENT_TEXT: &str = "#FFFFFF";
 /// Minimum font scale percentage (80 %).
@@ -42,7 +42,7 @@ pub const ACCENT_PRESETS: &[AccentPreset] = &[
     AccentPreset {
         id: "solar-gold",
         name: "Solar gold",
-        hex: "#F5A300",
+        hex: "#F59E0B",
     },
     AccentPreset {
         id: "ocean",
@@ -190,7 +190,7 @@ pub fn check_accent(input: &str) -> AccentReport {
             ok: false,
             theme: fallback,
             ratio: 0.0,
-            reason: "Use a colour like #F5A300.".to_owned(),
+            reason: "Use a colour like #F59E0B.".to_owned(),
         };
     };
     let minimum = ContrastLevel::Body.minimum();
@@ -205,7 +205,7 @@ pub fn check_accent(input: &str) -> AccentReport {
                 ok: false,
                 theme,
                 ratio: 0.0,
-                reason: "Use a colour like #F5A300.".to_owned(),
+                reason: "Use a colour like #F59E0B.".to_owned(),
             };
         };
         if ratio < lowest {

@@ -89,7 +89,7 @@
     shell.setVar('--accent', appearance ? appearance.accent : pair.accent);
     shell.setVar('--accent-hover', appearance ? appearance.accentHover : pair.accent);
     shell.setVar('--accent-active', appearance ? appearance.accentActive : pair.accent);
-    shell.setVar('--accent-text', appearance ? appearance.accentText : tokens.dark.background);
+    shell.setVar('--accent-text', appearance ? appearance.accentText : pair.accent_text);
     shell.setVar('--bg', pair.background);
     shell.setVar('--surface', pair.surface);
     shell.setVar('--surface-hover', pair.surface_hover);
@@ -104,6 +104,10 @@
     shell.setVar('--warn-surface', pair.warn_surface);
     shell.setVar('--ok', pair.ok);
     shell.setVar('--ok-surface', pair.ok_surface);
+    shell.setVar('--rail', pair.rail);
+    shell.setVar('--accent-soft', pair.accent_soft);
+    shell.setVar('--link', pair.link);
+    shell.setVar('--track', pair.track);
     var density = appearance ? appearance.densityScale : 1;
     var scale = appearance ? appearance.fontScalePercent / 100 : 1;
     function scaled(value, factor) {

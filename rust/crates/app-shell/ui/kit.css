@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   FPM look kit: load after polish.css. Colours come from tokens only. */
+.fpm-ico3d { width: 28px; height: 28px; flex: 0 0 28px; }
+.nav-rail button { padding: 7px 12px; gap: 12px; font-size: 14px; }
+.content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content; gap: 14px; align-content: start; }
+.content > * { max-width: none; margin: 0; }
+.content > header, .content > .span-all { grid-column: 1 / -1; }
+.content > [hidden] { display: none; }
+.card { max-width: none; border-radius: 16px; padding: 18px; }
+input[type="checkbox"] { appearance: none; width: 40px; height: 22px; flex: 0 0 40px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--border);
+  position: relative; cursor: pointer; }
+input[type="checkbox"]::after { content: ""; position: absolute; top: 2px;
+  inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--surface); transition: inset-inline-start 120ms ease; }
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after { inset-inline-start: 20px; }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .content { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { input[type="checkbox"]::after { transition: none; } }

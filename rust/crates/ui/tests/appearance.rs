@@ -156,11 +156,11 @@ fn every_accent_preset_passes_the_contrast_gate() {
 
 #[test]
 fn solar_gold_uses_dark_text_and_light_accent_uses_white_text() {
-    assert_eq!(accent_text_for("#F5A300"), Some("#121212"));
+    assert_eq!(accent_text_for("#F59E0B"), Some("#18181B"));
     assert_eq!(accent_text_for("#0078D4"), Some("#FFFFFF"));
-    let gold = accent_theme("#f5a300").expect("valid accent");
-    assert_eq!(gold.accent, "#F5A300");
-    assert_eq!(gold.accent_text, "#121212");
+    let gold = accent_theme("#f59e0b").expect("valid accent");
+    assert_eq!(gold.accent, "#F59E0B");
+    assert_eq!(gold.accent_text, "#18181B");
     assert_ne!(gold.accent_hover, "");
     let ocean = accent_theme("#0078D4").expect("valid accent");
     assert_eq!(ocean.accent_text, "#FFFFFF");
@@ -182,9 +182,9 @@ fn accent_gate_rejects_unreadable_colour_and_keeps_default() {
 
     let invalid = check_accent("not-a-colour");
     assert!(!invalid.ok);
-    assert_eq!(invalid.reason, "Use a colour like #F5A300.");
+    assert_eq!(invalid.reason, "Use a colour like #F59E0B.");
     assert_eq!(invalid.theme.accent, DEFAULT_ACCENT);
-    assert_eq!(invalid.theme.accent_text, "#121212");
+    assert_eq!(invalid.theme.accent_text, "#18181B");
 
     let valid = check_accent(" #005a9e ");
     assert!(valid.ok, "{}", valid.reason);
@@ -228,5 +228,5 @@ fn shipped_tokens_accent_matches_default_theme_accent() {
     let tokens = fpm_ui::parse_design_tokens(fpm_ui::DESIGN_TOKENS_JSON).unwrap();
     let theme = parse_theme(DEFAULT_FPMTHEME_JSON).unwrap();
     assert_eq!(tokens.light.accent, theme.accent);
-    assert_eq!(tokens.dark.accent, theme.accent);
+    assert_eq!(tokens.dark.accent, "#FACC15");
 }

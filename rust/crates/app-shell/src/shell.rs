@@ -75,6 +75,7 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
     let features: Vec<Value> = registry
         .features()
         .iter()
+        .filter(|feature| feature.available)
         .map(|feature| {
             let mut value = json!(feature);
             if let Some(object) = value.as_object_mut() {

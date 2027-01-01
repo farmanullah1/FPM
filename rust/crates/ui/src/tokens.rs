@@ -54,6 +54,16 @@ pub struct TokenPair {
     pub warn: String,
     /// Danger colour.
     pub danger: String,
+    /// Navigation rail backdrop.
+    pub rail: String,
+    /// Soft accent surface.
+    pub accent_soft: String,
+    /// Text on the accent surface.
+    pub accent_text: String,
+    /// Link text colour.
+    pub link: String,
+    /// Progress and slider track.
+    pub track: String,
 }
 
 /// Spacing values in logical pixels.
@@ -143,26 +153,36 @@ impl Tokens {
     pub fn solar_gold() -> Self {
         Self {
             light: TokenPair {
-                accent: "#F5A300".to_owned(),
-                background: "#FAFAFA".to_owned(),
+                accent: "#F59E0B".to_owned(),
+                background: "#F7F6F2".to_owned(),
                 surface: "#FFFFFF".to_owned(),
-                text: "#202020".to_owned(),
-                text_secondary: "#666666".to_owned(),
+                text: "#18181B".to_owned(),
+                text_secondary: "#57534E".to_owned(),
                 text_disabled: "#999999".to_owned(),
-                border: "#D0D0D0".to_owned(),
-                warn: "#F5A300".to_owned(),
-                danger: "#D13438".to_owned(),
+                border: "#EAE6DC".to_owned(),
+                warn: "#B45309".to_owned(),
+                danger: "#B91C1C".to_owned(),
+                rail: "#F7F6F2".to_owned(),
+                accent_soft: "#FEF3C7".to_owned(),
+                accent_text: "#18181B".to_owned(),
+                link: "#B45309".to_owned(),
+                track: "#F1EDE2".to_owned(),
             },
             dark: TokenPair {
-                accent: "#F5A300".to_owned(),
-                background: "#121212".to_owned(),
-                surface: "#1E1E1E".to_owned(),
-                text: "#FFFFFF".to_owned(),
-                text_secondary: "#B0B0B0".to_owned(),
+                accent: "#FACC15".to_owned(),
+                background: "#121214".to_owned(),
+                surface: "#1C1C1F".to_owned(),
+                text: "#F9FAFB".to_owned(),
+                text_secondary: "#C8C5BE".to_owned(),
                 text_disabled: "#666666".to_owned(),
-                border: "#3D3D3D".to_owned(),
-                warn: "#F5A300".to_owned(),
-                danger: "#FF4D4F".to_owned(),
+                border: "#3B3730".to_owned(),
+                warn: "#FBBF24".to_owned(),
+                danger: "#F87171".to_owned(),
+                rail: "#171719".to_owned(),
+                accent_soft: "#3A3016".to_owned(),
+                accent_text: "#18181B".to_owned(),
+                link: "#FACC15".to_owned(),
+                track: "#3F3F46".to_owned(),
             },
             spacing: Spacing {
                 xs: 4,
