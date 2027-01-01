@@ -108,6 +108,7 @@ mod shell;
 mod shell_surfaces;
 #[cfg(test)]
 mod shell_surfaces_tests;
+mod shell_tray;
 mod startup;
 mod toolbar_dock;
 #[cfg(test)]
@@ -310,6 +311,13 @@ fn tour_steps() -> String {
 #[tauri::command]
 fn onboarding_state() -> String {
     onboarding::state_json()
+}
+
+/// Apply the answer from the exit dialog (`ExitAll`, `ExitKeepToolbar` or cancel).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn exit_choose(app: tauri::AppHandle, request: String) -> Result<String, String> {
+    shell_tray::choose_exit(&app, &request)
 }
 
 /// Finish or skip onboarding and return the refreshed shell state.
@@ -1528,6 +1536,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             tour_steps,
             onboarding_state,
             onboarding_finish,
+            exit_choose,
             readiness_check,
             save_features,
             check_accent,
@@ -1766,6 +1775,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard_commands::initialize(&state, app.handle());
             audio_guard::start_at_launch(&state);
             global_hotkey::refresh(app.handle());
+            shell_tray::initialize(app.handle(), toolbar_only);
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
                 if background || toolbar_only {
@@ -1781,8 +1791,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 appearance::remember_window_bounds(window);
+                if shell_tray::close_requested(window) {
+                    api.prevent_close();
+                }
             }
         })
         .run(tauri::generate_context!())?;

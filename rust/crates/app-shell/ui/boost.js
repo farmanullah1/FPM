@@ -115,4 +115,19 @@
   }
 
   S.showBoostCard = showCard;
+
+  if (window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen) {
+    window.__TAURI__.event.listen('fpm-boost-state', function (event) {
+      if (!event || !event.payload) { return; }
+      try {
+        loaded = true;
+        render(JSON.parse(event.payload));
+      } catch (err) {
+        fail(err);
+      }
+    });
+    window.__TAURI__.event.listen('fpm-boost-error', function (event) {
+      byId('boost-notice').textContent = 'Tray Boost failed: ' + String(event && event.payload || 'Unknown error');
+    });
+  }
 })();
