@@ -1185,42 +1185,6 @@
         <p id="about-status" class="status" role="status"></p>
       </section>
 
-      <section class="card" id="feedback-card" aria-labelledby="feedback-heading" hidden>
-        <h2 id="feedback-heading">Feedback</h2>
-        <p class="subtitle">A local form and a redacted diagnostic preview. FPM writes a Markdown bundle under its data folder; nothing is uploaded.</p>
-        <p id="feedback-report-hint" class="note"></p>
-        <div class="row">
-          <label for="feedback-problem">Problem type</label>
-          <select id="feedback-problem" aria-label="Problem type"></select>
-        </div>
-        <div class="row">
-          <label for="feedback-summary">Summary</label>
-          <input id="feedback-summary" type="text" maxlength="200" autocomplete="off">
-        </div>
-        <div class="row">
-          <label for="feedback-description">What happened</label>
-          <textarea id="feedback-description" rows="4"></textarea>
-        </div>
-        <div class="row">
-          <label for="feedback-diagnostics">Include redacted diagnostic summary</label>
-          <input id="feedback-diagnostics" type="checkbox" checked>
-        </div>
-        <h3>Redacted diagnostic preview</h3>
-        <pre id="feedback-preview" class="feedback-preview" aria-label="Redacted diagnostic preview"></pre>
-        <div class="row">
-          <label for="feedback-screenshot">Screenshot path (optional)</label>
-          <input id="feedback-screenshot" type="text" autocomplete="off" spellcheck="false">
-        </div>
-        <p id="feedback-screenshot-hint" class="note"></p>
-        <p id="feedback-screenshot-text" class="status" role="status"></p>
-        <div class="dialog-actions">
-          <button id="feedback-save" type="button" disabled>Save local bundle</button>
-          <button id="feedback-issue" type="button" disabled>Open GitHub issue</button>
-        </div>
-        <p id="feedback-status" class="status" role="status"></p>
-        <p id="feedback-bundle" class="note"></p>
-      </section>
-
       <section class="card" id="apps-hub-card" aria-labelledby="apps-hub-heading" hidden>
         <div class="card-head">
           <h2 id="apps-hub-heading">Apps</h2>
@@ -1808,6 +1772,7 @@
   <script src="appearance.js"></script>
   <script src="language.js"></script>
   <script src="settings.js"></script>
+  <script src="pages/feedback.js"></script>
   <script src="feedback.js"></script>
   <script src="process.js"></script>
   <script src="boost.js"></script>
