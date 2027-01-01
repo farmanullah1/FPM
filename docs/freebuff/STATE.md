@@ -3,8 +3,7 @@
 Branch: `rust-ui` (from `rust-port`, local commits only, no push)
 Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md`)
 
-## Current batch: B3 Actions (in progress; B2 real Tauri visual check pending)
-
+## Current batch: B3 Actions + B4 shell (in progress; B2 real Tauri visual check pending)
 - [x] B2 Home bento: tips, PC boost with sensors inside it, 2×2 quick tiles, One-Click Cleanup, Quick capture; live overview values from `storage_overview` and `process_refresh`.
 - [x] Home preview checked at 1100×720 light and dark with a mock Tauri bridge (not the real Tauri app).
 - [x] Non-Home pages use full content width; Process header hides on the Memory tab; row checkboxes stay square; memory pressure pill.
@@ -27,7 +26,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Deep uninstall details panel: per-app Details, Leftovers and Uninstall buttons; shows publisher, version, path, size, install date and last used; Open install folder checks the folder first.
 - [x] Protection labels now match the .NET names (Quick Scan, Scan open windows, Notification settings, Clear sighting history, Block domains, Remove block, Test Network, Speed test, Default browser protection, Taskbar repair); Files row button reads Open folder and stale comments are fixed.
 - [ ] Remaining B3: other page-row text gaps, real elevated checks and real Tauri visual check of Restore rows.
-
+- [x] B4 shell: Settings Show desktop toolbar shows/hides the live floating toolbar; Reset section hides it; stale toolbar notes fixed; `--toolbar-only` starts with hidden main window plus floating toolbar.
+- [ ] Remaining B4: follows-desktops, global hotkey, splash/onboarding/tour, tray and exit/crash dialogs.
 ## B0 Setup (done)
 
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
@@ -53,7 +53,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 ## Next
 
 - Real Tauri visual check (B1/B2 and Restore rows); finish remaining B3 page rows if needed.
-- Remaining batches B4–B7 follow the v11 plan.
+- Continue B4 remaining shell surfaces, then B5–B7 per the v11 plan.
 
 ## Blockers
 

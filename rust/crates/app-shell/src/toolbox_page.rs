@@ -83,7 +83,7 @@ fn state_json(store: &SettingsStore, settings: &fpm_settings::AppSettings, statu
         "shortcutStatus": shortcut_status(&shortcut),
         "showFloatingToolbar": settings.show_floating_toolbar,
         "textSelectionToolbarEnabled": settings.text_selection_toolbar_enabled,
-        "toolbarNote": "The floating toolbar window is not built in the Rust shell yet; the choice is saved.",
+        "toolbarNote": "The floating toolbar stays on top of other windows with live memory, Boost and Open buttons.",
         "status": status
     })
     .to_string()

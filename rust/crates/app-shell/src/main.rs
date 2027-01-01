@@ -1466,6 +1466,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let background = args
         .iter()
         .any(|arg| arg.eq_ignore_ascii_case("--background"));
+    let toolbar_only = args
+        .iter()
+        .any(|arg| arg.eq_ignore_ascii_case("--toolbar-only"));
     if background && !audio_guard_commands::is_enabled_at_launch() {
         return Ok(());
     }
@@ -1728,11 +1731,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard::start_at_launch(&state);
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
-                if background {
+                if background || toolbar_only {
                     let _ = window.hide();
                 } else {
                     let _ = window.show();
                     let _ = window.set_focus();
+                }
+                if toolbar_only {
+                    let _ = toolbar_window::toolbar_show(app.handle().clone());
                 }
             }
             Ok(())

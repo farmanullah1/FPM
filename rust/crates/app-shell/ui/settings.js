@@ -160,12 +160,28 @@
     }
   }
 
+  function syncToolbar(show) {
+    return call(show ? 'toolbar_show' : 'toolbar_hide')
+      .then(function (message) {
+        if (typeof message === 'string' && message.length > 0) {
+          setStatus(message);
+          if (typeof S.showToast === 'function') {
+            S.showToast(message, { kind: 'info' });
+          }
+        }
+      })
+      .catch(function (err) { setStatus(String(err)); });
+  }
+
   function update(changes) {
     return call('settings_update', { request: JSON.stringify({ changes: changes }) })
       .then(function (result) {
         data = JSON.parse(result);
         applySettings(data.status);
         updateVisibility();
+        if (Object.prototype.hasOwnProperty.call(changes, 'showFloatingToolbar')) {
+          return syncToolbar(changes.showFloatingToolbar === true);
+        }
       })
       .catch(function (err) { setStatus(String(err)); });
   }
@@ -177,6 +193,9 @@
         byId('settings-search').value = '';
         applySettings(data.status);
         updateVisibility();
+        if (key === 'desktop-toolbar') {
+          syncToolbar(false);
+        }
         if (key === 'appearance') {
           call('shell_data').then(function (shellJson) {
             S.applyShellData(JSON.parse(shellJson));
