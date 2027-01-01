@@ -9,6 +9,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Home preview checked at 1100×720 light and dark with a mock Tauri bridge (not the real Tauri app).
 - [x] Non-Home pages use full content width; Process header hides on the Memory tab; row checkboxes stay square; memory pressure pill.
 - [x] Health check runs on a worker thread, shows a running state, supports Cancel between stages, polls `health_state`, and marks cancelled runs Incomplete. `health_run` command now starts the check; new `health_cancel` command.
+- [x] Health Default settings stage now uses the live Restore drift measurement; Network still reports Unavailable because the network allow-list allows no probe.
 - [ ] B2 real Tauri app check: Home quick tiles, Memory/Process rows, Health run/cancel/result.
 
 ## B3 Actions (first slice done)

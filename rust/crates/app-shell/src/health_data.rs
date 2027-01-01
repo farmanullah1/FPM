@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Read-only data sources for the Home health check and score (card V10-R3-05): PC readings,
-//! space cleanup scan, installed apps, usage traces, startup entries, quarantine and history.
-//! Network probes and Default settings drift are not available in this build and say why.
+//! space cleanup scan, installed apps, usage traces, startup entries, default-settings drift,
+//! quarantine and history. Network probes are not allowed in this build and say why.
 
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -13,6 +13,8 @@ use fpm_system::{
     HealthCheckStageResult, HealthScoreInputs, PcInformationInput, apps_stage,
     pc_information_stage, space_stage, startup_stage, usage_traces_stage, usage_traces_unavailable,
 };
+
+use serde_json::Value;
 
 use crate::health_win::{pc_input, read_installed_apps, read_startup_counts, read_usage_traces};
 
@@ -249,10 +251,26 @@ pub fn network_result() -> HealthCheckStageResult {
     )
 }
 
-/// Default settings stage result: Restore is not built yet.
+/// Default settings stage result from the live Restore drift measurement.
 #[must_use]
 pub fn defaults_result() -> HealthCheckStageResult {
-    fpm_system::defaults_unavailable("the Restore page is not built in the Rust app yet.")
+    let drift = crate::restore_defaults::measure();
+    let Some(rows) = drift.get("rows").and_then(Value::as_array) else {
+        return fpm_system::defaults_unavailable("the drift report had no rows.");
+    };
+    let available = rows
+        .iter()
+        .filter(|row| row.get("isAvailable").and_then(Value::as_bool) == Some(true))
+        .count();
+    if available == 0 {
+        return fpm_system::defaults_unavailable("no default-setting row could be measured.");
+    }
+    let changed = drift
+        .get("changedCount")
+        .and_then(Value::as_u64)
+        .and_then(|count| usize::try_from(count).ok())
+        .unwrap_or(0);
+    fpm_system::defaults_stage(changed, available)
 }
 
 /// Reads only the sources the score needs (PC readings, quarantine and cleanup history).

@@ -28,7 +28,7 @@
     ["button",{"id":"health-check-export","type":"button","disabled":""},"Export report"]
   ]],
   ["p",{"id":"health-check-status","class":"status","role":"status"},"Not checked yet."],
-  ["p",{"class":"note"},"Cancel stops the check at the next stage boundary and marks the report Incomplete. Network and Default settings report Unavailable in this build."],
+  ["p",{"class":"note"},"Cancel stops the check at the next stage boundary and marks the report Incomplete. Network reports Unavailable because the network allow-list allows no probe."],
   ["ul",{"id":"health-check-stages","class":"cleanup-rows","aria-label":"Health check stages"}],
   ["div",{"id":"health-check-verdict","hidden":""},[
     ["h3",{"id":"health-check-verdict-title"}],

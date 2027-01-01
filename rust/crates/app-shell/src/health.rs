@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Home health check and health score commands (card V10-R3-05). The check runs synchronously on
-//! an explicit user press; Network and Default settings answer Unavailable with an honest reason.
+//! an explicit user press; Network answers Unavailable with an honest reason and Default settings uses
+//! the live Restore drift measurement.
 //! Space is the only actionable card and hands its selection to Storage cleanup for approval.
 
 use std::sync::atomic::AtomicBool;
