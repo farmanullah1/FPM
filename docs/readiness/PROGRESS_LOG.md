@@ -5517,3 +5517,16 @@ Synced release notes and port-difference docs with the post-R7 Organizer, live f
 | Check | Command | Result |
 |---|---|---|
 | Repo audit | `python tools/repo-audit.py` | **0 errors / 306 warnings** (2387 files) |
+
+
+---
+
+# Organizer tests split under 400 lines (2026-12-31)
+
+Split `rust/crates/app-shell/src/organizer.rs` (402 lines) into logic and `organizer_tests.rs` (72 lines); registered the test module with `#[cfg(test)]` in `main.rs`.
+
+| Check | Command | Result |
+|---|---|---|
+| Rust format | `cargo fmt --all -- --check` | **clean** |
+| Clippy | `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings` | **0 warnings / 0 errors** |
+| Organizer tests | `cargo test -p fpm-app-shell --locked organizer` | **3/3 PASS** |

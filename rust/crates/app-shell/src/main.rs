@@ -81,6 +81,8 @@ mod onboarding_tour;
 #[cfg(test)]
 mod onboarding_tour_tests;
 mod organizer;
+#[cfg(test)]
+mod organizer_tests;
 mod privacy_report;
 mod process;
 mod protection;
