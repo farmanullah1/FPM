@@ -93,6 +93,8 @@ mod protection_more;
 mod protection_popup;
 mod protection_win;
 mod ps_run;
+mod restore_defaults;
+mod restore_defaults_baseline;
 mod restore_troubleshoot;
 mod sensors;
 mod sensors_data;

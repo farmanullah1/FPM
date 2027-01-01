@@ -18,7 +18,14 @@
     ["p",{"id":"restore-recommendation","class":"status"}],
     ["p",{"id":"restore-summary","class":"note"}],
     ["p",{"id":"restore-changed","class":"note"}],
-    ["ul",{"id":"restore-defaults-list","class":"cleanup-rows","aria-label":"Default settings list"}]
+    ["ul",{"id":"restore-defaults-list","class":"cleanup-rows","aria-label":"Default settings list"}],
+    ["div",{"id":"restore-default-confirm","hidden":""},[
+      ["p",{"id":"restore-default-confirm-text"}],
+      ["div",{"class":"inline-controls"},[
+        ["button",{"id":"restore-default-confirm-no","type":"button"},"Cancel"],
+        ["button",{"id":"restore-default-confirm-yes","type":"button"},"Restore proxy"]
+      ]]
+    ]]
   ]],
   ["div",{"id":"restore-timeline-panel","hidden":""},[
     ["label",{"for":"restore-timeline-filter"},"Restore timeline filter"],

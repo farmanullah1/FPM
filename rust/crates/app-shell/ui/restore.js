@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Restore page cards (card V10-R3-07): Default settings drift, restore points and the undo
-// timeline. Restore point creation uses the elevated helper; baseline drift rows report
-// Unavailable with their reason.
+// timeline. Restore point creation uses the elevated helper; default-settings rows measure
+// live drift and route Windows-owned associations to Settings.
 
 (function () {
   'use strict';
@@ -15,6 +15,7 @@
   var activeTab = 'defaults';
   var timelineFilter = 'All';
   var timelineDate = 'Any time';
+  var pendingSetting = null;
 
   function featureOn() {
     var match = (stateModel.features || []).filter(function (f) {
@@ -28,21 +29,29 @@
     if (node) { node.textContent = text || ''; }
   }
 
-  function action(name, prefix) {
+  function action(name, extra, reloadOnSuccess) {
     if (busy) { return; }
     busy = true;
-    S.tauriInvoke('restore_action', { request: JSON.stringify({ action: name }) })
+    S.tauriInvoke('restore_action', {
+      request: JSON.stringify(Object.assign({ action: name }, extra || {}))
+    })
       .then(function (result) {
         busy = false;
         var data = JSON.parse(result);
-        setText('restore-point-status', data.restorePointStatus);
-        setText('restore-status', data.restorePointStatus);
+        var message = data.statusMessage || data.restorePointStatus;
+        setText('restore-point-status', data.restorePointStatus || message);
+        setText('restore-status', message);
         byId('restore-confirm').hidden = true;
-        if (prefix === 'refresh' && data.restorePointStatus === 'Restore point request completed.') { load(); }
+        byId('restore-default-confirm').hidden = true;
+        pendingSetting = null;
+        if (data.restorePointStatus === 'Restore point request completed.') { load(); }
+        if (reloadOnSuccess && data.reloaded) { load(); }
+        if (data.navigateTo && S.navigate) { S.navigate(data.navigateTo); }
       })
       .catch(function (err) {
         busy = false;
         setText('restore-point-status', String(err));
+        setText('restore-status', String(err));
       });
   }
 
@@ -70,12 +79,26 @@
     apply.type = 'button';
     apply.textContent = row.actionText;
     apply.disabled = !row.isAvailable;
+    apply.addEventListener('click', function () {
+      if (!row.isAvailable) { return; }
+      if (row.id === 'proxy') {
+        pendingSetting = row.id;
+        setText('restore-default-confirm-text',
+          'FPM will write the accepted baseline proxy value: ' + row.baselineValue + '.');
+        byId('restore-default-confirm').hidden = false;
+        return;
+      }
+      action('restore-setting', { id: row.id });
+    });
     controls.appendChild(apply);
     var keep = document.createElement('button');
     keep.type = 'button';
     keep.textContent = 'Keep current';
     keep.setAttribute('aria-label', 'Keep the current value as the baseline');
     keep.disabled = !row.isAvailable;
+    keep.addEventListener('click', function () {
+      if (row.isAvailable) { action('keep-setting', { id: row.id }, true); }
+    });
     controls.appendChild(keep);
     li.appendChild(controls);
     return li;
@@ -150,6 +173,8 @@
     setText('restore-last-point', data.lastRestorePointText);
     setText('restore-point-status', data.restorePointStatus);
     byId('restore-protection-off').hidden = !data.isSystemProtectionOff;
+    byId('restore-default-confirm').hidden = true;
+    pendingSetting = null;
     var defaults = byId('restore-defaults-list');
     defaults.innerHTML = '';
     (data.defaultSettings || []).forEach(function (row) {
@@ -234,7 +259,16 @@
     action('cancel-create');
   });
   byId('restore-confirm-yes').addEventListener('click', function () {
-    action('create-restore-point', 'refresh');
+    action('create-restore-point', null, true);
+  });
+  byId('restore-default-confirm-no').addEventListener('click', function () {
+    pendingSetting = null;
+    byId('restore-default-confirm').hidden = true;
+    setText('restore-status', 'Proxy restore cancelled.');
+  });
+  byId('restore-default-confirm-yes').addEventListener('click', function () {
+    if (!pendingSetting) { return; }
+    action('restore-setting', { id: pendingSetting }, true);
   });
   byId('restore-open-protection').addEventListener('click', function () {
     action('open-protection');

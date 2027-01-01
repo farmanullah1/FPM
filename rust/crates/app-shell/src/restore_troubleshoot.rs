@@ -6,7 +6,7 @@ use std::process::Command;
 use fpm_system::{
     NETWORK_DIAGNOSTICS_UNAVAILABLE, TIMELINE_DATE_FILTERS, TIMELINE_TYPES,
     TROUBLESHOOT_FAILED_PREFIX, TROUBLESHOOT_VERIFIED_PREFIX, TroubleshootCategory, catalog,
-    changed_rows_text, default_settings_summary, find_fix, recommendation_text,
+    find_fix,
 };
 use serde_json::{Value, json};
 
@@ -54,87 +54,14 @@ fn system_protection_state() -> (bool, String) {
 pub fn restore_state() -> String {
     let overview: Value =
         serde_json::from_str(&crate::undo::cleanup_overview()).unwrap_or_else(|_| json!({}));
-    let rows = [
-        (
-            "browser",
-            "Default browser",
-            "Windows controls the http/https association.",
-            "Open Default apps",
-            "Baseline unavailable",
-        ),
-        (
-            "pdf",
-            "PDF handler",
-            "Windows controls the .pdf association.",
-            "Open Default apps",
-            "Baseline unavailable",
-        ),
-        (
-            "image",
-            "Image handler",
-            "Windows controls the .png association.",
-            "Open Default apps",
-            "Baseline unavailable",
-        ),
-        (
-            "mail",
-            "Mail handler",
-            "Windows controls the mailto association.",
-            "Open Default apps",
-            "Baseline unavailable",
-        ),
-        (
-            "proxy",
-            "Proxy",
-            "The current-user WinINET proxy settings.",
-            "Restore proxy",
-            "Baseline unavailable",
-        ),
-        (
-            "startup",
-            "Startup entries",
-            "Entries added after the accepted baseline.",
-            "Open Startup",
-            "Baseline unavailable",
-        ),
-        (
-            "hosts",
-            "Hosts block",
-            "Only FPM's marked hosts section is compared.",
-            "Open Protection",
-            "Baseline unavailable",
-        ),
-        (
-            "explorer",
-            "Explorer and taskbar",
-            "Changes FPM made through the Debloat journal.",
-            "Open Debloat",
-            "Baseline unavailable",
-        ),
-    ];
+    let drift = crate::restore_defaults::measure();
     let (protection_off, restore_point_status) = system_protection_state();
-    let default_settings: Vec<Value> = rows
-        .into_iter()
-        .map(|(id, title, description, action, reason)| {
-            json!({
-                "id": id,
-                "title": title,
-                "description": description,
-                "actionText": action,
-                "isChanged": false,
-                "isAvailable": false,
-                "currentValue": "Unavailable",
-                "baselineValue": "Unavailable",
-                "availabilityReason": reason,
-            })
-        })
-        .collect();
     json!({
         "selectedTab": "defaults",
-        "summary": default_settings_summary(false, 0),
-        "changedText": changed_rows_text(0),
-        "recommendation": recommendation_text(0),
-        "defaultSettings": default_settings,
+        "summary": drift["summary"],
+        "changedText": drift["changedText"],
+        "recommendation": drift["recommendation"],
+        "defaultSettings": drift["rows"],
         "statusMessage": "Restore and recovery data refreshed.",
         "timeline": overview.get("timeline").cloned().unwrap_or_else(|| json!([])),
         "timelineTypes": TIMELINE_TYPES,
@@ -270,6 +197,14 @@ pub fn restore_action(request: &str) -> String {
             Err(error) => format!("Could not open System Restore: {error}"),
         },
         "cancel-create" => "Cancelled before requesting a restore point.".to_owned(),
+        "keep-setting" => {
+            let id = value.get("id").and_then(Value::as_str).unwrap_or("");
+            return keep_setting(id);
+        }
+        "restore-setting" => {
+            let id = value.get("id").and_then(Value::as_str).unwrap_or("");
+            return restore_setting(id);
+        }
         "create-restore-point" => match crate::undo::restore_point_create() {
             Ok(payload) => {
                 let created: Value = serde_json::from_str(&payload).unwrap_or_else(|_| json!({}));
@@ -292,7 +227,72 @@ pub fn restore_action(request: &str) -> String {
         other => format!("Unknown restore action: {other}"),
     };
     json!({
+        "statusMessage": status,
         "restorePointStatus": status,
     })
     .to_string()
+}
+
+fn keep_setting(id: &str) -> String {
+    match crate::restore_defaults::accept(id) {
+        Ok(message) => json!({
+            "statusMessage": message,
+            "restorePointStatus": message,
+            "reloaded": true,
+        }),
+        Err(message) => json!({
+            "statusMessage": message,
+            "restorePointStatus": message,
+        }),
+    }
+    .to_string()
+}
+
+fn restore_setting(id: &str) -> String {
+    let title = match id {
+        "browser" => "Default browser",
+        "pdf" => "PDF handler",
+        "image" => "Image handler",
+        "mail" => "Mail handler",
+        _ => "",
+    };
+    match id {
+        "browser" | "pdf" | "image" | "mail" => {
+            let message = match crate::protection_win::open_uri("ms-settings:defaultapps") {
+                Ok(()) => format!("Opened Windows Default apps for {title}."),
+                Err(error) => error,
+            };
+            json!({ "statusMessage": message, "restorePointStatus": message }).to_string()
+        }
+        "proxy" => match crate::restore_defaults::restore_proxy() {
+            Ok(message) => json!({
+                "statusMessage": message,
+                "restorePointStatus": message,
+                "reloaded": true,
+            })
+            .to_string(),
+            Err(message) => {
+                json!({ "statusMessage": message, "restorePointStatus": message }).to_string()
+            }
+        },
+        "startup" => json!({
+            "statusMessage": "Open Startup and review the entries marked New there.",
+            "navigateTo": "startup",
+        })
+        .to_string(),
+        "hosts" => json!({
+            "statusMessage": "Open Protection to remove only FPM's marked hosts block.",
+            "navigateTo": "protection",
+        })
+        .to_string(),
+        "explorer" => json!({
+            "statusMessage": "Open Debloat to review the FPM journal.",
+            "navigateTo": "debloat",
+        })
+        .to_string(),
+        _ => {
+            let message = "Unknown default-setting row.";
+            json!({ "statusMessage": message, "restorePointStatus": message }).to_string()
+        }
+    }
 }
