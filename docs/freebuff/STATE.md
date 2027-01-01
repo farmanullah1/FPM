@@ -2,7 +2,7 @@
 
 Branch: `rust-ui` (from `rust-port`, local commits only, no push)
 <<<<<<< HEAD
-Current batch: B1 Shell (in progress; B0 Setup done, commit b430dd3 on `rust-ui`)
+Current batch: B1 Shell (code done; visual check pending; B0 Setup done on `rust-ui`)
 =======
 Current batch: B0 Setup
 >>>>>>> 20404ce11b2254c3c12b4b578bcbf8b93344169f
@@ -41,7 +41,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [ ] Kit used everywhere: cards/toggles are in `kit.css`; page markup still lives in `index.html`.
 - [x] Settings layout: section jump nav built from the 11 Rust section groups, shown above filtered cards.
 - [x] Per-page modules started: `ui/pages/feedback.js` and `ui/pages/organizer.js` build their card DOM with textContent only; markup removed from `index.html`.
-- [ ] Move remaining page markup to `ui/pages/<page>.js`.
+- [x] Moved all remaining cards (35 cards) from `index.html` to `ui/pages/card-*.js` with the `FpmPages` textContent builder; `index.html` is now 233 lines.
+- [ ] Verify every old page opens and the shell looks right in a browser or Tauri.
 - Not checked: the grouped rail, sub-nav and search pill were not viewed in a browser or Tauri.
 
 ## Next
