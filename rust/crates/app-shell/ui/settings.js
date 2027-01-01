@@ -37,6 +37,31 @@
     return wanted.every(function (token) { return haystack.indexOf(token) >= 0; });
   }
 
+  function renderSectionNav() {
+    var host = byId('settings-section-nav');
+    if (!host || !data) {
+      return;
+    }
+    host.innerHTML = '';
+    data.sections.forEach(function (section) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = section.title;
+      button.dataset.sectionTarget = section.key;
+      button.addEventListener('click', function () {
+        queryInput.value = '';
+        filterSections();
+        var target = document.querySelector('[data-section="' + section.key + '"]');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        }
+      });
+      host.appendChild(button);
+    });
+  }
+
   function filterSections() {
     var onSettings = state.currentKey === 'settings';
     var query = queryInput ? queryInput.value : '';
@@ -57,6 +82,10 @@
     var searchCard = byId('settings-search-card');
     if (searchCard) {
       searchCard.hidden = !onSettings;
+    }
+    var sectionNav = byId('settings-section-nav');
+    if (sectionNav) {
+      sectionNav.hidden = !onSettings || query.trim().length > 0;
     }
     if (onSettings && query.trim().length > 0) {
       var names = matched.map(function (s) { return s.title; });
@@ -296,6 +325,7 @@
       privacy = JSON.parse(results[1]);
       renderValues();
       renderPrivacy();
+      renderSectionNav();
       updateVisibility();
     })
     .catch(function (err) { setStatus(String(err)); });

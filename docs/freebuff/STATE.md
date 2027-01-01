@@ -39,7 +39,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] 7-item grouped rail with two-line items and section sub-nav; all old pages stay reachable.
 - [x] Top bar: logo file, back/forward, Search pill (Ctrl+K palette), notifications, window buttons.
 - [ ] Kit used everywhere: cards/toggles are in `kit.css`; page markup still lives in `index.html`.
-- [ ] Per-page modules (`ui/pages/<page>.js`) and Settings layout.
+- [x] Settings layout: section jump nav built from the 11 Rust section groups, shown above filtered cards.
+- [ ] Per-page modules (`ui/pages/<page>.js`).
 - Not checked: the grouped rail, sub-nav and search pill were not viewed in a browser or Tauri.
 
 ## Next
