@@ -157,6 +157,13 @@ fn deep_uninstall_set(
     apps::deep_uninstall_set(&state, &request)
 }
 
+/// Opens an installed app's install folder (Deep uninstall details).
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn deep_uninstall_open_folder(path: String) -> Result<String, String> {
+    apps::open_install_folder(&path)
+}
+
 /// `leftovers_scan command` (card V10-R3-10).
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -1646,6 +1653,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             apps_hub_state,
             apps_open_store,
             deep_uninstall_state,
+            deep_uninstall_open_folder,
             deep_uninstall_refresh,
             deep_uninstall_set,
             leftovers_scan,

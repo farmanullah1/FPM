@@ -60,6 +60,19 @@ pub fn apps_open_store() -> Result<String, String> {
         .map_err(|error| fpm_system::store_failed(&error.to_string()))
 }
 
+/// Opens one installed app's install folder after checking it exists on disk.
+///
+/// # Errors
+///
+/// Returns the .NET message when the folder is missing.
+pub fn open_install_folder(path: &str) -> Result<String, String> {
+    if path.trim().is_empty() || !std::path::Path::new(path).is_dir() {
+        return Err("The install folder is unavailable for this app.".to_owned());
+    }
+    crate::disk::open_folder(path);
+    Ok(format!("Opened {path}."))
+}
+
 /// Refreshes installed apps, Store packages and observed usage.
 ///
 /// # Errors
@@ -115,6 +128,8 @@ pub(crate) fn payload(session: &Session) -> Result<String, String> {
             let (rarely, reason) = is_rarely_used(&usage, app, now);
             json!({
                 "name": app.name,
+                "publisher": app.publisher,
+                "installPath": app.install_location,
                 "versionText": version_text(&app.version),
                 "sizeText": app.size_text(),
                 "installDateText": app.install_date_text(),

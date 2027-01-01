@@ -23,6 +23,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Restore default-settings drift: baseline in `DefaultSettingsBaseline` settings key (auto-captured on first measure), live rows for browser/PDF/image/mail prog IDs, proxy, startup, hosts and Explorer/taskbar journal changes; Keep current updates one baseline; proxy restore confirms before writing `ProxyEnable`/`ProxyServer`; other rows route to their Windows or FPM page.
 - [x] Settings Start with Windows writes/removes the per-user `Run\FPM` value (quoted exe, `--toolbar-only` when the toolbar is on), reads the real registry state, and shows the portable-mode block note. About data moved to `about_info.rs`.
 - [x] Startup page: `Set New baseline`, inline Undo after a toggle, and `Open Windows startup settings`. Undo Center: `Open Recycle Bin` and `Open reports folder`.
+- [x] Deep uninstall details panel: per-app Details, Leftovers and Uninstall buttons; shows publisher, version, path, size, install date and last used; Open install folder checks the folder first.
 - [ ] Remaining B3: other page-row text gaps, real elevated checks and real Tauri visual check of Restore rows.
 
 ## B0 Setup (done)
@@ -43,7 +44,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - `cargo fmt --all -- --check`: clean.
 - `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`: 0 warnings / 0 errors.
 - `cargo test -p fpm-app-shell --locked`: 54/54 pass.
-- `node --check` on changed JS files; DOM smoke test passes (865 ids).
+- `node --check` on changed JS files; DOM smoke test passes (872 ids).
 - `repo-audit.py`: 0 errors / 762 warnings.
 - `cargo test -p fpm-win --locked`: 3/3 pass.
 

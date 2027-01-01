@@ -33,6 +33,16 @@
   ]],
   ["p",{"id":"deep-uninstall-usage-hint","class":"note"}],
   ["ul",{"id":"deep-uninstall-apps","class":"plain-list"}],
+  ["div",{"id":"deep-uninstall-details","hidden":""},[
+    ["h3",{"id":"deep-uninstall-details-name"},"Details"],
+    ["p",{"id":"deep-uninstall-details-lines","class":"note"}],
+    ["div",{"class":"inline-controls"},[
+      ["button",{"id":"deep-uninstall-details-open","type":"button"},"Open install folder"],
+      ["button",{"id":"deep-uninstall-details-leftovers","type":"button"},"Leftovers"],
+      ["button",{"id":"deep-uninstall-details-uninstall","type":"button"},"Uninstall"],
+      ["button",{"id":"deep-uninstall-details-close","type":"button"},"Close"]
+    ]]
+  ]],
   ["p",{"id":"deep-uninstall-store-summary","class":"note"},"Reading Store/MSIX packages…"],
   ["ul",{"id":"deep-uninstall-store","class":"plain-list"}],
   ["h3",{},"Leftovers"],

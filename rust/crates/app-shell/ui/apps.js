@@ -10,6 +10,7 @@
   var loaded = { uninstall: false, updates: false, hub: false };
   var busy = false;
   var pendingKind = '';
+  var detailsApp = null;
 
   function setText(id, text) {
     var el = byId(id);
@@ -84,6 +85,33 @@
     });
   }
 
+  function hideDetails() {
+    detailsApp = null;
+    byId('deep-uninstall-details').hidden = true;
+  }
+
+  function showDetails(app) {
+    detailsApp = app;
+    setText('deep-uninstall-details-name', app.name);
+    setText('deep-uninstall-details-lines', [
+      'Publisher: ' + (app.publisher || 'Publisher unavailable'),
+      'Version: ' + (app.versionText || 'Version unavailable'),
+      'Install folder: ' + (app.installPath || 'Install location unavailable'),
+      'Size: ' + app.sizeText,
+      'Installed: ' + app.installDateText,
+      'Last used: ' + app.lastUsedText + ' — ' + app.rarelyUsedReason
+    ].join(' · '));
+    byId('deep-uninstall-details').hidden = false;
+  }
+
+  function scanLeftoversFor(app) {
+    var request = { name: app.name };
+    if (app.publisher) { request.publisher = app.publisher; }
+    byId('leftovers-name').value = app.name;
+    invoke('leftovers_scan', { request: JSON.stringify(request) })
+      .then(function (next) { if (next) { renderUninstall(next); } });
+  }
+
   function renderUninstall(p) {
     setText('deep-uninstall-status', p.statusMessage || '');
     setText('deep-uninstall-installed-summary', p.installedSummary);
@@ -112,7 +140,10 @@
         badge.textContent = ' (' + app.rarelyUsedReason + ')';
         item.appendChild(badge);
       }
+      item.appendChild(button('Details ' + app.name, function () { showDetails(app); }));
+      item.appendChild(button('Leftovers ' + app.name, function () { scanLeftoversFor(app); }));
       item.appendChild(button('Uninstall ' + app.name, function () {
+        hideDetails();
         invoke('uninstall_request', { request: JSON.stringify({ name: app.name }) })
           .then(function (next) { if (next) { renderUninstall(next); } });
       }));
@@ -227,7 +258,28 @@
 
   function bind() {
     byId('deep-uninstall-refresh').addEventListener('click', function () {
+      hideDetails();
       invoke('deep_uninstall_refresh').then(function (p) { if (p) { renderUninstall(p); } });
+    });
+    byId('deep-uninstall-details-close').addEventListener('click', hideDetails);
+    byId('deep-uninstall-details-open').addEventListener('click', function () {
+      if (!detailsApp) { return; }
+      S.tauriInvoke('deep_uninstall_open_folder', { path: detailsApp.installPath || '' })
+        .then(function (message) { setText('deep-uninstall-status', message); })
+        .catch(function (err) { setText('deep-uninstall-status', String(err)); });
+    });
+    byId('deep-uninstall-details-leftovers').addEventListener('click', function () {
+      if (!detailsApp) { return; }
+      var app = detailsApp;
+      hideDetails();
+      scanLeftoversFor(app);
+    });
+    byId('deep-uninstall-details-uninstall').addEventListener('click', function () {
+      if (!detailsApp) { return; }
+      var app = detailsApp;
+      hideDetails();
+      invoke('uninstall_request', { request: JSON.stringify({ name: app.name }) })
+        .then(function (next) { if (next) { renderUninstall(next); } });
     });
     byId('deep-uninstall-search').addEventListener('change', function () {
       invoke('deep_uninstall_set', settingsPayload()).then(function (p) { if (p) { renderUninstall(p); } });
