@@ -5494,3 +5494,15 @@ Added read-only `.github/workflows/catalog-sync.yml` (`schedule` monthly + `work
 | Rust gates | `cargo fmt --all`, `cargo clippy -p fpm-cleanup -p fpm-app-shell --all-targets --locked -- -D warnings`, `cargo test -p fpm-cleanup -p fpm-app-shell --locked` | **fmt clean; clippy 0/0; tests PASS** |
 | Hygiene gates | `ignore-check.py` / `unsafe-check.py --root .` | **1977 files / 0 problems; 0 errors / 11 vendored warnings** |
 | Release artifacts | `FPM-Alpha-Setup-2.0.0-alpha.1.exe` (`6,147,646` B, `sha256=225620a1f0e18c9459bacb59860451effea2f7173d0ecd877bb6a8779eba5fdb`), portable zip (`6,563,281` B, `sha256=923f30053abcfd5840bb5f060eaf168bdb77151e82fc6888de7904a570f530a8`) | **Built (Inno Setup 6.7.3)** |
+
+
+---
+
+# V10-R7-04 — Owner hardware matrix checklist refresh (WAITING FOR OWNER, 2026-12-31)
+
+Card V10-R7-04 needs the owner to run the checklist on real hardware or a disposable VM. The agent refreshed `docs/readiness/V10_R7_04_OWNER_HARDWARE_MATRIX.md`: current `FPM-Alpha-Setup-2.0.0-alpha.1.exe` and portable zip names + Setup exe SHA-256, stale "requires ISCC" notes removed, and row 15 added for Organizer, floating toolbar and toasts.
+
+| Check | Command | Result |
+|---|---|---|
+| Repo audit | `python tools/repo-audit.py` | **0 errors / 306 warnings** (2387 files) |
+| Hardware matrix | not run by agent | **Pending owner** — no real Bluetooth/audio hardware, USB ADB phone or disposable VM used |
