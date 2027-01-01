@@ -44,7 +44,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Moved all remaining cards (35 cards) from `index.html` to `ui/pages/card-*.js` with the `FpmPages` textContent builder; `index.html` is now 233 lines.
 - [ ] Verify every old page opens and the shell looks right in a browser or Tauri.
 - [x] B2 Home slice: bento layout matches `home-light.png` (tips, PC boost with sensors, quick tiles, One-Click Cleanup, Quick capture); checked HEAD preview at 1100x720 light and dark with a mock Tauri bridge.
-- [ ] B2 Memory, Process and Health checks; real Tauri visual check.
+- [x] B2 Memory/Process polish: full-width non-Home cards, Memory tab hides Process header, row checkboxes stay square, pressure pill.
+- [ ] B2 Health check window cancel/result parity; real Tauri visual check.
 - Not checked: the grouped rail, sub-nav and search pill were not viewed in a browser or Tauri.
 
 ## Next

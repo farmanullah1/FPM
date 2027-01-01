@@ -45,6 +45,13 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 
 .organizer-folder { flex: 1 1 260px; }
 
+/* v11 B2: non-Home pages use the full content width like the .NET pages. */
+.content:not([data-page="home"]) { grid-template-columns: minmax(0, 1fr); }
+.content:not([data-page="home"]) > .page-header { max-width: none; }
+#process-card.memory-active > h2,
+#process-card.memory-active > .subtitle,
+#process-card.memory-active > p { display: none; }
+
 /* v11 B2 Home bento layout (matches the .NET Home look). */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; }
@@ -160,3 +167,21 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 @media (max-width: 560px) { .home-quick, .home-metrics, .home-boost-actions,
   .sensors-tiles { grid-t
 emplate-columns: minmax(0, 1fr); } }
+
+/* Row checkboxes stay square; only settings switches use the pill toggle. */
+.cleanup-row input[type="checkbox"],
+.memory-row-label input[type="checkbox"],
+.health-card-check,
+.cleanup-pick input[type="checkbox"] {
+  appearance: auto; -webkit-appearance: checkbox; width: 16px; height: 16px; flex: 0 0 16px;
+  border-radius: 0; border: 0; background: none; position: static; padding: 0;
+  accent-color: var(--accent); cursor: pointer;
+}
+.cleanup-row input[type="checkbox"]::after,
+.memory-row-label input[type="checkbox"]::after,
+.health-card-check::after,
+.cleanup-pick input[type="checkbox"]::after { content: none; display: none; }
+#memory-panel p .cleanup-meta { margin-inline-end: 6px; }
+#memory-pressure { display: inline-block; padding: 1px 10px; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent); font-size: 11px; }
+#memory-load-bar { height: 8px; }

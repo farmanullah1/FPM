@@ -23,6 +23,7 @@
     byId('process-apps-panel').hidden = next !== 'apps';
     byId('process-background-panel').hidden = next !== 'background';
     byId('memory-panel').hidden = next !== 'memory';
+    byId('process-card').classList.toggle('memory-active', next === 'memory');
     if (next === 'memory' && typeof S.onMemoryTabShown === 'function') {
       S.onMemoryTabShown();
     }
