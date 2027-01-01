@@ -1,0 +1,102 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Launch splash overlay (v11 B4). Colours and motion come from tokens only. */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bg);
+  outline: none;
+}
+
+.splash-overlay[hidden] {
+  display: none;
+}
+
+.splash-card {
+  position: relative;
+  width: min(480px, calc(100vw - 32px));
+  padding: 28px 24px 24px;
+  overflow: hidden;
+  text-align: center;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+  animation: splash-in var(--motion-base) ease-out;
+}
+
+.splash-accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent),
+    color-mix(in srgb, var(--accent) 55%, var(--ok)));
+}
+
+.splash-logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 8px auto 4px;
+  animation: splash-emblem var(--motion-slow) ease-out;
+}
+
+.splash-title {
+  margin: 4px 0;
+  font-size: 30px;
+  font-weight: 600;
+  animation: splash-title var(--motion-base) ease-out;
+}
+
+.splash-version,
+.splash-status,
+.splash-welcome {
+  margin: 4px 0;
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+}
+
+.splash-welcome {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.splash-welcome[hidden] {
+  display: none;
+}
+
+.splash-closing {
+  animation: splash-out var(--motion-base) ease-in forwards;
+}
+
+@keyframes splash-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-emblem {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-title {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.reduced .splash-card,
+.reduced .splash-logo,
+.reduced .splash-title,
+.reduced .splash-closing {
+  animation: none;
+}

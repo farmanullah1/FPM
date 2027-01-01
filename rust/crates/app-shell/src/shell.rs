@@ -91,6 +91,9 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
             value
         })
         .collect();
+    let suppressed = std::env::args().any(|arg| {
+        arg.eq_ignore_ascii_case("--no-splash") || arg.eq_ignore_ascii_case("--background")
+    });
     json!({
         "pages": pages,
         "palette": palette,
@@ -99,7 +102,12 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
         "features": features,
         "chooserNeeded": state.chooser_needed(),
         "appearance": crate::appearance::appearance_json(settings),
-        "i18n": crate::language::language_json(settings)
+        "i18n": crate::language::language_json(settings),
+        "splash": {
+            "show": settings.show_splash && !suppressed,
+            "version": env!("CARGO_PKG_VERSION"),
+            "firstRun": is_first_run
+        }
     })
     .to_string()
 }

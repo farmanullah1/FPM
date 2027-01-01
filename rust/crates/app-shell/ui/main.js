@@ -118,7 +118,11 @@
     .then(function (results) {
       state.tokens = JSON.parse(results[0]);
       S.applyTokens();
-      applyShellData(JSON.parse(results[1]));
+      var shellData = JSON.parse(results[1]);
+      applyShellData(shellData);
+      if (typeof S.showSplash === 'function') {
+        S.showSplash(shellData.splash);
+      }
     })
     .catch(function (err) {
       console.error(err);
