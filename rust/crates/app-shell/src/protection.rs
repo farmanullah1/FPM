@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Protection page shell state and commands (card V10-R3-06): status banner, Defender quick
 //! scan, Windows Update, pop-up scan/allow list, hosts block state, DNS flush, speed endpoint and
-//! the Windows Settings actions. Hosts apply/remove is validated and reports that the elevated
-//! helper is not built yet; network diagnostics and the speed test report Unavailable under L26.
+//! the Windows Settings actions. Hosts apply/remove uses the elevated helper; network
+//! diagnostics and the speed test report Unavailable under L26.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;

@@ -97,8 +97,8 @@
   ["h3",{},"Windows Defender"],
   ["p",{"id":"protection-defender-detail","class":"note"}],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-quick-scan","type":"button"},"Start quick scan"],
-    ["button",{"id":"protection-quick-cancel","type":"button","disabled":""},"Cancel scan"]
+    ["button",{"id":"protection-quick-scan","type":"button"},"Quick Scan"],
+    ["button",{"id":"protection-quick-cancel","type":"button","disabled":""},"Cancel"]
   ]],
   ["p",{"id":"protection-quick-status","class":"status","role":"status"}],
   ["p",{"id":"protection-quick-elapsed","class":"note"}],
@@ -109,9 +109,9 @@
   ["h3",{},"App pop-ups"],
   ["p",{"id":"protection-popup-summary","class":"status","role":"status"},"Scan to list apps that currently own visible windows."],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-popup-scan","type":"button"},"Scan pop-ups"],
-    ["button",{"id":"protection-popup-settings","type":"button"},"Pop-up settings"],
-    ["button",{"id":"protection-popup-clear","type":"button"},"Clear history"]
+    ["button",{"id":"protection-popup-scan","type":"button"},"Scan open windows"],
+    ["button",{"id":"protection-popup-settings","type":"button"},"Notification settings"],
+    ["button",{"id":"protection-popup-clear","type":"button"},"Clear sighting history"]
   ]],
   ["ul",{"id":"protection-popup-list","class":"cleanup-rows","aria-label":"Popup apps"}],
   ["div",{"id":"protection-allowed-wrap","hidden":""},[
@@ -120,31 +120,31 @@
   ]],
   ["h3",{},"Hosts file"],
   ["p",{"id":"protection-hosts-path","class":"note"}],
-  ["label",{"for":"protection-hosts-input"},"Domains to block"],
-  ["input",{"id":"protection-hosts-input","type":"text","aria-label":"Domains to block"}],
+  ["label",{"for":"protection-hosts-input"},"Comma- or newline-separated domains, e.g. ads.example.com"],
+  ["input",{"id":"protection-hosts-input","type":"text","aria-label":"Comma- or newline-separated domains, e.g. ads.example.com"}],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-hosts-apply","type":"button"},"Apply hosts block"],
-    ["button",{"id":"protection-hosts-remove","type":"button"},"Remove hosts block"]
+    ["button",{"id":"protection-hosts-apply","type":"button"},"Block domains"],
+    ["button",{"id":"protection-hosts-remove","type":"button"},"Remove block"]
   ]],
   ["p",{"id":"protection-hosts-status","class":"status","role":"status"}],
   ["h3",{},"Network and speed"],
   ["p",{"id":"protection-network-summary","class":"status","role":"status"}],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-network-diag","type":"button"},"Run network diagnostics"],
+    ["button",{"id":"protection-network-diag","type":"button"},"Test Network"],
     ["button",{"id":"protection-flush-dns","type":"button"},"Flush DNS"]
   ]],
-  ["label",{"for":"protection-speed-endpoint"},"Speed-test endpoint"],
-  ["input",{"id":"protection-speed-endpoint","type":"text","aria-label":"Speed-test endpoint"}],
+  ["label",{"for":"protection-speed-endpoint"},"Absolute http(s) URL that returns bytes for the download test"],
+  ["input",{"id":"protection-speed-endpoint","type":"text","aria-label":"Absolute http(s) URL that returns bytes for the download test"}],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-speed-test","type":"button"},"Run speed test"]
+    ["button",{"id":"protection-speed-test","type":"button"},"Speed test"]
   ]],
   ["p",{"id":"protection-speed-result","class":"status","role":"status"}],
   ["h3",{},"Browser and taskbar"],
   ["p",{"id":"protection-browser-name","class":"note"}],
   ["div",{"class":"inline-controls"},[
-    ["button",{"id":"protection-browser-settings","type":"button"},"Default apps / browser"],
+    ["button",{"id":"protection-browser-settings","type":"button"},"Default browser protection"],
     ["button",{"id":"protection-restore-apps","type":"button"},"Restore default apps"],
-    ["button",{"id":"protection-taskbar","type":"button"},"Repair taskbar"]
+    ["button",{"id":"protection-taskbar","type":"button"},"Taskbar repair"]
   ]]
 ]]
   ]);

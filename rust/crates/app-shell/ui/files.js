@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Files page (card V10-R3-04): Downloads, Large files and Duplicates tabs with filters, ordering,
-// tick selection and the recycle review. Scans are read-only; the Recycle Bin move is deferred in
-// the Rust build and the status says so.
+// tick selection and the recycle review. Scans are read-only; the Recycle Bin move uses
+// SHFileOperationW with undo, then rescans the tab.
 
 (function () {
   'use strict';
@@ -94,8 +94,8 @@
     li.appendChild(detail);
     var open = document.createElement('button');
     open.type = 'button';
-    open.textContent = 'Open file location';
-    open.setAttribute('aria-label', 'Open file location for ' + item.name);
+    open.textContent = 'Open folder';
+    open.setAttribute('aria-label', 'Open folder for ' + item.name);
     open.addEventListener('click', function () {
       S.tauriInvoke('files_open_location', { request: JSON.stringify({ path: item.path }) })
         .catch(function (err) { byId('files-status').textContent = String(err); });

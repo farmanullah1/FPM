@@ -25,6 +25,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Settings Start with Windows writes/removes the per-user `Run\FPM` value (quoted exe, `--toolbar-only` when the toolbar is on), reads the real registry state, and shows the portable-mode block note. About data moved to `about_info.rs`.
 - [x] Startup page: `Set New baseline`, inline Undo after a toggle, and `Open Windows startup settings`. Undo Center: `Open Recycle Bin` and `Open reports folder`.
 - [x] Deep uninstall details panel: per-app Details, Leftovers and Uninstall buttons; shows publisher, version, path, size, install date and last used; Open install folder checks the folder first.
+- [x] Protection labels now match the .NET names (Quick Scan, Scan open windows, Notification settings, Clear sighting history, Block domains, Remove block, Test Network, Speed test, Default browser protection, Taskbar repair); Files row button reads Open folder and stale comments are fixed.
 - [ ] Remaining B3: other page-row text gaps, real elevated checks and real Tauri visual check of Restore rows.
 
 ## B0 Setup (done)
