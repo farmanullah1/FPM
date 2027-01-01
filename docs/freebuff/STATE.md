@@ -2,7 +2,6 @@
 
 Branch: `rust-ui` (from `rust-port`, local commits only, no push)
 Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md`)
-
 ## Current batch: B3 Actions + B4 shell (in progress; B2 real Tauri visual check pending)
 - [x] B2 Home bento: tips, PC boost with sensors inside it, 2×2 quick tiles, One-Click Cleanup, Quick capture; live overview values from `storage_overview` and `process_refresh`.
 - [x] Home preview checked at 1100×720 light and dark with a mock Tauri bridge (not the real Tauri app).
@@ -27,7 +26,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [ ] Remaining B3: other page-row text gaps, real elevated checks and real Tauri visual check of Restore rows.
 - [x] B4 shell: Settings Show desktop toolbar shows/hides the live floating toolbar; Reset section hides it; stale toolbar notes fixed; `--toolbar-only` starts with hidden main window plus floating toolbar.
 - [x] B4 tour: Replay the guided tour in Settings opens the nine coach marks from Rust `tour_steps`, with spotlight, Back/Skip/Next, dots, arrow/Esc keys and start-page restore.
-- [ ] Remaining B4: follows-desktops, global hotkey, splash, onboarding, readiness report, tray and exit/crash dialogs.
+- [x] B4 readiness: Settings Run readiness check runs five live read-only checks (data folder, system drive, helper, cleanup rules, registry) and lists Passed or Needs attention rows.
+- [ ] Remaining B4: follows-desktops, global hotkey, splash, onboarding, tray and exit/crash dialogs.
 ## B0 Setup (done)
 
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
@@ -45,8 +45,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 
 - `cargo fmt --all -- --check`: clean.
 - `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`: 0 warnings / 0 errors.
-- `cargo test -p fpm-app-shell --locked`: 54/54 pass.
-- `node --check` on changed JS files; DOM smoke test passes (872 ids).
+- `cargo test -p fpm-app-shell --locked`: 55/55 pass.
+- `node --check` on changed JS files; DOM smoke test passes (876 ids).
 - `repo-audit.py`: 0 errors / 762 warnings.
 - `cargo test -p fpm-win --locked`: 3/3 pass.
 

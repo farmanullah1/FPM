@@ -169,8 +169,8 @@ fn apply_changes(settings: &mut AppSettings, changes: Changes) -> Result<String,
     flag!(
         show_floating_toolbar,
         changes.show_floating_toolbar,
-        "Desktop toolbar shown in settings. The floating toolbar is not built in the Rust shell yet.",
-        "Desktop toolbar hidden."
+        "Desktop toolbar turned on.",
+        "Desktop toolbar turned off."
     );
     flag!(
         toolbar_follow_desktops,

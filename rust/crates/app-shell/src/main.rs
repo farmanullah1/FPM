@@ -95,6 +95,7 @@ mod protection_more;
 mod protection_popup;
 mod protection_win;
 mod ps_run;
+mod readiness;
 mod restore_defaults;
 mod restore_defaults_baseline;
 mod restore_troubleshoot;
@@ -301,6 +302,12 @@ fn shell_data() -> Result<String, String> {
 #[tauri::command]
 fn tour_steps() -> String {
     onboarding_tour::steps_json()
+}
+
+/// Run the read-only FPM readiness checks.
+#[tauri::command]
+fn readiness_check() -> String {
+    readiness::readiness_json()
 }
 
 /// Save feature choices (`request` is JSON `{choices, markChooser?, preset?}`) and return the
@@ -1500,6 +1507,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             design_tokens,
             shell_data,
             tour_steps,
+            readiness_check,
             save_features,
             check_accent,
             save_appearance,

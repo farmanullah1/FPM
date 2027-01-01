@@ -229,10 +229,13 @@
     ["button",{"id":"help-open-shortcuts","type":"button"},"Show keyboard shortcuts"],
     ["button",{"id":"help-open-data","type":"button"},"Open data folder"],
     ["button",{"id":"help-open-logs","type":"button"},"Open log folder"],
-    ["button",{"id":"help-replay-tour","type":"button"},"Replay the guided tour"]
+    ["button",{"id":"help-replay-tour","type":"button"},"Replay the guided tour"],
+    ["button",{"id":"help-run-readiness","type":"button"},"Run readiness check"]
   ]],
   ["p",{"id":"help-status","class":"status","role":"status"}],
-  ["p",{"class":"note"},"The guided tour opens nine coach marks. The separate FPM readiness report is not built in the Rust shell yet; page help (F1) and the shortcut map (Ctrl+/) are real."]
+  ["p",{"id":"help-readiness-summary","class":"status","role":"status"},"Check FPM subsystems, data folder, rule catalog, and storage headroom."],
+  ["ul",{"id":"help-readiness-list","class":"cleanup-rows","aria-label":"Readiness checks","hidden":""}],
+  ["p",{"class":"note"},"The guided tour opens nine coach marks. Page help (F1), the shortcut map (Ctrl+/) and the local readiness check are real."]
 ]],
 ["section",{"class":"card","id":"settings-about-card","data-section":"about","aria-labelledby":"settings-about-heading","hidden":""},[
   ["h2",{"id":"settings-about-heading"},"About & data"],

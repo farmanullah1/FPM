@@ -185,3 +185,7 @@ emplate-columns: minmax(0, 1fr); } }
 #memory-pressure { display: inline-block; padding: 1px 10px; border-radius: 999px;
   border: 1px solid var(--accent); color: var(--accent); font-size: 11px; }
 #memory-load-bar { height: 8px; }
+
+/* v11 B4: Settings readiness rows. */
+.readiness-pass { color: var(--ok); font-weight: 600; }
+.readiness-fail { color: var(--warn); font-weight: 600; }
