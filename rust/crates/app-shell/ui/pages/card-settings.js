@@ -163,7 +163,7 @@
     ["label",{"for":"settings-floating-toolbar"},"Show desktop toolbar"],
     ["input",{"id":"settings-floating-toolbar","type":"checkbox","data-setting":"showFloatingToolbar","data-kind":"bool"}]
   ]],
-  ["p",{"class":"note"},"The floating toolbar stays on top of other windows and shows live memory with Boost and Open buttons. The follows-desktops options are saved; those hooks are not built in the Rust shell yet."],
+  ["p",{"class":"note"},"The floating toolbar stays on top of other windows and shows live memory with Boost and Open buttons. The follows-desktops options move the toolbar or main window to the desktop you are viewing."],
   ["div",{"class":"row"},[
     ["label",{"for":"settings-toolbar-desktops"},"Toolbar follows virtual desktops"],
     ["input",{"id":"settings-toolbar-desktops","type":"checkbox","data-setting":"toolbarFollowDesktops","data-kind":"bool"}]

@@ -37,6 +37,7 @@ mod startup;
 mod startup_approved;
 mod system;
 mod version;
+mod virtual_desktop;
 
 pub use audio::{
     AudioEndpointInfo, AudioEndpointLevel, AudioNotifications, AudioSessionInfo,
@@ -86,3 +87,4 @@ pub use system::{
     process_is_running, recycle_bin_size, recycle_paths, utc_date,
 };
 pub use version::file_version;
+pub use virtual_desktop::{VirtualDesktopManager, foreground_window};

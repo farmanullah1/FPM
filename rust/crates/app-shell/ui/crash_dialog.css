@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Local crash report dialog (v11 B4). Colours come from tokens only. */
+.crash-overlay {
+  z-index: 50;
+  align-items: center;
+  padding: 16px;
+}
+
+.crash-overlay[hidden] {
+  display: none;
+}
+
+.crash-panel {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-color: color-mix(in srgb, var(--danger, var(--accent)) 45%, var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.crash-panel h2 {
+  margin: 0 0 4px;
+  font-size: var(--font-heading);
+  font-weight: 600;
+}
+
+.crash-panel .subtitle {
+  margin: 0 0 12px;
+}
+
+.crash-report {
+  width: 100%;
+  min-height: 180px;
+  flex: 1 1 auto;
+  resize: vertical;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline) solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: var(--font-caption);
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.crash-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-top: 12px;
+}
+
+.crash-actions .status {
+  flex: 1 1 auto;
+  margin: 0;
+  min-height: 1em;
+}
+
+.crash-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.crash-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.crash-primary:active:not(:disabled) {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+}

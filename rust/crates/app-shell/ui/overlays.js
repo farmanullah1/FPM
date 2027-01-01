@@ -177,6 +177,7 @@
   function overlayOpen() {
     return state.paletteOpen || !el.shortcutsOverlay.hidden || !el.helpOverlay.hidden ||
       (typeof S.exitPromptOpen === 'function' && S.exitPromptOpen()) ||
+      (typeof S.crashDialogOpen === 'function' && S.crashDialogOpen()) ||
       (typeof S.tourOpen === 'function' && S.tourOpen()) ||
       (typeof S.chooserOpen === 'function' && S.chooserOpen()) ||
       (typeof S.confirmPending === 'function' && S.confirmPending());
@@ -212,6 +213,9 @@
     }
 
     if (typeof S.exitPromptOpen === 'function' && S.exitPromptOpen()) {
+      return;
+    }
+    if (typeof S.crashDialogOpen === 'function' && S.crashDialogOpen()) {
       return;
     }
     if (typeof S.chooserOpen === 'function' && S.chooserOpen()) {

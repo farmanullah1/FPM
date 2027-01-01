@@ -32,17 +32,17 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] B4 global hotkey: Ctrl+Alt+Shift+H registers system-wide when enabled, shows the main window, opens Home and runs the Health check; Settings shows live status (On, Off or Unavailable) and applies changes at once.
 - [x] B4 tray and exit: tray has Open FPM, Boost now, Pages (filtered by Features), Hide toolbar in `--toolbar-only`, and Exit; close hides to tray only when Close to tray is on and the toolbar runs; Exit offers Exit everything, Exit but keep the toolbar or Cancel, with Remember my choice saved.
 - [x] B4 pop-outs: a Pop out button on Process, Startup, Troubleshoot, Files, Downloads, Audio Guard, Deep uninstall, App updates and Storage opens that page in its own window, without the rail or custom title bar; a second click focuses the open window.
-- [ ] Remaining B4: follows-desktops, crash report dialog, and dedicated Health check and Deep cleanup windows.
+- [x] B4 follows-desktops: a 500 ms follower uses the documented Windows virtual desktop API to move the main window or floating toolbar to the desktop you are viewing when the matching setting is on; hidden and minimised windows are left alone.
+- [x] B4 crash dialog: panics save a redacted local crash report and show a pending report dialog on the next launch; unhandled frontend errors show the dialog at once; Restart FPM or Close, nothing uploaded.
+- [ ] Remaining B4: dedicated Health check and Deep cleanup windows.
 ## B0 Setup (done)
-
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
 - [x] Token check `python tools/xaml-theme-to-tokens.py --repo . --check`: 0 colour diffs.
 - [x] `registry-check.py` not run (`jsonschema` missing).
 
 ## B1 Shell (code done; real Tauri visual check pending)
-
 - [x] 7-item grouped rail, section sub-nav, top-bar search pill, Settings jump nav.
-- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 249 lines.
+- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 251 lines.
 - [x] Page modules load before `core.js`; all old 809 ids kept, no duplicates.
 - [ ] Open every old page in the real app and confirm the shell looks right.
 ## Checks run

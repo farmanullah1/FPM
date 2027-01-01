@@ -40,6 +40,7 @@ mod capture_files;
 mod capture_page;
 mod cleanup;
 mod cleanup_json;
+mod crash_report;
 mod debloat;
 mod debloat_advanced;
 mod debloat_cli;
@@ -52,6 +53,7 @@ mod debloat_payload;
 mod debloat_profiles;
 mod debloat_runs;
 mod debloat_state;
+mod desktop_follow;
 mod dialogs_toasts;
 #[cfg(test)]
 mod dialogs_toasts_tests;
@@ -326,6 +328,32 @@ fn exit_choose(app: tauri::AppHandle, request: String) -> Result<String, String>
 #[allow(clippy::needless_pass_by_value)]
 fn popout_open(app: tauri::AppHandle, request: String) -> Result<String, String> {
     popout::popout_open(&app, &request)
+}
+
+/// Return a pending crash report for the startup dialog, when one exists.
+#[tauri::command]
+fn crash_state() -> String {
+    crash_report::crash_state()
+}
+
+/// Capture one frontend error into a local redacted crash report.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn crash_capture(request: String) -> Result<String, String> {
+    crash_report::crash_capture(&request)
+}
+
+/// Close the crash dialog and clear the pending marker.
+#[tauri::command]
+fn crash_dismiss() -> String {
+    crash_report::crash_dismiss()
+}
+
+/// Restart FPM from the crash dialog.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn crash_restart(app: tauri::AppHandle) -> Result<String, String> {
+    crash_report::crash_restart(&app)
 }
 
 /// Finish or skip onboarding and return the refreshed shell state.
@@ -1520,6 +1548,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if background && !audio_guard_commands::is_enabled_at_launch() {
         return Ok(());
     }
+    crash_report::install_panic_hook();
     tauri::Builder::default()
         .manage(agents::AgentsState::default())
         .manage(android_state::AndroidState::default())
@@ -1546,6 +1575,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             onboarding_finish,
             exit_choose,
             popout_open,
+            crash_state,
+            crash_capture,
+            crash_dismiss,
+            crash_restart,
             readiness_check,
             save_features,
             check_accent,
@@ -1785,6 +1818,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             audio_guard::start_at_launch(&state);
             global_hotkey::refresh(app.handle());
             shell_tray::initialize(app.handle(), toolbar_only);
+            desktop_follow::start(app.handle().clone());
             if let Some(window) = app.get_webview_window("main") {
                 appearance::apply_window_settings(&window);
                 if background || toolbar_only {
