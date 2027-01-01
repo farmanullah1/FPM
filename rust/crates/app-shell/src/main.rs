@@ -7,6 +7,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![recursion_limit = "256"]
 
+mod about_info;
 mod agents;
 mod agents_actions;
 mod agents_data;
@@ -18,6 +19,7 @@ mod android_runtime;
 mod android_state;
 #[cfg(test)]
 mod android_tests;
+mod app_startup;
 mod appearance;
 mod apps;
 mod apps_data;

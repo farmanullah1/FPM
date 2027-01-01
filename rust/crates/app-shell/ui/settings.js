@@ -116,7 +116,11 @@
     byId('settings-quarantine-text').textContent =
       'Keeps quarantined files for ' + v.quarantineRetentionDays + ' day(s), at most ' +
       Math.round(v.quarantineMaxBytes / GB) + ' GB.';
-    byId('settings-start-windows').checked = v.startWithWindows === true;
+    var startBox = byId('settings-start-windows');
+    startBox.checked = v.startWithWindows === true;
+    startBox.disabled = v.startWithWindowsEditable === false;
+    byId('settings-start-windows-blocked').textContent =
+      v.startWithWindowsEditable === false ? (v.startWithWindowsBlockedNote || '') : '';
     renderAbout();
     renderTips();
   }

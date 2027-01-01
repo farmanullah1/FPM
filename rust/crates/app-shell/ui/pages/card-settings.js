@@ -122,9 +122,10 @@
   ]],
   ["div",{"class":"row"},[
     ["label",{"for":"settings-start-windows"},"Start with Windows"],
-    ["input",{"id":"settings-start-windows","type":"checkbox","disabled":""}]
+    ["input",{"id":"settings-start-windows","type":"checkbox","data-setting":"startWithWindows","data-kind":"bool"}]
   ]],
-  ["p",{"class":"note"},"Start with Windows is not built in the Rust shell yet: the Run key write is not ported, so this box is read-only."]
+  ["p",{"id":"settings-start-windows-note","class":"note"},"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run → FPM"],
+  ["p",{"id":"settings-start-windows-blocked","class":"note"}]
 ]],
 ["section",{"class":"card","id":"settings-performance-card","data-section":"performance","aria-labelledby":"settings-performance-heading","hidden":""},[
   ["div",{"class":"card-head"},[

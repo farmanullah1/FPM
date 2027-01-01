@@ -167,6 +167,17 @@ pub fn accept(setting_id: &str) -> Result<String, String> {
     let store = crate::shell::settings_store();
     let settings = store.load().settings;
     let mut baseline = load_baseline(&settings).unwrap_or_else(capture);
+    let title = match setting_id {
+        "browser" => "Default browser",
+        "pdf" => "PDF handler",
+        "image" => "Image handler",
+        "mail" => "Mail handler",
+        "proxy" => "Proxy",
+        "startup" => "Startup entries",
+        "hosts" => "Hosts block",
+        "explorer" => "Explorer and taskbar",
+        _ => "",
+    };
     match setting_id {
         "browser" => baseline.browser_prog_id = read_prog_id(HTTP_CHOICE),
         "pdf" => baseline.pdf_prog_id = read_prog_id(PDF_CHOICE),
@@ -189,7 +200,7 @@ pub fn accept(setting_id: &str) -> Result<String, String> {
     }
     baseline.captured_utc = format_utc_time(SystemTime::now());
     save_baseline(&baseline)?;
-    Ok("Current value stored as the baseline.".to_owned())
+    Ok(format!("{title} accepted as the current baseline."))
 }
 
 /// Restores the current-user proxy values from the accepted baseline.

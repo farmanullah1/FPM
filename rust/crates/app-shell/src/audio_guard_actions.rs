@@ -34,7 +34,7 @@ impl RunValueStore for ShellRunStore {
     }
 }
 
-fn is_portable_mode() -> bool {
+pub(crate) fn is_portable_mode() -> bool {
     let argument = std::env::args().any(|arg| arg.eq_ignore_ascii_case("--portable"));
     if argument {
         return true;

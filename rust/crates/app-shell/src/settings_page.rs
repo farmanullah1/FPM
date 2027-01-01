@@ -26,47 +26,15 @@ fn consent_name(value: BoostTempConsent) -> &'static str {
     }
 }
 
-fn build_date() -> String {
-    let Ok(exe) = std::env::current_exe() else {
-        return "Unavailable".to_owned();
-    };
-    let Ok(modified) = exe.metadata().and_then(|meta| meta.modified()) else {
-        return "Unavailable".to_owned();
-    };
-    fpm_win::local_timestamp(modified).map_or_else(
-        |_| "Unavailable".to_owned(),
-        |text| text.chars().take(16).collect(),
-    )
-}
-
-fn about_json() -> Value {
-    json!({
-        "version": format!("Version {}", env!("CARGO_PKG_VERSION")),
-        "versionNumber": env!("CARGO_PKG_VERSION"),
-        "commit": "Commit not available in this build",
-        "commitFull": "Unavailable",
-        "buildDate": build_date(),
-        "channel": if cfg!(debug_assertions) { "Debug" } else { "Release" },
-        "licence": "GPL-3.0-or-later",
-        "repository": "github.com/farmanullah1/FPM",
-        "email": "farmanullahansari999@gmail.com",
-        "links": {
-            "repository": "https://github.com/farmanullah1/FPM",
-            "licence": "https://github.com/farmanullah1/FPM/blob/main/LICENSE",
-            "notices": "https://github.com/farmanullah1/FPM/blob/main/THIRD_PARTY_NOTICES.md",
-            "releases": "https://github.com/farmanullah1/FPM/releases",
-            "issues": "https://github.com/farmanullah1/FPM/issues"
-        }
-    })
-}
-
 fn values_json(settings: &AppSettings) -> Value {
     json!({
         "rememberLastPage": settings.remember_last_page,
         "restoreToolbarAtSignIn": settings.restore_toolbar_at_sign_in,
         "showSplash": settings.show_splash,
         "closeToTray": settings.close_to_tray,
-        "startWithWindows": settings.start_with_windows,
+        "startWithWindows": crate::app_startup::is_registered(),
+        "startWithWindowsEditable": !crate::audio_guard_actions::is_portable_mode(),
+        "startWithWindowsBlockedNote": crate::audio_guard_actions::PORTABLE_BLOCKED_REASON,
         "smartBoostEnabled": settings.smart_boost_enabled,
         "smartBoostThreshold": settings.smart_boost_threshold_percent,
         "boostTempConsent": consent_name(settings.boost_temp_consent),
@@ -93,7 +61,7 @@ fn state_json(settings: &AppSettings, status: &str) -> String {
     json!({
         "sections": SETTINGS_SECTIONS,
         "values": values_json(settings),
-        "about": about_json(),
+        "about": crate::about_info::about_json(),
         "tips": HOME_TIPS,
         "status": status
     })
@@ -113,6 +81,7 @@ pub fn settings_state() -> String {
 struct Changes {
     remember_last_page: Option<bool>,
     restore_toolbar_at_sign_in: Option<bool>,
+    start_with_windows: Option<bool>,
     show_splash: Option<bool>,
     close_to_tray: Option<bool>,
     smart_boost_enabled: Option<bool>,
@@ -274,7 +243,15 @@ pub fn settings_update(request: &str) -> Result<String, String> {
         serde_json::from_str(request).map_err(|error| format!("bad settings request: {error}"))?;
     let store = shell::settings_store();
     let mut settings = store.load().settings;
-    let status = apply_changes(&mut settings, request.changes)?;
+    let start_change = request.changes.start_with_windows;
+    let mut status = apply_changes(&mut settings, request.changes)?;
+    if let Some(enabled) = start_change {
+        let result = crate::app_startup::set_enabled(enabled, settings.show_floating_toolbar);
+        status = match result {
+            Ok(message) | Err(message) => message,
+        };
+        settings.start_with_windows = enabled;
+    }
     store.save(&settings).map_err(|error| error.to_string())?;
     Ok(state_json(&settings, &status))
 }
