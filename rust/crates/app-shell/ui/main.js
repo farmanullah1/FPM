@@ -119,15 +119,24 @@
       state.tokens = JSON.parse(results[0]);
       S.applyTokens();
       var shellData = JSON.parse(results[1]);
+      var popoutPage = typeof window.__FPM_POPOUT_PAGE__ === 'string'
+        ? window.__FPM_POPOUT_PAGE__ : null;
+      if (popoutPage) {
+        document.body.classList.add('popout-mode');
+        state.currentKey = popoutPage === 'memory' ? 'process' : popoutPage;
+        state.chooserNeeded = false;
+      }
       if (typeof S.prepareOnboarding === 'function') {
-        S.prepareOnboarding(shellData);
+        S.prepareOnboarding(popoutPage ? { onboardingNeeded: false } : shellData);
       }
       applyShellData(shellData);
-      if (typeof S.showSplash === 'function') {
-        S.showSplash(shellData.splash);
-      }
-      if (typeof S.showOnboarding === 'function') {
-        S.showOnboarding(shellData);
+      if (!popoutPage) {
+        if (typeof S.showSplash === 'function') {
+          S.showSplash(shellData.splash);
+        }
+        if (typeof S.showOnboarding === 'function') {
+          S.showOnboarding(shellData);
+        }
       }
     })
     .catch(function (err) {

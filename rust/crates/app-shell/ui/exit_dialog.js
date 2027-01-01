@@ -133,7 +133,8 @@
     }
   }, true);
 
-  if (window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen) {
+  if (!window.__FPM_POPOUT_PAGE__ && window.__TAURI__ && window.__TAURI__.event &&
+      window.__TAURI__.event.listen) {
     window.__TAURI__.event.listen('fpm-exit-prompt', function () {
       show();
     });

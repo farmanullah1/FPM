@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Feature pop-out windows (v11 B4). Colours come from tokens only. */
+.page-header {
+  position: relative;
+}
+
+.page-popout {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  padding: 4px 12px;
+  font-size: var(--font-caption);
+  color: var(--text);
+  background: var(--surface);
+  border: var(--hairline) solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.page-popout:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.page-popout:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.page-popout[hidden] {
+  display: none;
+}
+
+body.popout-mode .titlebar,
+body.popout-mode .nav-rail,
+body.popout-mode #compact-bar {
+  display: none !important;
+}
+
+body.popout-mode .layout {
+  min-height: 100vh;
+}
+
+body.popout-mode .content {
+  padding: 16px 20px;
+}
+
+body.popout-mode .page-header {
+  padding-inline-end: 80px;
+}

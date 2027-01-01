@@ -295,7 +295,7 @@
     }
     preserveStatus = false;
     renderSettings();
-    if (state.chooserNeeded) {
+    if (state.chooserNeeded && !window.__FPM_POPOUT_PAGE__) {
       if (chooserOverlay.hidden && !(typeof S.onboardingOpen === 'function' && S.onboardingOpen())) {
         openChooser();
       }

@@ -89,6 +89,7 @@ mod onboarding_tour_tests;
 mod organizer;
 #[cfg(test)]
 mod organizer_tests;
+mod popout;
 mod privacy_report;
 mod process;
 mod protection;
@@ -318,6 +319,13 @@ fn onboarding_state() -> String {
 #[allow(clippy::needless_pass_by_value)]
 fn exit_choose(app: tauri::AppHandle, request: String) -> Result<String, String> {
     shell_tray::choose_exit(&app, &request)
+}
+
+/// Open or focus the pop-out window for a supported page.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn popout_open(app: tauri::AppHandle, request: String) -> Result<String, String> {
+    popout::popout_open(&app, &request)
 }
 
 /// Finish or skip onboarding and return the refreshed shell state.
@@ -1537,6 +1545,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             onboarding_state,
             onboarding_finish,
             exit_choose,
+            popout_open,
             readiness_check,
             save_features,
             check_accent,
@@ -1792,7 +1801,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                appearance::remember_window_bounds(window);
+                if window.label() == "main" {
+                    appearance::remember_window_bounds(window);
+                }
                 if shell_tray::close_requested(window) {
                     api.prevent_close();
                 }

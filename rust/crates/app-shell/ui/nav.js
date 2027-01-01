@@ -213,6 +213,13 @@
     el.pageStatus.textContent = state.refreshLabels[state.currentKey] ||
       t('Shell_NotRefreshed', 'Not refreshed yet');
     document.getElementById('content').dataset.page = state.currentKey;
+    var popoutBtn = document.getElementById('page-popout');
+    if (popoutBtn) {
+      var poppable = ['process', 'startup', 'troubleshoot', 'files', 'downloads',
+        'audio-guard', 'deep-uninstall', 'app-updates', 'storage'];
+      popoutBtn.hidden = document.body.classList.contains('popout-mode') ||
+        poppable.indexOf(state.currentKey) < 0;
+    }
     renderSubnav();
     updateSelection();
     if (typeof S.showFeaturesCard === 'function') {

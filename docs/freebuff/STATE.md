@@ -31,7 +31,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] B4 onboarding: first-run overlay offers theme, toolbar and preview-only schedule choices with Skip or Show me around; Show me around applies the draft, opens the feature chooser if needed, then starts the tour.
 - [x] B4 global hotkey: Ctrl+Alt+Shift+H registers system-wide when enabled, shows the main window, opens Home and runs the Health check; Settings shows live status (On, Off or Unavailable) and applies changes at once.
 - [x] B4 tray and exit: tray has Open FPM, Boost now, Pages (filtered by Features), Hide toolbar in `--toolbar-only`, and Exit; close hides to tray only when Close to tray is on and the toolbar runs; Exit offers Exit everything, Exit but keep the toolbar or Cancel, with Remember my choice saved.
-- [ ] Remaining B4: follows-desktops, crash report dialog and feature pop-out windows.
+- [x] B4 pop-outs: a Pop out button on Process, Startup, Troubleshoot, Files, Downloads, Audio Guard, Deep uninstall, App updates and Storage opens that page in its own window, without the rail or custom title bar; a second click focuses the open window.
+- [ ] Remaining B4: follows-desktops, crash report dialog, and dedicated Health check and Deep cleanup windows.
 ## B0 Setup (done)
 
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
@@ -41,10 +42,9 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 ## B1 Shell (code done; real Tauri visual check pending)
 
 - [x] 7-item grouped rail, section sub-nav, top-bar search pill, Settings jump nav.
-- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 246 lines.
+- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 249 lines.
 - [x] Page modules load before `core.js`; all old 809 ids kept, no duplicates.
 - [ ] Open every old page in the real app and confirm the shell looks right.
-
 ## Checks run
 - `cargo fmt --all -- --check`: clean.
 - `cargo clippy -p fpm-app-shell --all-targets --locked -- -D warnings`: 0 warnings / 0 errors.

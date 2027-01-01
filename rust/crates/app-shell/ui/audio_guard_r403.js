@@ -117,7 +117,9 @@
 
   if (window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen) {
     window.__TAURI__.event.listen('fpm-open-page', function (event) {
-      if (event && event.payload) { S.navigate(event.payload); }
+      if (!window.__FPM_POPOUT_PAGE__ && event && event.payload) {
+        S.navigate(event.payload);
+      }
     });
     window.__TAURI__.event.listen('audio-guard-changed', function () {
       if (S.state.currentKey === 'audio-guard') {

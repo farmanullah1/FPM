@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="splash.css">
   <link rel="stylesheet" href="onboarding.css">
   <link rel="stylesheet" href="exit_dialog.css">
+  <link rel="stylesheet" href="popout.css">
 </head>
 <body>
   <header class="titlebar" data-tauri-drag-region>
@@ -54,6 +55,7 @@
         <p id="page-subtitle" class="subtitle">Boost and health</p>
         <p id="page-status" class="status" role="status">Not refreshed yet</p>
         <p id="page-note" class="note" data-i18n="Shell_PageNote">Press F1 for help about this page.</p>
+        <button id="page-popout" class="page-popout" type="button" hidden>Pop out</button>
       </header>
       <nav id="page-subnav" class="page-subnav" aria-label="Section pages" hidden></nav>
 
@@ -207,6 +209,7 @@
   <script src="splash.js"></script>
   <script src="onboarding.js"></script>
   <script src="exit_dialog.js"></script>
+  <script src="popout.js"></script>
   <script src="organizer.js"></script>
   <script src="feature-rules.js"></script>
   <script src="features.js"></script>

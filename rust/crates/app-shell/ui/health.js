@@ -319,7 +319,8 @@
   S.showHealthCards = showCards;
   S.runHealthCheck = runCheck;
 
-  if (window.__TAURI__ && window.__TAURI__.event && window.__TAURI__.event.listen) {
+  if (!window.__FPM_POPOUT_PAGE__ && window.__TAURI__ && window.__TAURI__.event &&
+      window.__TAURI__.event.listen) {
     window.__TAURI__.event.listen('fpm-open-health', function () {
       if (!featureOn()) {
         if (typeof S.showToast === 'function') {
