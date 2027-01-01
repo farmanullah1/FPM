@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Troubleshoot page card (card V10-R3-07): fixed catalog categories, fix preview with
-// confirmation, and honest results. Elevated helper fixes report SKIPPED_ELEVATION; network
+// confirmation, and honest results. Elevated helper fixes run through fpm-helper; network
 // diagnostics reports Unavailable under L26; DNS flush uses the local ipconfig command.
 
 (function () {

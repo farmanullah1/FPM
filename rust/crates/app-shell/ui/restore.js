@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Restore page cards (card V10-R3-07): Default settings drift, restore points and the undo
-// timeline. The elevated helper is not built yet, so restore point creation reports the
-// missing helper honestly; baseline drift rows report Unavailable with their reason.
+// timeline. Restore point creation uses the elevated helper; baseline drift rows report
+// Unavailable with their reason.
 
 (function () {
   'use strict';

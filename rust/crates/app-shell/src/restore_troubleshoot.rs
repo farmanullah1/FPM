@@ -220,8 +220,8 @@ pub fn troubleshoot_run(request: &str) -> String {
         })
         .to_string();
     };
-    let result = if fix.requires_elevation {
-        "SKIPPED_ELEVATION — The typed elevated helper is not built in the Rust app yet.".to_owned()
+    let result = if let Some(elevated) = crate::helper_bridge::troubleshoot_result(&fix.id) {
+        elevated
     } else {
         match fix.id.as_str() {
             "network-diagnose" => {
@@ -235,9 +235,16 @@ pub fn troubleshoot_run(request: &str) -> String {
                 Ok(message) => format!("{TROUBLESHOOT_VERIFIED_PREFIX}{message}"),
                 Err(message) => format!("{TROUBLESHOOT_FAILED_PREFIX}{message}"),
             },
-            "fpm-readiness" => format!(
-                "{TROUBLESHOOT_VERIFIED_PREFIX}Readiness check: local app data and cleanup history are readable; the elevated helper is not built in the Rust app yet."
-            ),
+            "fpm-readiness" => {
+                let helper = if crate::helper_bridge::available() {
+                    "the elevated helper is present"
+                } else {
+                    "the elevated helper is missing from the application folder"
+                };
+                format!(
+                    "{TROUBLESHOOT_VERIFIED_PREFIX}Readiness check: local app data and cleanup history are readable; {helper}."
+                )
+            }
             _ => format!("{TROUBLESHOOT_FAILED_PREFIX}This troubleshoot fix is not implemented."),
         }
     };

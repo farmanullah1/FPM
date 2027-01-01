@@ -3,13 +3,24 @@
 Branch: `rust-ui` (from `rust-port`, local commits only, no push)
 Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md`)
 
-## Current batch: B2 Home, Memory, Process, Health (code done; real Tauri visual check pending)
+## Current batch: B3 Actions (in progress; B2 real Tauri visual check pending)
 
 - [x] B2 Home bento: tips, PC boost with sensors inside it, 2×2 quick tiles, One-Click Cleanup, Quick capture; live overview values from `storage_overview` and `process_refresh`.
 - [x] Home preview checked at 1100×720 light and dark with a mock Tauri bridge (not the real Tauri app).
 - [x] Non-Home pages use full content width; Process header hides on the Memory tab; row checkboxes stay square; memory pressure pill.
 - [x] Health check runs on a worker thread, shows a running state, supports Cancel between stages, polls `health_state`, and marks cancelled runs Incomplete. `health_run` command now starts the check; new `health_cancel` command.
 - [ ] B2 real Tauri app check: Home quick tiles, Memory/Process rows, Health run/cancel/result.
+
+## B3 Actions (first slice done)
+
+- [x] Shared live `fpm-helper` bridge in `helper_bridge.rs`; uses the existing closed `HelperCommand` set.
+- [x] Restore point creation uses `CreateRestorePoint`; restore-point availability reflects helper presence.
+- [x] Protection hosts apply/remove use `ManageHostsBlock`; cleanup elevated rows use `CleanRule`.
+- [x] Troubleshoot elevated fixes use `RunSfc`, `RunDism`, `RestartService`, `ChkdskScan`; UAC decline reports SKIPPED_ELEVATION, failures report Failed.
+- [x] Agents Enable Windows Sandbox uses `EnableSandboxFeature`.
+- [x] Startup enable/disable writes the StartupApproved registry blob or renames the Startup folder shortcut; HKLM access denied is reported.
+- [x] Files recycle calls `SHFileOperationW` with undo and rescans the tab; leftovers clean backs up registry keys, recycles folders and deletes keys.
+- [ ] Remaining B3: restore default-settings drift rows, other page-row text gaps, real elevated checks.
 
 ## B0 Setup (done)
 
@@ -31,11 +42,12 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - `cargo test -p fpm-app-shell --locked`: 54/54 pass.
 - `node --check` on changed JS files; DOM smoke test passes.
 - `repo-audit.py`: 0 errors / 760 warnings.
+- `cargo test -p fpm-win --locked`: 3/3 pass.
 
 ## Next
 
-- B2 real app visual check, then B3 missing actions and wiring per v11 §6.
-- Remaining batches B3–B7 follow the v11 plan.
+- B2 real app visual check, then finish the remaining B3 page rows.
+- Remaining batches B4–B7 follow the v11 plan.
 
 ## Blockers
 

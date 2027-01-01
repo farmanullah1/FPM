@@ -15,10 +15,6 @@ use fpm_system::{
 };
 use serde_json::{Value, json};
 
-/// Status shown when the deferred Recycle Bin move is requested.
-pub const RECYCLE_UNAVAILABLE: &str =
-    "Recycling files is unavailable in the Rust build; nothing was changed.";
-
 pub(crate) struct GroupItem {
     pub(crate) group: DuplicateGroup,
     pub(crate) keep_path: String,

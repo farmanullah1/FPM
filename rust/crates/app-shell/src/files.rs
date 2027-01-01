@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Files page shell commands (card V10-R3-04): read-only Downloads, Large files and
-//! Duplicates scans, filters/ordering/selection and the recycle review. Recycling to the
-//! Recycle Bin is deferred (no per-file recycle wrapper in the Rust build yet) and reports
-//! that nothing changed.
+//! Files page shell commands: Downloads, Large files and Duplicates scans, filters, selection,
+//! review and sending selected files or folders to the Windows Recycle Bin.
 
 use std::path::Path;
 
@@ -14,8 +12,7 @@ use serde_json::{Value, json};
 
 pub use crate::files_state::FilesState;
 use crate::files_state::{
-    RECYCLE_UNAVAILABLE, payload, reapply_keep_rule, scan_tab, selection, visible_downloads,
-    visible_large,
+    payload, reapply_keep_rule, scan_tab, selection, visible_downloads, visible_large,
 };
 
 /// Files page payload (no scan is run).
@@ -264,16 +261,65 @@ pub fn files_cancel_review(state: &FilesState) -> Result<String, String> {
     Ok(payload(&session).to_string())
 }
 
-/// Confirm step of the review. The Recycle Bin move is deferred in the Rust build: nothing is
-/// moved and the status says why.
+/// Confirm step of the review: sends the selected files or folders to the Windows Recycle Bin,
+/// then rescans the current tab and reports how many paths were moved.
 ///
 /// # Errors
 ///
 /// Returns a message when the state lock fails.
 pub fn files_recycle(state: &FilesState) -> Result<String, String> {
     let mut session = state.lock()?;
+    let mut paths: Vec<String> = Vec::new();
+    match session.tab {
+        FilesTab::Downloads => {
+            for item in &mut session.downloads {
+                if item.selected {
+                    paths.push(item.path.clone());
+                    item.selected = false;
+                }
+            }
+        }
+        FilesTab::LargeFiles => {
+            for item in &mut session.large {
+                if item.selected {
+                    paths.push(item.path.clone());
+                    item.selected = false;
+                }
+            }
+        }
+        FilesTab::Duplicates => {
+            for entry in &mut session.groups {
+                if entry.selected {
+                    for path in &entry.group.paths {
+                        if !path.eq_ignore_ascii_case(&entry.keep_path) {
+                            paths.push(path.clone());
+                        }
+                    }
+                    entry.selected = false;
+                }
+            }
+        }
+    }
     session.review_open = false;
-    RECYCLE_UNAVAILABLE.clone_into(&mut session.status_message);
+    if paths.is_empty() {
+        "No files were selected for recycling.".clone_into(&mut session.status_message);
+        return Ok(payload(&session).to_string());
+    }
+    #[cfg(windows)]
+    let result = fpm_win::recycle_paths(&paths);
+    #[cfg(not(windows))]
+    let result: Result<(), String> =
+        Err("Recycling files is only available on Windows.".to_owned());
+    match result {
+        Ok(()) => {
+            let count = paths.len();
+            scan_tab(&mut session);
+            session.status_message = format!("Moved {count} item(s) to the Recycle Bin.");
+        }
+        Err(error) => {
+            session.status_message = format!("Could not recycle the selected files: {error}");
+        }
+    }
     Ok(payload(&session).to_string())
 }
 

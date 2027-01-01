@@ -2,14 +2,14 @@
 //! Protection hosts, network, speed-test and action commands (card V10-R3-06).
 
 use fpm_system::{
-    DNS_FLUSHING, DefenderStatus, HOSTS_APPLY_UNAVAILABLE, NETWORK_DIAGNOSTICS_UNAVAILABLE,
-    SPEED_TEST_UNAVAILABLE, parse_hosts_domains, protection_banner, validate_speed_endpoint,
+    DNS_FLUSHING, DefenderStatus, NETWORK_DIAGNOSTICS_UNAVAILABLE, SPEED_TEST_UNAVAILABLE,
+    parse_hosts_domains, protection_banner, validate_speed_endpoint,
 };
 
 use crate::protection::{ProtectionState, payload, protection_refresh, save_speed_endpoint};
 use crate::protection_win;
 
-/// Validates hosts input, then reports that the elevated helper is not built yet.
+/// Validates hosts input, then applies or removes the block through the elevated helper.
 ///
 /// # Errors
 ///
@@ -24,9 +24,19 @@ pub fn protection_hosts_apply(state: &ProtectionState, request: &str) -> Result<
     let mut session = state.lock()?;
     input.clone_into(&mut session.hosts_input);
     match parse_hosts_domains(input) {
-        Ok(_domains) => {
-            HOSTS_APPLY_UNAVAILABLE.clone_into(&mut session.hosts_status);
-            HOSTS_APPLY_UNAVAILABLE.clone_into(&mut session.status_message);
+        Ok(domains) => {
+            let mut helper_request = crate::helper_bridge::request(
+                fpm_helper::protocol::HelperCommand::ManageHostsBlock,
+            );
+            helper_request.domains = domains;
+            let message = match crate::helper_bridge::exchange(&helper_request) {
+                Ok(response) if response.success => response.message,
+                Ok(response) => response.message,
+                Err(error) => crate::helper_bridge::error_text(&error),
+            };
+            message.clone_into(&mut session.hosts_status);
+            message.clone_into(&mut session.status_message);
+            session.hosts_state = Some(protection_win::read_hosts());
         }
         Err(error) => {
             session.hosts_status.clone_from(&error);
@@ -36,15 +46,22 @@ pub fn protection_hosts_apply(state: &ProtectionState, request: &str) -> Result<
     Ok(payload(&mut session))
 }
 
-/// Reports that removing the hosts block needs the elevated helper.
+/// Removes the FPM hosts block through the elevated helper.
 ///
 /// # Errors
 ///
 /// Returns a message when the state lock fails.
 pub fn protection_hosts_remove(state: &ProtectionState) -> Result<String, String> {
     let mut session = state.lock()?;
-    HOSTS_APPLY_UNAVAILABLE.clone_into(&mut session.hosts_status);
-    HOSTS_APPLY_UNAVAILABLE.clone_into(&mut session.status_message);
+    let helper_request =
+        crate::helper_bridge::request(fpm_helper::protocol::HelperCommand::ManageHostsBlock);
+    let message = match crate::helper_bridge::exchange(&helper_request) {
+        Ok(response) => response.message,
+        Err(error) => crate::helper_bridge::error_text(&error),
+    };
+    message.clone_into(&mut session.hosts_status);
+    message.clone_into(&mut session.status_message);
+    session.hosts_state = Some(protection_win::read_hosts());
     Ok(payload(&mut session))
 }
 

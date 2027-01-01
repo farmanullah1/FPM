@@ -40,6 +40,12 @@
   ["input",{"id":"leftovers-name","type":"text","aria-label":"Application name for leftover scan"}],
   ["button",{"id":"leftovers-scan","type":"button"},"Scan leftovers"],
   ["button",{"id":"leftovers-export","type":"button"},"Export registry backup"],
+  ["button",{"id":"leftovers-clean","type":"button","disabled":""},"Clean selected leftovers"],
+  ["div",{"id":"leftovers-confirm","class":"confirm-bar","hidden":""},[
+    ["p",{"id":"leftovers-confirm-text"},"Folders go to the Recycle Bin and registry keys are backed up first."],
+    ["button",{"id":"leftovers-confirm-yes","type":"button"},"Confirm clean"],
+    ["button",{"id":"leftovers-confirm-no","type":"button"},"Cancel"]
+  ]],
   ["p",{"id":"leftovers-summary","class":"note"},"Scan for orphaned folders and registry remnants of uninstalled applications."],
   ["ul",{"id":"leftovers-list","class":"plain-list"}]
 ]],

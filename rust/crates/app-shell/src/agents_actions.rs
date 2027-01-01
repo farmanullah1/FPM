@@ -72,11 +72,23 @@ fn sanitize(value: &str) -> String {
 /// Reports the honest elevated-helper gap for enabling the optional Sandbox feature.
 #[must_use]
 pub fn agents_enable_sandbox() -> String {
-    json!({
-        "enabled": false,
-        "statusMessage": "Windows Sandbox could not be enabled: The elevated helper is not built in the Rust app yet.",
-    })
-    .to_string()
+    let request =
+        crate::helper_bridge::request(fpm_helper::protocol::HelperCommand::EnableSandboxFeature);
+    match crate::helper_bridge::exchange(&request) {
+        Ok(response) => json!({
+            "enabled": response.success,
+            "statusMessage": response.message,
+        })
+        .to_string(),
+        Err(error) => json!({
+            "enabled": false,
+            "statusMessage": format!(
+                "Windows Sandbox could not be enabled: {}",
+                crate::helper_bridge::error_text(&error)
+            ),
+        })
+        .to_string(),
+    }
 }
 
 #[allow(clippy::too_many_lines)]

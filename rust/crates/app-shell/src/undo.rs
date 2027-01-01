@@ -11,10 +11,10 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use fpm_cleanup::{
-    CleanupHistoryService, MissingRestorePointHelper, QuarantineService, RestorePointService,
-    build_timeline, build_undo_center, format_local_minute, format_utc_time, parse_utc_time,
-    restore_many_message,
+    CleanupHistoryService, QuarantineService, build_timeline, build_undo_center,
+    format_local_minute, format_utc_time, parse_utc_time, restore_many_message,
 };
+use fpm_debloat_win::engine::RestorePointService;
 use serde_json::{Value, json};
 
 fn data_dir() -> PathBuf {
@@ -155,7 +155,7 @@ pub fn cleanup_overview() -> String {
         "statusMessage": state.status_message,
         "timeline": timeline_rows,
         "lastRestorePointText": last_text,
-        "restorePointAvailable": MissingRestorePointHelper.is_available(),
+        "restorePointAvailable": crate::helper_bridge::available(),
     })
     .to_string()
 }
@@ -231,8 +231,9 @@ pub fn quarantine_restore_many(request: &str) -> Result<String, String> {
 ///
 /// Returns an error text when the settings file cannot be saved after a real success.
 pub fn restore_point_create() -> Result<String, String> {
-    match MissingRestorePointHelper.create() {
-        Ok(message) => {
+    let mut backend = crate::debloat_helper::HelperBackend::live();
+    match backend.create() {
+        Ok(result) if result.success => {
             let store = crate::shell::settings_store();
             let loaded = store.load();
             let mut settings = loaded.settings;
@@ -241,8 +242,9 @@ pub fn restore_point_create() -> Result<String, String> {
                 Value::String(format_utc_time(SystemTime::now())),
             );
             store.save(&settings).map_err(|error| error.to_string())?;
-            Ok(json!({ "success": true, "message": message }).to_string())
+            Ok(json!({ "success": true, "message": result.message }).to_string())
         }
+        Ok(result) => Ok(json!({ "success": false, "message": result.message }).to_string()),
         Err(message) => Ok(json!({ "success": false, "message": message }).to_string()),
     }
 }

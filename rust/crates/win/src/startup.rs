@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Read-only registry helpers for the Startup page (card V10-R3-02).
 //!
-//! Enumerates string values under a Run key and reads the 12-byte `StartupApproved` blob.
-//! There are no write functions here: startup writers go through the reviewed plan executor
-//! (card V10-R4-05), so this page only reports what Windows has recorded.
+//! Enumerates string values under a Run key and reads or writes the 12-byte `StartupApproved`
+//! blob. `registry_set_binary` is used only for the Startup page enable/disable toggle.
 
 use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS};
 use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, REG_BINARY, REG_DWORD,
-    REG_EXPAND_SZ, REG_MULTI_SZ, REG_SZ, REG_VALUE_TYPE, RegCloseKey, RegEnumKeyExW, RegEnumValueW,
-    RegOpenKeyExW, RegQueryValueExW,
+    HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_SET_VALUE, KEY_WOW64_32KEY,
+    REG_BINARY, REG_DWORD, REG_EXPAND_SZ, REG_MULTI_SZ, REG_OPTION_NON_VOLATILE, REG_SZ,
+    REG_VALUE_TYPE, RegCloseKey, RegCreateKeyExW, RegEnumKeyExW, RegEnumValueW, RegOpenKeyExW,
+    RegQueryValueExW, RegSetValueExW,
 };
 
 use crate::error::WinError;
@@ -375,4 +375,59 @@ pub fn registry_multi_string_present(
         return Ok(false);
     }
     Ok(!decode_wide(&data).is_empty())
+}
+
+/// Writes a binary registry value under `hive\subkey`, creating the key when needed.
+///
+/// # Errors
+///
+/// Returns [`WinError::Os`] with the Windows code (for example 5 for access denied).
+pub fn registry_set_binary(
+    hive: RegHive,
+    subkey: &str,
+    name: &str,
+    data: &[u8],
+) -> Result<(), WinError> {
+    let root = match hive {
+        RegHive::CurrentUser => HKEY_CURRENT_USER,
+        RegHive::LocalMachine => HKEY_LOCAL_MACHINE,
+        _ => return Err(WinError::InvalidData),
+    };
+    let path = wide(subkey);
+    let mut handle = HKEY::default();
+    // SAFETY: `path` is a NUL-terminated UTF-16 string, `handle` is a valid writable out slot,
+    // and the optional class/disposition pointers are null. The opened key is closed below.
+    let status = unsafe {
+        RegCreateKeyExW(
+            root,
+            windows::core::PCWSTR(path.as_ptr()),
+            None,
+            windows::core::PCWSTR::null(),
+            REG_OPTION_NON_VOLATILE,
+            KEY_SET_VALUE,
+            None,
+            &raw mut handle,
+            None,
+        )
+    };
+    if status != ERROR_SUCCESS {
+        return Err(WinError::Os(status.0));
+    }
+    let key = Key(handle);
+    let name_wide = wide(name);
+    // SAFETY: `key.0` is a live registry key, `name_wide` is NUL-terminated UTF-16, and `data`
+    // is a valid slice whose byte length is taken by the call.
+    let write = unsafe {
+        RegSetValueExW(
+            key.0,
+            windows::core::PCWSTR(name_wide.as_ptr()),
+            None,
+            REG_BINARY,
+            Some(data),
+        )
+    };
+    if write != ERROR_SUCCESS {
+        return Err(WinError::Os(write.0));
+    }
+    Ok(())
 }

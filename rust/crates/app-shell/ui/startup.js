@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Startup and boot-time page (card V10-R3-02): read-only startup entries with filters and a
-// baseline, plus the measured Windows boot diagnostics card. This page never changes a startup
-// entry; toggling waits for the reviewed plan executor (card V10-R4-05).
+// Startup and boot-time page: startup entries with filters, baseline and enable/disable toggle
+// (StartupApproved registry value or shortcut rename), plus the measured boot diagnostics card.
 
 (function () {
   'use strict';
@@ -41,6 +40,24 @@
         detail.textContent = line;
         item.appendChild(detail);
       });
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = row.isEnabled ? 'Disable' : 'Enable';
+    toggle.setAttribute('aria-label', (row.isEnabled ? 'Disable ' : 'Enable ') + row.name);
+    toggle.disabled = !row.canToggle;
+    toggle.addEventListener('click', function () {
+      toggle.disabled = true;
+      S.tauriInvoke('startup_toggle', {
+        request: JSON.stringify({ id: row.id, enabled: !row.isEnabled })
+      }).then(function (result) {
+        var payload = JSON.parse(result);
+        render(payload);
+        status(payload.statusMessage || 'Startup entry updated.');
+      }).catch(function (err) {
+        status(String(err));
+      });
+    });
+    item.appendChild(toggle);
     return item;
   }
 
@@ -52,8 +69,9 @@
     });
     byId('startup-empty').hidden = rows.length > 0;
     byId('startup-note').textContent =
-      'Reading only: turning startup entries on or off is not available in the Rust build yet. ' +
-      'This page never changes a Windows startup entry.';
+      'Disable or enable uses the StartupApproved registry value for Run entries and renames ' +
+      'Startup folder shortcuts, like Task Manager. System entries and HKCU entries denied by ' +
+      'Windows stay unchanged.';
   }
 
   function renderBoot(boot) {

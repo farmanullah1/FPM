@@ -47,7 +47,7 @@ pub(crate) fn next_request_id() -> String {
     format!("{nanos:x}{:x}{counter:x}", std::process::id())
 }
 
-fn empty_request(command: HelperCommand, request_id: String) -> HelperRequest {
+pub(crate) fn empty_request(command: HelperCommand, request_id: String) -> HelperRequest {
     HelperRequest {
         command,
         rule_id: String::new(),

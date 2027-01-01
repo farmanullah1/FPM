@@ -10,9 +10,8 @@ use std::sync::{Mutex, MutexGuard};
 
 use fpm_cleanup::{
     ApprovalKind, ApprovedPlan, CleanupHistoryService, CleanupLog, Executor, FileCleanupLog,
-    MissingElevatedHelper, NoWhitelist, QuarantinePolicy, QuarantineService, RuleCatalog,
-    SafetyGuard, ScanResult, apply_mode, delete_button_text, find_mode, mode_message, scan_system,
-    summarize_all,
+    NoWhitelist, QuarantinePolicy, QuarantineService, RuleCatalog, SafetyGuard, ScanResult,
+    apply_mode, delete_button_text, find_mode, mode_message, scan_system, summarize_all,
 };
 use serde_json::{Value, json};
 
@@ -307,7 +306,7 @@ pub fn cleanup_execute(state: &CleanupState, request: &str) -> Result<String, St
     );
     #[cfg(not(windows))]
     let (recycle, processes, free_space) = (NoRecycleBinControl, NoProcessProbe, NoFreeSpaceProbe);
-    let elevation = MissingElevatedHelper;
+    let elevation = crate::helper_bridge::HelperElevatedCleaner;
     let mut executor = Executor::new(
         &guard,
         &mut log,

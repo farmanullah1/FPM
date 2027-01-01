@@ -133,6 +133,8 @@
     });
     var leftovers = p.leftovers;
     setText('leftovers-summary', leftovers ? leftovers.summary : p.leftoverInitial);
+    byId('leftovers-clean').disabled = !(leftovers && leftovers.hasItems);
+    byId('leftovers-confirm').hidden = true;
     var list = byId('leftovers-list');
     list.textContent = '';
     if (leftovers && leftovers.hasItems) {
@@ -242,6 +244,17 @@
     });
     byId('leftovers-export').addEventListener('click', function () {
       invoke('leftovers_export').then(function (p) { if (p) { renderUninstall(p); } });
+    });
+    byId('leftovers-clean').addEventListener('click', function () {
+      byId('leftovers-confirm').hidden = false;
+    });
+    byId('leftovers-confirm-no').addEventListener('click', function () {
+      byId('leftovers-confirm').hidden = true;
+    });
+    byId('leftovers-confirm-yes').addEventListener('click', function () {
+      invoke('leftovers_clean').then(function (p) {
+        if (p) { renderUninstall(p); }
+      });
     });
     byId('app-updates-scan').addEventListener('click', function () {
       invoke('updates_scan').then(function (p) { if (p) { renderUpdates(p); } });

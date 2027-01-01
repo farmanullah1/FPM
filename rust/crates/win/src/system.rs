@@ -10,17 +10,18 @@ use std::mem::size_of;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use windows::Win32::Foundation::{FILETIME, HANDLE, SYSTEMTIME};
+use windows::Win32::Foundation::{FILETIME, HANDLE, HWND, SYSTEMTIME};
 use windows::Win32::Storage::FileSystem::{FileTimeToLocalFileTime, GetDiskFreeSpaceExW};
 use windows::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
 };
 use windows::Win32::System::Time::FileTimeToSystemTime;
 use windows::Win32::UI::Shell::{
-    SHERB_NOCONFIRMATION, SHERB_NOPROGRESSUI, SHERB_NOSOUND, SHEmptyRecycleBinW, SHQUERYRBINFO,
-    SHQueryRecycleBinW,
+    FO_DELETE, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_NOERRORUI, FOF_SILENT, SHERB_NOCONFIRMATION,
+    SHERB_NOPROGRESSUI, SHERB_NOSOUND, SHEmptyRecycleBinW, SHFILEOPSTRUCTW, SHFileOperationW,
+    SHQUERYRBINFO, SHQueryRecycleBinW,
 };
-use windows::core::PCWSTR;
+use windows::core::{BOOL, PCWSTR};
 
 use crate::error::WinError;
 
@@ -316,4 +317,48 @@ mod tests {
         let size = recycle_bin_size().expect("recycle bin query");
         assert!(size < 1_u64 << 60, "implausible recycle bin size {size}");
     }
+}
+
+/// Sends the listed paths to the Recycle Bin without dialogs, moving folders with their files.
+///
+/// # Errors
+///
+/// Returns [`WinError::Os`] with the shell operation code when Windows refuses the move.
+pub fn recycle_paths(paths: &[String]) -> Result<(), WinError> {
+    if paths.is_empty() {
+        return Ok(());
+    }
+    let mut from: Vec<u16> = Vec::new();
+    for path in paths {
+        if path.trim().is_empty() {
+            continue;
+        }
+        from.extend(path.encode_utf16());
+        from.push(0);
+    }
+    if from.is_empty() {
+        return Ok(());
+    }
+    from.push(0);
+    let flags = FOF_ALLOWUNDO.0 | FOF_NOCONFIRMATION.0 | FOF_SILENT.0 | FOF_NOERRORUI.0;
+    let mut operation = SHFILEOPSTRUCTW {
+        hwnd: HWND::default(),
+        wFunc: FO_DELETE,
+        pFrom: PCWSTR(from.as_ptr()),
+        pTo: PCWSTR::null(),
+        fFlags: u16::try_from(flags).unwrap_or(0),
+        fAnyOperationsAborted: BOOL::default(),
+        hNameMappings: std::ptr::null_mut(),
+        lpszProgressTitle: PCWSTR::null(),
+    };
+    // SAFETY: `from` is a double-NUL-terminated UTF-16 path list kept alive for the call and
+    // `operation` is fully initialized; no pointers outlive this block.
+    let code = unsafe { SHFileOperationW(&raw mut operation) };
+    if code != 0 {
+        return Err(WinError::Os(code.cast_unsigned()));
+    }
+    if operation.fAnyOperationsAborted.as_bool() {
+        return Err(WinError::InvalidData);
+    }
+    Ok(())
 }

@@ -7,9 +7,9 @@
 use std::sync::{Mutex, MutexGuard};
 
 use fpm_system::{
-    BootTimeReport, FILTERS, HISTORY_DEPTH, SOURCE_TEXT, StartupApp, baseline_ids, baseline_status,
-    build_report, can_toggle, filter_apps, header_text, impact_text, publisher_text,
-    signature_text, source_text,
+    BootTimeReport, FILTERS, HISTORY_DEPTH, SOURCE_TEXT, StartupApp, StartupSource, baseline_ids,
+    baseline_status, build_report, can_toggle, filter_apps, header_text, impact_text,
+    publisher_text, signature_text, source_text, toggle_message,
 };
 use serde_json::{Value, json};
 
@@ -205,6 +205,101 @@ pub fn startup_set_baseline(state: &StartupState) -> Result<String, String> {
         .save(&settings)
         .map_err(|error| format!("Could not save the startup baseline: {error}"))?;
     Ok(payload(&session, &settings, baseline_status()))
+}
+
+#[cfg(windows)]
+fn apply_toggle(app: &StartupApp, enabled: bool) -> Result<(), String> {
+    match app.source {
+        StartupSource::RegistryCurrentUser | StartupSource::RegistryLocalMachine => {
+            let approved = if app.location.to_ascii_lowercase().contains("wow6432node") {
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run32"
+            } else {
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"
+            };
+            let hive = if app.scope == "HKCU" {
+                fpm_win::RegHive::CurrentUser
+            } else {
+                fpm_win::RegHive::LocalMachine
+            };
+            let mut blob = [0_u8; 12];
+            blob[0] = if enabled { 0x02 } else { 0x03 };
+            fpm_win::registry_set_binary(hive, approved, &app.entry_name, &blob).map_err(|error| {
+                match error {
+                    fpm_win::WinError::Os(5) => {
+                        "Access denied. Restart FPM as administrator to change this entry."
+                            .to_owned()
+                    }
+                    other => format!("Could not change {}: {other}", app.name),
+                }
+            })
+        }
+        StartupSource::StartupFolder => {
+            let path = app.command.as_str();
+            let lower = path.to_ascii_lowercase();
+            let is_disabled = lower.ends_with(".disabled");
+            if enabled && is_disabled {
+                let restored = &path[..path.len() - ".disabled".len()];
+                std::fs::rename(path, restored)
+                    .map_err(|error| format!("Could not enable {}: {error}", app.name))
+            } else if !enabled && !is_disabled {
+                let target = format!("{path}.disabled");
+                std::fs::rename(path, &target)
+                    .map_err(|error| format!("Could not disable {}: {error}", app.name))
+            } else {
+                Ok(())
+            }
+        }
+        StartupSource::TaskScheduler => {
+            Err("Task Scheduler entries are not changed from this page yet.".to_owned())
+        }
+    }
+}
+
+#[cfg(not(windows))]
+fn apply_toggle(_app: &StartupApp, _enabled: bool) -> Result<(), String> {
+    Err("Startup entries can only be changed on Windows.".to_owned())
+}
+
+/// Enables or disables one startup entry (`request` is JSON `{id, enabled}`).
+///
+/// # Errors
+///
+/// Returns a message for invalid request JSON, an unknown entry or no startup read yet.
+pub fn startup_toggle(state: &StartupState, request: &str) -> Result<String, String> {
+    let request: Value =
+        serde_json::from_str(request).map_err(|err| format!("Invalid toggle request: {err}"))?;
+    let id = request
+        .get("id")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "No startup entry was given.".to_owned())?;
+    let enabled = request
+        .get("enabled")
+        .and_then(Value::as_bool)
+        .ok_or_else(|| "No enabled state was given.".to_owned())?;
+    let mut session = state.lock()?;
+    if !session.boot_loaded {
+        return Err("Refresh the startup list first.".to_owned());
+    }
+    let Some(app) = session.apps.iter().find(|app| app.id == id).cloned() else {
+        return Err(
+            "That startup entry is no longer in the list. Refresh and try again.".to_owned(),
+        );
+    };
+    if !can_toggle(&app) {
+        return Err("Built-in Windows tasks cannot be changed here.".to_owned());
+    }
+    let settings = crate::shell::settings_store().load().settings;
+    match apply_toggle(&app, enabled) {
+        Ok(()) => {
+            session.apps = read_apps();
+            Ok(payload(
+                &session,
+                &settings,
+                &toggle_message(&app.name, enabled),
+            ))
+        }
+        Err(message) => Ok(payload(&session, &settings, &message)),
+    }
 }
 
 /// Re-reads the Windows boot diagnostics events and returns the updated boot card and header.

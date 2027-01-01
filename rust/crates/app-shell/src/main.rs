@@ -75,6 +75,7 @@ mod health_async;
 mod health_data;
 mod health_json;
 mod health_win;
+mod helper_bridge;
 mod language;
 mod memory;
 mod notifications_page;
@@ -177,6 +178,13 @@ fn leftovers_toggle(
 #[allow(clippy::needless_pass_by_value)]
 fn leftovers_export(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
     apps_leftovers::leftovers_export(&state)
+}
+
+/// Clean the selected safe leftover items after a registry backup.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn leftovers_clean(state: tauri::State<'_, apps_state::AppsState>) -> Result<String, String> {
+    apps_leftovers::leftovers_clean(&state)
 }
 
 /// `uninstall_request command` (card V10-R3-10).
@@ -586,6 +594,16 @@ fn startup_set_baseline(state: tauri::State<'_, startup::StartupState>) -> Resul
 #[allow(clippy::needless_pass_by_value)]
 fn startup_refresh_boot(state: tauri::State<'_, startup::StartupState>) -> Result<String, String> {
     startup::startup_refresh_boot(&state)
+}
+
+/// Enable or disable one startup entry.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn startup_toggle(
+    state: tauri::State<'_, startup::StartupState>,
+    request: String,
+) -> Result<String, String> {
+    startup::startup_toggle(&state, &request)
 }
 
 /// Return the Home PC boost card state (tiles, Smart boost, consent and status texts).
@@ -1533,6 +1551,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             startup_refresh,
             startup_filter,
             startup_set_baseline,
+            startup_toggle,
             startup_refresh_boot,
             protection_commands::protection_state,
             protection_commands::protection_refresh,
@@ -1612,6 +1631,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             leftovers_scan,
             leftovers_toggle,
             leftovers_export,
+            leftovers_clean,
             uninstall_request,
             uninstall_confirm,
             uninstall_cancel,

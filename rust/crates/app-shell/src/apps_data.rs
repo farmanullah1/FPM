@@ -255,6 +255,27 @@ pub fn export_reg_backup(
     ))
 }
 
+/// Deletes one leftover registry key tree with typed `reg.exe` arguments.
+///
+/// # Errors
+///
+/// Returns a message when Windows refuses the delete or `reg.exe` cannot start.
+pub fn delete_reg_key(key: &str) -> Result<(), String> {
+    if key.trim().is_empty() {
+        return Err("No registry key was given.".to_owned());
+    }
+    let mut command = Command::new("reg.exe");
+    command.arg("delete").arg(key).arg("/f");
+    match run_capture(command, Duration::from_secs(30)) {
+        Ok((true, _, _)) => Ok(()),
+        Ok((_, _, stderr)) if stderr.trim().is_empty() => {
+            Err(format!("{key} could not be removed."))
+        }
+        Ok((_, _, stderr)) => Err(format!("{key}: {}", stderr.trim())),
+        Err(message) => Err(format!("{key} ({message})")),
+    }
+}
+
 /// Starts an app uninstaller without waiting (the user controls the wizard).
 ///
 /// # Errors

@@ -132,3 +132,87 @@ pub fn leftovers_export(state: &AppsState) -> Result<String, String> {
     }
     payload(&session)
 }
+
+/// Cleans the selected safe leftover items: backs up registry keys first, sends folders and
+/// files to the Recycle Bin, removes the backed-up registry keys, then rescans the target.
+///
+/// # Errors
+///
+/// Returns a message for invalid JSON or when the state lock fails.
+pub fn leftovers_clean(state: &AppsState) -> Result<String, String> {
+    let mut session = state.lock()?;
+    let Some(leftovers) = session.leftovers.as_ref() else {
+        session.status = "Scan for leftovers first.".to_owned();
+        return payload(&session);
+    };
+    let target = leftovers.target.clone();
+    let selected: Vec<fpm_system::AppLeftoverItem> = leftovers
+        .result
+        .items
+        .iter()
+        .enumerate()
+        .filter(|(index, item)| {
+            item.is_safe_to_remove && leftovers.selected.get(*index).copied().unwrap_or(false)
+        })
+        .map(|(_, item)| item.clone())
+        .collect();
+    if selected.is_empty() {
+        session.status = "No leftover items are selected.".to_owned();
+        return payload(&session);
+    }
+    let registry_keys: Vec<String> = selected
+        .iter()
+        .filter(|item| item.kind == fpm_system::AppLeftoverKind::RegistryKey)
+        .map(|item| item.target_path.clone())
+        .collect();
+    if !registry_keys.is_empty() {
+        let directory = crate::shell::data_dir().join("Backups");
+        let stamp = format!("reg_leftovers_{}", now_seconds());
+        if let Err(message) = apps_data::export_reg_backup(&registry_keys, &stamp, &directory) {
+            session.status =
+                format!("Leftover cleanup stopped because the registry backup failed. {message}");
+            return payload(&session);
+        }
+    }
+    let mut errors: Vec<String> = Vec::new();
+    let mut recycled = 0_usize;
+    let mut removed_keys = 0_usize;
+    let paths: Vec<String> = selected
+        .iter()
+        .filter(|item| item.kind != fpm_system::AppLeftoverKind::RegistryKey)
+        .map(|item| item.target_path.clone())
+        .collect();
+    if !paths.is_empty() {
+        #[cfg(windows)]
+        let recycle = fpm_win::recycle_paths(&paths);
+        #[cfg(not(windows))]
+        let recycle: Result<(), String> =
+            Err("Recycling folders is only available on Windows.".to_owned());
+        match recycle {
+            Ok(()) => recycled = paths.len(),
+            Err(error) => errors.push(format!("Recycle Bin: {error}")),
+        }
+    }
+    for key in &registry_keys {
+        match apps_data::delete_reg_key(key) {
+            Ok(()) => removed_keys += 1,
+            Err(message) => errors.push(format!("Registry '{key}': {message}")),
+        }
+    }
+    let mut summary = format!(
+        "Cleaned {recycled} folder(s) to Recycle Bin and removed {removed_keys} registry key(s)."
+    );
+    if !errors.is_empty() {
+        summary.push_str(" Errors encountered: ");
+        summary.push_str(&errors.join("; "));
+    }
+    let result = apps_scan::scan_leftovers(&target, None);
+    let selected_flags = result.items.iter().map(|item| item.is_selected).collect();
+    session.leftovers = Some(Leftovers {
+        target,
+        result,
+        selected: selected_flags,
+    });
+    session.status = summary;
+    payload(&session)
+}
