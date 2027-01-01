@@ -81,6 +81,7 @@ mod helper_bridge;
 mod language;
 mod memory;
 mod notifications_page;
+mod onboarding;
 mod onboarding_tour;
 #[cfg(test)]
 mod onboarding_tour_tests;
@@ -302,6 +303,19 @@ fn shell_data() -> Result<String, String> {
 #[tauri::command]
 fn tour_steps() -> String {
     onboarding_tour::steps_json()
+}
+
+/// Return the first-run onboarding draft and texts.
+#[tauri::command]
+fn onboarding_state() -> String {
+    onboarding::state_json()
+}
+
+/// Finish or skip onboarding and return the refreshed shell state.
+#[tauri::command]
+#[allow(clippy::needless_pass_by_value)]
+fn onboarding_finish(request: String) -> Result<String, String> {
+    onboarding::onboarding_finish(&request)
 }
 
 /// Run the read-only FPM readiness checks.
@@ -1507,6 +1521,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             design_tokens,
             shell_data,
             tour_steps,
+            onboarding_state,
+            onboarding_finish,
             readiness_check,
             save_features,
             check_accent,

@@ -119,9 +119,15 @@
       state.tokens = JSON.parse(results[0]);
       S.applyTokens();
       var shellData = JSON.parse(results[1]);
+      if (typeof S.prepareOnboarding === 'function') {
+        S.prepareOnboarding(shellData);
+      }
       applyShellData(shellData);
       if (typeof S.showSplash === 'function') {
         S.showSplash(shellData.splash);
+      }
+      if (typeof S.showOnboarding === 'function') {
+        S.showOnboarding(shellData);
       }
     })
     .catch(function (err) {

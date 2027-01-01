@@ -164,7 +164,13 @@
   }
 
   function closeChooser() {
+    var wasOpen = !chooserOverlay.hidden;
     chooserOverlay.hidden = true;
+    if (wasOpen && !state.chooserNeeded && typeof S.onChooserDone === 'function') {
+      var done = S.onChooserDone;
+      S.onChooserDone = null;
+      done();
+    }
   }
 
   function openConfirm(title, body, items, okLabel, changes, focusEl) {
@@ -290,7 +296,7 @@
     preserveStatus = false;
     renderSettings();
     if (state.chooserNeeded) {
-      if (chooserOverlay.hidden) {
+      if (chooserOverlay.hidden && !(typeof S.onboardingOpen === 'function' && S.onboardingOpen())) {
         openChooser();
       }
     } else {

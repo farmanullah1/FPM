@@ -101,6 +101,7 @@ pub fn state_json(registry: &Registry, settings: &AppSettings, is_first_run: boo
         "help": help,
         "features": features,
         "chooserNeeded": state.chooser_needed(),
+        "onboardingNeeded": !settings.onboarding_completed,
         "appearance": crate::appearance::appearance_json(settings),
         "i18n": crate::language::language_json(settings),
         "splash": {
