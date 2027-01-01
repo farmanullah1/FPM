@@ -176,6 +176,7 @@
 
   function overlayOpen() {
     return state.paletteOpen || !el.shortcutsOverlay.hidden || !el.helpOverlay.hidden ||
+      (typeof S.tourOpen === 'function' && S.tourOpen()) ||
       (typeof S.chooserOpen === 'function' && S.chooserOpen()) ||
       (typeof S.confirmPending === 'function' && S.confirmPending());
   }

@@ -308,6 +308,13 @@
 
   byId('help-open-current').addEventListener('click', function () { S.openHelp(); });
   byId('help-open-shortcuts').addEventListener('click', function () { S.openShortcuts(); });
+  byId('help-replay-tour').addEventListener('click', function () {
+    if (typeof S.startTour === 'function') {
+      S.startTour();
+    } else {
+      byId('help-status').textContent = 'The guided tour is unavailable on this page.';
+    }
+  });
   byId('help-open-data').addEventListener('click', function () {
     call('open_data_target', { target: 'data' })
       .then(function (message) { byId('help-status').textContent = message; })

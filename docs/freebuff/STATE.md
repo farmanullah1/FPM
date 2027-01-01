@@ -12,7 +12,6 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [ ] B2 real Tauri app check: Home quick tiles, Memory/Process rows, Health run/cancel/result.
 
 ## B3 Actions (first slice done)
-
 - [x] Shared live `fpm-helper` bridge in `helper_bridge.rs`; uses the existing closed `HelperCommand` set.
 - [x] Restore point creation uses `CreateRestorePoint`; restore-point availability reflects helper presence.
 - [x] Protection hosts apply/remove use `ManageHostsBlock`; cleanup elevated rows use `CleanRule`.
@@ -27,7 +26,8 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Protection labels now match the .NET names (Quick Scan, Scan open windows, Notification settings, Clear sighting history, Block domains, Remove block, Test Network, Speed test, Default browser protection, Taskbar repair); Files row button reads Open folder and stale comments are fixed.
 - [ ] Remaining B3: other page-row text gaps, real elevated checks and real Tauri visual check of Restore rows.
 - [x] B4 shell: Settings Show desktop toolbar shows/hides the live floating toolbar; Reset section hides it; stale toolbar notes fixed; `--toolbar-only` starts with hidden main window plus floating toolbar.
-- [ ] Remaining B4: follows-desktops, global hotkey, splash/onboarding/tour, tray and exit/crash dialogs.
+- [x] B4 tour: Replay the guided tour in Settings opens the nine coach marks from Rust `tour_steps`, with spotlight, Back/Skip/Next, dots, arrow/Esc keys and start-page restore.
+- [ ] Remaining B4: follows-desktops, global hotkey, splash, onboarding, readiness report, tray and exit/crash dialogs.
 ## B0 Setup (done)
 
 - [x] Drop-in tokens, kit CSS, 3D icons and `available` feature flag applied.
@@ -37,7 +37,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 ## B1 Shell (code done; real Tauri visual check pending)
 
 - [x] 7-item grouped rail, section sub-nav, top-bar search pill, Settings jump nav.
-- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 233 lines.
+- [x] All 35 remaining cards moved from `index.html` to `ui/pages/card-*.js` with `FpmPages` textContent builder; `index.html` is 235 lines.
 - [x] Page modules load before `core.js`; all old 809 ids kept, no duplicates.
 - [ ] Open every old page in the real app and confirm the shell looks right.
 

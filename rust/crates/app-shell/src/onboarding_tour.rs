@@ -3,6 +3,7 @@
 //! (`TourStep.cs`, `TourViewModel.cs`, `OnboardingViewModel.cs`) for card V10-R6-05.
 #![allow(dead_code)]
 
+use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
 /// One coach-mark step.
@@ -86,6 +87,24 @@ pub const TOUR_STEPS: [TourStep; 9] = [
         anchor_key: "search",
     },
 ];
+
+/// JSON catalog for the web front end: `{steps: [{id, title, body, pageKey, anchorKey}]}`.
+#[must_use]
+pub fn steps_json() -> String {
+    let steps: Vec<Value> = TOUR_STEPS
+        .iter()
+        .map(|step| {
+            json!({
+                "id": step.id,
+                "title": step.title,
+                "body": step.body,
+                "pageKey": step.page_key,
+                "anchorKey": step.anchor_key
+            })
+        })
+        .collect();
+    json!({ "steps": steps }).to_string()
+}
 
 /// Returns the next step index whose anchor is not in `unavailable`, or `None`.
 #[must_use]

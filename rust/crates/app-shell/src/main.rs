@@ -297,6 +297,12 @@ fn shell_data() -> Result<String, String> {
     shell::shell_data()
 }
 
+/// Return the nine guided-tour steps.
+#[tauri::command]
+fn tour_steps() -> String {
+    onboarding_tour::steps_json()
+}
+
 /// Save feature choices (`request` is JSON `{choices, markChooser?, preset?}`) and return the
 /// refreshed shell data.
 #[tauri::command]
@@ -1493,6 +1499,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .invoke_handler(tauri::generate_handler![
             design_tokens,
             shell_data,
+            tour_steps,
             save_features,
             check_accent,
             save_appearance,

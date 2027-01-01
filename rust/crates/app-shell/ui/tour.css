@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   Guided tour overlay (v11 B4). Colours come from tokens only. */
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.tour-overlay[hidden] {
+  display: none;
+}
+
+.tour-scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--text) 58%, transparent);
+}
+
+.tour-scrim[hidden] {
+  display: none;
+}
+
+.tour-ring {
+  position: absolute;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px color-mix(in srgb, var(--text) 58%, transparent);
+  transition: left var(--motion-base) ease, top var(--motion-base) ease,
+    width var(--motion-base) ease, height var(--motion-base) ease;
+}
+
+.tour-ring[hidden] {
+  display: none;
+}
+
+.tour-card {
+  position: absolute;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--hairline) solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  outline: none;
+}
+
+.tour-progress {
+  margin: 0;
+  font-size: var(--font-caption);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.tour-title {
+  margin: 4px 0 0;
+  font-size: var(--font-heading);
+  font-weight: 600;
+}
+
+.tour-body {
+  margin: 8px 0 0;
+  font-size: var(--font-body);
+  color: var(--text-secondary);
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.tour-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  transition: width var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.tour-dot-active {
+  width: 14px;
+  background: var(--accent);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: 12px;
+}
+
+.tour-spacer {
+  flex: 1 1 auto;
+}
+
+.tour-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.tour-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.tour-primary:active:not(:disabled) {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+}
+
+.reduced .tour-ring,
+.reduced .tour-dot {
+  transition: none;
+}
