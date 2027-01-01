@@ -12,7 +12,7 @@
   // group sub-nav or the command palette.
   var GROUPS = [
     { key: 'home', page: 'home', title: 'Home', subtitle: 'Boost and health', children: ['home'] },
-    { key: 'memory', page: 'process', title: 'Memory', subtitle: 'Apps, background and memory', children: ['process'] },
+    { key: 'memory', page: 'process', title: 'Memory', subtitle: 'RAM and process relief', children: ['process'] },
     { key: 'protection', page: 'protection', title: 'Protection', subtitle: 'Security and updates', children: ['protection', 'troubleshoot', 'restore'] },
     { key: 'storage', page: 'storage', title: 'Storage', subtitle: 'Cleanup and disks', children: ['storage', 'files', 'downloads'] },
     { key: 'apps', page: 'apps', title: 'Apps', subtitle: 'Processes and startup', children: ['apps', 'startup', 'deep-uninstall', 'app-updates'] },
@@ -212,6 +212,7 @@
     el.pageSubtitle.textContent = pageSubtitle(page);
     el.pageStatus.textContent = state.refreshLabels[state.currentKey] ||
       t('Shell_NotRefreshed', 'Not refreshed yet');
+    document.getElementById('content').dataset.page = state.currentKey;
     renderSubnav();
     updateSelection();
     if (typeof S.showFeaturesCard === 'function') {
@@ -246,6 +247,9 @@
     }
     if (typeof S.showBoostCard === 'function') {
       S.showBoostCard();
+    }
+    if (window.FpmHome && typeof window.FpmHome.show === 'function') {
+      window.FpmHome.show();
     }
     if (typeof S.showAudioGuardCard === 'function') {
       S.showAudioGuardCard();

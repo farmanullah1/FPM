@@ -124,6 +124,9 @@
     payload = data;
     byId('health-check-status').textContent = data.statusMessage || 'Not checked yet.';
     byId('health-check-previous').textContent = data.previousCheckText || '';
+    if (byId('home-health-last')) {
+      byId('home-health-last').textContent = data.previousCheckText || 'Check now';
+    }
     var list = byId('health-check-stages');
     list.innerHTML = '';
     if (data.report && data.report.stages) {

@@ -666,6 +666,12 @@ fn disk_state(state: tauri::State<'_, disk::DiskState>) -> Result<String, String
     disk::disk_state(&state)
 }
 
+/// Return the Home system-drive usage line and percent.
+#[tauri::command]
+fn storage_overview() -> Result<String, String> {
+    disk::storage_overview()
+}
+
 /// Measure the Storage map folders under the current path.
 #[tauri::command]
 #[allow(clippy::needless_pass_by_value)]
@@ -1543,6 +1549,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             memory_confirm,
             memory_cancel,
             disk_state,
+            storage_overview,
             disk_map_scan,
             disk_map_drill,
             disk_map_up,

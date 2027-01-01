@@ -141,6 +141,11 @@
     byId('tips-body').textContent = tip.body;
     byId('tips-link').textContent = tip.linkText;
     byId('tips-link').dataset.action = tip.action;
+    var dot = tipIndex % 3;
+    for (var i = 0; i < 3; i += 1) {
+      var marker = byId('tips-dot-' + i);
+      if (marker) { marker.classList.toggle('active', i === dot); }
+    }
   }
 
   function applySettings(status) {
@@ -301,7 +306,13 @@
   byId('about-feedback').addEventListener('click', function () { S.navigate('feedback'); });
 
   byId('tips-next').addEventListener('click', function () {
+    if (!data || !data.tips.length) { return; }
     tipIndex = (tipIndex + 1) % data.tips.length;
+    renderTips();
+  });
+  byId('tips-prev').addEventListener('click', function () {
+    if (!data || !data.tips.length) { return; }
+    tipIndex = (tipIndex - 1 + data.tips.length) % data.tips.length;
     renderTips();
   });
   byId('tips-link').addEventListener('click', function () {

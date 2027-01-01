@@ -6,7 +6,10 @@
   var S = window.FpmShell;
   var base = S.makeIcon;
   var NAV = {
-    home: 'nav.home', memory: 'memory.memory', process: 'home.process',
+    home: 'nav.home', battery: 'sensors.battery', temperature: 'sensors.temperature',
+    tips: 'home.tips', boost: 'home.boost', smartboost: 'home.smartboost',
+    healthcheck: 'home.healthcheck', cleanup: 'home.deepcleanup', oneclick: 'home.oneclickcleanup',
+    circletoact: 'home.circletoact', memory: 'memory.memory', process: 'home.process',
     protection: 'nav.protection', storage: 'nav.storage', apps: 'nav.apps',
     toolbox: 'nav.aitools', capture: 'ai.screenshot', agents: 'nav.agents',
     sensors: 'sensors.temperature', 'audio-guard': 'ai.captions',

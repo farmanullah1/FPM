@@ -33,6 +33,9 @@
     byId('boost-memory-value').textContent = p.memoryLoadText;
     byId('boost-memory-label').textContent = p.memoryUsageLabel;
     byId('boost-memory-bar').value = p.memoryLoadPercent;
+    if (window.FpmHome && typeof window.FpmHome.setMemory === 'function') {
+      window.FpmHome.setMemory(p.memoryLoadText);
+    }
     byId('boost-temp-value').textContent = p.tempFilesText;
     byId('boost-temp-label').textContent = p.tempFilesLabel;
     var button = byId('boost-button');

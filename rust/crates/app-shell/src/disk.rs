@@ -154,6 +154,47 @@ pub(crate) fn open_folder(path: &str) {
     }
 }
 
+/// Home overview of the system drive (`Local Disk (C:)` usage line and percent).
+///
+/// # Errors
+///
+/// Returns a message when the drive snapshot cannot be read.
+#[allow(clippy::cast_precision_loss)]
+pub fn storage_overview() -> Result<String, String> {
+    let drives = drive_snapshots()?;
+    let system_drive = std::env::var("SystemDrive").unwrap_or_else(|_| "C:".to_owned());
+    let root = format!("{system_drive}\\");
+    let drive = drives
+        .iter()
+        .find(|item| item.name.eq_ignore_ascii_case(&root))
+        .or_else(|| drives.first());
+    let Some(drive) = drive else {
+        return Ok(json!({
+            "available": false,
+            "label": "Local Disk",
+            "usageText": "Unavailable",
+            "usedPercent": 0
+        })
+        .to_string());
+    };
+    let gigabyte = 1024.0 * 1024.0 * 1024.0;
+    let used = drive.used_bytes() as f64 / gigabyte;
+    let total = drive.total_bytes as f64 / gigabyte;
+    let percent = if total > 0.0 {
+        used / total * 100.0
+    } else {
+        0.0
+    };
+    let letter = drive.name.trim_end_matches('\\');
+    Ok(json!({
+        "available": true,
+        "label": format!("Local Disk ({letter})"),
+        "usageText": format!("{used:.1}/{total:.1} GB"),
+        "usedPercent": percent.round()
+    })
+    .to_string())
+}
+
 /// Full disk analysis payload (no measurement is run).
 ///
 /// # Errors
