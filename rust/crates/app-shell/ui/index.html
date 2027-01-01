@@ -53,72 +53,6 @@
       </header>
       <nav id="page-subnav" class="page-subnav" aria-label="Section pages" hidden></nav>
 
-      <section class="card" id="boost-card" aria-labelledby="boost-heading" hidden>
-        <div class="row">
-          <h2 id="boost-heading">PC boost</h2>
-          <label for="boost-smart" id="boost-smart-label">Smart boost</label>
-          <input id="boost-smart" type="checkbox">
-        </div>
-        <p id="boost-status" class="status" role="status">0 KB of temporary files released so far.</p>
-        <p id="boost-smart-message" class="note"></p>
-        <div class="boost-tiles">
-          <div class="boost-tile">
-            <strong id="boost-memory-value">Unavailable</strong>
-            <span id="boost-memory-label" class="cleanup-meta">Memory usage</span>
-            <progress id="boost-memory-bar" max="100" value="0" aria-label="Memory load"></progress>
-          </div>
-          <div class="boost-tile">
-            <strong id="boost-temp-value">0 B</strong>
-            <span id="boost-temp-label" class="cleanup-meta">Temporary files</span>
-          </div>
-        </div>
-        <div id="boost-consent" class="cleanup-approval" hidden>
-          <h3 id="boost-consent-title">Temporary-file consent</h3>
-          <p id="boost-consent-text" class="status" role="status"></p>
-          <div class="row">
-            <label for="boost-remember" id="boost-remember-label">Don't ask again for safe temp files</label>
-            <input id="boost-remember" type="checkbox">
-          </div>
-          <div class="inline-controls">
-            <button id="boost-allow" type="button">Release safe temp files</button>
-            <button id="boost-skip" type="button">Skip temp files this time</button>
-            <button id="boost-cancel" type="button">Cancel Boost consent</button>
-          </div>
-        </div>
-        <div class="inline-controls">
-          <button id="boost-button" type="button">Boost</button>
-        </div>
-        <p id="boost-result-line" class="note">Nothing has been optimised yet.</p>
-        <p id="boost-result-detail" class="note" hidden></p>
-        <p id="boost-notice" class="status" role="status"></p>
-        <p id="boost-choice" class="note"></p>
-      </section>
-
-
-      <section class="card" id="home-capture-card" aria-labelledby="home-capture-heading" hidden>
-        <div class="card-head">
-          <h2 id="home-capture-heading">Capture &amp; Act</h2>
-        </div>
-        <p class="subtitle">Capture a region, clean text, convert units, pick colors and more.</p>
-        <p id="home-capture-shortcut" class="note"></p>
-        <div class="row">
-          <button id="home-capture-open" type="button">Open Capture &amp; Act</button>
-        </div>
-      </section>
-
-      <section class="card" id="tips-card" aria-labelledby="tips-heading" hidden>
-        <div class="card-head">
-          <h2 id="tips-heading">Tip</h2>
-          <button id="tips-close" type="button" aria-label="Hide tips on Home">Hide tips</button>
-        </div>
-        <h3 id="tips-title"></h3>
-        <p id="tips-body" class="subtitle"></p>
-        <div class="dialog-actions">
-          <button id="tips-link" type="button"></button>
-          <button id="tips-next" type="button">Next tip</button>
-        </div>
-      </section>
-
       <section class="card" id="sensors-card" aria-labelledby="sensors-heading" hidden>
         <div class="row">
           <h2 id="sensors-heading">Battery and temperature</h2>
@@ -1761,6 +1695,7 @@
   <script src="pages/feedback.js"></script>
   <script src="feedback.js"></script>
   <script src="process.js"></script>
+  <script src="pages/home.js"></script>
   <script src="boost.js"></script>
   <script src="audio_guard.js"></script>
   <script src="audio_guard_r403.js"></script>
