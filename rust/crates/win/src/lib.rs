@@ -34,6 +34,7 @@ mod registry_ops;
 mod run_value;
 mod services;
 mod startup;
+mod startup_approved;
 mod system;
 mod version;
 
@@ -76,9 +77,10 @@ pub use run_value::{RUN_KEY_PATH, run_value_delete, run_value_get, run_value_set
 pub use services::{start_service, stop_service_if_running};
 pub use startup::{
     RegView, registry_binary_first_byte, registry_dword, registry_dword_in, registry_key_exists,
-    registry_multi_string_present, registry_set_binary, registry_string, registry_string_in,
-    registry_string_values, registry_subkeys, registry_subkeys_in,
+    registry_multi_string_present, registry_string, registry_string_in, registry_string_values,
+    registry_subkeys, registry_subkeys_in,
 };
+pub use startup_approved::registry_set_binary;
 pub use system::{
     CalendarDate, available_free_space, empty_recycle_bin, local_date, local_timestamp,
     process_is_running, recycle_bin_size, recycle_paths, utc_date,
