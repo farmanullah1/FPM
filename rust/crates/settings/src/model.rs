@@ -279,7 +279,7 @@ impl Default for AppSettings {
             text_selection_toolbar_enabled: false,
             feature_choices: BTreeMap::new(),
             feature_chooser_seen: false,
-            accent_color: "#F5A300".to_owned(),
+            accent_color: "#F59E0B".to_owned(),
             density: Density::Standard,
             font_scale_percent: 100,
             main_window_width: 1100.0,

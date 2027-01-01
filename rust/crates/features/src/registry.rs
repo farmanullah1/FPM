@@ -107,6 +107,13 @@ pub struct Feature {
     /// Page keys this feature owns (C# `PageKeys` values).
     #[serde(default)]
     pub pages: Vec<String>,
+    /// False when the Rust build does not offer this feature yet; chooser, search and Settings hide it.
+    #[serde(default = "default_available")]
+    pub available: bool,
+}
+
+fn default_available() -> bool {
+    true
 }
 
 #[derive(Debug, Deserialize)]

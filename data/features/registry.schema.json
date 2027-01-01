@@ -76,6 +76,9 @@
           "needs_network": {
             "type": "boolean"
           },
+          "available": {
+            "type": "boolean"
+          },
           "requires": {
             "type": "array",
             "items": {

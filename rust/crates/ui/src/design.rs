@@ -89,6 +89,11 @@ struct Colours {
     warn_surface: String,
     ok: String,
     ok_surface: String,
+    rail: String,
+    accent_soft: String,
+    accent_text: String,
+    link: String,
+    track: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -193,6 +198,11 @@ fn to_pair(mode: &str, c: &Colours) -> Result<TokenPair, DesignError> {
         ("warn_surface", &c.warn_surface),
         ("ok", &c.ok),
         ("ok_surface", &c.ok_surface),
+        ("rail", &c.rail),
+        ("accent_soft", &c.accent_soft),
+        ("accent_text", &c.accent_text),
+        ("link", &c.link),
+        ("track", &c.track),
     ];
     for (field, value) in all {
         checked_colour(mode, field, value)?;
@@ -207,6 +217,11 @@ fn to_pair(mode: &str, c: &Colours) -> Result<TokenPair, DesignError> {
         border: c.border.clone(),
         warn: c.warn.clone(),
         danger: c.danger.clone(),
+        rail: c.rail.clone(),
+        accent_soft: c.accent_soft.clone(),
+        accent_text: c.accent_text.clone(),
+        link: c.link.clone(),
+        track: c.track.clone(),
     })
 }
 

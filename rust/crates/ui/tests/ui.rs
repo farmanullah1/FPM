@@ -95,7 +95,7 @@ fn design_tokens_reject_a_wrong_schema() {
 
 #[test]
 fn design_tokens_reject_a_bad_colour() {
-    let wrong = DESIGN_TOKENS_JSON.replacen("\"accent\": \"#F5A300\"", "\"accent\": \"gold\"", 1);
+    let wrong = DESIGN_TOKENS_JSON.replacen("\"accent\": \"#F59E0B\"", "\"accent\": \"gold\"", 1);
     assert!(parse_design_tokens(&wrong).is_err());
 }
 

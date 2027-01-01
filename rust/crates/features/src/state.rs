@@ -130,6 +130,12 @@ impl FeatureState {
         self.enabled.get(id).copied().unwrap_or(false)
     }
 
+    /// True when the feature exists and the Rust build offers it.
+    #[must_use]
+    pub fn is_available(registry: &Registry, id: &str) -> bool {
+        registry.get(id).is_some_and(|feature| feature.available)
+    }
+
     /// True while the first-run chooser must be shown.
     #[must_use]
     pub fn chooser_needed(&self) -> bool {
@@ -217,7 +223,9 @@ fn normalize(
     explicit_off: &BTreeSet<String>,
 ) -> BTreeMap<String, bool> {
     for feature in registry.features() {
-        let value = if feature.core {
+        let value = if !feature.available {
+            false
+        } else if feature.core {
             true
         } else {
             enabled
