@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Shell navigation: rail, compact bar, page surface and back/forward history.
+// Shell navigation: 7-item grouped rail, section sub-nav, compact bar and page surface.
 
 (function () {
   'use strict';
@@ -7,6 +7,19 @@
   var S = window.FpmShell;
   var state = S.state;
   var el = S.el;
+
+  // Rail groups follow the v11 look specification. Every old page stays reachable from its
+  // group sub-nav or the command palette.
+  var GROUPS = [
+    { key: 'home', page: 'home', title: 'Home', subtitle: 'Boost and health', children: ['home'] },
+    { key: 'memory', page: 'process', title: 'Memory', subtitle: 'Apps, background and memory', children: ['process'] },
+    { key: 'protection', page: 'protection', title: 'Protection', subtitle: 'Security and updates', children: ['protection', 'troubleshoot', 'restore'] },
+    { key: 'storage', page: 'storage', title: 'Storage', subtitle: 'Cleanup and disks', children: ['storage', 'files', 'downloads'] },
+    { key: 'apps', page: 'apps', title: 'Apps', subtitle: 'Processes and startup', children: ['apps', 'startup', 'deep-uninstall', 'app-updates'] },
+    { key: 'toolbox', page: 'toolbox', title: 'Toolbox', subtitle: 'Everyday utilities', children: ['toolbox', 'capture', 'audio-guard', 'agents'] },
+    { key: 'debloat', page: 'debloat', title: 'Windows extras', subtitle: 'Windows tweaks and apps', children: ['debloat'] }
+  ];
+  var PINNED = ['settings', 'feedback'];
 
   function visiblePages() {
     return state.pages.filter(function (page) {
@@ -36,7 +49,48 @@
     return t('Page_' + page.key + '_Sub', page.subtitle);
   }
 
-  function makeNavButton(page) {
+  function groupFor(key) {
+    var current = normalizeKey(key);
+    for (var i = 0; i < GROUPS.length; i++) {
+      if (GROUPS[i].children.indexOf(current) >= 0) {
+        return GROUPS[i];
+      }
+    }
+    return null;
+  }
+
+  function makeRailButton(group) {
+    var page = pageFor(group.page);
+    if (!page) {
+      return null;
+    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rail-item';
+    button.dataset.groupKey = group.key;
+    button.dataset.pageKey = group.page;
+    if (typeof S.makeIcon === 'function') {
+      button.appendChild(S.makeIcon(group.key, false));
+    }
+    var text = document.createElement('span');
+    text.className = 'rail-text';
+    var label = document.createElement('span');
+    label.className = 'rail-label';
+    label.textContent = group.key === 'memory' ? group.title : pageTitle(page);
+    var sub = document.createElement('span');
+    sub.className = 'rail-sub';
+    sub.textContent = group.key === 'memory' ? group.subtitle : pageSubtitle(page);
+    text.appendChild(label);
+    text.appendChild(sub);
+    button.appendChild(text);
+    button.title = sub.textContent;
+    button.addEventListener('click', function () {
+      S.navigate(group.page);
+    });
+    return button;
+  }
+
+  function makeNavButton(page, useGroup) {
     var button = document.createElement('button');
     button.type = 'button';
     if (typeof S.makeIcon === 'function') {
@@ -47,31 +101,74 @@
     button.appendChild(label);
     button.title = pageSubtitle(page);
     button.dataset.pageKey = page.key;
+    if (useGroup) {
+      button.dataset.groupKey = page.key;
+    }
     button.addEventListener('click', function () {
       S.navigate(page.key);
     });
     return button;
   }
 
+  function renderSubnav() {
+    var host = document.getElementById('page-subnav');
+    if (!host) {
+      return;
+    }
+    host.innerHTML = '';
+    var group = groupFor(state.currentKey);
+    var keys = group ? group.children : [state.currentKey];
+    var shown = 0;
+    keys.forEach(function (key) {
+      var page = pageFor(key);
+      if (!page) {
+        return;
+      }
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = pageTitle(page);
+      button.dataset.pageKey = key;
+      button.addEventListener('click', function () {
+        S.navigate(key);
+      });
+      host.appendChild(button);
+      shown += 1;
+    });
+    host.hidden = shown < 2;
+  }
+
   function renderNavigation() {
     el.rail.innerHTML = '';
     var visible = visiblePages();
-    visible.filter(function (page) { return !page.pinned; }).forEach(function (page) {
-      el.rail.appendChild(makeNavButton(page));
+    var shownGroups = 0;
+    GROUPS.forEach(function (group) {
+      var button = makeRailButton(group);
+      if (button) {
+        el.rail.appendChild(button);
+        shownGroups += 1;
+      }
     });
+    if (shownGroups === 0) {
+      visible.filter(function (page) { return !page.pinned; }).forEach(function (page) {
+        el.rail.appendChild(makeNavButton(page, false));
+      });
+    }
     var separator = document.createElement('div');
     separator.className = 'rail-separator';
     separator.setAttribute('aria-hidden', 'true');
     el.rail.appendChild(separator);
-    visible.filter(function (page) { return page.pinned; }).forEach(function (page) {
-      el.rail.appendChild(makeNavButton(page));
+    PINNED.forEach(function (key) {
+      var page = pageFor(key);
+      if (page) {
+        el.rail.appendChild(makeNavButton(page, false));
+      }
     });
 
     el.compactBar.innerHTML = '';
-    ['home', 'protection', 'storage', 'apps'].forEach(function (key) {
+    ['home', 'protection', 'storage', 'apps', 'toolbox'].forEach(function (key) {
       var page = pageFor(key);
       if (page) {
-        el.compactBar.appendChild(makeNavButton(page));
+        el.compactBar.appendChild(makeNavButton(page, false));
       }
     });
     var allPages = document.createElement('button');
@@ -85,7 +182,16 @@
   }
 
   function updateSelection() {
-    var buttons = document.querySelectorAll('[data-page-key]');
+    var group = groupFor(state.currentKey);
+    var railButtons = document.querySelectorAll('.rail-item');
+    for (var r = 0; r < railButtons.length; r++) {
+      if (group && railButtons[r].dataset.groupKey === group.key) {
+        railButtons[r].setAttribute('aria-current', 'page');
+      } else {
+        railButtons[r].removeAttribute('aria-current');
+      }
+    }
+    var buttons = document.querySelectorAll('.page-subnav [data-page-key], #rail button[data-page-key]:not(.rail-item)');
     for (var i = 0; i < buttons.length; i++) {
       if (buttons[i].dataset.pageKey === state.currentKey) {
         buttons[i].setAttribute('aria-current', 'page');
@@ -106,6 +212,7 @@
     el.pageSubtitle.textContent = pageSubtitle(page);
     el.pageStatus.textContent = state.refreshLabels[state.currentKey] ||
       t('Shell_NotRefreshed', 'Not refreshed yet');
+    renderSubnav();
     updateSelection();
     if (typeof S.showFeaturesCard === 'function') {
       S.showFeaturesCard();

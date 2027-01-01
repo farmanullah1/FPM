@@ -90,6 +90,9 @@
   el.reduceMotion.checked = S.motionQuery.matches;
   applyMotion();
 
+  if (el.searchPill) {
+    el.searchPill.addEventListener('click', S.openPalette);
+  }
   el.back.addEventListener('click', S.goBack);
   el.forward.addEventListener('click', S.goForward);
   el.paletteQuery.addEventListener('input', function () {

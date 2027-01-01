@@ -1,7 +1,11 @@
 # FPM v11 state
 
 Branch: `rust-ui` (from `rust-port`, local commits only, no push)
-Current batch: B1 Shell (B0 Setup done, commit 20404ce on `rust-ui`)
+<<<<<<< HEAD
+Current batch: B1 Shell (in progress; B0 Setup done, commit b430dd3 on `rust-ui`)
+=======
+Current batch: B0 Setup
+>>>>>>> 20404ce11b2254c3c12b4b578bcbf8b93344169f
 Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md`)
 
 ## B0 Setup
@@ -15,6 +19,7 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - [x] Copied v11 tools: `xaml-theme-to-tokens.py`, `xaml-icons-to-svg.py`, `ui-parity.py` and `tools/tests/test_tools.py`. `python tools/xaml-theme-to-tokens.py --repo . --check` reports **0 colour value(s) differ**.
 - [ ] Owner run: open the app and check the new look (not run here; UI not viewed).
 
+<<<<<<< HEAD
 ## B0 light gate
 
 - `cargo fmt --all -- --check`: clean.
@@ -27,9 +32,19 @@ Plan: `FPM_Master_Plan_v11.md` (same text as `New Prompts/FPM_Master_Plan_v11.md
 - `registry-check.py`: could not run (`jsonschema` is not installed).
 - Not checked: the new UI was not opened or viewed in Tauri or a browser.
 
+=======
+>>>>>>> 20404ce11b2254c3c12b4b578bcbf8b93344169f
+## B1 Shell (in progress)
+
+- [x] 7-item grouped rail with two-line items and section sub-nav; all old pages stay reachable.
+- [x] Top bar: logo file, back/forward, Search pill (Ctrl+K palette), notifications, window buttons.
+- [ ] Kit used everywhere: cards/toggles are in `kit.css`; page markup still lives in `index.html`.
+- [ ] Per-page modules (`ui/pages/<page>.js`) and Settings layout.
+- Not checked: the grouped rail, sub-nav and search pill were not viewed in a browser or Tauri.
+
 ## Next
 
-B1 Shell: kit, 7-item rail, top bar, per-page modules, Settings layout.
+Finish B1: move page markup to per-page modules and finish Settings layout.
 
 ## Blockers
 

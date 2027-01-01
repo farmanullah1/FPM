@@ -52,7 +52,8 @@
     helpPoints: byId('help-points'),
     helpClose: byId('help-close'),
     reduceMotion: byId('reduce-motion'),
-    draftBanner: byId('draft-banner')
+    draftBanner: byId('draft-banner'),
+    searchPill: byId('titlebar-search')
   };
   shell.themeButtons = {
     light: byId('theme-light'),
